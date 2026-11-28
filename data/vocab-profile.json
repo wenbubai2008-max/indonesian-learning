@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generated_at": "2026-11-28T09:40:25.598Z",
-  "source_updated_at": "2026-11-28T08:37:45.839Z",
+  "generated_at": "2026-11-28T14:00:26.734Z",
+  "source_updated_at": "2026-11-28T12:45:29.714Z",
   "taught_total": 1256,
   "confirmed_mastered": 313,
-  "needs_reinforcement": 827,
+  "needs_reinforcement": 828,
   "excluded_from_training": 102,
-  "unverified": 14,
+  "unverified": 13,
   "mastery_percent": 24.9,
   "primary_master_total": 977,
   "primary_taught_unique": 647,
@@ -22,10 +22,10 @@
       "use": 706,
       "fast": 51,
       "recognize": 99,
-      "none": 22
+      "none": 23
     }
   },
-  "focus_total": 824,
+  "focus_total": 821,
   "focus_words": [
     {
       "word": "berlaku sampai",
@@ -121,15 +121,15 @@
     },
     {
       "word": "menakjubkan",
-      "score": 110,
+      "score": 112,
       "signals": [
         "automation_fail",
         "quick_wrong",
         "fuzzy"
       ],
-      "wrong_count": 2,
-      "last_wrong": "2026-11-17T11:26:05.122Z",
-      "last_review": "2026-11-20T14:54:50.139Z",
+      "wrong_count": 3,
+      "last_wrong": "2026-11-28T12:44:30.034Z",
+      "last_review": "2026-11-28T12:44:30.034Z",
       "cn": "令人惊叹的；了不起的"
     }
   ],
