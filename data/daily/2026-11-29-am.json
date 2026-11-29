@@ -1,0 +1,294 @@
+{
+  "date": "2026-11-29",
+  "session": "am",
+  "time": "08:00",
+  "day": 100,
+  "title": "08:00 早课｜Kardusnya Penyok, Sambalnya Selamat · 箱子瘪了，辣椒酱没事",
+  "phase": {
+    "theme_id": "logistics",
+    "day_role": "weekly_test"
+  },
+  "story": {
+    "series": "Agen Kilat Mbak Sinta · 辛塔姐的快递代收点",
+    "episode": 7,
+    "previously_cn": "上集：乔科大叔想把亡妻菜园里的辣椒苗连土寄到棉兰，可活植物和泥土没有检疫证明寄不了，大家劝他改寄辣椒酱；当晚迪马斯发来照片：包裹比预计的早到了，可箱子是瘪的。"
+  },
+  "vocab": [
+    {
+      "word": "deras",
+      "display": "deras",
+      "audio_text": "deras",
+      "cn": "（雨）很大；（水流）湍急、很猛",
+      "en": "heavy (rain); swift, strong (current)",
+      "root": "deras",
+      "root_cn": "急；猛",
+      "formation": "本身就是词根（形容词）。最常见的搭配：hujan deras（大雨、暴雨）、arus deras（水流湍急）、air mengalir deras（水哗哗地流）。也可以放在动词后作状语：Hujan turun dengan deras。名词化说法 derasnya hujan（雨下得之猛）多见于叙述和新闻。",
+      "example": "Hujannya deras banget, jadi kami nunggu di minimarket sampai agak reda.",
+      "example_cn": "雨下得特别大，所以我们在便利店里等到雨小一点。（nunggu = menunggu）",
+      "synonym_note": "先回想：hujan deras 和 hujan lebat 有什么不同？两个都常说“大雨”，大多数时候可以互换；deras 着眼于雨水、水流来得又急又猛，所以还能说 arus deras、air mengalir deras；lebat 着眼于“密”，还能说 rambut lebat、hutan lebat，但不说 arus lebat。反义的小雨说 gerimis 或天气预报里的 hujan ringan。口语里也常说 hujannya gede banget。",
+      "is_oral_new": false
+    },
+    {
+      "word": "jongkok",
+      "display": "jongkok",
+      "audio_text": "jongkok",
+      "cn": "蹲；蹲下",
+      "en": "to squat",
+      "root": "jongkok",
+      "root_cn": "蹲",
+      "formation": "本身就是词根，日常直接当动词用：jongkok di lantai（蹲在地上）、jongkok dulu（先蹲下）。书面也写 berjongkok（ber- + jongkok）。常见名词搭配：toilet jongkok / WC jongkok（蹲厕，和 toilet duduk 坐厕相对）。",
+      "example": "Jangan sok kuat angkat kardus berat sendiri. Jongkok dulu, baru angkat pelan-pelan.",
+      "example_cn": "别逞强一个人搬重箱子。先蹲下，再慢慢抬起来。",
+      "synonym_note": "先回想：jongkok、membungkuk、berlutut 三个动作怎么分？jongkok 是双脚着地、屈膝蹲下；membungkuk 是腿直着、弯腰；berlutut 是膝盖着地跪下。搬重物时常提醒 jongkok, jangan membungkuk（蹲下，别弯腰）。日常口语直接说 jongkok，berjongkok 多见于书面叙述。",
+      "is_oral_new": false
+    },
+    {
+      "word": "kecelakaan",
+      "display": "kecelakaan",
+      "audio_text": "kecelakaan",
+      "cn": "事故；意外",
+      "en": "accident",
+      "root": "celaka",
+      "root_cn": "遭殃；出事",
+      "formation": "ke- + celaka + -an → kecelakaan（出事这件事，名词）。常见搭配：kecelakaan lalu lintas（交通事故）、kecelakaan kerja（工伤事故）、kecelakaan kecil（小事故）、mengalami kecelakaan（遭遇事故，偏正式）、口语常说 kena kecelakaan / kecelakaan motor。词根 celaka 单独用是“遭殃、倒霉”，Celaka! 相当于“糟了！”，听起来偏老派。",
+      "example": "Gara-gara ada kecelakaan di tol, kurirnya baru sampai jam sembilan malam.",
+      "example_cn": "因为高速公路上出了事故，快递员晚上九点才到。",
+      "synonym_note": "先回想：kecelakaan 和 tabrakan 一样吗？kecelakaan 是各种意外事故的总称（摔倒、翻车、工伤都算）；tabrakan 专指撞车、相撞，是 kecelakaan 的一种。说“我出了点小车祸”可以说 Aku kecelakaan kecil 或 Motorku nabrak（nabrak = menabrak）。",
+      "is_oral_new": false
+    },
+    {
+      "word": "ringan",
+      "display": "ringan",
+      "audio_text": "ringan",
+      "cn": "轻的；（程度）轻微",
+      "en": "light (in weight); mild, minor",
+      "root": "ringan",
+      "root_cn": "轻",
+      "formation": "本身就是词根（形容词）。常见搭配：barang ringan（轻的东西）、sakit ringan（小病）、olahraga ringan（轻度运动）、makanan ringan（零食）、hujan ringan（小雨，多见于天气预报）。派生：meringankan = meN- + ringan + -kan（减轻：meringankan beban）；keringanan（减免、通融：minta keringanan biaya）。",
+      "example": "Waktu menata barang di bagasi mobil, taruh kardus yang ringan di atas, ya.",
+      "example_cn": "往车后备箱里摆东西的时候，把轻的箱子放在上面哦。",
+      "synonym_note": "先回想：ringan 的反义词是什么？说重量是 berat（kardus berat ↔ kardus ringan）；说病情、错误是 parah / berat（sakit ringan ↔ sakit parah）。寄快递时 ringan 是“轻”，但运费不一定便宜，体积大的箱子会按体积计重。口语说法：enteng（Kardusnya enteng kok），日常也常听到。",
+      "is_oral_new": false
+    },
+    {
+      "word": "resign",
+      "display": "resign",
+      "audio_text": "resign",
+      "cn": "辞职",
+      "en": "to resign, quit (a job)",
+      "root": "resign",
+      "root_cn": "辞职（来自英语）",
+      "formation": "英语借词，在印尼语里直接当动词用，不加词缀：resign dari kantor / perusahaan（从公司辞职）、mau resign（想辞职）、surat resign（辞职信）。正式说法是 mengundurkan diri（meN- + undur + -kan + diri，“使自己退下”），口语也常说 berhenti kerja、keluar dari kantor。",
+      "example": "Setelah lima tahun di bank, Mbak Wulan resign dan buka usaha katering sendiri.",
+      "example_cn": "在银行干了五年以后，乌兰姐辞职了，自己开了一家餐饮外送生意。",
+      "synonym_note": "先回想：resign 和 dipecat 的区别在谁做决定？resign 是自己决定不干了；dipecat 是公司让你走人。同样是 keluar dari kantor（离开公司），两者都可以用。正式文件、新闻里写 mengundurkan diri，同事之间聊天多说 resign。",
+      "everyday": "同事、朋友之间多说 resign；正式信件和新闻写 mengundurkan diri",
+      "is_oral_new": false
+    },
+    {
+      "word": "pecat",
+      "display": "pecat",
+      "audio_text": "pecat",
+      "cn": "开除；解雇",
+      "en": "to fire, dismiss",
+      "root": "pecat",
+      "root_cn": "开除；解雇",
+      "formation": "词根 pecat 一般不单独用，常用的是派生形：memecat = meN- + pecat（开除某人：Bos memecat dua karyawan）；dipecat（被开除，最常用：Dia dipecat）；pemecatan = peN- + pecat + -an（开除这件事：pemecatan massal 大规模解雇）。",
+      "example": "Karyawan baru itu dipecat karena sering bolos tanpa izin.",
+      "example_cn": "那个新员工因为经常无故旷工被开除了。",
+      "synonym_note": "先回想：dipecat 和 kena PHK 有什么不同？dipecat 多指因为犯错被开除；kena PHK（pemutusan hubungan kerja）多指公司裁员，员工不一定有错。正式文件也写 diberhentikan。和 resign 相对：resign 是自己走，dipecat 是被公司辞退。",
+      "everyday": "日常多说 dipecat；正式文件写 diberhentikan，公司裁员说 PHK",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "deras",
+    "jongkok",
+    "kecelakaan",
+    "ringan",
+    "resign",
+    "pecat"
+  ],
+  "review_vocab": [
+    "tertahan",
+    "membayangkan",
+    "angkot",
+    "bundaran",
+    "cerai"
+  ],
+  "sentences": [
+    {
+      "text": "Nggak nyangka, paket yang sempat tertahan di gudang transit malah sampai lebih cepat.",
+      "cn": "没想到，在中转仓卡过一阵的包裹反而更早到了。（nggak = tidak，nyangka = menyangka）"
+    },
+    {
+      "text": "Saya nggak bisa membayangkan jadi kurir di musim hujan: seharian bolak-balik di jalan yang licin.",
+      "cn": "我真想象不出雨季当快递员是什么样：一整天在湿滑的路上来来回回。"
+    },
+    {
+      "text": "Dari sini ke agen cukup naik angkot sekali, turunnya di bundaran dekat pasar.",
+      "cn": "从这儿到代收点坐一趟小巴就行，在市场附近的环岛下车。"
+    },
+    {
+      "text": "Setelah cerai, kakak saya pindah ke Bandung dan meninggalkan banyak barang di rumah kami.",
+      "cn": "我姐姐离婚后搬到了万隆，在我们家留下了很多东西。"
+    },
+    {
+      "text": "Barang-barangnya mau kami kirim lewat ekspedisi, jadi kardusnya harus diukur dulu.",
+      "cn": "她的东西我们打算通过物流寄过去，所以得先量一下箱子。"
+    }
+  ],
+  "reading": {
+    "title": "Kardusnya Penyok, Sambalnya Selamat · 箱子瘪了，辣椒酱没事",
+    "text": "Minggu pagi, Bu Ros datang ke agen mau mengajukan klaim. Dimas sedang video call dari pos satpam kos. Dia jongkok di samping kardus yang penyok dan membukanya pelan-pelan. Untung botol sambalnya utuh karena dibungkus bubble wrap, cuma keripiknya hancur. \"Boleh saya cek dulu fotonya, Bu?\" tanya Mbak Sinta. Pak Darto, satpam kos, ikut menjelaskan. Kemarin sore hujan deras, dan motor kurirnya tergelincir di dekat bundaran. Kecelakaannya kecil, tapi kurir itu tetap mengantar paket dengan baju basah kuyup. Bu Ros membayangkan anak muda itu kehujanan di jalan, dan marahnya hilang. \"Jangan komplain soal kurirnya, Bu. Kasihan, bisa-bisa dipecat,\" kata Bang Jali. \"Teman saya dulu bukan dipecat, tapi resign sendiri karena terus dimarahi.\" Mbak Sinta menambahkan, garansi cuma untuk paket yang telat. Paket ini malahan sampai lebih cepat. Bu Ros pun batal mengajukan klaim. Siangnya Pak Joko turun dari angkot membawa sambal dalam botol plastik. \"Biar ringan dan nggak pecah,\" katanya. Mbak Sinta mengukur kardusnya sambil tersenyum.",
+    "cn": "周日早上，布罗丝阿姨来到代收点，想申请理赔。迪马斯正在宿舍的保安亭打视频电话。他蹲在瘪了的箱子旁边，慢慢打开。还好辣椒酱瓶子都完好无损，因为裹了气泡膜，只是薯片碎了。“阿姨，我可以先看一下照片吗？”辛塔姐问。宿舍保安达尔托大叔也来解释。昨天下午下大雨，快递员的摩托车在环岛附近打滑了。事故不大，可那个快递员还是穿着湿透的衣服把包裹送到了。布罗丝阿姨想象着那个年轻人在路上淋雨的样子，气一下子就消了。“阿姨，别投诉那个快递员。挺可怜的，搞不好会被开除。”贾利哥说，“我以前有个朋友，不是被开除的，是因为老挨骂，自己辞职了。”辛塔姐又补充说，运费保障只针对迟到的包裹，而这个包裹反而到得更早。布罗丝阿姨也就不申请理赔了。中午，乔科大叔从小巴上下来，带着装在塑料瓶里的辣椒酱。“这样又轻又不会碎。”他说。辛塔姐一边量箱子一边笑了。"
+  },
+  "quiz": [
+    {
+      "question": "Menurut cerita hari ini, kenapa kardus paket Dimas penyok?",
+      "options": [
+        "Karena paketnya tertahan terlalu lama di gudang transit.",
+        "Karena motor kurirnya tergelincir waktu hujan deras di dekat bundaran.",
+        "Karena Pak Darto menjatuhkan kardusnya waktu jongkok di pos satpam.",
+        "Karena botol sambal di dalamnya pecah dan kardusnya basah."
+      ],
+      "answer_index": 1,
+      "answer": "Karena motor kurirnya tergelincir waktu hujan deras di dekat bundaran.",
+      "explain": "保安达尔托大叔说：昨天下午下大雨，快递员的摩托车在环岛附近打滑了（tergelincir），是一次小事故，所以 B 对。A 包裹在中转仓卡住是前几集的事，和箱子瘪没有关系；C 是迪马斯蹲在箱子旁边开箱，不是达尔托大叔摔了箱子；D 课文说辣椒酱瓶子完好（utuh），碎的是薯片。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "他不是被开除的，是自己辞职的。",
+      "target": "resign",
+      "target_cn": "辞职",
+      "options": [
+        "Dia bukan memecat, tapi resign sendiri.",
+        "Dia bukan dipecat, tapi diresign sendiri.",
+        "Dia bukan dipecat, tapi resign sendiri.",
+        "Dia belum dipecat, tapi resign sendiri."
+      ],
+      "answer_index": 2,
+      "answer": "Dia bukan dipecat, tapi resign sendiri.",
+      "point": "dipecat（被开除）/ memecat（开除别人）；resign 不加被动 di-；bukan …, tapi …（不是……而是……）/ belum（还没）",
+      "explain": "“被开除”用被动 dipecat，“自己辞职”是 resign sendiri，否定后面再说真正的情况用 bukan …, tapi …，所以 C 对。A 的 memecat 是主动“开除别人”，意思变成“他不是开除别人”；B 的 resign 是借词，直接当动词用，不说 diresign；D 的 belum 是“还没”，变成“他还没被开除，可自己辞职了”，和原意不同。正式场合也可以说 Dia bukan diberhentikan, tapi mengundurkan diri。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "包裹在中转仓卡了三天。",
+      "target": "tertahan",
+      "target_cn": "被卡住；滞留",
+      "options": [
+        "Paketnya tertahan tiga hari di gudang transit.",
+        "Paketnya menahan tiga hari di gudang transit.",
+        "Paketnya tertahan tiga hari ke gudang transit.",
+        "Paketnya ditahankan tiga hari di gudang transit."
+      ],
+      "answer_index": 0,
+      "answer": "Paketnya tertahan tiga hari di gudang transit.",
+      "point": "tertahan（非故意地被卡住）/ menahan（主动拦住、忍住）；在某地用 di，不用 ke；没有 ditahankan 这种说法",
+      "explain": "包裹因为路断、天气等原因“卡住、走不了”，用 ter- 形式 tertahan，表示不是谁故意的；“在中转仓”用 di，所以 A 对。B 的 menahan 是主动“拦住、忍住”，主语得是人（Petugas menahan paketnya）；C 的 ke 表示方向“往……去”，不能表示停留的地点；D 没有 ditahankan 这个词形。如果是海关、警方故意扣下，才说 Paketnya ditahan（被扣留）。"
+    }
+  ],
+  "output": {
+    "task": "接本集故事：你是布罗丝阿姨，给区域协调员亨德拉先生发一条 WhatsApp（4 句）：说包裹到了但箱子瘪了，原因是下大雨时快递员出了个小事故；说里面的东西大多没事；说你不希望快递员被开除，所以不投诉；最后用本周句型 Mohon dibantu …, ya. 请他帮忙转达谢意。按骨架填空，用上 deras、kecelakaan、dipecat。",
+    "frame": "Selamat pagi, Pak Hendra. Paket saya untuk Dimas sudah sampai, tapi kardusnya penyok karena …… . Untungnya …… . Saya nggak mau kurirnya dipecat, jadi …… . Mohon dibantu …… , ya.",
+    "reference_answer": "Selamat pagi, Pak Hendra. Paket saya untuk Dimas sudah sampai, tapi kardusnya penyok karena kurirnya kena kecelakaan kecil waktu hujan deras. Untungnya botol sambalnya utuh, cuma keripiknya hancur. Saya nggak mau kurirnya dipecat, jadi saya nggak akan komplain. Mohon dibantu sampaikan terima kasih saya ke kurirnya, ya.",
+    "reference_cn": "早上好，亨德拉先生。我寄给迪马斯的包裹已经到了，可箱子瘪了，因为快递员在下大雨的时候出了个小事故。还好辣椒酱瓶子完好，只是薯片碎了。我不想让快递员被开除，所以不会投诉。麻烦您帮我向那位快递员转达谢意。"
+  },
+  "review": [
+    "3秒主动提取：看中文说出 被卡住；滞留、想象、城市小巴、环岛、离婚；再说出 （雨）很大、蹲下、事故、轻的、辞职、开除。卡住的词回看词卡再说一遍。",
+    "易混词：resign 是自己辞职，dipecat 是被公司开除（Teman saya dulu bukan dipecat, tapi resign sendiri）；jongkok 是蹲下，membungkuk 是弯腰（Jongkok dulu, baru angkat pelan-pelan）；tertahan 是不由自主地卡住，ditahan 是被人故意扣下。各说一句。",
+    "重点复习词：用 tertahan 和 membayangkan 各说一句，例如 Paketnya sempat tertahan di gudang transit; Saya nggak bisa membayangkan jadi kurir di musim hujan。再用 angkot 和 bundaran 说说你怎么去一个地方：Naik angkot, turunnya di bundaran ..."
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "cn": "被卡住；滞留",
+        "id": "tertahan"
+      },
+      {
+        "cn": "想象",
+        "id": "membayangkan"
+      },
+      {
+        "cn": "城市小巴",
+        "id": "angkot"
+      },
+      {
+        "cn": "环岛；转盘",
+        "id": "bundaran"
+      },
+      {
+        "cn": "离婚",
+        "id": "cerai"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "resign",
+            "cn": "自己辞职"
+          },
+          {
+            "id": "dipecat",
+            "cn": "被开除"
+          }
+        ],
+        "note": "区别在谁做决定：resign 是自己不干了，dipecat 是公司让人走；两种情况都可以说 keluar dari kantor。"
+      },
+      {
+        "items": [
+          {
+            "id": "jongkok",
+            "cn": "蹲下"
+          },
+          {
+            "id": "membungkuk",
+            "cn": "弯腰"
+          },
+          {
+            "id": "berlutut",
+            "cn": "跪下"
+          }
+        ],
+        "note": "jongkok 双脚着地屈膝蹲，membungkuk 腿直着弯腰，berlutut 膝盖着地；搬重物要 jongkok，别 membungkuk。"
+      },
+      {
+        "items": [
+          {
+            "id": "tertahan",
+            "cn": "（不由自主地）被卡住"
+          },
+          {
+            "id": "ditahan",
+            "cn": "被（故意）扣下"
+          }
+        ],
+        "note": "包裹因天气、路况走不了说 tertahan；被海关、警方等有意扣留说 ditahan。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "resign",
+      "pecat",
+      "jongkok"
+    ],
+    "patterns": [
+      {
+        "pattern": "Boleh saya cek dulu …?",
+        "cn": "我可以先核对一下……吗？",
+        "function": "confirm-info",
+        "example": "Boleh saya cek dulu fotonya, Bu?",
+        "example_cn": "阿姨，我可以先看一下照片吗？"
+      },
+      {
+        "pattern": "… bukan …, tapi …",
+        "cn": "……不是……，而是……",
+        "example": "Teman saya dulu bukan dipecat, tapi resign sendiri karena terus dimarahi.",
+        "example_cn": "我以前有个朋友，不是被开除的，是因为老挨骂，自己辞职了。"
+      }
+    ]
+  }
+}
