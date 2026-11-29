@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T03:48:26.687Z",
+  "updated_at": "2026-11-29T03:52:06.531Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -33039,7 +33039,7 @@
     "lacak": {
       "word": "lacak",
       "status": "active",
-      "updated_at": "2026-11-28T12:44:01.423Z",
+      "updated_at": "2026-11-29T03:51:56.064Z",
       "display": "lacak",
       "cn": "追踪；查（包裹、运单的位置）",
       "root": "lacak",
@@ -33050,7 +33050,8 @@
       "source_date": "2026-11-23",
       "session": "18:00",
       "reasons": [
-        "lesson_wrong"
+        "lesson_wrong",
+        "automation_fail"
       ],
       "wrong_count": 1,
       "right_streak": 1
