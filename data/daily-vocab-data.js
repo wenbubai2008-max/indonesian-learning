@@ -12312,23 +12312,25 @@ window.DAILY_VOCAB_DB = [
     "en": "light / mild",
     "root": "ringan",
     "root_cn": "轻",
-    "example": "Tas ini cukup ringan untuk dibawa ke mana-mana.",
-    "example_cn": "这个包很轻，带到哪里都方便。",
+    "example": "Waktu menata barang di bagasi mobil, taruh kardus yang ringan di atas, ya.",
+    "example_cn": "往车后备箱里摆东西的时候，把轻的箱子放在上面哦。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-19 08:00",
-    "last_seen": "2026-09-19 08:00",
+    "last_seen": "2026-11-29 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-19"
+      "2026-09-19",
+      "2026-11-29"
     ],
     "lesson_occurrences": [
-      "2026-09-19 08:00"
+      "2026-09-19 08:00",
+      "2026-11-29 08:00"
     ]
   },
   {
@@ -12917,24 +12919,26 @@ window.DAILY_VOCAB_DB = [
     "en": "resign",
     "root": "resign",
     "root_cn": "辞职",
-    "example": "Dia mau resign karena mendapat pekerjaan yang lebih cocok.",
-    "example_cn": "他想辞职，因为找到了更合适的工作。",
+    "example": "Setelah lima tahun di bank, Mbak Wulan resign dan buka usaha katering sendiri.",
+    "example_cn": "在银行干了五年以后，乌兰姐辞职了，自己开了一家餐饮外送生意。",
     "categories": [
       "每日学习",
       "08:00",
       "口语"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-20 08:00",
-    "last_seen": "2026-09-20 08:00",
+    "last_seen": "2026-11-29 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-20"
+      "2026-09-20",
+      "2026-11-29"
     ],
     "lesson_occurrences": [
-      "2026-09-20 08:00"
+      "2026-09-20 08:00",
+      "2026-11-29 08:00"
     ]
   },
   {
@@ -19439,23 +19443,25 @@ window.DAILY_VOCAB_DB = [
     "en": "accident",
     "root": "celaka",
     "root_cn": "遭殃；出事",
-    "example": "Kemarin ada kecelakaan di tol, makanya jalannya macet total.",
-    "example_cn": "昨天高速上出了事故，所以路堵得一塌糊涂。",
+    "example": "Gara-gara ada kecelakaan di tol, kurirnya baru sampai jam sembilan malam.",
+    "example_cn": "因为高速公路上出了事故，快递员晚上九点才到。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-07 08:00",
-    "last_seen": "2026-10-07 08:00",
+    "last_seen": "2026-11-29 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-07"
+      "2026-10-07",
+      "2026-11-29"
     ],
     "lesson_occurrences": [
-      "2026-10-07 08:00"
+      "2026-10-07 08:00",
+      "2026-11-29 08:00"
     ]
   },
   {
@@ -20657,17 +20663,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-10 08:00",
-    "last_seen": "2026-10-10 08:00",
+    "last_seen": "2026-11-29 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-10"
+      "2026-10-10",
+      "2026-11-29"
     ],
     "lesson_occurrences": [
-      "2026-10-10 08:00"
+      "2026-10-10 08:00",
+      "2026-11-29 08:00"
     ]
   },
   {
@@ -20912,23 +20920,25 @@ window.DAILY_VOCAB_DB = [
     "en": "to fire; to dismiss",
     "root": "pecat",
     "root_cn": "开除；解雇",
-    "example": "Dia dipecat karena sering datang terlambat.",
-    "example_cn": "他因为经常迟到被开除了。",
+    "example": "Karyawan baru itu dipecat karena sering bolos tanpa izin.",
+    "example_cn": "那个新员工因为经常无故旷工被开除了。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-11 08:00",
-    "last_seen": "2026-10-11 08:00",
+    "last_seen": "2026-11-29 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-11"
+      "2026-10-11",
+      "2026-11-29"
     ],
     "lesson_occurrences": [
-      "2026-10-11 08:00"
+      "2026-10-11 08:00",
+      "2026-11-29 08:00"
     ]
   },
   {
@@ -21262,26 +21272,28 @@ window.DAILY_VOCAB_DB = [
     "en": "to squat; crouch",
     "root": "jongkok",
     "root_cn": "蹲",
-    "example": "Dewi jongkok dulu untuk mengikat tali sepatunya.",
-    "example_cn": "Dewi 先蹲下来系鞋带。",
+    "example": "Jangan sok kuat angkat kardus berat sendiri. Jongkok dulu, baru angkat pelan-pelan.",
+    "example_cn": "别逞强一个人搬重箱子。先蹲下，再慢慢抬起来。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-12 08:00",
-    "last_seen": "2026-10-12 18:00",
+    "last_seen": "2026-11-29 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-12"
+      "2026-10-12",
+      "2026-11-29"
     ],
     "lesson_occurrences": [
       "2026-10-12 08:00",
-      "2026-10-12 18:00"
+      "2026-10-12 18:00",
+      "2026-11-29 08:00"
     ]
   },
   {
@@ -21574,17 +21586,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-13 08:00",
-    "last_seen": "2026-10-13 08:00",
+    "last_seen": "2026-11-29 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-13"
+      "2026-10-13",
+      "2026-11-29"
     ],
     "lesson_occurrences": [
-      "2026-10-13 08:00"
+      "2026-10-13 08:00",
+      "2026-11-29 08:00"
     ]
   },
   {
@@ -21624,17 +21638,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-13 08:00",
-    "last_seen": "2026-10-13 08:00",
+    "last_seen": "2026-11-29 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-13"
+      "2026-10-13",
+      "2026-11-29"
     ],
     "lesson_occurrences": [
-      "2026-10-13 08:00"
+      "2026-10-13 08:00",
+      "2026-11-29 08:00"
     ]
   },
   {
@@ -21697,26 +21713,28 @@ window.DAILY_VOCAB_DB = [
     "en": "heavy (rain); fast-flowing",
     "root": "deras",
     "root_cn": "急；猛",
-    "example": "Hujan makin deras, jadi kami berteduh di warung dulu.",
-    "example_cn": "雨越下越大，所以我们先到小吃店里躲雨。",
+    "example": "Hujannya deras banget, jadi kami nunggu di minimarket sampai agak reda.",
+    "example_cn": "雨下得特别大，所以我们在便利店里等到雨小一点。（nunggu = menunggu）",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-13 08:00",
-    "last_seen": "2026-10-13 18:00",
+    "last_seen": "2026-11-29 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-13"
+      "2026-10-13",
+      "2026-11-29"
     ],
     "lesson_occurrences": [
       "2026-10-13 08:00",
-      "2026-10-13 18:00"
+      "2026-10-13 18:00",
+      "2026-11-29 08:00"
     ]
   },
   {
@@ -22890,19 +22908,23 @@ window.DAILY_VOCAB_DB = [
     "categories": [
       "每日学习",
       "18:00",
-      "口语"
+      "口语",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-16 18:00",
-    "last_seen": "2026-10-16 18:00",
+    "last_seen": "2026-11-29 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-16"
+      "2026-10-16",
+      "2026-11-29"
     ],
     "lesson_occurrences": [
-      "2026-10-16 18:00"
+      "2026-10-16 18:00",
+      "2026-11-29 08:00"
     ]
   },
   {
@@ -34220,19 +34242,21 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-11-24 08:00",
-    "last_seen": "2026-11-25 08:00",
+    "last_seen": "2026-11-29 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-11-24",
-      "2026-11-25"
+      "2026-11-25",
+      "2026-11-29"
     ],
     "lesson_occurrences": [
       "2026-11-24 08:00",
-      "2026-11-25 08:00"
+      "2026-11-25 08:00",
+      "2026-11-29 08:00"
     ]
   },
   {
