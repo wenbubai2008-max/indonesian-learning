@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-11-29T14:00:43.376Z",
-  "source_updated_at": "2026-11-29T13:48:22.998Z",
+  "generated_at": "2026-11-29T23:40:46.917Z",
+  "source_updated_at": "2026-11-29T14:56:08.238Z",
   "taught_total": 1256,
   "confirmed_mastered": 313,
   "needs_reinforcement": 829,
@@ -129,7 +129,7 @@
       ],
       "wrong_count": 3,
       "last_wrong": "2026-11-28T12:44:30.034Z",
-      "last_review": "2026-11-28T12:44:30.034Z",
+      "last_review": "2026-11-29T14:55:30.610Z",
       "cn": "令人惊叹的；了不起的"
     }
   ],
