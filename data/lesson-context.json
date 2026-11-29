@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-11-29",
-    "session": "pm",
-    "time": "18:00",
-    "day": 100
+    "date": "2026-11-30",
+    "session": "am",
+    "time": "08:00",
+    "day": 101
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-11-29T03:55:47.149Z",
-    "lesson_watermark": "2026-11-29 08:00",
+    "runtime_generated_at": "2026-11-29T10:52:58.051Z",
+    "lesson_watermark": "2026-11-29 18:00",
     "index_updated": "2026-11-29",
-    "runtime_hash": "0eab36ad9f38ed457eb401d8c22da7c7040889492795ad2b828ea6828850cf68",
-    "index_hash": "1d699b7eeb5408ce967eb8063c02ce914303993032a0a6831c4205ef035c3a72",
+    "runtime_hash": "bf1ef21406a269521bf4d299fdb1429d9a137b908f8d6049412db853a7ef4dc7",
+    "index_hash": "99681d96f8e629c86723a0527e9e85003c111fff82b1c5394115357589fd9ce2",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
   "schema": {
@@ -48,7 +48,16 @@
     ]
   },
   "candidates": {
-    "new_dont": [],
+    "new_dont": [
+      [
+        "fotokopi",
+        "复印件；复印"
+      ],
+      [
+        "rangkap",
+        "（复印/文件）份数"
+      ]
+    ],
     "new_fuzzy": [],
     "review": [
       [
@@ -1352,16 +1361,6 @@
         "步；步子"
       ],
       [
-        "meninggal",
-        2,
-        0,
-        "",
-        "2026-11-23T04:33:27.440Z",
-        "去世；过世",
-        "tinggal",
-        "留下；居住"
-      ],
-      [
         "parah",
         2,
         0,
@@ -2132,16 +2131,6 @@
         ""
       ],
       [
-        "meninggalkan",
-        2,
-        0,
-        "",
-        "2026-11-23T04:33:33.791Z",
-        "离开，留下",
-        "tinggal",
-        "住；留下"
-      ],
-      [
         "menyusul",
         2,
         0,
@@ -2160,16 +2149,6 @@
         "假如；要是",
         "andai",
         "假如；假设"
-      ],
-      [
-        "ketinggalan",
-        3,
-        0,
-        "",
-        "2026-11-15T03:34:20.533Z",
-        "落下、忘带、错过",
-        "tinggal",
-        "留下；住；剩下"
       ],
       [
         "ngerembet",
@@ -2250,6 +2229,36 @@
         "酥脆（炸物、饼干等）",
         "",
         ""
+      ],
+      [
+        "tepung",
+        2,
+        0,
+        "",
+        "2026-11-29T03:44:15.290Z",
+        "面粉；（食用）粉",
+        "",
+        ""
+      ],
+      [
+        "tumpul",
+        2,
+        0,
+        "",
+        "2026-11-29T03:44:19.363Z",
+        "钝的（不锋利）",
+        "",
+        ""
+      ],
+      [
+        "nyindir",
+        3,
+        1,
+        "2026-10-15T08:22:17.247Z",
+        "2026-11-29T03:41:56.837Z",
+        "暗讽；含沙射影地说",
+        "sindir",
+        "讽刺；暗指"
       ],
       [
         "resi",
@@ -2370,56 +2379,6 @@
         "缺货；卖完了",
         "habis",
         "完；用尽"
-      ],
-      [
-        "deras",
-        2,
-        0,
-        "",
-        "2026-11-29T03:39:36.796Z",
-        "湍急的；（雨）很大；（水流）很猛",
-        "deras",
-        "急；猛"
-      ],
-      [
-        "jongkok",
-        2,
-        0,
-        "",
-        "2026-11-29T03:39:05.838Z",
-        "蹲；蹲下",
-        "jongkok",
-        "蹲"
-      ],
-      [
-        "kecelakaan",
-        2,
-        0,
-        "",
-        "2026-11-20T05:15:47.512Z",
-        "事故；意外",
-        "celaka",
-        "遭殃；出事"
-      ],
-      [
-        "resign",
-        3,
-        0,
-        "",
-        "2026-11-15T03:35:34.285Z",
-        "辞职",
-        "resign",
-        "辞职"
-      ],
-      [
-        "pecat",
-        2,
-        0,
-        "",
-        "2026-11-29T01:39:20.902Z",
-        "开除；解雇",
-        "pecat",
-        "开除；解雇"
       ]
     ],
     "focus": [
@@ -2697,31 +2656,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-11-22",
-      "session": "am",
-      "review_core": [
-        "nyesel",
-        "bahas",
-        "berkencan",
-        "catat",
-        "cemburu"
-      ],
-      "new_words": []
-    },
-    {
-      "date": "2026-11-22",
-      "session": "pm",
-      "review_core": [
-        "walaupun",
-        "walau",
-        "membela",
-        "asyik",
-        "niat",
-        "nyinggung"
-      ],
-      "new_words": []
-    },
-    {
       "date": "2026-11-23",
       "session": "am",
       "review_core": [
@@ -2902,74 +2836,32 @@
         "cerai"
       ],
       "new_words": []
+    },
+    {
+      "date": "2026-11-29",
+      "session": "pm",
+      "review_core": [
+        "ketinggalan",
+        "meninggal",
+        "meninggalkan",
+        "lamaran kerja",
+        "penyayang"
+      ],
+      "new_words": []
     }
   ],
   "previous_pm": {
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "new_words": [],
     "review_core": [
-      "pendapatan",
-      "mendapatkan",
-      "gengsi",
-      "hukuman",
-      "berangsur",
-      "pembangunan"
+      "ketinggalan",
+      "meninggal",
+      "meninggalkan",
+      "lamaran kerja",
+      "penyayang"
     ]
   },
-  "same_day_am": {
-    "date": "2026-11-29",
-    "vocab": [
-      [
-        "deras",
-        "（雨）很大；（水流）湍急、很猛",
-        "heavy (rain); swift, strong (current)",
-        "deras",
-        "急；猛"
-      ],
-      [
-        "jongkok",
-        "蹲；蹲下",
-        "to squat",
-        "jongkok",
-        "蹲"
-      ],
-      [
-        "kecelakaan",
-        "事故；意外",
-        "accident",
-        "celaka",
-        "遭殃；出事"
-      ],
-      [
-        "ringan",
-        "轻的；（程度）轻微",
-        "light (in weight); mild, minor",
-        "ringan",
-        "轻"
-      ],
-      [
-        "resign",
-        "辞职",
-        "to resign, quit (a job)",
-        "resign",
-        "辞职（来自英语）"
-      ],
-      [
-        "pecat",
-        "开除；解雇",
-        "to fire, dismiss",
-        "pecat",
-        "开除；解雇"
-      ]
-    ],
-    "review_vocab": [
-      "tertahan",
-      "membayangkan",
-      "angkot",
-      "bundaran",
-      "cerai"
-    ]
-  },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"

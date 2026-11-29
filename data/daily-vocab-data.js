@@ -1641,9 +1641,9 @@ window.DAILY_VOCAB_DB = [
       "19:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-08-28 08:00",
-    "last_seen": "2026-10-16 18:00",
+    "last_seen": "2026-11-29 18:00",
     "sessions": [
       "08:00",
       "19:00",
@@ -1652,14 +1652,16 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-08-28",
       "2026-09-02",
-      "2026-10-16"
+      "2026-10-16",
+      "2026-11-29"
     ],
-    "example": "Gara-gara ketinggalan kereta pagi, aku harus mundurin semua jadwal hari ini satu jam.",
-    "example_cn": "因为误了早班火车，我得把今天所有安排往后推一个小时。（mundurin = memundurkan，口语）",
+    "example": "Kalau peralatan mandimu ketinggalan, pakai punyaku aja dulu.",
+    "example_cn": "你的洗漱用品要是落下了，先用我的吧。",
     "lesson_occurrences": [
       "2026-08-28 08:00",
       "2026-09-02 19:00",
-      "2026-10-16 18:00"
+      "2026-10-16 18:00",
+      "2026-11-29 18:00"
     ],
     "root_cn": "留下；住；剩下"
   },
@@ -14332,27 +14334,29 @@ window.DAILY_VOCAB_DB = [
     "en": "leave; leave behind",
     "root": "tinggal",
     "root_cn": "住；留下",
-    "example": "Banyak anak muda meninggalkan kampung untuk bekerja di kota, tetapi mereka tetap pulang setiap Lebaran.",
-    "example_cn": "很多年轻人离开村子到城里工作，但每到开斋节他们还是会回家。",
+    "example": "Penonton memberi tepuk tangan panjang sebelum meninggalkan gedung pertunjukan.",
+    "example_cn": "观众离开剧场之前，鼓了很久的掌。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-22 08:00",
-    "last_seen": "2026-10-16 18:00",
+    "last_seen": "2026-11-29 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-09-22",
-      "2026-10-16"
+      "2026-10-16",
+      "2026-11-29"
     ],
     "lesson_occurrences": [
       "2026-09-22 08:00",
-      "2026-10-16 18:00"
+      "2026-10-16 18:00",
+      "2026-11-29 18:00"
     ]
   },
   {
@@ -18381,23 +18385,27 @@ window.DAILY_VOCAB_DB = [
     "en": "to pass away",
     "root": "tinggal",
     "root_cn": "留下；居住",
-    "example": "Nenek saya meninggal dunia dua tahun lalu.",
-    "example_cn": "我奶奶两年前去世了。",
+    "example": "Kakeknya meninggal karena sakit jantung setelah bertahun-tahun menderita darah tinggi.",
+    "example_cn": "他爷爷多年患高血压，后来因心脏病去世了。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-04 08:00",
-    "last_seen": "2026-10-04 08:00",
+    "last_seen": "2026-11-29 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-04"
+      "2026-10-04",
+      "2026-11-29"
     ],
     "lesson_occurrences": [
-      "2026-10-04 08:00"
+      "2026-10-04 08:00",
+      "2026-11-29 18:00"
     ]
   },
   {
@@ -18539,25 +18547,29 @@ window.DAILY_VOCAB_DB = [
     "en": "it turns out; apparently",
     "root": "rupa",
     "root_cn": "样子；外貌",
-    "example": "Saya kira dia marah, rupanya dia cuma capek.",
-    "example_cn": "我还以为他生气了，原来只是累了。",
+    "example": "Aku kira jaringannya yang jelek, rupanya kuota internetku yang habis.",
+    "example_cn": "我还以为是信号不好，原来是我的流量用完了。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-04 08:00",
-    "last_seen": "2026-10-19 08:00",
+    "last_seen": "2026-11-29 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
       "2026-10-04",
-      "2026-10-19"
+      "2026-10-19",
+      "2026-11-29"
     ],
     "lesson_occurrences": [
       "2026-10-04 08:00",
-      "2026-10-19 08:00"
+      "2026-10-19 08:00",
+      "2026-11-29 18:00"
     ]
   },
   {
@@ -21818,26 +21830,28 @@ window.DAILY_VOCAB_DB = [
     "en": "job application",
     "root": "lamar",
     "root_cn": "申请；求职；求婚",
-    "example": "Sebelum mengirim lamaran kerja, cek lagi CV dan lampirannya.",
-    "example_cn": "寄出求职申请之前，再检查一下简历和附件。",
+    "example": "Dia memasukkan lamaran kerja ke tiga perusahaan, tapi jadwal wawancaranya bentrok semua di hari Senin.",
+    "example_cn": "他向三家公司投了求职申请，结果三场面试全撞在了星期一。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-13 08:00",
-    "last_seen": "2026-10-13 18:00",
+    "last_seen": "2026-11-29 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-13"
+      "2026-10-13",
+      "2026-11-29"
     ],
     "lesson_occurrences": [
       "2026-10-13 08:00",
-      "2026-10-13 18:00"
+      "2026-10-13 18:00",
+      "2026-11-29 18:00"
     ]
   },
   {
@@ -21897,23 +21911,25 @@ window.DAILY_VOCAB_DB = [
     "en": "completely finished; thoroughly resolved",
     "root": "tuntas",
     "root_cn": "彻底完成",
-    "example": "Aku nggak mau berhenti sebelum tugas ini tuntas.",
-    "example_cn": "这份作业没彻底做完之前，我不想停。",
+    "example": "Bu Ani nggak mau pulang sebelum laporan bulanannya tuntas, padahal dia lagi demam.",
+    "example_cn": "Ani 女士不把月报彻底弄完就不肯回家，可她正在发烧。",
     "categories": [
       "每日学习",
       "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-13 18:00",
-    "last_seen": "2026-10-13 18:00",
+    "last_seen": "2026-11-29 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
-      "2026-10-13"
+      "2026-10-13",
+      "2026-11-29"
     ],
     "lesson_occurrences": [
-      "2026-10-13 18:00"
+      "2026-10-13 18:00",
+      "2026-11-29 18:00"
     ]
   },
   {
@@ -22825,23 +22841,27 @@ window.DAILY_VOCAB_DB = [
     "en": "loving; affectionate (person)",
     "root": "sayang",
     "root_cn": "爱；疼爱",
-    "example": "Bu Ani guru yang penyayang. Kalau ada murid yang bercandanya kelewatan, beliau menegurnya dengan sabar.",
-    "example_cn": "Ani 老师很有爱心。要是有学生开玩笑开过了头，她会耐心地提醒。",
+    "example": "Kucing jantan itu galak sama orang lain, tapi sama Nenek yang penyayang dia manja banget.",
+    "example_cn": "那只公猫对别人很凶，可在慈爱的奶奶面前特别会撒娇。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-16 08:00",
-    "last_seen": "2026-10-16 08:00",
+    "last_seen": "2026-11-29 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-16"
+      "2026-10-16",
+      "2026-11-29"
     ],
     "lesson_occurrences": [
-      "2026-10-16 08:00"
+      "2026-10-16 08:00",
+      "2026-11-29 18:00"
     ]
   },
   {
