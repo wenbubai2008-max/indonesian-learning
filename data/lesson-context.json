@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-11-29T03:50:48.343Z",
+    "runtime_generated_at": "2026-11-29T03:55:47.149Z",
     "lesson_watermark": "2026-11-29 08:00",
     "index_updated": "2026-11-29",
-    "runtime_hash": "eba9c6042cc4e15df4d2072c19e6e6c780e3f782fddfac3ffe54a904d5b3e42a",
+    "runtime_hash": "0eab36ad9f38ed457eb401d8c22da7c7040889492795ad2b828ea6828850cf68",
     "index_hash": "1d699b7eeb5408ce967eb8063c02ce914303993032a0a6831c4205ef035c3a72",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
@@ -272,6 +272,16 @@
         "疏忽；不在意"
       ],
       [
+        "lacak",
+        1,
+        1,
+        "2026-11-23T12:49:09.886Z",
+        "2026-11-28T12:44:01.356Z",
+        "追踪；查（包裹、运单的位置）",
+        "lacak",
+        "踪迹；追踪"
+      ],
+      [
         "hiburan",
         1,
         1,
@@ -340,16 +350,6 @@
         "打算；意图；认真想做的心意",
         "niat",
         "打算；意图"
-      ],
-      [
-        "mengeluh",
-        2,
-        2,
-        "2026-09-28T09:17:16.003Z",
-        "2026-11-08T07:34:50.309Z",
-        "抱怨",
-        "keluh",
-        "抱怨；叹息"
       ],
       [
         "berteriak",
@@ -622,16 +622,6 @@
         "忍住；扛得住；拦住"
       ],
       [
-        "lacak",
-        1,
-        1,
-        "2026-11-23T12:49:09.886Z",
-        "2026-11-28T12:44:01.356Z",
-        "追踪；查（包裹、运单的位置）",
-        "lacak",
-        "踪迹；追踪"
-      ],
-      [
         "keberadaan",
         1,
         1,
@@ -650,6 +640,16 @@
         "滑倒；脚下一滑",
         "peleset",
         "滑；偏离"
+      ],
+      [
+        "ribut",
+        1,
+        1,
+        "2026-11-23T04:43:18.052Z",
+        "2026-11-28T12:42:32.031Z",
+        "吵闹；争吵",
+        "ribut",
+        "吵闹；争吵"
       ],
       [
         "nyangka",
@@ -2623,6 +2623,14 @@
         ]
       ],
       [
+        "lacak",
+        88,
+        [
+          "automation_fail",
+          "lesson_wrong"
+        ]
+      ],
+      [
         "hiburan",
         88,
         [
@@ -2679,14 +2687,6 @@
       [
         "niat",
         84,
-        [
-          "automation_fail",
-          "dont"
-        ]
-      ],
-      [
-        "mengeluh",
-        82,
         [
           "automation_fail",
           "dont"
