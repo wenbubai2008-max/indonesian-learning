@@ -7,7 +7,7 @@
     {key:'difficulty',title:'难点解释',icon:'💡',desc:'辨析易混词，理解构词和真实用法。',tag:'7 个难点',id:'difficultyModule',open:function(){showDifficultyList();if(typeof window.go==='function')window.go('difficulty');}},
     {key:'books',title:'双语书籍',icon:'📖',desc:'现代小说 · 逐段印中对照 · 书架阅读。',tag:'进入书架',open:function(){window.location.href='books/index.html';}},
     {key:'quick',title:'快速练习',icon:'⚡',desc:'短时练习到期词和容易答错的词。',tag:'间隔复现',open:function(){if(typeof window.openQuickPracticeV2==='function')window.openQuickPracticeV2();}},
-    {key:'automation',title:'自动训练',icon:'⚙️',desc:'看中文选词 · 句子选词 · 延迟验证。',tag:'计算中',tagId:'automationTag',open:function(){if(typeof window.openAutomationTraining==='function')window.openAutomationTraining();}},
+    {key:'automation',title:'自动训练',icon:'⚙️',desc:'看中文选词 · 句子选词 · 拼句子 · 先想再选。',tag:'计算中',tagId:'automationTag',open:function(){if(typeof window.openAutomationTraining==='function')window.openAutomationTraining();}},
 
   ];
 

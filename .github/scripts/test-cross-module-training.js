@@ -83,6 +83,31 @@ assert.deepEqual(Array.from(wp.get('baru').reasons),['listening_wrong'],'Only no
 states.lain={word:'lain',stage:4,status:'active',verify_streak:1};
 vm.runInNewContext(recordSrc+"\nrecord('lain',4,{ok:true},{word:'lain'})",stableCtx());
 
+// 2026-11-30: fast lane (stage 1 within 5 s → stage 3, two verifications) and the stage-4 “模糊” result.
+{
+  const fs={},fctx=()=>({stateMap:()=>fs,saveState:x=>Object.assign(fs,x),norm:x=>String(x||'').toLowerCase(),Date,
+   HOUR:3600000,DAY:86400000,window:{dispatchEvent(){return true},WeaknessPool:null},CustomEvent,Number,Object});
+  const run=c=>vm.runInNewContext(recordSrc+'\n'+c,fctx());
+  const quickOne=run("record('cepat',1,{ok:true,kind:'direct',recall_ms:2000},{word:'cepat'})");
+  assert.equal(quickOne.stage,3,'A stage-1 answer within 5 s skips sentence choice');
+  assert.equal(quickOne.fast_track,true);
+  const slowOne=run("record('pelan',1,{ok:true,kind:'slow',recall_ms:8000},{word:'pelan'})");
+  assert.equal(slowOne.stage,2,'A slower stage-1 answer keeps the normal path');
+  assert.equal(slowOne.fast_track,false);
+  fs.cepat.stage=4;fs.cepat.verify_streak=1;
+  const fuzzy=run("record('cepat',4,{ok:true,kind:'hinted'},{word:'cepat'})");
+  assert.equal(fuzzy.verify_streak,1,'A slow stage-4 choice (模糊) does not count as a verification');
+  assert.equal(fuzzy.stage,4);assert.equal(fuzzy.last_result,'hinted');
+  assert.equal(run("record('cepat',4,{ok:true,kind:'right'},{word:'cepat'})").status,'stable','Fast-lane words are stable after two verifications');
+  fs.pelan.stage=4;fs.pelan.verify_streak=1;
+  assert.equal(run("record('pelan',4,{ok:true,kind:'right'},{word:'pelan'})").status,'active','Normal words still need three verifications');
+  const second=run("record('bangun',3,{ok:true,kind:'hinted'},{word:'bangun'})");
+  assert.equal(second.stage,3,'A sentence built on the second try stays at stage 3');
+  fs.bangun.fast_track=true;
+  const lost=run("record('bangun',3,{ok:false,kind:'fail'},{word:'bangun'})");
+  assert.equal(lost.fast_track,false,'Any failure leaves the fast lane');assert.equal(lost.stage,2);
+}
+
 // Exercise each real entrypoint's selection logic when its priority assignment is empty.
 const quick=read('home-learning-upgrade-v2.js');
 const qw=quick.indexOf('  function weightedPool(){'),qend=quick.indexOf('  function sampleWeighted(',qw);
@@ -142,6 +167,7 @@ assert.equal(pick(lessonAm,'中文意思','khas 是什么意思？').word,'khas'
   assert.equal(p({attempts:3,last_at:now,stage:1,verify_streak:0,next_due:now+6*H,last_result:'fail'},now,true),'这次没通过 · 阶段 1/4 · 跨日验证 0/3 · 下次 今天 16:00');
   assert.match(p({attempts:6,last_at:now,stage:4,status:'stable',verify_streak:3,next_due:now+14*Dd},now,false),/^已稳定 · 跨日验证 3\/3 · 下次抽查 /);
   assert.equal(p({attempts:2,last_at:now-2*Dd,stage:3,verify_streak:1,next_due:now-H},now,false),'阶段 3/4 · 跨日验证 1/3','a due card does not repeat "现在到期"');
+  assert.equal(p({attempts:3,last_at:now-2*Dd,stage:4,verify_streak:1,fast_track:true,next_due:now-H},now,false),'阶段 4/4 · 跨日验证 1/2 · 快车道','fast-lane words count to two');
 }
 
 // Exclusion is synced using existing weakness records. A skipped word is not mastered,
