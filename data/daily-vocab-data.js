@@ -2470,21 +2470,23 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "原始课程"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-08-30 08:00",
-    "last_seen": "2026-10-13 08:00",
+    "last_seen": "2026-11-30 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-08-30",
-      "2026-10-13"
+      "2026-10-13",
+      "2026-11-30"
     ],
     "example": "Jangan kebanyakan kopi.",
     "example_cn": "别喝太多咖啡。",
     "lesson_occurrences": [
       "2026-08-30 08:00",
-      "2026-10-13 08:00"
+      "2026-10-13 08:00",
+      "2026-11-30 08:00"
     ]
   },
   {
@@ -6142,21 +6144,23 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-03 08:00",
-    "last_seen": "2026-10-17 08:00",
+    "last_seen": "2026-11-30 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-09-03",
-      "2026-10-17"
+      "2026-10-17",
+      "2026-11-30"
     ],
     "example": "Dia dari tadi ngeluh soal kerjaan yang numpuk.",
     "example_cn": "他从刚才开始就一直抱怨工作堆太多。",
     "lesson_occurrences": [
       "2026-09-03 08:00",
-      "2026-10-17 08:00"
+      "2026-10-17 08:00",
+      "2026-11-30 08:00"
     ]
   },
   {
@@ -13173,23 +13177,25 @@ window.DAILY_VOCAB_DB = [
     "en": "leader",
     "root": "pimpin",
     "root_cn": "领导；带领",
-    "example": "Pemimpin tim harus bisa mendengar pendapat anggota.",
-    "example_cn": "团队负责人应该能够听取成员的意见。",
+    "example": "Waktu banjir parah tahun lalu, warga baru sadar Pak RW itu pemimpin yang bisa diandalkan.",
+    "example_cn": "去年发大水很严重的时候，居民们才发现社区长是个靠得住的带头人。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-21 08:00",
-    "last_seen": "2026-09-21 08:00",
+    "last_seen": "2026-11-30 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-21"
+      "2026-09-21",
+      "2026-11-30"
     ],
     "lesson_occurrences": [
-      "2026-09-21 08:00"
+      "2026-09-21 08:00",
+      "2026-11-30 08:00"
     ]
   },
   {
@@ -13260,23 +13266,25 @@ window.DAILY_VOCAB_DB = [
     "en": "size; measurement",
     "root": "ukur",
     "root_cn": "测量",
-    "example": "Tolong periksa ukuran barang sebelum dikirim.",
-    "example_cn": "发货前请检查商品尺寸。",
+    "example": "Sepatu ini enak dipakai, tapi ukurannya kegedean, jadi harus aku tukar.",
+    "example_cn": "这双鞋穿着舒服，可是尺码太大了，所以我得去换。（kegedean = terlalu besar）",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-21 08:00",
-    "last_seen": "2026-09-21 08:00",
+    "last_seen": "2026-11-30 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-21"
+      "2026-09-21",
+      "2026-11-30"
     ],
     "lesson_occurrences": [
-      "2026-09-21 08:00"
+      "2026-09-21 08:00",
+      "2026-11-30 08:00"
     ]
   },
   {
@@ -14934,20 +14942,22 @@ window.DAILY_VOCAB_DB = [
       "口语",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-25 18:00",
-    "last_seen": "2026-10-17 08:00",
+    "last_seen": "2026-11-30 08:00",
     "sessions": [
       "18:00",
       "08:00"
     ],
     "dates": [
       "2026-09-25",
-      "2026-10-17"
+      "2026-10-17",
+      "2026-11-30"
     ],
     "lesson_occurrences": [
       "2026-09-25 18:00",
-      "2026-10-17 08:00"
+      "2026-10-17 08:00",
+      "2026-11-30 08:00"
     ]
   },
   {
@@ -17195,27 +17205,29 @@ window.DAILY_VOCAB_DB = [
     "en": "if; supposing that",
     "root": "andai",
     "root_cn": "假如；假设",
-    "example": "Seandainya aku berani ngomong dari awal, masalahnya nggak bakal ketumpuk kayak gini.",
-    "example_cn": "要是我一开始就敢说出来，问题就不会堆成这样了。（nggak = tidak，ketumpuk = bertumpuk，kayak gini = seperti ini）",
+    "example": "Seandainya kemarin saya tidak memindahkan map itu, berkasnya pasti tidak hilang.",
+    "example_cn": "要是昨天我没挪那个文件夹，材料肯定不会丢。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-01 08:00",
-    "last_seen": "2026-10-16 18:00",
+    "last_seen": "2026-11-30 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-10-01",
-      "2026-10-16"
+      "2026-10-16",
+      "2026-11-30"
     ],
     "lesson_occurrences": [
       "2026-10-01 08:00",
-      "2026-10-16 18:00"
+      "2026-10-16 18:00",
+      "2026-11-30 08:00"
     ]
   },
   {
@@ -20568,21 +20580,23 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-10-10 08:00",
-    "last_seen": "2026-11-24 08:00",
+    "last_seen": "2026-11-30 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-10-10",
-      "2026-11-24"
+      "2026-11-24",
+      "2026-11-30"
     ],
     "lesson_occurrences": [
       "2026-10-10 08:00",
       "2026-10-10 18:00",
-      "2026-11-24 08:00"
+      "2026-11-24 08:00",
+      "2026-11-30 08:00"
     ]
   },
   {
@@ -26139,27 +26153,29 @@ window.DAILY_VOCAB_DB = [
     "en": "number; figure",
     "root": "angka",
     "root_cn": "数字",
-    "example": "Coba bandingkan angka di tagihan listrik bulan ini dan bulan lalu. Naiknya hampir dua kali lipat!",
-    "example_cn": "你比较一下这个月和上个月电费单上的数字。涨了将近一倍！",
+    "example": "Di fotokopian ini angka tanggal lahirnya ketutup tinta, jadi harus diulang.",
+    "example_cn": "这张复印件上出生日期的数字被墨盖住了，得重印。（ketutup = tertutup）",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-25 18:00",
-    "last_seen": "2026-10-30 08:00",
+    "last_seen": "2026-11-30 08:00",
     "sessions": [
       "18:00",
       "08:00"
     ],
     "dates": [
       "2026-10-25",
-      "2026-10-30"
+      "2026-10-30",
+      "2026-11-30"
     ],
     "lesson_occurrences": [
       "2026-10-25 18:00",
-      "2026-10-30 08:00"
+      "2026-10-30 08:00",
+      "2026-11-30 08:00"
     ]
   },
   {
@@ -34366,17 +34382,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-25 08:00",
-    "last_seen": "2026-11-25 08:00",
+    "last_seen": "2026-11-30 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-11-25"
+      "2026-11-25",
+      "2026-11-30"
     ],
     "lesson_occurrences": [
-      "2026-11-25 08:00"
+      "2026-11-25 08:00",
+      "2026-11-30 08:00"
     ]
   },
   {
@@ -34558,6 +34576,56 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-11-26 18:00"
+    ]
+  },
+  {
+    "word": "fotokopi",
+    "cn": "复印件；复印",
+    "en": "photocopy; to photocopy",
+    "root": "fotokopi",
+    "root_cn": "复印（外来词）",
+    "example": "Sebelum ke kelurahan, aku fotokopi KTP dulu di depan gang.",
+    "example_cn": "去区公所之前，我先在巷口把身份证复印一下。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-11-30 08:00",
+    "last_seen": "2026-11-30 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-11-30"
+    ],
+    "lesson_occurrences": [
+      "2026-11-30 08:00"
+    ]
+  },
+  {
+    "word": "rangkap",
+    "cn": "（文件、复印件）份；一式几份；双重的",
+    "en": "(in) copies — in duplicate/triplicate; double",
+    "root": "rangkap",
+    "root_cn": "成双；重叠",
+    "example": "Formulirnya diisi rangkap dua: satu untuk kelurahan, satu lagi kamu simpan.",
+    "example_cn": "表格要填一式两份：一份交区公所，另一份你自己留着。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-11-30 08:00",
+    "last_seen": "2026-11-30 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-11-30"
+    ],
+    "lesson_occurrences": [
+      "2026-11-30 08:00"
     ]
   }
 ];

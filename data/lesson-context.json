@@ -3,19 +3,19 @@
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
     "date": "2026-11-30",
-    "session": "am",
-    "time": "08:00",
+    "session": "pm",
+    "time": "18:00",
     "day": 101
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-11-29T23:40:46.729Z",
-    "lesson_watermark": "2026-11-29 18:00",
-    "index_updated": "2026-11-29",
-    "runtime_hash": "3740a37ee754cc6b80d8b061ac74d1af83aa0b13fd005d65e78e1dfecc9c889a",
-    "index_hash": "99681d96f8e629c86723a0527e9e85003c111fff82b1c5394115357589fd9ce2",
+    "runtime_generated_at": "2026-11-30T00:30:38.890Z",
+    "lesson_watermark": "2026-11-30 08:00",
+    "index_updated": "2026-11-30",
+    "runtime_hash": "32593ea4fc32f8e06835f4c51fcf003362afdaf6e2d2ccb0549f657092cd5b07",
+    "index_hash": "09c09f7a9b981ad908eee070a1bb25b7871bf500b9a71445878739e1b28be9f5",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
   "schema": {
@@ -50,12 +50,12 @@
   "candidates": {
     "new_dont": [
       [
-        "fotokopi",
-        "复印件；复印"
+        "legalisir",
+        "（复印件）盖章认证"
       ],
       [
-        "rangkap",
-        "（复印/文件）份数"
+        "materai",
+        "印花税票"
       ]
     ],
     "new_fuzzy": [],
@@ -699,26 +699,6 @@
         "若干；一定数量的",
         "jumlah",
         "数量；总数"
-      ],
-      [
-        "pemimpin",
-        2,
-        0,
-        "",
-        "2026-11-15T03:35:44.667Z",
-        "领导",
-        "pimpin",
-        "领导；带领"
-      ],
-      [
-        "ukuran",
-        3,
-        0,
-        "",
-        "2026-11-18T07:07:52.551Z",
-        "尺寸，测量",
-        "ukur",
-        "测量"
       ],
       [
         "mengunci",
@@ -1851,16 +1831,6 @@
         "对面；另一边"
       ],
       [
-        "kebanyakan",
-        3,
-        0,
-        "",
-        "2026-11-15T03:30:02.292Z",
-        "太多；大多数",
-        "banyak",
-        ""
-      ],
-      [
         "kecuali",
         3,
         0,
@@ -2141,16 +2111,6 @@
         "追随；随后跟上"
       ],
       [
-        "seandainya",
-        2,
-        1,
-        "2026-10-15T08:11:38.548Z",
-        "2026-11-29T03:41:39.508Z",
-        "假如；要是",
-        "andai",
-        "假如；假设"
-      ],
-      [
         "ngerembet",
         3,
         1,
@@ -2159,16 +2119,6 @@
         "蔓延到；牵连到别的问题（口语）",
         "rembet",
         "蔓延；牵连"
-      ],
-      [
-        "keluhan",
-        1,
-        1,
-        "2026-10-17T04:24:04.781Z",
-        "2026-11-20T05:16:04.159Z",
-        "投诉；抱怨",
-        "keluh",
-        "抱怨；叹息"
       ],
       [
         "berkebun",
@@ -2198,16 +2148,6 @@
         "2026-11-29T03:42:06.911Z",
         "Q弹；有嚼劲（有弹性）",
         "",
-        ""
-      ],
-      [
-        "ngeluh",
-        2,
-        0,
-        "",
-        "2026-11-15T03:31:11.872Z",
-        "抱怨；发牢骚（口语）",
-        "keluh",
         ""
       ],
       [
@@ -2259,6 +2199,66 @@
         "暗讽；含沙射影地说",
         "sindir",
         "讽刺；暗指"
+      ],
+      [
+        "lengkap",
+        4,
+        1,
+        "2026-10-15T08:35:13.130Z",
+        "2026-11-29T03:42:47.200Z",
+        "完整；齐全",
+        "lengkap",
+        "完整；齐全"
+      ],
+      [
+        "membingungkan",
+        1,
+        1,
+        "2026-10-17T14:19:13.369Z",
+        "2026-11-29T03:44:04.878Z",
+        "令人困惑的；把（人）搞糊涂",
+        "bingung",
+        "困惑；不知所措"
+      ],
+      [
+        "berkemah",
+        2,
+        0,
+        "",
+        "2026-11-29T03:42:11.233Z",
+        "露营",
+        "kemah",
+        "帐篷；营地"
+      ],
+      [
+        "longsor",
+        2,
+        0,
+        "",
+        "2026-11-29T03:43:58.048Z",
+        "山体滑坡；塌方；（土石）滑落",
+        "longsor",
+        "滑落；坍塌"
+      ],
+      [
+        "mengenal",
+        2,
+        0,
+        "",
+        "2026-11-15T03:30:34.748Z",
+        "认识",
+        "kenal",
+        "认识；熟悉"
+      ],
+      [
+        "kenalan",
+        3,
+        0,
+        "",
+        "2026-11-14T08:26:44.370Z",
+        "认识；熟人",
+        "kenal",
+        "认识；熟悉"
       ],
       [
         "resi",
@@ -2379,6 +2379,56 @@
         "缺货；卖完了",
         "habis",
         "完；用尽"
+      ],
+      [
+        "fotokopi",
+        2,
+        0,
+        "",
+        "",
+        "复印件；复印",
+        "fotokopi",
+        "复印（外来词）"
+      ],
+      [
+        "rangkap",
+        2,
+        0,
+        "",
+        "",
+        "（文件、复印件）份；一式几份；双重的",
+        "rangkap",
+        "成双；重叠"
+      ],
+      [
+        "seandainya",
+        2,
+        1,
+        "2026-10-15T08:11:38.548Z",
+        "2026-11-29T03:41:39.508Z",
+        "假如；要是",
+        "andai",
+        "假如；假设"
+      ],
+      [
+        "pemimpin",
+        2,
+        0,
+        "",
+        "2026-11-15T03:35:44.667Z",
+        "领导",
+        "pimpin",
+        "领导；带领"
+      ],
+      [
+        "ukuran",
+        3,
+        0,
+        "",
+        "2026-11-18T07:07:52.551Z",
+        "尺寸，测量",
+        "ukur",
+        "测量"
       ]
     ],
     "focus": [
@@ -2848,6 +2898,21 @@
         "penyayang"
       ],
       "new_words": []
+    },
+    {
+      "date": "2026-11-30",
+      "session": "am",
+      "review_core": [
+        "keluhan",
+        "ngeluh",
+        "titip",
+        "bergerak",
+        "kebanyakan"
+      ],
+      "new_words": [
+        "fotokopi",
+        "rangkap"
+      ]
     }
   ],
   "previous_pm": {
@@ -2861,7 +2926,60 @@
       "penyayang"
     ]
   },
-  "same_day_am": null,
+  "same_day_am": {
+    "date": "2026-11-30",
+    "vocab": [
+      [
+        "fotokopi",
+        "复印件；复印",
+        "photocopy; to photocopy",
+        "fotokopi",
+        "复印（外来词）"
+      ],
+      [
+        "rangkap",
+        "（文件、复印件）份；一式几份；双重的",
+        "(in) copies — in duplicate/triplicate; double",
+        "rangkap",
+        "成双；重叠"
+      ],
+      [
+        "angka",
+        "数字",
+        "number, digit, figure",
+        "angka",
+        "数字"
+      ],
+      [
+        "seandainya",
+        "假如；要是（多用于假设或后悔）",
+        "if (hypothetical); supposing",
+        "andai",
+        "假如；设想"
+      ],
+      [
+        "pemimpin",
+        "领导；领袖；带头人",
+        "leader",
+        "pimpin",
+        "领导；带领"
+      ],
+      [
+        "ukuran",
+        "尺寸；尺码；大小",
+        "size; measurement",
+        "ukur",
+        "量；测量"
+      ]
+    ],
+    "review_vocab": [
+      "keluhan",
+      "ngeluh",
+      "titip",
+      "bergerak",
+      "kebanyakan"
+    ]
+  },
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
