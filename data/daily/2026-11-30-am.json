@@ -1,0 +1,288 @@
+{
+  "date": "2026-11-30",
+  "session": "am",
+  "time": "08:00",
+  "day": 101,
+  "title": "08:00 早课｜Fotokopi Rangkap Dua · 复印件要一式两份",
+  "phase": {
+    "theme_id": "government",
+    "day_role": "core"
+  },
+  "story": {
+    "series": "Urusan Raka di Kelurahan · 拉卡的区公所办事记",
+    "episode": 1,
+    "next_cn": "下集：照片尺寸不对，拉卡能在九点前补拍好吗？邻里组长会把户口本准时送到吗？"
+  },
+  "vocab": [
+    {
+      "word": "fotokopi",
+      "display": "fotokopi",
+      "audio_text": "fotokopi",
+      "cn": "复印件；复印",
+      "en": "photocopy; to photocopy",
+      "root": "fotokopi",
+      "root_cn": "复印（外来词）",
+      "formation": "外来词，名词、动词都直接用。名词：fotokopi KTP（身份证复印件）、fotokopi KK（户口本复印件）、tempat fotokopi / tukang fotokopi（复印店）。动词：口语直接说 fotokopi dulu（先复印一下），被动说 difotokopi（KTP-nya sudah difotokopi）；书面才写 memfotokopi。口语里 fotokopian 指“复印出来的那几张”：fotokopiannya kurang jelas。",
+      "example": "Sebelum ke kelurahan, aku fotokopi KTP dulu di depan gang.",
+      "example_cn": "去区公所之前，我先在巷口把身份证复印一下。",
+      "synonym_note": "fotokopi、salinan、scan 怎么分？fotokopi 是纸质复印件；salinan 是正式文件里的“副本、抄本”（salinan akta kelahiran 出生证明副本），也可以指复印件；scan / hasil scan 是扫描出来的电子版。复印件再拿去盖章认证叫 legalisir（fotokopi ijazah yang dilegalisir）。口语说法：动词就说 fotokopi，不说 memfotokopi。",
+      "everyday": "日常就说 fotokopi，动词也直接用；正式文件、规定里也写 salinan",
+      "is_oral_new": false
+    },
+    {
+      "word": "rangkap",
+      "display": "rangkap",
+      "audio_text": "rangkap",
+      "cn": "（文件、复印件）份；一式几份；双重的",
+      "en": "(in) copies — in duplicate/triplicate; double",
+      "root": "rangkap",
+      "root_cn": "成双；重叠",
+      "formation": "本身是词根。办事时最常用的是 rangkap + 数字：rangkap dua（一式两份）、rangkap tiga（一式三份），例如 fotokopi KTP rangkap dua、formulir diisi rangkap tiga。派生：merangkap（兼任：Dia merangkap bendahara RT 他还兼任邻里组的财务）；rangkap jabatan（身兼数职）。",
+      "example": "Formulirnya diisi rangkap dua: satu untuk kelurahan, satu lagi kamu simpan.",
+      "example_cn": "表格要填一式两份：一份交区公所，另一份你自己留着。",
+      "synonym_note": "rangkap 和 lembar 别混：rangkap dua 是“同一份材料准备两套”；dua lembar 是“两张纸”。户口本复印件如果有两页，rangkap dua 就是四张纸。rangkap dua 和 dua rangkap 意思一样，通知、表格里多写 rangkap dua。口语里也常直接说 fotokopi dua ya（印两份）。",
+      "everyday": "窗口和朋友之间也常说 fotokopi dua ya / dua rangkap；通知、表格里写 rangkap dua",
+      "is_oral_new": false
+    },
+    {
+      "word": "angka",
+      "display": "angka",
+      "audio_text": "angka",
+      "cn": "数字",
+      "en": "number, digit, figure",
+      "root": "angka",
+      "root_cn": "数字",
+      "formation": "本身是词根（名词）。常见搭配：angka 1 sampai 10、angka NIK（身份证号上的数字）、angka Romawi（罗马数字）、angka penjualan（销售数字）、angka kelahiran（出生率）。说“写成数字”是 ditulis dengan angka，和 ditulis dengan huruf（用文字写）相对。",
+      "example": "Di fotokopian ini angka tanggal lahirnya ketutup tinta, jadi harus diulang.",
+      "example_cn": "这张复印件上出生日期的数字被墨盖住了，得重印。（ketutup = tertutup）",
+      "synonym_note": "先回想：angka 和 nomor 怎么分？angka 是写出来的数字本身，或者统计数字（angka 7、angka penjualan）；nomor 是“编号、号码”（nomor HP、nomor antrean、nomor rumah）。所以“身份证号码”说 nomor KTP / NIK，但说“号码里的数字看不清”用 angka：Angka NIK-nya kurang jelas。“总数”另说 jumlah。",
+      "is_oral_new": false
+    },
+    {
+      "word": "seandainya",
+      "display": "seandainya",
+      "audio_text": "seandainya",
+      "cn": "假如；要是（多用于假设或后悔）",
+      "en": "if (hypothetical); supposing",
+      "root": "andai",
+      "root_cn": "假如；设想",
+      "formation": "se- + andai + -nya → seandainya。同根：andai saja / andaikan（要是……就好了）、berandai-andai（空想，老说“要是”）。常见句式：Seandainya …, (pasti) …（要是……，肯定……）；后悔时说 Seandainya tadi / kemarin …。",
+      "example": "Seandainya kemarin saya tidak memindahkan map itu, berkasnya pasti tidak hilang.",
+      "example_cn": "要是昨天我没挪那个文件夹，材料肯定不会丢。",
+      "synonym_note": "先回想：seandainya 和 kalau 有什么不同？kalau 最通用，真实条件、假设都能用（Kalau hujan, aku nggak datang）；seandainya 偏“假设、和事实相反或不太可能”，常带遗憾（Seandainya aku tahu dari awal…）。在假设句里两者常可互换，只是 seandainya 语气更强。口语说法：kalau aja / coba tadi …（Coba tadi aku cek dulu!）。",
+      "is_oral_new": false
+    },
+    {
+      "word": "pemimpin",
+      "display": "pemimpin",
+      "audio_text": "pemimpin",
+      "cn": "领导；领袖；带头人",
+      "en": "leader",
+      "root": "pimpin",
+      "root_cn": "领导；带领",
+      "formation": "peN- + pimpin → pemimpin（peN- 遇 p 变 pem-，p 脱落），“带领的人”。同根：memimpin = meN- + pimpin（带领、主持：memimpin rapat）；pimpinan（领导层、上级，公文常用：izin dari pimpinan）；kepemimpinan = ke- + pemimpin + -an（领导力）。",
+      "example": "Waktu banjir parah tahun lalu, warga baru sadar Pak RW itu pemimpin yang bisa diandalkan.",
+      "example_cn": "去年发大水很严重的时候，居民们才发现社区长是个靠得住的带头人。",
+      "synonym_note": "先回想：pemimpin、pimpinan、atasan 怎么用？pemimpin 偏“领袖、带头的人”，常带评价（pemimpin yang baik、pemimpin negara）；pimpinan 多指机构里的领导层或上级，公文常见（atas persetujuan pimpinan），两者在“会议主持人”上都可以说（pemimpin / pimpinan rapat）；日常说自己的上司多用 atasan 或 bos。",
+      "is_oral_new": false
+    },
+    {
+      "word": "ukuran",
+      "display": "ukuran",
+      "audio_text": "ukuran",
+      "cn": "尺寸；尺码；大小",
+      "en": "size; measurement",
+      "root": "ukur",
+      "root_cn": "量；测量",
+      "formation": "ukur + -an → ukuran（量出来的结果、规格）。同根：mengukur = meN- + ukur（量：mengukur suhu、mengukur kardus）；diukur（被量）。常见搭配：ukuran baju / sepatu（衣服 / 鞋的尺码）、pas foto ukuran 3x4、Ukurannya berapa?（多大号？）。",
+      "example": "Sepatu ini enak dipakai, tapi ukurannya kegedean, jadi harus aku tukar.",
+      "example_cn": "这双鞋穿着舒服，可是尺码太大了，所以我得去换。（kegedean = terlalu besar）",
+      "synonym_note": "先回想：ukuran 和 besarnya 有什么不同？ukuran 是有具体规格的尺寸、尺码（ukuran 3x4、ukuran M）；besarnya 是笼统的“大小”（besarnya rumah itu）。做饭、吃药的“量”另说 takaran / dosis。口语说法：kegedean（太大，= terlalu besar）、kekecilan（太小）。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "angka",
+    "seandainya",
+    "pemimpin",
+    "ukuran"
+  ],
+  "review_vocab": [
+    "keluhan",
+    "ngeluh",
+    "titip",
+    "bergerak",
+    "kebanyakan"
+  ],
+  "sentences": [
+    {
+      "text": "Pak Lurah yang baru itu pemimpin yang mau mendengar keluhan warga, bukan cuma duduk di kantor.",
+      "cn": "新来的区长是个愿意听居民诉苦和意见的领导，不是只坐在办公室里。"
+    },
+    {
+      "text": "Udah, jangan ngeluh terus, apalagi ngegas ke Mbaknya. Antreannya udah mulai bergerak, tuh.",
+      "cn": "好啦，别老抱怨了，更别冲那位小姐发火。你看，队伍已经开始动了。（udah = sudah）"
+    },
+    {
+      "text": "Boleh saya titip berkas ini dulu, Mbak? Sore nanti saya ambil.",
+      "cn": "小姐，我可以先把这份材料放在您这儿吗？今天下午我来拿。"
+    },
+    {
+      "text": "Kebanyakan berkas dikembalikan bukan karena isinya salah, tapi karena fotokopinya kurang jelas.",
+      "cn": "大多数材料被退回，不是因为内容写错了，而是因为复印件不够清楚。"
+    },
+    {
+      "text": "Masalahnya, alamat di KTP saya masih alamat Medan, padahal saya sudah dua tahun tinggal di Depok.",
+      "cn": "问题是，我身份证上的地址还是棉兰的，可我已经在德波住了两年了。"
+    }
+  ],
+  "reading": {
+    "title": "Fotokopi Rangkap Dua · 复印件要一式两份",
+    "text": "Senin pagi yang mendung, Raka berangkat mengurus surat keterangan domisili. Dia baru dua bulan kos di rumah Bu Endah di Depok. Semalam Pak RT mengirim daftar syaratnya lewat WhatsApp: fotokopi KTP dan KK rangkap dua, pas foto ukuran 3x4, dan surat pengantar RT. Tempat fotokopi Mbak Tini terletak persis di depan kantor kelurahan. Raka datang jam tujuh, tapi sudah keduluan sepuluh orang. Antreannya hampir tidak bergerak karena mesinnya baru menyala. \"Kebanyakan yang antre di sini mau ke kelurahan juga, Mas,\" kata Mbak Tini. Raka sempat ngeluh soal waktu, lalu diam. Waktu gilirannya tiba, Mbak Tini menunjuk hasil fotokopi KTP-nya. \"Angka NIK-nya kurang jelas. Saya ulang, ya?\" Setelah itu Raka sadar KK aslinya tertinggal di kamar. \"Seandainya semalam saya cek dulu,\" katanya pelan. Dia menelepon Bu Endah. \"Tenang, KK-nya saya titip ke Pak RT. Beliau lewat situ jam sembilan,\" jawab Bu Endah. Raka lega. Lalu dia membuka amplop pas fotonya, dan wajahnya langsung pucat: semua fotonya ukuran 4x6.",
+    "cn": "一个阴沉沉的周一早上，拉卡出门去办居住证明。他在恩达阿姨家租房才两个月，住在德波。昨晚邻里组长通过 WhatsApp 发来了要准备的材料：身份证和户口本复印件各一式两份、3x4 尺寸的证件照，还有邻里组长开的介绍信。蒂妮姐的复印店就在区公所正对面。拉卡七点就到了，可前面已经有十个人抢先了。队伍几乎不动，因为复印机才刚开机。“在这儿排队的大多也是要去区公所的，小哥。”蒂妮姐说。拉卡抱怨了几句时间，然后就不说话了。轮到他的时候，蒂妮姐指着他的身份证复印件说：“身份证号的数字不太清楚，我再印一遍，好吗？”这之后拉卡才发现户口本原件落在房间里了。“要是昨晚我先检查一下就好了。”他小声说。他给恩达阿姨打电话。“别急，户口本我托给邻里组长带过去。他九点会路过那边。”恩达阿姨回答。拉卡松了口气。接着他打开装证件照的信封，脸一下子白了：照片全是 4x6 尺寸的。"
+  },
+  "quiz": [
+    {
+      "question": "Menurut cerita hari ini, kenapa Raka menelepon Bu Endah?",
+      "options": [
+        "Karena angka NIK di fotokopi KTP-nya kurang jelas.",
+        "Karena KK aslinya tertinggal di kamar kos.",
+        "Karena semua pas fotonya ternyata ukuran 4x6.",
+        "Karena antrean di tempat fotokopi hampir tidak bergerak."
+      ],
+      "answer_index": 1,
+      "answer": "Karena KK aslinya tertinggal di kamar kos.",
+      "explain": "拉卡发现户口本原件落在房间里，才给恩达阿姨打电话，所以 B 对。A 身份证号数字不清楚是真的，但蒂妮姐说重印一遍就解决了；C 照片尺寸不对是打完电话以后才发现的；D 队伍不动只让他抱怨了几句，并没有因此打电话。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "小姐，这份材料我可以先放在您这儿吗？",
+      "target": "titip",
+      "target_cn": "寄放；托付",
+      "options": [
+        "Boleh saya ambil berkas ini dulu, Mbak?",
+        "Boleh saya dititip berkas ini dulu, Mbak?",
+        "Boleh saya titip berkas ini dulu, Mbak?",
+        "Boleh saya titip berkas ini nanti, Mbak?"
+      ],
+      "answer_index": 2,
+      "answer": "Boleh saya titip berkas ini dulu, Mbak?",
+      "point": "titip（把东西寄放、托给别人）/ dititip（被寄放）/ ambil（取走）；dulu（先）/ nanti（待会儿）",
+      "explain": "“把材料先放在您这儿”是我主动托付，用 titip，“先”是 dulu，所以 C 对。A 的 ambil 是“取走”，意思反了；B 的 dititip 是被动，变成“我被寄放”，说不通；D 的 nanti 是“待会儿”，变成“待会儿再放”，和“先放”不同。正式一点也可以说 Boleh saya titipkan berkas ini dulu?，意思一样。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "身份证复印件要准备一式两份。",
+      "target": "rangkap",
+      "target_cn": "一式几份",
+      "options": [
+        "Fotokopi KTP-nya boleh rangkap dua.",
+        "Fotokopi KK-nya harus rangkap dua.",
+        "Fotokopi KTP-nya belum rangkap dua.",
+        "Fotokopi KTP-nya harus rangkap dua."
+      ],
+      "answer_index": 3,
+      "answer": "Fotokopi KTP-nya harus rangkap dua.",
+      "point": "harus（必须）/ boleh（可以）/ belum（还没）；KTP（身份证）/ KK（户口本）",
+      "explain": "“要准备”是规定，用 harus；“身份证”是 KTP，所以 D 对。A 的 boleh 是“可以”，变成可有可无；B 的 KK 是户口本，不是身份证；C 的 belum 是“还没”，变成“还没印够两份”。口语也常说 Fotokopi KTP-nya dua ya，意思一样。"
+    }
+  ],
+  "output": {
+    "task": "接本集故事：你是拉卡，在复印店排队时给邻里组长发一条 WhatsApp（4 句）：说你已经把身份证复印了一式两份，可户口本原件落在住处了；说恩达阿姨讲户口本会托他带过来；用本周句型 Bisa tolong …? 请他九点前送到蒂妮姐的复印店；最后道谢。按骨架填空，用上 fotokopi、rangkap、titip。",
+    "frame": "Selamat pagi, Pak RT. Saya sudah …… , tapi …… . Kata Bu Endah, …… . Bisa tolong …… ? Terima kasih banyak, Pak.",
+    "reference_answer": "Selamat pagi, Pak RT. Saya sudah fotokopi KTP rangkap dua, tapi KK asli saya ketinggalan di kos. Kata Bu Endah, KK-nya dititip ke Bapak. Bisa tolong dibawa ke tempat fotokopi Mbak Tini sebelum jam sembilan? Terima kasih banyak, Pak.",
+    "reference_cn": "组长早上好。我已经把身份证复印了一式两份，可户口本原件落在住处了。恩达阿姨说，户口本托您带过来了。能请您九点前把它带到蒂妮姐的复印店吗？非常感谢您。"
+  },
+  "review": [
+    "3秒主动提取：看中文说出 抱怨；投诉（名词）、抱怨（口语动词）、寄放；托付、移动、大多数；再说出 复印件、一式几份、数字、假如、领导、尺寸。卡住的词回看词卡再说一遍。",
+    "易混词：keluhan 是名词“抱怨、意见”，ngeluh 是口语动词“抱怨”（= mengeluh）：Jangan ngeluh terus / keluhan warga；angka 是数字本身，nomor 是编号：Angka NIK-nya kurang jelas；rangkap dua 是一式两份，dua lembar 是两张纸。各说一句。",
+    "重点复习词：用 titip 和 kebanyakan 各说一句，例如 Boleh saya titip berkas ini dulu?; Kebanyakan yang antre di sini mau ke kelurahan juga。再用 bergerak 说说排队的情况：Antreannya nggak bergerak dari tadi."
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "cn": "抱怨；投诉；意见（名词）",
+        "id": "keluhan"
+      },
+      {
+        "cn": "抱怨；发牢骚（口语动词）",
+        "id": "ngeluh"
+      },
+      {
+        "cn": "寄放；托付",
+        "id": "titip"
+      },
+      {
+        "cn": "移动；动起来",
+        "id": "bergerak"
+      },
+      {
+        "cn": "大多数；太多",
+        "id": "kebanyakan"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "keluhan",
+            "cn": "抱怨、意见（名词）"
+          },
+          {
+            "id": "ngeluh",
+            "cn": "抱怨（口语动词）"
+          }
+        ],
+        "note": "同一个词根 keluh：说“居民的意见、投诉”用名词 keluhan warga；说“某人在抱怨”用动词 ngeluh（书面 mengeluh）。"
+      },
+      {
+        "items": [
+          {
+            "id": "angka",
+            "cn": "数字"
+          },
+          {
+            "id": "nomor",
+            "cn": "编号、号码"
+          }
+        ],
+        "note": "angka 是数字本身或统计数字；nomor 是一串编号（nomor HP、nomor antrean）。号码里的数字看不清，说 angkanya kurang jelas。"
+      },
+      {
+        "items": [
+          {
+            "id": "rangkap dua",
+            "cn": "一式两份"
+          },
+          {
+            "id": "dua lembar",
+            "cn": "两张纸"
+          }
+        ],
+        "note": "rangkap 数的是“几套”，lembar 数的是“几张”；两页的户口本复印 rangkap dua 就是四张纸。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "fotokopi",
+      "rangkap",
+      "seandainya"
+    ],
+    "patterns": [
+      {
+        "pattern": "Boleh saya …?",
+        "cn": "我可以……吗？",
+        "function": "make-request",
+        "example": "Boleh saya titip berkas ini dulu, Mbak?",
+        "example_cn": "小姐，我可以先把这份材料放在您这儿吗？"
+      },
+      {
+        "pattern": "Seandainya …, … pasti …",
+        "cn": "要是……，……肯定……",
+        "example": "Seandainya kemarin saya tidak memindahkan map itu, berkasnya pasti tidak hilang.",
+        "example_cn": "要是昨天我没挪那个文件夹，材料肯定不会丢。"
+      }
+    ]
+  }
+}
