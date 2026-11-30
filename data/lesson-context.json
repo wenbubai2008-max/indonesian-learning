@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-11-30",
-    "session": "pm",
-    "time": "18:00",
-    "day": 101
+    "date": "2026-12-01",
+    "session": "am",
+    "time": "08:00",
+    "day": 102
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-11-30T09:40:52.966Z",
-    "lesson_watermark": "2026-11-30 08:00",
+    "runtime_generated_at": "2026-11-30T10:55:02.051Z",
+    "lesson_watermark": "2026-11-30 18:00",
     "index_updated": "2026-11-30",
-    "runtime_hash": "4487246dd0eeb64710b1e5cd383645d90d781a87a1b6459e9244337cdafc822b",
-    "index_hash": "09c09f7a9b981ad908eee070a1bb25b7871bf500b9a71445878739e1b28be9f5",
+    "runtime_hash": "ec96d172bf206fb2158421da0a744cb8d5a069e334b1265ee0ee1578928b4488",
+    "index_hash": "d7f9bfccb1c7746ab343e44e2766bc7453a882c29b2ffca3d2f000cb4476693a",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
   "schema": {
@@ -50,12 +50,12 @@
   "candidates": {
     "new_dont": [
       [
-        "legalisir",
-        "（复印件）盖章认证"
+        "pas foto",
+        "证件照"
       ],
       [
-        "materai",
-        "印花税票"
+        "kk",
+        "户口本（家庭卡）"
       ],
       [
         "persis",
@@ -64,10 +64,6 @@
       [
         "pengantar",
         "介绍"
-      ],
-      [
-        "ijazah",
-        "证书"
       ]
     ],
     "new_fuzzy": [],
@@ -1843,16 +1839,6 @@
         "对面；另一边"
       ],
       [
-        "kecuali",
-        3,
-        0,
-        "",
-        "2026-11-29T03:39:39.846Z",
-        "除了……以外（不包括）；除非",
-        "kecuali",
-        "除外"
-      ],
-      [
         "mager",
         3,
         0,
@@ -2253,24 +2239,34 @@
         "滑落；坍塌"
       ],
       [
-        "mengenal",
+        "keriting",
         2,
         0,
         "",
-        "2026-11-15T03:30:34.748Z",
-        "认识",
-        "kenal",
-        "认识；熟悉"
+        "2026-11-29T03:45:21.409Z",
+        "卷曲的（头发很卷）",
+        "",
+        ""
       ],
       [
-        "kenalan",
-        3,
+        "ramping",
+        2,
         0,
         "",
-        "2026-11-14T08:26:44.370Z",
-        "认识；熟人",
-        "kenal",
-        "认识；熟悉"
+        "2026-11-29T03:44:57.418Z",
+        "苗条的；（物体）纤细、修长的",
+        "",
+        ""
+      ],
+      [
+        "uban",
+        2,
+        0,
+        "",
+        "2026-11-29T03:45:02.594Z",
+        "白头发",
+        "",
+        ""
       ],
       [
         "resi",
@@ -2413,34 +2409,24 @@
         "成双；重叠"
       ],
       [
-        "seandainya",
-        2,
-        1,
-        "2026-10-15T08:11:38.548Z",
-        "2026-11-29T03:41:39.508Z",
-        "假如；要是",
-        "andai",
-        "假如；假设"
-      ],
-      [
-        "pemimpin",
+        "legalisir",
         2,
         0,
         "",
-        "2026-11-15T03:35:44.667Z",
-        "领导",
-        "pimpin",
-        "领导；带领"
+        "",
+        "（在复印件上）盖章认证：由原发证单位盖章、负责人签字，证明复印件和原件一致",
+        "legalisir",
+        "认证；使合法有效"
       ],
       [
-        "ukuran",
-        3,
+        "materai",
+        2,
         0,
         "",
-        "2026-11-18T07:07:52.551Z",
-        "尺寸，测量",
-        "ukur",
-        "测量"
+        "",
+        "印花税票（贴在声明书、合同、委托书上，签名压在上面，文件才有法律效力）",
+        "materai",
+        "印花税票"
       ]
     ],
     "focus": [
@@ -2720,36 +2706,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-11-23",
-      "session": "am",
-      "review_core": [
-        "kesepakatan",
-        "sambil",
-        "nyaris",
-        "nyempetin",
-        "upaya"
-      ],
-      "new_words": [
-        "resi",
-        "ongkir"
-      ]
-    },
-    {
-      "date": "2026-11-23",
-      "session": "pm",
-      "review_core": [
-        "perjalanan",
-        "berjalan-jalan",
-        "penanganan",
-        "menimpa"
-      ],
-      "new_words": [
-        "ekspedisi",
-        "lacak",
-        "pecah"
-      ]
-    },
-    {
       "date": "2026-11-24",
       "session": "am",
       "review_core": [
@@ -2927,73 +2883,38 @@
         "fotokopi",
         "rangkap"
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "session": "pm",
+      "review_core": [
+        "kenalan",
+        "mengenal",
+        "peserta",
+        "mengabaikan"
+      ],
+      "new_words": [
+        "legalisir",
+        "materai",
+        "ijazah"
+      ]
     }
   ],
   "previous_pm": {
-    "date": "2026-11-29",
-    "new_words": [],
-    "review_core": [
-      "ketinggalan",
-      "meninggal",
-      "meninggalkan",
-      "lamaran kerja",
-      "penyayang"
-    ]
-  },
-  "same_day_am": {
     "date": "2026-11-30",
-    "vocab": [
-      [
-        "fotokopi",
-        "复印件；复印",
-        "photocopy; to photocopy",
-        "fotokopi",
-        "复印（外来词）"
-      ],
-      [
-        "rangkap",
-        "（文件、复印件）份；一式几份；双重的",
-        "(in) copies — in duplicate/triplicate; double",
-        "rangkap",
-        "成双；重叠"
-      ],
-      [
-        "angka",
-        "数字",
-        "number, digit, figure",
-        "angka",
-        "数字"
-      ],
-      [
-        "seandainya",
-        "假如；要是（多用于假设或后悔）",
-        "if (hypothetical); supposing",
-        "andai",
-        "假如；设想"
-      ],
-      [
-        "pemimpin",
-        "领导；领袖；带头人",
-        "leader",
-        "pimpin",
-        "领导；带领"
-      ],
-      [
-        "ukuran",
-        "尺寸；尺码；大小",
-        "size; measurement",
-        "ukur",
-        "量；测量"
-      ]
+    "new_words": [
+      "legalisir",
+      "materai",
+      "ijazah"
     ],
-    "review_vocab": [
-      "keluhan",
-      "ngeluh",
-      "titip",
-      "bergerak",
-      "kebanyakan"
+    "review_core": [
+      "kenalan",
+      "mengenal",
+      "peserta",
+      "mengabaikan"
     ]
   },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"

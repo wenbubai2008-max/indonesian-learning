@@ -11671,27 +11671,29 @@ window.DAILY_VOCAB_DB = [
     "en": "know; be acquainted with",
     "root": "kenal",
     "root_cn": "认识；熟悉",
-    "example": "Saya sudah lama mengenal dia, tapi baru kemarin tahu dia mau resign.",
-    "example_cn": "我认识他很久了，可直到昨天才知道他要辞职。",
+    "example": "Kampusnya luas banget, dan aku belum mengenal gedung-gedungnya.",
+    "example_cn": "校园特别大，那些楼我还不熟悉。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-17 08:00",
-    "last_seen": "2026-10-17 18:00",
+    "last_seen": "2026-11-30 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-09-17",
-      "2026-10-17"
+      "2026-10-17",
+      "2026-11-30"
     ],
     "lesson_occurrences": [
       "2026-09-17 08:00",
-      "2026-10-17 18:00"
+      "2026-10-17 18:00",
+      "2026-11-30 18:00"
     ]
   },
   {
@@ -12103,28 +12105,30 @@ window.DAILY_VOCAB_DB = [
     "en": "get acquainted / acquaintance",
     "root": "kenal",
     "root_cn": "认识；熟悉",
-    "example": "Di acara itu saya dapat banyak kenalan baru, salah satunya calon klien kantor kami.",
-    "example_cn": "在那次活动上我认识了很多新的人，其中一位是我们公司的潜在客户。",
+    "example": "Lewat kenalan di kampus, dia dapat info soal daya tampung jurusan itu.",
+    "example_cn": "通过学校里的熟人，他打听到了那个专业能招多少人。（daya tampung = 容纳量、招生名额）",
     "categories": [
       "每日学习",
       "08:00",
       "口语",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-18 08:00",
-    "last_seen": "2026-10-17 18:00",
+    "last_seen": "2026-11-30 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-09-18",
-      "2026-10-17"
+      "2026-10-17",
+      "2026-11-30"
     ],
     "lesson_occurrences": [
       "2026-09-18 08:00",
-      "2026-10-17 18:00"
+      "2026-10-17 18:00",
+      "2026-11-30 18:00"
     ]
   },
   {
@@ -21900,23 +21904,25 @@ window.DAILY_VOCAB_DB = [
     "en": "except; unless",
     "root": "kecuali",
     "root_cn": "除外",
-    "example": "Toko ini buka setiap hari kecuali hari Minggu.",
-    "example_cn": "这家店每天营业，周日除外。",
+    "example": "Semua anjuran dokter sudah dia ikuti, kecuali satu: kurangi kopi.",
+    "example_cn": "医生的建议他都照做了，只有一条没做到：少喝咖啡。",
     "categories": [
       "每日学习",
       "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-13 18:00",
-    "last_seen": "2026-10-13 18:00",
+    "last_seen": "2026-11-30 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
-      "2026-10-13"
+      "2026-10-13",
+      "2026-11-30"
     ],
     "lesson_occurrences": [
-      "2026-10-13 18:00"
+      "2026-10-13 18:00",
+      "2026-11-30 18:00"
     ]
   },
   {
@@ -22281,16 +22287,16 @@ window.DAILY_VOCAB_DB = [
     "en": "to ignore; to neglect",
     "root": "abai",
     "root_cn": "疏忽；不在意",
-    "example": "Admin baru itu ditegur karena mengabaikan perintah untuk cek alamat sebelum paket dikirim.",
-    "example_cn": "那个新客服被批评了，因为他没理会“发货前先核对地址”的指示。",
+    "example": "Dia sering mengabaikan tanda-tanda dari tubuhnya sampai akhirnya pingsan di kantor.",
+    "example_cn": "他常常不理会身体发出的信号，最后在办公室晕倒了。",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 5,
+    "times_seen": 6,
     "first_seen": "2026-10-14 18:00",
-    "last_seen": "2026-11-19 08:00",
+    "last_seen": "2026-11-30 18:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -22300,14 +22306,16 @@ window.DAILY_VOCAB_DB = [
       "2026-10-17",
       "2026-11-06",
       "2026-11-17",
-      "2026-11-19"
+      "2026-11-19",
+      "2026-11-30"
     ],
     "lesson_occurrences": [
       "2026-10-14 18:00",
       "2026-10-17 18:00",
       "2026-11-06 18:00",
       "2026-11-17 08:00",
-      "2026-11-19 08:00"
+      "2026-11-19 08:00",
+      "2026-11-30 18:00"
     ]
   },
   {
@@ -29917,16 +29925,16 @@ window.DAILY_VOCAB_DB = [
     "en": "participant",
     "root": "serta",
     "root_cn": "共同；参与",
-    "example": "Panitia mendorong semua peserta untuk membawa botol minum sendiri.",
-    "example_cn": "主办方鼓励所有参加者自带水瓶。",
+    "example": "Semua peserta pelatihan tanggap darurat dapat sertifikat setelah ujian praktik.",
+    "example_cn": "所有参加应急救援培训的人，实操考试后都能拿到证书。",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 4,
+    "times_seen": 5,
     "first_seen": "2026-11-05 18:00",
-    "last_seen": "2026-11-18 18:00",
+    "last_seen": "2026-11-30 18:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -29934,13 +29942,15 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-11-05",
       "2026-11-06",
-      "2026-11-18"
+      "2026-11-18",
+      "2026-11-30"
     ],
     "lesson_occurrences": [
       "2026-11-05 18:00",
       "2026-11-06 08:00",
       "2026-11-18 08:00",
-      "2026-11-18 18:00"
+      "2026-11-18 18:00",
+      "2026-11-30 18:00"
     ]
   },
   {
@@ -34626,6 +34636,81 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-11-30 08:00"
+    ]
+  },
+  {
+    "word": "legalisir",
+    "cn": "（在复印件上）盖章认证：由原发证单位盖章、负责人签字，证明复印件和原件一致",
+    "en": "to certify a copy as a true copy (stamp and signature)",
+    "root": "legalisir",
+    "root_cn": "认证；使合法有效",
+    "example": "Menurut syarat yang tercantum di pengumuman, fotokopi ijazahnya harus dilegalisir kampus.",
+    "example_cn": "按公告上写明的条件，毕业证复印件要由学校盖章认证。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-11-30 18:00",
+    "last_seen": "2026-11-30 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-11-30"
+    ],
+    "lesson_occurrences": [
+      "2026-11-30 18:00"
+    ]
+  },
+  {
+    "word": "materai",
+    "cn": "印花税票（贴在声明书、合同、委托书上，签名压在上面，文件才有法律效力）",
+    "en": "duty stamp; revenue stamp",
+    "root": "materai",
+    "root_cn": "印花税票",
+    "example": "Surat pernyataannya harus ditandatangani di atas materai 10.000.",
+    "example_cn": "声明书要在一万盾的印花税票上签名。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-11-30 18:00",
+    "last_seen": "2026-11-30 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-11-30"
+    ],
+    "lesson_occurrences": [
+      "2026-11-30 18:00"
+    ]
+  },
+  {
+    "word": "ijazah",
+    "cn": "毕业证书；学历证书",
+    "en": "diploma; graduation certificate",
+    "root": "ijazah",
+    "root_cn": "毕业证书",
+    "example": "Simpan ijazah aslimu baik-baik. Kalau hilang, ngurus gantinya repotnya luar biasa.",
+    "example_cn": "毕业证原件要好好收着。要是丢了，补办起来麻烦得不得了。（ngurus = mengurus）",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-11-30 18:00",
+    "last_seen": "2026-11-30 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-11-30"
+    ],
+    "lesson_occurrences": [
+      "2026-11-30 18:00"
     ]
   }
 ];
