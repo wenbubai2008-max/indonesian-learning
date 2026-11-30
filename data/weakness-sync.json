@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T14:56:08.238Z",
+  "updated_at": "2026-11-30T02:25:58.524Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -7566,8 +7566,11 @@
     "terletak": {
       "word": "terletak",
       "status": "active",
-      "updated_at": "2026-11-23T04:51:12.921Z",
+      "updated_at": "2026-11-30T02:10:42.034Z",
       "display": "terletak",
+      "cn": "位于；坐落在",
+      "root": "letak",
+      "root_cn": "位置",
       "last_review": "2026-11-23T04:51:12.854Z",
       "reasons": [
         "memory_dont"
@@ -13709,8 +13712,9 @@
     "wajah": {
       "word": "wajah",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:00:55.791Z",
+      "updated_at": "2026-11-30T02:14:58.423Z",
       "display": "wajah",
+      "cn": "脸",
       "last_review": "2026-09-12T14:13:56.333Z",
       "last_mastered": "2026-09-12T14:13:56.333Z",
       "reasons": [],
@@ -15167,11 +15171,15 @@
     "persis": {
       "word": "persis",
       "status": "active",
-      "updated_at": "2026-10-24T02:09:56.497Z",
+      "updated_at": "2026-11-30T02:11:03.592Z",
       "display": "persis",
       "cn": "确切地",
+      "source": "每日学习阅读",
+      "source_date": "2026-11-30",
+      "session": "08:00",
       "reasons": [
-        "memory_dont"
+        "memory_dont",
+        "manual_unknown"
       ],
       "wrong_count": 0,
       "right_streak": 0
@@ -26454,13 +26462,13 @@
     "penyayang": {
       "word": "penyayang",
       "status": "active",
-      "updated_at": "2026-11-29T01:37:50.320Z",
+      "updated_at": "2026-11-30T02:25:35.178Z",
       "display": "penyayang",
       "cn": "有爱心的；慈爱的（人）",
       "root": "sayang",
       "root_cn": "爱；疼爱",
       "last_wrong": "2026-11-29T01:37:50.254Z",
-      "last_review": "2026-11-29T01:37:50.254Z",
+      "last_review": "2026-11-30T02:25:35.105Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -26469,7 +26477,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "tekstur": {
       "word": "tekstur",
@@ -28069,13 +28077,13 @@
     "peregangan": {
       "word": "peregangan",
       "status": "active",
-      "updated_at": "2026-11-29T01:38:56.614Z",
+      "updated_at": "2026-11-30T02:25:48.192Z",
       "display": "peregangan",
       "cn": "拉伸；伸展运动",
       "root": "regang",
       "root_cn": "绷紧；伸展",
-      "last_wrong": "2026-11-29T01:38:56.548Z",
-      "last_review": "2026-11-29T01:38:56.548Z",
+      "last_wrong": "2026-11-30T02:25:48.115Z",
+      "last_review": "2026-11-30T02:25:48.115Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -28083,7 +28091,7 @@
         "memory_dont",
         "quick_wrong"
       ],
-      "wrong_count": 1,
+      "wrong_count": 2,
       "right_streak": 0
     },
     "gerakan statis": {
@@ -29577,17 +29585,19 @@
     "keterangan": {
       "word": "keterangan",
       "status": "active",
-      "updated_at": "2026-11-18T14:18:33.642Z",
+      "updated_at": "2026-11-30T02:09:03.026Z",
       "display": "keterangan",
       "cn": "说明；信息；注释",
       "root": "terang",
       "root_cn": "明亮；清楚",
       "last_review": "2026-11-18T14:18:33.589Z",
-      "source": "BIPA secondary selection",
-      "source_date": "2026-09-17",
+      "source": "每日学习阅读",
+      "source_date": "2026-11-30",
+      "session": "08:00",
       "reasons": [
         "bipa_secondary_fuzzy",
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "manual_unknown"
       ],
       "wrong_count": 0,
       "right_streak": 3
@@ -33083,17 +33093,32 @@
     "titip": {
       "word": "titip",
       "status": "active",
-      "updated_at": "2026-11-29T01:34:16.723Z",
+      "updated_at": "2026-11-30T02:25:30.920Z",
       "display": "titip",
       "cn": "寄放；托（人）代收、代办",
       "root": "titip",
       "root_cn": "寄放；托付",
       "last_wrong": "2026-11-29T01:34:16.653Z",
-      "last_review": "2026-11-29T01:34:16.653Z",
+      "last_review": "2026-11-30T02:25:30.840Z",
       "reasons": [
         "quick_wrong"
       ],
       "wrong_count": 1,
+      "right_streak": 1
+    },
+    "pengantar": {
+      "word": "pengantar",
+      "status": "active",
+      "updated_at": "2026-11-30T02:10:32.178Z",
+      "display": "pengantar",
+      "cn": "介绍",
+      "source": "每日学习阅读",
+      "source_date": "2026-11-30",
+      "session": "08:00",
+      "reasons": [
+        "manual_unknown"
+      ],
+      "wrong_count": 0,
       "right_streak": 0
     }
   }
