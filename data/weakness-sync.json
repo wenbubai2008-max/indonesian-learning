@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-30T08:34:52.085Z",
+  "updated_at": "2026-11-30T13:59:40.084Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-11-22T12:46:12.725Z",
+      "updated_at": "2026-11-30T13:25:08.132Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -1511,8 +1511,9 @@
     "selasa": {
       "word": "selasa",
       "status": "active",
-      "updated_at": "2026-11-06T13:23:21.962Z",
+      "updated_at": "2026-11-30T13:40:46.527Z",
       "display": "selasa",
+      "cn": "星期二",
       "last_review": "2026-11-06T13:23:21.899Z",
       "reasons": [
         "memory_fuzzy"
@@ -2550,14 +2551,20 @@
     "kecuali": {
       "word": "kecuali",
       "status": "active",
-      "updated_at": "2026-11-29T03:39:39.912Z",
+      "updated_at": "2026-11-30T13:36:35.488Z",
       "display": "kecuali",
-      "last_review": "2026-11-29T03:39:39.846Z",
+      "cn": "除了……以外（不包括在内）；除非（kecuali kalau）",
+      "last_wrong": "2026-11-30T13:36:35.388Z",
+      "last_review": "2026-11-30T13:36:35.388Z",
+      "source": "课程回想",
+      "source_date": "2026-11-30",
+      "session": "18:00",
       "reasons": [
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "lesson_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 4
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "meninggalkan": {
       "word": "meninggalkan",
@@ -8161,8 +8168,9 @@
     "situs": {
       "word": "situs",
       "status": "active",
-      "updated_at": "2026-10-14T07:00:48.576Z",
+      "updated_at": "2026-11-30T13:39:22.417Z",
       "display": "situs",
+      "cn": "地点",
       "reasons": [
         "memory_fuzzy"
       ],
@@ -10024,8 +10032,9 @@
     "bagian": {
       "word": "bagian",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:00:50.418Z",
+      "updated_at": "2026-11-30T13:40:00.817Z",
       "display": "bagian",
+      "cn": "部分，部门",
       "last_review": "2026-09-12T14:13:50.965Z",
       "last_mastered": "2026-09-12T14:13:50.965Z",
       "reasons": [],
@@ -11600,8 +11609,9 @@
     "sepi": {
       "word": "sepi",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:00:52.544Z",
+      "updated_at": "2026-11-30T13:40:56.286Z",
       "display": "sepi",
+      "cn": "安静的 / 寂寞的",
       "last_review": "2026-09-12T14:13:53.043Z",
       "last_mastered": "2026-09-12T14:13:53.043Z",
       "reasons": [],
@@ -14034,8 +14044,9 @@
     "mahasiswa": {
       "word": "mahasiswa",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:00:56.292Z",
+      "updated_at": "2026-11-30T13:41:44.623Z",
       "display": "mahasiswa",
+      "cn": "大学生",
       "last_review": "2026-09-12T14:13:56.842Z",
       "last_mastered": "2026-09-12T14:13:56.842Z",
       "reasons": [],
@@ -24527,8 +24538,10 @@
     "tunggu": {
       "word": "tunggu",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:01:17.073Z",
+      "updated_at": "2026-11-30T13:41:24.478Z",
       "display": "tunggu",
+      "cn": "等",
+      "root": "tunggu",
       "last_review": "2026-09-12T17:10:27.507Z",
       "last_mastered": "2026-09-12T17:10:27.507Z",
       "reasons": [],
@@ -26468,9 +26481,9 @@
       "status": "active",
       "updated_at": "2026-11-30T06:38:16.840Z",
       "display": "penyayang",
-      "cn": "有爱心的；慈爱的；很会疼人的（人）",
+      "cn": "有爱心的；慈爱的（人）",
       "root": "sayang",
-      "root_cn": "爱；疼爱；可惜",
+      "root_cn": "爱；疼爱",
       "last_wrong": "2026-11-30T06:38:16.749Z",
       "last_review": "2026-11-30T06:38:16.749Z",
       "source": "课程小测",
@@ -26483,7 +26496,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 0
+      "right_streak": 1
     },
     "tekstur": {
       "word": "tekstur",
@@ -30519,7 +30532,7 @@
       "status": "active",
       "updated_at": "2026-11-30T06:20:27.063Z",
       "display": "tuntas",
-      "cn": "彻底完成；彻底解决（不留尾巴）",
+      "cn": "彻底完成；解决完",
       "root": "tuntas",
       "root_cn": "彻底完成",
       "last_wrong": "2026-11-30T06:20:26.919Z",
@@ -30534,7 +30547,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 0
+      "right_streak": 1
     },
     "khas": {
       "word": "khas",
@@ -33134,11 +33147,46 @@
     "ijazah": {
       "word": "ijazah",
       "status": "active",
-      "updated_at": "2026-11-30T06:24:07.766Z",
+      "updated_at": "2026-11-30T13:59:29.421Z",
       "display": "ijazah",
-      "cn": "证书",
+      "cn": "毕业证书；学历证书",
+      "root": "ijazah",
+      "root_cn": "毕业证书",
+      "last_wrong": "2026-11-30T13:59:29.329Z",
+      "last_review": "2026-11-30T13:59:29.329Z",
+      "source": "课程小测",
+      "source_date": "2026-11-30",
+      "session": "18:00",
+      "reasons": [
+        "manual_unknown",
+        "lesson_wrong"
+      ],
+      "wrong_count": 1,
+      "right_streak": 0
+    },
+    "buram": {
+      "word": "buram",
+      "status": "active",
+      "updated_at": "2026-11-30T13:42:08.645Z",
+      "display": "buram",
+      "cn": "不透明",
       "source": "每日学习阅读",
-      "source_date": "2026-11-29",
+      "source_date": "2026-11-30",
+      "session": "19:00",
+      "reasons": [
+        "manual_unknown"
+      ],
+      "wrong_count": 0,
+      "right_streak": 0
+    },
+    "dinas": {
+      "word": "dinas",
+      "status": "active",
+      "updated_at": "2026-11-30T13:50:38.274Z",
+      "display": "dinas",
+      "cn": "服务",
+      "source": "每日学习对话",
+      "source_date": "2026-11-30",
       "session": "19:00",
       "reasons": [
         "manual_unknown"
