@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-30T13:59:40.084Z",
+  "updated_at": "2026-11-30T14:05:23.713Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -1820,19 +1820,19 @@
     "mengenai": {
       "word": "mengenai",
       "status": "active",
-      "updated_at": "2026-11-28T12:41:58.315Z",
+      "updated_at": "2026-11-30T14:03:45.841Z",
       "display": "mengenai",
       "cn": "关于；有关",
       "root": "kena",
       "root_cn": "碰到；涉及",
       "last_wrong": "2026-11-23T04:23:37.898Z",
-      "last_review": "2026-11-28T12:41:58.247Z",
+      "last_review": "2026-11-30T14:03:45.768Z",
       "reasons": [
         "memory_dont",
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 1
+      "right_streak": 2
     },
     "macam": {
       "word": "macam",
@@ -5172,13 +5172,13 @@
     "menuduh": {
       "word": "menuduh",
       "status": "active",
-      "updated_at": "2026-11-28T12:42:25.062Z",
+      "updated_at": "2026-11-30T14:03:55.800Z",
       "display": "menuduh",
       "cn": "指控；指责",
       "root": "tuduh",
       "root_cn": "指控；指责",
       "last_wrong": "2026-11-23T12:49:48.574Z",
-      "last_review": "2026-11-28T12:42:24.994Z",
+      "last_review": "2026-11-30T14:03:55.727Z",
       "source": "课程回想",
       "source_date": "2026-11-23",
       "session": "18:00",
@@ -5188,7 +5188,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 1
+      "right_streak": 2
     },
     "menyalakan": {
       "word": "menyalakan",
@@ -5581,19 +5581,19 @@
     "ribut": {
       "word": "ribut",
       "status": "active",
-      "updated_at": "2026-11-28T12:42:32.100Z",
+      "updated_at": "2026-11-30T14:04:06.500Z",
       "display": "ribut",
       "cn": "吵闹；争吵",
       "root": "ribut",
       "root_cn": "吵闹；争吵",
       "last_wrong": "2026-11-23T04:43:18.052Z",
-      "last_review": "2026-11-28T12:42:32.031Z",
+      "last_review": "2026-11-30T14:04:06.428Z",
       "reasons": [
         "memory_dont",
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 1
+      "right_streak": 2
     },
     "santuy": {
       "word": "santuy",
@@ -5890,19 +5890,19 @@
     "terpeleset": {
       "word": "terpeleset",
       "status": "active",
-      "updated_at": "2026-11-28T12:42:57.028Z",
+      "updated_at": "2026-11-30T14:04:14.258Z",
       "display": "terpeleset",
       "cn": "滑倒；脚下一滑",
       "root": "peleset",
       "root_cn": "滑；偏离",
       "last_wrong": "2026-11-23T04:51:19.988Z",
-      "last_review": "2026-11-28T12:42:56.958Z",
+      "last_review": "2026-11-30T14:04:14.186Z",
       "reasons": [
         "memory_dont",
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 1
+      "right_streak": 2
     },
     "terus-menerus": {
       "word": "terus-menerus",
@@ -6127,19 +6127,19 @@
     "mengalir": {
       "word": "mengalir",
       "status": "active",
-      "updated_at": "2026-11-28T12:41:49.089Z",
+      "updated_at": "2026-11-30T14:03:40.572Z",
       "display": "mengalir",
       "cn": "流动",
       "root": "alir",
       "root_cn": "流；流动",
       "last_wrong": "2026-11-23T04:22:55.593Z",
-      "last_review": "2026-11-28T12:41:49.019Z",
+      "last_review": "2026-11-30T14:03:40.499Z",
       "reasons": [
         "memory_dont",
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 1
+      "right_streak": 2
     },
     "mengangkat": {
       "word": "mengangkat",
@@ -6311,19 +6311,19 @@
     "menyentuh": {
       "word": "menyentuh",
       "status": "active",
-      "updated_at": "2026-11-28T12:42:28.586Z",
+      "updated_at": "2026-11-30T14:03:59.100Z",
       "display": "menyentuh",
       "cn": "触摸；触及",
       "root": "sentuh",
       "root_cn": "触摸",
       "last_wrong": "2026-11-23T04:34:26.712Z",
-      "last_review": "2026-11-28T12:42:28.519Z",
+      "last_review": "2026-11-30T14:03:59.028Z",
       "reasons": [
         "memory_dont",
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 1
+      "right_streak": 2
     },
     "mengumpulkan": {
       "word": "mengumpulkan",
@@ -8638,19 +8638,19 @@
     "keberadaan": {
       "word": "keberadaan",
       "status": "active",
-      "updated_at": "2026-11-28T12:43:07.957Z",
+      "updated_at": "2026-11-30T14:04:22.154Z",
       "display": "keberadaan",
       "cn": "存在；所在（的状态）",
       "root": "ada",
       "root_cn": "有；在",
       "last_wrong": "2026-11-23T04:52:28.325Z",
-      "last_review": "2026-11-28T12:43:07.892Z",
+      "last_review": "2026-11-30T14:04:22.082Z",
       "reasons": [
         "memory_dont",
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 1
+      "right_streak": 2
     },
     "karakter": {
       "word": "karakter",
@@ -15803,12 +15803,12 @@
     "pecah": {
       "word": "pecah",
       "status": "active",
-      "updated_at": "2026-11-28T12:43:47.343Z",
+      "updated_at": "2026-11-30T14:04:51.614Z",
       "display": "pecah",
       "cn": "碎；破裂；裂成几块",
       "root": "pecah",
       "root_cn": "破碎",
-      "last_review": "2026-11-28T12:43:47.277Z",
+      "last_review": "2026-11-30T14:04:51.545Z",
       "source": "每日学习高频句子",
       "source_date": "2026-11-23",
       "session": "08:00",
@@ -15817,7 +15817,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 1
+      "right_streak": 2
     },
     "kekuasaan": {
       "word": "kekuasaan",
@@ -16079,15 +16079,15 @@
     "cabang": {
       "word": "cabang",
       "status": "active",
-      "updated_at": "2026-11-28T12:42:34.707Z",
+      "updated_at": "2026-11-30T14:04:38.618Z",
       "display": "cabang",
       "cn": "分支",
-      "last_review": "2026-11-28T12:42:34.640Z",
+      "last_review": "2026-11-30T14:04:38.543Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 1
+      "right_streak": 2
     },
     "kewajiban": {
       "word": "kewajiban",
@@ -30880,19 +30880,19 @@
     "meningkatkan": {
       "word": "meningkatkan",
       "status": "active",
-      "updated_at": "2026-11-28T12:42:05.683Z",
+      "updated_at": "2026-11-30T14:03:48.431Z",
       "display": "meningkatkan",
       "cn": "提高某事物",
       "root": "tingkat",
       "root_cn": "层；级别",
-      "last_wrong": "2026-11-23T04:33:43.846Z",
-      "last_review": "2026-11-28T12:42:05.614Z",
+      "last_wrong": "2026-11-30T14:03:48.357Z",
+      "last_review": "2026-11-30T14:03:48.357Z",
       "reasons": [
         "memory_fuzzy",
         "quick_wrong"
       ],
-      "wrong_count": 1,
-      "right_streak": 1
+      "wrong_count": 2,
+      "right_streak": 0
     },
     "peningkatan": {
       "word": "peningkatan",
@@ -33062,12 +33062,12 @@
     "belah": {
       "word": "belah",
       "status": "active",
-      "updated_at": "2026-11-28T12:43:57.866Z",
+      "updated_at": "2026-11-30T14:04:25.545Z",
       "display": "belah",
       "cn": "劈开，切成两半；（成对事物的）一边、一方",
       "root": "belah",
       "root_cn": "劈开；半边",
-      "last_review": "2026-11-28T12:43:57.800Z",
+      "last_review": "2026-11-30T14:04:25.473Z",
       "source": "每日学习高频句子",
       "source_date": "2026-11-23",
       "session": "08:00",
@@ -33075,18 +33075,18 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 1
+      "right_streak": 2
     },
     "lacak": {
       "word": "lacak",
       "status": "active",
-      "updated_at": "2026-11-29T03:51:56.064Z",
+      "updated_at": "2026-11-30T14:04:53.684Z",
       "display": "lacak",
       "cn": "追踪；查（包裹、运单的位置）",
       "root": "lacak",
       "root_cn": "踪迹；追踪",
       "last_wrong": "2026-11-23T12:49:09.886Z",
-      "last_review": "2026-11-28T12:44:01.356Z",
+      "last_review": "2026-11-30T14:04:53.612Z",
       "source": "课程小测",
       "source_date": "2026-11-23",
       "session": "18:00",
@@ -33095,7 +33095,7 @@
         "automation_fail"
       ],
       "wrong_count": 1,
-      "right_streak": 1
+      "right_streak": 2
     },
     "tertahan": {
       "word": "tertahan",
@@ -33147,13 +33147,13 @@
     "ijazah": {
       "word": "ijazah",
       "status": "active",
-      "updated_at": "2026-11-30T13:59:29.421Z",
+      "updated_at": "2026-11-30T14:05:13.398Z",
       "display": "ijazah",
       "cn": "毕业证书；学历证书",
       "root": "ijazah",
       "root_cn": "毕业证书",
       "last_wrong": "2026-11-30T13:59:29.329Z",
-      "last_review": "2026-11-30T13:59:29.329Z",
+      "last_review": "2026-11-30T14:05:13.328Z",
       "source": "课程小测",
       "source_date": "2026-11-30",
       "session": "18:00",
@@ -33162,7 +33162,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "buram": {
       "word": "buram",
