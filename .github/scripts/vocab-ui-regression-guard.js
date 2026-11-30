@@ -91,7 +91,7 @@ try{
   ok(listenUi.includes('state.queue=coach.round')&&listenUi.includes('查看今日剩余听词')&&listenUi.includes("VocabStudyCoach.markAnswer('listen'"),'listening uses stable per-mode batches and records first-hear quality');
   ok(profileUi.includes('可选加练')&&profileUi.includes('必做是早晚课')&&profileUi.includes('逐词能力档案')&&profileUi.includes('data-coach-start')&&profileUi.includes('网站快照＋本机训练'),'profile must distinguish remote mastery from local skill progress');
   ok(profileUi.includes('vpHomeNext')&&profileUi.includes('vpHomeNumbers')&&profileUi.includes('查看全部加练 →'),'homepage must show only next recommended word and compact metrics while keeping the complete detail page');
-  ok(automation.includes('openAutomationTrainingWord')&&automation.includes('autoSelfCheck'),'automation must directly train selected words and require expression self-confirmation');
+  ok(automation.includes('openAutomationTrainingWord')&&automation.includes('function buildSentence(item)')&&automation.includes('data-retry'),'automation must directly train selected words, grade stage-three sentence building and keep end-of-round retries practice-only');
 
   ok(studyCoach.includes('overdue')&&studyCoach.includes('category(a)')&&studyCoach.includes('statistics(mode'),'due backlog, unverified and low-frequency review must be globally visible');
   ok(studyCoach.includes('pendingSet')&&weakPage.includes('coach.requestVerification(word)')&&!weakPage.includes("wp.markMastered(word,'weakness_done')"),'weak-page known button only reserves delayed verification');
