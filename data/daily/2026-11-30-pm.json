@@ -1,0 +1,375 @@
+{
+  "date": "2026-11-30",
+  "session": "pm",
+  "time": "18:00",
+  "day": 101,
+  "title": "18:00 晚课｜Legalisir Ijazah, Dekannya Lagi Dinas · 去认证毕业证，院长却出差了",
+  "write_status": "lesson_complete",
+  "phase": {
+    "theme_id": "government",
+    "day_role": "core"
+  },
+  "new_words": [
+    "legalisir",
+    "materai",
+    "ijazah"
+  ],
+  "vocab": [
+    {
+      "word": "legalisir",
+      "display": "legalisir",
+      "audio_text": "legalisir",
+      "cn": "（在复印件上）盖章认证：由原发证单位盖章、负责人签字，证明复印件和原件一致",
+      "en": "to certify a copy as a true copy (stamp and signature)",
+      "root": "legalisir",
+      "root_cn": "认证；使合法有效",
+      "formation": "外来词，日常直接当动词用：legalisir ijazah（认证毕业证复印件）；被动 dilegalisir（被认证）；口语名词 legalisiran（盖过章的复印件）。正式名词是 legalisasi，书面动词 melegalisasi。常见搭配：legalisir ijazah / transkrip nilai（认证毕业证 / 成绩单复印件）、minta legalisir di kampus / sekolah（去学校申请认证）、fotokopi yang sudah dilegalisir（已认证的复印件）、cap dan tanda tangan legalisir（认证章和签字）。",
+      "example": "Menurut syarat yang tercantum di pengumuman, fotokopi ijazahnya harus dilegalisir kampus.",
+      "example_cn": "按公告上写明的条件，毕业证复印件要由学校盖章认证。",
+      "synonym_note": "legalisir、cap、fotokopi：fotokopi 只是普通复印件；cap / stempel 是“盖章”或“印章”本身；legalisir 是整套认证手续——发证单位核对原件后，在复印件上盖章并由负责人签字，所以一般要带原件去。普通复印件交上去常被退回，要求的是 fotokopi yang sudah dilegalisir。口语说法：日常就说 legalisir（Udah dilegalisir belum?）；规章、公文里写 legalisasi。",
+      "everyday": "日常几乎都说 legalisir / dilegalisir；规章、公文里写 legalisasi",
+      "usage_note": "今晚新学，本周“政府办事”主题词。办学历、成绩单复印件时最常用：Nadia 报名奖学金，毕业证复印件必须先拿回学院盖章认证。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "materai",
+      "display": "materai",
+      "audio_text": "materai",
+      "cn": "印花税票（贴在声明书、合同、委托书上，签名压在上面，文件才有法律效力）",
+      "en": "duty stamp; revenue stamp",
+      "root": "materai",
+      "root_cn": "印花税票",
+      "formation": "单纯名词，规范写法是 meterai，日常多写、多说 materai。派生：bermaterai（贴了印花的：surat pernyataan bermaterai 贴了印花的声明书）。常见搭配：materai 10.000（现在通用的一万盾面额）、tanda tangan di atas materai（在印花上签名）、tempel materai（贴印花）、beli materai di kantor pos（在邮局买印花）、e-materai（电子印花）。",
+      "example": "Surat pernyataannya harus ditandatangani di atas materai 10.000.",
+      "example_cn": "声明书要在一万盾的印花税票上签名。",
+      "synonym_note": "materai、prangko、cap：materai 和 prangko（邮票）都是在邮局能买到的小贴纸，但 prangko 是寄信用的，materai 是让声明书、合同、委托书生效用的；cap / stempel 是单位的公章，不能用 materai 代替。签名时一半压在 materai 上、一半落在纸上。口语说法：直接说 materai 或 materai sepuluh ribu。",
+      "everyday": "日常多写 materai；规范写法 meterai，法规、公告里常见",
+      "usage_note": "今晚新学，本周“政府办事”主题词。办手续时常听到 surat pernyataan bermaterai（贴印花的声明书）：Nadia 的奖学金声明书已经在印花上签好名了。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "ijazah",
+      "display": "ijazah",
+      "audio_text": "ijazah",
+      "cn": "毕业证书；学历证书",
+      "en": "diploma; graduation certificate",
+      "root": "ijazah",
+      "root_cn": "毕业证书",
+      "formation": "阿拉伯语借词，单纯名词，没有常用派生。常见搭配：ijazah SMA / S1（高中 / 本科毕业证）、ijazah asli（毕业证原件）、fotokopi ijazah（毕业证复印件）、legalisir ijazah（认证毕业证复印件）、ijazah ditahan（毕业证被扣着不发）。",
+      "example": "Simpan ijazah aslimu baik-baik. Kalau hilang, ngurus gantinya repotnya luar biasa.",
+      "example_cn": "毕业证原件要好好收着。要是丢了，补办起来麻烦得不得了。（ngurus = mengurus）",
+      "synonym_note": "ijazah、sertifikat、transkrip nilai、gelar：ijazah 是学校发的毕业证；sertifikat 是培训、课程、比赛的证书（sertifikat tanah 是“土地证”）；transkrip nilai 是成绩单；gelar 是学位称号（S.E.、S.Kom.）。办报名手续时常一起要：fotokopi ijazah dan transkrip nilai yang sudah dilegalisir。",
+      "usage_note": "今晚新学，这是你在阅读里标过的生词。和 legalisir 是一对常用搭配：legalisir ijazah。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "kenalan",
+      "display": "kenalan",
+      "audio_text": "kenalan",
+      "cn": "熟人；认识的人（交情不深）；口语里也当动词“认识一下”",
+      "en": "acquaintance; (colloq.) to get to know each other",
+      "root": "kenal",
+      "root_cn": "认识；熟悉",
+      "formation": "kenal + -an → kenalan（认识的人）；口语里还当动词：Yuk, kenalan dulu!（来，认识一下！）。同词根：mengenal（认识、熟悉）、berkenalan（结识，较正式）、memperkenalkan（介绍）、perkenalan（相识；自我介绍）。常见搭配：punya kenalan di …（在……有熟人）、kenalan lama / baru（老熟人 / 新认识的人）、lewat kenalan（托熟人）。",
+      "example": "Lewat kenalan di kampus, dia dapat info soal daya tampung jurusan itu.",
+      "example_cn": "通过学校里的熟人，他打听到了那个专业能招多少人。（daya tampung = 容纳量、招生名额）",
+      "synonym_note": "kenalan、teman、sahabat：teman 是朋友；sahabat 是很亲的挚友；kenalan 只是“认识的人”，交情不深。和 mengenal 同一个词根 kenal：kenalan 指人，mengenal 是“认识、熟悉”这个动作。口语说法：kenalan 本身就很口语；说“我只是认识他”常说 Aku cuma kenal aja。",
+      "usage_note": "此前学过的词，已经一个多月没复习，今晚和 mengenal 成组复习（同一词根 kenal）：Nadia 在学院教务处有个熟人 Bayu。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "mengenal",
+      "display": "mengenal",
+      "audio_text": "mengenal",
+      "cn": "认识；熟悉；了解（人、地方、事物）",
+      "en": "to know; to be acquainted with",
+      "root": "kenal",
+      "root_cn": "认识；熟悉",
+      "formation": "meN- + kenal → mengenal（k 开头，meN- 变 meng-，k 脱落）。被动 dikenal（被认识→出名：dikenal sebagai …）。同词根：kenalan（熟人）、mengenali（认出、辨认出）、memperkenalkan（介绍）。常见搭配：saling mengenal（互相认识）、sudah lama mengenal（认识很久了）、mengenal baik（很了解）、mengenal lingkungan（熟悉环境）。",
+      "example": "Kampusnya luas banget, dan aku belum mengenal gedung-gedungnya.",
+      "example_cn": "校园特别大，那些楼我还不熟悉。",
+      "synonym_note": "mengenal、mengenali、tahu：mengenal 是认识一个人、熟悉一个地方；mengenali 是“认出来”（Aku hampir nggak mengenali dia 我差点没认出他）；tahu 是知道某件事（Saya tahu alamatnya）。说 Saya tahu dia 只表示“知道有这个人”，不表示认识。口语说法：kenal（Kamu kenal dia?）；mengenal 偏书面或正式。",
+      "everyday": "聊天多说 kenal（Kamu kenal dia?）；mengenal 多用于叙述和较正式的场合",
+      "usage_note": "此前学过的词，已经一个多月没复习，和 kenalan 是同一词根：阅读里 Nadia 和 Bayu 从参加学校合唱团起就互相认识。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "peserta",
+      "display": "peserta",
+      "audio_text": "peserta",
+      "cn": "参加者；参与者（活动、考试、培训、项目的报名者或学员）",
+      "en": "participant",
+      "root": "serta",
+      "root_cn": "和；一起（ikut serta = 参加）",
+      "formation": "serta（和、一起）→ peserta（参加的人），和短语 ikut serta（参加）同一个来源。常见搭配：peserta ujian（考生）、peserta rapat（与会者）、calon peserta（报名者、候选参加者）、jumlah peserta（参加人数）、peserta BPJS（医保参保人）。",
+      "example": "Semua peserta pelatihan tanggap darurat dapat sertifikat setelah ujian praktik.",
+      "example_cn": "所有参加应急救援培训的人，实操考试后都能拿到证书。",
+      "synonym_note": "peserta、pendaftar、anggota、penonton：peserta 是参加活动、考试、项目的人；pendaftar 是“报名的人”，还没确定能参加；anggota 是组织、团体的成员；penonton 是只看不参加的观众。报名阶段常说 calon peserta（准参加者）。口语说法：聊天里说“参加的人”常说 yang ikut（Yang ikut berapa orang?）；peserta 用在通知、报名、活动场合。",
+      "usage_note": "此前学过、答错过的词，今晚重点复习。窗口阿姨说这星期来认证毕业证的，很多都是报名奖学金的人（calon peserta beasiswa）。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "mengabaikan",
+      "display": "mengabaikan",
+      "audio_text": "mengabaikan",
+      "cn": "忽视；不理会；无视（知道却不当回事）",
+      "en": "to ignore; to neglect",
+      "root": "abai",
+      "root_cn": "疏忽；不在意",
+      "formation": "meN- + abai + -kan → mengabaikan（元音开头，meN- 变 meng-）。被动 diabaikan（被忽视）；terabaikan（被冷落、没人管）。词根 abai 本身偏书面（abai terhadap keselamatan 不顾安全）。常见搭配：mengabaikan peringatan（无视警告）、mengabaikan aturan / syarat（不理会规定 / 条件）、mengabaikan kesehatan（不顾健康）、mengabaikan pesan（不理会消息）。",
+      "example": "Dia sering mengabaikan tanda-tanda dari tubuhnya sampai akhirnya pingsan di kantor.",
+      "example_cn": "他常常不理会身体发出的信号，最后在办公室晕倒了。",
+      "synonym_note": "mengabaikan、melupakan、cuek：melupakan 是“忘了”，不是故意的；mengabaikan 是知道却不理会、不当回事；cuek 是口语“不在乎、爱理不理”，多说人的态度。说“被冷落、被无视”可以说 diabaikan，也可以说口语 dicuekin。口语说法：nggak dipeduliin、dicuekin（Chat-ku dicuekin）；mengabaikan 用在叙述、通知和较正式的话里。",
+      "everyday": "聊天多说 nggak dipeduliin、dicuekin；mengabaikan 偏书面，叙述和正式场合常见",
+      "usage_note": "此前学过、答错过的词，今晚重点复习。阅读里那个学生不理会公告上的要求，复印件模糊，被打发回家。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "kecuali",
+      "display": "kecuali",
+      "audio_text": "kecuali",
+      "cn": "除了……以外（不包括在内）；除非（kecuali kalau）",
+      "en": "except; unless",
+      "root": "kecuali",
+      "root_cn": "除外",
+      "formation": "单纯词，作介词或连词。派生：pengecualian（例外）、dikecualikan（被排除在外）。常见搭配：semua … kecuali …（除了……都……）、setiap hari kecuali hari Minggu（除星期天外每天）、kecuali kalau …（除非……）、tanpa kecuali（无一例外）。",
+      "example": "Semua anjuran dokter sudah dia ikuti, kecuali satu: kurangi kopi.",
+      "example_cn": "医生的建议他都照做了，只有一条没做到：少喝咖啡。",
+      "synonym_note": "kecuali 和 selain：kecuali 是“排除”——除了它，其余都……（Semua sudah siap, kecuali ijazah 只有毕业证没准备好）；selain 是“加上”——除了它，还有……（Selain KTP, bawa juga KK 除了身份证，还要带家庭户口本）。“除非”说 kecuali kalau（Saya nggak bisa datang, kecuali kalau rapatnya batal）。口语里也一样说 kecuali。",
+      "usage_note": "此前学过的词，今晚换到办手续的场景里用：Nadia 报名材料都齐了，就差毕业证复印件的盖章认证。",
+      "source_group": "application",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "title": "Legalisir Sebelum Kamis · 星期四之前要认证好",
+    "text": "Nadia mendaftar beasiswa S2. Pendaftarannya ditutup Kamis pukul 12.00, dan dokumennya harus diunggah. Semua syaratnya sudah siap, kecuali fotokopi ijazah S1 yang harus dilegalisir kampus. Surat pernyataannya pun sudah dia tanda tangani di atas materai 10.000. Masalahnya, informasi di situs kampus membingungkan: satu halaman menulis sehari, halaman lain tiga hari kerja. Untungnya, dia punya kenalan di bagian akademik, Bayu. Mereka saling mengenal sejak ikut paduan suara kampus. \"Datang Selasa pagi saja, biasanya sepi,\" pesan Bayu. Selasa pukul delapan, Nadia sudah duduk di ruang tunggu yang sejuk. Di sana dia menyaksikan seorang mahasiswa disuruh pulang karena mengabaikan syarat di pengumuman: fotokopi ijazahnya buram. Nadia cepat-cepat memeriksa fotokopinya. Semuanya jelas, tapi dia belum tahu masalah apa yang menunggunya di loket.",
+    "cn": "Nadia 正在报名读硕士的奖学金。报名星期四中午十二点截止，材料要上传到网上。条件都准备好了，只差本科毕业证复印件——它必须拿回学校盖章认证。声明书她也已经在一万盾的印花税票上签好了名。问题是，学校网站上的信息让人糊涂：一页写认证一天办好，另一页却写三个工作日。好在她在教务处有个熟人，Bayu。他们从参加学校合唱团起就互相认识。Bayu 叮嘱她：“星期二上午来吧，一般人少。”星期二八点，Nadia 已经坐在凉爽的等候室里。她在那儿亲眼看到一个学生没理会公告上的要求，毕业证复印件印得模糊，被打发回家。Nadia 赶紧检查自己的复印件。全都很清楚，可她还不知道窗口那边有什么麻烦在等着她。"
+  },
+  "dialogue": {
+    "title": "学院教务处窗口：毕业证复印件要认证，院长却出差了",
+    "twist": 4,
+    "lines": [
+      {
+        "speaker": "Bu Sri",
+        "id": "Pagi, Mbak. Silakan, ada yang bisa dibantu?",
+        "cn": "早上好，请过来，有什么可以帮您？"
+      },
+      {
+        "speaker": "Nadia",
+        "id": "Pagi, Bu. Saya Nadia, alumni Fakultas Ekonomi. Syaratnya apa saja untuk legalisir ijazah, Bu?",
+        "cn": "早上好，阿姨。我是 Nadia，经济学院的毕业生。请问认证毕业证复印件需要哪些条件？"
+      },
+      {
+        "speaker": "Bu Sri",
+        "id": "Oh, Mbak Nadia kenalannya Mas Bayu, ya? Minggu ini banyak calon peserta beasiswa yang minta legalisir. Bawa ijazah asli sama fotokopinya, maksimal sepuluh lembar.",
+        "cn": "哦，你就是 Bayu 认识的那个 Nadia 吧？这星期好多报名奖学金的人来办认证。带上毕业证原件和复印件，最多十张。（sama = dengan）"
+      },
+      {
+        "speaker": "Nadia",
+        "id": "Ini aslinya, Bu, sama lima lembar fotokopi. Apakah saya perlu isi formulir juga?",
+        "cn": "这是原件，还有五张复印件。我需要填表吗？"
+      },
+      {
+        "speaker": "Bu Sri",
+        "id": "Iya, isi yang ini. Tapi maaf, Mbak, Pak Dekan lagi dinas ke Makassar sampai Kamis siang. Jadi legalisirnya paling cepat jadi Kamis sore.",
+        "cn": "要，填这张。不过不好意思，院长出差去望加锡了，星期四中午才回来。所以认证最快星期四下午才能办好。（lagi = sedang）"
+      },
+      {
+        "speaker": "Nadia",
+        "id": "Waduh, Kamis sore? Masalahnya, pendaftaran beasiswa saya ditutup Kamis jam dua belas siang. Scan-nya harus udah di-upload (diunggah) sebelum itu.",
+        "cn": "哎呀，星期四下午？问题是，我的奖学金报名星期四中午十二点就截止了，扫描件得在那之前上传。（udah = sudah）"
+      },
+      {
+        "speaker": "Bu Sri",
+        "id": "Wah, mepet, ya. Di website memang ditulis tiga hari kerja, tapi itu kalau Pak Dekan ada di kantor.",
+        "cn": "哇，时间好紧啊。网站上确实写的是三个工作日，可那是院长在办公室的情况。"
+      },
+      {
+        "speaker": "Nadia",
+        "id": "Infonya memang bikin bingung, Bu. Saya sudah siapkan semua syarat, tapi tinggal ini yang belum. Bisa tolong ditandatangani wakil dekan dulu?",
+        "cn": "网站的信息确实让人糊涂。我所有条件都准备好了，就剩这个还没办。能请副院长先签吗？（bikin bingung = membingungkan）"
+      },
+      {
+        "speaker": "Bu Sri",
+        "id": "Coba saya telepon Pak Wakil Dekan dulu, ya. … Bisa, Mbak. Beliau tanda tangan atas nama dekan, besok jam sepuluh sudah jadi.",
+        "cn": "我先给副院长打个电话试试。……可以。他代院长签字，明天十点就能办好。"
+      },
+      {
+        "speaker": "Nadia",
+        "id": "Alhamdulillah, makasih banyak, Bu! Boleh saya bayar sekarang sekalian?",
+        "cn": "太好了，非常感谢您！我可以现在顺便把钱交了吗？（makasih = terima kasih）"
+      },
+      {
+        "speaker": "Bu Sri",
+        "id": "Boleh. Dua ribu per lembar, lima lembar jadi sepuluh ribu. Besok bawa bukti bayarnya aja, ya.",
+        "cn": "可以。每张两千，五张一共一万盾。明天带上付款凭证就行。（aja = saja）"
+      },
+      {
+        "speaker": "Nadia",
+        "id": "Siap, Bu. Besok jam sepuluh saya ke sini lagi.",
+        "cn": "好的，阿姨。我明天十点再来。"
+      }
+    ],
+    "practice": {
+      "role": "Nadia",
+      "lines": [
+        {
+          "speaker": "Nadia",
+          "id": "Bu, mau legalisir ijazah. Syaratnya apa saja?",
+          "cn": "阿姨，我想认证毕业证复印件。需要什么条件？"
+        },
+        {
+          "speaker": "Bu Sri",
+          "id": "Pak Dekan lagi dinas, jadi baru selesai Kamis sore.",
+          "cn": "院长在出差，所以星期四下午才能办好。"
+        },
+        {
+          "speaker": "Nadia",
+          "id": "Masalahnya, pendaftarannya ditutup Kamis jam dua belas.",
+          "cn": "问题是，报名星期四十二点就截止了。"
+        },
+        {
+          "speaker": "Nadia",
+          "id": "Bisa tolong ditandatangani wakil dekan dulu, Bu?",
+          "cn": "能请副院长先签吗？"
+        },
+        {
+          "speaker": "Bu Sri",
+          "id": "Bisa, Mbak. Besok jam sepuluh sudah jadi.",
+          "cn": "可以。明天十点就办好。"
+        },
+        {
+          "speaker": "Nadia",
+          "id": "Makasih, Bu. Boleh saya bayar sekarang?",
+          "cn": "谢谢阿姨。我可以现在付钱吗？"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "转折应对：假如星期三十点 Nadia 来取件，Bu Sri 说副院长只签了两张，另外三张要等院长星期四回来再签。你是 Nadia：先说没关系，上传只需要一张已经认证好的；再问剩下的能不能星期五来取；最后用 Apakah saya perlu …? 问：如果星期五让熟人 Bayu 代取，需不需要写一份贴印花的委托书。尽量用上 legalisir、kenalan、materai。",
+      "frame": "Nggak apa-apa, Bu. Untuk upload, saya cuma butuh …… . Sisanya …… hari Jumat? Kalau yang ambil …… , apakah saya perlu …… ?",
+      "reference_answer": "Nggak apa-apa, Bu. Untuk upload, saya cuma butuh satu lembar yang sudah dilegalisir. Sisanya bisa saya ambil hari Jumat? Kalau yang ambil kenalan saya, Mas Bayu, apakah saya perlu buat surat kuasa bermaterai?",
+      "reference_cn": "没关系，阿姨。上传只需要一张已经认证好的。剩下的我星期五来取可以吗？如果来取的是我的熟人 Bayu，我需要写一份贴印花的委托书吗？"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Nadia 跟 Bayu 说起排队时看到的事：“Tadi ada mahasiswa disuruh pulang karena ____ syarat di pengumuman. Fotokopinya buram banget.” 哪项最合适？",
+        "options": [
+          "diabaikan",
+          "mengabaikan",
+          "terabaikan",
+          "abai"
+        ],
+        "answer_index": 1,
+        "answer": "mengabaikan",
+        "explain": "做事的人是那个学生，后面直接接宾语 syarat，要用主动的 mengabaikan（不理会）。diabaikan 是被动“被忽视”，要说成 syaratnya diabaikan；terabaikan 是“被冷落、没人管”，也不能直接带宾语；abai 是词根，偏书面，要说 abai terhadap syarat。口语里也可以说 nggak meduliin syarat。"
+      },
+      {
+        "type": "choice",
+        "prompt": "窗口阿姨检查完材料，对 Nadia 说：“Dokumen Mbak sudah lengkap semua, ____ surat pernyataannya. Itu belum ada materainya.” 哪项最合适？",
+        "options": [
+          "termasuk",
+          "apalagi",
+          "kecuali",
+          "bahkan"
+        ],
+        "answer_index": 2,
+        "answer": "kecuali",
+        "explain": "前半句说“都齐了”，后面要把声明书排除在外，所以用 kecuali（除了……以外）。termasuk 是“包括”，意思正好相反；apalagi 是“更何况”；bahkan 是“甚至”，都接不上“都齐了，只有……没有”的逻辑。"
+      },
+      {
+        "type": "choice",
+        "prompt": "区公所贴出的规定：“Penandatanganan surat kuasa harus ____ oleh dua orang saksi.” 哪项最合适？",
+        "options": [
+          "disaksikan",
+          "ditonton",
+          "dilihat",
+          "dikenal"
+        ],
+        "answer_index": 0,
+        "answer": "disaksikan",
+        "explain": "签字时有证人在场作证，固定说 disaksikan oleh saksi（由证人见证），saksi 和 menyaksikan 是同一词根。ditonton 用于看电影、比赛；dilihat 只是“被看见”，没有“见证”的意思，规定里不这么写；dikenal 是“被认识、出名”。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Fotokopi ijazahnya harus ____ dulu di kampus sebelum di-upload.（盖章认证）",
+        "answer": "dilegalisir",
+        "explain": "复印件“被认证”用被动 dilegalisir，主语是 fotokopi ijazahnya。口语里人们也说 dilegalisir、minta legalisir；正式名词是 legalisasi。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Surat pernyataan ini harus ditandatangani di atas ____ 10.000.（印花税票）",
+        "answer": "materai",
+        "explain": "在印花上签名固定说 tanda tangan di atas materai。规范写法是 meterai，写 meterai 也对。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列印尼语：报名奖学金的人必须带毕业证原件。",
+        "tokens": [
+          "Calon",
+          "peserta",
+          "beasiswa",
+          "harus",
+          "membawa",
+          "ijazah",
+          "asli"
+        ],
+        "answer": "Calon peserta beasiswa harus membawa ijazah asli",
+        "answer_cn": "报名奖学金的人必须带毕业证原件。",
+        "explain": "calon peserta（报名者、准参加者）作主语，beasiswa 修饰 peserta 放在后面；harus membawa（必须带）；ijazah asli 里形容词 asli 放在名词后。通知里常见这种句子。"
+      }
+    ]
+  },
+  "review": {
+    "title": "可选 · 30 秒复述",
+    "steps": [
+      "用 kecuali、legalisir、kenalan、mengabaikan 说说 Nadia 星期二在教务处遇到了什么麻烦、最后怎么解决的（30 秒）。"
+    ],
+    "retell_reference": "Semua syarat beasiswa Nadia sudah siap, kecuali fotokopi ijazah yang harus dilegalisir. Dia dan Bayu, kenalannya di bagian akademik, sudah lama saling mengenal, jadi Bayu memberi tahu kapan loket sepi. Waktu menunggu, dia melihat seorang mahasiswa disuruh pulang karena mengabaikan syarat di pengumuman. Masalahnya, Pak Dekan sedang dinas sampai Kamis, padahal pendaftaran ditutup Kamis siang. Untungnya, wakil dekan mau tanda tangan atas nama dekan, jadi legalisirnya selesai hari Rabu.",
+    "retell_reference_cn": "Nadia 的奖学金材料都准备好了，只差要认证的毕业证复印件。她和教务处的熟人 Bayu 认识很久了，所以 Bayu 告诉她窗口什么时候人少。等候时，她看到一个学生因为不理会公告上的要求被打发回去。问题是，院长出差到星期四，可报名星期四中午就截止。好在副院长愿意代院长签字，所以星期三就认证好了。"
+  },
+  "lesson_focus": {
+    "words": [
+      "mengabaikan",
+      "legalisir",
+      "materai"
+    ],
+    "patterns": [
+      {
+        "pattern": "Bisa tolong …?",
+        "cn": "能请您……吗？",
+        "function": "make-request",
+        "example": "Bisa tolong ditandatangani wakil dekan dulu?",
+        "example_cn": "能请副院长先签吗？"
+      },
+      {
+        "pattern": "Semua … sudah siap, kecuali …",
+        "cn": "……都准备好了，只差……",
+        "example": "Semua syaratnya sudah siap, kecuali fotokopi ijazah S1 yang harus dilegalisir kampus.",
+        "example_cn": "条件都准备好了，只差本科毕业证复印件——它必须拿回学校盖章认证。"
+      }
+    ]
+  }
+}
