@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-30T02:25:58.524Z",
+  "updated_at": "2026-11-30T03:50:15.565Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -1391,18 +1391,18 @@
     "sedangkan": {
       "word": "sedangkan",
       "status": "active",
-      "updated_at": "2026-10-31T03:31:09.987Z",
+      "updated_at": "2026-11-30T03:49:02.718Z",
       "display": "sedangkan",
       "cn": "然而（对比）",
       "root": "sedang",
       "root_cn": "正在；中等",
       "last_wrong": "2026-10-20T05:11:29.697Z",
-      "last_review": "2026-10-31T03:31:09.860Z",
+      "last_review": "2026-11-30T03:49:02.649Z",
       "reasons": [
         "memory_dont"
       ],
       "wrong_count": 3,
-      "right_streak": 3
+      "right_streak": 4
     },
     "tubuh": {
       "word": "tubuh",
@@ -2192,17 +2192,17 @@
     "keadaan": {
       "word": "keadaan",
       "status": "active",
-      "updated_at": "2026-11-04T02:48:08.195Z",
+      "updated_at": "2026-11-30T03:50:05.274Z",
       "display": "keadaan",
       "cn": "情况；状况；处境",
       "root": "ada",
       "root_cn": "有；在",
-      "last_review": "2026-10-31T03:32:02.926Z",
+      "last_review": "2026-11-30T03:50:05.207Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "menyatakan": {
       "word": "menyatakan",
@@ -2601,11 +2601,11 @@
     "mengetahui": {
       "word": "mengetahui",
       "status": "active",
-      "updated_at": "2026-10-31T03:31:42.278Z",
+      "updated_at": "2026-11-30T03:49:33.427Z",
       "display": "mengetahui",
       "cn": "知道；获悉；了解到",
       "last_wrong": "2026-10-22T01:58:42.053Z",
-      "last_review": "2026-10-31T03:31:42.230Z",
+      "last_review": "2026-11-30T03:49:33.358Z",
       "source": "课程自检",
       "source_date": "2026-10-21",
       "reasons": [
@@ -2613,7 +2613,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 2
+      "right_streak": 3
     },
     "ramai": {
       "word": "ramai",
@@ -3381,18 +3381,18 @@
     "rupanya": {
       "word": "rupanya",
       "status": "active",
-      "updated_at": "2026-11-29T03:41:23.599Z",
+      "updated_at": "2026-11-30T03:48:43.205Z",
       "display": "rupanya",
       "cn": "原来（才发现）；看来",
       "root": "rupa",
       "root_cn": "样子；外貌",
-      "last_wrong": "2026-11-29T03:41:23.534Z",
-      "last_review": "2026-11-29T03:41:23.534Z",
+      "last_wrong": "2026-11-30T03:48:43.133Z",
+      "last_review": "2026-11-30T03:48:43.133Z",
       "reasons": [
         "memory_dont",
         "quick_wrong"
       ],
-      "wrong_count": 2,
+      "wrong_count": 3,
       "right_streak": 0
     },
     "amat / sangat": {
@@ -3872,14 +3872,14 @@
     "diam-diam": {
       "word": "diam-diam",
       "status": "active",
-      "updated_at": "2026-10-31T03:31:56.311Z",
+      "updated_at": "2026-11-30T03:49:54.317Z",
       "display": "diam-diam",
-      "last_review": "2026-10-31T03:31:56.261Z",
+      "last_review": "2026-11-30T03:49:54.249Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "ekstrovert": {
       "word": "ekstrovert",
@@ -6380,13 +6380,13 @@
     "menempel": {
       "word": "menempel",
       "status": "active",
-      "updated_at": "2026-10-31T03:31:54.080Z",
+      "updated_at": "2026-11-30T03:49:50.478Z",
       "display": "menempel",
       "cn": "贴着；粘在；附着",
       "root": "tempel",
       "root_cn": "贴；粘",
       "last_wrong": "2026-10-22T01:54:53.010Z",
-      "last_review": "2026-10-31T03:31:54.034Z",
+      "last_review": "2026-11-30T03:49:50.409Z",
       "source": "课程小测",
       "source_date": "2026-10-21",
       "session": "18:00",
@@ -6395,7 +6395,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 2
+      "right_streak": 3
     },
     "sempit": {
       "word": "sempit",
@@ -15493,13 +15493,13 @@
     "pola": {
       "word": "pola",
       "status": "active",
-      "updated_at": "2026-10-31T03:31:02.914Z",
+      "updated_at": "2026-11-30T03:48:55.288Z",
       "display": "pola",
       "cn": "模式；规律；（裁衣的）纸样",
       "root": "pola",
       "root_cn": "模式；规律（本身即词根）",
       "last_wrong": "2026-10-20T05:14:41.035Z",
-      "last_review": "2026-10-31T03:31:02.789Z",
+      "last_review": "2026-11-30T03:48:55.217Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -15507,7 +15507,7 @@
         "bipa_secondary_dont"
       ],
       "wrong_count": 1,
-      "right_streak": 3
+      "right_streak": 4
     },
     "sebaliknya": {
       "word": "sebaliknya",
@@ -16514,11 +16514,11 @@
     "memaksa": {
       "word": "memaksa",
       "status": "active",
-      "updated_at": "2026-10-31T03:31:51.959Z",
+      "updated_at": "2026-11-30T03:49:44.673Z",
       "display": "memaksa",
       "cn": "强迫",
       "root": "paksa",
-      "last_review": "2026-10-31T03:31:51.903Z",
+      "last_review": "2026-11-30T03:49:44.606Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -16526,7 +16526,7 @@
         "bipa_secondary_dont"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "fitur": {
       "word": "fitur",
@@ -29322,12 +29322,12 @@
     "penampilan": {
       "word": "penampilan",
       "status": "active",
-      "updated_at": "2026-10-31T03:31:33.291Z",
+      "updated_at": "2026-11-30T03:49:28.157Z",
       "display": "penampilan",
       "cn": "表演；表现；外表",
       "root": "tampil",
       "root_cn": "出现；登场；展示",
-      "last_review": "2026-10-31T03:31:33.242Z",
+      "last_review": "2026-11-30T03:49:28.089Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -29335,33 +29335,35 @@
         "memory_dont"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "menyaksikan": {
       "word": "menyaksikan",
       "status": "active",
-      "updated_at": "2026-10-31T03:31:16.036Z",
+      "updated_at": "2026-11-30T03:49:08.550Z",
       "display": "menyaksikan",
       "cn": "观看；亲眼目睹；见证",
       "root": "saksi",
       "root_cn": "证人；见证",
-      "last_review": "2026-10-31T03:31:15.987Z",
+      "last_wrong": "2026-11-30T03:49:08.481Z",
+      "last_review": "2026-11-30T03:49:08.481Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
         "bipa_secondary_dont",
-        "memory_dont"
+        "memory_dont",
+        "quick_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 3
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "nuansa": {
       "word": "nuansa",
       "status": "active",
-      "updated_at": "2026-10-31T03:31:47.275Z",
+      "updated_at": "2026-11-30T03:49:42.016Z",
       "display": "nuansa",
       "cn": "氛围；色彩；情调",
-      "last_review": "2026-10-31T03:31:47.227Z",
+      "last_review": "2026-11-30T03:49:41.939Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -29369,7 +29371,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "perpaduan": {
       "word": "perpaduan",
@@ -29549,13 +29551,13 @@
     "perkirakan": {
       "word": "perkirakan",
       "status": "active",
-      "updated_at": "2026-10-31T03:31:37.825Z",
+      "updated_at": "2026-11-30T03:48:52.247Z",
       "display": "perkirakan",
       "cn": "估计一下；请预计（常见指令用法）",
       "root": "kira",
       "root_cn": "猜测；估量",
       "last_wrong": "2026-10-21T02:45:46.996Z",
-      "last_review": "2026-10-31T03:31:37.772Z",
+      "last_review": "2026-11-30T03:48:52.175Z",
       "source": "课程小测",
       "source_date": "2026-10-21",
       "session": "08:00",
@@ -29565,7 +29567,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 1,
-      "right_streak": 3
+      "right_streak": 4
     },
     "ketersediaannya": {
       "word": "ketersediaannya",
@@ -29729,10 +29731,10 @@
     "empuk": {
       "word": "empuk",
       "status": "active",
-      "updated_at": "2026-10-31T03:32:06.307Z",
+      "updated_at": "2026-11-30T03:50:03.980Z",
       "display": "empuk",
       "cn": "软的；松软的；软嫩的",
-      "last_review": "2026-10-31T03:32:06.257Z",
+      "last_review": "2026-11-30T03:50:03.910Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -29740,7 +29742,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "alangkah": {
       "word": "alangkah",
@@ -29950,12 +29952,12 @@
     "menyegarkan": {
       "word": "menyegarkan",
       "status": "active",
-      "updated_at": "2026-10-31T03:31:24.859Z",
+      "updated_at": "2026-11-30T03:49:21.221Z",
       "display": "menyegarkan",
       "cn": "使清爽；使精神焕发",
       "root": "segar",
       "root_cn": "清新；清爽",
-      "last_review": "2026-10-31T03:31:24.807Z",
+      "last_review": "2026-11-30T03:49:21.152Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -29963,7 +29965,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "berendam": {
       "word": "berendam",
@@ -30179,13 +30181,13 @@
     "lamaran kerja": {
       "word": "lamaran kerja",
       "status": "active",
-      "updated_at": "2026-11-29T03:39:57.000Z",
+      "updated_at": "2026-11-30T03:48:31.963Z",
       "display": "lamaran kerja",
       "cn": "求职申请；求职信",
       "root": "lamar",
       "root_cn": "申请；求职；求婚",
       "last_wrong": "2026-11-29T03:39:56.932Z",
-      "last_review": "2026-11-29T03:39:56.932Z",
+      "last_review": "2026-11-30T03:48:31.886Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -30194,7 +30196,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "lampiran": {
       "word": "lampiran",
@@ -30509,13 +30511,13 @@
     "tuntas": {
       "word": "tuntas",
       "status": "active",
-      "updated_at": "2026-11-29T03:40:12.176Z",
+      "updated_at": "2026-11-30T03:48:39.328Z",
       "display": "tuntas",
       "cn": "彻底完成；解决完",
       "root": "tuntas",
       "root_cn": "彻底完成",
       "last_wrong": "2026-11-29T03:40:12.110Z",
-      "last_review": "2026-11-29T03:40:12.110Z",
+      "last_review": "2026-11-30T03:48:39.257Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -30524,7 +30526,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "khas": {
       "word": "khas",
