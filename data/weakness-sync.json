@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-30T03:50:15.565Z",
+  "updated_at": "2026-11-30T08:34:52.085Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -3381,18 +3381,22 @@
     "rupanya": {
       "word": "rupanya",
       "status": "active",
-      "updated_at": "2026-11-30T03:48:43.205Z",
+      "updated_at": "2026-11-30T06:21:56.798Z",
       "display": "rupanya",
       "cn": "原来（才发现）；看来",
       "root": "rupa",
       "root_cn": "样子；外貌",
-      "last_wrong": "2026-11-30T03:48:43.133Z",
-      "last_review": "2026-11-30T03:48:43.133Z",
+      "last_wrong": "2026-11-30T06:21:56.708Z",
+      "last_review": "2026-11-30T06:21:56.708Z",
+      "source": "课程回想",
+      "source_date": "2026-11-29",
+      "session": "18:00",
       "reasons": [
         "memory_dont",
-        "quick_wrong"
+        "quick_wrong",
+        "lesson_wrong"
       ],
-      "wrong_count": 3,
+      "wrong_count": 4,
       "right_streak": 0
     },
     "amat / sangat": {
@@ -26462,22 +26466,24 @@
     "penyayang": {
       "word": "penyayang",
       "status": "active",
-      "updated_at": "2026-11-30T02:25:35.178Z",
+      "updated_at": "2026-11-30T06:38:16.840Z",
       "display": "penyayang",
-      "cn": "有爱心的；慈爱的（人）",
+      "cn": "有爱心的；慈爱的；很会疼人的（人）",
       "root": "sayang",
-      "root_cn": "爱；疼爱",
-      "last_wrong": "2026-11-29T01:37:50.254Z",
-      "last_review": "2026-11-30T02:25:35.105Z",
-      "source": "BIPA secondary selection",
-      "source_date": "2026-09-17",
+      "root_cn": "爱；疼爱；可惜",
+      "last_wrong": "2026-11-30T06:38:16.749Z",
+      "last_review": "2026-11-30T06:38:16.749Z",
+      "source": "课程小测",
+      "source_date": "2026-11-29",
+      "session": "18:00",
       "reasons": [
         "bipa_secondary_dont",
         "memory_fuzzy",
-        "quick_wrong"
+        "quick_wrong",
+        "lesson_wrong"
       ],
-      "wrong_count": 1,
-      "right_streak": 1
+      "wrong_count": 2,
+      "right_streak": 0
     },
     "tekstur": {
       "word": "tekstur",
@@ -30511,22 +30517,24 @@
     "tuntas": {
       "word": "tuntas",
       "status": "active",
-      "updated_at": "2026-11-30T03:48:39.328Z",
+      "updated_at": "2026-11-30T06:20:27.063Z",
       "display": "tuntas",
-      "cn": "彻底完成；解决完",
+      "cn": "彻底完成；彻底解决（不留尾巴）",
       "root": "tuntas",
       "root_cn": "彻底完成",
-      "last_wrong": "2026-11-29T03:40:12.110Z",
-      "last_review": "2026-11-30T03:48:39.257Z",
-      "source": "BIPA secondary selection",
-      "source_date": "2026-09-17",
+      "last_wrong": "2026-11-30T06:20:26.919Z",
+      "last_review": "2026-11-30T06:20:26.919Z",
+      "source": "课程回想",
+      "source_date": "2026-11-29",
+      "session": "18:00",
       "reasons": [
         "bipa_secondary_dont",
         "memory_dont",
-        "quick_wrong"
+        "quick_wrong",
+        "lesson_wrong"
       ],
-      "wrong_count": 1,
-      "right_streak": 1
+      "wrong_count": 2,
+      "right_streak": 0
     },
     "khas": {
       "word": "khas",
@@ -31193,19 +31201,19 @@
     "kelewat": {
       "word": "kelewat",
       "status": "active",
-      "updated_at": "2026-10-31T06:41:41.603Z",
+      "updated_at": "2026-11-30T08:34:41.434Z",
       "display": "kelewat",
       "cn": "错过；漏掉；超过（口语）",
       "root": "lewat",
       "root_cn": "经过；超过",
       "last_wrong": "2026-10-13T15:12:17.174Z",
-      "last_review": "2026-10-31T06:41:41.475Z",
+      "last_review": "2026-11-30T08:34:41.337Z",
       "last_mastered": "2026-10-16T09:43:46.491Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 2,
-      "right_streak": 3
+      "right_streak": 4
     },
     "kemasan": {
       "word": "kemasan",
@@ -33117,6 +33125,21 @@
       "source": "每日学习阅读",
       "source_date": "2026-11-30",
       "session": "08:00",
+      "reasons": [
+        "manual_unknown"
+      ],
+      "wrong_count": 0,
+      "right_streak": 0
+    },
+    "ijazah": {
+      "word": "ijazah",
+      "status": "active",
+      "updated_at": "2026-11-30T06:24:07.766Z",
+      "display": "ijazah",
+      "cn": "证书",
+      "source": "每日学习阅读",
+      "source_date": "2026-11-29",
+      "session": "19:00",
       "reasons": [
         "manual_unknown"
       ],
