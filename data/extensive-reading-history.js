@@ -1,4 +1,5 @@
 window.EXTENSIVE_READING_HISTORY_INDEX=[
+{"id":"er-20261129-budi-doremi-belajar-melaut","date":"2026-11-29","title":"Budi Doremi: Dari Panggung ke Laut","title_cn":"Budi Doremi：从舞台走向海上","path":"data/extensive-reading-history/2026-11-29.js"},
 {"id":"er-20261127-pesanan-dan-pembayaran-umkm","date":"2026-11-27","title":"Pesanan Ada, Mengapa Modal Masih Terbatas?","title_cn":"有订单，为什么周转资金还是紧？","path":"data/extensive-reading-history/2026-11-27.js"},
 {"id":"er-20261125-coba-kamera-di-switch-spot","date":"2026-11-25","title":"Mencoba Kamera dan AI, Bukan Cuma Membaca Iklan","title_cn":"相机与AI，亲手试试，不只看广告","path":"data/extensive-reading-history/2026-11-25.js"},
 {"id":"er-20261123-kritik-tanpa-menyerang-anak","date":"2026-11-23","title":"Kritik Orang Tuanya, Jangan Serang Anaknya","title_cn":"批评父母，不要攻击孩子","path":"data/extensive-reading-history/2026-11-23.js"},
