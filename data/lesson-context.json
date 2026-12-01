@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-01",
-    "session": "pm",
-    "time": "18:00",
-    "day": 102
+    "date": "2026-12-02",
+    "session": "am",
+    "time": "08:00",
+    "day": 103
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-01T09:40:50.256Z",
-    "lesson_watermark": "2026-12-01 08:00",
+    "runtime_generated_at": "2026-12-01T10:52:42.362Z",
+    "lesson_watermark": "2026-12-01 18:00",
     "index_updated": "2026-12-01",
-    "runtime_hash": "133d58abd9a916efd01a2e621149a20ba5847dc3d0b66b7a91b791cc860adedc",
-    "index_hash": "97c11737a710b36d3abe7ce9fc2cf8babd9a62d7dac5a966b8992121aaf902dc",
+    "runtime_hash": "257c42241458e425b2802ca289b8d78f3278cf032febf3aa2e7a25ad97cad260",
+    "index_hash": "304c563270f7413579cba0e662b4b626999114b585e144b6472fa0b77420b788",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
   "schema": {
@@ -50,12 +50,12 @@
   "candidates": {
     "new_dont": [
       [
-        "surat pengantar",
-        "介绍信（RT/RW 开的）"
+        "domisili",
+        "居住地；住址"
       ],
       [
-        "kelurahan",
-        "街道办；居委会"
+        "loket",
+        "（办事）窗口"
       ]
     ],
     "new_fuzzy": [],
@@ -1321,16 +1321,6 @@
         "强；有力"
       ],
       [
-        "kelompok",
-        2,
-        0,
-        "",
-        "2026-11-20T05:15:58.618Z",
-        "组；小组；群体",
-        "kelompok",
-        "组；群"
-      ],
-      [
         "langkah",
         2,
         0,
@@ -1931,16 +1921,6 @@
         "好奇（本身当作词根）"
       ],
       [
-        "bergabung",
-        2,
-        0,
-        "",
-        "2026-11-29T01:35:52.713Z",
-        "加入；合在一起",
-        "gabung",
-        "合在一起；联合"
-      ],
-      [
         "rusa",
         2,
         0,
@@ -1969,16 +1949,6 @@
         "分期款；分期付款的每一期",
         "angsur",
         "分次、一点一点地（挪动、偿还）"
-      ],
-      [
-        "berjuang",
-        2,
-        0,
-        "",
-        "2026-11-29T01:36:39.545Z",
-        "奋斗；拼搏；斗争",
-        "juang",
-        "斗争；奋斗"
       ],
       [
         "berbentuk",
@@ -2261,6 +2231,36 @@
         ""
       ],
       [
+        "merayakan",
+        3,
+        2,
+        "2026-10-17T15:36:32.830Z",
+        "2026-11-29T03:43:42.164Z",
+        "庆祝",
+        "raya",
+        "盛大；节庆"
+      ],
+      [
+        "saran",
+        1,
+        1,
+        "2026-10-18T12:42:20.767Z",
+        "2026-11-14T08:25:10.892Z",
+        "建议",
+        "saran",
+        "建议"
+      ],
+      [
+        "ditipu",
+        2,
+        0,
+        "",
+        "2026-11-29T03:45:05.518Z",
+        "被骗",
+        "tipu",
+        "欺骗；骗局"
+      ],
+      [
         "resi",
         2,
         0,
@@ -2429,6 +2429,26 @@
         "证件照（规定尺寸和背景颜色的照片）",
         "pas + foto",
         "pas：合乎规格（这里来自荷兰语 pasfoto）；foto：照片"
+      ],
+      [
+        "kelurahan",
+        2,
+        0,
+        "",
+        "",
+        "区公所；街道办（城市里最基层的政府办事处）",
+        "lurah",
+        "区长（kelurahan 的负责人）"
+      ],
+      [
+        "surat pengantar",
+        2,
+        0,
+        "",
+        "",
+        "介绍信（由邻里组长 RT、社区长 RW 或单位开出，带去下一个部门办事用）",
+        "antar",
+        "送；陪同前往"
       ]
     ],
     "focus": [
@@ -2708,36 +2728,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-11-24",
-      "session": "am",
-      "review_core": [
-        "bergerak",
-        "gerakan",
-        "mengenai",
-        "menyentuh",
-        "seberapa"
-      ],
-      "new_words": [
-        "estimasi",
-        "tertahan",
-        "belah"
-      ]
-    },
-    {
-      "date": "2026-11-24",
-      "session": "pm",
-      "review_core": [
-        "terpeleset",
-        "meningkatkan",
-        "seraya",
-        "menegaskan"
-      ],
-      "new_words": [
-        "cod",
-        "patokan"
-      ]
-    },
-    {
       "date": "2026-11-25",
       "session": "am",
       "review_core": [
@@ -2919,76 +2909,38 @@
         "buram",
         "dinas"
       ]
+    },
+    {
+      "date": "2026-12-01",
+      "session": "pm",
+      "review_core": [
+        "meningkatkan",
+        "bergabung",
+        "berjuang",
+        "menunjukkan",
+        "dimaksudkan"
+      ],
+      "new_words": [
+        "surat pengantar",
+        "kelurahan"
+      ]
     }
   ],
   "previous_pm": {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "new_words": [
-      "legalisir",
-      "materai",
-      "ijazah"
+      "surat pengantar",
+      "kelurahan"
     ],
     "review_core": [
-      "kenalan",
-      "mengenal",
-      "peserta",
-      "mengabaikan"
+      "meningkatkan",
+      "bergabung",
+      "berjuang",
+      "menunjukkan",
+      "dimaksudkan"
     ]
   },
-  "same_day_am": {
-    "date": "2026-12-01",
-    "vocab": [
-      [
-        "pas foto",
-        "证件照（规定尺寸和背景颜色的照片）",
-        "passport-style photo; ID photo",
-        "pas + foto",
-        "pas：合乎规格（这里来自荷兰语 pasfoto）；foto：照片"
-      ],
-      [
-        "KK",
-        "户口本（家庭卡，正式名 Kartu Keluarga）",
-        "family card (Indonesian household registration document)",
-        "Kartu Keluarga",
-        "家庭卡（KK 的全称）"
-      ],
-      [
-        "persis",
-        "正好、恰好（时间、位置）；一模一样（sama persis）",
-        "exactly; precisely; identical",
-        "persis",
-        "确切、正好（外来词，来自荷兰语 precies）"
-      ],
-      [
-        "pengantar",
-        "介绍信（surat pengantar）；引言、前言（kata pengantar）；递送的人",
-        "cover letter / referral letter; preface; deliverer",
-        "antar",
-        "送；陪同前往"
-      ],
-      [
-        "buram",
-        "模糊、不清楚（照片、复印件、字迹）；（玻璃）磨砂的",
-        "blurry; unclear; frosted (glass)",
-        "buram",
-        "模糊；暗淡"
-      ],
-      [
-        "dinas",
-        "（政府的）厅、局、部门；公务（lagi dinas = 出差）",
-        "government agency/office; official duty",
-        "dinas",
-        "公务；职能部门（外来词，来自荷兰语 dienst）"
-      ]
-    ],
-    "review_vocab": [
-      "menyaksikan",
-      "ijazah",
-      "membingungkan",
-      "anggaran",
-      "aset"
-    ]
-  },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"

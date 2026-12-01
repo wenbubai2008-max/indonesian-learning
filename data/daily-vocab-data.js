@@ -64,9 +64,9 @@ window.DAILY_VOCAB_DB = [
       "历史记录不完整",
       "18:00"
     ],
-    "times_seen": 4,
+    "times_seen": 5,
     "first_seen": "2026-08-22 08:00",
-    "last_seen": "2026-11-24 18:00",
+    "last_seen": "2026-12-01 18:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -75,15 +75,17 @@ window.DAILY_VOCAB_DB = [
       "2026-08-22",
       "2026-08-24",
       "2026-10-10",
-      "2026-11-24"
+      "2026-11-24",
+      "2026-12-01"
     ],
-    "example": "Penjual itu ikut promo gratis ongkir untuk meningkatkan pemasukan tokonya.",
-    "example_cn": "那个卖家参加了包邮活动，想提高店里的收入。",
+    "example": "Penjualannya bulan ini cukup mengesankan, jadi dia mau meningkatkan produksi.",
+    "example_cn": "她这个月的销量相当亮眼，所以她想提高产量。",
     "lesson_occurrences": [
       "2026-08-22 08:00",
       "2026-08-24 08:00",
       "2026-10-10 08:00",
-      "2026-11-24 18:00"
+      "2026-11-24 18:00",
+      "2026-12-01 18:00"
     ],
     "root_cn": "层；级别"
   },
@@ -11566,16 +11568,16 @@ window.DAILY_VOCAB_DB = [
     "en": "show; indicate",
     "root": "tunjuk",
     "root_cn": "指；指出",
-    "example": "Alasannya masuk akal: aplikasinya menunjukkan drivernya masih kena macet di dekat pasar.",
-    "example_cn": "他的理由说得通：应用上显示司机还堵在市场附近。",
+    "example": "Foto dari drone menunjukkan banyak sampah plastik mengapung di sepanjang sungai.",
+    "example_cn": "无人机拍的照片显示，整条河上漂着很多塑料垃圾。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 15,
+    "times_seen": 16,
     "first_seen": "2026-09-17 08:00",
-    "last_seen": "2026-11-20 08:00",
+    "last_seen": "2026-12-01 18:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -11593,7 +11595,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-21",
       "2026-11-12",
       "2026-11-13",
-      "2026-11-20"
+      "2026-11-20",
+      "2026-12-01"
     ],
     "lesson_occurrences": [
       "2026-09-17 08:00",
@@ -11610,7 +11613,8 @@ window.DAILY_VOCAB_DB = [
       "2026-11-12 18:00",
       "2026-11-13 08:00",
       "2026-11-13 18:00",
-      "2026-11-20 08:00"
+      "2026-11-20 08:00",
+      "2026-12-01 18:00"
     ]
   },
   {
@@ -18328,23 +18332,27 @@ window.DAILY_VOCAB_DB = [
     "en": "group",
     "root": "kelompok",
     "root_cn": "组；群",
-    "example": "Dalam tugas ini, satu kelompok terdiri dari lima orang.",
-    "example_cn": "这次作业每一组由五个人组成。",
+    "example": "Satu kelompok turis asing berjemur di pinggir kolam sejak pagi.",
+    "example_cn": "一群外国游客从早上就在泳池边晒太阳。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-04 08:00",
-    "last_seen": "2026-10-04 08:00",
+    "last_seen": "2026-12-01 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-04"
+      "2026-10-04",
+      "2026-12-01"
     ],
     "lesson_occurrences": [
-      "2026-10-04 08:00"
+      "2026-10-04 08:00",
+      "2026-12-01 18:00"
     ]
   },
   {
@@ -22424,23 +22432,27 @@ window.DAILY_VOCAB_DB = [
     "en": "to join",
     "root": "gabung",
     "root_cn": "合在一起；联合",
-    "example": "Sejak tahun lalu, kakak saya bergabung dengan perusahaan teknologi di Jakarta.",
-    "example_cn": "从去年起，我哥哥加入了雅加达的一家科技公司。",
+    "example": "Sejak bergabung dengan komunitas lari, dia nggak pernah lupa peregangan dulu sebelum lari.",
+    "example_cn": "自从加入跑步社群以后，她跑步前从来不忘做拉伸。（nggak = tidak）",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-15 08:00",
-    "last_seen": "2026-10-15 08:00",
+    "last_seen": "2026-12-01 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-15"
+      "2026-10-15",
+      "2026-12-01"
     ],
     "lesson_occurrences": [
-      "2026-10-15 08:00"
+      "2026-10-15 08:00",
+      "2026-12-01 18:00"
     ]
   },
   {
@@ -22449,26 +22461,28 @@ window.DAILY_VOCAB_DB = [
     "en": "to struggle; to fight for",
     "root": "juang",
     "root_cn": "斗争；奋斗",
-    "example": "Kami sedang berjuang mengumpulkan uang muka rumah. Untuk sementara, tidak ada liburan dulu.",
-    "example_cn": "我们正在拼命攒房子首付。暂时先不去度假了。",
+    "example": "Setelah operasi, ayahnya masih berjuang menjalani masa pemulihan.",
+    "example_cn": "手术后，他父亲还在艰难地度过康复期。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-15 08:00",
-    "last_seen": "2026-10-15 18:00",
+    "last_seen": "2026-12-01 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-15"
+      "2026-10-15",
+      "2026-12-01"
     ],
     "lesson_occurrences": [
       "2026-10-15 08:00",
-      "2026-10-15 18:00"
+      "2026-10-15 18:00",
+      "2026-12-01 18:00"
     ]
   },
   {
@@ -23920,16 +23934,16 @@ window.DAILY_VOCAB_DB = [
     "en": "to be intended (to / for)",
     "root": "maksud",
     "root_cn": "意思；目的",
-    "example": "Stiker 'Jangan Dibanting' di kardus itu dimaksudkan agar orang yang mengangkatnya lebih hati-hati.",
-    "example_cn": "箱子上那张“请勿摔扔”的贴纸，是为了让搬箱子的人更小心。",
+    "example": "Taman kecil di depan bangunan baru itu dimaksudkan untuk tempat anak-anak bermain.",
+    "example_cn": "那栋新楼前面的小花园，本来是给孩子们玩耍的地方。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 6,
+    "times_seen": 7,
     "first_seen": "2026-10-19 08:00",
-    "last_seen": "2026-11-19 08:00",
+    "last_seen": "2026-12-01 18:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -23940,7 +23954,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-31",
       "2026-11-09",
       "2026-11-16",
-      "2026-11-19"
+      "2026-11-19",
+      "2026-12-01"
     ],
     "lesson_occurrences": [
       "2026-10-19 08:00",
@@ -23948,7 +23963,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-31 18:00",
       "2026-11-09 18:00",
       "2026-11-16 08:00",
-      "2026-11-19 08:00"
+      "2026-11-19 08:00",
+      "2026-12-01 18:00"
     ]
   },
   {
@@ -34877,6 +34893,56 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-01 08:00"
+    ]
+  },
+  {
+    "word": "surat pengantar",
+    "cn": "介绍信（由邻里组长 RT、社区长 RW 或单位开出，带去下一个部门办事用）",
+    "en": "referral letter; cover letter (from the neighbourhood head)",
+    "root": "antar",
+    "root_cn": "送；陪同前往",
+    "example": "Kantor kelurahan kami pindah ke bangunan baru, tapi syaratnya tetap sama: bawa surat pengantar dari RT dan RW.",
+    "example_cn": "我们的区公所搬进了新楼，不过要求还是一样：带上邻里组长和社区长开的介绍信。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-01 18:00",
+    "last_seen": "2026-12-01 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-01"
+    ],
+    "lesson_occurrences": [
+      "2026-12-01 18:00"
+    ]
+  },
+  {
+    "word": "kelurahan",
+    "cn": "区公所；街道办（城市里最基层的政府办事处）",
+    "en": "urban village office; sub-district administration",
+    "root": "lurah",
+    "root_cn": "区长（kelurahan 的负责人）",
+    "example": "Hari Senin antrean di kelurahan biasanya panjang, jadi sebaiknya datang sebelum jam delapan.",
+    "example_cn": "星期一区公所一般排长队，所以最好八点前到。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-01 18:00",
+    "last_seen": "2026-12-01 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-01"
+    ],
+    "lesson_occurrences": [
+      "2026-12-01 18:00"
     ]
   }
 ];
