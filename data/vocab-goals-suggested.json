@@ -4,13 +4,13 @@
  "note": "阶段一旁路观察：只做统计和建议，不被选词、复习排程、掌握判定或课程生成读取。",
  "counts": {
   "all": {
-   "use": 1115,
+   "use": 1121,
    "recognize": 116,
    "unsure": 30,
    "fast": 137
   },
   "active": {
-   "use": 702,
+   "use": 707,
    "recognize": 100,
    "unsure": 28,
    "fast": 51
@@ -11560,7 +11560,7 @@
    "goal": "use",
    "fast": false,
    "by": "rule",
-   "status": "other",
+   "status": "active",
    "why": [
     "课程里出现的派生词或常用表达"
    ]
@@ -11584,6 +11584,60 @@
    ]
   },
   "ijazah": {
+   "goal": "use",
+   "fast": false,
+   "by": "rule",
+   "status": "active",
+   "why": [
+    "课程里出现的派生词或常用表达"
+   ]
+  },
+  "pas foto": {
+   "goal": "use",
+   "fast": false,
+   "by": "rule",
+   "status": "other",
+   "why": [
+    "课程里出现的派生词或常用表达"
+   ]
+  },
+  "KK": {
+   "goal": "use",
+   "fast": false,
+   "by": "rule",
+   "status": "other",
+   "why": [
+    "课程里出现的派生词或常用表达"
+   ]
+  },
+  "persis": {
+   "goal": "use",
+   "fast": false,
+   "by": "rule",
+   "status": "active",
+   "why": [
+    "课程里出现的派生词或常用表达"
+   ]
+  },
+  "pengantar": {
+   "goal": "use",
+   "fast": false,
+   "by": "rule",
+   "status": "active",
+   "why": [
+    "课程里出现的派生词或常用表达"
+   ]
+  },
+  "buram": {
+   "goal": "use",
+   "fast": false,
+   "by": "rule",
+   "status": "active",
+   "why": [
+    "课程里出现的派生词或常用表达"
+   ]
+  },
+  "dinas": {
    "goal": "use",
    "fast": false,
    "by": "rule",
