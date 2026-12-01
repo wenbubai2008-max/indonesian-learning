@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-01T08:20:07.868Z",
+  "updated_at": "2026-12-01T15:41:57.189Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -1786,17 +1786,22 @@
     "kelompok": {
       "word": "kelompok",
       "status": "active",
-      "updated_at": "2026-11-20T05:15:58.681Z",
+      "updated_at": "2026-12-01T15:09:31.788Z",
       "display": "kelompok",
-      "cn": "组；小组；群体",
+      "cn": "小组；团体；群（一群人或东西）",
       "root": "kelompok",
       "root_cn": "组；群",
-      "last_review": "2026-11-20T05:15:58.618Z",
+      "last_wrong": "2026-12-01T15:09:31.704Z",
+      "last_review": "2026-12-01T15:09:31.704Z",
+      "source": "课程回想",
+      "source_date": "2026-12-01",
+      "session": "18:00",
       "reasons": [
-        "memory_dont"
+        "memory_dont",
+        "lesson_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 4
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "sebab": {
       "word": "sebab",
@@ -6027,8 +6032,11 @@
     "kotak": {
       "word": "kotak",
       "status": "active",
-      "updated_at": "2026-11-03T09:42:51.500Z",
+      "updated_at": "2026-12-01T15:11:12.997Z",
       "display": "kotak",
+      "cn": "盒子；箱子；方格",
+      "root": "kotak",
+      "root_cn": "盒子、方形",
       "last_review": "2026-11-03T09:42:51.446Z",
       "reasons": [
         "memory_fuzzy"
@@ -15235,19 +15243,22 @@
     "bergabung": {
       "word": "bergabung",
       "status": "active",
-      "updated_at": "2026-11-29T01:35:52.780Z",
+      "updated_at": "2026-12-01T15:01:51.621Z",
       "display": "bergabung",
-      "cn": "加入；合并",
+      "cn": "加入（团体、组织）；合到一起",
       "root": "gabung",
-      "last_review": "2026-11-29T01:35:52.713Z",
-      "source": "BIPA secondary selection",
-      "source_date": "2026-09-17",
+      "last_wrong": "2026-12-01T15:01:51.521Z",
+      "last_review": "2026-12-01T15:01:51.521Z",
+      "source": "课程回想",
+      "source_date": "2026-12-01",
+      "session": "18:00",
       "reasons": [
         "memory_dont",
-        "bipa_secondary_fuzzy"
+        "bipa_secondary_fuzzy",
+        "lesson_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 4
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "sanggup": {
       "word": "sanggup",
@@ -15369,19 +15380,22 @@
     "berjuang": {
       "word": "berjuang",
       "status": "active",
-      "updated_at": "2026-11-29T01:36:39.613Z",
+      "updated_at": "2026-12-01T15:04:08.767Z",
       "display": "berjuang",
-      "cn": "奋斗；斗争",
+      "cn": "奋斗；拼搏；（为某事）斗争",
       "root": "juang",
-      "last_review": "2026-11-29T01:36:39.545Z",
-      "source": "BIPA secondary selection",
-      "source_date": "2026-09-17",
+      "last_wrong": "2026-12-01T15:04:08.679Z",
+      "last_review": "2026-12-01T15:04:08.679Z",
+      "source": "课程回想",
+      "source_date": "2026-12-01",
+      "session": "18:00",
       "reasons": [
         "memory_dont",
-        "bipa_secondary_dont"
+        "bipa_secondary_dont",
+        "lesson_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 4
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "asyik": {
       "word": "asyik",
@@ -24223,8 +24237,10 @@
     "tempat": {
       "word": "tempat",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:01:16.196Z",
+      "updated_at": "2026-12-01T15:14:20.626Z",
       "display": "tempat",
+      "cn": "地方；地点",
+      "root": "tempat",
       "last_review": "2026-09-12T17:08:51.680Z",
       "last_mastered": "2026-09-12T17:08:51.680Z",
       "reasons": [],
@@ -28557,13 +28573,13 @@
     "menakjubkan": {
       "word": "menakjubkan",
       "status": "active",
-      "updated_at": "2026-11-29T14:55:30.684Z",
+      "updated_at": "2026-12-01T15:41:46.567Z",
       "display": "menakjubkan",
       "cn": "令人惊叹的；了不起的",
       "root": "takjub",
       "root_cn": "惊叹",
       "last_wrong": "2026-11-28T12:44:30.034Z",
-      "last_review": "2026-11-29T14:55:30.610Z",
+      "last_review": "2026-12-01T15:41:46.501Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -28573,7 +28589,7 @@
         "automation_fail"
       ],
       "wrong_count": 3,
-      "right_streak": 1
+      "right_streak": 2
     },
     "menyebalkan": {
       "word": "menyebalkan",
@@ -30906,19 +30922,19 @@
     "meningkatkan": {
       "word": "meningkatkan",
       "status": "active",
-      "updated_at": "2026-11-30T14:03:48.431Z",
+      "updated_at": "2026-12-01T15:41:33.230Z",
       "display": "meningkatkan",
       "cn": "提高某事物",
       "root": "tingkat",
       "root_cn": "层；级别",
       "last_wrong": "2026-11-30T14:03:48.357Z",
-      "last_review": "2026-11-30T14:03:48.357Z",
+      "last_review": "2026-12-01T15:41:33.162Z",
       "reasons": [
         "memory_fuzzy",
         "quick_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 0
+      "right_streak": 1
     },
     "peningkatan": {
       "word": "peningkatan",
@@ -31919,8 +31935,10 @@
     "urusan": {
       "word": "urusan",
       "status": "mastered",
-      "updated_at": "2026-10-15T04:12:13.837Z",
+      "updated_at": "2026-12-01T15:14:32.272Z",
       "display": "urusan",
+      "cn": "事情；事务；要处理的事",
+      "root": "urus",
       "last_review": "2026-10-15T04:12:13.801Z",
       "last_mastered": "2026-10-15T04:12:13.801Z",
       "reasons": [],
@@ -33126,18 +33144,18 @@
     "tertahan": {
       "word": "tertahan",
       "status": "active",
-      "updated_at": "2026-11-29T14:55:36.967Z",
+      "updated_at": "2026-12-01T15:41:40.545Z",
       "display": "tertahan",
       "cn": "滞留；卡住（走不了）",
       "root": "tahan",
       "root_cn": "忍住；扛得住；拦住",
       "last_wrong": "2026-11-28T12:45:19.383Z",
-      "last_review": "2026-11-29T14:55:36.896Z",
+      "last_review": "2026-12-01T15:41:40.483Z",
       "reasons": [
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 1
+      "right_streak": 2
     },
     "titip": {
       "word": "titip",
