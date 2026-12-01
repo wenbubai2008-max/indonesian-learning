@@ -106,6 +106,9 @@
   function challengeHtml(x,fnNames){
     const ch=Array.isArray(x.rewrite)?x.rewrite.filter(r=>r&&r.kind==='challenge'):[];if(!ch.length)return '';
     return sec('🎤 开口挑战',ch.map((it,i)=>{
+      // 2026-12-01 (REVIEW-PHASE.md 3.2): from the lighter 18:00 lessons the challenge retells this week's serial story.
+      if(it.mode==='retell'){const ws=Array.isArray(it.words)?it.words.filter(Boolean):[];
+        return `<div class="dailyChallengeSteps">复述本周连载：不看参考，按顺序说说这一周发生了什么${ws.length?'，尽量用上：'+ws.map(w=>`<span>${esc(w)}</span>`).join(''):''}</div>`+taskHtml(it,i).replace('<b>1. ','<b>');}
       const steps=(Array.isArray(it.functions)?it.functions:[]).map(id=>fnNames[id]||'').filter(Boolean);
       const head=steps.length?`<div class="dailyChallengeSteps">按顺序说：${steps.map((n,j)=>`<span>${j+1}. ${esc(n)}</span>`).join('<em>→</em>')}</div>`:'';
       return head+taskHtml(it,i).replace('<b>1. ','<b>');

@@ -34,7 +34,7 @@ function main(argv){
  const phase=RP.load(root),P=RP.on(phase,a.date),C=RP.counts(phase,a.date),G=RP.goals(phase,a.date,root);
  const amCycleCount=session==='am'?(P?Math.max(0,C.am_target-availNew):availNew<10?10-availNew:0):0;
  const pmCycle=session==='pm'&&(P||availNew<C.pm_new[0]);
- const reviewCount=Number(a.count)||(P&&session==='pm'?Math.max(C.pm_review[0],Math.min(C.pm_review[1],C.pm_target-Math.min(availNew,C.pm_new[1])-2)):pmCycle?Math.max(4,Math.min(9,10-availNew-3)):5);
+ const reviewCount=Number(a.count)||(P&&session==='pm'?Math.max(C.pm_review[0],Math.min(C.pm_review[1],C.pm_target-Math.min(availNew,C.pm_new[1])-Math.min(2,C.pm_application[1]))):pmCycle?Math.max(4,Math.min(9,10-availNew-3)):5);
  const base={date:a.date,session,runtime,rotation:rules.review_rotation,reviewHistory:history,reviewCount,amVocab:names(am.vocab).filter(w=>!names(am.cycle_vocab).includes(w)),amReview:[...names(am.review_vocab),...names(am.cycle_vocab)]};
  const longHistory=readLongHistory(index,a.date,read);
  // 12:00 extensive readings of the last 7 days count as passive appearances for the 3-day streak (ranking only).
@@ -46,6 +46,8 @@ function main(argv){
  if(session==='am')out.review_cycle=out.review_cycle||{active:false,new_words_available:availNew};
  else out.review_cycle={active:pmCycle,new_words_available:availNew,review_target:pmCycle?reviewCount:null};
  if(out.review_cycle.active)out.review_cycle.new_words_available=availNew;
+ // 2026-12-01 (REVIEW-PHASE.md 3.2): the lighter 18:00 lesson has no application cards; the rules for it ride along.
+ {const L=session==='pm'?RP.pmLite(phase,a.date):null;if(L){out.application_candidates=[];out.pm_lite=L;}}
  // Pending-review words to weave into reading / dialogue / examples (not core review, not application).
  // Excludes today's core picks and words still cooling down under the exposure ledger (avoid_in_text).
  const nrCfg=(rules.review_rotation&&rules.review_rotation.natural_recurrence)||{};

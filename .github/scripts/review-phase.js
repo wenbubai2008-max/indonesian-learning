@@ -34,11 +34,16 @@ function counts(phase,date){
   for(const k of Object.keys(LEGACY))if(pair(c[k]))out[k]=c[k].slice();
   out.am_target=Number.isInteger(c.am_target)?c.am_target:out.am_cards[0];
   out.pm_target=Number.isInteger(c.pm_target)?c.pm_target:out.pm_core[0];
+  // 2026-12-01 (user decision, REVIEW-PHASE.md 3.2): from pm_lite.from the 18:00 card counts come from pm_lite.counts.
+  const L=pmLite(phase,date);
+  if(L){for(const k of Object.keys(LEGACY))if(k.startsWith('pm_')&&pair(L.counts[k]))out[k]=L.counts[k].slice();
+    if(Number.isInteger(L.counts.pm_target))out.pm_target=L.counts.pm_target;}
   return out;
 }
 /** Minimum natural recurrence per lesson in the phase; null = keep the rules file value. */
 function recurrenceMin(phase,date,session){
   if(!on(phase,date))return null;
+  const L=session==='pm'?pmLite(phase,date):null;if(L&&Number.isInteger(L.recurrence_min)&&L.recurrence_min>=0)return L.recurrence_min;
   const n=phase.recurrence_min&&phase.recurrence_min[session];
   return Number.isInteger(n)&&n>=0?n:null;
 }
@@ -106,6 +111,20 @@ function pmSlim(phase,date){const s=phase&&phase.pm_slim;return !!(on(phase,date
  * the active output carries a fill-in sentence frame, review_cards.recall holds only review_vocab words that are not word
  * cards (the cards were just recalled), no review_cards.frames / apply, at most 3 contrast groups.
  */
+/**
+ * 2026-12-01 (user decision, REVIEW-PHASE.md 3.2): from `pm_lite.from` on, the review-phase 18:00 lesson is built around one
+ * dialogue: 4-6 thin word cards (no application cards), a 25-60-word Indonesian background instead of the 80-120-word
+ * reading (`reading.intro: true`), every card word used in the dialogue, no retell (`review` omitted), a 2+1+1 test on
+ * ordinary days (the Sunday weekly quiz keeps its size), short explanations, and the Sunday challenge retells this week's
+ * serial story. Returns the normalised config, or null (off / before `from` / not a valid config) = earlier rules unchanged.
+ */
+function pmLite(phase,date){
+  const s=phase&&phase.pm_lite;if(!(on(phase,date)&&s&&typeof s==='object'&&!Array.isArray(s)&&validDate(s.from)&&String(date)>=s.from))return null;
+  const n=(x,d)=>Number.isInteger(x)&&x>0?x:d,t=s.test&&typeof s.test==='object'?s.test:{};
+  return {from:s.from,counts:s.counts&&typeof s.counts==='object'?s.counts:{},intro:pair(s.intro)?s.intro.slice():[25,60],
+    card_note_max:n(s.card_note_max,150),twist_task_max:n(s.twist_task_max,120),explain_max:n(s.explain_max,90),
+    test:{choice:n(t.choice,2),fill:n(t.fill,1),order:n(t.order,1)},recurrence_min:Number.isInteger(s.recurrence_min)?s.recurrence_min:null};
+}
 function amSlim(phase,date){const s=phase&&phase.am_slim;return !!(on(phase,date)&&s&&typeof s==='object'&&validDate(s.from)&&String(date)>=s.from)}
 /** 2026-11-17 (user decision, REVIEW-PHASE.md 3.1 item 5): from `pm_practice.from` on, the review-phase 18:00 dialogue
  *  carries `dialogue.practice` — a short reworded version for the 藏台词 practice instead of the full dialogue. */
@@ -120,7 +139,7 @@ function describe(date,session,root=REPO){
   return {date,session:session||null,active:true,activated_at:phase.activated_at,counts:counts(phase,date),plan,
     recurrence_min:session?recurrenceMin(phase,date,session):phase.recurrence_min||null,
     ...(session==='am'?{story:storyPlan(phase,date,weekAms(phase,date,root)),am_slim:amSlim(phase,date),am_zh2id:amZh2id(phase,date)}:{}),
-    ...(session==='pm'?{pm_slim:pmSlim(phase,date),pm_practice:pmPractice(phase,date)}:{}),
+    ...(session==='pm'?{pm_slim:pmSlim(phase,date),pm_practice:pmPractice(phase,date),pm_lite:pmLite(phase,date),test:pmTestShape(phase,date,loadThemes(root))}:{}),
     note:'复习阶段已启用：按 docs/tasks/REVIEW-PHASE.md 出课（数量、结构以本输出为准）。'};
 }
 if(require.main===module){
@@ -133,9 +152,11 @@ if(require.main===module){
 const PM_TEST_STD={choice:3,fill:2,order:1};
 function pmTestShape(phase,date,themes){
   const s=phase&&phase.weekly_test_size;
-  if(!(on(phase,date)&&s&&typeof s==='object'&&validDate(s.from)&&String(date)>=s.from))return {...PM_TEST_STD};
+  // 2026-12-01 (REVIEW-PHASE.md 3.2): from pm_lite.from an ordinary 18:00 test is pm_lite.test (2 + 1 + 1).
+  const L=pmLite(phase,date),STD=L?{...L.test}:{...PM_TEST_STD};
+  if(!(on(phase,date)&&s&&typeof s==='object'&&validDate(s.from)&&String(date)>=s.from))return STD;
   let plan=null;try{plan=dayPlan(phase,date,themes===undefined?loadThemes():themes)}catch(e){plan=null}
-  if(!plan||plan.day_role!=='weekly_test')return {...PM_TEST_STD};
+  if(!plan||plan.day_role!=='weekly_test')return STD;
   return {choice:s.choice,fill:s.fill,order:s.order};
 }
-module.exports={pmTestShape,load,on,counts,recurrenceMin,loadThemes,dayPlan,goals,storyRule,weekStart,weekAms,storyPlan,pmSlim,amSlim,amZh2id,pmPractice,describe,LEGACY,ROLES,PM_FIVE_FROM,PM_FIVE};
+module.exports={pmTestShape,pmLite,load,on,counts,recurrenceMin,loadThemes,dayPlan,goals,storyRule,weekStart,weekAms,storyPlan,pmSlim,amSlim,amZh2id,pmPractice,describe,LEGACY,ROLES,PM_FIVE_FROM,PM_FIVE};

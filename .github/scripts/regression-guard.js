@@ -14,6 +14,8 @@ const PC = d => RPH ? RPH.counts(PHASE, d) : JSON.parse(JSON.stringify(OLD_COUNT
 const STORY = d => (RPH && typeof RPH.storyRule === 'function') ? RPH.storyRule(PHASE, d) : null;
 const PTS = d => (RPH && typeof RPH.pmTestShape === 'function') ? RPH.pmTestShape(PHASE, d) : {choice:3,fill:2,order:1};
 const PSLIM = d => !!(RPH && typeof RPH.pmSlim === 'function' && RPH.pmSlim(PHASE, d));
+// 2026-12-01 (REVIEW-PHASE.md 3.2): from pm_lite.from the 18:00 lesson is lighter — short background (reading.intro), thin cards, no retell.
+const PLITE = d => (RPH && typeof RPH.pmLite === 'function') ? RPH.pmLite(PHASE, d) : null;
 // 2026-11-17 (§57): from am_zh2id.from a review-phase AM's review-quiz item may be a 中文→选印尼语 item whose target is review_vocab.
 const AZH = d => !!(RPH && typeof RPH.amZh2id === 'function' && RPH.amZh2id(PHASE, d));
 const failures = [];
@@ -158,7 +160,8 @@ function validateRecentDailyWindow(){
         const recentOrder=recentQuestions.filter(q=>q&&q.type==='order').length;
         const rts=PTS(d);
         ok(recentQuestions.length===rts.choice+rts.fill+rts.order&&recentChoice===rts.choice&&recentFill===rts.fill&&recentOrder===rts.order,`recent PM ${d}: daily_test is ${rts.choice} choice + ${rts.fill} fill + ${rts.order} order`);
-        ok(x.review&&!Array.isArray(x.review)&&Array.isArray(x.review.steps)&&x.review.steps.length>0,`recent PM ${d}: final review canonical`);
+        if(PLITE(d))ok(x.review===undefined&&x.reading&&x.reading.intro===true,`recent PM ${d}: lighter PM has a short background and no retell`);
+        else ok(x.review&&!Array.isArray(x.review)&&Array.isArray(x.review.steps)&&x.review.steps.length>0,`recent PM ${d}: final review canonical`);
         if(d>='2026-09-26'){
           const ap='data/daily/'+d+'-am.json';
           if(fs.existsSync(rel(ap))){
@@ -337,13 +340,15 @@ function validateLatestPm(){
       ok(Object.prototype.hasOwnProperty.call(v || {}, f), `latest PM ${date}: ${label} has ${f}`);
     }
     ok(Boolean(String(v && v.formation || '').trim()), `latest PM ${date}: ${label} formation non-empty`);
-    ok(Boolean(String(v && v.synonym_note || '').trim()), `latest PM ${date}: ${label} synonym_note non-empty`);
+    if(PLITE(date)) ok(typeof (v && v.synonym_note) === 'string' && String(v.formation || '').length <= PLITE(date).card_note_max && String(v.synonym_note).length <= PLITE(date).card_note_max, `latest PM ${date}: ${label} thin card (formation / synonym_note ≤ ${PLITE(date).card_note_max} chars, synonym_note may be empty)`);
+    else ok(Boolean(String(v && v.synonym_note || '').trim()), `latest PM ${date}: ${label} synonym_note non-empty`);
     if(String(v && v.root || '').trim()) ok(Boolean(String(v && v.root_cn || '').trim()), `latest PM ${date}: ${label} root_cn present`);
   });
 
   const reading = pm.reading || {};
   const wc = wordCount(reading.text);
-  ok(inRange(wc,80,120), `latest PM ${date}: reading is 80-120 words (${wc})`);
+  const pmRd = PLITE(date) ? PLITE(date).intro : [80,120];
+  ok(inRange(wc,pmRd[0],pmRd[1]) && (!PLITE(date) || reading.intro === true), PLITE(date) ? `latest PM ${date}: background before the dialogue is ${pmRd.join('-')} words with intro=true (${wc})` : `latest PM ${date}: reading is 80-120 words (${wc})`);
   ok(Boolean(String(reading.cn || '').trim()), `latest PM ${date}: reading Chinese translation exists`);
 
   const lines = pm.dialogue && Array.isArray(pm.dialogue.lines) ? pm.dialogue.lines : [];
@@ -386,7 +391,8 @@ function validateLatestPm(){
   if (PSLIM(date)) ok(test.self_check === undefined, `latest PM ${date}: slim PM has no self_check`);
   else ok(selfCheck.length > 0 && selfCheck.every(x => typeof x === 'string' && x.trim()), `latest PM ${date}: self_check is non-empty string array`);
   const review = pm.review;
-  ok(review && !Array.isArray(review) && String(review.title || '').trim() && Array.isArray(review.steps) && review.steps.length > 0 && review.steps.every(x => typeof x === 'string' && x.trim()), `latest PM ${date}: final review uses {title, steps[]}`);
+  if(PLITE(date)) ok(review === undefined, `latest PM ${date}: lighter PM has no retell / review`);
+  else ok(review && !Array.isArray(review) && String(review.title || '').trim() && Array.isArray(review.steps) && review.steps.length > 0 && review.steps.every(x => typeof x === 'string' && x.trim()), `latest PM ${date}: final review uses {title, steps[]}`);
 
   const amPath = `data/daily/${date}-am.json`;
   if(fs.existsSync(rel(amPath))){
@@ -830,6 +836,15 @@ try {
     okNew(vl.includes('"PHASE_PM_SLIM_REWRITE"')&&vl.includes('"PHASE_PM_SLIM_REVIEW"')&&vl.includes('const SL=session==="pm"&&RP.pmSlim(phase,date);'),'validator: slim review-phase PM (one framed twist rewrite, no self_check, one retell with reference)');
     okNew(rp.pm_slim&&rp.pm_slim.from==='2026-11-17','review phase carries the slim PM rule from 2026-11-17');
     okNew(/function dlgPractice\(x\)/.test(hv)&&hv.includes("</div></div>`).join('')+dlgPractice(x));")&&lt.includes('dailyLightFrame')&&lt.includes('x.review.retell_reference'),'page: 藏台词 under review-phase dialogues, sentence frame and folded reference retell');
+  }
+
+  // 2026-12-01 (REGRESSION-GUARD §60): lighter review-phase PM built around one dialogue.
+  {
+    const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
+    const vl=read('.github/scripts/validate-lesson-candidate.js'),rph=read('.github/scripts/review-phase.js'),rk=read('.github/scripts/rank-review-candidates.js'),hv=read('data/history-v2.js'),lt=read('data/daily-light-test.js'),rp=JSON.parse(read('data/review-phase.json'));
+    okNew(['PHASE_PM_LITE_CARD','PHASE_PM_LITE_INTRO','PHASE_PM_LITE_DIALOGUE_WORDS','PHASE_PM_LITE_TWIST','PHASE_PM_LITE_EXPLAIN','PHASE_PM_LITE_REVIEW'].every(c=>vl.includes('"'+c+'"'))&&vl.includes('mode==="retell"'),'validator: lighter PM (thin cards, short background, card words in the dialogue, short twist / explanations, no retell, Sunday retell challenge)');
+    okNew(rp.pm_lite&&rp.pm_lite.from==='2026-12-02'&&rp.pm_lite.counts&&JSON.stringify(rp.pm_lite.counts.pm_application)==='[0,0]'&&/function pmLite\(/.test(rph)&&rk.includes('RP.pmLite(phase,a.date)'),'review phase carries the lighter PM rule from 2026-12-02 (no application cards; ranking follows it)');
+    okNew(hv.includes("x.reading.intro?'对话背景':'阅读'")&&lt.includes("it.mode==='retell'"),'page: 对话背景 label and the Sunday retell challenge');
   }
 
   // 2026-11-17 (REGRESSION-GUARD §54): slim review-phase AM back half.

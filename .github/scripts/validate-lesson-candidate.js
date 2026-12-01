@@ -59,6 +59,8 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
   check((Array.isArray(lesson.vocab)?lesson.vocab:[]).every(v=>!v||v.everyday===undefined||str(v.everyday)),"VOCAB_EVERYDAY_INVALID","vocab[].everyday, when present, is a non-empty string");
   // Slim 18:00 back half (2026-11-16 user decision, REVIEW-PHASE.md 3.1). SL=false keeps the old PM contract unchanged.
   const SL=session==="pm"&&RP.pmSlim(phase,date);
+  // Lighter 18:00 lesson built around one dialogue (2026-12-01 user decision, REVIEW-PHASE.md 3.2). PL=null keeps every PM rule unchanged.
+  const PL=session==="pm"&&typeof RP.pmLite==="function"?RP.pmLite(phase,date):null;
   // Slim 08:00 back half (2026-11-17 user decision, REVIEW-PHASE.md 2.2). AS=false keeps the old AM contract unchanged.
   const AS=session==="am"&&RP.amSlim(phase,date);
   // 中文 → 选印尼语 sentence quiz items (2026-11-17 user decision, REVIEW-PHASE.md 2.5). AZ=false keeps the old AM quiz contract.
@@ -90,12 +92,15 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
   const fields=session==="am"?["word","display","audio_text","cn","en","root","root_cn","formation","example","example_cn","synonym_note","is_oral_new"]:["word","display","audio_text","cn","en","root","root_cn","formation","example","example_cn","synonym_note","usage_note","source_group","is_new","is_oral_new"];
   vocab.forEach((v,i)=>{
     fields.forEach(f=>check(has(v,f),"VOCAB_FIELD_MISSING","vocab["+i+"] "+f));
-    ["word","display","audio_text","cn","en","formation","example","example_cn","synonym_note"].forEach(f=>check(str(v?.[f]),"VOCAB_FIELD_EMPTY","vocab["+i+"] "+f));
+    ["word","display","audio_text","cn","en","formation","example","example_cn",...(PL?[]:["synonym_note"])].forEach(f=>check(str(v?.[f]),"VOCAB_FIELD_EMPTY","vocab["+i+"] "+f));
+    // Thin cards (3.2): formation one short line; synonym_note only when a word really has a confusable partner ("" otherwise).
+    if(PL)check(typeof v?.synonym_note==="string"&&String(v.formation||"").length<=PL.card_note_max&&String(v.synonym_note).length<=PL.card_note_max,"PHASE_PM_LITE_CARD","vocab["+i+"] "+word(v)+": formation and synonym_note at most "+PL.card_note_max+" characters each (synonym_note may be \"\")");
     if(str(v?.root))check(str(v.root_cn),"ROOT_CN_MISSING","vocab["+i+"] root_cn");
     check(typeof v?.is_oral_new==="boolean","VOCAB_ORAL_FLAG","vocab["+i+"] flag");
   });
-  {const rd=SP?SP.reading:session==="am"?C.am_reading:RP.LEGACY.am_reading;
-  check(range(count(lesson.reading?.text),rd[0],rd[1])&&str(lesson.reading?.cn),"READING_INVALID",rd[0]+"-"+rd[1]+" Indonesian words plus Chinese required");}
+  {const rd=SP?SP.reading:PL?PL.intro:session==="am"?C.am_reading:RP.LEGACY.am_reading;
+  check(range(count(lesson.reading?.text),rd[0],rd[1])&&str(lesson.reading?.cn),"READING_INVALID",(PL?"Background before the dialogue: ":"")+rd[0]+"-"+rd[1]+" Indonesian words plus Chinese required");
+  if(PL)check(lesson.reading?.intro===true,"PHASE_PM_LITE_INTRO","reading.intro must be true: the 18:00 reading is now the 2-3 sentence background shown before the dialogue");}
   const choice=(q,i,label)=>{
     const opts=Array.isArray(q?.options)?q.options:[],a=q?.answer_index;
     const valid=opts.length>=2&&opts.every(str)&&new Set(opts.map(norm)).size===opts.length&&Number.isInteger(a)&&a>=0&&a<opts.length;
@@ -247,18 +252,23 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
     if(session==="pm"&&RP.pmPractice(phase,date)){const dl=Array.isArray(lesson.dialogue?.lines)?lesson.dialogue.lines:[],sp=new Set(dl.map(l=>l&&String(l.speaker))),pr=lesson.dialogue?.practice,pl=Array.isArray(pr?.lines)?pr.lines:[];
       const same=new Set(dl.map(l=>norm(l&&l.id).replace(/[.,!?…"“”]/g,"").trim())),verbatim=pl.filter(l=>same.has(norm(l&&l.id).replace(/[.,!?…"“”]/g,"").trim())).length;
       check(pr&&!Array.isArray(pr)&&sp.has(String(pr.role))&&range(pl.length,4,6)&&pl.every(l=>l&&sp.has(String(l.speaker))&&str(l.id)&&str(l.cn)&&String(l.id).trim().split(/\s+/).length<=12)&&pl.filter(l=>String(l.speaker)===String(pr.role)).length>=2&&verbatim<=Math.floor(pl.length/2),"PHASE_PM_PRACTICE","Review phase: dialogue.practice {role (a dialogue speaker), lines: 4-6 {speaker,id,cn}, each id ≤12 words, role ≥2 lines, at most half copied verbatim from the dialogue}");}
+    if(PL){const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),dtext=" "+(Array.isArray(lesson.dialogue?.lines)?lesson.dialogue.lines:[]).map(l=>norm(l&&l.id)).join(" | ")+" ";
+      const missing=vw.filter(w=>w&&!new RegExp("(^|[^a-z])"+esc(w)+"(?:nya|lah|kah|pun|ku|mu)?([^a-z]|$)").test(dtext));
+      check(!missing.length,"PHASE_PM_LITE_DIALOGUE_WORDS","Every word card must be used in the dialogue (the background reading is too short to carry them): "+missing.join(", "));}
     if(P){const L=Array.isArray(lesson.dialogue?.lines)?lesson.dialogue.lines.length:0,tw=lesson.dialogue?.twist;
       check(Number.isInteger(tw)&&tw>=1&&tw<L,"PHASE_PM_TWIST","Review phase: dialogue.twist must be the index (1.."+(L-1)+") of the line where the situation changes");
       check(Array.isArray(lesson.rewrite)&&lesson.rewrite.some(x=>x&&x.kind==="twist"),"PHASE_PM_TWIST","Review phase: one rewrite task with kind \"twist\" (respond to the change)");}
     check(!has(lesson,"rewrite_application"),"PM_LEGACY_REWRITE","Use root rewrite");
     check(Array.isArray(lesson.rewrite)&&range(lesson.rewrite.length,SL?1:3,SL?2:4)&&lesson.rewrite.every(x=>["task","reference_answer","reference_cn"].every(k=>str(x?.[k]))),"PM_REWRITE_INVALID",SL?"Review phase: 1 rewrite (the twist; Sunday also the challenge), each bilingual":"3-4 bilingual rewrite tasks required");
     if(SL){const rw=Array.isArray(lesson.rewrite)?lesson.rewrite:[],tw=rw.filter(x=>x&&x.kind==="twist");
-      check(tw.length===1&&str(tw[0].frame)&&/……|___/.test(tw[0].frame)&&rw.every(x=>x&&(x.kind==="twist"||x.kind==="challenge")),"PHASE_PM_SLIM_REWRITE","Review phase: exactly one rewrite with kind \"twist\" and a fill-in frame (blanks as …… or ___); any other rewrite must be the Sunday challenge");}
+      check(tw.length===1&&str(tw[0].frame)&&/……|___/.test(tw[0].frame)&&rw.every(x=>x&&(x.kind==="twist"||x.kind==="challenge")),"PHASE_PM_SLIM_REWRITE","Review phase: exactly one rewrite with kind \"twist\" and a fill-in frame (blanks as …… or ___); any other rewrite must be the Sunday challenge");
+      if(PL&&tw.length)check(String(tw[0].task||"").length<=PL.twist_task_max,"PHASE_PM_LITE_TWIST","The twist task text is at most "+PL.twist_task_max+" characters (2-3 short sentences; the frame carries the rest)");}
     const test=lesson.daily_test,qs=Array.isArray(test?.questions)?test.questions:[];
     // 2026-11-22: the Sunday weekly test is 4 choice + 3 fill + 2 order from weekly_test_size.from; every other PM 3 + 2 + 1.
     const TS=RP.pmTestShape(phase,date,themes);
     check(!has(test,"items")&&qs.length===TS.choice+TS.fill+TS.order&&qs.filter(q=>q?.type==="choice").length===TS.choice&&qs.filter(q=>q?.type==="fill").length===TS.fill&&qs.filter(q=>q?.type==="order").length===TS.order,"PM_TEST_SCHEMA","Only "+TS.choice+" choice + "+TS.fill+" fill + "+TS.order+" order in questions");
     qs.filter(q=>q?.type==="choice").forEach((q,i)=>choice(q,i,"prompt"));
+    if(PL)qs.forEach((q,i)=>check(String(q?.explain||"").length<=PL.explain_max,"PHASE_PM_LITE_EXPLAIN","Question "+(i+1)+": explain at most "+PL.explain_max+" characters (one or two sentences)"));
     qs.filter(q=>q?.type==="fill").forEach((q,i)=>check(/^填空\s*[：:]/.test(q.prompt||"")&&/[（(][^（）()]+[）)]/.test(q.prompt||"")&&str(q.answer)&&str(q.explain),"PM_FILL_INVALID","Fill "+(i+1)));
     qs.filter(q=>q?.type==="order").forEach(q=>{
       check(/按照中文|根据中文/.test(q.prompt||"")&&range(q.tokens?.length,5,8)&&q.tokens.every(str)&&str(q.answer)&&str(q.answer_cn)&&str(q.explain),"PM_ORDER_INVALID","Order structure");
@@ -266,8 +276,9 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
     });
     if(SL)check(test?.self_check===undefined,"PM_SELF_CHECK_INVALID","Review phase: no self_check (the lesson-end recall and the card ratings cover it)");
     else check(Array.isArray(test?.self_check)&&test.self_check.length>0&&test.self_check.every(str),"PM_SELF_CHECK_INVALID","Nonempty self_check");
-    check(lesson.review&&!Array.isArray(lesson.review)&&str(lesson.review.title)&&Array.isArray(lesson.review.steps)&&lesson.review.steps.length>0&&lesson.review.steps.every(str),"PM_FINAL_REVIEW_INVALID","Review {title,steps[]}");
-    if(SL)check(lesson.review&&Array.isArray(lesson.review.steps)&&lesson.review.steps.length===1&&str(lesson.review.retell_reference)&&str(lesson.review.retell_reference_cn),"PHASE_PM_SLIM_REVIEW","Review phase: review = one optional 30-second retell step + retell_reference (Indonesian) + retell_reference_cn");
+    if(PL)check(lesson.review===undefined,"PHASE_PM_LITE_REVIEW","No review / retell in the lighter 18:00 lesson (the retell moved to the Sunday challenge)");
+    else check(lesson.review&&!Array.isArray(lesson.review)&&str(lesson.review.title)&&Array.isArray(lesson.review.steps)&&lesson.review.steps.length>0&&lesson.review.steps.every(str),"PM_FINAL_REVIEW_INVALID","Review {title,steps[]}");
+    if(SL&&!PL)check(lesson.review&&Array.isArray(lesson.review.steps)&&lesson.review.steps.length===1&&str(lesson.review.retell_reference)&&str(lesson.review.retell_reference_cn),"PHASE_PM_SLIM_REVIEW","Review phase: review = one optional 30-second retell step + retell_reference (Indonesian) + retell_reference_cn");
   }
 
   // Review phase: every lesson names its theme and day role, which must match data/themes.json for this date.
@@ -295,12 +306,17 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
     if(plan&&plan.day_role==="weekly_test"&&session==="pm"){
       // Sunday open-speaking challenge: one rewrite with kind "challenge" naming 2+ of this week's functions it practises.
       const ch=Array.isArray(lesson.rewrite)?lesson.rewrite.filter(r=>r&&r.kind==="challenge"):[];
-      check(ch.length===1&&Array.isArray(ch[0].functions)&&new Set(ch[0].functions).size>=2&&ch[0].functions.every(id=>fns.some(f=>f.id===id)),"PHASE_WEEKLY_CHALLENGE","Weekly test: exactly one rewrite with kind \"challenge\" listing 2+ of this week's function ids in functions");
       // Sunday PM test covers this theme week: 6-12 week words, each taught or reviewed in a lesson since Monday, each tested.
       const weekStart=new Date(Date.parse(date+"T00:00:00Z")-6*86400000).toISOString().slice(0,10);
       const weekSet=new Set();
       for(const h of [...(Array.isArray(reviewHistory)?reviewHistory:[]),sameDayAm].filter(Boolean))
         if(h.date>=weekStart&&h.date<=date)[...ws(h.vocab),...ws(h.review_vocab),...ws(h.cycle_vocab)].forEach(w=>weekSet.add(w));
+      if(PL){ // 3.2: the challenge retells this week's serial story (08:00 episodes), with 3-6 hint words from this week's lessons.
+        const c=ch[0],hw=ws(c&&c.words),ref=" "+norm(c&&c.reference_answer)+" ";
+        check(ch.length===1&&c.mode==="retell"&&range(hw.length,3,6)&&new Set(hw).size===hw.length&&range(count(c.reference_answer),40,100),"PHASE_WEEKLY_CHALLENGE","Weekly test: exactly one rewrite with kind \"challenge\", mode \"retell\" (retell this week's serial story), words: 3-6 hint words, a 40-100-word reference retell");
+        hw.forEach(w=>{check(weekSet.has(w),"PHASE_WEEKLY_CHALLENGE","Retell hint word not in this week's lessons: "+w);check(ref.includes(" "+w),"PHASE_WEEKLY_CHALLENGE","Retell hint word not used in the reference retell: "+w)});
+      }
+      else check(ch.length===1&&Array.isArray(ch[0].functions)&&new Set(ch[0].functions).size>=2&&ch[0].functions.every(id=>fns.some(f=>f.id===id)),"PHASE_WEEKLY_CHALLENGE","Weekly test: exactly one rewrite with kind \"challenge\" listing 2+ of this week's function ids in functions");
       const ww=ws(lesson.daily_test?.week_words),qs=Array.isArray(lesson.daily_test?.questions)?lesson.daily_test.questions:[];
       const qtext=norm(JSON.stringify(qs));
       check(range(ww.length,6,12)&&new Set(ww).size===ww.length,"PHASE_WEEKLY_TEST","Weekly test: daily_test.week_words lists 6-12 distinct words");

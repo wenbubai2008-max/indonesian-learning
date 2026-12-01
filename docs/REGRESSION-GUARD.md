@@ -893,3 +893,13 @@
 - **掌握线**：快车道词 2 次跨日验证即 `stable`，其余仍 3 次（间隔 2/4/7 天不变）；任何失败都清除 `fast_track`。stable 后清除弱项原因、转 mastered 的规则不变。上文「主动掌握 = 三次跨日打字回忆」从此指「三次（快车道两次）跨日限时回想」。
 - **打字**只剩兜底：某个词凑不出 2 个干扰项时才出现输入框。
 - **守卫**：`vocab-ui-regression-guard.js` 原来检查第 3 关自我确认（`autoSelfCheck`），改为检查 `buildSentence` 与 `data-retry`；`test-cross-module-training.js` 新增快车道、两次稳定、第 4 关模糊不计数、第 3 关第二次拼对不升级、失败清除快车道、进度行「跨日验证 x/2 · 快车道」。
+
+## 60. 2026-12-01 晚课减量：只围着一段对话练（用户决定，2026-12-02 晚课起）
+
+- **起因**：用户觉得晚课时间太长、容易不集中。复查 11-24 至 12-01 的 8 节晚课：文字量约为早课的 1.7 倍（12-01 晚课约 1.7 万字，早课约 1.2 万字），8 张厚词卡、和对话重复的 110 词阅读、三次开口练习、6 道长解析小测；约三分之一的词卡词只在阅读里出现。用户先后确认去掉阅读、去掉复述（复述挪到周日），最后说「那你修改吧」。
+- **规则**（复习阶段，`data/review-phase.json` 的 `pm_lite.from` = 2026-12-02；之前、开关关闭、早课都不变）：词卡 4–6 张（目标 5），没有应用卡；`formation` / `synonym_note` 各 ≤150 字，`synonym_note` 可为 `""` 但字段保留；`reading` 变成 25–60 词的对话背景并带 `intro: true`；每个词卡词都要在对话台词里出现；对话 8–10 行；转折题 `task` ≤120 字；平时小测 2 选择 + 1 填空 + 1 排序（周日本周小测仍 9 题），`explain` ≤90 字；不写 `review`；自然复现最低 6 个；周日开口挑战改成 `mode: "retell"` 复述本周连载（3–6 个本周词作提示、40–100 词参考复述），不再要求 `functions`。说明在 `docs/tasks/REVIEW-PHASE.md` 3.2 和第四节；校验码 `PHASE_PM_LITE_CARD`、`PHASE_PM_LITE_INTRO`、`PHASE_PM_LITE_DIALOGUE_WORDS`、`PHASE_PM_LITE_TWIST`、`PHASE_PM_LITE_EXPLAIN`、`PHASE_PM_LITE_REVIEW`，周日仍是 `PHASE_WEEKLY_CHALLENGE`。
+- **实现**：`review-phase.js` 新增 `pmLite()`；`counts()` 在该日起用 `pm_lite.counts` 覆盖晚课数量，`pmTestShape()` 平时返回 `pm_lite.test`，`recurrenceMin()` 晚课返回 `pm_lite.recurrence_min`。`rank-review-candidates.js` 的复习词数改为 `pm_target − 新词 − min(2, application 上限)`（以前写死减 2，旧日期结果不变），减量日清空 `application_candidates` 并输出 `pm_lite`。
+- **页面**：`history-v2.js` 遇到 `reading.intro` 把标题写成「对话背景」、不显示「阅读 1」标签，阅读框本身不变；`daily-light-test.js` 的开口挑战遇到 `mode: "retell"` 显示「复述本周连载」和提示词。没有 `review` 的课程本来就不显示复盘。旧课程显示不变。`index.html` 两个脚本的缓存哈希已更新。
+- **按 §53 搜过写死的数字**：守卫的“最近晚课”复盘检查、“最新晚课” synonym_note 非空、阅读 80–120 词、复盘结构四处改为按日期套用 `PLITE(d)`；词卡数、分组数、对话行数、小测题型本来就走 `PC(d)` / `PTS(d)`，自动跟随。
+- **不变**：早课、`learning-pool-rules.json` 的基础合同、词库与资格公式、冷却轮换、藏台词精简版、转折题 `frame`、不写 self_check、主题新词、周日 9 题。
+- **守卫 / 测试**：`test-review-phase.js` 新增 4 项（合格样例、每条规则各自报错、生效日前不变、周日复述挑战）；守卫检查上述校验码、`pm_lite.from`、排序脚本跟随、两处页面文字。
