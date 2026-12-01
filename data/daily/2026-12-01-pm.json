@@ -1,0 +1,371 @@
+{
+  "date": "2026-12-01",
+  "session": "pm",
+  "time": "18:00",
+  "day": 102,
+  "title": "18:00 晚课｜Blangko Habis, Pak RT Mau ke Solo · 介绍信空白表用完了，组长明早要去梭罗",
+  "write_status": "lesson_complete",
+  "phase": {
+    "theme_id": "government",
+    "day_role": "core"
+  },
+  "new_words": [
+    "surat pengantar",
+    "kelurahan"
+  ],
+  "vocab": [
+    {
+      "word": "surat pengantar",
+      "display": "surat pengantar",
+      "audio_text": "surat pengantar",
+      "cn": "介绍信（由邻里组长 RT、社区长 RW 或单位开出，带去下一个部门办事用）",
+      "en": "referral letter; cover letter (from the neighbourhood head)",
+      "root": "antar",
+      "root_cn": "送；陪同前往",
+      "formation": "surat（信、文件）+ pengantar（peN- + antar，把人或事“送过去”的东西）→ surat pengantar，字面是“把你送到下一站的信”。今天08:00学过 pengantar 一词，今晚学它在办事时最常用的整体说法。常见搭配：minta surat pengantar ke / dari Pak RT（找邻里组长开介绍信）、surat pengantar RT/RW（邻里组、社区开的介绍信）、tanda tangan dan cap di surat pengantar（在介绍信上签字盖章）、blangko surat pengantar（介绍信的空白表格）。",
+      "example": "Kantor kelurahan kami pindah ke bangunan baru, tapi syaratnya tetap sama: bawa surat pengantar dari RT dan RW.",
+      "example_cn": "我们的区公所搬进了新楼，不过要求还是一样：带上邻里组长和社区长开的介绍信。",
+      "synonym_note": "surat pengantar 和 surat keterangan：surat pengantar 是办事的“第一步”，RT 开给区公所看，证明你确实是这里的居民；surat keterangan 是证明信本身，比如 surat keterangan usaha（营业证明）、surat keterangan domisili（居住证明），在区公所办好以后才拿到。口语说法：常省成 pengantar RT（Udah minta pengantar RT belum?）。",
+      "everyday": "办事时口语常说 pengantar RT / minta pengantar；正式文件写 surat pengantar",
+      "usage_note": "今晚新学，本周“政府办事”主题词。在印尼去区公所办几乎任何证明，都要先拿到它：Sinta 晚上去邻里组长家开介绍信。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "kelurahan",
+      "display": "kelurahan",
+      "audio_text": "kelurahan",
+      "cn": "区公所；街道办（城市里最基层的政府办事处）",
+      "en": "urban village office; sub-district administration",
+      "root": "lurah",
+      "root_cn": "区长（kelurahan 的负责人）",
+      "formation": "ke- + lurah + -an → kelurahan，“lurah 管辖的地方和机构”，和 camat → kecamatan（区，比 kelurahan 高一级）构词一样。完整说法 kantor kelurahan（区公所的办公楼）。常见搭配：ke kelurahan（去区公所）、urus surat di kelurahan（在区公所办证明）、Pak Lurah / Bu Lurah（区长）、petugas kelurahan（区公所工作人员）。",
+      "example": "Hari Senin antrean di kelurahan biasanya panjang, jadi sebaiknya datang sebelum jam delapan.",
+      "example_cn": "星期一区公所一般排长队，所以最好八点前到。",
+      "synonym_note": "kelurahan、desa、kecamatan：城市里最基层的单位叫 kelurahan，负责人 lurah 是政府派的公务员；乡下同一级叫 desa（村），负责人 kepala desa 由村民选出。往上一级是 kecamatan（负责人 camat）。办事顺序一般是 RT → RW → kelurahan → kecamatan。口语说法：直接说 kelurahan（Besok aku ke kelurahan）；书面、地址里写 kantor kelurahan / Kelurahan + 地名。",
+      "everyday": "日常就说 ke kelurahan；公文、地址里写 kantor kelurahan / Kelurahan ＋地名",
+      "usage_note": "今晚新学，本周“政府办事”主题词。Sinta 要去区公所开营业证明，银行贷款需要它。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "meningkatkan",
+      "display": "meningkatkan",
+      "audio_text": "meningkatkan",
+      "cn": "提高；提升；增加（使某事物上升）",
+      "en": "to increase; to improve; to raise",
+      "root": "tingkat",
+      "root_cn": "层；级别；程度",
+      "formation": "meN- + tingkat + -kan → meningkatkan（t 开头，meN- 变 men-，t 脱落）。-kan 让它变成“使……上升”，后面必须接宾语。同词根：meningkat（自己上升、增加，不带宾语）、peningkatan（提高、增长，名词）、tingkat（级别、程度）、bertingkat（多层的：rumah bertingkat）。常见搭配：meningkatkan produksi / penjualan / kualitas（提高产量 / 销量 / 质量）、meningkatkan keamanan（加强安全）、meningkatkan kemampuan（提高能力）。",
+      "example": "Penjualannya bulan ini cukup mengesankan, jadi dia mau meningkatkan produksi.",
+      "example_cn": "她这个月的销量相当亮眼，所以她想提高产量。",
+      "synonym_note": "meningkatkan 和 meningkat 最容易混：meningkatkan 是“（人）提高某样东西”，后面带宾语（Dia meningkatkan produksi 她提高产量）；meningkat 是“（东西）自己上升”，不带宾语（Pesanan meningkat 订单增加了）。说成 Dia meningkat produksi 是错的。名词“提高、增长”用 peningkatan（peningkatan penjualan 销量增长）。口语说法：说价格、数量时常用 naikin（Harganya dinaikin），说质量、能力时日常也照说 meningkatkan。",
+      "everyday": "说价格、数量常用 naikin / naik；说质量、能力时日常也说 meningkatkan",
+      "usage_note": "此前学过、最近答错过的词，今晚重点复习，重点分清 meningkat / meningkatkan。Sinta 想借钱买大灶，提高产量。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "bergabung",
+      "display": "bergabung",
+      "audio_text": "bergabung",
+      "cn": "加入（团体、组织）；合到一起",
+      "en": "to join (a group); to merge",
+      "root": "gabung",
+      "root_cn": "合在一起；联合",
+      "formation": "ber- + gabung → bergabung，后面常接 dengan（bergabung dengan kelompok 加入小组）。同词根：gabung（口语直接用：Boleh gabung?）、menggabungkan（把……合并）、gabungan（联合的、合起来的）。常见搭配：bergabung dengan tim / komunitas / perusahaan（加入团队 / 社群 / 公司）、ikut bergabung（也加入）、resmi bergabung（正式加入）。",
+      "example": "Sejak bergabung dengan komunitas lari, dia nggak pernah lupa peregangan dulu sebelum lari.",
+      "example_cn": "自从加入跑步社群以后，她跑步前从来不忘做拉伸。（nggak = tidak）",
+      "synonym_note": "bergabung、ikut、masuk：ikut 是“参加”某次活动（ikut pelatihan 参加培训）；masuk 是“进入”学校、公司、社团（masuk klub 进俱乐部）；bergabung dengan 强调“成为团体的一员、和大家合到一起”，加入团队、社群、公司时 masuk 和 bergabung 常可互换，bergabung 听起来更正式一点。口语说法：gabung（Yuk, gabung grup WA kita!）。",
+      "everyday": "聊天多说 gabung（Boleh gabung?）；bergabung 多用于叙述、通知",
+      "usage_note": "此前学过的词，已经一个多月没复习。Sinta 去年加入了社区妈妈们的小微企业小组。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "berjuang",
+      "display": "berjuang",
+      "audio_text": "berjuang",
+      "cn": "奋斗；拼搏；（为某事）斗争",
+      "en": "to struggle; to fight (for); to strive",
+      "root": "juang",
+      "root_cn": "斗争；奋斗",
+      "formation": "ber- + juang → berjuang。同词根：perjuangan（奋斗、斗争的过程）、pejuang（战士；奋斗者：pejuang kemerdekaan 独立战士）、memperjuangkan（为……争取：memperjuangkan hak 争取权利）。常见搭配：berjuang untuk …（为……奋斗）、berjuang melawan penyakit（和疾病抗争）、berjuang dari nol（白手起家）、berjuang keras（拼命奋斗）。",
+      "example": "Setelah operasi, ayahnya masih berjuang menjalani masa pemulihan.",
+      "example_cn": "手术后，他父亲还在艰难地度过康复期。",
+      "synonym_note": "berjuang 和 berusaha：berusaha 是“努力、尽力去做”，日常小事也能用（Saya berusaha datang tepat waktu）；berjuang 强调在困难、压力下长时间拼搏，分量更重，用在创业、治病、争取权利这类事上。bekerja keras 是“辛苦工作”，只说干活卖力。口语说法：日常也说 berjuang，常加语气：Lagi berjuang nih!（正在拼呢！）。",
+      "usage_note": "此前学过的词，已经一个多月没复习。Sinta 两年来一直在家里的厨房拼搏，把盒饭生意做起来。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "menunjukkan",
+      "display": "menunjukkan",
+      "audio_text": "menunjukkan",
+      "cn": "出示；给……看；表明、显示",
+      "en": "to show; to indicate",
+      "root": "tunjuk",
+      "root_cn": "指；指出",
+      "formation": "meN- + tunjuk + -kan → menunjukkan（t 开头，meN- 变 men-，t 脱落）。同词根：menunjuk（用手指指；指定、任命）、ditunjukkan（被出示、被显示）、petunjuk（指示、说明）、pertunjukan（演出）。常见搭配：menunjukkan KTP / bukti（出示身份证 / 证据）、menunjukkan jalan（指路）、menunjukkan bahwa …（表明……）、data / hasil tes menunjukkan …（数据 / 检查结果显示……）。",
+      "example": "Foto dari drone menunjukkan banyak sampah plastik mengapung di sepanjang sungai.",
+      "example_cn": "无人机拍的照片显示，整条河上漂着很多塑料垃圾。",
+      "synonym_note": "menunjukkan、menunjuk、memperlihatkan：menunjuk 是用手指“指”（menunjuk ke arah loket 指着窗口那边），也有“指定”的意思（Dia ditunjuk jadi ketua 他被指定当组长）；menunjukkan 是“把东西拿给人看”或“表明”；memperlihatkan 也是“给人看”，两者在出示东西时常可互换，menunjukkan 用得更广，还能说数据、结果“显示”。口语说法：nunjukin（Coba tunjukin KTP-nya）；办事窗口、通知里用 menunjukkan。",
+      "everyday": "聊天多说 nunjukin / tunjukin；窗口、通知、新闻里用 menunjukkan",
+      "usage_note": "此前多次答错的重点弱词，今晚再练一次：在区公所办事，要出示身份证原件，还要拿回执给银行看。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "dimaksudkan",
+      "display": "dimaksudkan",
+      "audio_text": "dimaksudkan",
+      "cn": "（被）用意是；目的是……；本来是打算……",
+      "en": "to be intended (for); to be meant (as)",
+      "root": "maksud",
+      "root_cn": "意思；用意；目的",
+      "formation": "di- + maksud + -kan → dimaksudkan，常接 untuk：dimaksudkan untuk …（目的是……、是为了……）。同词根：maksud（意思、目的）、bermaksud（打算、有意）、yang dimaksud（所说的那个、指的是）、maksudnya（意思是、也就是说）。常见搭配：dimaksudkan untuk membantu …（是为了帮助……）、tidak dimaksudkan untuk …（本意不是要……）、surat ini dimaksudkan untuk …（本信用于……）。",
+      "example": "Taman kecil di depan bangunan baru itu dimaksudkan untuk tempat anak-anak bermain.",
+      "example_cn": "那栋新楼前面的小花园，本来是给孩子们玩耍的地方。",
+      "synonym_note": "dimaksudkan 和 yang dimaksud：dimaksudkan untuk 说“用途、目的、本意”（Aturan ini dimaksudkan untuk melindungi warga 这条规定是为了保护居民）；yang dimaksud 是“所指的那个”（Dokumen yang dimaksud adalah KTP 所指的文件是身份证）。bermaksud 是主动的“打算”（Saya bermaksud mengajukan pinjaman 我打算申请贷款）。口语说法：聊天里常说 maksudnya buat …（Maksudnya buat apa?）；dimaksudkan 多出现在公文、介绍信和说明里。",
+      "everyday": "聊天多说 maksudnya buat … / tujuannya buat …；dimaksudkan 偏书面，公文、说明里常见",
+      "usage_note": "此前多次答错的重点弱词，今晚再练一次：组长在介绍信上写明这封信的用途。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "kelompok",
+      "display": "kelompok",
+      "audio_text": "kelompok",
+      "cn": "小组；团体；群（一群人或东西）",
+      "en": "group",
+      "root": "kelompok",
+      "root_cn": "组；群",
+      "formation": "单纯名词。派生：berkelompok（成组、分组：bekerja berkelompok 分组做事）、sekelompok（一群：sekelompok anak muda 一群年轻人）、mengelompokkan（把……分组）、pengelompokan（分组、分类）。常见搭配：kelompok belajar（学习小组）、kerja kelompok（小组作业）、kelompok UMKM（小微企业小组）、ketua kelompok（组长）、dibagi menjadi tiga kelompok（分成三组）。",
+      "example": "Satu kelompok turis asing berjemur di pinggir kolam sejak pagi.",
+      "example_cn": "一群外国游客从早上就在泳池边晒太阳。",
+      "synonym_note": "kelompok、grup、rombongan、komunitas：kelompok 是最普通的“组、群体”，正式非正式都能用；grup 是口语、网络上常说的“群、团体”（grup WA 微信群那种）；rombongan 是一起出行的一伙人（rombongan wisata 旅行团）；komunitas 是因共同兴趣聚在一起的社群（komunitas lari 跑步社群）。口语说法：聊天里的“群”多说 grup（Udah masuk grup belum?）。",
+      "everyday": "聊天里的“群”多说 grup（grup WA）；kelompok 用于小组、分组、团体",
+      "usage_note": "此前学过的词，今晚换到小生意的场景里用：社区里做小生意的妈妈们组成了一个小组，互相帮忙。",
+      "source_group": "application",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "title": "Modal untuk Kompor Besar · 为了大灶的本钱",
+    "text": "Sudah dua tahun Bu Sinta berjuang membangun usaha nasi kotak dari dapur rumahnya di Bekasi. Bulan ini pesanan dari kantor-kantor meledak, dan keuntungannya mulai lumayan. Untuk meningkatkan produksi, dia ingin mengajukan pinjaman modal ke bank untuk membeli kompor besar. Tapi bank meminta surat keterangan usaha dari kelurahan. Untungnya, sejak tahun lalu dia sudah bergabung dengan kelompok UMKM ibu-ibu di RW-nya. Ketua kelompoknya, Bu Yani, memberi saran: \"Sebaiknya minta surat pengantar dari Pak RT dulu. Dan ingat, uang pinjaman jangan dipakai boros, ya.\" Malam itu, hujan lebat baru saja berhenti. Bu Sinta berjalan ke rumah Pak RT di ujung gang sambil membawa KTP, KK, dan foto tempat usahanya. Dia berharap urusannya selesai malam itu juga.",
+    "cn": "Sinta 太太在贝卡西自家厨房里做盒饭生意，已经拼了两年。这个月各个公司的订单一下子多得爆了，利润也开始可观起来。为了提高产量，她想向银行贷一笔本钱，买一个大灶。可是银行要求她出示区公所开的营业证明。好在她去年就加入了社区（RW）里妈妈们的小微企业小组。小组组长 Yani 阿姨给她出主意：“最好先找邻里组长开一张介绍信。还有，记住，贷来的钱别乱花啊。”那天晚上，大雨刚停。Sinta 带着身份证、户口本和营业场所的照片，走到巷子尽头的邻里组长家。她希望当晚就能把事情办妥。"
+  },
+  "dialogue": {
+    "title": "晚上在邻里组长家：介绍信空白表用完了，组长明早还要出远门",
+    "twist": 4,
+    "lines": [
+      {
+        "speaker": "Pak RT",
+        "id": "Eh, Bu Sinta. Masuk, Bu. Ada perlu apa malam-malam begini?",
+        "cn": "哎，Sinta 太太。快进来。这么晚了有什么事？"
+      },
+      {
+        "speaker": "Bu Sinta",
+        "id": "Maaf ganggu, Pak. Syaratnya apa saja untuk ngurus surat keterangan usaha di kelurahan?",
+        "cn": "打扰了，组长。在区公所办营业证明需要哪些条件？（ganggu = mengganggu，ngurus = mengurus）"
+      },
+      {
+        "speaker": "Pak RT",
+        "id": "Bawa KTP, KK, foto tempat usaha, sama surat pengantar dari saya. Di sana nanti Ibu juga harus menunjukkan KTP asli. Usaha nasi kotaknya lagi rame, ya? Kabarnya udah menyebar ke mana-mana.",
+        "cn": "带上身份证、户口本、营业场所的照片，还有我开的介绍信。到了那儿还得出示身份证原件。你的盒饭生意最近很火吧？到处都在传呢。（sama = dan，rame = ramai，udah = sudah）"
+      },
+      {
+        "speaker": "Bu Sinta",
+        "id": "Alhamdulillah, Pak. Saya mau pinjam modal ke bank buat meningkatkan produksi. KTP, KK, sama fotonya udah saya bawa.",
+        "cn": "托福托福。我想向银行贷点本钱，提高产量。身份证、户口本和照片我都带来了。（buat = untuk）"
+      },
+      {
+        "speaker": "Pak RT",
+        "id": "Waduh, masalahnya blangko surat pengantarnya habis, Bu. Saya juga besok subuh berangkat ke Solo, baru pulang hari Jumat.",
+        "cn": "哎呀，问题是介绍信的空白表格用完了。我明天天不亮还要去梭罗，星期五才回来。"
+      },
+      {
+        "speaker": "Bu Sinta",
+        "id": "Yah, Jumat? Saya sudah bikin janji sama bank hari Kamis, tapi tanpa surat dari kelurahan, pengajuannya nggak bisa diproses.",
+        "cn": "啊，星期五？我已经和银行约好星期四了，可是没有区公所的证明，贷款申请就办不了。（bikin = membuat，nggak = tidak）"
+      },
+      {
+        "speaker": "Bu RT",
+        "id": "Pak, file blangkonya kan ada di HP Bapak. Kirim aja ke Bu Sinta, biar dia print di depan gang. Tempatnya buka sampai jam sembilan.",
+        "cn": "老公，空白表的文件不是在你手机里吗？发给 Sinta 太太，让她去巷口打印。那家店开到九点。（aja = saja）"
+      },
+      {
+        "speaker": "Bu Sinta",
+        "id": "Wah, bisa begitu, Bu? Boleh saya print sekarang, terus balik lagi ke sini minta tanda tangan dan cap?",
+        "cn": "哇，还能这样？我可以现在去打印，再回来请您签字盖章吗？（terus = lalu）"
+      },
+      {
+        "speaker": "Pak RT",
+        "id": "Boleh, boleh. Saya nggak ke mana-mana malam ini, kok. Sambil nunggu, saya beresin koper dulu.",
+        "cn": "可以，可以。我今晚哪儿也不去。等你的时候，我先把行李箱收拾好。（nunggu = menunggu，beresin = membereskan）"
+      },
+      {
+        "speaker": "Bu Sinta",
+        "id": "Makasih banyak, Pak, Bu. Dua puluh menit lagi saya balik.",
+        "cn": "太谢谢你们了。我二十分钟后回来。（makasih = terima kasih）"
+      },
+      {
+        "speaker": "Pak RT",
+        "id": "Nah, sudah saya tanda tangan dan cap. Di bagian keperluan saya tulis: surat ini dimaksudkan untuk pengajuan pinjaman modal usaha. Besok bawa ke kelurahan pagi-pagi, ya.",
+        "cn": "（二十分钟后）好了，签好字、盖好章了。“事由”一栏我写的是：本信用于申请经营贷款。明天一早拿去区公所吧。"
+      }
+    ],
+    "practice": {
+      "role": "Bu Sinta",
+      "lines": [
+        {
+          "speaker": "Bu Sinta",
+          "id": "Pak, syaratnya apa saja untuk surat keterangan usaha?",
+          "cn": "组长，开营业证明需要什么条件？"
+        },
+        {
+          "speaker": "Pak RT",
+          "id": "Blangkonya habis, Bu. Besok pagi saya ke Solo.",
+          "cn": "空白表用完了。我明天一早去梭罗。"
+        },
+        {
+          "speaker": "Bu Sinta",
+          "id": "Saya sudah janjian sama bank, tapi suratnya belum ada.",
+          "cn": "我已经和银行约好了，可是证明还没有。"
+        },
+        {
+          "speaker": "Bu RT",
+          "id": "Filenya ada di HP. Print aja di depan gang.",
+          "cn": "文件在手机里。去巷口打印就行。"
+        },
+        {
+          "speaker": "Bu Sinta",
+          "id": "Boleh saya print dulu, terus balik minta tanda tangan?",
+          "cn": "我可以先去打印，再回来请您签字吗？"
+        },
+        {
+          "speaker": "Pak RT",
+          "id": "Boleh. Saya tunggu sambil beresin koper.",
+          "cn": "可以。我边收拾行李边等你。"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "转折应对：星期三上午 Sinta 拿着介绍信到了区公所，工作人员说：营业证明现在要先在网上登记，审核要两个工作日，最快星期五才能拿到。你是 Sinta：先用 Saya sudah …, tapi … 说明你已经带齐了条件和介绍信，可是星期四就和银行约好了；再用 Apakah saya perlu …? 问要不要先在网上登记；最后用 Bisa tolong …? 请对方先给你一张回执，好让你拿给银行看，证明区公所的证明正在办。尽量用上 surat pengantar、kelurahan、menunjukkan。",
+      "frame": "Saya sudah bawa …… , tapi …… . Apakah saya perlu …… ? Bisa tolong kasih …… dulu, Pak? Saya mau menunjukkannya ke bank, supaya mereka tahu surat dari kelurahan sedang diproses.",
+      "reference_answer": "Saya sudah bawa semua syarat dan surat pengantar dari RT, tapi hari Kamis saya sudah ada janji di bank. Apakah saya perlu daftar online dulu? Bisa tolong kasih tanda terima dulu, Pak? Saya mau menunjukkannya ke bank, supaya mereka tahu surat dari kelurahan sedang diproses.",
+      "reference_cn": "我已经带齐了所有条件和邻里组长开的介绍信，可是星期四我和银行已经约好了。我需要先在网上登记吗？能请您先给我一张回执吗？我想拿给银行看，让他们知道区公所的证明正在办。"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Yani 阿姨在小组群里提醒大家：“Kalau mau ____ penjualan, foto menunya harus lebih menarik.” 哪项最合适？",
+        "options": [
+          "meningkat",
+          "ditingkatkan",
+          "meningkatkan",
+          "peningkatan"
+        ],
+        "answer_index": 2,
+        "answer": "meningkatkan",
+        "explain": "空格后面直接跟宾语 penjualan（销量），主语是想做生意的人，要用带 -kan 的主动词 meningkatkan（提高某样东西）。meningkat 是“自己上升”，不能带宾语（Penjualannya meningkat 才对）；ditingkatkan 是被动“被提高”，要说成 penjualan harus ditingkatkan；peningkatan 是名词“增长”，不能当谓语。"
+      },
+      {
+        "type": "choice",
+        "prompt": "区公所窗口贴着一张告示：“Setiap warga yang datang wajib ____ KTP asli kepada petugas.” 哪项最合适？",
+        "options": [
+          "menunjukkan",
+          "menunjuk",
+          "ditunjukkan",
+          "petunjuk"
+        ],
+        "answer_index": 0,
+        "answer": "menunjukkan",
+        "explain": "主语是来办事的居民，后面直接跟宾语 KTP asli，意思是“把身份证拿给工作人员看”，用 menunjukkan（出示）。menunjuk 是用手指“指”或“指定”，不说 menunjuk KTP；ditunjukkan 是被动，要说成 KTP asli wajib ditunjukkan kepada petugas；petunjuk 是名词“指示、说明”，不能当谓语。"
+      },
+      {
+        "type": "choice",
+        "prompt": "社区公告栏上写着：“Warga yang punya usaha kecil diundang ____ dengan Kelompok UMKM RW 05. Setiap bulan ada pelatihan gratis.” 哪项最合适？",
+        "options": [
+          "berkumpul",
+          "bergaul",
+          "berjuang",
+          "bergabung"
+        ],
+        "answer_index": 3,
+        "answer": "bergabung",
+        "explain": "公告是邀请居民成为小组的一员，“加入（团体）”说 bergabung dengan。berkumpul 是“聚在一起”，一般接地点（berkumpul di balai RW），不表示入会；bergaul dengan 是“和……来往、交朋友”；berjuang 是“奋斗”，不接 dengan kelompok 表示加入。口语里也可以说 gabung sama kelompok kita。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Sudah dua tahun dia ____ membangun usaha dari dapur rumahnya.（奋斗、拼搏）",
+        "answer": "berjuang",
+        "explain": "在困难中长时间拼搏，用 berjuang（ber- + juang）。berusaha 只是“努力”，分量轻一些；这里强调两年白手起家，用 berjuang 最贴切。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Sebelum ke kelurahan, minta ____ dulu ke Pak RT.（介绍信）",
+        "answer": "surat pengantar",
+        "explain": "去区公所办证明前，要先找邻里组长开 surat pengantar（介绍信）。口语里也常省成 pengantar RT。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列印尼语：我明天一早去区公所。",
+        "tokens": [
+          "Besok",
+          "pagi-pagi",
+          "saya",
+          "ke",
+          "kantor",
+          "kelurahan"
+        ],
+        "answer": "Besok pagi-pagi saya ke kantor kelurahan",
+        "answer_cn": "我明天一早去区公所。",
+        "explain": "时间词 besok pagi-pagi（明天一早）放句首；口语里 ke + 地点就能表示“去”，不必加 pergi；kantor kelurahan 是区公所的完整说法，日常也常只说 ke kelurahan。"
+      }
+    ]
+  },
+  "review": {
+    "title": "可选 · 30 秒复述",
+    "steps": [
+      "用 berjuang、meningkatkan、surat pengantar、dimaksudkan 说说 Sinta 为什么要找邻里组长、晚上遇到了什么麻烦、最后怎么解决的（30 秒）。"
+    ],
+    "retell_reference": "Bu Sinta sudah dua tahun berjuang membangun usaha nasi kotak. Dia mau pinjam modal di bank untuk meningkatkan produksi, tapi bank minta surat keterangan usaha dari kelurahan. Malam itu dia ke rumah Pak RT untuk minta surat pengantar. Masalahnya, blangkonya habis dan Pak RT besok pagi berangkat ke Solo. Untungnya, Bu RT punya filenya, jadi Bu Sinta print di depan gang. Pak RT langsung tanda tangan dan menulis bahwa surat itu dimaksudkan untuk pengajuan pinjaman.",
+    "retell_reference_cn": "Sinta 太太两年来一直在拼，把盒饭生意做起来。她想向银行贷款提高产量，可银行要区公所开的营业证明。那天晚上她去邻里组长家开介绍信。问题是空白表用完了，组长第二天一早还要去梭罗。好在组长太太手机里有文件，Sinta 去巷口打印出来。组长当场签了字，还写明这封信是用来申请贷款的。"
+  },
+  "lesson_focus": {
+    "words": [
+      "meningkatkan",
+      "surat pengantar",
+      "kelurahan"
+    ],
+    "patterns": [
+      {
+        "pattern": "Syaratnya apa saja untuk …?",
+        "cn": "办……需要哪些条件？",
+        "function": "ask-requirement",
+        "example": "Syaratnya apa saja untuk ngurus surat keterangan usaha di kelurahan?",
+        "example_cn": "在区公所办营业证明需要哪些条件？"
+      },
+      {
+        "pattern": "Sebaiknya … dulu.",
+        "cn": "最好先……",
+        "example": "Sebaiknya minta surat pengantar dari Pak RT dulu.",
+        "example_cn": "最好先找邻里组长开一张介绍信。"
+      }
+    ]
+  }
+}
