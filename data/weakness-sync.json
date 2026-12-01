@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-01T03:29:48.075Z",
+  "updated_at": "2026-12-01T04:00:23.276Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -3392,13 +3392,13 @@
     "rupanya": {
       "word": "rupanya",
       "status": "active",
-      "updated_at": "2026-11-30T06:21:56.798Z",
+      "updated_at": "2026-12-01T04:00:08.680Z",
       "display": "rupanya",
       "cn": "原来（才发现）；看来",
       "root": "rupa",
       "root_cn": "样子；外貌",
       "last_wrong": "2026-11-30T06:21:56.708Z",
-      "last_review": "2026-11-30T06:21:56.708Z",
+      "last_review": "2026-12-01T04:00:08.605Z",
       "source": "课程回想",
       "source_date": "2026-11-29",
       "session": "18:00",
@@ -3408,7 +3408,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 4,
-      "right_streak": 0
+      "right_streak": 1
     },
     "amat / sangat": {
       "word": "amat / sangat",
@@ -29378,13 +29378,13 @@
     "menyaksikan": {
       "word": "menyaksikan",
       "status": "active",
-      "updated_at": "2026-11-30T03:49:08.550Z",
+      "updated_at": "2026-12-01T04:00:12.486Z",
       "display": "menyaksikan",
       "cn": "观看；亲眼目睹；见证",
       "root": "saksi",
       "root_cn": "证人；见证",
       "last_wrong": "2026-11-30T03:49:08.481Z",
-      "last_review": "2026-11-30T03:49:08.481Z",
+      "last_review": "2026-12-01T04:00:12.412Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -29393,7 +29393,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "nuansa": {
       "word": "nuansa",
