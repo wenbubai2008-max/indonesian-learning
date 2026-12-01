@@ -1,0 +1,290 @@
+{
+  "date": "2026-12-01",
+  "session": "am",
+  "time": "08:00",
+  "day": 102,
+  "title": "08:00 早课｜Foto Ulang Latar Merah · 红底照片重拍",
+  "phase": {
+    "theme_id": "government",
+    "day_role": "core"
+  },
+  "story": {
+    "series": "Urusan Raka di Kelurahan · 拉卡的区公所办事记",
+    "episode": 2,
+    "previously_cn": "上集：拉卡一早去区公所对面的复印店准备办居住证明的材料，发现户口本原件落在住处，房东恩达阿姨托邻里组长九点前带过来；最后他又发现证件照全是 4x6 的，不是要求的 3x4。",
+    "next_cn": "下集：介绍信上还缺社区长（RW）的签字，拉卡今天还能拿到居住证明吗？"
+  },
+  "vocab": [
+    {
+      "word": "pas foto",
+      "display": "pas foto",
+      "audio_text": "pas foto",
+      "cn": "证件照（规定尺寸和背景颜色的照片）",
+      "en": "passport-style photo; ID photo",
+      "root": "pas + foto",
+      "root_cn": "pas：合乎规格（这里来自荷兰语 pasfoto）；foto：照片",
+      "formation": "复合名词，来自荷兰语 pasfoto，专指办证、报名用的证件照。常见搭配：pas foto 3x4 / 4x6（尺寸，单位是厘米）、pas foto latar merah / biru（红底 / 蓝底）、pas foto berwarna（彩色证件照）、cetak pas foto（冲印证件照）、foto ulang（重拍）。数量常说 dua lembar（两张）。",
+      "example": "Syaratnya pas foto 3x4 latar merah dua lembar. Yang 4x6 nggak bisa dipakai, Mas.",
+      "example_cn": "要求是 3x4 红底证件照两张。4x6 的用不了，小哥。（nggak = tidak）",
+      "synonym_note": "pas foto 和 foto：foto 是任何照片；pas foto 专指有规定尺寸、背景、正面免冠的证件照，自拍、生活照都不能代替。别把这里的 pas 和口语形容词 pas（正好、合适：Ukurannya pas）混在一起。办事时也常直接说尺寸：foto 3x4-nya bawa dua, ya。",
+      "everyday": "日常说 pas foto，也常直接说 foto 3x4；表格、规定里写 pas foto / pasfoto berwarna",
+      "is_oral_new": false
+    },
+    {
+      "word": "KK",
+      "display": "KK",
+      "audio_text": "KK",
+      "cn": "户口本（家庭卡，正式名 Kartu Keluarga）",
+      "en": "family card (Indonesian household registration document)",
+      "root": "Kartu Keluarga",
+      "root_cn": "家庭卡（KK 的全称）",
+      "formation": "Kartu Keluarga 的缩写，读作 ka-ka。一户一张，列出户主（kepala keluarga）和全家成员的 NIK、出生日期、关系等。常见搭配：KK asli（原件）、fotokopi KK、nomor KK、masuk KK（登记进户口）、pecah KK（分户）、numpang KK（挂在亲戚的户口上）。",
+      "example": "Aku kira KK-nya hilang, ternyata nyelip di antara map-map di lemari.",
+      "example_cn": "我以为户口本丢了，原来是夹在柜子里那堆文件夹中间。（nyelip = terselip）",
+      "synonym_note": "KK 和 KTP 一起考：KTP 是个人身份证，一人一张，上面有自己的 NIK；KK 是一户一张，列出全家人。办事时两样常一起要：Bawa KTP dan KK asli. 改了 KK 上的信息（比如搬家、结婚），KTP 往往也要跟着改。口语说法：日常就说 KK（ka-ka），没人说全称。",
+      "everyday": "日常都说 KK（读 ka-ka）；表格、规定里写全称 Kartu Keluarga",
+      "is_oral_new": false
+    },
+    {
+      "word": "persis",
+      "display": "persis",
+      "audio_text": "persis",
+      "cn": "正好、恰好（时间、位置）；一模一样（sama persis）",
+      "en": "exactly; precisely; identical",
+      "root": "persis",
+      "root_cn": "确切、正好（外来词，来自荷兰语 precies）",
+      "formation": "外来词，本身是词根，没有常用的词缀派生。三个最常用的位置：① 时间、位置前：persis jam sembilan（九点整）、persis di depan kelurahan（就在区公所正对面）；② 放在 sama 后面或前面：sama persis / persis sama（一模一样）；③ 单独回答：Persis! / Ya, persis.（没错，就是这样）。",
+      "example": "Tanda tangan di formulir ini harus sama persis dengan tanda tangan di KTP.",
+      "example_cn": "这张表上的签名必须和身份证上的签名一模一样。",
+      "synonym_note": "persis、tepat、pas 都能表示“正好”：说时间、位置三者常可互换（persis / tepat / pas jam sembilan）；tepat 更书面，公告里写 tepat pukul 09.00，“准时”一般说 tepat waktu；pas 最口语。表示“一模一样”多用 sama persis，tepat 不这么用。口语说法：说“正好”常用 pas（pas banget）。",
+      "is_oral_new": false
+    },
+    {
+      "word": "pengantar",
+      "display": "pengantar",
+      "audio_text": "pengantar",
+      "cn": "介绍信（surat pengantar）；引言、前言（kata pengantar）；递送的人",
+      "en": "cover letter / referral letter; preface; deliverer",
+      "root": "antar",
+      "root_cn": "送；陪同前往",
+      "formation": "peN- + antar → pengantar（peN- 遇元音 a 变 peng-），本义“把人或东西送过去的人或物”。办事时最常用 surat pengantar：由邻里组长（RT）、社区长（RW）或单位开出，带着去下一个部门办事的介绍信。其他搭配：kata pengantar（书的前言）、bahasa pengantar（授课语言：bahasa pengantarnya bahasa Inggris）。同根：mengantar / antar（送人、送东西）。",
+      "example": "Sebelum ke kelurahan, minta surat pengantar dulu ke Pak RT, ya.",
+      "example_cn": "去区公所之前，先找邻里组长开一张介绍信，好吗？",
+      "synonym_note": "surat pengantar 和 surat keterangan：surat pengantar 是“带你去下一站”的介绍信（RT 开给区公所看）；surat keterangan 是证明信，比如 surat keterangan domisili（居住证明），是在区公所办好以后拿到的。送餐、送快递的人日常说 kurir 或 driver，很少说 pengantar。口语说法：办事时常省成 pengantar RT（= surat pengantar dari RT）。",
+      "everyday": "办事时口语常说 pengantar RT / minta pengantar；正式文件写 surat pengantar",
+      "is_oral_new": false
+    },
+    {
+      "word": "buram",
+      "display": "buram",
+      "audio_text": "buram",
+      "cn": "模糊、不清楚（照片、复印件、字迹）；（玻璃）磨砂的",
+      "en": "blurry; unclear; frosted (glass)",
+      "root": "buram",
+      "root_cn": "模糊；暗淡",
+      "formation": "形容词词根，日常没有常用的派生词。常见搭配：foto buram（照片糊了）、fotokopi buram（复印件不清楚）、tulisannya buram（字迹模糊）、kaca buram（磨砂玻璃，看不透）。比喻用法：masa depannya buram（前途暗淡），多见于新闻。",
+      "example": "Fotokopi KK ini terlalu buram, Mas, nggak layak dikumpulkan. Ulang di tempat lain aja.",
+      "example_cn": "这张户口本复印件太模糊了，小哥，交不上去。换个地方重印吧。（nggak = tidak，aja = saja）",
+      "synonym_note": "buram、nggak jelas、blur：说复印件、照片不清楚，buram 和 kurang jelas / nggak jelas 都常用；手机拍照糊了，年轻人多说 nge-blur。kabur 也能说“看不清”（penglihatannya kabur 视线模糊），但 kabur 更常见的意思是“逃跑”，说照片时少用。",
+      "everyday": "拍照糊了也常说 nge-blur / nggak jelas；复印件、证件照、磨砂玻璃常说 buram",
+      "is_oral_new": false
+    },
+    {
+      "word": "dinas",
+      "display": "dinas",
+      "audio_text": "dinas",
+      "cn": "（政府的）厅、局、部门；公务（lagi dinas = 出差）",
+      "en": "government agency/office; official duty",
+      "root": "dinas",
+      "root_cn": "公务；职能部门（外来词，来自荷兰语 dienst）",
+      "formation": "外来词，本身是词根。两个用法：① 地方政府的职能部门：Dinas Dukcapil（人口与民事登记局，管身份证、户口本）、Dinas Pendidikan（教育局）、Dinas Kesehatan（卫生局）；② 公务：dinas luar kota / lagi dinas（出差）、mobil dinas（公车）、rumah dinas（公家宿舍）。派生：kedinasan（公务的：sekolah kedinasan 培养公务员的学校）。",
+      "example": "Di setiap kota terdapat Dinas Dukcapil yang mengurus KTP dan KK.",
+      "example_cn": "每个城市都有人口与民事登记局，负责办身份证和户口本。",
+      "synonym_note": "dinas、kantor、instansi：kantor 是“办公室、办事处”，最普通（kantor kelurahan 区公所）；dinas 是市、省一级的政府职能部门；instansi 泛指“机构、单位”，多在公文里。lagi dinas 本指公务出差，私企员工日常也说 lagi dinas / lagi tugas luar kota。",
+      "everyday": "日常常省成 ke Dukcapil / Disdukcapil；出差也说 lagi dinas / lagi tugas ke luar kota",
+      "is_oral_new": false
+    }
+  ],
+  "review_vocab": [
+    "menyaksikan",
+    "ijazah",
+    "membingungkan",
+    "anggaran",
+    "aset"
+  ],
+  "sentences": [
+    {
+      "text": "Syaratnya apa saja untuk surat keterangan domisili, Bu? Apakah saya perlu surat pengantar dari RW juga?",
+      "cn": "阿姨，办居住证明需要哪些条件？我还需要社区长开的介绍信吗？"
+    },
+    {
+      "text": "Duh, fotonya buram. HP-ku udah lemot, baterainya tinggal lima persen lagi.",
+      "cn": "唉，照片糊了。我的手机本来就卡，电量也只剩百分之五了。（udah = sudah）"
+    },
+    {
+      "text": "Daftar syaratnya membingungkan: di situs ditulis fotokopi ijazah cukup satu lembar, tapi di papan pengumuman harus rangkap dua.",
+      "cn": "这份条件清单让人看糊涂了：网站上写毕业证复印件一张就够，可公告栏上写要一式两份。"
+    },
+    {
+      "text": "Petugas yang sabar dan mau menjelaskan pelan-pelan itu aset buat kantor pelayanan mana pun.",
+      "cn": "耐心、愿意慢慢解释的工作人员，对哪个服务窗口来说都是宝。"
+    },
+    {
+      "text": "Saya menyaksikan sendiri bapak itu ngotot di loket, padahal fotokopi KK-nya memang buram.",
+      "cn": "我亲眼看见那位大叔在窗口硬是不肯让步，可他的户口本复印件确实很模糊。"
+    }
+  ],
+  "reading": {
+    "title": "Foto Ulang Latar Merah · 红底照片重拍",
+    "text": "Raka menunjukkan pas foto 4x6 itu kepada Mbak Tini. \"Bisa tolong dipotong jadi 3x4, Mbak?\" Mbak Tini menggeleng. \"Kalau saya memotong foto ini, kepalanya ikut kepotong, Mas. Foto ulang saja di sini, latar merah, dua puluh ribu.\" Raka setuju, walaupun anggaran makannya minggu ini jadi makin tipis. Foto pertama buram karena tangan Mbak Tini goyang. Foto kedua jelas. \"Sabar ya, Mas, printernya lagi lemot,\" kata Mbak Tini. Persis jam sembilan, Pak RT datang naik motor membawa KK asli dan surat pengantar. \"Tadi saya ngebut sedikit,\" katanya sambil tertawa. Pak RT memang aset bagi warga di sini. Mbak Tini langsung memfotokopi KK itu rangkap dua. Di kantor kelurahan, Raka menyaksikan seorang bapak ngotot di loket karena fotokopi KK-nya ditolak. Giliran Raka tiba. Petugas memeriksa semuanya. \"Lengkap, Mas. Tapi alamat di KTP Mas masih Medan, ya? Kalau mau pindah alamat, nanti urusnya di Dinas Dukcapil.\" Raka mengangguk. Lalu petugas membalik surat pengantarnya. \"Lho, tanda tangan Pak RW-nya mana?\"",
+    "cn": "拉卡把那几张 4x6 的证件照拿给蒂妮姐看。“能帮我裁成 3x4 吗，姐？”蒂妮姐摇摇头。“我要是把这照片裁了，头也会被裁掉的，小哥。就在这儿重拍吧，红底，两万盾。”拉卡同意了，虽然这样一来，他这周的伙食预算就更紧了。第一张照片糊了，因为蒂妮姐的手抖了一下。第二张很清楚。“小哥，耐心点哦，打印机今天卡得很。”蒂妮姐说。九点整，邻里组长骑着摩托车来了，带来了户口本原件和介绍信。“刚才我骑得有点快。”他笑着说。组长真是这一片居民的宝。蒂妮姐马上把户口本复印了一式两份。在区公所，拉卡亲眼看到一位大叔在窗口硬是不肯走，因为他的户口本复印件被退了回来。轮到拉卡了。工作人员把材料全部检查了一遍。“齐了，小哥。不过你身份证上的地址还是棉兰的，对吧？要是想改地址，之后得去人口与民事登记局办。”拉卡点点头。接着工作人员把介绍信翻过来。“咦，社区长的签字呢？”"
+  },
+  "quiz": [
+    {
+      "question": "Menurut cerita hari ini, apa yang ternyata masih kurang di akhir cerita?",
+      "options": [
+        "Pas foto 3x4 dengan latar merah.",
+        "KK asli yang dibawa Pak RT.",
+        "Tanda tangan Pak RW di surat pengantar.",
+        "Surat dari Dinas Dukcapil untuk pindah alamat."
+      ],
+      "answer_index": 2,
+      "answer": "Tanda tangan Pak RW di surat pengantar.",
+      "explain": "故事最后，工作人员翻过介绍信问“社区长的签字呢？”，所以缺的是 C。A 证件照已经在复印店重拍好了；B 户口本原件组长九点整送到了；D 改身份证地址要去人口与民事登记局，但那是以后的事，办居住证明现在不需要。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "我亲眼看到那个人的材料被退了回来。",
+      "target": "menyaksikan",
+      "target_cn": "亲眼看到；见证",
+      "options": [
+        "Saya disaksikan sendiri dokumen orang itu dikembalikan.",
+        "Saya menyaksikan sendiri dokumen orang itu mengembalikan.",
+        "Saya akan menyaksikan sendiri dokumen orang itu dikembalikan.",
+        "Saya menyaksikan sendiri dokumen orang itu dikembalikan."
+      ],
+      "answer_index": 3,
+      "answer": "Saya menyaksikan sendiri dokumen orang itu dikembalikan.",
+      "point": "menyaksikan（我主动看到）/ disaksikan（被看到）；材料“被退回”用 dikembalikan；已经发生，不用 akan",
+      "explain": "“我亲眼看到”是我主动看，用 menyaksikan；材料是“被退回”，用被动 dikembalikan，所以 D 对。A 的 disaksikan 是被动，变成“我被看到”；B 的 mengembalikan 是主动，变成“材料把东西退回去”，说不通；C 加了 akan，变成“我将会看到”，和“看到了”不符。日常也可以说 Saya lihat sendiri …，意思一样，只是没那么正式。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "我需要邻里组长开的介绍信吗？",
+      "target": "pengantar",
+      "target_cn": "介绍信（surat pengantar）",
+      "options": [
+        "Apakah saya perlu surat pengantar ke RT?",
+        "Apakah saya perlu surat pengantar dari RT?",
+        "Apakah saya perlu surat antaran dari RT?",
+        "Apakah saya boleh minta surat pengantar dari RT?"
+      ],
+      "answer_index": 1,
+      "answer": "Apakah saya perlu surat pengantar dari RT?",
+      "point": "surat pengantar（介绍信）/ antaran（送来的东西、礼品）；dari RT（组长开的）/ ke RT（交给组长）；perlu（需要）/ boleh minta（可以要）",
+      "explain": "“组长开的介绍信”是 surat pengantar dari RT，问“需要吗”用 Apakah saya perlu …?，所以 B 对。A 的 ke RT 是“交给组长的”，方向反了；C 的 antaran 是“送来的东西、礼物”，不是介绍信；D 的 boleh minta 是“我可以要吗”，问的是能不能，不是需不需要。口语里常省成 Perlu pengantar RT nggak?，意思一样。"
+    }
+  ],
+  "output": {
+    "task": "接本集故事：你是拉卡，从窗口出来后给邻里组长发一条 WhatsApp（4 句）：先谢谢他九点整就把东西送来了；说你已经交了户口本和重拍的证件照，可是材料还办不下来；用本周句型 Masalahnya, … 说明介绍信上缺社区长的签字；最后用 Bisa tolong …? 请他帮忙问问社区长今天几点在家。按骨架填空，用上 pas foto、pengantar。",
+    "frame": "Pak RT, terima kasih tadi sudah datang persis jam sembilan. Saya sudah …… , tapi …… . Masalahnya, …… . Bisa tolong …… ?",
+    "reference_answer": "Pak RT, terima kasih tadi sudah datang persis jam sembilan. Saya sudah menyerahkan KK dan pas foto 3x4 yang baru ke loket, tapi petugasnya belum bisa memprosesnya. Masalahnya, surat pengantar saya belum ditandatangani Pak RW. Bisa tolong tanyakan Pak RW ada di rumah jam berapa hari ini?",
+    "reference_cn": "组长，谢谢您刚才九点整就过来了。我已经把户口本和新拍的 3x4 证件照交到窗口了，可工作人员还没法办理。问题是，我的介绍信上还没有社区长的签字。能请您帮我问问社区长今天几点在家吗？"
+  },
+  "review": [
+    "3秒主动提取：看中文说出 亲眼看到、毕业证书、令人困惑的、预算、宝贵的人或东西；再说出 证件照、户口本、正好 / 一模一样、介绍信、模糊、政府职能部门。卡住的词回看词卡再说一遍。",
+    "易混词：persis jam sembilan（九点整，口语叙述）/ tepat pukul 09.00（公告）/ tepat waktu（准时）；surat pengantar 是带去下一站的介绍信，surat keterangan 是办好后拿到的证明；KK 一户一本，KTP 一人一张。各说一句。",
+    "重点复习词：用 menyaksikan 和 membingungkan 各说一句，例如 Saya menyaksikan sendiri bapak itu ngotot di loket；Daftar syaratnya membingungkan。再用 aset 夸一个帮过你的人：Pak RT memang aset buat warga sini。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "cn": "亲眼看到；见证",
+        "id": "menyaksikan"
+      },
+      {
+        "cn": "毕业证书",
+        "id": "ijazah"
+      },
+      {
+        "cn": "令人困惑的；把人搞糊涂",
+        "id": "membingungkan"
+      },
+      {
+        "cn": "预算",
+        "id": "anggaran"
+      },
+      {
+        "cn": "资产；宝贵的人或东西",
+        "id": "aset"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "persis",
+            "cn": "正好；一模一样"
+          },
+          {
+            "id": "tepat",
+            "cn": "正好；准（较书面）"
+          },
+          {
+            "id": "pas",
+            "cn": "正好（口语）"
+          }
+        ],
+        "note": "说时间、位置三者常可互换（persis / tepat / pas jam sembilan）；公告和“准时”多用 tepat（tepat waktu）；“一模一样”说 sama persis。"
+      },
+      {
+        "items": [
+          {
+            "id": "surat pengantar",
+            "cn": "介绍信"
+          },
+          {
+            "id": "surat keterangan",
+            "cn": "证明信"
+          }
+        ],
+        "note": "surat pengantar 是邻里组长开、带去区公所的介绍信；surat keterangan domisili 是区公所办好后发给你的居住证明。"
+      },
+      {
+        "items": [
+          {
+            "id": "KK",
+            "cn": "户口本（一户一张）"
+          },
+          {
+            "id": "KTP",
+            "cn": "身份证（一人一张）"
+          }
+        ],
+        "note": "KTP 证明“你是谁”，KK 证明“你家有谁”；办事常两样都要带原件。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "pengantar",
+      "persis",
+      "buram"
+    ],
+    "patterns": [
+      {
+        "pattern": "Bisa tolong …?",
+        "cn": "能请您……吗？",
+        "function": "make-request",
+        "example": "Bisa tolong dipotong jadi 3x4, Mbak?",
+        "example_cn": "能帮我裁成 3x4 吗，姐？"
+      },
+      {
+        "pattern": "Kalau mau …, nanti urusnya di …",
+        "cn": "要是想……，之后得去……办",
+        "example": "Kalau mau pindah alamat, nanti urusnya di Dinas Dukcapil.",
+        "example_cn": "要是想改地址，之后得去人口与民事登记局办。"
+      }
+    ]
+  }
+}
