@@ -3,19 +3,19 @@
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
     "date": "2026-12-01",
-    "session": "am",
-    "time": "08:00",
+    "session": "pm",
+    "time": "18:00",
     "day": 102
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-11-30T14:05:56.964Z",
-    "lesson_watermark": "2026-11-30 18:00",
-    "index_updated": "2026-11-30",
-    "runtime_hash": "e2486ea985451081475c69659bdf7c9c833b47e3153249b00be3ac1bbccf8e52",
-    "index_hash": "d7f9bfccb1c7746ab343e44e2766bc7453a882c29b2ffca3d2f000cb4476693a",
+    "runtime_generated_at": "2026-12-01T00:30:57.479Z",
+    "lesson_watermark": "2026-12-01 08:00",
+    "index_updated": "2026-12-01",
+    "runtime_hash": "106f67e52f197ef41b737d6e57c22a898512026ab0261c1c50a161a5bad7553c",
+    "index_hash": "97c11737a710b36d3abe7ce9fc2cf8babd9a62d7dac5a966b8992121aaf902dc",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
   "schema": {
@@ -50,28 +50,12 @@
   "candidates": {
     "new_dont": [
       [
-        "pas foto",
-        "证件照"
+        "surat pengantar",
+        "介绍信（RT/RW 开的）"
       ],
       [
-        "kk",
-        "户口本（家庭卡）"
-      ],
-      [
-        "persis",
-        "确切地"
-      ],
-      [
-        "pengantar",
-        "介绍"
-      ],
-      [
-        "buram",
-        "不透明"
-      ],
-      [
-        "dinas",
-        "服务"
+        "kelurahan",
+        "街道办；居委会"
       ]
     ],
     "new_fuzzy": [],
@@ -1987,16 +1971,6 @@
         "分次、一点一点地（挪动、偿还）"
       ],
       [
-        "aset",
-        2,
-        0,
-        "",
-        "2026-11-29T03:40:50.764Z",
-        "资产；（比喻）宝贵的人或东西",
-        "",
-        ""
-      ],
-      [
         "berjuang",
         2,
         0,
@@ -2005,16 +1979,6 @@
         "奋斗；拼搏；斗争",
         "juang",
         "斗争；奋斗"
-      ],
-      [
-        "anggaran",
-        3,
-        0,
-        "",
-        "2026-11-14T08:24:11.119Z",
-        "预算",
-        "anggar",
-        "估算（词根很少单用）"
       ],
       [
         "berbentuk",
@@ -2227,16 +2191,6 @@
         "完整；齐全"
       ],
       [
-        "membingungkan",
-        1,
-        1,
-        "2026-10-17T14:19:13.369Z",
-        "2026-11-29T03:44:04.878Z",
-        "令人困惑的；把（人）搞糊涂",
-        "bingung",
-        "困惑；不知所措"
-      ],
-      [
         "berkemah",
         2,
         0,
@@ -2274,6 +2228,36 @@
         "2026-11-29T03:44:57.418Z",
         "苗条的；（物体）纤细、修长的",
         "",
+        ""
+      ],
+      [
+        "uban",
+        2,
+        0,
+        "",
+        "2026-11-29T03:45:02.594Z",
+        "白头发",
+        "",
+        ""
+      ],
+      [
+        "berisi",
+        3,
+        1,
+        "2026-10-15T13:47:56.263Z",
+        "2026-11-29T03:43:24.757Z",
+        "包含",
+        "isi",
+        "内容；填充"
+      ],
+      [
+        "memahami",
+        3,
+        0,
+        "",
+        "2026-11-15T03:32:26.934Z",
+        "理解；明白",
+        "paham",
         ""
       ],
       [
@@ -2435,6 +2419,66 @@
         "印花税票（贴在声明书、合同、委托书上，签名压在上面，文件才有法律效力）",
         "materai",
         "印花税票"
+      ],
+      [
+        "KK",
+        2,
+        0,
+        "",
+        "",
+        "户口本（家庭卡，正式名 Kartu Keluarga）",
+        "Kartu Keluarga",
+        "家庭卡（KK 的全称）"
+      ],
+      [
+        "pas foto",
+        2,
+        0,
+        "",
+        "",
+        "证件照（规定尺寸和背景颜色的照片）",
+        "pas + foto",
+        "pas：合乎规格（这里来自荷兰语 pasfoto）；foto：照片"
+      ],
+      [
+        "persis",
+        1,
+        0,
+        "",
+        "",
+        "正好、恰好（时间、位置）；一模一样（sama persis）",
+        "persis",
+        "确切、正好（外来词，来自荷兰语 precies）"
+      ],
+      [
+        "pengantar",
+        1,
+        0,
+        "",
+        "",
+        "介绍信（surat pengantar）；引言、前言（kata pengantar）；递送的人",
+        "antar",
+        "送；陪同前往"
+      ],
+      [
+        "buram",
+        1,
+        0,
+        "",
+        "",
+        "模糊、不清楚（照片、复印件、字迹）；（玻璃）磨砂的",
+        "buram",
+        "模糊；暗淡"
+      ],
+      [
+        "dinas",
+        1,
+        0,
+        "",
+        "",
+        "（政府的）厅、局、部门；公务（lagi dinas = 出差）",
+        "dinas",
+        "公务；职能部门（外来词，来自荷兰语 dienst）"
       ]
     ],
     "focus": [
@@ -2906,6 +2950,25 @@
         "materai",
         "ijazah"
       ]
+    },
+    {
+      "date": "2026-12-01",
+      "session": "am",
+      "review_core": [
+        "menyaksikan",
+        "ijazah",
+        "membingungkan",
+        "anggaran",
+        "aset"
+      ],
+      "new_words": [
+        "pas foto",
+        "kk",
+        "persis",
+        "pengantar",
+        "buram",
+        "dinas"
+      ]
     }
   ],
   "previous_pm": {
@@ -2922,7 +2985,60 @@
       "mengabaikan"
     ]
   },
-  "same_day_am": null,
+  "same_day_am": {
+    "date": "2026-12-01",
+    "vocab": [
+      [
+        "pas foto",
+        "证件照（规定尺寸和背景颜色的照片）",
+        "passport-style photo; ID photo",
+        "pas + foto",
+        "pas：合乎规格（这里来自荷兰语 pasfoto）；foto：照片"
+      ],
+      [
+        "KK",
+        "户口本（家庭卡，正式名 Kartu Keluarga）",
+        "family card (Indonesian household registration document)",
+        "Kartu Keluarga",
+        "家庭卡（KK 的全称）"
+      ],
+      [
+        "persis",
+        "正好、恰好（时间、位置）；一模一样（sama persis）",
+        "exactly; precisely; identical",
+        "persis",
+        "确切、正好（外来词，来自荷兰语 precies）"
+      ],
+      [
+        "pengantar",
+        "介绍信（surat pengantar）；引言、前言（kata pengantar）；递送的人",
+        "cover letter / referral letter; preface; deliverer",
+        "antar",
+        "送；陪同前往"
+      ],
+      [
+        "buram",
+        "模糊、不清楚（照片、复印件、字迹）；（玻璃）磨砂的",
+        "blurry; unclear; frosted (glass)",
+        "buram",
+        "模糊；暗淡"
+      ],
+      [
+        "dinas",
+        "（政府的）厅、局、部门；公务（lagi dinas = 出差）",
+        "government agency/office; official duty",
+        "dinas",
+        "公务；职能部门（外来词，来自荷兰语 dienst）"
+      ]
+    ],
+    "review_vocab": [
+      "menyaksikan",
+      "ijazah",
+      "membingungkan",
+      "anggaran",
+      "aset"
+    ]
+  },
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"

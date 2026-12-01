@@ -4599,24 +4599,28 @@ window.DAILY_VOCAB_DB = [
     "categories": [
       "每日学习",
       "19:00",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-08-31 19:00",
-    "last_seen": "2026-10-15 18:00",
+    "last_seen": "2026-12-01 08:00",
     "sessions": [
       "19:00",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
       "2026-08-31",
-      "2026-10-15"
+      "2026-10-15",
+      "2026-12-01"
     ],
     "example": "Anggaran makan di luar bulan ini sudah habis. Minggu ini kita masak di rumah saja.",
     "example_cn": "这个月下馆子的预算已经用完了。这周我们就在家做饭吧。",
     "lesson_occurrences": [
       "2026-08-31 19:00",
-      "2026-10-15 18:00"
+      "2026-10-15 18:00",
+      "2026-12-01 08:00"
     ],
     "root_cn": "估算（词根很少单用）"
   },
@@ -22356,19 +22360,21 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-15 08:00",
-    "last_seen": "2026-10-15 18:00",
+    "last_seen": "2026-12-01 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-15"
+      "2026-10-15",
+      "2026-12-01"
     ],
     "lesson_occurrences": [
       "2026-10-15 08:00",
-      "2026-10-15 18:00"
+      "2026-10-15 18:00",
+      "2026-12-01 08:00"
     ]
   },
   {
@@ -23325,19 +23331,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "那个应用里的指引让人看不懂，最后我直接去问了服务中心的工作人员。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-17 18:00",
-    "last_seen": "2026-10-17 18:00",
+    "last_seen": "2026-12-01 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-17"
+      "2026-10-17",
+      "2026-12-01"
     ],
     "lesson_occurrences": [
-      "2026-10-17 18:00"
+      "2026-10-17 18:00",
+      "2026-12-01 08:00"
     ]
   },
   {
@@ -24612,19 +24622,21 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-21 08:00",
-    "last_seen": "2026-10-21 18:00",
+    "last_seen": "2026-12-01 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-21"
+      "2026-10-21",
+      "2026-12-01"
     ],
     "lesson_occurrences": [
       "2026-10-21 08:00",
-      "2026-10-21 18:00"
+      "2026-10-21 18:00",
+      "2026-12-01 08:00"
     ]
   },
   {
@@ -34698,19 +34710,173 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "毕业证原件要好好收着。要是丢了，补办起来麻烦得不得了。（ngurus = mengurus）",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-30 18:00",
-    "last_seen": "2026-11-30 18:00",
+    "last_seen": "2026-12-01 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-11-30"
+      "2026-11-30",
+      "2026-12-01"
     ],
     "lesson_occurrences": [
-      "2026-11-30 18:00"
+      "2026-11-30 18:00",
+      "2026-12-01 08:00"
+    ]
+  },
+  {
+    "word": "pas foto",
+    "cn": "证件照（规定尺寸和背景颜色的照片）",
+    "en": "passport-style photo; ID photo",
+    "root": "pas + foto",
+    "root_cn": "pas：合乎规格（这里来自荷兰语 pasfoto）；foto：照片",
+    "example": "Syaratnya pas foto 3x4 latar merah dua lembar. Yang 4x6 nggak bisa dipakai, Mas.",
+    "example_cn": "要求是 3x4 红底证件照两张。4x6 的用不了，小哥。（nggak = tidak）",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-01 08:00",
+    "last_seen": "2026-12-01 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-01"
+    ],
+    "lesson_occurrences": [
+      "2026-12-01 08:00"
+    ]
+  },
+  {
+    "word": "KK",
+    "cn": "户口本（家庭卡，正式名 Kartu Keluarga）",
+    "en": "family card (Indonesian household registration document)",
+    "root": "Kartu Keluarga",
+    "root_cn": "家庭卡（KK 的全称）",
+    "example": "Aku kira KK-nya hilang, ternyata nyelip di antara map-map di lemari.",
+    "example_cn": "我以为户口本丢了，原来是夹在柜子里那堆文件夹中间。（nyelip = terselip）",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-01 08:00",
+    "last_seen": "2026-12-01 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-01"
+    ],
+    "lesson_occurrences": [
+      "2026-12-01 08:00"
+    ]
+  },
+  {
+    "word": "persis",
+    "cn": "正好、恰好（时间、位置）；一模一样（sama persis）",
+    "en": "exactly; precisely; identical",
+    "root": "persis",
+    "root_cn": "确切、正好（外来词，来自荷兰语 precies）",
+    "example": "Tanda tangan di formulir ini harus sama persis dengan tanda tangan di KTP.",
+    "example_cn": "这张表上的签名必须和身份证上的签名一模一样。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-01 08:00",
+    "last_seen": "2026-12-01 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-01"
+    ],
+    "lesson_occurrences": [
+      "2026-12-01 08:00"
+    ]
+  },
+  {
+    "word": "pengantar",
+    "cn": "介绍信（surat pengantar）；引言、前言（kata pengantar）；递送的人",
+    "en": "cover letter / referral letter; preface; deliverer",
+    "root": "antar",
+    "root_cn": "送；陪同前往",
+    "example": "Sebelum ke kelurahan, minta surat pengantar dulu ke Pak RT, ya.",
+    "example_cn": "去区公所之前，先找邻里组长开一张介绍信，好吗？",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-01 08:00",
+    "last_seen": "2026-12-01 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-01"
+    ],
+    "lesson_occurrences": [
+      "2026-12-01 08:00"
+    ]
+  },
+  {
+    "word": "buram",
+    "cn": "模糊、不清楚（照片、复印件、字迹）；（玻璃）磨砂的",
+    "en": "blurry; unclear; frosted (glass)",
+    "root": "buram",
+    "root_cn": "模糊；暗淡",
+    "example": "Fotokopi KK ini terlalu buram, Mas, nggak layak dikumpulkan. Ulang di tempat lain aja.",
+    "example_cn": "这张户口本复印件太模糊了，小哥，交不上去。换个地方重印吧。（nggak = tidak，aja = saja）",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-01 08:00",
+    "last_seen": "2026-12-01 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-01"
+    ],
+    "lesson_occurrences": [
+      "2026-12-01 08:00"
+    ]
+  },
+  {
+    "word": "dinas",
+    "cn": "（政府的）厅、局、部门；公务（lagi dinas = 出差）",
+    "en": "government agency/office; official duty",
+    "root": "dinas",
+    "root_cn": "公务；职能部门（外来词，来自荷兰语 dienst）",
+    "example": "Di setiap kota terdapat Dinas Dukcapil yang mengurus KTP dan KK.",
+    "example_cn": "每个城市都有人口与民事登记局，负责办身份证和户口本。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-01 08:00",
+    "last_seen": "2026-12-01 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-01"
+    ],
+    "lesson_occurrences": [
+      "2026-12-01 08:00"
     ]
   }
 ];

@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "generated_at": "2026-11-30T14:05:57.131Z",
+  "generated_at": "2026-12-01T00:31:04.273Z",
   "source_updated_at": "2026-11-30T14:05:23.713Z",
-  "taught_total": 1261,
+  "taught_total": 1267,
   "confirmed_mastered": 313,
-  "needs_reinforcement": 830,
+  "needs_reinforcement": 834,
   "excluded_from_training": 102,
-  "unverified": 16,
-  "mastery_percent": 24.8,
+  "unverified": 18,
+  "mastery_percent": 24.7,
   "primary_master_total": 977,
   "primary_taught_unique": 647,
   "primary_unlearned_total": 330,
   "primary_coverage_percent": 66.2,
   "primary_eligible_new_total": 0,
   "secondary_eligible_new_total": 0,
-  "active_master_pool": "secondary_bipa",
+  "active_master_pool": "exhausted",
   "review_phase": {
     "active": true,
     "activated_at": "2026-11-16",
@@ -22,10 +22,10 @@
       "use": 706,
       "fast": 51,
       "recognize": 99,
-      "none": 25
+      "none": 29
     }
   },
-  "focus_total": 823,
+  "focus_total": 827,
   "focus_words": [
     {
       "word": "berlaku sampai",
