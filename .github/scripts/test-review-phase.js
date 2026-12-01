@@ -304,6 +304,55 @@ t('on Sunday PM: exactly one open-speaking challenge naming 2+ of this week\'s f
   const mon=phasePm();assert.ok(!runPm(mon).has('PHASE_WEEKLY_CHALLENGE'),'not required on other days');
 });
 
+// ---------- on: lighter 18:00 lesson around one dialogue (2026-12-01 user decision, REVIEW-PHASE.md 3.2) ----------
+const LITE_CFG={...read('data/review-phase.json').pm_lite,from:'2026-10-13'},ONL={...ONQ,pm_lite:LITE_CFG};
+const LITE=['PHASE_PM_LITE_CARD','PHASE_PM_LITE_INTRO','PHASE_PM_LITE_DIALOGUE_WORDS','PHASE_PM_LITE_TWIST','PHASE_PM_LITE_EXPLAIN','PHASE_PM_LITE_REVIEW','READING_INVALID','PM_CORE_COUNT','PM_GROUP_COUNT','PM_TEST_SCHEMA','PM_DIALOGUE_INVALID','PM_FINAL_REVIEW_INVALID','PHASE_PM_SLIM_REVIEW'];
+function litePm(){const L=practicePm();
+  L.vocab=L.vocab.filter(v=>v.source_group==='review'); // 5 review cards, no application cards
+  L.vocab.forEach((v,i)=>{v.formation=String(v.formation).slice(0,100);v.synonym_note=i===0?'':String(v.synonym_note).slice(0,100)});
+  L.reading={title:'Latar',intro:true,text:'Malam ini Rina chat admin toko online. Paketnya sudah sampai, tapi ukurannya salah. Dia mau tukar, tapi agak sungkan karena sudah dua kali komplain minggu ini.',cn:'今晚 Rina 在网店上联系客服。包裹到了，但尺码不对。她想换，可这周已经投诉过两次，有点不好意思。'};
+  L.dialogue.lines=L.dialogue.lines.slice(0,7);L.dialogue.lines.push({speaker:L.dialogue.lines[1].speaker,id:'Jujur saya '+L.vocab.map(v=>v.word).join(', ')+' semua.',cn:'说实话我都……'});L.dialogue.twist=3;
+  L.rewrite[0].task=String(L.rewrite[0].task).slice(0,100);
+  const q=L.daily_test.questions;L.daily_test.questions=[q[0],q[1],q[3],q[5]].map(x=>({...x,explain:String(x.explain).slice(0,80)}));
+  delete L.review;return L}
+t('lite PM: 5 thin cards, short background, every card word in the dialogue, 2+1+1 test, no retell pass every rule',()=>{
+  const c=runPm(litePm(),ONL);for(const k of LITE)assert.ok(!c.has(k),k);
+});
+t('lite PM: each lighter rule is enforced',()=>{
+  const a=litePm();a.vocab[1].formation='长'.repeat(151);assert.ok(runPm(a,ONL).has('PHASE_PM_LITE_CARD'),'formation length');
+  const b=litePm();delete b.vocab[0].synonym_note;assert.ok(runPm(b,ONL).has('PHASE_PM_LITE_CARD'),'synonym_note field kept (may be "")');
+  const c=litePm();delete c.reading.intro;assert.ok(runPm(c,ONL).has('PHASE_PM_LITE_INTRO'),'intro flag');
+  const d=litePm();d.reading.text=d.reading.text+' '+d.reading.text+' '+d.reading.text;assert.ok(runPm(d,ONL).has('READING_INVALID'),'25-60 words');
+  const e=litePm();e.dialogue.lines.pop();e.dialogue.lines.push({speaker:'A',id:'Oke, makasih.',cn:'好，谢谢。'});assert.ok(runPm(e,ONL).has('PHASE_PM_LITE_DIALOGUE_WORDS'),'card words in dialogue');
+  const f=litePm();f.rewrite[0].task='长'.repeat(121);assert.ok(runPm(f,ONL).has('PHASE_PM_LITE_TWIST'),'twist task length');
+  const g=litePm();g.daily_test.questions[0].explain='长'.repeat(91);assert.ok(runPm(g,ONL).has('PHASE_PM_LITE_EXPLAIN'),'explain length');
+  const h=litePm();h.review={title:'可选 · 30 秒复述',steps:['说说'],retell_reference:'x',retell_reference_cn:'y'};assert.ok(runPm(h,ONL).has('PHASE_PM_LITE_REVIEW'),'no retell');
+  assert.ok(runPm(practicePm(),ONL).has('PM_GROUP_COUNT'),'application cards refused');
+  const i=litePm();i.daily_test.questions.push(clone(i.daily_test.questions[0]));assert.ok(runPm(i,ONL).has('PM_TEST_SCHEMA'),'2+1+1 test');
+});
+t('lite PM: before pm_lite.from (or without it) the earlier PM contract is unchanged',()=>{
+  const c=runPm(practicePm(),ONQ);for(const k of LITE.filter(k=>k.startsWith('PHASE_PM_LITE')))assert.ok(!c.has(k),k);
+  assert.ok(runPm(litePm(),ONQ).has('READING_INVALID')&&runPm(litePm(),ONQ).has('PM_FINAL_REVIEW_INVALID'));
+  assert.ok(!runPm(practicePm(),{...ONQ,pm_lite:{...LITE_CFG,from:'2026-10-15'}}).has('PHASE_PM_LITE_INTRO'));
+  const p=RP.load();assert.equal(p.pm_lite.from,'2026-12-02');
+  assert.deepEqual(RP.counts(p,'2026-12-01').pm_core,[6,8]);assert.deepEqual(RP.counts(p,'2026-12-02').pm_core,[4,6]);assert.deepEqual(RP.counts(p,'2026-12-02').pm_application,[0,0]);
+  assert.deepEqual(RP.counts(p,'2026-12-02').am_cards,RP.counts(p,'2026-12-01').am_cards,'08:00 unchanged');
+  assert.deepEqual(RP.pmTestShape(p,'2026-12-01',themes),{choice:3,fill:2,order:1});assert.deepEqual(RP.pmTestShape(p,'2026-12-02',themes),{choice:2,fill:1,order:1});
+  assert.deepEqual(RP.pmTestShape(p,'2026-12-06',themes),{choice:4,fill:3,order:2},'Sunday weekly quiz keeps 9 questions');
+  assert.equal(RP.recurrenceMin(p,'2026-12-01','pm'),8);assert.equal(RP.recurrenceMin(p,'2026-12-02','pm'),6);assert.equal(RP.recurrenceMin(p,'2026-12-02','am'),6);
+});
+t('lite Sunday PM: the challenge retells this week\'s serial story with 3-6 hint words from this week',()=>{
+  const sun='2026-10-18',week=[{date:'2026-10-13',session:'am',vocab:amWords.slice(0,8).map(x=>({word:x})),review_vocab:[]}];
+  const run=L=>runPm(L,ONL,{date:sun,history:week,am:{...sameAm,date:sun}});
+  const ref=words=>'Minggu ini ceritanya tentang Rina dan tokonya. '+words.join(' dan ')+' muncul terus. Awalnya pesanan kacau, lalu dia belajar sabar, minta maaf, dan menawarkan solusi. Di akhir minggu pelanggannya puas, kasih bintang lima, dan tokonya makin ramai lagi.';
+  const base=words=>{const L=litePm();L.date=sun;L.phase={theme_id:'online-shop',day_role:'weekly_test'};
+    L.rewrite.push({kind:'challenge',mode:'retell',words,task:'复述本周连载。',reference_answer:ref(words),reference_cn:'本周的故事……'});return L};
+  assert.ok(!run(base(amWords.slice(0,4))).has('PHASE_WEEKLY_CHALLENGE'),'retell challenge accepted without functions');
+  assert.ok(run(base(['kata-lain',...amWords.slice(0,3)])).has('PHASE_WEEKLY_CHALLENGE'),'hint word outside this week');
+  const c=base(amWords.slice(0,4));delete c.rewrite[1].mode;c.rewrite[1].functions=['state-problem','offer-solution'];assert.ok(run(c).has('PHASE_WEEKLY_CHALLENGE'),'mode retell required');
+  const d=base(amWords.slice(0,4));d.rewrite[1].reference_answer='Terlalu pendek '+amWords.slice(0,4).join(' ');assert.ok(run(d).has('PHASE_WEEKLY_CHALLENGE'),'40-100-word reference');
+});
+
 // ---------- lesson context (fix applies with the switch off too) ----------
 t('context: a review-cycle PM with no new words and a cycle AM no longer stop the context builder',()=>{
   const runtime=baseRuntime,rawLoad=p=>read(p);

@@ -95,6 +95,8 @@ node .github/scripts/review-phase.js --date D --session am|pm
 
 目标：在一个要办成的事里把旧词用出来，遇到变化也能接着说。
 
+**2026-12-02 晚课起按 3.2 减量**：下表和 3.1 里词卡张数、阅读、复盘、小测题数的要求，被 3.2 代替。
+
 | 部分 | 复习阶段要求 |
 |---|---|
 | 词卡 `vocab` | 6–8 张：新词 = 剩余合法新词全部（最多 3 个），复习 4–6 个（数量用排序输出的 `review_cycle.review_target`），application 1–3 个。 |
@@ -134,6 +136,26 @@ node .github/scripts/review-phase.js --date D --session am|pm
 - 自然复现照算：对话、阅读、改写参考答案和 `retell_reference` 里的词都算。改写少了 2–3 题，复现词要主动放进对话（两个角色都要有）、阅读和参考复述里，不要只靠改写凑数。
 - 校验码：`PM_REWRITE_INVALID`（不是 1–2 个）、`PHASE_PM_SLIM_REWRITE`（缺 twist、缺带 `……` 的 `frame`，或有挑战题以外的改写）、`PM_SELF_CHECK_INVALID`（还写了 self_check）、`PHASE_PM_SLIM_REVIEW`（复盘不是 1 步，或缺参考复述）。
 
+### 3.2 晚课减量：只围着一段对话练（2026-12-01 用户决定，2026-12-02 晚课起）
+
+为什么：用户觉得晚课时间太长、容易不集中。11 月底的晚课文字量约是早课的 1.7 倍：8 张很厚的词卡、和对话讲同一件事的 110 词阅读、藏台词 + 转折题 + 复述三次开口、6 道长解析小测。改成一条线：**认词 → 在对话里看到 → 自己说出来 → 小测确认**。配置 `data/review-phase.json` 的 `pm_lite`（`from` = 2026-12-02），`review-phase.js --session pm` 输出里的 `pm_lite`、`counts`、`test` 已经是这一天的规则。本节覆盖上面表格和 3.1 里与它冲突的条目，其余照旧（藏台词精简版 3.1 第 5 条、转折题带 `frame`、不写 self_check、twist 行、主题周句型、主题新词都不变）。
+
+页面顺序（网页自动排，不用写字段）：今日重点 → 词卡 → 对话背景 → 对话 + 藏台词 → 转折应对 → 小测。
+
+1. **词卡 4–6 张，目标 5 张，没有应用卡**：新词 = 合法新词（主题新词通常 2 个，最多 3 个）；复习词 = 排序输出的 `review_cycle.review_target`（一般 3 个，没有新词时 5 个）；`application` 0 个（排序输出的 `application_candidates` 在这一天是空的）。复习词优先选**办事、聊天时真会说的词**；偏书面的词（如 seraya、berangsur）写不进口语对话就换排序推荐里的下一个，交给早课的连载阅读去复习。
+2. **词卡变薄**：字段不变（缺字段仍然报错），但
+   - `formation` 一行：词根 + 构词 + 最常用的 2 个搭配，**不超过 150 字**；
+   - `synonym_note` 只在真有容易混的词时写，不超过 150 字；没有就写空字符串 `""`（字段要保留）；
+   - `example` 一句，`usage_note`、`everyday` 照旧简短。
+3. **阅读换成对话背景**：`reading` 仍是 `{title, text, cn}`，另加 `"intro": true`；`text` 是 2–3 句、**25–60 个印尼语词**的背景，交代谁、在哪、为什么要办这件事，直接接到对话第一句；`cn` 是对应中文（网页先折起来）。`title` 可以写短一点或省掉，网页标题显示「对话背景」。
+4. **每个词卡词都要在对话里出现**（可带 -nya 等后缀，多词短语原样出现），最好两个角色都用到；能放进藏台词或转折题参考答案的也放进去。对话 **8–10 行**（`twist` 照旧）。
+5. **转折应对**：仍只 1 个 `kind: "twist"`，带 `frame`；`task` 的中文说明**不超过 120 字**（两三句：发生了什么、你要做到哪几步），要用的句型和词交给 `frame`，不在 `task` 里再列一遍。
+6. **小测**：平时 **2 选择 + 1 填空 + 1 排序**；周日本周小测仍是第四节的 9 题。每题 `explain` **不超过 90 字**（一两句：为什么对、最容易错成什么）。
+7. **不写 `review`**（30 秒复述去掉，挪到周日开口挑战，见第四节）。`lesson_focus` 照旧：句型 `example` 从背景、对话、词卡例句或转折题参考答案里逐字摘。
+8. **自然复现最低 6 个**（`recurrence_min.pm` 在这一天由 `pm_lite.recurrence_min` 代替）：放进对话（两个角色都要有）、背景和词卡例句；背景只有两三句，复现主要靠对话。
+
+校验码：`PHASE_PM_LITE_CARD`（formation / synonym_note 太长或缺 synonym_note 字段）、`PHASE_PM_LITE_INTRO`（`reading.intro` 不是 true）、`READING_INVALID`（背景不是 25–60 词或缺中文）、`PHASE_PM_LITE_DIALOGUE_WORDS`（有词卡词没进对话）、`PHASE_PM_LITE_TWIST`（转折题说明太长）、`PHASE_PM_LITE_EXPLAIN`（解析太长）、`PHASE_PM_LITE_REVIEW`（还写了 review）、`PM_CORE_COUNT` / `PM_GROUP_COUNT`（不是 4–6 张或有应用卡）、`PM_TEST_SCHEMA`（不是 2 + 1 + 1）。
+
 ## 四、主题周
 
 - 主题表：`data/themes.json`，7 个主题按顺序每周一个，从 `theme_start_date`（周一）开始轮换。
@@ -142,6 +164,7 @@ node .github/scripts/review-phase.js --date D --session am|pm
 - 周日晚课 = 本周小测 + 开口挑战：
   - `daily_test` 另加 `week_words`，列出 6–12 个本周（周一起）课程里教过或复习过的词，每个词都要在某道题里真的考到。**2026-11-29 起（2026-11-22 用户决定，`weekly_test_size`）周日小测加量到 9 题：4 选择 + 3 填空 + 2 排序**（每种题型的写法和平时一样，`week_words` 也随之可以多列几个、最多 12 个）；之前的周日仍是 3 + 2 + 1。网页会把这一节标成「本周小测」并列出 `week_words`，把挑战题单独标成「🎤 开口挑战」。
   - `rewrite` 里恰好 1 个 `"kind": "challenge"`，带 `"functions": [...]`（本周 2 个以上动作 id）。任务写成一个真实情况 + 三步：① 说明问题 ② 解释理由 ③ 提出解决办法（按本周动作调整），提示学习者不看参考、每一步尽量 3 秒内开口（网站不计时，靠自己掐）；参考答案用上本周句型。它算在 rewrite 的 3–4 个里。
+  - **2026-12-06 起（`pm_lite`，见 3.2）开口挑战改成复述本周连载**：`{"kind":"challenge","mode":"retell","words":[3–6 个提示词],"task":"……","reference_answer":"……","reference_cn":"……"}`，不写 `functions`。`task` 一两句中文：不看参考，按顺序说说这一周连载里发生了什么（可以点出每集一个关键情节）；`words` 是本周（周一起）早晚课教过或复习过的词，每个都要用在参考复述里；`reference_answer` 是 40–100 词的印尼语参考复述（按集数顺序、口语化），`reference_cn` 是中文。网页标成「🎤 开口挑战」并列出提示词。校验码仍是 `PHASE_WEEKLY_CHALLENGE`。
 - 主题只决定场景，不决定选哪些词：核心复习词仍由排序脚本按轮换、冷却和错词规则选；主题词靠阅读、对话和例句自然复现。学过的词不会因为换周而退出复习。
 - **主题新词（2026-11-21 用户同意）**：主题周另配一张用户确认过的场景高频词表 `data/theme-words.json`（只收没学过的词；用户划掉的直接删除）。它们不用你挑：runtime 在上周日晚课发布后，每次只把下 2 个未教的主题词放进 `new_pool`（归为 dont），所以早课、晚课照现有规则「先教合法新词，其余是复习循环词」就会每节教 2 个，词卡总数不变。写这两张词卡时看 `runtime.theme_new_pool`（`[word, cn, formal, note, theme_id]`）：
   - 词卡的 `word` 写印尼人平时真说的形式（如 `ongkir`、`resi`、`COD`），`formal` 不为空时在释义或用法里用括号注正式说法（如「运费（正式：ongkos kirim）」）；`note` 是给你的用法提示，可以化用，不要原样整句照抄成内部说明。
