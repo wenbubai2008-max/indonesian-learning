@@ -12595,16 +12595,16 @@ window.DAILY_VOCAB_DB = [
     "en": "emphasize; affirm; clarify",
     "root": "tegas",
     "root_cn": "明确；坚定",
-    "example": "Dalam petunjuk penggunaan, pabrik menegaskan bahwa panci rice cooker tidak boleh dipakai di atas kompor.",
-    "example_cn": "在使用说明里，厂家明确强调电饭锅的内胆不能放在炉灶上用。",
+    "example": "Dokter menegaskan, kalau anaknya muntah lagi, langsung bawa ke rumah sakit.",
+    "example_cn": "医生特别强调，孩子要是再吐，就马上送医院。",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 9,
+    "times_seen": 10,
     "first_seen": "2026-09-19 18:00",
-    "last_seen": "2026-11-24 18:00",
+    "last_seen": "2026-12-02 18:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -12618,7 +12618,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-21",
       "2026-11-16",
       "2026-11-17",
-      "2026-11-24"
+      "2026-11-24",
+      "2026-12-02"
     ],
     "lesson_occurrences": [
       "2026-09-19 18:00",
@@ -12629,7 +12630,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-21 08:00",
       "2026-11-16 18:00",
       "2026-11-17 08:00",
-      "2026-11-24 18:00"
+      "2026-11-24 18:00",
+      "2026-12-02 18:00"
     ]
   },
   {
@@ -18781,27 +18783,29 @@ window.DAILY_VOCAB_DB = [
     "en": "to slip",
     "root": "peleset",
     "root_cn": "滑；偏离",
-    "example": "Habis dipel, lantai kamar mandi licin banget; aku hampir terpeleset.",
-    "example_cn": "刚拖完地，浴室地板特别滑，我差点滑倒。",
+    "example": "Pagi tadi cerah, tapi siangnya hujan deras dan aku terpeleset di tangga kantor.",
+    "example_cn": "今天早上还是晴天，中午却下了大雨，我在公司楼梯上滑了一跤。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-05 08:00",
-    "last_seen": "2026-11-24 18:00",
+    "last_seen": "2026-12-02 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-10-05",
-      "2026-11-24"
+      "2026-11-24",
+      "2026-12-02"
     ],
     "lesson_occurrences": [
       "2026-10-05 08:00",
-      "2026-11-24 18:00"
+      "2026-11-24 18:00",
+      "2026-12-02 18:00"
     ]
   },
   {
@@ -35013,6 +35017,81 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-02 08:00"
+    ]
+  },
+  {
+    "word": "formulir",
+    "cn": "表格；申请表（要填写的表）",
+    "en": "form (to fill in)",
+    "root": "formulir",
+    "root_cn": "表格（来自荷兰语 formulier）",
+    "example": "Setelah mengisi formulir, tunggu sampai petugas memanggil nama Bapak.",
+    "example_cn": "填完表以后，请等工作人员叫您的名字。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-02 18:00",
+    "last_seen": "2026-12-02 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-02"
+    ],
+    "lesson_occurrences": [
+      "2026-12-02 18:00"
+    ]
+  },
+  {
+    "word": "surat kuasa",
+    "cn": "委托书（授权别人替你办事的书面证明）",
+    "en": "power of attorney; letter of authorization",
+    "root": "kuasa",
+    "root_cn": "权力；授权",
+    "example": "Karena nggak bisa hadir, Pak Budi kasih surat kuasa ke adiknya untuk ambil paspornya.",
+    "example_cn": "因为没法到场，布迪先生给弟弟写了委托书，让他去取护照。（nggak = tidak）",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-02 18:00",
+    "last_seen": "2026-12-02 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-02"
+    ],
+    "lesson_occurrences": [
+      "2026-12-02 18:00"
+    ]
+  },
+  {
+    "word": "mengangguk",
+    "cn": "点头",
+    "en": "to nod",
+    "root": "angguk",
+    "root_cn": "点头（的动作）",
+    "example": "Saya jelaskan rencananya, dan bos saya mengangguk tanda setuju.",
+    "example_cn": "我把计划讲了一遍，老板点头表示同意。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-02 18:00",
+    "last_seen": "2026-12-02 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-02"
+    ],
+    "lesson_occurrences": [
+      "2026-12-02 18:00"
     ]
   }
 ];

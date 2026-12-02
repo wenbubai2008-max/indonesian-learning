@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-02",
-    "session": "pm",
-    "time": "18:00",
-    "day": 103
+    "date": "2026-12-03",
+    "session": "am",
+    "time": "08:00",
+    "day": 104
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-02T09:41:21.806Z",
-    "lesson_watermark": "2026-12-02 08:00",
+    "runtime_generated_at": "2026-12-02T10:49:31.052Z",
+    "lesson_watermark": "2026-12-02 18:00",
     "index_updated": "2026-12-02",
-    "runtime_hash": "f5e52f71f772a797dbe605cb466cda0ce0c353d32e35df076b4113087b00d8ba",
-    "index_hash": "30014f2a7be308e9c56bcfeb38ecd3ce9022c5e4a03ac6d7c8fe2900f05cb92f",
+    "runtime_hash": "e7aaec462f8a87d8715ee167a041e8b90f20237170695f69fce8610454e94cde",
+    "index_hash": "04d60fe369a621f84ba47d28e08aab020554c36e87f308cb38641f8256b29557",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
   "schema": {
@@ -50,16 +50,12 @@
   "candidates": {
     "new_dont": [
       [
-        "formulir",
-        "表格；申请表"
+        "nomor antrean",
+        "排队号"
       ],
       [
-        "surat kuasa",
-        "委托书"
-      ],
-      [
-        "mengangguk",
-        "点点头"
+        "stempel",
+        "公章；盖章"
       ]
     ],
     "new_fuzzy": [],
@@ -2475,44 +2471,24 @@
         "送；陪同前往"
       ],
       [
-        "merayakan",
-        3,
-        2,
-        "2026-10-17T15:36:32.830Z",
-        "2026-11-29T03:43:42.164Z",
-        "庆祝",
-        "raya",
-        "盛大；节庆"
-      ],
-      [
-        "berjabat tangan",
+        "formulir",
         2,
         0,
         "",
-        "2026-11-29T01:36:59.054Z",
-        "握手",
-        "jabat",
-        "握住"
+        "",
+        "表格；申请表（要填写的表）",
+        "formulir",
+        "表格（来自荷兰语 formulier）"
       ],
       [
-        "mendengarkan",
-        3,
+        "surat kuasa",
+        2,
         0,
         "",
-        "2026-11-15T03:31:28.544Z",
-        "听",
-        "dengar",
-        "听；听见"
-      ],
-      [
-        "mengunci",
-        3,
-        0,
         "",
-        "2026-11-23T04:32:55.481Z",
-        "锁上",
-        "kunci",
-        "钥匙；锁"
+        "委托书（授权别人替你办事的书面证明）",
+        "kuasa",
+        "权力；授权"
       ]
     ],
     "focus": [
@@ -2792,36 +2768,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-11-25",
-      "session": "am",
-      "review_core": [
-        "tahan",
-        "tertahan",
-        "lacak",
-        "nyinggung",
-        "ngeh"
-      ],
-      "new_words": [
-        "titip",
-        "penerima"
-      ]
-    },
-    {
-      "date": "2026-11-25",
-      "session": "pm",
-      "review_core": [
-        "meletakkan",
-        "letak",
-        "berlaku sampai",
-        "nggak kepegang",
-        "nyusahin"
-      ],
-      "new_words": [
-        "pengirim",
-        "kode pos"
-      ]
-    },
-    {
       "date": "2026-11-26",
       "session": "am",
       "review_core": [
@@ -3003,76 +2949,34 @@
         "domisili",
         "loket"
       ]
+    },
+    {
+      "date": "2026-12-02",
+      "session": "pm",
+      "review_core": [
+        "menegaskan",
+        "terpeleset"
+      ],
+      "new_words": [
+        "formulir",
+        "surat kuasa",
+        "mengangguk"
+      ]
     }
   ],
   "previous_pm": {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "new_words": [
-      "surat pengantar",
-      "kelurahan"
+      "formulir",
+      "surat kuasa",
+      "mengangguk"
     ],
     "review_core": [
-      "meningkatkan",
-      "bergabung",
-      "berjuang",
-      "menunjukkan",
-      "dimaksudkan"
+      "menegaskan",
+      "terpeleset"
     ]
   },
-  "same_day_am": {
-    "date": "2026-12-02",
-    "vocab": [
-      [
-        "domisili",
-        "居住地；现住址（一般说法：tempat tinggal）",
-        "place of residence; domicile",
-        "domisili",
-        "住所（外来词，来自荷兰语 domicilie）"
-      ],
-      [
-        "loket",
-        "（办事、售票的）窗口；柜台",
-        "service counter; ticket window",
-        "loket",
-        "窗口、柜台（外来词，来自荷兰语 loket）"
-      ],
-      [
-        "merayakan",
-        "庆祝；过（节日、生日）",
-        "to celebrate",
-        "raya",
-        "大的；（盛大的）节日，如 hari raya"
-      ],
-      [
-        "berjabat tangan",
-        "握手",
-        "to shake hands",
-        "jabat",
-        "握住；（另一义）担任职务"
-      ],
-      [
-        "mendengarkan",
-        "（认真）听；倾听",
-        "to listen to",
-        "dengar",
-        "听见"
-      ],
-      [
-        "mengunci",
-        "锁上；上锁",
-        "to lock",
-        "kunci",
-        "钥匙；锁；（比喻）关键"
-      ]
-    ],
-    "review_vocab": [
-      "nganter",
-      "surat pengantar",
-      "buram",
-      "dinas",
-      "saran"
-    ]
-  },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
