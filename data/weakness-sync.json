@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-02T03:43:29.185Z",
+  "updated_at": "2026-12-02T04:10:12.756Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -30245,13 +30245,13 @@
     "lamaran kerja": {
       "word": "lamaran kerja",
       "status": "active",
-      "updated_at": "2026-11-30T03:48:31.963Z",
+      "updated_at": "2026-12-02T04:09:57.530Z",
       "display": "lamaran kerja",
       "cn": "求职申请；求职信",
       "root": "lamar",
       "root_cn": "申请；求职；求婚",
       "last_wrong": "2026-11-29T03:39:56.932Z",
-      "last_review": "2026-11-30T03:48:31.886Z",
+      "last_review": "2026-12-02T04:09:57.456Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -30260,7 +30260,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 1
+      "right_streak": 2
     },
     "lampiran": {
       "word": "lampiran",
@@ -30577,13 +30577,13 @@
     "tuntas": {
       "word": "tuntas",
       "status": "active",
-      "updated_at": "2026-11-30T06:20:27.063Z",
+      "updated_at": "2026-12-02T04:10:02.177Z",
       "display": "tuntas",
       "cn": "彻底完成；解决完",
       "root": "tuntas",
       "root_cn": "彻底完成",
       "last_wrong": "2026-11-30T06:20:26.919Z",
-      "last_review": "2026-11-30T06:20:26.919Z",
+      "last_review": "2026-12-02T04:10:02.100Z",
       "source": "课程回想",
       "source_date": "2026-11-29",
       "session": "18:00",
@@ -30594,7 +30594,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 1
+      "right_streak": 2
     },
     "khas": {
       "word": "khas",
