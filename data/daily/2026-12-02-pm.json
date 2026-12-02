@@ -1,0 +1,284 @@
+{
+  "date": "2026-12-02",
+  "session": "pm",
+  "time": "18:00",
+  "day": 103,
+  "title": "18:00 晚课｜Surat Kuasa Saja Belum Cukup · 替妈妈取身份证：光有委托书还不够",
+  "write_status": "lesson_complete",
+  "phase": {
+    "theme_id": "government",
+    "day_role": "core"
+  },
+  "new_words": [
+    "formulir",
+    "surat kuasa",
+    "mengangguk"
+  ],
+  "vocab": [
+    {
+      "word": "formulir",
+      "display": "formulir",
+      "audio_text": "formulir",
+      "cn": "表格；申请表（要填写的表）",
+      "en": "form (to fill in)",
+      "root": "formulir",
+      "root_cn": "表格（来自荷兰语 formulier）",
+      "formation": "外来词（荷兰语 formulier），没有词缀。常见搭配：isi formulir / mengisi formulir（填表）、ambil formulir（领表）、formulir pendaftaran（报名表）。",
+      "example": "Setelah mengisi formulir, tunggu sampai petugas memanggil nama Bapak.",
+      "example_cn": "填完表以后，请等工作人员叫您的名字。",
+      "synonym_note": "formulir 和 blangko：formulir 是要填的表；blangko 偏指还没填的空白表格，公文里常见。日常说“填表”两者都能用，isi formulir 最常听到。",
+      "everyday": "日常就说 isi formulir；网上的表格也常直接叫 form（isi form-nya dulu）",
+      "usage_note": "今晚新学，本周“政府办事”主题词。迪塔在区办事处（kecamatan）领身份证，先要填一张领取表。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "surat kuasa",
+      "display": "surat kuasa",
+      "audio_text": "surat kuasa",
+      "cn": "委托书（授权别人替你办事的书面证明）",
+      "en": "power of attorney; letter of authorization",
+      "root": "kuasa",
+      "root_cn": "权力；授权",
+      "formation": "surat（信、文件）+ kuasa（权力、授权）。同词根：menguasai（掌握）、kekuasaan（权力）、penerima kuasa（被委托人）。常见搭配：bawa surat kuasa、surat kuasa bermaterai（贴印花税票的委托书）。",
+      "example": "Karena nggak bisa hadir, Pak Budi kasih surat kuasa ke adiknya untuk ambil paspornya.",
+      "example_cn": "因为没法到场，布迪先生给弟弟写了委托书，让他去取护照。（nggak = tidak）",
+      "synonym_note": "",
+      "usage_note": "今晚新学，本周“政府办事”主题词。“找人代办”说 diwakilkan：Kalau diwakilkan, harus bawa surat kuasa（找人代办要带委托书）。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "mengangguk",
+      "display": "mengangguk",
+      "audio_text": "mengangguk",
+      "cn": "点头",
+      "en": "to nod",
+      "root": "angguk",
+      "root_cn": "点头（的动作）",
+      "formation": "meN- + angguk → mengangguk（元音开头，meN- 变 meng-）。相关：anggukan（点头）。常见搭配：mengangguk setuju、mengangguk pelan、mengangguk sambil tersenyum。",
+      "example": "Saya jelaskan rencananya, dan bos saya mengangguk tanda setuju.",
+      "example_cn": "我把计划讲了一遍，老板点头表示同意。",
+      "synonym_note": "mengangguk 和 menggeleng：mengangguk 是点头（同意、明白了）；menggeleng（geleng kepala）是摇头（不同意、不相信，或无奈）。",
+      "usage_note": "今晚新学，你在阅读里标过的生词；今天08:00连载的结尾，区公所的工作人员看完信也点了头。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "menegaskan",
+      "display": "menegaskan",
+      "audio_text": "menegaskan",
+      "cn": "强调；明确说明；（再次）确认",
+      "en": "to emphasize; to make clear; to affirm",
+      "root": "tegas",
+      "root_cn": "明确；坚定",
+      "formation": "meN- + tegas + -kan → menegaskan（t 开头，meN- 变 men-，t 脱落）。同词根：tegas（坚决、明确）、ketegasan（果断）、penegasan（强调、确认）。常见搭配：menegaskan bahwa …、perlu menegaskan。",
+      "example": "Dokter menegaskan, kalau anaknya muntah lagi, langsung bawa ke rumah sakit.",
+      "example_cn": "医生特别强调，孩子要是再吐，就马上送医院。",
+      "synonym_note": "menegaskan 和 menekankan 都可译“强调”：menegaskan 偏把立场、规定说清楚、说定；menekankan 偏把某一点当重点。口语说法：aku tegasin ya / pokoknya …。",
+      "usage_note": "此前学过、最近又答错的词，今晚重点复习。窗口工作人员用它说明规定不是他定的：ini aturan dari Dukcapil。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "terpeleset",
+      "display": "terpeleset",
+      "audio_text": "terpeleset",
+      "cn": "（脚下）滑倒；滑了一下",
+      "en": "to slip",
+      "root": "peleset",
+      "root_cn": "滑；偏离",
+      "formation": "ter- + peleset → terpeleset，ter- 表示不由自主、突然发生。常见搭配：terpeleset di kamar mandi / di tangga、hampir terpeleset、terpeleset karena lantainya licin。",
+      "example": "Pagi tadi cerah, tapi siangnya hujan deras dan aku terpeleset di tangga kantor.",
+      "example_cn": "今天早上还是晴天，中午却下了大雨，我在公司楼梯上滑了一跤。",
+      "synonym_note": "terpeleset 和 jatuh：terpeleset 强调脚下打滑；jatuh 是摔倒、掉下来，原因不限，所以常说 terpeleset lalu jatuh。同根 meleset 是“没打中、（预测）落空”。",
+      "usage_note": "此前学过、最近又答错的词，今晚重点复习。迪塔的妈妈在浴室滑倒，脚还肿着，所以没法自己来。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "title": "Dita Mengambil KTP Ibu · 迪塔替妈妈取身份证",
+    "text": "Minggu lalu, waktu menggosok lantai kamar mandi, ibu Dita terpeleset dan kakinya terkilir. Padahal KTP baru Ibu sudah jadi dan harus diambil di kantor kecamatan. Pagi ini Dita datang sendiri dengan membawa surat kuasa dari ibunya.",
+    "cn": "上周，迪塔的妈妈在刷浴室地板时滑倒了，扭伤了脚。偏偏妈妈的新身份证已经办好了，要到区办事处去取。今天早上，迪塔带着妈妈写的委托书，自己去了。"
+  },
+  "dialogue": {
+    "title": "Di Loket Kecamatan · 在区办事处窗口",
+    "twist": 5,
+    "lines": [
+      {
+        "speaker": "Dita",
+        "id": "Permisi, Pak. Saya mau ambil KTP ibu saya yang udah jadi. Ibu nggak bisa hadir sendiri, jadi saya bawa surat kuasa.",
+        "cn": "打扰了，先生。我来取我妈妈已经办好的身份证。她没法亲自来，所以我带了委托书。（udah = sudah，nggak = tidak）"
+      },
+      {
+        "speaker": "Pak Yudi",
+        "id": "Boleh saya lihat surat kuasanya, Mbak? Sama KTP Mbak yang asli, ya.",
+        "cn": "我能看看委托书吗，女士？还有您本人的身份证原件。"
+      },
+      {
+        "speaker": "Dita",
+        "id": "Ini, Pak. Waktu saya bacain surat kuasanya di rumah, Ibu mengangguk, terus langsung tanda tangan di atas materai.",
+        "cn": "给您，先生。我在家把委托书念给她听的时候，她点了点头，然后马上在印花税票上签了字。（bacain = membacakan）"
+      },
+      {
+        "speaker": "Pak Yudi",
+        "id": "Oke, surat kuasanya lengkap. Sekarang isi formulir pengambilan ini dulu, Mbak. Pulpennya ada di meja seberang.",
+        "cn": "好，委托书齐全。现在请先填这张领取表。笔在对面那张桌子上。"
+      },
+      {
+        "speaker": "Dita",
+        "id": "Udah, Pak. Semua bagian udah saya isi.",
+        "cn": "填好了，先生。每一栏我都填了。"
+      },
+      {
+        "speaker": "Pak Yudi",
+        "id": "Hmm, bagian paling bawah ini harus ditandatangani pemilik KTP sendiri, Mbak. Surat kuasa aja nggak cukup.",
+        "cn": "嗯，最下面这一栏必须由身份证本人签字。光有委托书不够。（aja = saja）"
+      },
+      {
+        "speaker": "Dita",
+        "id": "Aduh. Masalahnya, Ibu terpeleset di kamar mandi minggu lalu, Pak. Kakinya masih bengkak, jalan aja susah.",
+        "cn": "哎呀。问题是，我妈妈上周在浴室滑倒了。脚还肿着，连走路都困难。"
+      },
+      {
+        "speaker": "Pak Yudi",
+        "id": "Wah, terpeleset? Semoga cepat sembuh, ya. Tapi saya perlu menegaskan, ini aturan dari Dukcapil, bukan dari saya.",
+        "cn": "哎，滑倒了？祝她早日康复。不过我得说清楚，这是民政局（户籍部门）的规定，不是我定的。"
+      },
+      {
+        "speaker": "Dita",
+        "id": "Saya ngerti, Pak. Boleh saya bawa formulirnya pulang dulu? Besok pagi saya balik lagi.",
+        "cn": "我明白，先生。我可以先把表格带回家吗？明天早上我再来。（ngerti = mengerti）"
+      },
+      {
+        "speaker": "Pak Yudi",
+        "id": "Boleh, Mbak. Besok bawa lagi formulir ini sama surat kuasanya, terus langsung ke meja saya aja, nggak usah antre dari awal.",
+        "cn": "可以。明天把这张表和委托书再带来，直接到我这张桌子就行，不用从头排队。"
+      }
+    ],
+    "practice": {
+      "role": "Dita",
+      "lines": [
+        {
+          "speaker": "Dita",
+          "id": "Pak, saya mau ambil KTP ibu saya.",
+          "cn": "先生，我来取我妈妈的身份证。"
+        },
+        {
+          "speaker": "Pak Yudi",
+          "id": "Ada surat kuasanya, Mbak?",
+          "cn": "有委托书吗？"
+        },
+        {
+          "speaker": "Dita",
+          "id": "Ada, Pak. Ibu udah tanda tangan di atas materai.",
+          "cn": "有，先生。我妈妈已经在印花税票上签了字。"
+        },
+        {
+          "speaker": "Pak Yudi",
+          "id": "Bagian bawah formulir harus ditandatangani ibunya sendiri.",
+          "cn": "表格最下面要她本人签字。"
+        },
+        {
+          "speaker": "Dita",
+          "id": "Masalahnya, Ibu terpeleset. Boleh saya bawa formulirnya pulang dulu?",
+          "cn": "问题是，我妈妈滑倒了。我能先把表带回家吗？"
+        },
+        {
+          "speaker": "Pak Yudi",
+          "id": "Boleh. Besok langsung ke meja saya aja.",
+          "cn": "可以。明天直接来我这儿。"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "窗口说表格最下面必须由妈妈本人签字，光有委托书不够。先说明妈妈来不了的原因，再说清楚她同意，最后请求把表带回家签。",
+      "frame": "Maaf, Pak. Masalahnya, …… . Saya mau menegaskan bahwa …… . Boleh saya ……?",
+      "reference_answer": "Maaf, Pak. Masalahnya, ibu saya terpeleset minggu lalu, jadi belum bisa hadir sendiri. Saya mau menegaskan bahwa Ibu sudah setuju dan sudah tanda tangan di surat kuasa. Boleh saya bawa formulirnya pulang dulu, supaya Ibu tanda tangan di rumah?",
+      "reference_cn": "对不起，先生。问题是，我妈妈上周滑倒了，所以没法亲自来。我想说清楚：她已经同意，也已经在委托书上签了字。我可以先把表格带回家，让她在家签吗？"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Dita bertanya, “Boleh saya bawa formulirnya pulang dulu?” Petugas setuju tanpa bicara. Dia cuma ___ sambil tersenyum.",
+        "options": [
+          "menggeleng",
+          "mengangguk",
+          "menunduk",
+          "menoleh"
+        ],
+        "answer_index": 1,
+        "answer": "mengangguk",
+        "explain": "同意时点头：mengangguk。menggeleng 是摇头（不同意），menunduk 是低头，menoleh 是转头看。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Petugas: “Saya cuma mau ___ sekali lagi: bagian paling bawah formulir ini harus ditandatangani pemiliknya sendiri.”",
+        "options": [
+          "mengesahkan",
+          "menegur",
+          "menegaskan",
+          "menekan"
+        ],
+        "answer_index": 2,
+        "answer": "menegaskan",
+        "explain": "把规定再说清楚一遍用 menegaskan。mengesahkan 是（官方）认证、批准；menegur 是批评提醒某人；menekan 是按、施压。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Hati-hati, lantainya licin habis dipel. Tadi aku hampir ___ di depan pintu.（滑倒）",
+        "answer": "terpeleset",
+        "explain": "脚下打滑用 terpeleset，ter- 表示不由自主。别和 meleset（没打中、落空）混。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排序：如果没法亲自来，就带上委托书。",
+        "tokens": [
+          "Kalau",
+          "nggak bisa",
+          "datang sendiri,",
+          "bawa",
+          "surat kuasa."
+        ],
+        "answer": "Kalau nggak bisa datang sendiri, bawa surat kuasa.",
+        "answer_cn": "如果没法亲自来，就带上委托书。",
+        "explain": "Kalau 引出条件，后半句直接给建议 bawa …；口语里 nggak bisa = tidak bisa。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "formulir",
+      "surat kuasa",
+      "menegaskan"
+    ],
+    "patterns": [
+      {
+        "pattern": "Masalahnya, …",
+        "cn": "问题是，……",
+        "function": "explain-situation",
+        "example": "Masalahnya, Ibu terpeleset di kamar mandi minggu lalu, Pak.",
+        "example_cn": "问题是，我妈妈上周在浴室滑倒了。"
+      },
+      {
+        "pattern": "Boleh saya …?",
+        "cn": "我可以……吗？",
+        "function": "make-request",
+        "example": "Boleh saya bawa formulirnya pulang dulu?",
+        "example_cn": "我可以先把表格带回家吗？"
+      }
+    ]
+  }
+}
