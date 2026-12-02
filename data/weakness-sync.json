@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-01T15:41:57.189Z",
+  "updated_at": "2026-12-02T03:40:35.098Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -6830,8 +6830,11 @@
     "suasana": {
       "word": "suasana",
       "status": "active",
-      "updated_at": "2026-11-23T04:46:44.145Z",
+      "updated_at": "2026-12-02T02:26:42.888Z",
       "display": "suasana",
+      "cn": "气氛；氛围",
+      "root": "suasana",
+      "root_cn": "气氛；环境",
       "last_review": "2026-11-23T04:46:44.070Z",
       "reasons": [
         "memory_fuzzy"
@@ -26521,13 +26524,13 @@
     "penyayang": {
       "word": "penyayang",
       "status": "active",
-      "updated_at": "2026-11-30T06:38:16.840Z",
+      "updated_at": "2026-12-02T03:00:10.298Z",
       "display": "penyayang",
       "cn": "有爱心的；慈爱的（人）",
       "root": "sayang",
       "root_cn": "爱；疼爱",
       "last_wrong": "2026-11-30T06:38:16.749Z",
-      "last_review": "2026-11-30T06:38:16.749Z",
+      "last_review": "2026-12-02T03:00:10.220Z",
       "source": "课程小测",
       "source_date": "2026-11-29",
       "session": "18:00",
@@ -26538,7 +26541,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 1
+      "right_streak": 2
     },
     "tekstur": {
       "word": "tekstur",
@@ -31711,8 +31714,11 @@
     "mendadak": {
       "word": "mendadak",
       "status": "mastered",
-      "updated_at": "2026-10-15T04:10:32.941Z",
+      "updated_at": "2026-12-02T02:27:35.494Z",
       "display": "mendadak",
+      "cn": "突然、临时",
+      "root": "dadak",
+      "root_cn": "突然、仓促",
       "last_review": "2026-10-15T04:10:32.904Z",
       "last_mastered": "2026-10-15T04:10:32.904Z",
       "reasons": [],
@@ -31781,8 +31787,10 @@
     "terpaksa": {
       "word": "terpaksa",
       "status": "mastered",
-      "updated_at": "2026-10-15T04:11:03.909Z",
+      "updated_at": "2026-12-02T03:40:24.481Z",
       "display": "terpaksa",
+      "cn": "不得不、被迫",
+      "root": "paksa",
       "last_review": "2026-10-15T04:11:03.873Z",
       "last_mastered": "2026-10-15T04:11:03.873Z",
       "reasons": [],
@@ -33160,18 +33168,18 @@
     "titip": {
       "word": "titip",
       "status": "active",
-      "updated_at": "2026-11-30T02:25:30.920Z",
+      "updated_at": "2026-12-02T03:00:04.778Z",
       "display": "titip",
       "cn": "寄放；托（人）代收、代办",
       "root": "titip",
       "root_cn": "寄放；托付",
-      "last_wrong": "2026-11-29T01:34:16.653Z",
-      "last_review": "2026-11-30T02:25:30.840Z",
+      "last_wrong": "2026-12-02T03:00:04.698Z",
+      "last_review": "2026-12-02T03:00:04.698Z",
       "reasons": [
         "quick_wrong"
       ],
-      "wrong_count": 1,
-      "right_streak": 1
+      "wrong_count": 2,
+      "right_streak": 0
     },
     "pengantar": {
       "word": "pengantar",
@@ -33256,13 +33264,29 @@
     "rangkap": {
       "word": "rangkap",
       "status": "active",
-      "updated_at": "2026-12-01T03:06:45.486Z",
+      "updated_at": "2026-12-02T03:00:13.229Z",
       "display": "rangkap",
       "cn": "（文件、复印件）份；一式几份；双重的",
       "root": "rangkap",
       "root_cn": "成双；重叠",
+      "last_review": "2026-12-02T03:00:13.156Z",
       "reasons": [
         "automation_fail"
+      ],
+      "wrong_count": 0,
+      "right_streak": 1
+    },
+    "mengangguk": {
+      "word": "mengangguk",
+      "status": "active",
+      "updated_at": "2026-12-02T02:31:38.030Z",
+      "display": "mengangguk",
+      "cn": "点点头",
+      "source": "每日学习阅读",
+      "source_date": "2026-12-02",
+      "session": "08:00",
+      "reasons": [
+        "manual_unknown"
       ],
       "wrong_count": 0,
       "right_streak": 0
