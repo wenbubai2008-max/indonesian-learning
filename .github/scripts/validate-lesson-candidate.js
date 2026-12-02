@@ -4,6 +4,10 @@ const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const {checkCore,checkPm,checkExposure}=require('./review-rotation');
 const {checkFocus}=require('./lesson-focus-rotation');
 const RP=require('./review-phase');
+const TWP=require('./theme-word-pool');
+// data/theme-words.json, read once per process; a missing / broken file means no theme-word rule (null).
+let THEME_WORDS_CACHE;
+function loadThemeWords(){if(THEME_WORDS_CACHE===undefined){try{THEME_WORDS_CACHE=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','data','theme-words.json'),'utf8'))}catch(e){THEME_WORDS_CACHE=null}}return THEME_WORDS_CACHE}
 
 /** Only completed core-review exposures count; a PM application is not another core review. */
 function collectReviewHistory(index,targetDate,targetSession,load){
@@ -34,7 +38,7 @@ const FOCUS_REQUIRED_FROM="2026-10-18 18:00"; // first required lesson (that mor
 const JARGON_FROM="2026-10-23";
 const JARGON=/runtime|\b[a-z]+_pool\b|source_group|is_oral_new|\bis_new\b|exposure_ledger|natural_recurrence|review_cycle|cycle_vocab|review_vocab|lesson_focus|validator|（hard）|\(hard\)|hard\s*词|hard=|\bapplication\b/i;
 const JARGON_SKIP=new Set(["en","source_group","session","write_status","date","time","day","group"]);
-const validate=function validate({lesson,index,runtime,rules,expectedDate,expectedSession,sameDayAm,previousPm,reviewHistory,focusRequiredFrom,jargonFrom,reviewPhase,themes,weekAms}) {
+const validate=function validate({lesson,index,runtime,rules,expectedDate,expectedSession,sameDayAm,previousPm,reviewHistory,focusRequiredFrom,jargonFrom,reviewPhase,themes,weekAms,themeWords}) {
   const errors=[], add=(code,detail)=>errors.push({code,detail});
   const check=(c,code,detail)=>{if(!c)add(code,detail);return !!c};
   const has=(o,k)=>Object.prototype.hasOwnProperty.call(o||{},k);
@@ -287,6 +291,22 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
     const ph=lesson.phase;
     check(ph&&typeof ph==="object"&&!Array.isArray(ph)&&str(ph.theme_id)&&str(ph.day_role),"PHASE_TAG_MISSING","Review phase: root phase {theme_id, day_role} required");
     if(plan&&ph)check(ph.theme_id===plan.theme_id&&ph.day_role===plan.day_role,"PHASE_TAG_MISMATCH","Review phase: expected theme "+plan.theme_id+" / "+plan.day_role+" for "+date);
+    // 先教后用 (2026-12-02 user decision, REVIEW-PHASE.md 第四节): from theme-words.json teach_first_from on, a theme word of
+    // this week may appear anywhere in the lesson only once it is taught — on a card of an earlier lesson this week or of
+    // this lesson (18:00: also today's 08:00). The 11-30 story used five of the week's words days before their cards.
+    {const TW=themeWords===undefined?loadThemeWords():themeWords,from=TW&&TW.teach_first_from;
+      const wk=validDate(from)&&date>=from?TWP.weekForDate(TW,date):null;
+      if(wk){const taught=new Set();
+        for(const h of [...(Array.isArray(reviewHistory)?reviewHistory:[]),session==="pm"?sameDayAm:null,lesson].filter(Boolean))
+          if(String(h.date||"")>=wk.start_date&&String(h.date||"")<=date)ws(h.vocab).forEach(w=>taught.add(w));
+        const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),texts=[];
+        const walk=(o,p)=>{if(typeof o==="string")texts.push([p,o.toLowerCase()]);else if(Array.isArray(o))o.forEach((x,i)=>walk(x,p+"["+i+"]"));else if(o&&typeof o==="object")for(const k of Object.keys(o))if(k!=="phase")walk(o[k],p?p+"."+k:k);};
+        walk(lesson,"");
+        const bad=[];
+        for(const x of Array.isArray(wk.words)?wk.words:[]){const w=norm(x&&x.word);if(!w||taught.has(w))continue;
+          const re=new RegExp("(^|[^a-z])"+esc(w)+"([^a-z]|$)"),hit=texts.find(([,t])=>re.test(t));
+          if(hit)bad.push(w+" ("+hit[0]+")");}
+        check(!bad.length,"THEME_WORD_NOT_TAUGHT_YET","This week's theme words appear before they are taught (teach first, use after: write around them with words already learned, e.g. tempat tinggal for domisili): "+bad.join("; "));}}
     // Weekly communication functions (2026-10-31, user decision): the week's theme lists 2-3 functions (state a problem,
     // explain the cause, offer a solution ...) with fixed frames. At least one of the lesson's two lesson_focus patterns
     // must be one of those frames (tagged with its function id) and its example must really use the frame, so the same

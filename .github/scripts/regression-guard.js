@@ -838,6 +838,13 @@ try {
     okNew(/function dlgPractice\(x\)/.test(hv)&&hv.includes("</div></div>`).join('')+dlgPractice(x));")&&lt.includes('dailyLightFrame')&&lt.includes('x.review.retell_reference'),'page: 藏台词 under review-phase dialogues, sentence frame and folded reference retell');
   }
 
+  // 2026-12-02 (REGRESSION-GUARD §61): this week's theme words may appear in a lesson only after they are taught.
+  {
+    const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
+    const vl=read('.github/scripts/validate-lesson-candidate.js'),tp=read('.github/scripts/theme-word-pool.js'),tw=JSON.parse(read('data/theme-words.json'));
+    okNew(vl.includes('"THEME_WORD_NOT_TAUGHT_YET"')&&vl.includes('TWP.weekForDate(TW,date)')&&/function weekForDate\(/.test(tp)&&tp.includes('not_yet_taught')&&tw.teach_first_from==='2026-12-02','validator: theme words teach-first-use-after from 2026-12-02, with a read-only taught / not_yet_taught CLI');
+  }
+
   // 2026-12-01 (REGRESSION-GUARD §60): lighter review-phase PM built around one dialogue.
   {
     const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;

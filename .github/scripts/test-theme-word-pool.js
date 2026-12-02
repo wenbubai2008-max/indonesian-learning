@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {collectThemeWords}=require('./theme-word-pool');
+const {collectThemeWords,weekForDate}=require('./theme-word-pool');
 let checks=0;
 const t=(name,fn)=>{try{fn();checks++;}catch(e){e.message=name+': '+e.message;throw e}};
 function run(){
@@ -25,6 +25,9 @@ t('taught words without a weakness record are returned for review; with a record
   const r=collectThemeWords({...base,dailySet:new Set(['resi','lacak']),lessonWatermark:'2026-11-23 18:00'});
   assert.deepEqual(r.taughtNoRecord.map(x=>x.word),['resi']);});
 t('keeps meta for lesson generation',()=>assert.deepEqual(at('2026-11-22 18:00').release[1],{word:'ongkir',cn:'运费',formal:'ongkos kirim',note:'',theme_id:'logistics'}));
+t('weekForDate: the approved week a date falls in (start .. start+6), else null',()=>{
+  assert.equal(weekForDate(doc,'2026-11-29').theme_id,'logistics');assert.equal(weekForDate(doc,'2026-11-30').theme_id,'government');
+  assert.equal(weekForDate(doc,'2026-12-06').theme_id,'government');assert.equal(weekForDate(doc,'2026-12-07'),null,'unapproved week');assert.equal(weekForDate(doc,'2026-11-22'),null);});
 t('per_lesson is capped at 3 and the real data file is well-formed',()=>{
   assert.equal(collectThemeWords({...base,doc:{...doc,per_lesson:9},lessonWatermark:'2026-11-22 18:00'}).perLesson,3);
   const real=JSON.parse(require('fs').readFileSync('data/theme-words.json','utf8'));

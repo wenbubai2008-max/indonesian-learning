@@ -1,6 +1,8 @@
 {
   "version": 1,
   "per_lesson": 2,
+  "teach_first_from": "2026-12-02",
+  "teach_first_note": "先教后用（2026-12-02 用户同意）：从这天起，本周还没教过的主题词不能出现在课文里（阅读、句子、对话、例句、参考答案都算），要用就换成学过的说法；词表按场景先后排，放出顺序就是教的顺序。见 docs/tasks/REVIEW-PHASE.md 第四节。",
   "note": "主题新词（2026-11-21 用户同意）：每个主题周配一张用户确认过的场景高频词表，只收没学过的词（已教、已掌握、977/BIPA 词库里的词自动跳过）。上周日晚课发布后生效，每节课只放出下 2 个，占原来词卡名额、不加量；教过以后进普通复习。用户划掉的词直接从 words 里删除。见 docs/tasks/REVIEW-PHASE.md 第四节「主题新词」。",
   "weeks": [
     {
@@ -43,9 +45,9 @@
         {"word": "kelurahan", "cn": "街道办；居委会", "formal": "kantor kelurahan", "note": "Urus surat domisili di kelurahan. 去街道办开居住证明"},
         {"word": "domisili", "cn": "居住地；住址", "formal": "tempat tinggal", "note": "surat keterangan domisili 居住证明：Domisili Bapak di mana? 您住哪里？"},
         {"word": "loket", "cn": "（办事）窗口", "formal": "", "note": "Silakan ke loket 3. 请到 3 号窗口"},
-        {"word": "nomor antrean", "cn": "排队号", "formal": "", "note": "口语也写 nomor antrian：Ambil nomor antrean dulu di mesin. 先在机器上取号"},
         {"word": "formulir", "cn": "表格；申请表", "formal": "", "note": "Isi formulir ini dulu, Pak. 先填这张表"},
         {"word": "surat kuasa", "cn": "委托书", "formal": "", "note": "Kalau diwakilkan, harus bawa surat kuasa. 找人代办要带委托书"},
+        {"word": "nomor antrean", "cn": "排队号", "formal": "", "note": "口语也写 nomor antrian：Ambil nomor antrean dulu di mesin. 先在机器上取号"},
         {"word": "stempel", "cn": "公章；盖章", "formal": "cap", "note": "也常说 cap：Belum ada stempelnya, Bu. 还没盖章"},
         {"word": "coret", "cn": "涂改；划掉", "formal": "mencoret", "note": "Formulirnya jangan dicoret-coret, nanti ditolak. 表格别涂改，不然会被退"},
         {"word": "calo", "cn": "黄牛；（非正规）代办中介", "formal": "", "note": "Jangan lewat calo, urus sendiri saja. 别找黄牛，自己办"}
