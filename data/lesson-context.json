@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-02T06:42:49.071Z",
+    "runtime_generated_at": "2026-12-02T09:41:21.806Z",
     "lesson_watermark": "2026-12-02 08:00",
     "index_updated": "2026-12-02",
-    "runtime_hash": "d254779e03dce0517d622344fb515214064328cfabe98fc6982ec39d55fd0210",
+    "runtime_hash": "f5e52f71f772a797dbe605cb466cda0ce0c353d32e35df076b4113087b00d8ba",
     "index_hash": "30014f2a7be308e9c56bcfeb38ecd3ce9022c5e4a03ac6d7c8fe2900f05cb92f",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
@@ -69,7 +69,7 @@
         1,
         1,
         "2026-11-16T13:36:25.155Z",
-        "2026-11-16T13:36:25.155Z",
+        "2026-12-02T08:53:02.926Z",
         "有效期至",
         "laku",
         "有效；畅销"
@@ -105,6 +105,16 @@
         "触及；提到"
       ],
       [
+        "menegaskan",
+        1,
+        3,
+        "2026-12-02T09:01:47.604Z",
+        "2026-12-02T09:01:47.604Z",
+        "强调；明确说明；确认",
+        "tegas",
+        "明确；坚定"
+      ],
+      [
         "kelabakan",
         1,
         3,
@@ -113,16 +123,6 @@
         "忙乱；手忙脚乱",
         "kelabakan",
         "手忙脚乱；慌着应付"
-      ],
-      [
-        "menegaskan",
-        1,
-        2,
-        "2026-11-16T13:26:43.485Z",
-        "2026-11-16T13:26:43.485Z",
-        "强调；明确说明；确认",
-        "tegas",
-        "明确；坚定"
       ],
       [
         "nggak kepegang",
@@ -185,6 +185,16 @@
         "感动；动容"
       ],
       [
+        "terpeleset",
+        1,
+        2,
+        "2026-12-02T08:59:33.859Z",
+        "2026-12-02T08:59:33.859Z",
+        "滑倒；脚下一滑",
+        "peleset",
+        "滑；偏离"
+      ],
+      [
         "tuntas",
         1,
         2,
@@ -203,6 +213,26 @@
         "指控；指责",
         "tuduh",
         "指控；指责"
+      ],
+      [
+        "golongan darah",
+        2,
+        0,
+        "",
+        "2026-12-02T08:52:51.793Z",
+        "血型",
+        "golong",
+        "类；组"
+      ],
+      [
+        "anak panah",
+        2,
+        0,
+        "",
+        "2026-12-02T08:52:38.684Z",
+        "箭（弓箭射出去的箭）",
+        "panah",
+        "弓箭；箭"
       ],
       [
         "jarak tempuh",
@@ -233,26 +263,6 @@
         "项链",
         "",
         ""
-      ],
-      [
-        "golongan darah",
-        2,
-        0,
-        "",
-        "2026-11-02T08:32:04.960Z",
-        "血型",
-        "golong",
-        "类；组"
-      ],
-      [
-        "anak panah",
-        2,
-        0,
-        "",
-        "2026-11-02T08:31:54.073Z",
-        "箭（弓箭射出去的箭）",
-        "panah",
-        "弓箭；箭"
       ],
       [
         "persis",
@@ -353,16 +363,6 @@
         "兴趣；对某事的意愿或关注",
         "minat",
         "兴趣；意愿"
-      ],
-      [
-        "mahir",
-        1,
-        1,
-        "2026-11-06T13:20:10.183Z",
-        "2026-11-16T03:01:50.964Z",
-        "熟练的；精于某项技能的",
-        "mahir",
-        "熟练；精于"
       ],
       [
         "berteriak",
@@ -2555,7 +2555,7 @@
         ]
       ],
       [
-        "kelabakan",
+        "menegaskan",
         120,
         [
           "automation_fail",
@@ -2564,8 +2564,8 @@
         ]
       ],
       [
-        "menegaskan",
-        118,
+        "kelabakan",
+        120,
         [
           "automation_fail",
           "lesson_wrong",
@@ -2627,6 +2627,15 @@
         ]
       ],
       [
+        "terpeleset",
+        104,
+        [
+          "quick_wrong",
+          "lesson_wrong",
+          "dont"
+        ]
+      ],
+      [
         "tuntas",
         104,
         [
@@ -2642,6 +2651,24 @@
           "quick_wrong",
           "lesson_wrong",
           "dont"
+        ]
+      ],
+      [
+        "golongan darah",
+        98,
+        [
+          "automation_fail",
+          "dont",
+          "fuzzy"
+        ]
+      ],
+      [
+        "anak panah",
+        98,
+        [
+          "automation_fail",
+          "dont",
+          "fuzzy"
         ]
       ],
       [
@@ -2664,24 +2691,6 @@
       ],
       [
         "kalung",
-        98,
-        [
-          "automation_fail",
-          "dont",
-          "fuzzy"
-        ]
-      ],
-      [
-        "golongan darah",
-        98,
-        [
-          "automation_fail",
-          "dont",
-          "fuzzy"
-        ]
-      ],
-      [
-        "anak panah",
         98,
         [
           "automation_fail",
@@ -2771,15 +2780,6 @@
       ],
       [
         "minat",
-        88,
-        [
-          "lesson_wrong",
-          "unknown",
-          "fuzzy"
-        ]
-      ],
-      [
-        "mahir",
         88,
         [
           "lesson_wrong",

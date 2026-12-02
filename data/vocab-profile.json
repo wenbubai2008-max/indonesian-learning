@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-12-02T04:11:18.736Z",
-  "source_updated_at": "2026-12-02T04:10:12.756Z",
+  "generated_at": "2026-12-02T09:41:21.938Z",
+  "source_updated_at": "2026-12-02T09:04:54.595Z",
   "taught_total": 1271,
   "confirmed_mastered": 313,
   "needs_reinforcement": 835,
@@ -38,7 +38,7 @@
       ],
       "wrong_count": 1,
       "last_wrong": "2026-11-16T13:36:25.155Z",
-      "last_review": "2026-11-16T13:36:25.155Z",
+      "last_review": "2026-12-02T08:53:02.926Z",
       "cn": "有效期至"
     },
     {
@@ -82,6 +82,19 @@
       "cn": "提到；触及；说到让人不舒服的话题（口语）"
     },
     {
+      "word": "menegaskan",
+      "score": 120,
+      "signals": [
+        "automation_fail",
+        "lesson_wrong",
+        "dont"
+      ],
+      "wrong_count": 3,
+      "last_wrong": "2026-12-02T09:01:47.604Z",
+      "last_review": "2026-12-02T09:01:47.604Z",
+      "cn": "强调；明确说明；确认"
+    },
+    {
       "word": "kelabakan",
       "score": 120,
       "signals": [
@@ -93,19 +106,6 @@
       "last_wrong": "2026-11-19T13:31:44.328Z",
       "last_review": "2026-11-19T13:31:44.328Z",
       "cn": "忙乱；手忙脚乱"
-    },
-    {
-      "word": "menegaskan",
-      "score": 118,
-      "signals": [
-        "automation_fail",
-        "lesson_wrong",
-        "dont"
-      ],
-      "wrong_count": 2,
-      "last_wrong": "2026-11-16T13:26:43.485Z",
-      "last_review": "2026-11-16T13:26:43.485Z",
-      "cn": "强调；明确说明；确认"
     },
     {
       "word": "nggak kepegang",
