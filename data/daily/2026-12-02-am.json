@@ -1,0 +1,290 @@
+{
+  "date": "2026-12-02",
+  "session": "am",
+  "time": "08:00",
+  "day": 103,
+  "title": "08:00 早课｜Tanda Tangan Pak RW · 社区长的签字",
+  "phase": {
+    "theme_id": "government",
+    "day_role": "core"
+  },
+  "story": {
+    "series": "Urusan Raka di Kelurahan · 拉卡的区公所办事记",
+    "episode": 3,
+    "previously_cn": "上集：拉卡在复印店重拍了 3x4 红底证件照，邻里组长九点整送来了户口本原件和介绍信；可到了区公所窗口，工作人员把介绍信翻过来一看——社区长（RW）还没签字。",
+    "next_cn": "下集：拉卡第二天去取居住证明，却发现上面的名字拼错了一个字母……"
+  },
+  "vocab": [
+    {
+      "word": "domisili",
+      "display": "domisili",
+      "audio_text": "domisili",
+      "cn": "居住地；现住址（一般说法：tempat tinggal）",
+      "en": "place of residence; domicile",
+      "root": "domisili",
+      "root_cn": "住所（外来词，来自荷兰语 domicilie）",
+      "formation": "外来词，本身是词根。办事时最常见：surat keterangan domisili（居住证明，口语常省成 surat domisili）、alamat domisili（现住址，表格里常和 alamat KTP 分两栏）、domisili sesuai KTP（现住址和身份证一致）。正式文体还有 berdomisili di …（居住于……），招聘启事常写 berdomisili di Jabodetabek。",
+      "example": "Alamat di KTP saya masih Medan, tapi domisili saya sekarang di Depok.",
+      "example_cn": "我身份证上的地址还是棉兰，可我现在住在德波。",
+      "synonym_note": "alamat 和 domisili：alamat 是任何地址（寄快递、身份证上的地址都叫 alamat）；domisili 强调“你实际住在哪儿”，可以和身份证地址不同，所以租房、外地工作的人才需要办居住证明。domisili 本身多用在表格、办证、招聘里，日常聊天很少直接说。",
+      "everyday": "日常问住哪儿多说 Tinggal di mana? / Rumahnya di mana?；domisili 多见于表格、办证和招聘启事（一般说法 tempat tinggal）",
+      "is_oral_new": false
+    },
+    {
+      "word": "loket",
+      "display": "loket",
+      "audio_text": "loket",
+      "cn": "（办事、售票的）窗口；柜台",
+      "en": "service counter; ticket window",
+      "root": "loket",
+      "root_cn": "窗口、柜台（外来词，来自荷兰语 loket）",
+      "formation": "外来词，本身是词根，没有常用的派生词。常见搭配：loket 1 / loket tiga（几号窗口）、antre di loket（在窗口排队）、loket pendaftaran（登记窗口）、loket pembayaran（缴费窗口）、loket pengambilan（取件窗口）、loket tiket（售票窗口）、loket tutup jam …（窗口几点关）。",
+      "example": "Petugas yang menangani surat domisili ada di loket tiga.",
+      "example_cn": "负责办居住证明的工作人员在三号窗口。",
+      "synonym_note": "loket、kasir、teller：loket 是隔着窗口或柜台办手续、买票的地方（区公所、车站、医院挂号）；kasir 是商店、餐馆的收银台；银行柜台的柜员日常说 teller。医院挂号处也常说 loket pendaftaran。",
+      "is_oral_new": false
+    },
+    {
+      "word": "merayakan",
+      "display": "merayakan",
+      "audio_text": "merayakan",
+      "cn": "庆祝；过（节日、生日）",
+      "en": "to celebrate",
+      "root": "raya",
+      "root_cn": "大的；（盛大的）节日，如 hari raya",
+      "formation": "meN- + raya + -kan → merayakan（遇 r 不加鼻音，直接是 me-）。常见搭配：merayakan ulang tahun（过生日）、merayakan Lebaran / Natal / Imlek（过节）、merayakan kelulusan（庆祝毕业）、merayakan kemenangan（庆祝胜利）。名词：perayaan（庆祝活动：perayaan tahun baru）。",
+      "example": "Tahun ini kami merayakan Lebaran di rumah nenek, suasananya ramai sekali.",
+      "example_cn": "今年我们在奶奶家过开斋节，气氛特别热闹。",
+      "synonym_note": "merayakan 和 memperingati：merayakan 是“欢欢喜喜地庆祝”（生日、节日、好消息）；memperingati 是“纪念”，用于纪念日、忌日、历史事件（memperingati Hari Pahlawan 英雄节）。国庆这种既纪念又欢庆的日子两种都常说（merayakan / memperingati HUT RI）。口语说法：rayain / ngerayain（Ulang tahunnya mau dirayain di mana?）；正式场合、新闻里用 merayakan。",
+      "is_oral_new": false
+    },
+    {
+      "word": "berjabat tangan",
+      "display": "berjabat tangan",
+      "audio_text": "berjabat tangan",
+      "cn": "握手",
+      "en": "to shake hands",
+      "root": "jabat",
+      "root_cn": "握住；（另一义）担任职务",
+      "formation": "ber- + jabat + tangan → berjabat tangan（互相握手）。常用 berjabat tangan dengan …（和……握手）；名词 jabat tangan（一次握手：jabat tangannya erat 握手很有力）。同根的另一个意思是“担任”：menjabat sebagai ketua RW（担任社区长），pejabat（官员）。",
+      "example": "Pak Lurah berjabat tangan dengan warga satu per satu sebelum acara dimulai.",
+      "example_cn": "区长在活动开始前跟居民一个一个握手。",
+      "synonym_note": "berjabat tangan、salaman、salim：berjabat tangan 偏书面，新闻、叙述里常见；日常口语多说 salaman（Ayo salaman dulu）；salim 是晚辈拉着长辈的手轻碰额头或鼻子，表示尊敬，孩子见长辈、送别时常做。口语说法：salaman（Kita salaman, terus langsung pulang.）。",
+      "everyday": "日常多说 salaman；berjabat tangan 多见于新闻和正式叙述",
+      "is_oral_new": false
+    },
+    {
+      "word": "mendengarkan",
+      "display": "mendengarkan",
+      "audio_text": "mendengarkan",
+      "cn": "（认真）听；倾听",
+      "en": "to listen to",
+      "root": "dengar",
+      "root_cn": "听见",
+      "formation": "meN- + dengar + -kan → mendengarkan（遇 d 变 men-）。常见搭配：mendengarkan penjelasan / keluhan / musik / nasihat（听解释、听抱怨、听音乐、听劝告），mendengarkan dengan sabar（耐心地听）。被动：didengarkan（Saran saya nggak didengarkan 我的建议没人听）。",
+      "example": "Petugasnya sabar mendengarkan penjelasan saya sampai selesai.",
+      "example_cn": "那位工作人员很耐心地听我把情况说完。",
+      "synonym_note": "mendengar 和 mendengarkan：mendengar 是“听见”，声音自己传进耳朵，不一定有意（Saya mendengar suara motor di luar）；mendengarkan 是有意地、认真地去听（mendengarkan penjelasan petugas）。听音乐两种都有人说，mendengarkan musik 更规范。口语说法：dengerin（Dengerin dulu, Mas!）、denger（Aku denger ada suara motor），正式场合用 mendengarkan。",
+      "everyday": "口语多说 dengerin（Dengerin aku dulu）；mendengarkan 用于叙述和正式场合",
+      "is_oral_new": false
+    },
+    {
+      "word": "mengunci",
+      "display": "mengunci",
+      "audio_text": "mengunci",
+      "cn": "锁上；上锁",
+      "en": "to lock",
+      "root": "kunci",
+      "root_cn": "钥匙；锁；（比喻）关键",
+      "formation": "meN- + kunci → mengunci（k 脱落，变 meng-）。常见搭配：mengunci pintu / pagar / laci / motor（锁门、锁院门、锁抽屉、锁摩托）、mengunci HP（锁屏）。被动 dikunci（Pagarnya sudah dikunci）；terkunci 多指“被锁住了”，常带意外：Kuncinya ketinggalan di dalam, pintunya terkunci.",
+      "example": "Jangan lupa mengunci pintu kamar kos, ya. Minggu lalu ada pencuri masuk ke kos sebelah.",
+      "example_cn": "别忘了把出租屋的门锁上哦。上周隔壁那栋出租屋进了小偷。",
+      "synonym_note": "menutup 和 mengunci：menutup 只是“关上”，mengunci 是“上锁”——门关了不一定锁了（Pintunya sudah ditutup, tapi belum dikunci）。口语说法：直接用 kunci 当动词（Udah dikunci belum? / Jangan lupa kunci pintu!），正式叙述用 mengunci。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "merayakan",
+    "berjabat tangan",
+    "mendengarkan",
+    "mengunci"
+  ],
+  "review_vocab": [
+    "nganter",
+    "surat pengantar",
+    "buram",
+    "dinas",
+    "saran"
+  ],
+  "sentences": [
+    {
+      "text": "Mohon maaf, Mas, tanpa tanda tangan Pak RW, surat domisilinya belum bisa kami proses.",
+      "cn": "不好意思，先生，没有社区长的签字，您的居住证明我们还办不了。"
+    },
+    {
+      "text": "Yuk, aku yang nganter ke rumah Pak RW. Naik motor cuma lima menit, kok.",
+      "cn": "走，我送你去社区长家。骑摩托才五分钟。（nganter = mengantar）"
+    },
+    {
+      "text": "Saran saya, datang ke loket pagi-pagi, sebelum antreannya molor sampai siang.",
+      "cn": "我的建议是早点来窗口，趁排队还没拖到中午。"
+    },
+    {
+      "text": "Pak RW baru pulang dinas dari Bandung dan lagi pilek, tapi beliau tetap mau menemui kami.",
+      "cn": "社区长刚从万隆出差回来，还感冒流着鼻涕，可他还是愿意见我们。"
+    },
+    {
+      "text": "Cap di surat pengantar itu buram, jadi petugas minta dicap ulang.",
+      "cn": "介绍信上的公章盖得模糊，所以工作人员要求重新盖一次。"
+    }
+  ],
+  "reading": {
+    "title": "Tanda Tangan Pak RW · 社区长的签字",
+    "text": "Raka menatap Bu Wulan, petugas yang menangani surat domisili. \"Tanpa tanda tangan Pak RW, saya belum bisa memprosesnya, Mas,\" kata Bu Wulan. \"Saran saya, minta sekarang. Layanan domisili hari ini cuma sampai jam dua belas.\" Raka menelepon Pak RT. \"Rumah Pak RW dekat. Saya yang nganter, ya,\" jawab Pak RT. Sepuluh menit kemudian, motor Pak RT berhenti di depan rumah Pak RW. Suasananya ramai: keluarga Pak RW sedang merayakan ulang tahun cucunya. Bu RW keluar. \"Bapak baru pulang dinas dari Bandung, masih mandi.\" Akhirnya Pak RW keluar dan berjabat tangan dengan mereka. Raka minta maaf karena datang mendadak, lalu Pak RW mendengarkan ceritanya dengan sabar. \"Nggak keganggu kok, Mas,\" katanya. Dia menandatangani surat pengantar itu dan mengecapnya. Capnya buram karena tintanya hampir habis, jadi dia mengecap sekali lagi di sebelahnya. Jam sebelas lima puluh, Raka berlari masuk ke kelurahan. Bu Wulan sedang mengunci laci mejanya. Dia melihat surat itu, lalu mengangguk. \"Suratnya bisa diambil besok di loket dua, Mas.\"",
+    "cn": "拉卡看着武兰阿姨——负责办居住证明的工作人员。“没有社区长的签字，我还没法办，小哥。”武兰阿姨说，“我的建议是现在就去找他签。今天居住证明只办到十二点。”拉卡给邻里组长打了电话。“社区长家很近。我送你去吧。”组长回答。十分钟后，组长的摩托车停在社区长家门口。里面气氛很热闹：社区长一家正在给孙子过生日。社区长夫人走出来：“我家那位刚从万隆出差回来，还在洗澡。”终于社区长出来了，跟他们握了手。拉卡为突然上门道了歉，社区长随后耐心地听他把事情讲完。“不打扰，小哥。”他说。他在介绍信上签了字，又盖了章。章盖得很模糊，因为印泥快用完了，所以他在旁边又盖了一次。十一点五十分，拉卡跑进区公所。武兰阿姨正在锁办公桌的抽屉。她看了看那封信，点点头：“居住证明明天到二号窗口来取，小哥。”"
+  },
+  "quiz": [
+    {
+      "question": "Menurut cerita hari ini, kenapa Pak RW mengecap surat pengantar Raka dua kali?",
+      "options": [
+        "Karena cap yang pertama buram, tintanya hampir habis.",
+        "Karena Bu Wulan minta cap dari RT dan RW.",
+        "Karena surat pengantarnya harus dibuat rangkap dua.",
+        "Karena tanda tangan Pak RW tidak sama dengan yang di KTP."
+      ],
+      "answer_index": 0,
+      "answer": "Karena cap yang pertama buram, tintanya hampir habis.",
+      "explain": "故事里说 Capnya buram karena tintanya hampir habis：第一次盖的章模糊，因为印泥快没了，所以 A 对。B 武兰阿姨只说缺社区长的签字；C“一式两份”是第 1 集复印件的要求，不是介绍信；D 故事里没提签名和身份证对不上。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "我先送你去社区长家吧。",
+      "target": "nganter",
+      "target_cn": "送（人）去（口语）",
+      "options": [
+        "Aku nganter kamu ke rumah Pak RW dulu, ya.",
+        "Aku dianter kamu ke rumah Pak RW dulu, ya.",
+        "Aku nganter kamu dari rumah Pak RW dulu, ya.",
+        "Aku udah nganter kamu ke rumah Pak RW dulu, ya."
+      ],
+      "answer_index": 0,
+      "answer": "Aku nganter kamu ke rumah Pak RW dulu, ya.",
+      "point": "nganter（我送你，主动）/ dianter（被送）；送去某处用 ke，不是 dari；还没送，不加 udah",
+      "explain": "“我送你去”是我主动送，用 nganter，目的地用 ke，所以 A 对。B 的 dianter 是被动，变成“我被你送”；C 的 dari 是“从社区长家”，方向反了；D 加了 udah，变成“我已经送过你了”，和“先送你去吧”的提议不符。口语里 aku anterin kamu ke rumah Pak RW 也常说，意思一样。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "我现在的住处和身份证上的地址不一样。",
+      "target": "domisili",
+      "target_cn": "居住地；现住址",
+      "options": [
+        "Domisili saya sekarang sama dengan alamat di KTP.",
+        "Domisili saya dulu beda dengan alamat di KTP.",
+        "Domisili saya sekarang beda dengan alamat di KTP.",
+        "Domisili saya sekarang belum beda dengan alamat di KTP."
+      ],
+      "answer_index": 2,
+      "answer": "Domisili saya sekarang beda dengan alamat di KTP.",
+      "point": "beda / sama（不一样 / 一样）；sekarang / dulu（现在 / 以前）；belum 不能修饰这里的 beda",
+      "explain": "“现在的住处不一样”是 sekarang + beda，所以 C 对。A 的 sama 是“一样”，意思反了；B 的 dulu 是“以前”，时间不对；D 的 belum beda（还没不一样）不是正常说法。说“和……不一样”用 beda dengan 或 beda dari 都可以，书面也写 berbeda dengan / tidak sesuai dengan。"
+    }
+  ],
+  "output": {
+    "task": "接本集故事：你是拉卡，十一点五十分跑回区公所，在窗口向武兰阿姨说明情况（4 句）：说你刚从社区长家回来；用本周句型 Saya sudah …, tapi … 说已经拿到签字和公章，可是第一个章有点模糊；说明社区长在旁边又盖了一次；最后用 Boleh saya …? 问能不能现在交材料。按骨架填空，用上 surat pengantar、loket。",
+    "frame": "Bu, maaf, saya baru kembali dari rumah Pak RW. Saya sudah …… , tapi …… . Jadi Pak RW …… . Boleh saya …… ?",
+    "reference_answer": "Bu, maaf, saya baru kembali dari rumah Pak RW. Saya sudah dapat tanda tangan dan cap di surat pengantar, tapi cap yang pertama agak buram. Jadi Pak RW mengecap sekali lagi di sebelahnya. Boleh saya serahkan berkasnya sekarang di loket ini, supaya surat domisili saya bisa diproses?",
+    "reference_cn": "阿姨，不好意思，我刚从社区长家回来。我已经在介绍信上拿到签字和公章了，可第一个章有点模糊。所以社区长在旁边又盖了一次。我可以现在就在这个窗口交材料，好让我的居住证明能办下来吗？"
+  },
+  "review": [
+    "3秒主动提取：看中文说出 送人（口语）、介绍信、模糊、政府职能部门 / 出差、建议；再说出 居住地、窗口、庆祝、握手、认真听、锁上。卡住的词回看词卡再说一遍。",
+    "易混词：domisili 是实际住的地方，alamat KTP 是身份证上的地址，两者可以不同；mendengar 是听见，mendengarkan 是认真去听；nganter 是“送人去”，surat pengantar 是带去下一站的介绍信。各说一句。",
+    "重点复习词：用 saran 和 buram 各说一句，例如 Saran saya, datang ke loket pagi-pagi；Capnya buram, jadi harus dicap ulang。再用 dinas 说说谁出差了：Pak RW baru pulang dinas dari Bandung。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "cn": "送（人）去（口语）",
+        "id": "nganter"
+      },
+      {
+        "cn": "介绍信",
+        "id": "surat pengantar"
+      },
+      {
+        "cn": "模糊、不清楚",
+        "id": "buram"
+      },
+      {
+        "cn": "政府职能部门；公务、出差",
+        "id": "dinas"
+      },
+      {
+        "cn": "建议",
+        "id": "saran"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "domisili",
+            "cn": "实际居住地"
+          },
+          {
+            "id": "alamat",
+            "cn": "地址（任何地址）"
+          }
+        ],
+        "note": "身份证上写的是 alamat KTP；你现在真正住的地方是 domisili，两者可以不同，所以外地来租房的人要办居住证明。"
+      },
+      {
+        "items": [
+          {
+            "id": "mendengar",
+            "cn": "听见"
+          },
+          {
+            "id": "mendengarkan",
+            "cn": "认真听"
+          }
+        ],
+        "note": "声音自己传进耳朵用 mendengar（mendengar suara motor）；有意去听、听人说完用 mendengarkan（mendengarkan penjelasan）。"
+      },
+      {
+        "items": [
+          {
+            "id": "nganter",
+            "cn": "送人去（口语）"
+          },
+          {
+            "id": "surat pengantar",
+            "cn": "介绍信"
+          }
+        ],
+        "note": "同一个词根 antar（送）：nganter 是口语动词“送人去”；pengantar 是“送你到下一站的东西”，surat pengantar 就是带去区公所的介绍信。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "domisili",
+      "loket",
+      "mendengarkan"
+    ],
+    "patterns": [
+      {
+        "pattern": "Saya sudah …, tapi …",
+        "cn": "我已经……了，可是……",
+        "function": "explain-situation",
+        "example": "Saya sudah dapat tanda tangan dan cap di surat pengantar, tapi cap yang pertama agak buram.",
+        "example_cn": "我已经在介绍信上拿到签字和公章了，可第一个章有点模糊。"
+      },
+      {
+        "pattern": "Tanpa …, … belum bisa …",
+        "cn": "没有……，……还没法……",
+        "example": "Mohon maaf, Mas, tanpa tanda tangan Pak RW, surat domisilinya belum bisa kami proses.",
+        "example_cn": "不好意思，先生，没有社区长的签字，您的居住证明我们还办不了。"
+      }
+    ]
+  }
+}
