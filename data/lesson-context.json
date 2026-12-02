@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-02T03:41:15.910Z",
+    "runtime_generated_at": "2026-12-02T03:46:16.416Z",
     "lesson_watermark": "2026-12-02 08:00",
     "index_updated": "2026-12-02",
-    "runtime_hash": "1ad3b60acdc4ee75839953f01813407d35b117f9819483518d92b60323f8f8f1",
+    "runtime_hash": "e2f39bd3f67c16fef10f322f37d702d7d5e29dcaae2fb66898fc424747aac6ac",
     "index_hash": "30014f2a7be308e9c56bcfeb38ecd3ce9022c5e4a03ac6d7c8fe2900f05cb92f",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
@@ -445,6 +445,16 @@
         "垫住；卡住；妨碍"
       ],
       [
+        "tantangan",
+        1,
+        2,
+        "2026-12-02T03:43:18.591Z",
+        "2026-12-02T03:43:18.591Z",
+        "挑战",
+        "tantang",
+        "挑战、向……挑战"
+      ],
+      [
         "titip",
         1,
         2,
@@ -653,16 +663,6 @@
         "加入；合在一起",
         "gabung",
         "合在一起；联合"
-      ],
-      [
-        "dinas",
-        1,
-        1,
-        "2026-12-01T02:01:11.837Z",
-        "2026-12-01T03:02:05.118Z",
-        "（政府的）厅、局、部门；公务（lagi dinas = 出差）",
-        "dinas",
-        "公务；职能部门（外来词，来自荷兰语 dienst）"
       ],
       [
         "nyangka",
