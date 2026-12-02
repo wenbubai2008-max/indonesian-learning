@@ -903,3 +903,11 @@
 - **按 §53 搜过写死的数字**：守卫的“最近晚课”复盘检查、“最新晚课” synonym_note 非空、阅读 80–120 词、复盘结构四处改为按日期套用 `PLITE(d)`；词卡数、分组数、对话行数、小测题型本来就走 `PC(d)` / `PTS(d)`，自动跟随。
 - **不变**：早课、`learning-pool-rules.json` 的基础合同、词库与资格公式、冷却轮换、藏台词精简版、转折题 `frame`、不写 self_check、主题新词、周日 9 题。
 - **守卫 / 测试**：`test-review-phase.js` 新增 4 项（合格样例、每条规则各自报错、生效日前不变、周日复述挑战）；守卫检查上述校验码、`pm_lite.from`、排序脚本跟随、两处页面文字。
+
+## 61. 2026-12-02 主题词先教后用（用户同意「你改吧」）
+
+- **起因**：用户看 12-02 早课发现 domisili、loket 前几天课里已经出现，今天才上词卡。复查政府办事周：11-30 早课的连载、例句、词卡辨析就用了 pas foto、KK、surat pengantar、kelurahan、domisili 等 5 个还没教的主题词；词卡按 `theme-words.json` 的顺序每节放 2 个，课文却按剧情随便用，没有规则拦。（mendengarkan 是学过的词今天回来复习，不属于这个问题。）
+- **规则**：`theme-words.json` 新增 `teach_first_from: "2026-12-02"`。从这天起（复习阶段、课程日期落在某个已批准主题周内），该周还没教过的主题词不能出现在课程 JSON 的任何字符串里（`phase` 除外）；“教过” = 本周更早课程的词卡、本课词卡、18:00 课还算当天 08:00 的词卡。校验码 `THEME_WORD_NOT_TAUGHT_YET`。生成前用 `node .github/scripts/theme-word-pool.js --date D --session S` 看 `taught` / `not_yet_taught`（只读 CLI）。
+- **顺序**：政府办事周剩下的词调成 formulir、surat kuasa（这两个已经在 11-30 晚课课文里出现过，先补上）→ nomor antrean、stempel、coret、calo；runtime 仍按列表顺序每节放 2 个（`theme-word-pool.js` 的放出逻辑不变）。起草任务 `THEME-WORDS.md` 改为按场景先后排序。
+- **实现**：`theme-word-pool.js` 新增 `weekForDate()` 和 CLI；`validate-lesson-candidate.js` 新增可选参数 `themeWords`（不传就读 `data/theme-words.json`）。已发布的 12-02 早课按新规则检查无误；11-30、12-01 的课按新规则会报错，但它们早于生效日，不受影响。
+- **守卫 / 测试**：`test-review-phase.js` 新增 1 项（课文、词卡注释里的未教主题词报错；本周教过、当天早课教过、本课词卡、生效日前、非本周都不报）；`test-theme-word-pool.js` 新增 `weekForDate` 1 项；守卫检查校验码、`teach_first_from`、CLI。

@@ -222,7 +222,7 @@ function phasePm(){
   return L;
 }
 const sameAm=phaseAm(),rtPm=rtWith([...pm14.vocab.map(w),...amWords]);
-const runPm=(L,reviewPhase=ON,extra={})=>codes(validate({lesson:L,index,runtime:rtPm,rules,expectedDate:extra.date||'2026-10-14',expectedSession:'pm',sameDayAm:extra.am||sameAm,previousPm:null,reviewHistory:extra.history||[],reviewPhase,themes}));
+const runPm=(L,reviewPhase=ON,extra={})=>codes(validate({lesson:L,index,runtime:rtPm,rules,expectedDate:extra.date||'2026-10-14',expectedSession:'pm',sameDayAm:extra.am||sameAm,previousPm:null,reviewHistory:extra.history||[],reviewPhase,themes,themeWords:extra.themeWords}));
 const PM_PHASE=['PM_CORE_COUNT','PM_GROUP_COUNT','PM_DIALOGUE_INVALID','PHASE_PM_TWIST','PHASE_TAG_MISSING','PHASE_TAG_MISMATCH'];
 t('on PM: 7 cards (0 new / 5 review / 2 application), 8-line dialogue with a twist pass every phase rule',()=>{
   const c=runPm(phasePm());for(const k of PM_PHASE)assert.ok(!c.has(k),k);
@@ -351,6 +351,22 @@ t('lite Sunday PM: the challenge retells this week\'s serial story with 3-6 hint
   assert.ok(run(base(['kata-lain',...amWords.slice(0,3)])).has('PHASE_WEEKLY_CHALLENGE'),'hint word outside this week');
   const c=base(amWords.slice(0,4));delete c.rewrite[1].mode;c.rewrite[1].functions=['state-problem','offer-solution'];assert.ok(run(c).has('PHASE_WEEKLY_CHALLENGE'),'mode retell required');
   const d=base(amWords.slice(0,4));d.rewrite[1].reference_answer='Terlalu pendek '+amWords.slice(0,4).join(' ');assert.ok(run(d).has('PHASE_WEEKLY_CHALLENGE'),'40-100-word reference');
+});
+
+// ---------- 先教后用: this week's theme words only after they are taught (2026-12-02 user decision) ----------
+t('theme words: an untaught word of this week may not appear before its card; taught, on today\'s cards or before the rule date is fine',()=>{
+  const L0=litePm(),card=L0.vocab[0].word;
+  const TW=from=>({version:1,per_lesson:2,teach_first_from:from,weeks:[{theme_id:'x',start_date:'2026-10-12',approved:true,words:[{word:card,cn:'今天的词卡'},{word:'nomor antrean',cn:'排队号'},{word:'calo',cn:'黄牛'}]}]});
+  const use=()=>{const L=litePm();L.dialogue.lines[2]={...L.dialogue.lines[2],id:'Ambil nomor antrean dulu ya.'};return L};
+  assert.ok(!runPm(litePm(),ONL,{themeWords:TW('2026-10-01')}).has('THEME_WORD_NOT_TAUGHT_YET'),'today\'s own card word is taught');
+  assert.ok(runPm(use(),ONL,{themeWords:TW('2026-10-01')}).has('THEME_WORD_NOT_TAUGHT_YET'),'untaught word in the dialogue');
+  const N=use();N.vocab[1].synonym_note='calo 是黄牛';assert.ok(runPm(N,ONL,{themeWords:TW('2026-10-01')}).has('THEME_WORD_NOT_TAUGHT_YET'),'card notes count too');
+  const hist=[{date:'2026-10-13',session:'pm',vocab:[{word:'nomor antrean'}]}];
+  assert.ok(!runPm(use(),ONL,{themeWords:TW('2026-10-01'),history:hist}).has('THEME_WORD_NOT_TAUGHT_YET'),'taught earlier this week');
+  assert.ok(!runPm(use(),ONL,{themeWords:TW('2026-10-01'),am:{...sameAm,vocab:[...sameAm.vocab,{word:'nomor antrean'}]}}).has('THEME_WORD_NOT_TAUGHT_YET'),'taught this morning');
+  assert.ok(!runPm(use(),ONL,{themeWords:TW('2026-10-15')}).has('THEME_WORD_NOT_TAUGHT_YET'),'before teach_first_from');
+  assert.ok(!runPm(use(),ONL,{themeWords:{...TW('2026-10-01'),weeks:[{...TW('2026-10-01').weeks[0],start_date:'2026-10-05'}]}}).has('THEME_WORD_NOT_TAUGHT_YET'),'only the week the lesson falls in');
+  assert.equal(read('data/theme-words.json').teach_first_from,'2026-12-02');
 });
 
 // ---------- lesson context (fix applies with the switch off too) ----------
