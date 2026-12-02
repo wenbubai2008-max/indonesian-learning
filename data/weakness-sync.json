@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-02T03:40:35.098Z",
+  "updated_at": "2026-12-02T03:43:29.185Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -30348,21 +30348,23 @@
     "tantangan": {
       "word": "tantangan",
       "status": "active",
-      "updated_at": "2026-11-29T03:42:42.819Z",
+      "updated_at": "2026-12-02T03:43:18.692Z",
       "display": "tantangan",
       "cn": "挑战",
       "root": "tantang",
       "root_cn": "挑战、向……挑战",
-      "last_wrong": "2026-10-15T08:26:17.220Z",
-      "last_review": "2026-11-29T03:42:42.752Z",
-      "source": "BIPA secondary selection",
-      "source_date": "2026-09-17",
+      "last_wrong": "2026-12-02T03:43:18.591Z",
+      "last_review": "2026-12-02T03:43:18.591Z",
+      "source": "课程回想",
+      "source_date": "2026-11-27",
+      "session": "08:00",
       "reasons": [
         "bipa_secondary_dont",
-        "memory_dont"
+        "memory_dont",
+        "lesson_wrong"
       ],
-      "wrong_count": 1,
-      "right_streak": 4
+      "wrong_count": 2,
+      "right_streak": 0
     },
     "deras": {
       "word": "deras",
