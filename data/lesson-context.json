@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-02T03:46:16.416Z",
+    "runtime_generated_at": "2026-12-02T04:11:18.550Z",
     "lesson_watermark": "2026-12-02 08:00",
     "index_updated": "2026-12-02",
-    "runtime_hash": "e2f39bd3f67c16fef10f322f37d702d7d5e29dcaae2fb66898fc424747aac6ac",
+    "runtime_hash": "0fa1c18350aabd2f2774153859f95f97826d76ac593bb1d69d96e711a12e5728",
     "index_hash": "30014f2a7be308e9c56bcfeb38ecd3ce9022c5e4a03ac6d7c8fe2900f05cb92f",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
@@ -189,7 +189,7 @@
         1,
         2,
         "2026-11-30T06:20:26.919Z",
-        "2026-11-30T06:20:26.919Z",
+        "2026-12-02T04:10:02.100Z",
         "彻底完成；解决完",
         "tuntas",
         "彻底完成"
