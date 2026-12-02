@@ -4342,21 +4342,23 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-08-31 08:00",
-    "last_seen": "2026-10-16 08:00",
+    "last_seen": "2026-12-02 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-08-31",
-      "2026-10-16"
+      "2026-10-16",
+      "2026-12-02"
     ],
     "example": "Nanti aku nganter kamu sampai stasiun aja.",
     "example_cn": "等会儿我就送你到车站吧。",
     "lesson_occurrences": [
       "2026-08-31 08:00",
-      "2026-10-16 08:00"
+      "2026-10-16 08:00",
+      "2026-12-02 08:00"
     ]
   },
   {
@@ -12418,20 +12420,22 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-19 08:00",
-    "last_seen": "2026-10-18 18:00",
+    "last_seen": "2026-12-02 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-09-19",
-      "2026-10-18"
+      "2026-10-18",
+      "2026-12-02"
     ],
     "lesson_occurrences": [
       "2026-09-19 08:00",
-      "2026-10-18 18:00"
+      "2026-10-18 18:00",
+      "2026-12-02 08:00"
     ]
   },
   {
@@ -13959,25 +13963,27 @@ window.DAILY_VOCAB_DB = [
     "en": "celebrate",
     "root": "raya",
     "root_cn": "盛大；节庆",
-    "example": "Kami akan merayakan keberhasilan tim setelah pekerjaan selesai.",
-    "example_cn": "工作完成后，我们会庆祝团队取得的成果。",
+    "example": "Tahun ini kami merayakan Lebaran di rumah nenek, suasananya ramai sekali.",
+    "example_cn": "今年我们在奶奶家过开斋节，气氛特别热闹。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-24 08:00",
-    "last_seen": "2026-10-18 08:00",
+    "last_seen": "2026-12-02 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-09-24",
-      "2026-10-18"
+      "2026-10-18",
+      "2026-12-02"
     ],
     "lesson_occurrences": [
       "2026-09-24 08:00",
-      "2026-10-18 08:00"
+      "2026-10-18 08:00",
+      "2026-12-02 08:00"
     ]
   },
   {
@@ -14219,26 +14225,28 @@ window.DAILY_VOCAB_DB = [
     "en": "listen to",
     "root": "dengar",
     "root_cn": "听；听见",
-    "example": "Aku memilih mendengarkan penjelasannya dulu sebelum menjawab.",
-    "example_cn": "我选择先听完他的解释再回答。",
+    "example": "Petugasnya sabar mendengarkan penjelasan saya sampai selesai.",
+    "example_cn": "那位工作人员很耐心地听我把情况说完。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-22 08:00",
-    "last_seen": "2026-09-22 18:00",
+    "last_seen": "2026-12-02 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-09-22"
+      "2026-09-22",
+      "2026-12-02"
     ],
     "lesson_occurrences": [
       "2026-09-22 08:00",
-      "2026-09-22 18:00"
+      "2026-09-22 18:00",
+      "2026-12-02 08:00"
     ]
   },
   {
@@ -14329,23 +14337,25 @@ window.DAILY_VOCAB_DB = [
     "en": "lock",
     "root": "kunci",
     "root_cn": "钥匙；锁",
-    "example": "Jangan lupa mengunci pintu sebelum keluar.",
-    "example_cn": "出门前别忘了锁门。",
+    "example": "Jangan lupa mengunci pintu kamar kos, ya. Minggu lalu ada pencuri masuk ke kos sebelah.",
+    "example_cn": "别忘了把出租屋的门锁上哦。上周隔壁那栋出租屋进了小偷。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-22 08:00",
-    "last_seen": "2026-09-22 08:00",
+    "last_seen": "2026-12-02 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-22"
+      "2026-09-22",
+      "2026-12-02"
     ],
     "lesson_occurrences": [
-      "2026-09-22 08:00"
+      "2026-09-22 08:00",
+      "2026-12-02 08:00"
     ]
   },
   {
@@ -22833,23 +22843,25 @@ window.DAILY_VOCAB_DB = [
     "en": "to shake hands",
     "root": "jabat",
     "root_cn": "握住",
-    "example": "Setelah rapat selesai, kedua manajer itu berjabat tangan, lalu foto bersama.",
-    "example_cn": "会议结束后，那两位经理握了握手，然后一起合影。",
+    "example": "Pak Lurah berjabat tangan dengan warga satu per satu sebelum acara dimulai.",
+    "example_cn": "区长在活动开始前跟居民一个一个握手。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-16 08:00",
-    "last_seen": "2026-10-16 08:00",
+    "last_seen": "2026-12-02 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-16"
+      "2026-10-16",
+      "2026-12-02"
     ],
     "lesson_occurrences": [
-      "2026-10-16 08:00"
+      "2026-10-16 08:00",
+      "2026-12-02 08:00"
     ]
   },
   {
@@ -34857,17 +34869,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-12-01 08:00",
-    "last_seen": "2026-12-01 08:00",
+    "last_seen": "2026-12-02 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-12-01"
+      "2026-12-01",
+      "2026-12-02"
     ],
     "lesson_occurrences": [
-      "2026-12-01 08:00"
+      "2026-12-01 08:00",
+      "2026-12-02 08:00"
     ]
   },
   {
@@ -34882,17 +34896,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-12-01 08:00",
-    "last_seen": "2026-12-01 08:00",
+    "last_seen": "2026-12-02 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-12-01"
+      "2026-12-01",
+      "2026-12-02"
     ],
     "lesson_occurrences": [
-      "2026-12-01 08:00"
+      "2026-12-01 08:00",
+      "2026-12-02 08:00"
     ]
   },
   {
@@ -34905,19 +34921,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "我们的区公所搬进了新楼，不过要求还是一样：带上邻里组长和社区长开的介绍信。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-12-01 18:00",
-    "last_seen": "2026-12-01 18:00",
+    "last_seen": "2026-12-02 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-12-01"
+      "2026-12-01",
+      "2026-12-02"
     ],
     "lesson_occurrences": [
-      "2026-12-01 18:00"
+      "2026-12-01 18:00",
+      "2026-12-02 08:00"
     ]
   },
   {
@@ -34943,6 +34963,56 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-01 18:00"
+    ]
+  },
+  {
+    "word": "domisili",
+    "cn": "居住地；现住址（一般说法：tempat tinggal）",
+    "en": "place of residence; domicile",
+    "root": "domisili",
+    "root_cn": "住所（外来词，来自荷兰语 domicilie）",
+    "example": "Alamat di KTP saya masih Medan, tapi domisili saya sekarang di Depok.",
+    "example_cn": "我身份证上的地址还是棉兰，可我现在住在德波。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-02 08:00",
+    "last_seen": "2026-12-02 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-02"
+    ],
+    "lesson_occurrences": [
+      "2026-12-02 08:00"
+    ]
+  },
+  {
+    "word": "loket",
+    "cn": "（办事、售票的）窗口；柜台",
+    "en": "service counter; ticket window",
+    "root": "loket",
+    "root_cn": "窗口、柜台（外来词，来自荷兰语 loket）",
+    "example": "Petugas yang menangani surat domisili ada di loket tiga.",
+    "example_cn": "负责办居住证明的工作人员在三号窗口。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-02 08:00",
+    "last_seen": "2026-12-02 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-02"
+    ],
+    "lesson_occurrences": [
+      "2026-12-02 08:00"
     ]
   }
 ];
