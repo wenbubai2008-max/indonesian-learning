@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-03T03:28:37.919Z",
+  "updated_at": "2026-12-03T08:14:26.666Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -3400,13 +3400,13 @@
     "rupanya": {
       "word": "rupanya",
       "status": "active",
-      "updated_at": "2026-12-01T04:00:08.680Z",
+      "updated_at": "2026-12-03T06:37:58.140Z",
       "display": "rupanya",
       "cn": "原来（才发现）；看来",
       "root": "rupa",
       "root_cn": "样子；外貌",
       "last_wrong": "2026-11-30T06:21:56.708Z",
-      "last_review": "2026-12-01T04:00:08.605Z",
+      "last_review": "2026-12-03T06:37:58.041Z",
       "source": "课程回想",
       "source_date": "2026-11-29",
       "session": "18:00",
@@ -3416,7 +3416,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 4,
-      "right_streak": 1
+      "right_streak": 2
     },
     "amat / sangat": {
       "word": "amat / sangat",
@@ -24296,8 +24296,10 @@
     "depan": {
       "word": "depan",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:01:16.291Z",
+      "updated_at": "2026-12-03T08:08:31.726Z",
       "display": "depan",
+      "cn": "前面",
+      "root": "depan",
       "last_review": "2026-09-12T17:08:59.542Z",
       "last_mastered": "2026-09-12T17:08:59.542Z",
       "reasons": [],
@@ -29423,13 +29425,13 @@
     "menyaksikan": {
       "word": "menyaksikan",
       "status": "active",
-      "updated_at": "2026-12-01T04:00:12.486Z",
+      "updated_at": "2026-12-03T06:38:01.264Z",
       "display": "menyaksikan",
       "cn": "观看；亲眼目睹；见证",
       "root": "saksi",
       "root_cn": "证人；见证",
       "last_wrong": "2026-11-30T03:49:08.481Z",
-      "last_review": "2026-12-01T04:00:12.412Z",
+      "last_review": "2026-12-03T06:38:01.190Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -29438,7 +29440,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 1
+      "right_streak": 2
     },
     "nuansa": {
       "word": "nuansa",
@@ -31379,18 +31381,22 @@
     "nyusahin": {
       "word": "nyusahin",
       "status": "active",
-      "updated_at": "2026-11-18T14:19:05.544Z",
+      "updated_at": "2026-12-03T08:02:22.823Z",
       "display": "nyusahin",
-      "cn": "给别人添麻烦；让事情变困难（口语）",
+      "cn": "给人添麻烦；让人为难",
       "root": "susah",
       "root_cn": "困难；麻烦",
-      "last_wrong": "2026-10-08T08:58:24.065Z",
-      "last_review": "2026-11-18T14:19:05.488Z",
+      "last_wrong": "2026-12-03T08:02:22.689Z",
+      "last_review": "2026-12-03T08:02:22.689Z",
+      "source": "课程回想",
+      "source_date": "2026-11-25",
+      "session": "18:00",
       "reasons": [
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "lesson_wrong"
       ],
-      "wrong_count": 1,
-      "right_streak": 4
+      "wrong_count": 2,
+      "right_streak": 0
     },
     "menghela": {
       "word": "menghela",
@@ -33332,6 +33338,25 @@
       "last_review": "2026-12-03T01:53:30.489Z",
       "reasons": [
         "quick_wrong"
+      ],
+      "wrong_count": 1,
+      "right_streak": 0
+    },
+    "kode pos": {
+      "word": "kode pos",
+      "status": "active",
+      "updated_at": "2026-12-03T08:14:16.165Z",
+      "display": "kode pos",
+      "cn": "邮政编码；邮编",
+      "root": "kode + pos",
+      "root_cn": "kode：代码；pos：邮政",
+      "last_wrong": "2026-12-03T08:14:16.067Z",
+      "last_review": "2026-12-03T08:14:16.067Z",
+      "source": "课程小测",
+      "source_date": "2026-11-25",
+      "session": "18:00",
+      "reasons": [
+        "lesson_wrong"
       ],
       "wrong_count": 1,
       "right_streak": 0
