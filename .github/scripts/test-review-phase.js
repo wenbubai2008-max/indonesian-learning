@@ -353,6 +353,31 @@ t('lite Sunday PM: the challenge retells this week\'s serial story with 3-6 hint
   const d=base(amWords.slice(0,4));d.rewrite[1].reference_answer='Terlalu pendek '+amWords.slice(0,4).join(' ');assert.ok(run(d).has('PHASE_WEEKLY_CHALLENGE'),'40-100-word reference');
 });
 
+// ---------- lighter 08:00 writing + 18:00 reuses a morning pattern (2026-12-03 user decision, REVIEW-PHASE.md 2.6 / 3.2) ----------
+t('lite AM: thin cards and a 3-sentence framed output with a short task; nothing changes before am_lite.from',()=>{
+  const ONAL={...ONA,am_lite:{...read('data/review-phase.json').am_lite,from:'2026-10-13'}};
+  const liteAm=()=>{const L=slimAm();L.vocab.forEach((v,i)=>{v.formation=String(v.formation).slice(0,120);v.synonym_note=i===0?'':String(v.synonym_note).slice(0,120)});
+    L.output={...L.output,task:'你是买家，跟客服说包裹的问题，请她换货。',frame:'Mohon maaf, Kak, …… . Paketnya …… , jadi tolong ditukar ya.',reference_answer:'Mohon maaf, Kak, ukurannya salah. Paketnya sudah sampai kemarin. Jadi tolong ditukar ya.'};return L};
+  const c=runA(liteAm(),ONAL);for(const k of ['PHASE_AM_LITE_CARD','PHASE_AM_LITE_OUTPUT','VOCAB_FIELD_EMPTY',...ASLIM])assert.ok(!c.has(k),k);
+  const a=liteAm();a.vocab[2].synonym_note='长'.repeat(151);assert.ok(runA(a,ONAL).has('PHASE_AM_LITE_CARD'));
+  const b=liteAm();b.output.task='长'.repeat(101);assert.ok(runA(b,ONAL).has('PHASE_AM_LITE_OUTPUT'),'task length');
+  const d=liteAm();d.output.reference_answer+=' Terima kasih.';assert.ok(runA(d,ONAL).has('PHASE_AM_LITE_OUTPUT'),'exactly 3 sentences');
+  const e=liteAm();e.output.frame='…… , …… . …… , …… . Jadi tolong ditukar ya.';assert.ok(runA(e,ONAL).has('PHASE_AM_LITE_OUTPUT'),'2-3 blanks');
+  assert.ok(!runA(slimAm(),ONA).has('PHASE_AM_LITE_OUTPUT')&&!runA(slimAm(),{...ONA,am_lite:{...ONAL.am_lite,from:'2026-10-15'}}).has('PHASE_AM_LITE_CARD'),'before from: unchanged');
+  const p=RP.load();assert.equal(RP.amLite(p,'2026-12-03'),null);assert.equal(RP.amLite(p,'2026-12-04').output_sentences,3);
+});
+t('lite PM: from am_pattern_from one of the 2 focus patterns is one of today\'s 08:00 patterns',()=>{
+  const L=litePm(),ln=L.dialogue.lines;
+  L.lesson_focus={words:L.vocab.slice(0,3).map(v=>v.word),patterns:[{pattern:'Bisa tolong …?',cn:'能不能请你……？',example:ln[0].id,example_cn:'x'},{pattern:'Kalau …, …',cn:'如果……就……',example:ln[1].id,example_cn:'y'}]};
+  const amP='Bisa tolong …?',am={...sameAm,lesson_focus:{words:sameAm.vocab.slice(0,3).map(v=>v.word),patterns:[{pattern:amP,cn:'x',example:'x',example_cn:'x'},{pattern:'Lain lagi …',cn:'y',example:'y',example_cn:'y'}]}};
+  const ph={...ONL,pm_lite:{...LITE_CFG,am_pattern_from:'2026-10-13'}};
+  assert.ok(!runPm(L,ph,{am}).has('PHASE_PM_SHARE_AM_PATTERN'),'shares a pattern');
+  const other={...am,lesson_focus:{...am.lesson_focus,patterns:am.lesson_focus.patterns.map(p=>({...p,pattern:'Beda … sama sekali'}))}};
+  assert.ok(runPm(L,ph,{am:other}).has('PHASE_PM_SHARE_AM_PATTERN'),'no shared pattern');
+  assert.ok(!runPm(L,{...ph,pm_lite:{...LITE_CFG,am_pattern_from:'2026-10-15'}},{am:other}).has('PHASE_PM_SHARE_AM_PATTERN'),'before the date');
+  assert.equal(RP.load().pm_lite.am_pattern_from,'2026-12-03');
+});
+
 // ---------- 先教后用: this week's theme words only after they are taught (2026-12-02 user decision) ----------
 t('theme words: an untaught word of this week may not appear before its card; taught, on today\'s cards or before the rule date is fine',()=>{
   const L0=litePm(),card=L0.vocab[0].word;

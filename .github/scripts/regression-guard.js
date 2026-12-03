@@ -16,6 +16,8 @@ const PTS = d => (RPH && typeof RPH.pmTestShape === 'function') ? RPH.pmTestShap
 const PSLIM = d => !!(RPH && typeof RPH.pmSlim === 'function' && RPH.pmSlim(PHASE, d));
 // 2026-12-01 (REVIEW-PHASE.md 3.2): from pm_lite.from the 18:00 lesson is lighter — short background (reading.intro), thin cards, no retell.
 const PLITE = d => (RPH && typeof RPH.pmLite === 'function') ? RPH.pmLite(PHASE, d) : null;
+// 2026-12-03 (REVIEW-PHASE.md 2.6): from am_lite.from the 08:00 cards are thin like the lighter 18:00 cards.
+const ALITE = d => (RPH && typeof RPH.amLite === 'function') ? RPH.amLite(PHASE, d) : null;
 // 2026-11-17 (§57): from am_zh2id.from a review-phase AM's review-quiz item may be a 中文→选印尼语 item whose target is review_vocab.
 const AZH = d => !!(RPH && typeof RPH.amZh2id === 'function' && RPH.amZh2id(PHASE, d));
 const failures = [];
@@ -202,7 +204,8 @@ function validateLatestAm(){
     const label = v && v.word ? v.word : `#${i+1}`;
     for(const f of requiredFields) ok(Object.prototype.hasOwnProperty.call(v || {}, f), `latest AM ${date}: ${label} has ${f}`);
     ok(Boolean(String(v && v.formation || '').trim()), `latest AM ${date}: ${label} formation non-empty`);
-    ok(Boolean(String(v && v.synonym_note || '').trim()), `latest AM ${date}: ${label} synonym_note non-empty`);
+    if(ALITE(date)) ok(typeof (v && v.synonym_note) === 'string' && String(v.formation || '').length <= ALITE(date).card_note_max && String(v.synonym_note).length <= ALITE(date).card_note_max, `latest AM ${date}: ${label} thin card (formation / synonym_note ≤ ${ALITE(date).card_note_max} chars, synonym_note may be empty)`);
+    else ok(Boolean(String(v && v.synonym_note || '').trim()), `latest AM ${date}: ${label} synonym_note non-empty`);
     if(String(v && v.root || '').trim()) ok(Boolean(String(v && v.root_cn || '').trim()), `latest AM ${date}: ${label} root_cn present`);
   });
 
@@ -836,6 +839,13 @@ try {
     okNew(vl.includes('"PHASE_PM_SLIM_REWRITE"')&&vl.includes('"PHASE_PM_SLIM_REVIEW"')&&vl.includes('const SL=session==="pm"&&RP.pmSlim(phase,date);'),'validator: slim review-phase PM (one framed twist rewrite, no self_check, one retell with reference)');
     okNew(rp.pm_slim&&rp.pm_slim.from==='2026-11-17','review phase carries the slim PM rule from 2026-11-17');
     okNew(/function dlgPractice\(x\)/.test(hv)&&hv.includes("</div></div>`).join('')+dlgPractice(x));")&&lt.includes('dailyLightFrame')&&lt.includes('x.review.retell_reference'),'page: 藏台词 under review-phase dialogues, sentence frame and folded reference retell');
+  }
+
+  // 2026-12-03 (REGRESSION-GUARD §62): lighter 08:00 writing + 18:00 shares one of the morning's focus patterns.
+  {
+    const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
+    const vl=read('.github/scripts/validate-lesson-candidate.js'),rph=read('.github/scripts/review-phase.js'),rp=JSON.parse(read('data/review-phase.json'));
+    okNew(['PHASE_AM_LITE_CARD','PHASE_AM_LITE_OUTPUT','PHASE_PM_SHARE_AM_PATTERN'].every(c=>vl.includes('"'+c+'"'))&&/function amLite\(/.test(rph)&&rp.am_lite&&rp.am_lite.from==='2026-12-04'&&rp.pm_lite&&rp.pm_lite.am_pattern_from==='2026-12-03','validator: thin 08:00 cards and 3-sentence output from 2026-12-04; 18:00 reuses a morning focus pattern from 2026-12-03');
   }
 
   // 2026-12-02 (REGRESSION-GUARD §61): this week's theme words may appear in a lesson only after they are taught.

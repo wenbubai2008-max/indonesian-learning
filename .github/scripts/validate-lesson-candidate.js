@@ -65,6 +65,8 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
   const SL=session==="pm"&&RP.pmSlim(phase,date);
   // Lighter 18:00 lesson built around one dialogue (2026-12-01 user decision, REVIEW-PHASE.md 3.2). PL=null keeps every PM rule unchanged.
   const PL=session==="pm"&&typeof RP.pmLite==="function"?RP.pmLite(phase,date):null;
+  // Lighter 08:00 writing (2026-12-03 user decision, REVIEW-PHASE.md 2.6): same structure, thin cards, 3-sentence output.
+  const AL=session==="am"&&typeof RP.amLite==="function"?RP.amLite(phase,date):null,TC=PL||AL;
   // Slim 08:00 back half (2026-11-17 user decision, REVIEW-PHASE.md 2.2). AS=false keeps the old AM contract unchanged.
   const AS=session==="am"&&RP.amSlim(phase,date);
   // 中文 → 选印尼语 sentence quiz items (2026-11-17 user decision, REVIEW-PHASE.md 2.5). AZ=false keeps the old AM quiz contract.
@@ -96,7 +98,8 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
   const fields=session==="am"?["word","display","audio_text","cn","en","root","root_cn","formation","example","example_cn","synonym_note","is_oral_new"]:["word","display","audio_text","cn","en","root","root_cn","formation","example","example_cn","synonym_note","usage_note","source_group","is_new","is_oral_new"];
   vocab.forEach((v,i)=>{
     fields.forEach(f=>check(has(v,f),"VOCAB_FIELD_MISSING","vocab["+i+"] "+f));
-    ["word","display","audio_text","cn","en","formation","example","example_cn",...(PL?[]:["synonym_note"])].forEach(f=>check(str(v?.[f]),"VOCAB_FIELD_EMPTY","vocab["+i+"] "+f));
+    ["word","display","audio_text","cn","en","formation","example","example_cn",...(TC?[]:["synonym_note"])].forEach(f=>check(str(v?.[f]),"VOCAB_FIELD_EMPTY","vocab["+i+"] "+f));
+    if(AL)check(typeof v?.synonym_note==="string"&&String(v.formation||"").length<=AL.card_note_max&&String(v.synonym_note).length<=AL.card_note_max,"PHASE_AM_LITE_CARD","vocab["+i+"] "+word(v)+": formation and synonym_note at most "+AL.card_note_max+" characters each (synonym_note may be \"\")");
     // Thin cards (3.2): formation one short line; synonym_note only when a word really has a confusable partner ("" otherwise).
     if(PL)check(typeof v?.synonym_note==="string"&&String(v.formation||"").length<=PL.card_note_max&&String(v.synonym_note).length<=PL.card_note_max,"PHASE_PM_LITE_CARD","vocab["+i+"] "+word(v)+": formation and synonym_note at most "+PL.card_note_max+" characters each (synonym_note may be \"\")");
     if(str(v?.root))check(str(v.root_cn),"ROOT_CN_MISSING","vocab["+i+"] root_cn");
@@ -175,6 +178,8 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
     quiz.forEach((q,i)=>{const recognition=/词义|意思|含义|形式|哪一个词|哪个词|哪种形式|正确形式|识别/.test(q?.question||"");if(ans[i])check(!String(q.question||"").toLowerCase().includes(ans[i])||recognition,"AM_QUIZ_ANSWER_LEAK","Question "+(i+1)+" leaks answer")});
     check(["task","reference_answer","reference_cn"].every(k=>str(lesson.output?.[k])),"AM_OUTPUT_INVALID","Active output incomplete");
     if(AS)check(str(lesson.output?.frame)&&/……|___/.test(lesson.output.frame),"PHASE_AM_SLIM_OUTPUT","Review phase: output.frame = the reference answer's sentence skeleton with …… blanks");
+    if(AL){const o=lesson.output||{},blanks=(String(o.frame||"").match(/……|___/g)||[]).length,sents=String(o.reference_answer||"").split(/(?<=[.!?])\s+/).filter(x=>x.trim()).length;
+      check(String(o.task||"").length<=AL.output_task_max&&range(blanks,2,AL.output_sentences)&&sents===AL.output_sentences,"PHASE_AM_LITE_OUTPUT","Output: task at most "+AL.output_task_max+" characters (who you are, who you talk to, what you need), a frame with 2-"+AL.output_sentences+" blanks and a "+AL.output_sentences+"-sentence reference answer (got "+blanks+" blanks / "+sents+" sentences)");}
     check(Array.isArray(lesson.review)&&lesson.review.length===3&&lesson.review.every(str),"AM_FINAL_REVIEW_INVALID","Three final review points required");
     // 2026-10-16 (user decision): optional structured copy of the same three review points, for the review cards on the
     // page. Absent = fine (the page shows the three strings). Present = must be well formed; every recall answer must be
@@ -359,6 +364,9 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
       check(fp.length===2&&fp.every(p=>p&&str(p.pattern)&&str(p.cn)&&str(p.example)&&str(p.example_cn)),"LESSON_FOCUS_INVALID","lesson_focus.patterns: exactly 2 {pattern, cn, example, example_cn}");
       fp.filter(p=>p&&str(p.example)).forEach(p=>check(texts.includes(norm(p.example)),"LESSON_FOCUS_PATTERN","pattern example must be copied from this lesson: "+p.example));
       for(const e of checkFocus({lesson,reviewHistory,runtime,config:rules.lesson_focus_rotation}))add(e.code,e.detail);
+      // 2026-12-03 (REVIEW-PHASE.md 3.2): the 18:00 lesson says out loud at least one pattern read in today's 08:00 lesson.
+      if(PL&&PL.am_pattern_from&&date>=PL.am_pattern_from){const amp=(sameDayAm&&sameDayAm.lesson_focus&&Array.isArray(sameDayAm.lesson_focus.patterns)?sameDayAm.lesson_focus.patterns:[]).map(p=>norm(p&&p.pattern)).filter(Boolean);
+        if(amp.length)check(fp.some(p=>p&&amp.includes(norm(p.pattern))),"PHASE_PM_SHARE_AM_PATTERN","At least one of the 2 focus patterns must be one of today's 08:00 focus patterns (copied as written): "+amp.join(" / "));}
     }
   }
   if(String(date||"")>=(jargonFrom||JARGON_FROM)){

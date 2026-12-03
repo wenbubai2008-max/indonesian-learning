@@ -123,13 +123,24 @@ function pmLite(phase,date){
   const n=(x,d)=>Number.isInteger(x)&&x>0?x:d,t=s.test&&typeof s.test==='object'?s.test:{};
   return {from:s.from,counts:s.counts&&typeof s.counts==='object'?s.counts:{},intro:pair(s.intro)?s.intro.slice():[25,60],
     card_note_max:n(s.card_note_max,150),twist_task_max:n(s.twist_task_max,120),explain_max:n(s.explain_max,90),
-    test:{choice:n(t.choice,2),fill:n(t.fill,1),order:n(t.order,1)},recurrence_min:Number.isInteger(s.recurrence_min)?s.recurrence_min:null};
+    test:{choice:n(t.choice,2),fill:n(t.fill,1),order:n(t.order,1)},recurrence_min:Number.isInteger(s.recurrence_min)?s.recurrence_min:null,
+    am_pattern_from:validDate(s.am_pattern_from)?s.am_pattern_from:null};
+}
+/**
+ * 2026-12-03 (user decision, REVIEW-PHASE.md 2.6): from `am_lite.from` the review-phase 08:00 lesson keeps its structure but
+ * writes less: thin word cards like the lighter 18:00 lesson, and a 3-sentence framed output with a short task.
+ * Returns the normalised config, or null (off / before `from` / not a valid config).
+ */
+function amLite(phase,date){
+  const s=phase&&phase.am_lite;if(!(on(phase,date)&&s&&typeof s==='object'&&!Array.isArray(s)&&validDate(s.from)&&String(date)>=s.from))return null;
+  const n=(x,d)=>Number.isInteger(x)&&x>0?x:d;
+  return {from:s.from,card_note_max:n(s.card_note_max,150),output_task_max:n(s.output_task_max,100),output_sentences:n(s.output_sentences,3)};
 }
 function amSlim(phase,date){const s=phase&&phase.am_slim;return !!(on(phase,date)&&s&&typeof s==='object'&&validDate(s.from)&&String(date)>=s.from)}
 /** 2026-11-17 (user decision, REVIEW-PHASE.md 3.1 item 5): from `pm_practice.from` on, the review-phase 18:00 dialogue
  *  carries `dialogue.practice` — a short reworded version for the 藏台词 practice instead of the full dialogue. */
 function pmPractice(phase,date){const s=phase&&phase.pm_practice;return !!(on(phase,date)&&s&&typeof s==='object'&&validDate(s.from)&&String(date)>=s.from)}
-/** 2026-11-17 (user decision, REVIEW-PHASE.md 2.5): from `am_zh2id.from` on, 2 of the review-phase 08:00 quiz's 3
+/** 2026-11-17 (user decision, REVIEW-PHASE.md 2.6): from `am_zh2id.from` on, 2 of the review-phase 08:00 quiz's 3
  *  questions are 中文 → 选印尼语 sentence items (`kind: "zh2id"`): Chinese sentence, four near-miss Indonesian sentences. */
 function amZh2id(phase,date){const s=phase&&phase.am_zh2id;return !!(on(phase,date)&&s&&typeof s==='object'&&validDate(s.from)&&String(date)>=s.from)}
 function describe(date,session,root=REPO){
@@ -138,7 +149,7 @@ function describe(date,session,root=REPO){
   const plan=dayPlan(phase,date,loadThemes(root));
   return {date,session:session||null,active:true,activated_at:phase.activated_at,counts:counts(phase,date),plan,
     recurrence_min:session?recurrenceMin(phase,date,session):phase.recurrence_min||null,
-    ...(session==='am'?{story:storyPlan(phase,date,weekAms(phase,date,root)),am_slim:amSlim(phase,date),am_zh2id:amZh2id(phase,date)}:{}),
+    ...(session==='am'?{story:storyPlan(phase,date,weekAms(phase,date,root)),am_slim:amSlim(phase,date),am_zh2id:amZh2id(phase,date),am_lite:amLite(phase,date)}:{}),
     ...(session==='pm'?{pm_slim:pmSlim(phase,date),pm_practice:pmPractice(phase,date),pm_lite:pmLite(phase,date),test:pmTestShape(phase,date,loadThemes(root))}:{}),
     note:'复习阶段已启用：按 docs/tasks/REVIEW-PHASE.md 出课（数量、结构以本输出为准）。'};
 }
@@ -159,4 +170,4 @@ function pmTestShape(phase,date,themes){
   if(!plan||plan.day_role!=='weekly_test')return STD;
   return {choice:s.choice,fill:s.fill,order:s.order};
 }
-module.exports={pmTestShape,pmLite,load,on,counts,recurrenceMin,loadThemes,dayPlan,goals,storyRule,weekStart,weekAms,storyPlan,pmSlim,amSlim,amZh2id,pmPractice,describe,LEGACY,ROLES,PM_FIVE_FROM,PM_FIVE};
+module.exports={pmTestShape,pmLite,amLite,load,on,counts,recurrenceMin,loadThemes,dayPlan,goals,storyRule,weekStart,weekAms,storyPlan,pmSlim,amSlim,amZh2id,pmPractice,describe,LEGACY,ROLES,PM_FIVE_FROM,PM_FIVE};
