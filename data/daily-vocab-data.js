@@ -9424,20 +9424,23 @@ window.DAILY_VOCAB_DB = [
     "en": "blurt out; make a spontaneous remark",
     "root": "celetuk",
     "root_cn": "随口插话；突然说一句",
-    "example": "Tadi dia nyeletuk satu komentar yang bikin semua orang ketawa.",
-    "example_cn": "刚才他突然插了一句，逗得大家都笑了。",
+    "example": "Lagi rapat serius, Dimas tiba-tiba nyeletuk soal makan siang, semua langsung ketawa.",
+    "example_cn": "正开着严肃的会，迪马斯突然冒出一句午饭的事，大家一下子都笑了。（ketawa = tertawa）",
     "categories": [
       "每日学习",
       "08:00"
     ],
     "times_seen": 1,
-    "first_seen": "2026-09-11 08:00",
-    "last_seen": "2026-09-11 08:00",
+    "first_seen": "2026-12-03 08:00",
+    "last_seen": "2026-12-03 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-11"
+      "2026-12-03"
+    ],
+    "lesson_occurrences": [
+      "2026-12-03 08:00"
     ]
   },
   {
@@ -9715,16 +9718,16 @@ window.DAILY_VOCAB_DB = [
     "en": "reply; chime in; respond to a remark",
     "root": "timpal",
     "root_cn": "接话；回应",
-    "example": "Setiap kali Ayah cerita soal masa mudanya, adikku selalu nimpalin pakai lelucon.",
-    "example_cn": "每次爸爸讲他年轻时的事，我弟弟总是用玩笑接话。",
+    "example": "Waktu aku cerita soal macet, adikku langsung nimpalin, \"Pantes kamu telat terus!\"",
+    "example_cn": "我一说起堵车，弟弟马上接话：“难怪你老迟到！”（pantes = pantas）",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-12 08:00",
-    "last_seen": "2026-11-02 18:00",
+    "last_seen": "2026-12-03 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -9732,12 +9735,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-09-12",
       "2026-10-29",
-      "2026-11-02"
+      "2026-11-02",
+      "2026-12-03"
     ],
     "lesson_occurrences": [
       "2026-09-12 08:00",
       "2026-10-29 18:00",
-      "2026-11-02 18:00"
+      "2026-11-02 18:00",
+      "2026-12-03 08:00"
     ]
   },
   {
@@ -10084,21 +10089,23 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "19:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-13 08:00",
-    "last_seen": "2026-10-17 08:00",
+    "last_seen": "2026-12-03 08:00",
     "sessions": [
       "08:00",
       "19:00"
     ],
     "dates": [
       "2026-09-13",
-      "2026-10-17"
+      "2026-10-17",
+      "2026-12-03"
     ],
     "lesson_occurrences": [
       "2026-09-13 08:00",
       "2026-09-13 19:00",
-      "2026-10-17 08:00"
+      "2026-10-17 08:00",
+      "2026-12-03 08:00"
     ]
   },
   {
@@ -13735,23 +13742,25 @@ window.DAILY_VOCAB_DB = [
     "en": "save; store; keep",
     "root": "simpan",
     "root_cn": "保存；存放",
-    "example": "Jangan lupa menyimpan dokumen sebelum menutup laptop.",
-    "example_cn": "关电脑前别忘了保存文件。",
+    "example": "Semua lampiran lamaran kerja saya simpan di satu folder, biar gampang dicari.",
+    "example_cn": "求职申请的所有附件我都存在一个文件夹里，方便找。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-23 08:00",
-    "last_seen": "2026-09-23 08:00",
+    "last_seen": "2026-12-03 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-23"
+      "2026-09-23",
+      "2026-12-03"
     ],
     "lesson_occurrences": [
-      "2026-09-23 08:00"
+      "2026-09-23 08:00",
+      "2026-12-03 08:00"
     ]
   },
   {
@@ -20312,17 +20321,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-09 08:00",
-    "last_seen": "2026-10-09 08:00",
+    "last_seen": "2026-12-03 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-09"
+      "2026-10-09",
+      "2026-12-03"
     ],
     "lesson_occurrences": [
-      "2026-10-09 08:00"
+      "2026-10-09 08:00",
+      "2026-12-03 08:00"
     ]
   },
   {
@@ -20642,19 +20653,21 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "口语"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-10 08:00",
-    "last_seen": "2026-11-26 08:00",
+    "last_seen": "2026-12-03 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-10-10",
-      "2026-11-26"
+      "2026-11-26",
+      "2026-12-03"
     ],
     "lesson_occurrences": [
       "2026-10-10 08:00",
-      "2026-11-26 08:00"
+      "2026-11-26 08:00",
+      "2026-12-03 08:00"
     ]
   },
   {
@@ -34430,25 +34443,27 @@ window.DAILY_VOCAB_DB = [
     "en": "to leave (something) in someone's care; to ask someone to take/receive for you",
     "root": "titip",
     "root_cn": "寄放；托付",
-    "example": "Kalau aku belum pulang, titip ke satpam kos aja, ya.",
-    "example_cn": "我要是还没回来，就交给宿舍保安代收吧。（aja = saja）",
+    "example": "Tetangga sebelah titip kunci rumah ke kami, soalnya mereka mudik seminggu.",
+    "example_cn": "隔壁邻居把家门钥匙托我们保管，因为他们回老家一个星期。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-11-25 08:00",
-    "last_seen": "2026-11-30 08:00",
+    "last_seen": "2026-12-03 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-11-25",
-      "2026-11-30"
+      "2026-11-30",
+      "2026-12-03"
     ],
     "lesson_occurrences": [
       "2026-11-25 08:00",
-      "2026-11-30 08:00"
+      "2026-11-30 08:00",
+      "2026-12-03 08:00"
     ]
   },
   {
@@ -34823,17 +34838,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-12-01 08:00",
-    "last_seen": "2026-12-01 08:00",
+    "last_seen": "2026-12-03 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-12-01"
+      "2026-12-01",
+      "2026-12-03"
     ],
     "lesson_occurrences": [
-      "2026-12-01 08:00"
+      "2026-12-01 08:00",
+      "2026-12-03 08:00"
     ]
   },
   {
@@ -35054,19 +35071,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "因为没法到场，布迪先生给弟弟写了委托书，让他去取护照。（nggak = tidak）",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-12-02 18:00",
-    "last_seen": "2026-12-02 18:00",
+    "last_seen": "2026-12-03 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-12-02"
+      "2026-12-02",
+      "2026-12-03"
     ],
     "lesson_occurrences": [
-      "2026-12-02 18:00"
+      "2026-12-02 18:00",
+      "2026-12-03 08:00"
     ]
   },
   {
@@ -35092,6 +35113,56 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-02 18:00"
+    ]
+  },
+  {
+    "word": "nomor antrean",
+    "cn": "排队号；取号的号码",
+    "en": "queue number",
+    "root": "antre",
+    "root_cn": "排队",
+    "example": "Di bank, nomor antrean dibedakan menurut jenis layanan: teller atau customer service.",
+    "example_cn": "在银行，排队号按业务类型分开：柜台业务或客服。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-03 08:00",
+    "last_seen": "2026-12-03 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-03"
+    ],
+    "lesson_occurrences": [
+      "2026-12-03 08:00"
+    ]
+  },
+  {
+    "word": "stempel",
+    "cn": "公章；印章；盖的章",
+    "en": "(official) stamp; seal",
+    "root": "stempel",
+    "root_cn": "印章（外来词，来自荷兰语 stempel）",
+    "example": "Surat izin ini belum berlaku karena belum ada stempel dari kantor kecamatan.",
+    "example_cn": "这张许可证还没生效，因为还没盖区政府（kecamatan）的章。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-03 08:00",
+    "last_seen": "2026-12-03 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-03"
+    ],
+    "lesson_occurrences": [
+      "2026-12-03 08:00"
     ]
   }
 ];

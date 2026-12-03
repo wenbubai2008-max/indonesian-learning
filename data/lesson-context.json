@@ -3,19 +3,19 @@
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
     "date": "2026-12-03",
-    "session": "am",
-    "time": "08:00",
+    "session": "pm",
+    "time": "18:00",
     "day": 104
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-02T10:49:31.052Z",
-    "lesson_watermark": "2026-12-02 18:00",
-    "index_updated": "2026-12-02",
-    "runtime_hash": "e7aaec462f8a87d8715ee167a041e8b90f20237170695f69fce8610454e94cde",
-    "index_hash": "04d60fe369a621f84ba47d28e08aab020554c36e87f308cb38641f8256b29557",
+    "runtime_generated_at": "2026-12-03T00:32:24.985Z",
+    "lesson_watermark": "2026-12-03 08:00",
+    "index_updated": "2026-12-03",
+    "runtime_hash": "f059132893693f63786c3bf3052554d75bb67b337ee8ab8ffbe5067e18e8bcbb",
+    "index_hash": "9a94b820bcca54ec6749ea84e12c3fe25148c8953853f52c0995d8b9f93ae891",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
   "schema": {
@@ -50,12 +50,12 @@
   "candidates": {
     "new_dont": [
       [
-        "nomor antrean",
-        "排队号"
+        "coret",
+        "涂改；划掉"
       ],
       [
-        "stempel",
-        "公章；盖章"
+        "calo",
+        "黄牛；（非正规）代办中介"
       ]
     ],
     "new_fuzzy": [],
@@ -681,16 +681,6 @@
         "油门；加速"
       ],
       [
-        "nyeletuk",
-        2,
-        0,
-        "",
-        "2026-11-15T03:33:03.700Z",
-        "突然插一句；随口冒出一句（口语）",
-        "celetuk",
-        "随口插话；突然说一句"
-      ],
-      [
         "sejumlah",
         3,
         0,
@@ -699,16 +689,6 @@
         "若干；一定数量的",
         "jumlah",
         "数量；总数"
-      ],
-      [
-        "menyimpan",
-        2,
-        0,
-        "",
-        "2026-11-15T03:31:24.592Z",
-        "存(钱) / 保存",
-        "simpan",
-        "保存；存放"
       ],
       [
         "terkejut",
@@ -1541,16 +1521,6 @@
         ""
       ],
       [
-        "menguasai",
-        2,
-        0,
-        "",
-        "2026-11-23T04:24:52.212Z",
-        "掌握；精通；控制",
-        "kuasa",
-        "权力；能力"
-      ],
-      [
         "terletak",
         2,
         0,
@@ -2111,16 +2081,6 @@
         "讽刺；暗指"
       ],
       [
-        "lengkap",
-        4,
-        1,
-        "2026-10-15T08:35:13.130Z",
-        "2026-11-29T03:42:47.200Z",
-        "完整；齐全",
-        "lengkap",
-        "完整；齐全"
-      ],
-      [
         "berkemah",
         2,
         0,
@@ -2259,6 +2219,46 @@
         "注意；留意观察；关心",
         "hati",
         "心"
+      ],
+      [
+        "mengalami",
+        3,
+        0,
+        "",
+        "2026-11-23T04:22:53.874Z",
+        "经历、遭遇",
+        "alami",
+        "世界；（引申）亲身经历"
+      ],
+      [
+        "nyasar",
+        3,
+        0,
+        "",
+        "2026-11-14T08:25:36.453Z",
+        "迷路；走错路",
+        "sasar",
+        "偏离（方向、目标）"
+      ],
+      [
+        "bencana alam",
+        2,
+        0,
+        "",
+        "2026-11-29T03:45:27.790Z",
+        "自然灾害",
+        "",
+        ""
+      ],
+      [
+        "beresin",
+        2,
+        0,
+        "",
+        "2026-11-15T03:32:20.919Z",
+        "把……弄完、处理好（口语）",
+        "beres",
+        ""
       ],
       [
         "resi",
@@ -2481,6 +2481,26 @@
         "表格（来自荷兰语 formulier）"
       ],
       [
+        "nomor antrean",
+        2,
+        0,
+        "",
+        "",
+        "排队号；取号的号码",
+        "antre",
+        "排队"
+      ],
+      [
+        "stempel",
+        2,
+        0,
+        "",
+        "",
+        "公章；印章；盖的章",
+        "stempel",
+        "印章（外来词，来自荷兰语 stempel）"
+      ],
+      [
         "surat kuasa",
         2,
         0,
@@ -2489,6 +2509,26 @@
         "委托书（授权别人替你办事的书面证明）",
         "kuasa",
         "权力；授权"
+      ],
+      [
+        "nyeletuk",
+        2,
+        0,
+        "",
+        "2026-11-15T03:33:03.700Z",
+        "突然插一句；随口冒出一句（口语）",
+        "celetuk",
+        "随口插话；突然说一句"
+      ],
+      [
+        "menyimpan",
+        2,
+        0,
+        "",
+        "2026-11-15T03:31:24.592Z",
+        "存(钱) / 保存",
+        "simpan",
+        "保存；存放"
       ]
     ],
     "focus": [
@@ -2962,6 +3002,21 @@
         "surat kuasa",
         "mengangguk"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "session": "am",
+      "review_core": [
+        "menguasai",
+        "surat kuasa",
+        "persis",
+        "menyediakan",
+        "lengkap"
+      ],
+      "new_words": [
+        "nomor antrean",
+        "stempel"
+      ]
     }
   ],
   "previous_pm": {
@@ -2976,7 +3031,60 @@
       "terpeleset"
     ]
   },
-  "same_day_am": null,
+  "same_day_am": {
+    "date": "2026-12-03",
+    "vocab": [
+      [
+        "nomor antrean",
+        "排队号；取号的号码",
+        "queue number",
+        "antre",
+        "排队"
+      ],
+      [
+        "stempel",
+        "公章；印章；盖的章",
+        "(official) stamp; seal",
+        "stempel",
+        "印章（外来词，来自荷兰语 stempel）"
+      ],
+      [
+        "titip",
+        "托（人）保管；托（人）带；寄放",
+        "to leave something with someone; to entrust",
+        "titip",
+        "托付、寄放"
+      ],
+      [
+        "nimpalin",
+        "接话；搭腔（口语）",
+        "to chime in; to respond to a remark",
+        "timpal",
+        "应和、回应"
+      ],
+      [
+        "nyeletuk",
+        "随口冒出一句；冷不丁插一句（口语）",
+        "to blurt out; to make an offhand remark",
+        "celetuk",
+        "脱口而出（的话）"
+      ],
+      [
+        "menyimpan",
+        "保存；收好；存（钱、文件）",
+        "to keep; to store; to save",
+        "simpan",
+        "收藏、保存"
+      ]
+    ],
+    "review_vocab": [
+      "menguasai",
+      "surat kuasa",
+      "persis",
+      "menyediakan",
+      "lengkap"
+    ]
+  },
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
