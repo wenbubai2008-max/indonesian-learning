@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-03",
+  "session": "pm",
+  "time": "18:00",
+  "day": 104,
+  "title": "18:00 晚课｜Nggak Usah Lewat Calo · 不找黄牛，自己续行驶证",
+  "write_status": "lesson_complete",
+  "phase": {
+    "theme_id": "government",
+    "day_role": "variation"
+  },
+  "new_words": [
+    "coret",
+    "calo"
+  ],
+  "vocab": [
+    {
+      "word": "coret",
+      "display": "coret",
+      "audio_text": "coret",
+      "cn": "划掉；（在纸上）涂改",
+      "en": "to cross out",
+      "root": "coret",
+      "root_cn": "划线；划痕",
+      "formation": "coret → mencoret / dicoret（划掉），口语也说 nyoret；coretan（涂改的地方）。搭配：dicoret aja、ada coretannya。",
+      "example": "Yang nggak ikut makan siang, namanya dicoret aja dari daftar.",
+      "example_cn": "不去吃午饭的人，把名字从名单上划掉就行。（nggak = tidak，aja = saja）",
+      "synonym_note": "coret 和 hapus：coret 是用笔划掉，痕迹还在；hapus 是擦掉、删掉（橡皮、手机里的字）。",
+      "everyday": "日常说 coret / dicoret；书面写 mencoret",
+      "usage_note": "今晚新学，本周“政府办事”主题词。公家的表格一般不收有涂改的（ada coretannya），写错了就要重新领一张。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "calo",
+      "display": "calo",
+      "audio_text": "calo",
+      "cn": "黄牛；（不正规的）代办中介",
+      "en": "scalper; unofficial fixer",
+      "root": "calo",
+      "root_cn": "黄牛、掮客",
+      "formation": "名词，没有词缀。搭配：lewat calo（找黄牛办）、pakai jasa calo、calo tiket（票贩子）。",
+      "example": "Calo biasanya menyembunyikan biaya tambahan, jadi totalnya bisa jauh lebih mahal.",
+      "example_cn": "黄牛通常会把额外费用藏着不说，所以算下来可能贵得多。",
+      "synonym_note": "calo 和 biro jasa：calo 是在门口拉客的私人中间人，不正规；biro jasa 是挂牌的代办公司，正规收费。",
+      "usage_note": "今晚新学，本周“政府办事”主题词。办证处、车站、演唱会门口都会碰到。拒绝时说 Makasih, saya urus sendiri aja。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "nyusahin",
+      "display": "nyusahin",
+      "audio_text": "nyusahin",
+      "cn": "给人添麻烦；让事情变难（口语）",
+      "en": "to trouble someone; to make things hard",
+      "root": "susah",
+      "root_cn": "困难；麻烦",
+      "formation": "口语 nyusahin = 标准 menyusahkan（meN- + susah + -kan，s 变 ny）。搭配：jadi nyusahin、nyusahin orang、nyusahin diri sendiri。",
+      "example": "Maaf ya, aku harus mundurin jadwal kita, jadi nyusahin kamu.",
+      "example_cn": "不好意思，我得把我们的时间往后推，给你添麻烦了。",
+      "synonym_note": "nyusahin 和 ngerepotin：都能说“给你添麻烦”。ngerepotin 偏让对方多跑一趟、多费事，客气话 Maaf ngerepotin 最常用；nyusahin 偏让人受累、事情变难。",
+      "usage_note": "最近答错的词，今晚重点复习。道歉说 Maaf, jadi nyusahin；劝人别自找麻烦说 Ngapain nyusahin diri sendiri?",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "kode pos",
+      "display": "kode pos",
+      "audio_text": "kode pos",
+      "cn": "邮政编码；邮编",
+      "en": "postal code",
+      "root": "kode + pos",
+      "root_cn": "kode：代码；pos：邮政",
+      "formation": "kode（代码）+ pos（邮政）。印尼邮编是 5 位数。搭配：isi kode pos、kode posnya salah。",
+      "example": "Paketnya nyasar ke kecamatan lain karena kode posnya salah.",
+      "example_cn": "包裹因为邮编写错，送到别的区去了。（nyasar = tersesat）",
+      "synonym_note": "",
+      "usage_note": "最近答错的词，今晚重点复习。填表、网购填地址都要写；不确定就上网查一下再填。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "beresin",
+      "display": "beresin",
+      "audio_text": "beresin",
+      "cn": "把……弄好；处理完；收拾（口语）",
+      "en": "to sort out; to finish; to tidy up",
+      "root": "beres",
+      "root_cn": "妥当；搞定",
+      "formation": "口语 beresin = 标准 membereskan（meN- + beres + -kan）。搭配：beresin urusan、beresin kamar、beresin kerjaan dulu。",
+      "example": "Mumpung hari Sabtu, aku mau beresin semua urusan pajak motor.",
+      "example_cn": "趁着星期六，我要把摩托车税的事全部办完。",
+      "synonym_note": "beresin 和 selesaiin：beresin 可以是收拾（beresin kamar），也可以是把事办妥；selesaiin 只是做完。口语说 beresin，正式写 membereskan。",
+      "usage_note": "此前学过、很久没复习的词。说“交给我处理”：Biar saya yang beresin。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "title": "Perpanjang STNK · 续行驶证",
+    "text": "Pagi ini langit berawan. Arif datang ke kantor Samsat untuk memperpanjang STNK motornya yang sudah lima tahun. Kemarin dia sudah mengecek syaratnya melalui aplikasi. Begitu dia selesai memarkir motor, seorang pria mendekat dan menawarkan bantuan.",
+    "cn": "今天早上天阴。阿里夫来到车辆登记处（Samsat），给已经满五年的摩托车续办行驶证（STNK）。昨天他已经在应用程序上查好了要求。他刚停好摩托车，就有个男人凑过来说要帮忙。"
+  },
+  "dialogue": {
+    "title": "Di Kantor Samsat · 在车辆登记处",
+    "twist": 6,
+    "lines": [
+      {
+        "speaker": "Bang Joni",
+        "id": "Mas, mau perpanjang STNK? Lewat saya aja, sejam beres. Nggak usah antre.",
+        "cn": "小哥，要续行驶证吗？交给我办就行，一个钟头搞定，不用排队。（aja = saja，nggak = tidak）"
+      },
+      {
+        "speaker": "Arif",
+        "id": "Makasih, Bang. Saya urus sendiri aja, nggak mau lewat calo.",
+        "cn": "谢谢，大哥。我自己办就行，不想找黄牛。（makasih = terima kasih）"
+      },
+      {
+        "speaker": "Bang Joni",
+        "id": "Ngapain nyusahin diri sendiri, Mas? Lagi pula, antrean di dalam panjang banget.",
+        "cn": "何必给自己找麻烦呢，小哥？再说里面排队排得可长了。（ngapain = mengapa / untuk apa）"
+      },
+      {
+        "speaker": "Arif",
+        "id": "Nggak apa-apa, Bang. Saya udah nyelipin waktu sebelum masuk kantor. Permisi.",
+        "cn": "没关系，大哥。我上班前特意挤出了时间。借过。（udah = sudah）"
+      },
+      {
+        "speaker": "Mbak Rina",
+        "id": "Pagi, Mas. Formulirnya udah diisi? Sini saya cek dulu.",
+        "cn": "早上好，先生。表填好了吗？给我先看看。"
+      },
+      {
+        "speaker": "Arif",
+        "id": "Udah, Mbak. Apakah saya perlu fotokopi KTP juga, atau cukup yang asli?",
+        "cn": "填好了。我需要身份证复印件吗，还是原件就够了？"
+      },
+      {
+        "speaker": "Mbak Rina",
+        "id": "Fotokopi satu lembar, ya. Tapi kode posnya ada coretannya, Mas. Formulir yang dicoret nggak bisa diterima, harus isi yang baru.",
+        "cn": "要一张复印件。不过邮编这里有涂改，先生。有涂改的表不能收，得重新填一张。"
+      },
+      {
+        "speaker": "Arif",
+        "id": "Aduh, iya, tadi saya salah nulis kode pos, terus saya coret. Maaf ya, Mbak, jadi nyusahin. Boleh saya isi yang baru di sini aja?",
+        "cn": "哎呀，对，刚才邮编写错了，我就划掉了。不好意思，给您添麻烦了。我可以就在这儿重填一张吗？（nulis = menulis）"
+      },
+      {
+        "speaker": "Mbak Rina",
+        "id": "Boleh, ini formulirnya. Kode posnya dicek dulu di HP, terus langsung kasih ke saya. Biar saya beresin pagi ini juga.",
+        "cn": "可以，表给您。邮编先用手机查一下，然后直接交给我。我今天上午就给您办好。"
+      },
+      {
+        "speaker": "Arif",
+        "id": "Makasih banyak, Mbak. Untung tadi nggak lewat calo.",
+        "cn": "太谢谢了。幸好刚才没找黄牛。"
+      }
+    ],
+    "practice": {
+      "role": "Arif",
+      "lines": [
+        {
+          "speaker": "Bang Joni",
+          "id": "Lewat saya aja, Mas. Sejam beres.",
+          "cn": "交给我办吧，一个钟头搞定。"
+        },
+        {
+          "speaker": "Arif",
+          "id": "Makasih, Bang. Saya nggak mau lewat calo.",
+          "cn": "谢谢大哥，我不想找黄牛。"
+        },
+        {
+          "speaker": "Mbak Rina",
+          "id": "Kode posnya ada coretannya. Harus isi yang baru.",
+          "cn": "邮编有涂改，得重新填。"
+        },
+        {
+          "speaker": "Arif",
+          "id": "Maaf, jadi nyusahin. Boleh saya isi di sini aja?",
+          "cn": "不好意思，给您添麻烦了。我能在这儿填吗？"
+        },
+        {
+          "speaker": "Arif",
+          "id": "Apakah saya perlu antre lagi dari awal?",
+          "cn": "我需要从头再排一次队吗？"
+        },
+        {
+          "speaker": "Mbak Rina",
+          "id": "Nggak usah. Langsung kasih ke saya, biar saya beresin.",
+          "cn": "不用。直接交给我，我来办。"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "你就是阿里夫。工作人员说表上邮编那栏有涂改，不能收，要重填。先道歉，说明你填得很仔细、只是邮编写错才划掉，再请求在这里重填，最后问要不要重新排队。",
+      "frame": "Maaf, Mbak, jadi nyusahin. Saya sudah …… , tapi …… . Boleh saya …… ? Apakah saya perlu …… ?",
+      "reference_answer": "Maaf, Mbak, jadi nyusahin. Saya sudah isi semuanya dengan teliti, tapi kode posnya salah, jadi saya coret. Boleh saya isi formulir yang baru di sini aja? Apakah saya perlu antre lagi dari awal?",
+      "reference_cn": "不好意思，给您添麻烦了。我已经很仔细地把表都填好了，可是邮编写错了，所以我划掉了。我可以就在这儿重填一张吗？我需要从头再排一次队吗？"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Mbak Rina: “Maaf, Mas, formulir yang ada ___-nya nggak bisa diterima.”",
+        "options": [
+          "dicoret",
+          "coretan",
+          "mencoret",
+          "tercoret"
+        ],
+        "answer_index": 1,
+        "answer": "coretan",
+        "explain": "“有……的”后面要名词：ada coretannya（有涂改的地方）。dicoret、mencoret、tercoret 都是动词，不能这样用。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Kamu salah nulis di formulir, dan petugas harus ambil formulir baru buat kamu. Kamu bilang, “Maaf ya, Mbak, jadi ___.”",
+        "options": [
+          "beresin",
+          "nyelipin",
+          "nyusahin",
+          "mundurin"
+        ],
+        "answer_index": 2,
+        "answer": "nyusahin",
+        "explain": "让别人多费事，道歉说 jadi nyusahin。beresin 是办妥，nyelipin 是挤进去，mundurin 是往后推。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Tenang aja, urusan STNK-mu biar aku yang ___ hari ini.（处理好、办妥）",
+        "answer": "beresin",
+        "explain": "把事办妥用 beresin（= membereskan）。别和 selesaiin 混：selesaiin 只是做完。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排序：寄包裹的时候，邮编千万别写错。",
+        "tokens": [
+          "Waktu kirim paket,",
+          "kode posnya",
+          "jangan",
+          "sampai",
+          "salah."
+        ],
+        "answer": "Waktu kirim paket, kode posnya jangan sampai salah.",
+        "answer_cn": "寄包裹的时候，邮编千万别写错。",
+        "explain": "jangan sampai … 表示“千万别弄成……”，比单说 jangan 更强调后果。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "calo",
+      "nyusahin",
+      "kode pos"
+    ],
+    "patterns": [
+      {
+        "pattern": "Apakah saya perlu …?",
+        "cn": "我需要……吗？",
+        "function": "ask-requirement",
+        "example": "Apakah saya perlu fotokopi KTP juga, atau cukup yang asli?",
+        "example_cn": "我需要身份证复印件吗，还是原件就够了？"
+      },
+      {
+        "pattern": "Ngapain …?",
+        "cn": "何必……？干嘛……？",
+        "example": "Ngapain nyusahin diri sendiri, Mas?",
+        "example_cn": "何必给自己找麻烦呢，小哥？"
+      }
+    ]
+  }
+}
