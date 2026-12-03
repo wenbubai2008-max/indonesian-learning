@@ -911,3 +911,11 @@
 - **顺序**：政府办事周剩下的词调成 formulir、surat kuasa（这两个已经在 11-30 晚课课文里出现过，先补上）→ nomor antrean、stempel、coret、calo；runtime 仍按列表顺序每节放 2 个（`theme-word-pool.js` 的放出逻辑不变）。起草任务 `THEME-WORDS.md` 改为按场景先后排序。
 - **实现**：`theme-word-pool.js` 新增 `weekForDate()` 和 CLI；`validate-lesson-candidate.js` 新增可选参数 `themeWords`（不传就读 `data/theme-words.json`）。已发布的 12-02 早课按新规则检查无误；11-30、12-01 的课按新规则会报错，但它们早于生效日，不受影响。
 - **守卫 / 测试**：`test-review-phase.js` 新增 1 项（课文、词卡注释里的未教主题词报错；本周教过、当天早课教过、本课词卡、生效日前、非本周都不报）；`test-theme-word-pool.js` 新增 `weekForDate` 1 项；守卫检查校验码、`teach_first_from`、CLI。
+
+## 62. 2026-12-03 早课减负 + 早晚课分工（用户决定「改吧」）
+
+- **起因**：用户觉得早晚课太像，一天做两遍容易累。讨论后定下：早课「读别人的故事、认词」，晚课「自己开口用」。早课结构不动（连载、5 个复习词例句、复习卡都保留；用户确认 5 句不砍），只减写得太满的部分。
+- **早课（`am_lite.from` = 2026-12-04）**：词卡 `formation` / `synonym_note` 各 ≤150 字，`synonym_note` 可为 `""`（字段保留），校验码 `PHASE_AM_LITE_CARD`；主动输出参考答案正好 3 句、骨架 2–3 个空、`task` ≤100 字，校验码 `PHASE_AM_LITE_OUTPUT`。12-03 早课按新规则会报这两条（6 张卡都超长、4 空 4 句），但它早于生效日。
+- **晚课（`pm_lite.am_pattern_from` = 2026-12-03）**：2 个重点句型里至少 1 个原样用当天早课的句型，校验码 `PHASE_PM_SHARE_AM_PATTERN`（12-02 晚课按新规则会报，早于生效日）；不重演早课连载的同一件事和人物（只写在 `REVIEW-PHASE.md` 3.2 第 9 条，没有自动校验）。
+- **实现**：`review-phase.js` 新增 `amLite()`，`pmLite()` 多返回 `am_pattern_from`；守卫的“最新早课 synonym_note 非空”改为按日期套用 `ALITE(d)`。
+- **守卫 / 测试**：`test-review-phase.js` 新增 2 项；守卫检查三个校验码和两个生效日。

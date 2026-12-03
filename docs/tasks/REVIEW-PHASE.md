@@ -93,6 +93,15 @@ node .github/scripts/review-phase.js --date D --session am|pm
 - 校验码：`PHASE_AM_ZH2ID_COUNT`（不是恰好 2 题，或 2 题 target 相同）、`PHASE_AM_ZH2ID_INVALID`（字段不全、题干不是中文、选项不是印尼语句子、target 不在本课词里或不在正确句子里）、`PHASE_AM_ZH2ID_EASY`（错项和正确句子差太多）。
 - 汇报里写出 2 题各考什么。
 
+
+### 2.6 早课减负：结构不动，写得更少（2026-12-03 用户决定，2026-12-04 早课起）
+
+为什么：用户觉得早晚课太像、一天做两遍容易累。讨论后定下：早课负责「读别人的故事、认词」，晚课负责「开口用」；早课的结构（今日重点 → 本周连载 → 词卡 → 5 个句子 → 小测 3 题 → 主动输出 → 复习卡）不动——连载是悬念钩子，5 个句子是复习词的例句，复习卡管旧词——只把写得太满的地方减掉。配置 `data/review-phase.json` 的 `am_lite`（`from` = 2026-12-04），`review-phase.js --session am` 输出 `am_lite`。
+
+1. **词卡变薄，和晚课 3.2 第 2 条同一个标准**：字段不变；`formation` 一行（词根 + 构词 + 最常用的 2 个搭配），**不超过 150 字**；`synonym_note` 只在真有容易混的词时写，不超过 150 字，没有就写 `""`（字段保留）；`example` 一句。校验码 `PHASE_AM_LITE_CARD`。
+2. **主动输出 3 句**：`reference_answer` 正好 **3 句**；`frame` 是它的骨架，**2–3 个** `……`；`task` **不超过 100 字**，只交代你是谁、跟谁说、要办成什么——要用的句型和词放进 `frame`，不在 `task` 里再列一遍。仍然接着本集故事。校验码 `PHASE_AM_LITE_OUTPUT`。
+3. **不变**：`sentences` 5 句（每句带一两个复习词，做复习词的例句，用户确认不砍）、`quiz` 3 题、`review_cards`、`review` 3 条备用、`lesson_focus`、主题新词每节 2 个、先教后用。
+
 ## 三、18:00 晚课：任务课
 
 目标：在一个要办成的事里把旧词用出来，遇到变化也能接着说。
@@ -155,6 +164,8 @@ node .github/scripts/review-phase.js --date D --session am|pm
 6. **小测**：平时 **2 选择 + 1 填空 + 1 排序**；周日本周小测仍是第四节的 9 题。每题 `explain` **不超过 90 字**（一两句：为什么对、最容易错成什么）。
 7. **不写 `review`**（30 秒复述去掉，挪到周日开口挑战，见第四节）。`lesson_focus` 照旧：句型 `example` 从背景、对话、词卡例句或转折题参考答案里逐字摘。
 8. **自然复现最低 6 个**（`recurrence_min.pm` 在这一天由 `pm_lite.recurrence_min` 代替）：放进对话（两个角色都要有）、背景和词卡例句；背景只有两三句，复现主要靠对话。
+9. **（2026-12-03 起）不重演早课的故事**：晚课不能再演当天早课连载里的同一件事、同一批人物（例如早课拉卡在区公所窗口交材料，晚课就不要再是去区公所交材料）。同一主题里换一个小场景、换角色，最好让学习者自己当主角（「你」去办自己的事、帮同事问、接电话、遇到黄牛搭话……）。早课是读别人的故事，晚课是自己开口。
+10. **（2026-12-03 起，`pm_lite.am_pattern_from`）用一个早课句型**：`lesson_focus.patterns` 的 2 个句型里，至少 1 个是当天早课 `lesson_focus.patterns` 里的句型（`pattern` 原样照抄），并且在对话或转折题参考答案里真的用上（`example` 照旧从本课逐字摘）。早上在故事里读到，晚上自己说出来。校验码 `PHASE_PM_SHARE_AM_PATTERN`。
 
 校验码：`PHASE_PM_LITE_CARD`（formation / synonym_note 太长或缺 synonym_note 字段）、`PHASE_PM_LITE_INTRO`（`reading.intro` 不是 true）、`READING_INVALID`（背景不是 25–60 词或缺中文）、`PHASE_PM_LITE_DIALOGUE_WORDS`（有词卡词没进对话）、`PHASE_PM_LITE_TWIST`（转折题说明太长）、`PHASE_PM_LITE_EXPLAIN`（解析太长）、`PHASE_PM_LITE_REVIEW`（还写了 review）、`PM_CORE_COUNT` / `PM_GROUP_COUNT`（不是 4–6 张或有应用卡）、`PM_TEST_SCHEMA`（不是 2 + 1 + 1）。
 

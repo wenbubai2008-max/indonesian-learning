@@ -36,6 +36,13 @@
   "from": "2026-11-17",
   "note": "2026-11-16 用户决定：复习阶段晚课后半部分精简——改写只留带句子骨架的转折题，去掉自检，复盘只留可选的 30 秒复述并附参考（docs/tasks/REVIEW-PHASE.md 3.1）。"
  },
+ "am_lite": {
+  "from": "2026-12-04",
+  "card_note_max": 150,
+  "output_task_max": 100,
+  "output_sentences": 3,
+  "note": "2026-12-03 用户决定（「改吧」）：早课结构不动，只减负——词卡和晚课一样变薄（formation / synonym_note 各 ≤150 字，synonym_note 没有易混词就写空字符串），主动输出从 4 句减到 3 句（骨架 3 个空、参考答案 3 句），说明 ≤100 字。同时晚课从 2026-12-03 起不重演早课连载的同一件事，并且 2 个重点句型里至少 1 个用当天早课的（pm_lite.am_pattern_from）。见 docs/tasks/REVIEW-PHASE.md 2.6、3.2。"
+ },
  "pm_lite": {
   "from": "2026-12-02",
   "counts": {
@@ -51,6 +58,7 @@
   "explain_max": 90,
   "test": {"choice": 2, "fill": 1, "order": 1},
   "recurrence_min": 6,
+  "am_pattern_from": "2026-12-03",
   "note": "2026-12-01 用户决定：晚课太长、容易不集中，从 2026-12-02 晚课起只围着一段对话练——词卡 4–6 张（主题新词 + 复习词，不要应用卡），每张变薄；80–120 词阅读换成对话前 2–3 句印尼语短背景（reading.intro=true，25–60 词）；每个词卡词都要在对话里出现；去掉 30 秒复述；平时小测 2 选择 + 1 填空 + 1 排序（周日本周小测仍 9 题），解析一两句；周日开口挑战改成复述本周连载（docs/tasks/REVIEW-PHASE.md 3.2）。"
  },
  "weekly_test_size": {
