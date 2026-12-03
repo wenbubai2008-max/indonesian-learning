@@ -4,7 +4,7 @@
  "note": "阶段一旁路观察：只做统计和建议，不被选词、复习排程、掌握判定或课程生成读取。",
  "counts": {
   "all": {
-   "use": 1130,
+   "use": 1132,
    "recognize": 116,
    "unsure": 30,
    "fast": 137
@@ -11719,6 +11719,24 @@
    ]
   },
   "stempel": {
+   "goal": "use",
+   "fast": false,
+   "by": "rule",
+   "status": "other",
+   "why": [
+    "课程里出现的派生词或常用表达"
+   ]
+  },
+  "coret": {
+   "goal": "use",
+   "fast": false,
+   "by": "rule",
+   "status": "other",
+   "why": [
+    "课程里出现的派生词或常用表达"
+   ]
+  },
+  "calo": {
    "goal": "use",
    "fast": false,
    "by": "rule",

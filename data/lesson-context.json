@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-03T10:48:58.492Z",
+    "runtime_generated_at": "2026-12-03T14:01:12.771Z",
     "lesson_watermark": "2026-12-03 18:00",
     "index_updated": "2026-12-03",
-    "runtime_hash": "4a9c07678e1b5267db99c339c864928f8a35fff8269f465012617fbe62b2a7a1",
+    "runtime_hash": "b5701a3c07ebb065a6d7bcc28495e5c25a450881113c476656c524f4a34673b4",
     "index_hash": "63c6b186bb7f9e06dcde706bfebed832f3fc17c45f2c2e95c99b0fe735ba5c7f",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
@@ -276,7 +276,7 @@
         1,
         3,
         "2026-11-12T11:38:25.836Z",
-        "2026-11-12T11:38:25.836Z",
+        "2026-12-03T13:54:49.188Z",
         "融合；结合；搭配",
         "padu",
         "协调；融合"
@@ -632,6 +632,16 @@
         "程度；分量"
       ],
       [
+        "beresin",
+        1,
+        1,
+        "2026-12-03T13:44:19.369Z",
+        "2026-12-03T13:44:19.369Z",
+        "把……弄完、处理好（口语）",
+        "beres",
+        "妥当；搞定"
+      ],
+      [
         "kode pos",
         1,
         1,
@@ -640,16 +650,6 @@
         "邮政编码；邮编",
         "kode + pos",
         "kode：代码；pos：邮政"
-      ],
-      [
-        "nomor antrean",
-        1,
-        1,
-        "2026-12-03T01:53:30.489Z",
-        "2026-12-03T01:53:30.489Z",
-        "排队号；取号的号码",
-        "antre",
-        "排队"
       ],
       [
         "nyangka",
