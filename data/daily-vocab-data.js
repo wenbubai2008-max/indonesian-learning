@@ -5770,25 +5770,30 @@ window.DAILY_VOCAB_DB = [
     "categories": [
       "每日学习",
       "19:00",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-02 19:00",
-    "last_seen": "2026-10-19 08:00",
+    "last_seen": "2026-12-03 18:00",
     "sessions": [
       "19:00",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
       "2026-09-02",
-      "2026-10-19"
+      "2026-10-19",
+      "2026-12-03"
     ],
-    "example": "Aku mau beresin kerjaan ini dulu sebelum meeting berikutnya.",
-    "example_cn": "我想先把这个工作处理完，再去下一个会议。",
+    "example": "Mumpung hari Sabtu, aku mau beresin semua urusan pajak motor.",
+    "example_cn": "趁着星期六，我要把摩托车税的事全部办完。",
     "lesson_occurrences": [
       "2026-09-02 19:00",
-      "2026-10-19 08:00"
-    ]
+      "2026-10-19 08:00",
+      "2026-12-03 18:00"
+    ],
+    "root_cn": "妥当；搞定"
   },
   {
     "word": "ngabarin",
@@ -8486,16 +8491,16 @@ window.DAILY_VOCAB_DB = [
     "en": "cause trouble; make things difficult for someone",
     "root": "susah",
     "root_cn": "困难；麻烦",
-    "example": "Jangan merayu petugas biar paketmu diproses duluan, itu nyusahin orang yang antre.",
-    "example_cn": "别去哄工作人员让你的包裹先办，那样会给排队的人添麻烦。",
+    "example": "Maaf ya, aku harus mundurin jadwal kita, jadi nyusahin kamu.",
+    "example_cn": "不好意思，我得把我们的时间往后推，给你添麻烦了。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-09 08:00",
-    "last_seen": "2026-11-25 18:00",
+    "last_seen": "2026-12-03 18:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -8503,12 +8508,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-09-09",
       "2026-10-09",
-      "2026-11-25"
+      "2026-11-25",
+      "2026-12-03"
     ],
     "lesson_occurrences": [
       "2026-09-09 08:00",
       "2026-10-09 08:00",
-      "2026-11-25 18:00"
+      "2026-11-25 18:00",
+      "2026-12-03 18:00"
     ]
   },
   {
@@ -34526,23 +34533,25 @@ window.DAILY_VOCAB_DB = [
     "en": "postal code; ZIP code",
     "root": "kode + pos",
     "root_cn": "kode：代码；pos：邮政",
-    "example": "Kode pos di Indonesia terdiri dari lima angka, jadi coba cek lagi kalau cuma ada empat.",
-    "example_cn": "印尼的邮编是五位数，所以如果只有四位，再查一下。",
+    "example": "Paketnya nyasar ke kecamatan lain karena kode posnya salah.",
+    "example_cn": "包裹因为邮编写错，送到别的区去了。（nyasar = tersesat）",
     "categories": [
       "每日学习",
       "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-25 18:00",
-    "last_seen": "2026-11-25 18:00",
+    "last_seen": "2026-12-03 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
-      "2026-11-25"
+      "2026-11-25",
+      "2026-12-03"
     ],
     "lesson_occurrences": [
-      "2026-11-25 18:00"
+      "2026-11-25 18:00",
+      "2026-12-03 18:00"
     ]
   },
   {
@@ -35163,6 +35172,56 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-03 08:00"
+    ]
+  },
+  {
+    "word": "coret",
+    "cn": "划掉；（在纸上）涂改",
+    "en": "to cross out",
+    "root": "coret",
+    "root_cn": "划线；划痕",
+    "example": "Yang nggak ikut makan siang, namanya dicoret aja dari daftar.",
+    "example_cn": "不去吃午饭的人，把名字从名单上划掉就行。（nggak = tidak，aja = saja）",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-03 18:00",
+    "last_seen": "2026-12-03 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-03"
+    ],
+    "lesson_occurrences": [
+      "2026-12-03 18:00"
+    ]
+  },
+  {
+    "word": "calo",
+    "cn": "黄牛；（不正规的）代办中介",
+    "en": "scalper; unofficial fixer",
+    "root": "calo",
+    "root_cn": "黄牛、掮客",
+    "example": "Calo biasanya menyembunyikan biaya tambahan, jadi totalnya bisa jauh lebih mahal.",
+    "example_cn": "黄牛通常会把额外费用藏着不说，所以算下来可能贵得多。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-03 18:00",
+    "last_seen": "2026-12-03 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-03"
+    ],
+    "lesson_occurrences": [
+      "2026-12-03 18:00"
     ]
   }
 ];
