@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-04T13:57:56.825Z",
+  "updated_at": "2026-12-04T14:13:15.422Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -487,19 +487,23 @@
     "nentuin": {
       "word": "nentuin",
       "status": "active",
-      "updated_at": "2026-11-29T03:44:41.815Z",
+      "updated_at": "2026-12-04T14:12:12.925Z",
       "display": "nentuin",
-      "cn": "决定；确定具体安排（口语）",
+      "cn": "决定；定下（口语）",
       "root": "tentu",
       "root_cn": "确定；一定",
-      "last_wrong": "2026-09-18T15:04:31.809Z",
-      "last_review": "2026-11-29T03:44:41.750Z",
+      "last_wrong": "2026-12-04T14:12:12.817Z",
+      "last_review": "2026-12-04T14:12:12.817Z",
       "last_mastered": "2026-09-21T15:33:06.764Z",
+      "source": "课程小测",
+      "source_date": "2026-12-04",
+      "session": "18:00",
       "reasons": [
-        "automation_fail"
+        "automation_fail",
+        "lesson_wrong"
       ],
-      "wrong_count": 2,
-      "right_streak": 7
+      "wrong_count": 3,
+      "right_streak": 0
     },
     "sekadar": {
       "word": "sekadar",
@@ -7853,13 +7857,13 @@
     "angka": {
       "word": "angka",
       "status": "active",
-      "updated_at": "2026-11-04T02:52:56.757Z",
+      "updated_at": "2026-12-04T14:13:05.043Z",
       "display": "angka",
       "cn": "数字",
       "root": "angka",
       "root_cn": "数字",
       "last_wrong": "2026-10-25T13:11:31.122Z",
-      "last_review": "2026-11-04T02:52:56.696Z",
+      "last_review": "2026-12-04T14:13:04.962Z",
       "source": "课程自检",
       "source_date": "2026-10-25",
       "session": "18:00",
@@ -7868,7 +7872,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 2
+      "right_streak": 3
     },
     "berlaku": {
       "word": "berlaku",
