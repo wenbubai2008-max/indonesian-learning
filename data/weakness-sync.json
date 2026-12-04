@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-03T13:56:56.786Z",
+  "updated_at": "2026-12-04T02:52:10.657Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -28505,21 +28505,23 @@
     "melelahkan": {
       "word": "melelahkan",
       "status": "active",
-      "updated_at": "2026-11-29T03:42:30.266Z",
+      "updated_at": "2026-12-04T02:48:07.954Z",
       "display": "melelahkan",
-      "cn": "令人疲惫的；使人累",
+      "cn": "令人疲惫的",
       "root": "lelah",
       "root_cn": "累、疲劳",
-      "last_wrong": "2026-10-15T08:24:51.774Z",
-      "last_review": "2026-11-29T03:42:30.198Z",
-      "source": "BIPA secondary selection",
-      "source_date": "2026-09-17",
+      "last_wrong": "2026-12-04T02:48:07.869Z",
+      "last_review": "2026-12-04T02:48:07.869Z",
+      "source": "课程小测",
+      "source_date": "2026-12-04",
+      "session": "08:00",
       "reasons": [
         "bipa_secondary_dont",
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "lesson_wrong"
       ],
-      "wrong_count": 1,
-      "right_streak": 4
+      "wrong_count": 3,
+      "right_streak": 0
     },
     "mengesankan": {
       "word": "mengesankan",
@@ -30953,19 +30955,19 @@
     "meningkatkan": {
       "word": "meningkatkan",
       "status": "active",
-      "updated_at": "2026-12-01T15:41:33.230Z",
+      "updated_at": "2026-12-04T02:52:00.329Z",
       "display": "meningkatkan",
       "cn": "提高某事物",
       "root": "tingkat",
       "root_cn": "层；级别",
       "last_wrong": "2026-11-30T14:03:48.357Z",
-      "last_review": "2026-12-01T15:41:33.162Z",
+      "last_review": "2026-12-04T02:52:00.251Z",
       "reasons": [
         "memory_fuzzy",
         "quick_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 1
+      "right_streak": 2
     },
     "peningkatan": {
       "word": "peningkatan",
@@ -33334,18 +33336,18 @@
     "nomor antrean": {
       "word": "nomor antrean",
       "status": "active",
-      "updated_at": "2026-12-03T01:53:30.564Z",
+      "updated_at": "2026-12-04T02:51:46.547Z",
       "display": "nomor antrean",
       "cn": "排队号；取号的号码",
       "root": "antre",
       "root_cn": "排队",
       "last_wrong": "2026-12-03T01:53:30.489Z",
-      "last_review": "2026-12-03T01:53:30.489Z",
+      "last_review": "2026-12-04T02:51:46.468Z",
       "reasons": [
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "kode pos": {
       "word": "kode pos",
