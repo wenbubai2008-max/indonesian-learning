@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-04T10:49:58.155Z",
+    "runtime_generated_at": "2026-12-04T14:01:11.879Z",
     "lesson_watermark": "2026-12-04 18:00",
     "index_updated": "2026-12-04",
-    "runtime_hash": "dbe49a233ee74faccb6ae9e77ebd21f6939fc02bcddf292fc550c519195f1f5a",
+    "runtime_hash": "172d1b93abf992565598360f393bc907127ba68d775f69417e8bec5eae2f54c9",
     "index_hash": "5e65177c56ae8453a8d1c0c5793d4d65ec9db051579bd21fd488c222ded9e6d4",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
@@ -442,6 +442,16 @@
         "垫住；卡住；妨碍"
       ],
       [
+        "nyindir",
+        1,
+        2,
+        "2026-12-04T13:55:14.092Z",
+        "2026-12-04T13:55:14.092Z",
+        "暗讽；含沙射影地说",
+        "sindir",
+        "讽刺；暗指"
+      ],
+      [
         "nyusahin",
         1,
         2,
@@ -632,24 +642,14 @@
         "程度；分量"
       ],
       [
-        "beresin",
+        "tertentu",
         1,
         1,
-        "2026-12-03T13:44:19.369Z",
-        "2026-12-03T13:44:19.369Z",
-        "把……弄完、处理好（口语）",
-        "beres",
-        "妥当；搞定"
-      ],
-      [
-        "kode pos",
-        1,
-        1,
-        "2026-12-03T08:14:16.067Z",
-        "2026-12-03T08:14:16.067Z",
-        "邮政编码；邮编",
-        "kode + pos",
-        "kode：代码；pos：邮政"
+        "2026-12-04T13:54:10.406Z",
+        "2026-12-04T13:54:10.406Z",
+        "特定的；某些特定的",
+        "tentu",
+        "确定；一定"
       ],
       [
         "nyangka",
