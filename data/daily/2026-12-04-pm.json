@@ -1,0 +1,281 @@
+{
+  "date": "2026-12-04",
+  "session": "pm",
+  "time": "18:00",
+  "day": 105,
+  "title": "18:00 晚课｜Wawancara Paspor Pindah Hari · 护照面谈临时改期",
+  "write_status": "lesson_complete",
+  "phase": {
+    "theme_id": "government",
+    "day_role": "variation"
+  },
+  "new_words": [],
+  "vocab": [
+    {
+      "word": "nentuin",
+      "display": "nentuin",
+      "audio_text": "nentuin",
+      "cn": "决定；定下（口语）",
+      "en": "to decide; to set",
+      "root": "tentu",
+      "root_cn": "确定；一定",
+      "formation": "口语 nentuin = 标准 menentukan（meN- + tentu + -kan，t 脱落）；被动 ditentuin。搭配：nentuin jadwal、nentuin harga。同词根：tertentu。",
+      "example": "Cuaca yang nentuin kita jadi berangkat atau nggak.",
+      "example_cn": "去不去，要看天气决定。（nggak = tidak）",
+      "synonym_note": "nentuin 和 mutusin：nentuin 偏定下具体的时间、价格、规则；mutusin（memutuskan）偏在几个选项里拍板。很多时候两者可以互换。",
+      "everyday": "日常说 nentuin / ditentuin；公告、书面写 menentukan",
+      "usage_note": "很久没复习的老词，今晚重点复习。问“谁说了算”：Siapa yang nentuin?",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "tertentu",
+      "display": "tertentu",
+      "audio_text": "tertentu",
+      "cn": "特定的；某些",
+      "en": "certain; specific",
+      "root": "tentu",
+      "root_cn": "确定；一定",
+      "formation": "ter- + tentu，放在名词后：hari tertentu、orang tertentu、alasan tertentu。和 nentuin 同词根 tentu。",
+      "example": "Obat batuk yang ini cuma ada di apotek tertentu.",
+      "example_cn": "这种止咳药只有某些药店有。",
+      "synonym_note": "tertentu 和 tentu：tentu 是“当然、一定”（Tentu aja!）；tertentu 是“特定的”，跟在名词后面。",
+      "usage_note": "很久没复习的词，今晚重点复习。说“只在某些时候”：cuma pada waktu tertentu。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "nyindir",
+      "display": "nyindir",
+      "audio_text": "nyindir",
+      "cn": "暗讽；话里有话地挖苦",
+      "en": "to make a snide remark",
+      "root": "sindir",
+      "root_cn": "讽刺；暗指",
+      "formation": "口语 nyindir = 标准 menyindir（meN- + sindir，s 变 ny）；sindiran（讽刺的话）。搭配：nyindir orang、kena sindir。",
+      "example": "Postingannya soal budaya kerja itu sebenarnya nyindir bosnya.",
+      "example_cn": "他那条讲职场文化的帖子，其实是在暗讽他老板。",
+      "synonym_note": "nyindir 和 ngeledek：ngeledek 是当面开玩笑逗人，大家都听得出；nyindir 是拐弯抹角地说，表面客气、其实在批评。",
+      "everyday": "日常说 nyindir；书面写 menyindir",
+      "usage_note": "以前答错过的词，今晚重点复习。觉得被讽刺时问：Kamu lagi nyindir aku, ya?",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "menakjubkan",
+      "display": "menakjubkan",
+      "audio_text": "menakjubkan",
+      "cn": "令人惊叹的；了不起的",
+      "en": "amazing; astonishing",
+      "root": "takjub",
+      "root_cn": "惊叹",
+      "formation": "meN- + takjub + -kan（t 脱落）。搭配：pemandangan yang menakjubkan、hasilnya menakjubkan。",
+      "example": "Pemandangan alami di Raja Ampat benar-benar menakjubkan.",
+      "example_cn": "拉贾安帕的自然风光真是令人惊叹。",
+      "synonym_note": "menakjubkan 和 luar biasa：意思接近；luar biasa 日常更常说，menakjubkan 多用来描写风景、成就。",
+      "everyday": "日常多说 luar biasa、keren banget；menakjubkan 偏书面，描写风景时常见",
+      "usage_note": "最近常错的词，今晚重点复习。反着说就成了讽刺：Pelayanannya menakjubkan, ya…（其实在抱怨慢）。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "jarak tempuh",
+      "display": "jarak tempuh",
+      "audio_text": "jarak tempuh",
+      "cn": "路程；行程距离",
+      "en": "travel distance; travel time",
+      "root": "jarak / tempuh",
+      "root_cn": "距离 / 走过（一段路）",
+      "formation": "jarak（距离）+ tempuh（走完一段路，动词 menempuh）。常用时间或公里说：jarak tempuhnya dua jam、jarak tempuh 10 km。",
+      "example": "Kerjanya cocok sama bidang aku, tapi jarak tempuhnya dua jam sekali jalan.",
+      "example_cn": "工作和我的专业对口，可路程单程就要两个小时。（sama = dengan）",
+      "synonym_note": "jarak 和 jarak tempuh：jarak 是两地相隔多远；jarak tempuh 是实际要走的路程，常说路上要花多久。",
+      "usage_note": "此前学过、很久没复习的词，今晚重点复习。解释来一趟不容易：Jarak tempuhnya hampir dua jam.",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "title": "Paspor Pertama · 第一本护照",
+    "text": "Hari ini Dimas datang ke kantor imigrasi untuk membuat paspor pertamanya. Bulan depan dia harus dinas ke luar negeri. Dia sudah daftar online dan dapat jadwal wawancara jam sepuluh. Gedungnya besar, dan dia belum tahu letak loket paspor.",
+    "cn": "今天迪马斯来到移民局办他的第一本护照。下个月他要出国出差。他已经在网上登记，约到了十点的面谈。大楼很大，他还不知道护照窗口在哪儿。"
+  },
+  "dialogue": {
+    "title": "Di Kantor Imigrasi · 在移民局",
+    "twist": 6,
+    "lines": [
+      {
+        "speaker": "Dimas",
+        "id": "Permisi, Pak. Dari tadi saya berkeliling, tapi belum ketemu loket paspor. Di mana, ya?",
+        "cn": "打扰一下，大叔。我转了半天，还没找到护照窗口。在哪儿呀？（ketemu = bertemu，这里是“找到”）"
+      },
+      {
+        "speaker": "Pak Hendra",
+        "id": "Lantai dua, Mas. Pelayanannya menakjubkan, lho. Saya datang jam delapan, baru dipanggil nanti siang.",
+        "cn": "在二楼，小伙子。这儿的服务可“了不起”了。我八点就到了，要到中午才叫到我。"
+      },
+      {
+        "speaker": "Dimas",
+        "id": "Bapak lagi nyindir, ya? Katanya di sini cuma orang tertentu yang bisa cepat.",
+        "cn": "您这是在说反话吧？听说在这儿只有某些人才能快。"
+      },
+      {
+        "speaker": "Pak Hendra",
+        "id": "Hehe, saya nggak nyindir siapa-siapa, Mas. Cuma kemarin ada yang lewat calo, terus langsung masuk. Petugasnya diam aja.",
+        "cn": "嘿嘿，我谁也没讽刺。就是昨天有人找了黄牛，直接就进去了，工作人员也不吭声。（nggak = tidak，aja = saja）"
+      },
+      {
+        "speaker": "Mbak Sari",
+        "id": "Selamat pagi. Maaf nunggu lama, petugas kami lagi kewalahan. Mas Dimas, ya? Sini, saya cek berkasnya.",
+        "cn": "早上好。抱歉让您久等，我们工作人员忙不过来。是迪马斯先生吧？来，我看看您的材料。（nunggu = menunggu）"
+      },
+      {
+        "speaker": "Dimas",
+        "id": "Iya, Mbak. Seluruh berkas sudah saya bawa: KTP, KK, sama akta kelahiran.",
+        "cn": "是的。所有材料我都带来了：身份证、户口卡，还有出生证明。（sama = dan）"
+      },
+      {
+        "speaker": "Mbak Sari",
+        "id": "Mohon maaf, Mas. Sistem kami error sejak pagi. Kalau data Mas dimasukkan sekarang, errornya bisa ngerembet ke data pemohon lain. Jadi wawancaranya harus pindah hari.",
+        "cn": "非常抱歉，先生。我们的系统从早上就出错了。要是现在录入您的资料，错误可能会牵连到其他申请人的资料。所以面谈得改到别的日子。"
+      },
+      {
+        "speaker": "Dimas",
+        "id": "Waduh. Saya sudah izin dari kantor, tapi cuma untuk hari ini, Mbak. Jarak tempuh dari rumah saya ke sini hampir dua jam. Bisa tolong cek, ada jadwal lain minggu depan?",
+        "cn": "哎呀。我已经跟公司请了假，可只请了今天。从我家到这儿路上要将近两个小时。能请您帮我查一下，下周还有别的时间吗？"
+      },
+      {
+        "speaker": "Mbak Sari",
+        "id": "Bisa. Yang nentuin jadwal baru itu Mas sendiri lewat aplikasi, tapi kuotanya cuma ada di hari tertentu: Selasa atau Kamis pagi minggu depan.",
+        "cn": "可以。新的时间由您自己在应用上定，不过名额只在特定的几天有：下周二或周四上午。"
+      },
+      {
+        "speaker": "Dimas",
+        "id": "Oke, Kamis pagi aja. Saya bisa ngatur izin lagi sama atasan. Makasih, Mbak.",
+        "cn": "好，那就周四上午吧。我可以再跟上司安排请假。谢谢。（ngatur = mengatur，makasih = terima kasih）"
+      }
+    ],
+    "practice": {
+      "role": "Dimas",
+      "lines": [
+        {
+          "speaker": "Dimas",
+          "id": "Dari tadi saya berkeliling. Loket paspor di mana, ya?",
+          "cn": "我转了半天了。护照窗口在哪儿呀？"
+        },
+        {
+          "speaker": "Pak Hendra",
+          "id": "Pelayanannya menakjubkan, lho. Dua jam baru dipanggil.",
+          "cn": "这儿的服务可“了不起”了，等两个钟头才叫到。"
+        },
+        {
+          "speaker": "Dimas",
+          "id": "Bapak lagi nyindir, ya?",
+          "cn": "您这是在说反话吧？"
+        },
+        {
+          "speaker": "Mbak Sari",
+          "id": "Sistemnya error. Wawancaranya harus pindah hari, Mas.",
+          "cn": "系统出错了。面谈得改天。"
+        },
+        {
+          "speaker": "Dimas",
+          "id": "Saya sudah izin, tapi jarak tempuhnya hampir dua jam.",
+          "cn": "我已经请了假，可路上要将近两个小时。"
+        },
+        {
+          "speaker": "Mbak Sari",
+          "id": "Jadwal barunya Mas sendiri yang nentuin lewat aplikasi.",
+          "cn": "新的时间您自己在应用上定。"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "你就是迪马斯。工作人员说系统出错，今天的面谈要改期。先说明你已经请了假、但只请了今天，再请她帮你查下周哪天还有名额，最后问到时要不要把材料全部再带一遍。",
+      "frame": "Mbak, saya sudah …… , tapi …… . Bisa tolong …… ? Apakah saya perlu …… ?",
+      "reference_answer": "Mbak, saya sudah izin dari kantor, tapi cuma untuk hari ini. Bisa tolong cek jadwal yang masih kosong minggu depan? Apakah saya perlu bawa seluruh berkas lagi nanti?",
+      "reference_cn": "我已经跟公司请了假，可只请了今天。能请您帮我查一下下周还空着的时间吗？到时候我需要把所有材料再带一遍吗？"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Antrean panjang sekali. Pak Hendra bilang keras-keras, “Wah, rajin banget petugasnya, baru buka jam sepuluh.” Sebenarnya dia lagi ___ petugasnya.",
+        "options": [
+          "memuji",
+          "nanyain",
+          "nyindir",
+          "nentuin"
+        ],
+        "answer_index": 2,
+        "answer": "nyindir",
+        "explain": "表面在夸，其实是嫌太晚开门，这是 nyindir。memuji 是真心夸，别被字面骗了。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Petugas: “Kuota wawancara cuma ada di hari ___, jadi Mas nggak bisa pilih sembarang hari.”",
+        "options": [
+          "tentu",
+          "tertentu",
+          "menentukan",
+          "ketentuan"
+        ],
+        "answer_index": 1,
+        "answer": "tertentu",
+        "explain": "跟在名词后表示“特定的”用 tertentu。tentu 是“当然”，menentukan 是动词，ketentuan 是“规定”。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Rumah saya jauh, ___ dari sini hampir dua jam.（路程）",
+        "answer": "jarak tempuh",
+        "explain": "说路上要花多久用 jarak tempuh。只说 jarak 也能懂，但不强调路上的时间。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排序：新的时间由你自己在应用上决定。",
+        "tokens": [
+          "Jadwal barunya",
+          "kamu sendiri",
+          "yang nentuin",
+          "lewat",
+          "aplikasi."
+        ],
+        "answer": "Jadwal barunya kamu sendiri yang nentuin lewat aplikasi.",
+        "answer_cn": "新的时间由你自己在应用上决定。",
+        "explain": "先说话题 jadwal barunya，再用 … yang nentuin 强调“是谁定”。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "nentuin",
+      "nyindir",
+      "menakjubkan"
+    ],
+    "patterns": [
+      {
+        "pattern": "Saya sudah …, tapi …",
+        "cn": "我已经……了，可是……",
+        "function": "explain-situation",
+        "example": "Saya sudah izin dari kantor, tapi cuma untuk hari ini, Mbak.",
+        "example_cn": "我已经跟公司请了假，可只请了今天。"
+      },
+      {
+        "pattern": "Yang nentuin … itu …",
+        "cn": "决定……的是……",
+        "example": "Yang nentuin jadwal baru itu Mas sendiri lewat aplikasi",
+        "example_cn": "新的时间由您自己在应用上定"
+      }
+    ]
+  }
+}
