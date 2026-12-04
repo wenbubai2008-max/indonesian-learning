@@ -4314,22 +4314,24 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-08-31 08:00",
-    "last_seen": "2026-10-18 18:00",
+    "last_seen": "2026-12-04 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-08-31",
-      "2026-10-18"
+      "2026-10-18",
+      "2026-12-04"
     ],
     "example": "Gara-gara sok tahu jalan, kami malah nyasar ke kampung sebelah.",
     "example_cn": "都怪我们自以为认得路，结果反而迷路走到了隔壁村。",
     "lesson_occurrences": [
       "2026-08-31 08:00",
-      "2026-10-18 18:00"
+      "2026-10-18 18:00",
+      "2026-12-04 08:00"
     ],
     "root_cn": "偏离（方向、目标）"
   },
@@ -13277,19 +13279,21 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-21 08:00",
-    "last_seen": "2026-10-18 08:00",
+    "last_seen": "2026-12-04 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-09-21",
-      "2026-10-18"
+      "2026-10-18",
+      "2026-12-04"
     ],
     "lesson_occurrences": [
       "2026-09-21 08:00",
-      "2026-10-18 08:00"
+      "2026-10-18 08:00",
+      "2026-12-04 08:00"
     ]
   },
   {
@@ -13682,23 +13686,25 @@ window.DAILY_VOCAB_DB = [
     "en": "surprised; shocked",
     "root": "kejut",
     "root_cn": "惊；使吃惊",
-    "example": "Saya terkejut ketika melihat hasil pemeriksaan itu.",
-    "example_cn": "看到检查结果时，我很惊讶。",
+    "example": "Saya terkejut melihat tagihan listrik bulan ini naik hampir dua kali lipat.",
+    "example_cn": "看到这个月的电费几乎翻了一倍，我吃了一惊。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-23 08:00",
-    "last_seen": "2026-09-23 08:00",
+    "last_seen": "2026-12-04 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-23"
+      "2026-09-23",
+      "2026-12-04"
     ],
     "lesson_occurrences": [
-      "2026-09-23 08:00"
+      "2026-09-23 08:00",
+      "2026-12-04 08:00"
     ]
   },
   {
@@ -13919,23 +13925,25 @@ window.DAILY_VOCAB_DB = [
     "en": "lift; raise; appoint",
     "root": "angkat",
     "root_cn": "举起；抬起",
-    "example": "Tolong bantu mengangkat kotak ini ke atas meja.",
-    "example_cn": "请帮忙把这个箱子抬到桌子上。",
+    "example": "Maaf, tadi saya tidak mengangkat telepon karena sedang menyetir.",
+    "example_cn": "抱歉，刚才我在开车，所以没接电话。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-24 08:00",
-    "last_seen": "2026-09-24 08:00",
+    "last_seen": "2026-12-04 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-24"
+      "2026-09-24",
+      "2026-12-04"
     ],
     "lesson_occurrences": [
-      "2026-09-24 08:00"
+      "2026-09-24 08:00",
+      "2026-12-04 08:00"
     ]
   },
   {
@@ -18610,9 +18618,9 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-10-04 08:00",
-    "last_seen": "2026-11-29 18:00",
+    "last_seen": "2026-12-04 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -18620,12 +18628,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-10-04",
       "2026-10-19",
-      "2026-11-29"
+      "2026-11-29",
+      "2026-12-04"
     ],
     "lesson_occurrences": [
       "2026-10-04 08:00",
       "2026-10-19 08:00",
-      "2026-11-29 18:00"
+      "2026-11-29 18:00",
+      "2026-12-04 08:00"
     ]
   },
   {
@@ -20865,23 +20875,27 @@ window.DAILY_VOCAB_DB = [
     "en": "advice; recommendation (esp. from a doctor)",
     "root": "anjur",
     "root_cn": "劝；建议",
-    "example": "Ibu mengikuti anjuran dokter dan minum obat tepat waktu.",
-    "example_cn": "妈妈听从医嘱，按时吃药。",
+    "example": "Sesuai anjuran dokter, obat ini diminum tiga kali sehari sesudah makan.",
+    "example_cn": "按照医嘱，这药一天吃三次，饭后服用。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-10 18:00",
-    "last_seen": "2026-10-10 18:00",
+    "last_seen": "2026-12-04 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-10"
+      "2026-10-10",
+      "2026-12-04"
     ],
     "lesson_occurrences": [
-      "2026-10-10 18:00"
+      "2026-10-10 18:00",
+      "2026-12-04 08:00"
     ]
   },
   {
@@ -21410,20 +21424,22 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-12 08:00",
-    "last_seen": "2026-10-18 18:00",
+    "last_seen": "2026-12-04 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-10-12",
-      "2026-10-18"
+      "2026-10-18",
+      "2026-12-04"
     ],
     "lesson_occurrences": [
       "2026-10-12 08:00",
-      "2026-10-18 18:00"
+      "2026-10-18 18:00",
+      "2026-12-04 08:00"
     ]
   },
   {
@@ -21486,27 +21502,29 @@ window.DAILY_VOCAB_DB = [
     "en": "to suggest; recommend",
     "root": "saran",
     "root_cn": "建议",
-    "example": "Teman saya menyarankan saya mencoba lowongan itu karena cocok dengan keahlian saya.",
-    "example_cn": "我朋友建议我试试那个职位空缺，因为它和我的专长很对口。",
+    "example": "Dokter menyarankan saya banyak minum air dan istirahat dua hari.",
+    "example_cn": "医生建议我多喝水，休息两天。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-12 08:00",
-    "last_seen": "2026-10-18 18:00",
+    "last_seen": "2026-12-04 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-10-12",
-      "2026-10-18"
+      "2026-10-18",
+      "2026-12-04"
     ],
     "lesson_occurrences": [
       "2026-10-12 08:00",
-      "2026-10-18 18:00"
+      "2026-10-18 18:00",
+      "2026-12-04 08:00"
     ]
   },
   {
@@ -21634,20 +21652,22 @@ window.DAILY_VOCAB_DB = [
       "18:00",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-12 18:00",
-    "last_seen": "2026-11-27 08:00",
+    "last_seen": "2026-12-04 08:00",
     "sessions": [
       "18:00",
       "08:00"
     ],
     "dates": [
       "2026-10-12",
-      "2026-11-27"
+      "2026-11-27",
+      "2026-12-04"
     ],
     "lesson_occurrences": [
       "2026-10-12 18:00",
-      "2026-11-27 08:00"
+      "2026-11-27 08:00",
+      "2026-12-04 08:00"
     ]
   },
   {
@@ -23189,23 +23209,25 @@ window.DAILY_VOCAB_DB = [
     "en": "to garden; to grow plants",
     "root": "kebun",
     "root_cn": "园子；菜园；果园",
-    "example": "Sejak pensiun, Kakek hobi berkebun. Sekarang halaman belakangnya penuh dengan sayur.",
-    "example_cn": "爷爷退休以后爱上了种菜种花。现在他的后院种满了蔬菜。",
+    "example": "Berkebun punya banyak manfaat: badan bergerak, pikiran juga jadi tenang.",
+    "example_cn": "种菜种花好处很多：身体动起来了，心也静下来了。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-17 08:00",
-    "last_seen": "2026-10-17 08:00",
+    "last_seen": "2026-12-04 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-17"
+      "2026-10-17",
+      "2026-12-04"
     ],
     "lesson_occurrences": [
-      "2026-10-17 08:00"
+      "2026-10-17 08:00",
+      "2026-12-04 08:00"
     ]
   },
   {
@@ -27876,16 +27898,16 @@ window.DAILY_VOCAB_DB = [
     "en": "most likely; in all likelihood",
     "root": "mungkin",
     "root_cn": "可能",
-    "example": "Kemungkinan besar, ia belum membalas pesanku karena sedang tidur. Aku tidak mau diam-diam masuk ke kamarnya.",
-    "example_cn": "他很可能因为正在睡觉，还没回我消息。我不想偷偷进他的房间。",
+    "example": "Kemungkinan besar sore ini hujan, awannya sudah gelap banget.",
+    "example_cn": "今天下午多半要下雨，云已经很黑了。",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-10-30 18:00",
-    "last_seen": "2026-11-03 18:00",
+    "last_seen": "2026-12-04 08:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -27893,12 +27915,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-10-30",
       "2026-11-01",
-      "2026-11-03"
+      "2026-11-03",
+      "2026-12-04"
     ],
     "lesson_occurrences": [
       "2026-10-30 18:00",
       "2026-11-01 08:00",
-      "2026-11-03 18:00"
+      "2026-11-03 18:00",
+      "2026-12-04 08:00"
     ]
   },
   {
