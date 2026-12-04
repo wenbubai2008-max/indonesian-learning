@@ -15,6 +15,8 @@ const FALLBACKS = [
 const MAX_BYTES = 12 * 1024 * 1024;
 const MAX_DOC_BYTES = 8 * 1024 * 1024;
 const HASH_FIELD = '_syncHash';
+const LESSON_BATCH_SIZE = 10;
+const LESSON_AUDIT_SIZE = 2;
 
 function allowedPath(path) {
   return typeof path === 'string' && path.length <= 180 && !path.includes('..') &&
@@ -134,15 +136,19 @@ async function putDoc(collection, id, data) {
   await db.collection(collection).doc(id).set({ data });
 }
 
-async function allDocs(collection) {
+async function allDocs(collection, fields) {
   const result = [];
-  let offset = 0;
+  let lastId;
   for (;;) {
-    const page = await db.collection(collection).skip(offset).limit(100).get();
+    let query = db.collection(collection);
+    if (lastId) query = query.where({ _id: db.command.gt(lastId) });
+    query = query.orderBy('_id', 'asc').limit(100);
+    if (fields) query = query.field(fields);
+    const page = await query.get();
     const rows = page.data || [];
     result.push(...rows);
     if (rows.length < 100) return result;
-    offset += rows.length;
+    lastId = rows[rows.length - 1]._id;
   }
 }
 
@@ -165,11 +171,11 @@ function jsonOrThrow(text, label) {
   catch (_) { throw new Error(label + ' JSON parse failed'); }
 }
 
-async function syncLesson(path, counts, failures) {
+async function syncLesson(id, counts, failures) {
+  const path = 'data/daily/' + id + '.json';
   const source = await fetchAllowed(path, failures);
   const data = jsonOrThrow(source, path);
-  const id = data.date + '-' + data.session;
-  if (!/^\d{4}-\d{2}-\d{2}-(am|pm)$/.test(id)) throw new Error('invalid lesson identity');
+  if (!data || data.date + '-' + data.session !== id) throw new Error('invalid lesson identity');
   const digest = hash(data);
   const previous = await getDoc('lessons', id);
   if (previous && previous[HASH_FIELD] === digest) return;
@@ -227,8 +233,45 @@ async function syncStats(failures) {
   return result;
 }
 
-function isPublished(index, date, session) {
-  return Array.isArray(index.dates) && index.dates.some(row => row && row.date === date && row[session] === true);
+async function syncLessons(index, previousState, counts, failures) {
+  const published = [];
+  for (const row of index.dates) {
+    if (!row || !/^\d{4}-\d{2}-\d{2}$/.test(row.date)) continue;
+    for (const session of ['am', 'pm']) {
+      if (row[session] === true) published.push(row.date + '-' + session);
+    }
+  }
+  published.sort();
+  const ready = new Set((await allDocs('lessons', { _id: true })).map(row => row._id));
+  const missing = published.filter(id => !ready.has(id));
+  const priority = missing.slice(-LESSON_BATCH_SIZE).reverse();
+
+  // Check older documents for upstream edits without restarting on each new lesson.
+  const historical = published.filter(id => ready.has(id));
+  const auditSize = Math.min(LESSON_AUDIT_SIZE, LESSON_BATCH_SIZE - priority.length);
+  const nextAudit = historical.findIndex(id => id > (previousState.lessonAuditAfter || ''));
+  const start = Math.max(0, nextAudit);
+  const audit = historical.slice(start, start + auditSize);
+  const errors = await boundedMap(priority.concat(audit), 4, async id => {
+    await syncLesson(id, counts, failures);
+    ready.add(id);
+  });
+  errors.forEach(row => failures.push('data/daily/' + row.item + '.json: ' + row.error));
+
+  // A published slot is only advertised once its document can be read from the database.
+  const dates = index.dates.map(row => {
+    if (!row) return row;
+    const available = { ...row };
+    for (const session of ['am', 'pm']) {
+      if (row[session] === true && !ready.has(row.date + '-' + session)) available[session] = false;
+    }
+    return available;
+  });
+  await putDoc('meta', 'index', { ...index, dates, syncedAt: new Date().toISOString() });
+  return {
+    lessonAuditAfter: audit.length ? audit[audit.length - 1] : previousState.lessonAuditAfter || '',
+    lessonsPending: missing.filter(id => !ready.has(id)).length
+  };
 }
 
 exports.main = async event => {
@@ -239,53 +282,12 @@ exports.main = async event => {
   const indexText = await fetchAllowed('data/daily/index.json', failures);
   const index = jsonOrThrow(indexText, 'daily index');
   if (!index || !Array.isArray(index.dates)) throw new Error('invalid daily index');
-  await putDoc('meta', 'index', { ...index, syncedAt: new Date().toISOString() });
-
-  const lessonPaths = [];
-  index.dates.forEach(row => {
-    if (!row || !/^\d{4}-\d{2}-\d{2}$/.test(row.date)) return;
-    ['am', 'pm'].forEach(session => {
-      if (row[session] === true) lessonPaths.push('data/daily/' + row.date + '-' + session + '.json');
-    });
+  const lessonState = await syncLessons(index, previousState, counts, failures);
+  const { lessonsPending } = lessonState;
+  let contentChanged = !!previousState.contentChanged || counts.lessonsUpdated > 0;
+  await putDoc('meta', 'sourceState', {
+    ...documentFields(previousState), ...lessonState, contentChanged, updatedAt: new Date().toISOString()
   });
-  const indexHash = hash(index);
-  const scanLessons = previousState.indexHash !== indexHash;
-  const pendingLessonRun = previousState.pendingIndexHash === indexHash;
-  let lessonCursor = pendingLessonRun ? Math.min(previousState.lessonCursor || 0, lessonPaths.length) :
-    (scanLessons ? 0 : lessonPaths.length);
-  let contentChanged = (pendingLessonRun || previousState.indexHash === indexHash) ? !!previousState.contentChanged : false;
-  let lessonScanComplete = lessonCursor >= lessonPaths.length;
-  if (!lessonScanComplete) {
-    const end = Math.min(lessonCursor + 10, lessonPaths.length);
-    const lessonBatch = lessonPaths.slice(lessonCursor, end);
-    const lessonErrors = await boundedMap(lessonBatch, 4, path => syncLesson(path, counts, failures));
-    lessonErrors.forEach(row => failures.push(row.item + ': ' + row.error));
-    contentChanged = contentChanged || counts.lessonsUpdated > 0 || lessonErrors.length > 0;
-    if (!lessonErrors.length) lessonCursor = end;
-    lessonScanComplete = lessonCursor >= lessonPaths.length;
-    await putDoc('meta', 'sourceState', {
-      ...documentFields(previousState),
-      indexHash: lessonScanComplete ? indexHash : previousState.indexHash || '',
-      pendingIndexHash: lessonScanComplete ? '' : indexHash,
-      lessonCursor: lessonScanComplete ? 0 : lessonCursor,
-      contentChanged,
-      lessonScanComplete,
-      updatedAt: new Date().toISOString()
-    });
-    if (!lessonScanComplete) {
-      const log = { startedAt, finishedAt: new Date().toISOString(), lessonsAdded: counts.lessonsAdded,
-        lessonsUpdated: counts.lessonsUpdated, readingAdded: 0, readingUpdated: 0, phraseCount: 0,
-        phase: 'lessons', progress: lessonCursor + '/' + lessonPaths.length,
-        failedAddresses: failures.slice(0, 100) };
-      await putDoc('meta', 'syncLogLatest', log);
-      const oldLog = await getDoc('meta', 'syncLog');
-      const rows = Array.isArray(oldLog && oldLog.rows) ? oldLog.rows : [];
-      rows.unshift(log);
-      await putDoc('meta', 'syncLog', { rows: rows.slice(0, 20), syncedAt: new Date().toISOString() });
-      return { ...counts, phase: 'lessons', progress: lessonCursor + '/' + lessonPaths.length,
-        failureCount: failures.length, failedAddresses: failures.slice(0, 100) };
-    }
-  }
 
   let latest = [];
   let history = [];
@@ -339,28 +341,27 @@ exports.main = async event => {
       if (!archiveErrors.length && !itemErrors.length) archiveCursor += archiveBatch.length;
       archiveScanComplete = archiveCursor >= archivePaths.length;
       await putDoc('meta', 'sourceState', {
-        ...documentFields(await getDoc('meta', 'sourceState') || previousState),
-        indexHash,
+        ...documentFields(previousState),
+        ...lessonState,
         pendingHistoryHash: archiveScanComplete ? '' : historyHash,
         archiveCursor: archiveScanComplete ? 0 : archiveCursor,
         historyHash: archiveScanComplete ? historyHash : previousState.historyHash || '',
         latestHash: latestSyncComplete ? latestHash : previousState.latestHash || '',
         contentChanged,
-        lessonScanComplete: true,
         phrasesReady: !!previousState.phrasesReady,
         updatedAt: new Date().toISOString()
       });
       if (!archiveScanComplete) {
         const log = { startedAt, finishedAt: new Date().toISOString(), lessonsAdded: counts.lessonsAdded,
           lessonsUpdated: counts.lessonsUpdated, readingAdded: counts.readingAdded, readingUpdated: counts.readingUpdated,
-          phraseCount: 0, phase: 'reading', progress: archiveCursor + '/' + archivePaths.length,
+          phraseCount: 0, lessonsPending, phase: 'reading', progress: archiveCursor + '/' + archivePaths.length,
           failedAddresses: failures.slice(0, 100) };
         await putDoc('meta', 'syncLogLatest', log);
         const oldLog = await getDoc('meta', 'syncLog');
         const rows = Array.isArray(oldLog && oldLog.rows) ? oldLog.rows : [];
         rows.unshift(log);
         await putDoc('meta', 'syncLog', { rows: rows.slice(0, 20), syncedAt: new Date().toISOString() });
-        return { ...counts, phase: 'reading', progress: archiveCursor + '/' + archivePaths.length,
+        return { ...counts, lessonsPending, phase: 'reading', progress: archiveCursor + '/' + archivePaths.length,
           failureCount: failures.length, failedAddresses: failures.slice(0, 100) };
       }
     } else {
@@ -389,26 +390,23 @@ exports.main = async event => {
   try { await syncStats(failures); }
   catch (error) { failures.push('data/weakness-sync.json: ' + error.message); }
   await putDoc('meta', 'sourceState', {
-    indexHash: lessonScanComplete ? indexHash : previousState.indexHash || '',
+    ...lessonState,
     latestHash: latestSyncComplete ? latestHash : previousState.latestHash || '',
     historyHash: archiveScanComplete ? historyHash : previousState.historyHash || '',
-    pendingIndexHash: '',
-    lessonCursor: 0,
     pendingHistoryHash: '',
     archiveCursor: 0,
     contentChanged: false,
-    lessonScanComplete,
     phrasesReady: true,
     updatedAt: new Date().toISOString()
   });
 
   const log = { startedAt, finishedAt: new Date().toISOString(), lessonsAdded: counts.lessonsAdded,
     lessonsUpdated: counts.lessonsUpdated, readingAdded: counts.readingAdded, readingUpdated: counts.readingUpdated,
-    phraseCount: counts.phraseCount, failedAddresses: failures.slice(0, 100) };
+    phraseCount: counts.phraseCount, lessonsPending, failedAddresses: failures.slice(0, 100) };
   await putDoc('meta', 'syncLogLatest', log);
   const oldLog = await getDoc('meta', 'syncLog');
   const rows = Array.isArray(oldLog && oldLog.rows) ? oldLog.rows : [];
   rows.unshift(log);
   await putDoc('meta', 'syncLog', { rows: rows.slice(0, 20), syncedAt: new Date().toISOString() });
-  return { ...counts, failureCount: failures.length, failedAddresses: failures.slice(0, 100) };
+  return { ...counts, lessonsPending, failureCount: failures.length, failedAddresses: failures.slice(0, 100) };
 };
