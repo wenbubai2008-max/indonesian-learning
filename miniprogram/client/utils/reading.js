@@ -40,6 +40,14 @@ function summary(item, path) {
     level: item.level || '', minutes: item.minutes || 0, path };
 }
 
+async function latestSummary() {
+  const index = await remote.document('meta', 'readingIndex');
+  if (!index || !Array.isArray(index.today)) throw new Error('泛读索引格式不正确');
+  const items = index.today.filter(item => item && item.id && item.date).map(item => summary(item, TODAY_PATH));
+  save(state => { state.latest = items; });
+  return items;
+}
+
 async function latest() {
   const items = await literal(TODAY_PATH, 'EXTENSIVE_READING_DB');
   if (!Array.isArray(items) || items.some(item => !item || !item.id || !item.date || !item.text)) {
@@ -90,4 +98,4 @@ function toDetail(item) {
   };
 }
 
-module.exports = { cache, latest, history, getItem, toDetail, validFile };
+module.exports = { cache, latest, latestSummary, history, getItem, toDetail, validFile };
