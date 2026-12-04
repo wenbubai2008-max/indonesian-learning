@@ -30,7 +30,7 @@ function calendar(month, today, index) {
 
 Page({
   data: { labels, month: '', label: '', days: [], selected: '', selectedAm: false, selectedPm: false,
-    backMonth: false, nextMonth: false, totalDays: 0, stats: null, readingCount: 0, version: '1.2.0',
+    backMonth: false, nextMonth: false, totalDays: 0, stats: null, readingCount: 0, version: '1.2.1',
     course: null, courseBusy: false },
 
   onLoad() {

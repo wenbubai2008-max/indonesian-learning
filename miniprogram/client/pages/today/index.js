@@ -35,29 +35,54 @@ Page({
     try { await this.refresh(); } finally { wx.stopPullDownRefresh(); }
   },
 
-  async refresh() {
+  refresh() {
     const date = this.date;
-    const token = {};
-    this.refreshToken = token;
+    if (this.refreshDate === date && this.refreshTask) return this.refreshTask;
+    this.refreshDate = date;
+    this.setData({ busy: true, offline: false });
+    reading.latestSummary().then(items => {
+      if (this.date === date) this.setData({ latest: items[0] || reading.cache().latest[0] || null });
+    }).catch(() => {});
+    this.refreshTask = this.refreshCourses(date).finally(() => {
+      if (this.refreshDate === date) this.refreshTask = null;
+    });
+    return this.refreshTask;
+  },
+
+  async refreshCourses(date) {
     let offline = false;
-    const readingTask = reading.latest().catch(() => { offline = true; });
-    try { this.index = (await fetchIndex()).data; } catch (_) { offline = true; }
-    if (this.refreshToken !== token) return;
-    await Promise.all([...sessions.map(async session => {
-      if (!isPublished(this.index, date, session)) return;
+    try {
       try {
-        const lesson = await courses.load(date, session, true);
-        if (this.refreshToken === token) this.lessons[session] = lesson;
-      } catch (_) { offline = true; }
-    }), readingTask]);
-    if (this.refreshToken !== token) return;
-    this.render();
-    this.setData({ busy: false, offline });
+        const index = (await fetchIndex()).data;
+        if (this.date !== date) return;
+        this.index = index;
+      } catch (_) {
+        offline = true;
+      }
+      if (this.date !== date) return;
+      await Promise.all(sessions.map(async session => {
+        if (!isPublished(this.index, date, session)) return;
+        try {
+          const lesson = await courses.load(date, session, true);
+          if (this.date !== date) return;
+          this.lessons[session] = lesson;
+          this.render();
+        } catch (_) {
+          offline = true;
+        }
+      }));
+      if (this.date === date) this.render();
+    } catch (error) {
+      offline = true;
+      console.warn('Today course refresh failed', error);
+    } finally {
+      if (this.date === date) this.setData({ busy: false, offline });
+    }
   },
 
   render() {
     const date = this.date;
-    const row = this.index && this.index.dates.find(item => item.date === date);
+    const row = this.index && this.index.dates.find(item => item && item.date === date);
     const morning = this.lessons.am;
     const publishedSessions = sessions.filter(session => isPublished(this.index, date, session));
     const candidates = publishedSessions.flatMap(session => this.lessons[session] ?
@@ -72,7 +97,7 @@ Page({
       lessonViews: this.index ? sessions.map(session =>
         courses.courseView(date, session, publishedSessions.includes(session) ? this.lessons[session] : null,
           morning, publishedSessions.includes(session))) : [],
-      latest: reading.cache().latest[0] || null
+      latest: this.data.latest || reading.cache().latest[0] || null
     });
   },
 

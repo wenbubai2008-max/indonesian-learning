@@ -1,10 +1,21 @@
+const DOCUMENT_TIMEOUT_MS = 8000;
+
 function collection(name) {
   return wx.cloud.database().collection(name);
 }
 
 async function document(name, id) {
-  const result = await collection(name).doc(id).get();
-  return result && result.data || null;
+  let timer;
+  try {
+    const request = collection(name).doc(id).get();
+    const deadline = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error('云端读取超时')), DOCUMENT_TIMEOUT_MS);
+    });
+    const result = await Promise.race([request, deadline]);
+    return result && result.data || null;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function clean(row) {
