@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-04T02:52:10.657Z",
+  "updated_at": "2026-12-04T13:57:56.825Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -857,8 +857,9 @@
     "negeri": {
       "word": "negeri",
       "status": "active",
-      "updated_at": "2026-10-14T07:00:42.382Z",
+      "updated_at": "2026-12-04T13:57:46.305Z",
       "display": "negeri",
+      "cn": "国家",
       "reasons": [
         "memory_dont"
       ],
@@ -7435,17 +7436,22 @@
     "tertentu": {
       "word": "tertentu",
       "status": "active",
-      "updated_at": "2026-11-15T03:31:06.515Z",
+      "updated_at": "2026-12-04T13:54:10.522Z",
       "display": "tertentu",
-      "cn": "特定的；某些特定的",
+      "cn": "特定的；某些",
       "root": "tentu",
       "root_cn": "确定；一定",
-      "last_review": "2026-11-15T03:31:06.456Z",
+      "last_wrong": "2026-12-04T13:54:10.406Z",
+      "last_review": "2026-12-04T13:54:10.406Z",
+      "source": "课程回想",
+      "source_date": "2026-12-04",
+      "session": "18:00",
       "reasons": [
-        "memory_dont"
+        "memory_dont",
+        "lesson_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 9
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "ulama": {
       "word": "ulama",
@@ -32111,18 +32117,22 @@
     "nyindir": {
       "word": "nyindir",
       "status": "active",
-      "updated_at": "2026-11-29T03:41:56.902Z",
+      "updated_at": "2026-12-04T13:55:14.202Z",
       "display": "nyindir",
-      "cn": "暗讽；含沙射影地说",
+      "cn": "暗讽；话里有话地挖苦",
       "root": "sindir",
       "root_cn": "讽刺；暗指",
-      "last_wrong": "2026-10-15T08:22:17.247Z",
-      "last_review": "2026-11-29T03:41:56.837Z",
+      "last_wrong": "2026-12-04T13:55:14.092Z",
+      "last_review": "2026-12-04T13:55:14.092Z",
+      "source": "课程回想",
+      "source_date": "2026-12-04",
+      "session": "18:00",
       "reasons": [
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "lesson_wrong"
       ],
-      "wrong_count": 1,
-      "right_streak": 4
+      "wrong_count": 2,
+      "right_streak": 0
     },
     "ngerembet": {
       "word": "ngerembet",
