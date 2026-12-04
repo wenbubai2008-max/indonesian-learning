@@ -1,0 +1,290 @@
+{
+  "date": "2026-12-04",
+  "session": "am",
+  "time": "08:00",
+  "day": 105,
+  "title": "08:00 早课｜Telepon Ketiga · 第三通电话",
+  "phase": {
+    "theme_id": "government",
+    "day_role": "variation"
+  },
+  "story": {
+    "series": "Urusan Raka di Kelurahan · 拉卡的区公所办事记",
+    "episode": 5,
+    "previously_cn": "上集：拉卡去取居住证明，发现名字少了一个字母；武兰阿姨马上改好，可章得等区长开完会才能盖，会要开到十一点，而拉卡十点就得到公司。",
+    "next_cn": "下集：信封里多了一封区长写给拉卡的信——是好事，还是又要补什么材料？"
+  },
+  "vocab": [
+    {
+      "word": "kemungkinan besar",
+      "display": "kemungkinan besar",
+      "audio_text": "kemungkinan besar",
+      "cn": "很可能；多半；八成",
+      "en": "most likely",
+      "root": "mungkin",
+      "root_cn": "可能",
+      "formation": "ke-…-an + mungkin → kemungkinan（可能性），加 besar 就是“可能性大”。常放句首：Kemungkinan besar dia telat；反过来说 kemungkinan kecil（不太可能）。",
+      "example": "Kemungkinan besar sore ini hujan, awannya sudah gelap banget.",
+      "example_cn": "今天下午多半要下雨，云已经很黑了。",
+      "synonym_note": "和 mungkin 比：mungkin 只是“也许”，kemungkinan besar 是“八成、多半”，把握更大。口语说法：kayaknya（Kayaknya dia telat lagi）。",
+      "is_oral_new": false
+    },
+    {
+      "word": "menyarankan",
+      "display": "menyarankan",
+      "audio_text": "menyarankan",
+      "cn": "建议（某人做某事）",
+      "en": "to suggest; to advise",
+      "root": "saran",
+      "root_cn": "建议",
+      "formation": "meN- + saran + -kan（s 脱落 → meny-）。常见：menyarankan agar / supaya …、menyarankan saya untuk …；名词 saran：minta saran、kasih saran。",
+      "example": "Dokter menyarankan saya banyak minum air dan istirahat dua hari.",
+      "example_cn": "医生建议我多喝水，休息两天。",
+      "synonym_note": "和 anjuran：saran 多是朋友、同事给的主意，听不听随你；anjuran 多来自医生、官方等权威一方，更像“劝告、推荐做法”。口语说法：nyaranin（Aku nyaranin kamu istirahat）。",
+      "is_oral_new": false
+    },
+    {
+      "word": "anjuran",
+      "display": "anjuran",
+      "audio_text": "anjuran",
+      "cn": "建议；劝告；（医生的）嘱咐",
+      "en": "recommendation; advice (often official)",
+      "root": "anjur",
+      "root_cn": "劝；建议",
+      "formation": "anjur + -an → anjuran（劝告、建议）；动词 menganjurkan（劝、建议）。常见：anjuran dokter（医嘱）、anjuran pemerintah（政府的倡导）、sesuai anjuran（按照建议）。",
+      "example": "Sesuai anjuran dokter, obat ini diminum tiga kali sehari sesudah makan.",
+      "example_cn": "按照医嘱，这药一天吃三次，饭后服用。",
+      "synonym_note": "anjuran 口气比 saran 正式，多来自医生、官方或专家，常见于说明书、公告：sesuai anjuran；朋友之间给主意说 saran。",
+      "is_oral_new": false
+    },
+    {
+      "word": "berkebun",
+      "display": "berkebun",
+      "audio_text": "berkebun",
+      "cn": "种菜种花；做园艺",
+      "en": "to garden",
+      "root": "kebun",
+      "root_cn": "园子；菜园",
+      "formation": "ber- + kebun（园子）→ berkebun（在园子里干活、种东西）。常见：hobi berkebun、berkebun di halaman / di belakang rumah；种菜的园子叫 kebun sayur。",
+      "example": "Berkebun punya banyak manfaat: badan bergerak, pikiran juga jadi tenang.",
+      "example_cn": "种菜种花好处很多：身体动起来了，心也静下来了。",
+      "synonym_note": "berkebun 说的是这项活动本身，后面一般不接宾语；具体种什么用 menanam（menanam cabai 种辣椒）。",
+      "is_oral_new": false
+    },
+    {
+      "word": "terkejut",
+      "display": "terkejut",
+      "audio_text": "terkejut",
+      "cn": "吃了一惊；感到意外",
+      "en": "surprised; startled",
+      "root": "kejut",
+      "root_cn": "惊；使吃惊",
+      "formation": "ter- + kejut → terkejut（ter- 表示不由自主，突然吃了一惊）。常见：terkejut melihat / mendengar …、terkejut karena …；让人吃惊用 mengejutkan。",
+      "example": "Saya terkejut melihat tagihan listrik bulan ini naik hampir dua kali lipat.",
+      "example_cn": "看到这个月的电费几乎翻了一倍，我吃了一惊。",
+      "synonym_note": "terkejut 偏书面，叙述、新闻里多见。口语说法：kaget（Aku kaget banget!），聊天时几乎都说 kaget。",
+      "everyday": "日常多说 kaget；terkejut 多用在叙述和书面里",
+      "is_oral_new": false
+    },
+    {
+      "word": "mengangkat",
+      "display": "mengangkat",
+      "audio_text": "mengangkat",
+      "cn": "接（电话）；抬起；提拔",
+      "en": "to pick up (a call); to lift; to appoint",
+      "root": "angkat",
+      "root_cn": "举起；抬起",
+      "formation": "meN- + angkat → mengangkat。常见：mengangkat telepon（接电话）、mengangkat kardus（搬起箱子）、diangkat menjadi kepala bidang（被提拔为科长）。",
+      "example": "Maaf, tadi saya tidak mengangkat telepon karena sedang menyetir.",
+      "example_cn": "抱歉，刚才我在开车，所以没接电话。",
+      "synonym_note": "接电话也可以说 menjawab telepon，但最常说 angkat。口语说法：angkat / diangkat（Kok teleponnya nggak diangkat, sih?）。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "kemungkinan besar",
+    "menyarankan",
+    "anjuran",
+    "berkebun",
+    "terkejut",
+    "mengangkat"
+  ],
+  "review_vocab": [
+    "tantangan",
+    "rupanya",
+    "nyasar",
+    "berisi",
+    "melelahkan"
+  ],
+  "sentences": [
+    {
+      "text": "Tantangan terbesar buat pekerja kantoran adalah mengurus surat di hari kerja, karena loket hanya buka sampai siang.",
+      "cn": "对上班族来说，最大的挑战是工作日去办证明，因为窗口只开到中午。"
+    },
+    {
+      "text": "Rupanya loket dua sudah tutup sejak jam sebelas, pantas tidak ada yang antre di depannya.",
+      "cn": "原来二号窗口十一点就关了，难怪前面没人排队。"
+    },
+    {
+      "text": "Bro, tadi drivernya nyasar dua kali, aku jadi telat setengah jam. Capek banget!",
+      "cn": "兄弟，刚才司机走错了两次路，害我迟到半小时。累死了！（driver = pengemudi，capek = lelah，nyasar = tersesat）"
+    },
+    {
+      "text": "Antre dari pagi di bawah matahari yang bersinar terik itu melelahkan, apalagi buat orang tua.",
+      "cn": "一大早就在大太阳底下排队，真累人，对老人家来说更是这样。"
+    },
+    {
+      "text": "Sebelum ke loket, periksa dulu map Anda: harus berisi KTP asli, fotokopi KK, dan pas foto.",
+      "cn": "去窗口之前，先检查一下您的文件夹：里面要有身份证原件、户口本复印件和证件照。"
+    }
+  ],
+  "reading": {
+    "title": "Telepon Ketiga · 第三通电话",
+    "text": "\"Apakah saya perlu menunggu sampai Pak Lurah selesai rapat, Bu?\" tanyanya. Bu Wulan menggeleng. \"Kemungkinan besar rapatnya lebih lama, Mas. Saya menyarankan suratnya diambil Pak RT saja. Itu memang anjuran Pak Lurah untuk warga yang bekerja. Saya nggak tega lihat Mas bolak-balik.\" Raka menelepon Pak RT, tapi teleponnya tidak diangkat. Baru pada telepon ketiga, Pak RT mengangkatnya. \"Maaf, Mas, tadi saya lagi berkebun di belakang rumah. Tangan saya penuh tanah.\" Pak RT setuju mengambilnya jam setengah dua belas. Raka langsung memesan ojek online. Rupanya pengemudinya baru seminggu bekerja, jadi dua kali nyasar di gang. Jalan licin sehabis hujan, jadi ngebut terlalu berbahaya. Raka sampai di kantor jam sepuluh lewat tujuh. Dia terkejut: atasannya tidak marah, malah bertanya, \"Urusan suratnya sudah beres?\" Jam dua belas, Pak RT mengirim foto: nama \"Raka Saputra\", stempelnya jelas. Minggu yang melelahkan, tapi tantangan terakhir sudah lewat. Atau belum? Sore itu Pak RT menulis lagi: \"Mas, amplopnya berisi satu surat lagi. Untuk Mas, dari Pak Lurah.\"",
+    "cn": "“我需要等到区长开完会吗，阿姨？”拉卡问。武兰阿姨摇摇头：“会多半要开得更久，小哥。我建议证明就让邻里组长来取吧。这本来就是区长给上班的居民的建议。我也不忍心看你一趟趟来回跑。”拉卡给邻里组长打电话，可电话没人接。直到第三通，组长才接起来：“不好意思，小哥，刚才我在屋后种菜，满手都是土。”组长答应十一点半去取证明。拉卡马上叫了一辆网约摩托车。原来司机才干了一个星期，在小巷里走错了两次路。雨后路滑，开快了太危险。拉卡十点零七分才到公司。他吃了一惊：上司没生气，反而问他：“证明的事办好了吗？”十二点，组长发来一张照片：名字是“Raka Saputra”，章也盖得清清楚楚。这一周真累人，不过最后一道难关总算过去了。真的过去了吗？傍晚组长又发来消息：“小哥，信封里还有一封信，是区长写给你的。”"
+  },
+  "quiz": [
+    {
+      "question": "Menurut cerita hari ini, kenapa telepon Raka yang pertama dan kedua tidak diangkat Pak RT?",
+      "options": [
+        "Karena Pak RT sedang ikut rapat dengan Pak Lurah.",
+        "Karena Pak RT sedang berkebun di belakang rumah.",
+        "Karena HP Pak RT ketinggalan di kantor lurah.",
+        "Karena Pak RT masih marah soal nama yang salah."
+      ],
+      "answer_index": 1,
+      "answer": "Karena Pak RT sedang berkebun di belakang rumah.",
+      "explain": "组长接起第三通电话时说 tadi saya lagi berkebun di belakang rumah. Tangan penuh tanah：他在屋后种菜，满手是土，所以 B 对。开会的是区长，不是组长（A）；故事里没提手机落在哪儿（C），也没人生气（D）。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "原来司机才干了一个星期，难怪老走错路。",
+      "target": "rupanya",
+      "target_cn": "原来（才发现）",
+      "options": [
+        "Seharusnya drivernya baru kerja seminggu, pantas dia nyasar terus.",
+        "Rupanya drivernya sudah kerja seminggu, pantas dia nyasar terus.",
+        "Rupanya drivernya baru kerja seminggu, pantas dia nyasar terus.",
+        "Rupanya drivernya baru kerja seminggu, supaya dia nyasar terus."
+      ],
+      "answer_index": 2,
+      "answer": "Rupanya drivernya baru kerja seminggu, pantas dia nyasar terus.",
+      "point": "rupanya（原来，事后才发现）/ seharusnya（本应）；baru（才）/ sudah（已经）；pantas（难怪）/ supaya（为了）",
+      "explain": "“原来……才……，难怪……”= Rupanya … baru …, pantas …，所以 C 对。A 的 seharusnya 是“本应该”，不是发现了一个事实；B 的 sudah 是“已经干了一星期”，没有“才”的意思；D 的 supaya 是“为了”，变成“为了让他老走错路”。说“原来”时 ternyata 也很常用，意思一样。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "这一周跑来跑去办证明，真累人。",
+      "target": "melelahkan",
+      "target_cn": "令人疲惫的",
+      "options": [
+        "Urusan surat minggu ini benar-benar melelahkan.",
+        "Urusan surat minggu ini benar-benar kelelahan.",
+        "Urusan surat minggu ini benar-benar dilelahkan.",
+        "Urusan surat minggu ini benar-benar lelah."
+      ],
+      "answer_index": 0,
+      "answer": "Urusan surat minggu ini benar-benar melelahkan.",
+      "point": "melelahkan（让人累的，说事情）/ lelah、kelelahan（人累了）/ dilelahkan（不这么说）",
+      "explain": "主语是“办证明这件事”，事情让人累用 melelahkan，所以 A 对。B 的 kelelahan 和 D 的 lelah 都是说“人累了”（Saya kelelahan / Saya lelah），不能拿来说事情；C 的 dilelahkan 平时不这么说。要说自己累，就换主语：Saya capek banget minggu ini。"
+    }
+  ],
+  "output": {
+    "task": "接本集故事：你是拉卡，打电话给邻里组长，说明情况，请他十一点半替你去取证明，再道个谢。",
+    "frame": "Pak, saya sudah …… , tapi …… . Bu Wulan menyarankan suratnya diambil Bapak, jadi bisa tolong …… ? Terima kasih banyak, Pak, maaf merepotkan.",
+    "reference_answer": "Pak, saya sudah cek suratnya dengan Bu Wulan, tapi kemungkinan besar Pak Lurah baru bisa kasih stempel setelah jam sebelas. Bu Wulan menyarankan suratnya diambil Bapak, jadi bisa tolong ambilkan jam setengah dua belas? Terima kasih banyak, Pak, maaf merepotkan.",
+    "reference_cn": "组长，我已经跟武兰阿姨核对过证明了，可区长多半要过了十一点才能盖章。武兰阿姨建议让您来取证明，所以能请您十一点半帮我取一下吗？太感谢了，组长，给您添麻烦了。"
+  },
+  "review": [
+    "3秒主动提取：看中文说出 挑战、原来（才发现）、迷路 / 走错路、里面装着、累人的；再说出 多半、建议（动词）、建议 / 医嘱（名词）、种菜种花、吃了一惊、接电话。卡住的词回看词卡再说一遍。",
+    "易混词：menyarankan 是动词“建议”，朋友同事之间的主意说 saran；anjuran 是名词，多来自医生、官方（sesuai anjuran dokter）。melelahkan 说事情“让人累”（Urusannya melelahkan），人累了说 lelah / capek / kelelahan。各说一句。",
+    "重点复习词：rupanya 和 ternyata 都是“原来”，rupanya 还常带“看来”的推测味道（Rupanya dia sudah pulang = 看来他已经回去了）。再用 tantangan、nyasar、berisi 各说一句，例如 Tantangan terbesar minggu ini…；Tadi aku nyasar di gang；Map ini berisi fotokopi KK。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "cn": "挑战",
+        "id": "tantangan"
+      },
+      {
+        "cn": "原来（才发现）；看来",
+        "id": "rupanya"
+      },
+      {
+        "cn": "迷路；走错路（口语）",
+        "id": "nyasar"
+      },
+      {
+        "cn": "里面装着；包含",
+        "id": "berisi"
+      },
+      {
+        "cn": "令人疲惫的；累人的",
+        "id": "melelahkan"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "menyarankan",
+            "cn": "建议（动词，名词是 saran）"
+          },
+          {
+            "id": "anjuran",
+            "cn": "建议；医嘱（多来自权威一方）"
+          }
+        ],
+        "note": "朋友、同事给主意用 saran / menyarankan；医生、官方、专家的推荐做法常说 anjuran（sesuai anjuran dokter）。故事里武兰阿姨 menyarankan，背后是区长的 anjuran。"
+      },
+      {
+        "items": [
+          {
+            "id": "melelahkan",
+            "cn": "（事情）让人累"
+          },
+          {
+            "id": "lelah",
+            "cn": "（人）累"
+          }
+        ],
+        "note": "说事情累人用 melelahkan（Minggu ini melelahkan）；说人累了用 lelah、capek 或 kelelahan（Saya lelah），不说 Saya melelahkan。"
+      },
+      {
+        "items": [
+          {
+            "id": "rupanya",
+            "cn": "原来；看来"
+          },
+          {
+            "id": "ternyata",
+            "cn": "原来（结果发现）"
+          }
+        ],
+        "note": "说“事后才发现”两个都能用；rupanya 还能表示根据迹象推测“看来”，ternyata 更强调结果和原先想的不一样。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "kemungkinan besar",
+      "menyarankan",
+      "anjuran"
+    ],
+    "patterns": [
+      {
+        "pattern": "Saya sudah …, tapi …",
+        "cn": "我已经……了，可是……",
+        "function": "explain-situation",
+        "example": "Pak, saya sudah cek suratnya dengan Bu Wulan, tapi kemungkinan besar Pak Lurah baru bisa kasih stempel setelah jam sebelas.",
+        "example_cn": "组长，我已经跟武兰阿姨核对过证明了，可区长多半要过了十一点才能盖章。"
+      },
+      {
+        "pattern": "Baru pada …, …",
+        "cn": "直到……才……",
+        "example": "Baru pada telepon ketiga, Pak RT mengangkatnya.",
+        "example_cn": "直到第三通，组长才接起来。"
+      }
+    ]
+  }
+}
