@@ -72,7 +72,7 @@ async function phraseRows() {
   const index = await document('meta', 'phrasesIndex');
   if (!index || !Array.isArray(index.ids)) throw new Error('句库尚未同步');
   const pages = await Promise.all(index.ids.map(id => document('meta', id)));
-  return pages.flatMap(page => page && Array.isArray(page.items) ? page.items : []);
+  return pages.reduce((rows, page) => page && Array.isArray(page.items) ? rows.concat(page.items) : rows, []);
 }
 
 async function stats() {

@@ -7,9 +7,10 @@ Page({
     try { await this.refresh(); } finally { wx.stopPullDownRefresh(); }
   },
   async refresh() {
-    const results = await Promise.allSettled([reading.latest(), reading.history()]);
+    const results = await Promise.all([reading.latest(), reading.history()].map(task =>
+      task.then(() => true, () => false)));
     this.render();
-    this.setData({ offline: results.some(result => result.status === 'rejected'), busy: false });
+    this.setData({ offline: results.includes(false), busy: false });
   },
   render() {
     const cache = reading.cache();

@@ -33,10 +33,7 @@ Page({
   },
 
   build() {
-    if (!this.building) this.building = this.collectMissing().finally(() => {
-      this.building = null;
-      this.setData({ building: false });
-    });
+    if (!this.building) this.building = this.collectMissing();
     return this.building;
   },
 
@@ -51,6 +48,9 @@ Page({
       this.render();
     } catch (_) {
       this.setData({ message: '未能更新，显示已整理的句子。' });
+    } finally {
+      this.building = null;
+      this.setData({ building: false });
     }
   },
 
