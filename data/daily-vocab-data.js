@@ -8775,16 +8775,16 @@ window.DAILY_VOCAB_DB = [
     "en": "decide; determine; set",
     "root": "tentu",
     "root_cn": "确定；一定",
-    "example": "Kita harus nentuin waktu yang paling pas untuk menghubungi pelanggan.",
-    "example_cn": "我们得确定最合适的时间联系顾客。",
+    "example": "Cuaca yang nentuin kita jadi berangkat atau nggak.",
+    "example_cn": "去不去，要看天气决定。（nggak = tidak）",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 6,
+    "times_seen": 7,
     "first_seen": "2026-09-10 08:00",
-    "last_seen": "2026-10-19 08:00",
+    "last_seen": "2026-12-04 18:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -8793,7 +8793,8 @@ window.DAILY_VOCAB_DB = [
       "2026-09-10",
       "2026-09-19",
       "2026-09-20",
-      "2026-10-19"
+      "2026-10-19",
+      "2026-12-04"
     ],
     "lesson_occurrences": [
       "2026-09-10 08:00",
@@ -8801,7 +8802,8 @@ window.DAILY_VOCAB_DB = [
       "2026-09-19 18:00",
       "2026-09-20 08:00",
       "2026-09-20 18:00",
-      "2026-10-19 08:00"
+      "2026-10-19 08:00",
+      "2026-12-04 18:00"
     ]
   },
   {
@@ -9649,28 +9651,32 @@ window.DAILY_VOCAB_DB = [
     "en": "make an indirect jab; speak sarcastically",
     "root": "sindir",
     "root_cn": "讽刺；暗指",
-    "example": "Kalau ada masalah, bilang langsung aja daripada nyindir di grup.",
-    "example_cn": "如果有问题就直接说，比在群里暗讽更好。",
+    "example": "Postingannya soal budaya kerja itu sebenarnya nyindir bosnya.",
+    "example_cn": "他那条讲职场文化的帖子，其实是在暗讽他老板。",
     "categories": [
       "每日学习",
       "08:00",
-      "19:00"
+      "19:00",
+      "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-12 08:00",
-    "last_seen": "2026-10-17 08:00",
+    "last_seen": "2026-12-04 18:00",
     "sessions": [
       "08:00",
-      "19:00"
+      "19:00",
+      "18:00"
     ],
     "dates": [
       "2026-09-12",
-      "2026-10-17"
+      "2026-10-17",
+      "2026-12-04"
     ],
     "lesson_occurrences": [
       "2026-09-12 08:00",
       "2026-09-12 19:00",
-      "2026-10-17 08:00"
+      "2026-10-17 08:00",
+      "2026-12-04 18:00"
     ]
   },
   {
@@ -10203,25 +10209,29 @@ window.DAILY_VOCAB_DB = [
     "en": "certain; specific",
     "root": "tentu",
     "root_cn": "确定；一定",
-    "example": "Cara ini cocok, tapi cuma untuk kondisi tertentu.",
-    "example_cn": "这个方法合适，但只适用于特定情况。",
+    "example": "Obat batuk yang ini cuma ada di apotek tertentu.",
+    "example_cn": "这种止咳药只有某些药店有。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-13 08:00",
-    "last_seen": "2026-10-19 08:00",
+    "last_seen": "2026-12-04 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
       "2026-09-13",
-      "2026-10-19"
+      "2026-10-19",
+      "2026-12-04"
     ],
     "lesson_occurrences": [
       "2026-09-13 08:00",
-      "2026-10-19 08:00"
+      "2026-10-19 08:00",
+      "2026-12-04 18:00"
     ]
   },
   {
@@ -24405,27 +24415,29 @@ window.DAILY_VOCAB_DB = [
     "en": "travel distance",
     "root": "jarak / tempuh",
     "root_cn": "距离 / 走过（一段路）",
-    "example": "Jarak tempuh dari rumah ke kantor cuma sepuluh kilo, tapi kalau macet bisa satu jam.",
-    "example_cn": "从家到公司路程只有十公里，可要是堵车，能走一个小时。（cuma = hanya，kilo = kilometer）",
+    "example": "Kerjanya cocok sama bidang aku, tapi jarak tempuhnya dua jam sekali jalan.",
+    "example_cn": "工作和我的专业对口，可路程单程就要两个小时。（sama = dengan）",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-20 08:00",
-    "last_seen": "2026-11-20 18:00",
+    "last_seen": "2026-12-04 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-10-20",
-      "2026-11-20"
+      "2026-11-20",
+      "2026-12-04"
     ],
     "lesson_occurrences": [
       "2026-10-20 08:00",
-      "2026-11-20 18:00"
+      "2026-11-20 18:00",
+      "2026-12-04 18:00"
     ]
   },
   {
@@ -32625,23 +32637,27 @@ window.DAILY_VOCAB_DB = [
     "en": "amazing; astonishing",
     "root": "takjub",
     "root_cn": "惊叹",
-    "example": "Untuk mencapai puncak candi, kami harus naik banyak tangga, tapi pemandangannya menakjubkan.",
-    "example_cn": "为了到达寺庙顶端，我们得爬很多台阶，不过风景令人惊叹。",
+    "example": "Pemandangan alami di Raja Ampat benar-benar menakjubkan.",
+    "example_cn": "拉贾安帕的自然风光真是令人惊叹。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-12 08:00",
-    "last_seen": "2026-11-12 08:00",
+    "last_seen": "2026-12-04 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-11-12"
+      "2026-11-12",
+      "2026-12-04"
     ],
     "lesson_occurrences": [
-      "2026-11-12 08:00"
+      "2026-11-12 08:00",
+      "2026-12-04 18:00"
     ]
   },
   {
