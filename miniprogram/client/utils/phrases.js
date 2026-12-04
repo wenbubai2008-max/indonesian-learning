@@ -17,12 +17,14 @@ function collect({ lesson, reading }) {
   if (reading || lesson.session === 'pm') {
     chat(entry.dialogue).forEach(line => candidates.push([line.id, line.cn, label + (reading ? '' : ' · 对话')]));
   }
-  return candidates.flatMap(([id, chinese, source]) => {
+  const rows = [];
+  for (const [id, chinese, source] of candidates) {
     const { cn, note } = splitNote(chinese);
-    return id && cn ? [{
+    if (id && cn) rows.push({
       id: text(id), cn, note, source, order, scene: classify(id, cn), key: stableId('s', id)
-    }] : [];
-  });
+    });
+  }
+  return rows;
 }
 
 function dedupe(rows) {

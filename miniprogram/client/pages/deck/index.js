@@ -54,7 +54,10 @@ Page({
         const index = courses.cachedIndex();
         const lessons = await Promise.all(['am', 'pm'].map(part => isPublished(index, this.today, part) ?
           courses.load(this.today, part).catch(() => null) : null));
-        const candidates = lessons.filter(Boolean).flatMap(lesson => segments(lesson, lessons[0]).flatMap(group => group.cards));
+        const candidates = [];
+        for (const lesson of lessons.filter(Boolean)) {
+          for (const group of segments(lesson, lessons[0])) candidates.push(...group.cards);
+        }
         this.queue = srs.reviewGroup(candidates, this.today);
         this.cursor = 0;
         this.retryIndices = [];

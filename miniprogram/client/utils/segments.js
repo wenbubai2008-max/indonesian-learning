@@ -3,7 +3,8 @@ const join = (...lines) => lines.filter(Boolean).join('\n');
 const wordName = value => typeof value === 'string' ? value : text(value && (value.word || value.display));
 
 function sentenceParts(source) {
-  return text(source).match(/.+?(?:[.!?]+["'”’»)]*(?=\s|$)|$)/gs)?.map(part => part.trim()).filter(Boolean) || [];
+  const parts = text(source).match(/[\s\S]+?(?:[.!?]+["'”’»)]*(?=\s|$)|$)/g) || [];
+  return parts.map(part => part.trim()).filter(Boolean);
 }
 
 function storyParts(original, translation) {
@@ -25,7 +26,9 @@ function storyParts(original, translation) {
   }
 
   const cn = text(translation);
-  const stops = Array.from(cn.matchAll(/[。！？]+[”’」』）]*/g), match => match.index + match[0].length);
+  const stops = [];
+  const punctuation = /[。！？]+[”’」』）]*/g;
+  while (punctuation.exec(cn)) stops.push(punctuation.lastIndex);
   if (stops[stops.length - 1] !== cn.length) stops.push(cn.length);
   const total = blocks.reduce((sum, block) => sum + block.length, 0);
   let start = 0;

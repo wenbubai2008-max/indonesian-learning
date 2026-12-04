@@ -14,8 +14,9 @@ let memory;
 function literal(path, name) {
   if (!validFile(path) && path !== INDEX_PATH) return Promise.reject(new Error('泛读地址无效'));
   if (!inFlight.has(path)) {
-    const promise = remote.read(path).then(source => parseAssignment(source, name))
-      .finally(() => inFlight.delete(path));
+    const promise = remote.read(path).then(source => parseAssignment(source, name));
+    const release = () => inFlight.delete(path);
+    promise.then(release, release);
     inFlight.set(path, promise);
   }
   return inFlight.get(path);
@@ -30,7 +31,8 @@ function save(update) {
   const state = cache();
   update(state);
   const entries = Object.entries(state.items).sort(([, a], [, b]) => b.at - a.at).slice(0, 14);
-  state.items = Object.fromEntries(entries);
+  state.items = Object.create(null);
+  entries.forEach(([id, entry]) => { state.items[id] = entry; });
   while (entries.length && size(state) > 1024 * 1024) delete state.items[entries.pop()[0]];
   write(KEY, state, 1024 * 1024);
 }

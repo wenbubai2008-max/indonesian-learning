@@ -27,7 +27,10 @@ Page({
     sessions.forEach(session => {
       if (!this.lessons[session]) this.lessons[session] = courses.cachedLesson(date, session);
     });
-    this.render();
+    this.setData({ titleDate: Number(date.slice(5, 7)) + '月' + Number(date.slice(8, 10)) + '日 周' +
+      dayNames[new Date(date + 'T00:00:00Z').getUTCDay()] });
+    try { this.render(); }
+    catch (error) { console.warn('Today cached course render failed', error); }
     this.refresh();
   },
 
@@ -43,9 +46,7 @@ Page({
     reading.latestSummary().then(items => {
       if (this.date === date) this.setData({ latest: items[0] || reading.cache().latest[0] || null });
     }).catch(() => {});
-    this.refreshTask = this.refreshCourses(date).finally(() => {
-      if (this.refreshDate === date) this.refreshTask = null;
-    });
+    this.refreshTask = this.refreshCourses(date);
     return this.refreshTask;
   },
 
@@ -76,6 +77,7 @@ Page({
       offline = true;
       console.warn('Today course refresh failed', error);
     } finally {
+      if (this.refreshDate === date) this.refreshTask = null;
       if (this.date === date) this.setData({ busy: false, offline });
     }
   },
@@ -85,12 +87,13 @@ Page({
     const row = this.index && this.index.dates.find(item => item && item.date === date);
     const morning = this.lessons.am;
     const publishedSessions = sessions.filter(session => isPublished(this.index, date, session));
-    const candidates = publishedSessions.flatMap(session => this.lessons[session] ?
-      segments(this.lessons[session], morning).flatMap(group => group.cards) : []);
+    const candidates = [];
+    for (const session of publishedSessions) {
+      if (!this.lessons[session]) continue;
+      for (const group of segments(this.lessons[session], morning)) candidates.push(...group.cards);
+    }
     const group = reviewGroup(candidates, date);
     this.setData({
-      titleDate: Number(date.slice(5, 7)) + '月' + Number(date.slice(8, 10)) + '日 周' +
-        dayNames[new Date(date + 'T00:00:00Z').getUTCDay()],
       day: row && (row.day || row.am_day || row.pm_day) || '',
       groupCount: group.length,
       groupMinutes: Math.max(1, Math.ceil(group.reduce((total, card) => total + card.seconds, 0) / 60)),

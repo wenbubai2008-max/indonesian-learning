@@ -30,7 +30,7 @@ function calendar(month, today, index) {
 
 Page({
   data: { labels, month: '', label: '', days: [], selected: '', selectedAm: false, selectedPm: false,
-    backMonth: false, nextMonth: false, totalDays: 0, stats: null, readingCount: 0, version: '1.2.1',
+    backMonth: false, nextMonth: false, totalDays: 0, stats: null, readingCount: 0, version: '1.2.2',
     course: null, courseBusy: false },
 
   onLoad() {
@@ -59,7 +59,7 @@ Page({
       reading.history().then(rows => { this.setData({ readingCount: rows.length }); }),
       this.readStats()
     ];
-    await Promise.allSettled(tasks);
+    await Promise.all(tasks.map(task => task.catch(() => {})));
   },
 
   async readStats() {
