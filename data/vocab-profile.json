@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-12-04T23:41:07.040Z",
-  "source_updated_at": "2026-12-04T14:13:15.422Z",
+  "generated_at": "2026-12-05T23:41:14.164Z",
+  "source_updated_at": "2026-12-05T15:06:35.194Z",
   "taught_total": 1278,
   "confirmed_mastered": 313,
   "needs_reinforcement": 838,
@@ -69,6 +69,19 @@
       "cn": "有爱心的；慈爱的（人）"
     },
     {
+      "word": "kelabakan",
+      "score": 122,
+      "signals": [
+        "automation_fail",
+        "lesson_wrong",
+        "dont"
+      ],
+      "wrong_count": 4,
+      "last_wrong": "2026-12-05T14:51:31.925Z",
+      "last_review": "2026-12-05T14:51:31.925Z",
+      "cn": "忙乱；手忙脚乱"
+    },
+    {
       "word": "nyinggung",
       "score": 122,
       "signals": [
@@ -93,19 +106,6 @@
       "last_wrong": "2026-12-02T09:01:47.604Z",
       "last_review": "2026-12-02T09:01:47.604Z",
       "cn": "强调；明确说明；确认"
-    },
-    {
-      "word": "kelabakan",
-      "score": 120,
-      "signals": [
-        "automation_fail",
-        "lesson_wrong",
-        "dont"
-      ],
-      "wrong_count": 3,
-      "last_wrong": "2026-11-19T13:31:44.328Z",
-      "last_review": "2026-11-19T13:31:44.328Z",
-      "cn": "忙乱；手忙脚乱"
     },
     {
       "word": "nggak kepegang",
