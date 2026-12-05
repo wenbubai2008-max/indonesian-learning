@@ -8228,24 +8228,28 @@ window.DAILY_VOCAB_DB = [
     "categories": [
       "每日学习",
       "19:00",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-08 19:00",
-    "last_seen": "2026-10-16 18:00",
+    "last_seen": "2026-12-05 08:00",
     "sessions": [
       "19:00",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
       "2026-09-08",
-      "2026-10-16"
+      "2026-10-16",
+      "2026-12-05"
     ],
     "example": "Jangan ngeles terus. Nanti masalahnya malah ngerembet ke mana-mana.",
     "example_cn": "别老找借口了，不然问题反而会牵连一大串。",
     "lesson_occurrences": [
       "2026-09-08 19:00",
-      "2026-10-16 18:00"
+      "2026-10-16 18:00",
+      "2026-12-05 08:00"
     ]
   },
   {
@@ -13426,27 +13430,29 @@ window.DAILY_VOCAB_DB = [
     "en": "cry",
     "root": "tangis",
     "root_cn": "哭泣；哭声",
-    "example": "Dia sempat menangis setelah mendengar kabar itu, tetapi kemudian mulai tenang.",
-    "example_cn": "听到那个消息后他一度哭了，但后来慢慢平静下来。",
+    "example": "Anak itu menangis keras karena balonnya nyangkut di pohon.",
+    "example_cn": "那孩子大哭起来，因为他的气球挂在树上下不来了。",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-22 08:00",
-    "last_seen": "2026-09-23 18:00",
+    "last_seen": "2026-12-05 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-09-22",
-      "2026-09-23"
+      "2026-09-23",
+      "2026-12-05"
     ],
     "lesson_occurrences": [
       "2026-09-22 08:00",
-      "2026-09-23 18:00"
+      "2026-09-23 18:00",
+      "2026-12-05 08:00"
     ]
   },
   {
@@ -13910,23 +13916,25 @@ window.DAILY_VOCAB_DB = [
     "en": "sharp",
     "root": "tajam",
     "root_cn": "锋利；尖锐",
-    "example": "Pisau ini sangat tajam, jadi pakailah dengan hati-hati.",
-    "example_cn": "这把刀很锋利，所以使用时要小心。",
+    "example": "Pedagang buah itu matanya tajam: dia langsung tahu mana mangga yang manis.",
+    "example_cn": "那个水果摊贩眼光很准：一眼就知道哪个芒果甜。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-24 08:00",
-    "last_seen": "2026-09-24 08:00",
+    "last_seen": "2026-12-05 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-24"
+      "2026-09-24",
+      "2026-12-05"
     ],
     "lesson_occurrences": [
-      "2026-09-24 08:00"
+      "2026-09-24 08:00",
+      "2026-12-05 08:00"
     ]
   },
   {
@@ -14583,23 +14591,27 @@ window.DAILY_VOCAB_DB = [
     "en": "opportunity; chance",
     "root": "peluang",
     "root_cn": "机会；可能性",
-    "example": "Posisi ini memberi saya peluang untuk belajar hal baru.",
-    "example_cn": "这个职位给了我学习新东西的机会。",
+    "example": "Kursus ini membuka peluang kerja baru untuk orang yang punya keahlian menjahit.",
+    "example_cn": "这门课程给会裁缝手艺的人打开了新的工作机会。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-24 18:00",
-    "last_seen": "2026-09-24 18:00",
+    "last_seen": "2026-12-05 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-09-24"
+      "2026-09-24",
+      "2026-12-05"
     ],
     "lesson_occurrences": [
-      "2026-09-24 18:00"
+      "2026-09-24 18:00",
+      "2026-12-05 08:00"
     ]
   },
   {
@@ -21427,16 +21439,16 @@ window.DAILY_VOCAB_DB = [
     "en": "tiring; exhausting",
     "root": "lelah",
     "root_cn": "累、疲劳",
-    "example": "Antri tiga jam di kantor imigrasi itu benar-benar melelahkan.",
-    "example_cn": "在移民局排三个小时的队，真的累死人。（antri = antre）",
+    "example": "Perjalanan dua belas jam naik bus ke Solo memang melelahkan, tapi oleh-oleh khas Solo membuat keluarga senang.",
+    "example_cn": "坐十二个小时大巴去梭罗确实很累人，不过梭罗特产让家里人很高兴。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-10-12 08:00",
-    "last_seen": "2026-12-04 08:00",
+    "last_seen": "2026-12-05 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -21444,12 +21456,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-10-12",
       "2026-10-18",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-05"
     ],
     "lesson_occurrences": [
       "2026-10-12 08:00",
       "2026-10-18 18:00",
-      "2026-12-04 08:00"
+      "2026-12-04 08:00",
+      "2026-12-05 08:00"
     ]
   },
   {
@@ -22011,21 +22025,25 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "Ani 女士不把月报彻底弄完就不肯回家，可她正在发烧。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-13 18:00",
-    "last_seen": "2026-11-29 18:00",
+    "last_seen": "2026-12-05 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
       "2026-10-13",
-      "2026-11-29"
+      "2026-11-29",
+      "2026-12-05"
     ],
     "lesson_occurrences": [
       "2026-10-13 18:00",
-      "2026-11-29 18:00"
+      "2026-11-29 18:00",
+      "2026-12-05 08:00"
     ]
   },
   {
@@ -22876,19 +22894,21 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-16 08:00",
-    "last_seen": "2026-10-16 18:00",
+    "last_seen": "2026-12-05 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-16"
+      "2026-10-16",
+      "2026-12-05"
     ],
     "lesson_occurrences": [
       "2026-10-16 08:00",
-      "2026-10-16 18:00"
+      "2026-10-16 18:00",
+      "2026-12-05 08:00"
     ]
   },
   {
@@ -22956,20 +22976,22 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-16 08:00",
-    "last_seen": "2026-11-29 18:00",
+    "last_seen": "2026-12-05 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-10-16",
-      "2026-11-29"
+      "2026-11-29",
+      "2026-12-05"
     ],
     "lesson_occurrences": [
       "2026-10-16 08:00",
-      "2026-11-29 18:00"
+      "2026-11-29 18:00",
+      "2026-12-05 08:00"
     ]
   },
   {
@@ -23246,26 +23268,28 @@ window.DAILY_VOCAB_DB = [
     "en": "to camp; to go camping",
     "root": "kemah",
     "root_cn": "帐篷；营地",
-    "example": "Berkemah di alam memang seru, asal kita siap kalau cuaca berubah.",
-    "example_cn": "在大自然里露营确实很好玩，只要我们做好天气变化的准备。",
+    "example": "Tenda ini ringan dan praktis, cocok untuk berkemah di gunung.",
+    "example_cn": "这顶帐篷又轻又方便，很适合去山上露营。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-17 08:00",
-    "last_seen": "2026-10-17 18:00",
+    "last_seen": "2026-12-05 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-17"
+      "2026-10-17",
+      "2026-12-05"
     ],
     "lesson_occurrences": [
       "2026-10-17 08:00",
-      "2026-10-17 18:00"
+      "2026-10-17 18:00",
+      "2026-12-05 08:00"
     ]
   },
   {
@@ -23774,23 +23798,27 @@ window.DAILY_VOCAB_DB = [
     "en": "to be cheated; to be scammed",
     "root": "tipu",
     "root_cn": "欺骗；骗局",
-    "example": "Hati-hati belanja online. Banyak orang ditipu toko yang menawarkan diskon 70 persen.",
-    "example_cn": "网购要小心。很多人被那些号称打三折（优惠 70%）的网店骗了。",
+    "example": "Tidak ada yang mencuri uangnya; dia ditipu lewat telepon oleh orang yang mengaku petugas bank.",
+    "example_cn": "没有人偷她的钱，是她在电话里被一个自称银行职员的人骗了。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-18 18:00",
-    "last_seen": "2026-10-18 18:00",
+    "last_seen": "2026-12-05 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-18"
+      "2026-10-18",
+      "2026-12-05"
     ],
     "lesson_occurrences": [
-      "2026-10-18 18:00"
+      "2026-10-18 18:00",
+      "2026-12-05 08:00"
     ]
   },
   {
@@ -23956,19 +23984,21 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-19 08:00",
-    "last_seen": "2026-10-19 18:00",
+    "last_seen": "2026-12-05 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-19"
+      "2026-10-19",
+      "2026-12-05"
     ],
     "lesson_occurrences": [
       "2026-10-19 08:00",
-      "2026-10-19 18:00"
+      "2026-10-19 18:00",
+      "2026-12-05 08:00"
     ]
   },
   {
