@@ -1,0 +1,294 @@
+{
+  "date": "2026-12-05",
+  "session": "am",
+  "time": "08:00",
+  "day": 106,
+  "title": "08:00 早课｜Surat dari Pak Lurah · 区长的来信",
+  "phase": {
+    "theme_id": "government",
+    "day_role": "transfer"
+  },
+  "story": {
+    "series": "Urusan Raka di Kelurahan · 拉卡的区公所办事记",
+    "episode": 6,
+    "previously_cn": "上集：区长开会走不开，拉卡请邻里组长十一点半替他去取证明，自己赶去上班；中午组长发来照片，名字和章都对了，可傍晚组长说信封里还有一封区长写给拉卡的信。",
+    "next_cn": "下集：周六晚上篝火旁，拉卡刚讲完，人群里一个男人站起来说：“你说的这些，我收五十万全包办……”"
+  },
+  "vocab": [
+    {
+      "word": "melelahkan",
+      "display": "melelahkan",
+      "audio_text": "melelahkan",
+      "cn": "令人疲惫的；累人的",
+      "en": "tiring; exhausting",
+      "root": "lelah",
+      "root_cn": "累；疲倦",
+      "formation": "meN- + lelah + -kan → melelahkan（让人累）。常见：perjalanan yang melelahkan、pekerjaannya melelahkan。",
+      "example": "Perjalanan dua belas jam naik bus ke Solo memang melelahkan, tapi oleh-oleh khas Solo membuat keluarga senang.",
+      "example_cn": "坐十二个小时大巴去梭罗确实很累人，不过梭罗特产让家里人很高兴。",
+      "synonym_note": "说事情让人累；人自己累了说 lelah / capek。口语说法：bikin capek（Kerjaannya bikin capek banget）。",
+      "is_oral_new": false
+    },
+    {
+      "word": "berkemah",
+      "display": "berkemah",
+      "audio_text": "berkemah",
+      "cn": "露营",
+      "en": "to camp",
+      "root": "kemah",
+      "root_cn": "帐篷；营地",
+      "formation": "ber- + kemah（帐篷、营地）→ berkemah（露营、搭帐篷过夜）。常见：berkemah di pantai / di gunung；露营活动叫 perkemahan。",
+      "example": "Tenda ini ringan dan praktis, cocok untuk berkemah di gunung.",
+      "example_cn": "这顶帐篷又轻又方便，很适合去山上露营。",
+      "synonym_note": "日常也常说 camping（Kita camping di Puncak, yuk）；berkemah 在学校、童子军活动和正式通知里更常见。",
+      "everyday": "日常常说 camping；berkemah 多见于学校活动和通知",
+      "is_oral_new": false
+    },
+    {
+      "word": "ditipu",
+      "display": "ditipu",
+      "audio_text": "ditipu",
+      "cn": "被骗",
+      "en": "to be cheated; to be scammed",
+      "root": "tipu",
+      "root_cn": "骗；骗局",
+      "formation": "di- + tipu → ditipu（被骗）；主动 menipu（骗人），骗子 penipu，骗局 penipuan。常见：ditipu calo、ditipu lewat telepon。",
+      "example": "Tidak ada yang mencuri uangnya; dia ditipu lewat telepon oleh orang yang mengaku petugas bank.",
+      "example_cn": "没有人偷她的钱，是她在电话里被一个自称银行职员的人骗了。",
+      "synonym_note": "ditipu 强调“被人骗”；tertipu 偏“上当了”，两者常可互换。口语说法：kena tipu（Aku kena tipu!）。",
+      "is_oral_new": false
+    },
+    {
+      "word": "menangis",
+      "display": "menangis",
+      "audio_text": "menangis",
+      "cn": "哭；哭泣",
+      "en": "to cry",
+      "root": "tangis",
+      "root_cn": "哭泣；哭声",
+      "formation": "meN- + tangis（t 脱落）→ menangis。常见：menangis karena …、sampai menangis；让人哭说 bikin nangis。",
+      "example": "Anak itu menangis keras karena balonnya nyangkut di pohon.",
+      "example_cn": "那孩子大哭起来，因为他的气球挂在树上下不来了。",
+      "synonym_note": "口语说法：nangis（Jangan nangis, ya）；叙述和书面里用 menangis。",
+      "is_oral_new": false
+    },
+    {
+      "word": "peluang",
+      "display": "peluang",
+      "audio_text": "peluang",
+      "cn": "机会；可能性",
+      "en": "opportunity; chance",
+      "root": "luang",
+      "root_cn": "空闲；有余地",
+      "formation": "pe- + luang → peluang（机会、可能性）。常见：peluang kerja、peluang usaha、ada peluang untuk …、peluangnya kecil。",
+      "example": "Kursus ini membuka peluang kerja baru untuk orang yang punya keahlian menjahit.",
+      "example_cn": "这门课程给会裁缝手艺的人打开了新的工作机会。",
+      "synonym_note": "和 kesempatan 常能互换；“给人机会、有空去做”多说 kesempatan（kasih kesempatan），“成功的可能、商机”多说 peluang（peluang menang）。",
+      "is_oral_new": false
+    },
+    {
+      "word": "tajam",
+      "display": "tajam",
+      "audio_text": "tajam",
+      "cn": "锋利；尖锐；（眼光）敏锐",
+      "en": "sharp",
+      "root": "tajam",
+      "root_cn": "锋利",
+      "formation": "形容词。常见：pisau tajam（快刀）、mata tajam（眼尖）、kritik tajam（尖锐的批评）、turun tajam（大幅下降）。",
+      "example": "Pedagang buah itu matanya tajam: dia langsung tahu mana mangga yang manis.",
+      "example_cn": "那个水果摊贩眼光很准：一眼就知道哪个芒果甜。",
+      "synonym_note": "反义词 tumpul（钝）：pisau tajam ↔ pisau tumpul。说人眼尖、心细也可以说 jeli。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "melelahkan",
+    "berkemah",
+    "ditipu",
+    "menangis",
+    "peluang",
+    "tajam"
+  ],
+  "review_vocab": [
+    "penyayang",
+    "tuntas",
+    "kinerja",
+    "ngerembet",
+    "berkeliling"
+  ],
+  "sentences": [
+    {
+      "text": "Nenek di sebelah kos saya sangat penyayang: kucing liar di gang selalu dia kasih makan, dan pedagang yang lewat sering ditawari minum.",
+      "cn": "我住处隔壁的奶奶特别有爱心：巷子里的流浪猫她总会喂，路过的小贩也常被她请进来喝口水。"
+    },
+    {
+      "text": "Kalau urusan KK belum tuntas, jangan urus surat lain dulu, nanti malah nyangkut di tengah jalan.",
+      "cn": "户口本的事要是还没彻底办完，先别办别的证明，不然反而会卡在半路。"
+    },
+    {
+      "text": "Atasan Raka bilang kinerjanya bagus, jadi izin dua jam ke kelurahan bukan masalah.",
+      "cn": "拉卡的上司说他工作表现很好，所以请两个小时假去区公所不成问题。"
+    },
+    {
+      "text": "Jangan ngaret lagi, Bro. Kalau kamu telat, masalahnya bisa ngerembet ke jadwal semua orang.",
+      "cn": "兄弟，别再拖拖拉拉迟到了。你一迟到，麻烦会牵连到所有人的安排。（ngaret = terlambat / molor，telat = terlambat，ngerembet = merembet）"
+    },
+    {
+      "text": "Sore ini panitia berkeliling kampung untuk membagikan undangan acara berkemah.",
+      "cn": "今天下午，筹备组在村里挨家挨户转一圈，分发露营活动的邀请。"
+    }
+  ],
+  "reading": {
+    "title": "Surat dari Pak Lurah · 区长的来信",
+    "text": "Malam itu Pak RT mengantar amplop itu ke kos Raka. Isinya bukan syarat baru. \"Terima kasih, Mas Raka. Mata Anda tajam. Kalau tidak dibaca dengan teliti, nama yang salah itu bisa terbawa ke dokumen lain,\" tulis Pak Lurah. Bulan lalu, seorang nenek menangis di depan kantor kelurahan. Dia ditipu calo: membayar tiga ratus ribu untuk surat domisili yang sebenarnya gratis. \"Masalahnya, banyak warga belum tahu syaratnya,\" tulisnya. Sabtu ini, karang taruna berkemah di lapangan RW, dan malamnya warga diundang ke api unggun. Pak Lurah minta Raka bicara sepuluh menit di sana: cara mengurus surat sendiri, tanpa calo. Minggu ini sudah cukup melelahkan; Sabtu pagi dia ingin tidur sampai siang. Tapi dia membayangkan nenek itu, lalu ingat dirinya sendiri hari Senin, bingung dengan daftar syarat. Ini peluang untuk membantu orang lain. Dia mengirim pesan ke Pak RT: \"Pak, bisa tolong sampaikan ke Pak Lurah? Saya siap.\" Lalu dia mengambil kertas dan mulai menulis: fotokopi rangkap dua, pas foto 3x4...",
+    "cn": "那天晚上，邻里组长把信封送到拉卡的住处。里面不是新的要求。“谢谢你，拉卡。你眼睛真尖。要是没仔细看，错的名字可能会跟着带到别的证件上。”区长写道。上个月，一位老奶奶在区公所门口哭了。她被黄牛骗了：花三十万盾办居住证明，而这证明其实是免费的。“问题是，很多居民还不知道要准备什么。”他写道。这个星期六，青年会在社区的空地上露营，晚上邀请居民来篝火旁。区长请拉卡在那儿讲十分钟：怎么自己办证明，不找黄牛。这一周已经够累的了，星期六早上他只想睡到中午。可他想到那位奶奶，又想起星期一的自己，对着那张材料清单一头雾水。这是帮别人的好机会。他给组长发消息：“组长，能请您转告区长吗？我愿意去。”然后他拿出一张纸，开始写：复印件一式两份、3x4 证件照……"
+  },
+  "quiz": [
+    {
+      "question": "Menurut cerita hari ini, kenapa Pak Lurah minta Raka bicara di acara Sabtu malam?",
+      "options": [
+        "Karena Raka anggota karang taruna dan ikut berkemah.",
+        "Karena banyak warga belum tahu syaratnya, jadi gampang ditipu calo.",
+        "Karena Pak Lurah harus rapat dan tidak bisa datang.",
+        "Karena nenek yang menangis itu ternyata nenek Raka."
+      ],
+      "answer_index": 1,
+      "answer": "Karena banyak warga belum tahu syaratnya, jadi gampang ditipu calo.",
+      "explain": "区长信里先讲了被黄牛骗的老奶奶，又写 Masalahnya, banyak warga belum tahu syaratnya，所以请拉卡讲怎么自己办证明，B 对。拉卡不是青年会成员（A）；信里没说区长要开会（C）；那位奶奶和拉卡素不相识（D）。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "那位老奶奶被黄牛骗了，足足三十万盾。",
+      "target": "ditipu",
+      "target_cn": "被骗",
+      "options": [
+        "Nenek itu ditipu calo sampai tiga ratus ribu.",
+        "Nenek itu menipu calo sampai tiga ratus ribu.",
+        "Nenek itu dititipi calo sampai tiga ratus ribu.",
+        "Calo itu ditipu nenek sampai tiga ratus ribu."
+      ],
+      "answer_index": 0,
+      "answer": "Nenek itu ditipu calo sampai tiga ratus ribu.",
+      "point": "di- 被动 / meN- 主动（ditipu ↔ menipu）；ditipu ↔ dititipi（长得像）；谁骗谁的语序",
+      "explain": "“奶奶被黄牛骗”= Nenek itu ditipu calo，A 对。B 的 menipu 是主动“骗”，变成奶奶骗黄牛；C 的 dititipi 是“被托付（东西）”，只差几个字母，意思完全不同；D 把人对调了，成了黄牛被奶奶骗。口语里也常说 Nenek itu kena tipu calo。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "我想在周末之前把这件事彻底办完。",
+      "target": "tuntas",
+      "target_cn": "彻底（办完）",
+      "options": [
+        "Aku mau urusan ini menuntaskan sebelum akhir pekan.",
+        "Aku mau urusan ini tuntas setelah akhir pekan.",
+        "Aku mau urusan ini tuntas sebelum akhir pekan.",
+        "Aku mau urusan ini tuntas sejak akhir pekan."
+      ],
+      "answer_index": 2,
+      "answer": "Aku mau urusan ini tuntas sebelum akhir pekan.",
+      "point": "tuntas（事情办彻底）/ menuntaskan（人把事办完）；sebelum / setelah / sejak",
+      "explain": "“在周末之前”= sebelum akhir pekan，事情做主语用 tuntas，C 对。A 的 menuntaskan 要人做主语：Aku mau menuntaskan urusan ini；B 的 setelah 是“之后”；D 的 sejak 是“从……起”，意思不通。"
+    }
+  ],
+  "output": {
+    "task": "接本集故事：你是拉卡，周六晚上在篝火旁对居民开场：说说自己这周办证明的经历，提醒大家别被黄牛骗。",
+    "frame": "Selamat malam, Bapak-Ibu. Minggu ini saya ……, dan prosesnya memang …… . Masalahnya, banyak warga belum tahu syaratnya, jadi gampang …… .",
+    "reference_answer": "Selamat malam, Bapak-Ibu. Minggu ini saya mengurus surat domisili sendiri, dan prosesnya memang melelahkan. Masalahnya, banyak warga belum tahu syaratnya, jadi gampang ditipu calo.",
+    "reference_cn": "各位晚上好。这周我自己去办了居住证明，过程确实挺累人。问题是，很多居民还不知道要准备什么，所以很容易被黄牛骗。"
+  },
+  "review": [
+    "3秒主动提取：看中文说出 慈爱的、彻底（办完）、工作表现、（麻烦）牵连扩散、四处转一圈；再说出 累人的、露营、被骗、哭、机会、锋利 / 眼尖。卡住的词回看词卡再说一遍。",
+    "易混词：ditipu 是“被骗”（Dia ditipu calo），menipu 是“骗人”（Calo itu menipu warga），骗子是 penipu。peluang 和 kesempatan 常能互换，“给人机会”多说 kesempatan，“成功的可能、商机”多说 peluang。各说一句。",
+    "重点复习词：tuntas 说事情办彻底（Urusannya sudah tuntas），人把事办完用 menuntaskan。再用 penyayang、kinerja、ngerembet、berkeliling 各说一句，例如 Nenek saya penyayang banget；Kinerja tim kami naik bulan ini；Masalahnya ngerembet ke mana-mana；Kami berkeliling kampung sore ini。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "cn": "慈爱的；有爱心的",
+        "id": "penyayang"
+      },
+      {
+        "cn": "彻底（办完）；完结",
+        "id": "tuntas"
+      },
+      {
+        "cn": "工作表现；绩效",
+        "id": "kinerja"
+      },
+      {
+        "cn": "（麻烦）牵连、扩散（口语）",
+        "id": "ngerembet"
+      },
+      {
+        "cn": "四处转；绕一圈",
+        "id": "berkeliling"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "ditipu",
+            "cn": "被骗"
+          },
+          {
+            "id": "menipu",
+            "cn": "骗（人）"
+          },
+          {
+            "id": "penipu",
+            "cn": "骗子"
+          }
+        ],
+        "note": "被骗用 ditipu（Nenek itu ditipu calo）；骗人用 menipu（Calo itu menipu warga）；骗人的人是 penipu。"
+      },
+      {
+        "items": [
+          {
+            "id": "peluang",
+            "cn": "机会；可能性"
+          },
+          {
+            "id": "kesempatan",
+            "cn": "机会；空当"
+          }
+        ],
+        "note": "很多时候能互换（ada peluang / ada kesempatan）；“给人机会、抽空去做”多说 kesempatan，“成功的可能、商机”多说 peluang。"
+      },
+      {
+        "items": [
+          {
+            "id": "tajam",
+            "cn": "锋利；眼尖"
+          },
+          {
+            "id": "tumpul",
+            "cn": "钝"
+          }
+        ],
+        "note": "一对反义词：pisau tajam ↔ pisau tumpul。tajam 还常说人眼尖、批评尖锐（matanya tajam）；tumpul 最常说刀、剪刀、铅笔钝。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "ditipu",
+      "peluang",
+      "tajam"
+    ],
+    "patterns": [
+      {
+        "pattern": "Masalahnya, …",
+        "cn": "问题是，……",
+        "function": "explain-situation",
+        "example": "Masalahnya, banyak warga belum tahu syaratnya, jadi gampang ditipu calo.",
+        "example_cn": "问题是，很多居民还不知道要准备什么，所以很容易被黄牛骗。"
+      },
+      {
+        "pattern": "Kalau tidak …, … bisa …",
+        "cn": "要是不……，……就可能……",
+        "example": "Kalau tidak dibaca dengan teliti, nama yang salah itu bisa terbawa ke dokumen lain",
+        "example_cn": "要是没仔细看，错的名字可能会跟着带到别的证件上"
+      }
+    ]
+  }
+}
