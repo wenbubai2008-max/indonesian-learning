@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-05",
-    "session": "pm",
-    "time": "18:00",
-    "day": 106
+    "date": "2026-12-06",
+    "session": "am",
+    "time": "08:00",
+    "day": 107
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-05T00:29:46.552Z",
-    "lesson_watermark": "2026-12-05 08:00",
+    "runtime_generated_at": "2026-12-05T10:50:51.802Z",
+    "lesson_watermark": "2026-12-05 18:00",
     "index_updated": "2026-12-05",
-    "runtime_hash": "aa2de40312b1a217a675c87f84085aaf253f22edb9650204a0ab2146e5f0a8be",
-    "index_hash": "d728196d62aee73faf2fc437343d8659811074fdebfde1cf8a17b6be55d14f90",
+    "runtime_hash": "a4a7cf5d771a7be024e9f776954e03902133ac68841a58f6f5b2210a92e56476",
+    "index_hash": "f1380f731aa319d9080baf9d527a60e4c04c44e6a4d66502de5a4f989a7156da",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
   "schema": {
@@ -2172,26 +2172,6 @@
         "症状；迹象（本身当作词根）"
       ],
       [
-        "kawasan",
-        2,
-        1,
-        "2026-10-19T05:58:55.398Z",
-        "2026-11-29T03:46:55.640Z",
-        "区域；地带",
-        "kawasan",
-        "区域；地带（本身当作词根）"
-      ],
-      [
-        "sial",
-        2,
-        2,
-        "2026-10-15T03:26:38.365Z",
-        "2026-11-29T01:36:27.926Z",
-        "倒霉；真不走运",
-        "sial",
-        "倒霉；不走运"
-      ],
-      [
         "mual",
         3,
         0,
@@ -2232,16 +2212,6 @@
         "空气"
       ],
       [
-        "kepikiran",
-        1,
-        1,
-        "2026-10-20T03:13:34.207Z",
-        "2026-11-15T03:30:40.671Z",
-        "一直想到；挂在心上",
-        "pikir",
-        "想；思考"
-      ],
-      [
         "alur",
         2,
         0,
@@ -2250,6 +2220,36 @@
         "情节；流程；先后顺序",
         "",
         ""
+      ],
+      [
+        "menyelam",
+        2,
+        0,
+        "",
+        "2026-11-29T03:47:49.380Z",
+        "潜水；潜入水中",
+        "selam",
+        "潜（水）"
+      ],
+      [
+        "merupakan",
+        2,
+        0,
+        "",
+        "2026-11-29T03:48:00.185Z",
+        "是；构成（书面）",
+        "rupa",
+        "样子；外形"
+      ],
+      [
+        "mikir",
+        2,
+        0,
+        "",
+        "2026-11-23T04:36:44.824Z",
+        "想；思考（口语）",
+        "pikir",
+        "想；思考"
       ],
       [
         "resi",
@@ -2500,56 +2500,6 @@
         "划掉；（在纸上）涂改",
         "coret",
         "划线；划痕"
-      ],
-      [
-        "berkemah",
-        2,
-        0,
-        "",
-        "2026-11-29T03:42:11.233Z",
-        "露营",
-        "kemah",
-        "帐篷；营地"
-      ],
-      [
-        "ditipu",
-        2,
-        0,
-        "",
-        "2026-11-29T03:45:05.518Z",
-        "被骗",
-        "tipu",
-        "欺骗；骗局"
-      ],
-      [
-        "menangis",
-        3,
-        0,
-        "",
-        "2026-11-22T01:49:17.426Z",
-        "哭；哭泣",
-        "tangis",
-        "哭泣；哭声"
-      ],
-      [
-        "peluang",
-        2,
-        0,
-        "",
-        "2026-11-23T04:38:01.428Z",
-        "机会；可能性",
-        "peluang",
-        "机会；可能性"
-      ],
-      [
-        "tajam",
-        3,
-        0,
-        "",
-        "2026-11-15T03:33:38.367Z",
-        "锋利、尖",
-        "tajam",
-        "锋利；尖锐"
       ]
     ],
     "focus": [
@@ -2828,31 +2778,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-11-28",
-      "session": "am",
-      "review_core": [
-        "menghabiskan",
-        "stok habis",
-        "sengaja",
-        "saya pamit",
-        "kekurangan"
-      ],
-      "new_words": []
-    },
-    {
-      "date": "2026-11-28",
-      "session": "pm",
-      "review_core": [
-        "pendapatan",
-        "mendapatkan",
-        "gengsi",
-        "hukuman",
-        "berangsur",
-        "pembangunan"
-      ],
-      "new_words": []
-    },
-    {
       "date": "2026-11-29",
       "session": "am",
       "review_core": [
@@ -3031,73 +2956,32 @@
         "berkeliling"
       ],
       "new_words": []
+    },
+    {
+      "date": "2026-12-05",
+      "session": "pm",
+      "review_core": [
+        "kepikiran",
+        "sial",
+        "kawasan",
+        "kelabakan",
+        "nyaris"
+      ],
+      "new_words": []
     }
   ],
   "previous_pm": {
-    "date": "2026-12-04",
+    "date": "2026-12-05",
     "new_words": [],
     "review_core": [
-      "nentuin",
-      "tertentu",
-      "nyindir",
-      "menakjubkan",
-      "jarak tempuh"
+      "kepikiran",
+      "sial",
+      "kawasan",
+      "kelabakan",
+      "nyaris"
     ]
   },
-  "same_day_am": {
-    "date": "2026-12-05",
-    "vocab": [
-      [
-        "melelahkan",
-        "令人疲惫的；累人的",
-        "tiring; exhausting",
-        "lelah",
-        "累；疲倦"
-      ],
-      [
-        "berkemah",
-        "露营",
-        "to camp",
-        "kemah",
-        "帐篷；营地"
-      ],
-      [
-        "ditipu",
-        "被骗",
-        "to be cheated; to be scammed",
-        "tipu",
-        "骗；骗局"
-      ],
-      [
-        "menangis",
-        "哭；哭泣",
-        "to cry",
-        "tangis",
-        "哭泣；哭声"
-      ],
-      [
-        "peluang",
-        "机会；可能性",
-        "opportunity; chance",
-        "luang",
-        "空闲；有余地"
-      ],
-      [
-        "tajam",
-        "锋利；尖锐；（眼光）敏锐",
-        "sharp",
-        "tajam",
-        "锋利"
-      ]
-    ],
-    "review_vocab": [
-      "penyayang",
-      "tuntas",
-      "kinerja",
-      "ngerembet",
-      "berkeliling"
-    ]
-  },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"

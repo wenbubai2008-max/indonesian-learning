@@ -1977,29 +1977,33 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00",
       "原始课程",
-      "19:00"
+      "19:00",
+      "18:00"
     ],
-    "times_seen": 4,
+    "times_seen": 5,
     "first_seen": "2026-09-05 19:00",
-    "last_seen": "2026-10-20 08:00",
+    "last_seen": "2026-12-05 18:00",
     "sessions": [
       "19:00",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
       "2026-09-05",
       "2026-09-11",
       "2026-09-15",
-      "2026-10-20"
+      "2026-10-20",
+      "2026-12-05"
     ],
     "root_cn": "想；思考",
-    "example": "Aku masih kepikiran hasil meeting kemarin.",
-    "example_cn": "我还一直想着昨天会议的结果。",
+    "example": "Sampai sekarang aku masih kepikiran pengalaman ditolak di loket itu.",
+    "example_cn": "到现在我还老想着在那个窗口被退回的经历。",
     "lesson_occurrences": [
       "2026-09-05 19:00",
       "2026-09-11 19:00",
       "2026-09-15 08:00",
-      "2026-10-20 08:00"
+      "2026-10-20 08:00",
+      "2026-12-05 18:00"
     ]
   },
   {
@@ -4051,9 +4055,9 @@ window.DAILY_VOCAB_DB = [
       "18:00",
       "08:00"
     ],
-    "times_seen": 6,
+    "times_seen": 7,
     "first_seen": "2026-08-29 19:00",
-    "last_seen": "2026-11-24 08:00",
+    "last_seen": "2026-12-05 18:00",
     "sessions": [
       "19:00",
       "18:00",
@@ -4065,17 +4069,19 @@ window.DAILY_VOCAB_DB = [
       "2026-10-03",
       "2026-10-07",
       "2026-11-23",
-      "2026-11-24"
+      "2026-11-24",
+      "2026-12-05"
     ],
-    "example": "Paket itu nyaris dicuri orang waktu ditinggal di depan pagar.",
-    "example_cn": "那个包裹放在大门口的时候，差点被人偷走。",
+    "example": "Tadi pagi aku nyaris telat, untung ojeknya ngebut.",
+    "example_cn": "今天早上我差点迟到，幸好摩的开得飞快。（ngebut = 开快车）",
     "lesson_occurrences": [
       "2026-08-29 19:00",
       "2026-09-18 18:00",
       "2026-10-03 08:00",
       "2026-10-07 08:00",
       "2026-11-23 08:00",
-      "2026-11-24 08:00"
+      "2026-11-24 08:00",
+      "2026-12-05 18:00"
     ],
     "root_cn": "差点"
   },
@@ -9101,9 +9107,9 @@ window.DAILY_VOCAB_DB = [
       "18:00",
       "08:00"
     ],
-    "times_seen": 8,
+    "times_seen": 9,
     "first_seen": "2026-09-10 19:00",
-    "last_seen": "2026-11-20 08:00",
+    "last_seen": "2026-12-05 18:00",
     "sessions": [
       "19:00",
       "18:00",
@@ -9117,10 +9123,11 @@ window.DAILY_VOCAB_DB = [
       "2026-10-01",
       "2026-10-08",
       "2026-11-19",
-      "2026-11-20"
+      "2026-11-20",
+      "2026-12-05"
     ],
-    "example": "Waktu bosnya tiba-tiba minta data penelitian itu, Dina kelabakan mencari file-nya.",
-    "example_cn": "老板突然要那份研究数据，迪娜手忙脚乱地找文件。",
+    "example": "Hari terakhir daftar lowongan itu, aku kelabakan nyari ijazah.",
+    "example_cn": "那个职位报名的最后一天，我手忙脚乱地找毕业证。（nyari = mencari）",
     "lesson_occurrences": [
       "2026-09-10 19:00",
       "2026-09-17 18:00",
@@ -9129,7 +9136,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-01 18:00",
       "2026-10-08 18:00",
       "2026-11-19 18:00",
-      "2026-11-20 08:00"
+      "2026-11-20 08:00",
+      "2026-12-05 18:00"
     ]
   },
   {
@@ -16212,27 +16220,29 @@ window.DAILY_VOCAB_DB = [
     "en": "unlucky; damn",
     "root": "sial",
     "root_cn": "倒霉；不走运",
-    "example": "Sial, kita lupa isi bensin tadi, padahal pom bensin berikutnya masih jauh.",
-    "example_cn": "糟了，我们刚才忘了加油，可下一个加油站还远着呢。",
+    "example": "Sial, udah antre sejam, ternyata dompetku ketinggalan di rumah.",
+    "example_cn": "真倒霉，排了一个小时队，才发现钱包落在家里了。（udah = sudah）",
     "categories": [
       "每日学习",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-28 18:00",
-    "last_seen": "2026-10-19 18:00",
+    "last_seen": "2026-12-05 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
       "2026-09-28",
       "2026-10-11",
-      "2026-10-19"
+      "2026-10-19",
+      "2026-12-05"
     ],
     "lesson_occurrences": [
       "2026-09-28 18:00",
       "2026-10-11 18:00",
-      "2026-10-19 18:00"
+      "2026-10-19 18:00",
+      "2026-12-05 18:00"
     ]
   },
   {
@@ -22265,27 +22275,29 @@ window.DAILY_VOCAB_DB = [
     "en": "area; zone",
     "root": "kawasan",
     "root_cn": "区域；地带（本身当作词根）",
-    "example": "Banyak penduduk di kawasan Ciater bekerja di kebun teh atau membuka warung.",
-    "example_cn": "芝亚特一带的很多居民在茶园工作，或者开小吃店。",
+    "example": "Mengingat aliran listrik di kawasan ini sering padam, banyak warung punya genset.",
+    "example_cn": "考虑到这一带经常停电，很多小店都备了发电机。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-14 08:00",
-    "last_seen": "2026-10-19 18:00",
+    "last_seen": "2026-12-05 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-10-14",
-      "2026-10-19"
+      "2026-10-19",
+      "2026-12-05"
     ],
     "lesson_occurrences": [
       "2026-10-14 08:00",
-      "2026-10-19 18:00"
+      "2026-10-19 18:00",
+      "2026-12-05 18:00"
     ]
   },
   {
