@@ -59,6 +59,9 @@ global.Page = config => {
 };
 
 async function main() {
+  const { normalize, stableId } = require('../client/utils/cards');
+  assert.equal(normalize('“DITIPU”…💡 ＋ １２３。'), 'ditipu 123');
+  assert.equal(stableId('s', 'Ditipu! 💡'), stableId('s', 'ditipu'));
   const { wholeWord } = require('../client/utils/segments');
   const word = wholeWord('ditipu');
   assert(word.test('Saya DITIPU!'));
