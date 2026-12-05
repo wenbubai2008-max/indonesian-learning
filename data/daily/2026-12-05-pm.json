@@ -1,0 +1,279 @@
+{
+  "date": "2026-12-05",
+  "session": "pm",
+  "time": "18:00",
+  "day": 106,
+  "title": "18:00 晚课｜Token Listrik Cepat Habis · 电费卡用得飞快",
+  "write_status": "lesson_complete",
+  "phase": {
+    "theme_id": "government",
+    "day_role": "transfer"
+  },
+  "new_words": [],
+  "vocab": [
+    {
+      "display": "kepikiran",
+      "audio_text": "kepikiran",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false,
+      "word": "kepikiran",
+      "cn": "一直想着；放不下心（口语）",
+      "en": "can't stop thinking about; to keep worrying about",
+      "root": "pikir",
+      "root_cn": "想；思考",
+      "formation": "ke- + pikir + -an（口语，表示不由自主地想到）。搭配：kepikiran terus、kepikiran sama …。同词根：mikir（想）、pikiran（想法）。",
+      "example": "Sampai sekarang aku masih kepikiran pengalaman ditolak di loket itu.",
+      "example_cn": "到现在我还老想着在那个窗口被退回的经历。",
+      "synonym_note": "kepikiran 和 mikir：mikir（memikirkan）是主动去想；kepikiran 是不想想却老想到，常带着担心。书面可说 terpikir。",
+      "usage_note": "以前答错过、很久没复习的词，今晚重点复习。说放心不下：Aku kepikiran terus."
+    },
+    {
+      "display": "sial",
+      "audio_text": "sial",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false,
+      "word": "sial",
+      "cn": "倒霉；真背（也可单独喊“该死”）",
+      "en": "unlucky; damn",
+      "root": "sial",
+      "root_cn": "倒霉；不走运",
+      "formation": "本身是词根。搭配：lagi sial、nasib sial、Sial banget!。派生：kesialan（倒霉事）。",
+      "example": "Sial, udah antre sejam, ternyata dompetku ketinggalan di rumah.",
+      "example_cn": "真倒霉，排了一个小时队，才发现钱包落在家里了。（udah = sudah）",
+      "synonym_note": "sial 和 apes：都指倒霉，apes 更口语、语气轻。单独喊 Sial! 有点冲，对长辈、顾客说 Aduh 更稳妥。",
+      "usage_note": "以前答错过的词，今晚重点复习。碰上倒霉事脱口而出：Sial, ……"
+    },
+    {
+      "display": "kawasan",
+      "audio_text": "kawasan",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false,
+      "word": "kawasan",
+      "cn": "区域；一带；地区",
+      "en": "area; zone; district",
+      "root": "kawasan",
+      "root_cn": "区域；地带（本身当作词根）",
+      "formation": "本身当作词根使用。搭配：kawasan industri、kawasan perumahan、di kawasan Tebet。",
+      "example": "Mengingat aliran listrik di kawasan ini sering padam, banyak warung punya genset.",
+      "example_cn": "考虑到这一带经常停电，很多小店都备了发电机。",
+      "synonym_note": "kawasan 和 daerah：daerah 更日常、范围可大可小；kawasan 多指有名字或特定用途的一片，如 kawasan industri。说“某地一带”两者常可互换。",
+      "usage_note": "以前答错过的词，今晚重点复习。说“在……一带”：di kawasan Tebet。"
+    },
+    {
+      "display": "kelabakan",
+      "audio_text": "kelabakan",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false,
+      "word": "kelabakan",
+      "cn": "手忙脚乱；慌着应付",
+      "en": "flustered; scrambling",
+      "root": "kelabakan",
+      "root_cn": "手忙脚乱（固定词形，日常不拆开用）",
+      "formation": "样子像 ke-…-an，但当一个整词用。搭配：kelabakan nyari …（慌着找）、sampai kelabakan、bikin kelabakan。",
+      "example": "Hari terakhir daftar lowongan itu, aku kelabakan nyari ijazah.",
+      "example_cn": "那个职位报名的最后一天，我手忙脚乱地找毕业证。（nyari = mencari）",
+      "synonym_note": "kelabakan 和 panik：panik 说的是心里慌；kelabakan 是慌得手忙脚乱、东找西找，后面常接动作：kelabakan nyari kunci。",
+      "usage_note": "以前多次答错的词，今晚重点复习，换成情境判断来练。最常用：sampai kelabakan nyari ……"
+    },
+    {
+      "display": "nyaris",
+      "audio_text": "nyaris",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false,
+      "word": "nyaris",
+      "cn": "差点；几乎",
+      "en": "almost; nearly",
+      "root": "nyaris",
+      "root_cn": "差点",
+      "formation": "副词，本身是词根。搭配：nyaris jatuh、nyaris telat、nyaris habis。",
+      "example": "Tadi pagi aku nyaris telat, untung ojeknya ngebut.",
+      "example_cn": "今天早上我差点迟到，幸好摩的开得飞快。（ngebut = 开快车）",
+      "synonym_note": "nyaris 和 hampir：意思接近，多数时候能互换；hampir 最常用，nyaris 常带“差一点就出事”的惊险感。口语也说 dikit lagi。",
+      "usage_note": "以前答错过的词，今晚重点复习。差一点就……：nyaris telat、nyaris habis。"
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "title": "Token yang Cepat Habis · 用得飞快的电费卡",
+    "text": "Andi baru tiga bulan mengontrak rumah kecil di sebuah gang di kawasan Tebet. Dia tinggal sendiri dan jarang di rumah, tapi token listriknya cepat sekali habis. Pagi ini dia datang ke kantor pelayanan PLN untuk minta meterannya dicek.",
+    "cn": "安迪在德北一带的一条小巷里租了间小房子，才住了三个月。他一个人住，也不常在家，可电费卡却用得特别快。今天上午，他来到电力公司的营业厅，想请人查一查他的电表。"
+  },
+  "dialogue": {
+    "title": "Di Kantor PLN · 在电力公司营业厅",
+    "twist": 5,
+    "lines": [
+      {
+        "speaker": "Andi",
+        "id": "Pagi, Mbak. Saya mau lapor soal token listrik. Saya tinggal sendiri dan jarang di rumah, tapi token dua ratus ribu cuma cukup seminggu. Ini nomor meterannya.",
+        "cn": "早上好。我想反映一下电费卡的事。我一个人住，也不常在家，可二十万的电费卡只够用一个星期。这是电表号。"
+      },
+      {
+        "speaker": "Mbak Tika",
+        "id": "Wah, buat satu orang itu boros banget, Mas. Di rumah ada AC atau pemanas air?",
+        "cn": "哇，一个人用的话，这也太费电了。家里有空调或者热水器吗？（buat = untuk，banget = sekali）"
+      },
+      {
+        "speaker": "Andi",
+        "id": "Nggak ada, Mbak. Cuma kulkas sama kipas. Semalam tokennya nyaris habis, meterannya bunyi terus. Saya sampai kelabakan nyari warung yang masih buka. Saya jadi kepikiran terus, jangan-jangan ada sesuatu yang salah sama meterannya.",
+        "cn": "没有。就一个冰箱和一台电扇。昨晚电费卡快用完了，电表一直响。我手忙脚乱地到处找还开着的小店。所以我一直放心不下，怕是电表出了什么问题。（nggak = tidak，nyari = mencari，sama = dan / dengan）"
+      },
+      {
+        "speaker": "Mbak Tika",
+        "id": "Bisa jadi, Mas. Saya lihat alamatnya di kawasan Tebet. Di sana banyak rumah yang kabelnya sudah tua, jadi listriknya bisa bocor.",
+        "cn": "有可能。我看地址是在德北一带。那边很多房子的电线都旧了，所以可能会漏电。"
+      },
+      {
+        "speaker": "Andi",
+        "id": "Masalahnya, saya nggak ngerti soal kabel. Bisa tolong kirim teknisi buat ngecek ke rumah, Mbak?",
+        "cn": "问题是，我对电线一窍不通。能请您派个技术员上门查一下吗？（ngerti = mengerti，ngecek = mengecek）"
+      },
+      {
+        "speaker": "Mbak Tika",
+        "id": "Bisa, Mas. Tapi tunggu… meteran ini atas nama pemilik rumah. Jadi pengecekan harus diajukan pemilik, atau Mas bawa surat kuasa dari beliau dan foto KTP-nya.",
+        "cn": "可以。不过等等……这个电表登记在房东名下。所以检查得由房东申请，或者您带上他写的委托书和他身份证的照片。"
+      },
+      {
+        "speaker": "Andi",
+        "id": "Sial. Saya cuma ngontrak, dan pemiliknya lagi pulang kampung ke Medan sampai akhir bulan. Apakah saya perlu nunggu dia balik? Saya takut tokennya keburu habis lagi.",
+        "cn": "真倒霉。我只是租房的，房东回棉兰老家了，要待到月底。我需要等他回来吗？我怕电费卡没等到就又用完了。（ngontrak = mengontrak，nunggu = menunggu，balik = kembali）"
+      },
+      {
+        "speaker": "Mbak Tika",
+        "id": "Nggak usah. Surat kuasanya boleh ditandatangani di sana, terus difoto dan dikirim lewat WhatsApp. Oh ya, rumah Mas masuk gang, ya? Mobil kami bisa masuk?",
+        "cn": "不用。委托书可以在那边签好，拍照用 WhatsApp 发过来就行。对了，您家在巷子里吧？我们的车开得进去吗？（terus = lalu）"
+      },
+      {
+        "speaker": "Andi",
+        "id": "Gangnya sempit, Mbak, mobil nggak bisa masuk. Tapi motor bisa sampai depan pintu.",
+        "cn": "巷子很窄，车进不去。不过摩托能开到门口。"
+      },
+      {
+        "speaker": "Mbak Tika",
+        "id": "Oke. Kalau berkasnya lengkap, teknisi kami datang minggu depan pakai motor. Sementara itu, isi token sebelum malam, Mas, biar nggak kelabakan lagi.",
+        "cn": "好。材料齐了的话，我们的技术员下周骑摩托过去。这段时间您天黑前就把电费充好，免得又手忙脚乱。（biar = supaya）"
+      }
+    ],
+    "practice": {
+      "role": "Andi",
+      "lines": [
+        {
+          "speaker": "Andi",
+          "id": "Semalam tokennya nyaris habis, saya kelabakan nyari warung.",
+          "cn": "昨晚电费卡快用完了，我手忙脚乱地找小店。"
+        },
+        {
+          "speaker": "Mbak Tika",
+          "id": "Kabel di kawasan itu banyak yang sudah tua.",
+          "cn": "那一带很多电线都旧了。"
+        },
+        {
+          "speaker": "Andi",
+          "id": "Saya kepikiran terus, jangan-jangan meterannya rusak.",
+          "cn": "我一直放心不下，怕是电表坏了。"
+        },
+        {
+          "speaker": "Mbak Tika",
+          "id": "Meterannya atas nama pemilik. Perlu surat kuasa, Mas.",
+          "cn": "电表登记在房东名下，需要委托书。"
+        },
+        {
+          "speaker": "Andi",
+          "id": "Sial. Pemiliknya lagi di Medan sampai akhir bulan.",
+          "cn": "真倒霉。房东在棉兰，要到月底才回来。"
+        },
+        {
+          "speaker": "Mbak Tika",
+          "id": "Surat kuasanya difoto, kirim lewat WhatsApp aja.",
+          "cn": "委托书拍个照，用 WhatsApp 发过来就行。"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "你就是安迪。房东在棉兰，工作人员要委托书，检查还得等到下周。先说明房东不在、电费卡又用得飞快，再问委托书要不要原件，最后请她把检查往前挪。",
+      "frame": "Mbak, masalahnya …… . Apakah saya perlu …… ? Kalau fotonya saya kirim siang ini, bisa tolong …… ?",
+      "reference_answer": "Mbak, masalahnya pemilik rumah lagi di Medan sampai akhir bulan, padahal token saya cepat sekali habis. Apakah saya perlu bawa surat kuasa yang asli? Kalau fotonya saya kirim siang ini, bisa tolong majuin pengecekannya?",
+      "reference_cn": "问题是，房东在棉兰，要到月底才回来，可我的电费卡用得特别快。我需要带委托书原件吗？要是我今天中午就把照片发过来，能请您把检查往前挪一挪吗？"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Jam sebelas malam token listrik Andi nyaris habis dan meterannya bunyi terus. Dia ___ nyari warung yang masih buka.",
+        "options": [
+          "kepikiran",
+          "kelabakan",
+          "kebanyakan",
+          "ketinggalan"
+        ],
+        "answer_index": 1,
+        "answer": "kelabakan",
+        "explain": "慌着到处找用 kelabakan。kepikiran 是老想着；kebanyakan 是太多；ketinggalan 是落下、错过。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Andi: “Semalam aku nggak bisa tidur. Aku ___ terus soal meteran itu.”",
+        "options": [
+          "pikiran",
+          "pemikiran",
+          "kepikiran",
+          "dipikirin"
+        ],
+        "answer_index": 2,
+        "answer": "kepikiran",
+        "explain": "不由自主地老想着用 kepikiran。pikiran、pemikiran 是名词；dipikirin 是被动，主语就成了被想的东西。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：___, pemiliknya lagi di Medan sampai akhir bulan.（真倒霉）",
+        "answer": "Sial",
+        "explain": "碰上倒霉事脱口而出用 Sial。对长辈、顾客说话时，用 Aduh 更稳妥。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排序：这一带很多房子的电线都已经旧了。",
+        "tokens": [
+          "Di kawasan ini,",
+          "banyak rumah",
+          "yang kabelnya",
+          "sudah",
+          "tua."
+        ],
+        "answer": "Di kawasan ini, banyak rumah yang kabelnya sudah tua.",
+        "answer_cn": "这一带很多房子的电线都已经旧了。",
+        "explain": "先用 di kawasan ini 交代地点，再说 banyak rumah yang …，yang 后面说房子的情况。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "kepikiran",
+      "kelabakan",
+      "sial"
+    ],
+    "patterns": [
+      {
+        "pattern": "Masalahnya, …",
+        "cn": "问题是，……",
+        "function": "explain-situation",
+        "example": "Masalahnya, saya nggak ngerti soal kabel.",
+        "example_cn": "问题是，我对电线一窍不通。"
+      },
+      {
+        "pattern": "Apakah saya perlu …?",
+        "cn": "我需要……吗？",
+        "function": "ask-requirement",
+        "example": "Apakah saya perlu nunggu dia balik?",
+        "example_cn": "我需要等他回来吗？"
+      }
+    ]
+  }
+}
