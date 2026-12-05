@@ -19,6 +19,15 @@ String.prototype.matchAll = undefined;
 Object.fromEntries = undefined;
 Promise.allSettled = undefined;
 Promise.prototype.finally = undefined;
+const NativeRegExp = RegExp;
+global.RegExp = class extends NativeRegExp {
+  constructor(pattern, flags) {
+    if (typeof pattern === 'string' && pattern.includes('\\p{')) {
+      throw new SyntaxError('Invalid property name in character class');
+    }
+    super(pattern, flags);
+  }
+};
 
 const storage = new Map();
 let indexReads = 0;
@@ -50,6 +59,16 @@ global.Page = config => {
 };
 
 async function main() {
+  const { normalize, stableId } = require('../client/utils/cards');
+  assert.equal(normalize('“DITIPU”…💡 ＋ １２３。'), 'ditipu 123');
+  assert.equal(stableId('s', 'Ditipu! 💡'), stableId('s', 'ditipu'));
+  const { wholeWord } = require('../client/utils/segments');
+  const word = wholeWord('ditipu');
+  assert(word.test('Saya DITIPU!'));
+  assert(!word.test('mudahditipu'));
+  assert(!word.test('ditipu2'));
+  assert(!word.test('ditipu骗'));
+  assert.equal('Saya ditipu.'.replace(word, '$1____'), 'Saya ____.');
   require('../client/pages/today/index');
   page.onLoad();
   page.onShow();
