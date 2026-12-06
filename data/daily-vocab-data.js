@@ -4529,21 +4529,23 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-08-31 08:00",
-    "last_seen": "2026-10-15 08:00",
+    "last_seen": "2026-12-06 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-08-31",
-      "2026-10-15"
+      "2026-10-15",
+      "2026-12-06"
     ],
     "example": "Kalau tiap hari pesan kopi, lumayan boros juga.",
     "example_cn": "如果每天都点咖啡，其实也挺费钱的。",
     "lesson_occurrences": [
       "2026-08-31 08:00",
-      "2026-10-15 08:00"
+      "2026-10-15 08:00",
+      "2026-12-06 08:00"
     ]
   },
   {
@@ -5781,9 +5783,9 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-02 19:00",
-    "last_seen": "2026-12-03 18:00",
+    "last_seen": "2026-12-06 08:00",
     "sessions": [
       "19:00",
       "08:00",
@@ -5792,14 +5794,16 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-09-02",
       "2026-10-19",
-      "2026-12-03"
+      "2026-12-03",
+      "2026-12-06"
     ],
     "example": "Mumpung hari Sabtu, aku mau beresin semua urusan pajak motor.",
     "example_cn": "趁着星期六，我要把摩托车税的事全部办完。",
     "lesson_occurrences": [
       "2026-09-02 19:00",
       "2026-10-19 08:00",
-      "2026-12-03 18:00"
+      "2026-12-03 18:00",
+      "2026-12-06 08:00"
     ],
     "root_cn": "妥当；搞定"
   },
@@ -9752,9 +9756,9 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 4,
+    "times_seen": 5,
     "first_seen": "2026-09-12 08:00",
-    "last_seen": "2026-12-03 08:00",
+    "last_seen": "2026-12-06 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -9763,13 +9767,15 @@ window.DAILY_VOCAB_DB = [
       "2026-09-12",
       "2026-10-29",
       "2026-11-02",
-      "2026-12-03"
+      "2026-12-03",
+      "2026-12-06"
     ],
     "lesson_occurrences": [
       "2026-09-12 08:00",
       "2026-10-29 18:00",
       "2026-11-02 18:00",
-      "2026-12-03 08:00"
+      "2026-12-03 08:00",
+      "2026-12-06 08:00"
     ]
   },
   {
@@ -14574,23 +14580,27 @@ window.DAILY_VOCAB_DB = [
     "en": "interview",
     "root": "wawancara",
     "root_cn": "面试；采访",
-    "example": "Besok pagi saya ada wawancara kerja dengan perusahaan baru.",
-    "example_cn": "明天早上我有一家新公司的工作面试。",
+    "example": "Dalam wawancara kerja kemarin, dia ditanya soal jabatan terakhirnya.",
+    "example_cn": "在昨天的求职面试里，他被问到上一份工作的职位。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-24 18:00",
-    "last_seen": "2026-09-24 18:00",
+    "last_seen": "2026-12-06 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-09-24"
+      "2026-09-24",
+      "2026-12-06"
     ],
     "lesson_occurrences": [
-      "2026-09-24 18:00"
+      "2026-09-24 18:00",
+      "2026-12-06 08:00"
     ]
   },
   {
@@ -14902,23 +14912,25 @@ window.DAILY_VOCAB_DB = [
     "en": "head toward; toward",
     "root": "tuju",
     "root_cn": "方向；目标",
-    "example": "Kami sedang menuju kantor pelanggan sekarang.",
-    "example_cn": "我们现在正在前往客户的办公室。",
+    "example": "Ambulans itu melaju menuju rumah sakit terdekat.",
+    "example_cn": "救护车朝最近的医院疾驰而去。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-25 08:00",
-    "last_seen": "2026-09-25 08:00",
+    "last_seen": "2026-12-06 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-25"
+      "2026-09-25",
+      "2026-12-06"
     ],
     "lesson_occurrences": [
-      "2026-09-25 08:00"
+      "2026-09-25 08:00",
+      "2026-12-06 08:00"
     ]
   },
   {
@@ -17010,23 +17022,27 @@ window.DAILY_VOCAB_DB = [
     "en": "delicious",
     "root": "lezat",
     "root_cn": "美味",
-    "example": "Sup ikan ini lezat, tapi rasanya tidak terlalu berat.",
-    "example_cn": "这鱼汤很好吃，而且味道不算太重。",
+    "example": "Sup buntut di restoran itu sungguh lezat, pantas antreannya panjang.",
+    "example_cn": "那家餐厅的牛尾汤真是美味，难怪排队排那么长。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-30 18:00",
-    "last_seen": "2026-09-30 18:00",
+    "last_seen": "2026-12-06 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-09-30"
+      "2026-09-30",
+      "2026-12-06"
     ],
     "lesson_occurrences": [
-      "2026-09-30 18:00"
+      "2026-09-30 18:00",
+      "2026-12-06 08:00"
     ]
   },
   {
@@ -19963,23 +19979,25 @@ window.DAILY_VOCAB_DB = [
     "en": "cruel; harsh",
     "root": "kejam",
     "root_cn": "残忍",
-    "example": "Menuduh anak kecil tanpa bukti itu kejam banget.",
-    "example_cn": "没有证据就指控小孩子，太过分了。",
+    "example": "Mengurung kucing berhari-hari tanpa makan dan minum itu kejam.",
+    "example_cn": "把猫关好几天不给吃不给喝，太残忍了。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-08 08:00",
-    "last_seen": "2026-10-08 08:00",
+    "last_seen": "2026-12-06 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-08"
+      "2026-10-08",
+      "2026-12-06"
     ],
     "lesson_occurrences": [
-      "2026-10-08 08:00"
+      "2026-10-08 08:00",
+      "2026-12-06 08:00"
     ]
   },
   {
@@ -23035,28 +23053,30 @@ window.DAILY_VOCAB_DB = [
     "word": "gurih",
     "cn": "鲜香；咸香可口",
     "en": "savory",
-    "root": "",
-    "root_cn": "",
-    "example": "Kuah laksanya gurih karena dimasak dengan santan dan ebi.",
-    "example_cn": "叻沙的汤很鲜香，因为是用椰浆和虾米煮的。",
+    "root": "gurih",
+    "root_cn": "鲜香",
+    "example": "Jagung bakar pakai mentega dan sedikit garam rasanya gurih banget.",
+    "example_cn": "抹了黄油、撒一点盐的烤玉米，味道特别咸香。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-16 08:00",
-    "last_seen": "2026-10-16 18:00",
+    "last_seen": "2026-12-06 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-16"
+      "2026-10-16",
+      "2026-12-06"
     ],
     "lesson_occurrences": [
       "2026-10-16 08:00",
-      "2026-10-16 18:00"
+      "2026-10-16 18:00",
+      "2026-12-06 08:00"
     ]
   },
   {
@@ -23176,25 +23196,27 @@ window.DAILY_VOCAB_DB = [
     "word": "kenyal",
     "cn": "Q弹；有嚼劲（有弹性）",
     "en": "chewy; springy",
-    "root": "",
-    "root_cn": "",
-    "example": "Bakso di warung ini kenyal dan kuahnya gurih, pantas selalu penuh pembeli.",
-    "example_cn": "这家小店的肉丸很Q弹，汤也鲜香，难怪总是挤满了顾客。",
+    "root": "kenyal",
+    "root_cn": "有弹性",
+    "example": "Cilok ini kenyal, mirip bakso tapi dibuat dari tepung kanji.",
+    "example_cn": "这个木薯丸子很Q弹，像肉丸，不过是用木薯粉做的。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-17 08:00",
-    "last_seen": "2026-10-17 08:00",
+    "last_seen": "2026-12-06 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-17"
+      "2026-10-17",
+      "2026-12-06"
     ],
     "lesson_occurrences": [
-      "2026-10-17 08:00"
+      "2026-10-17 08:00",
+      "2026-12-06 08:00"
     ]
   },
   {
@@ -23763,19 +23785,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "我奶奶家在巷子尽头，所以车得停在大路上。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-18 18:00",
-    "last_seen": "2026-10-18 18:00",
+    "last_seen": "2026-12-06 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-18"
+      "2026-10-18",
+      "2026-12-06"
     ],
     "lesson_occurrences": [
-      "2026-10-18 18:00"
+      "2026-10-18 18:00",
+      "2026-12-06 08:00"
     ]
   },
   {
@@ -24115,19 +24141,21 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-19 08:00",
-    "last_seen": "2026-10-19 18:00",
+    "last_seen": "2026-12-06 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-19"
+      "2026-10-19",
+      "2026-12-06"
     ],
     "lesson_occurrences": [
       "2026-10-19 08:00",
-      "2026-10-19 18:00"
+      "2026-10-19 18:00",
+      "2026-12-06 08:00"
     ]
   },
   {
