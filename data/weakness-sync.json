@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T07:22:51.994Z",
+  "updated_at": "2026-12-06T12:33:56.575Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -2712,14 +2712,22 @@
     "pikiran": {
       "word": "pikiran",
       "status": "active",
-      "updated_at": "2026-11-18T07:07:16.765Z",
+      "updated_at": "2026-12-06T12:31:58.321Z",
       "display": "pikiran",
-      "last_review": "2026-11-18T07:07:16.711Z",
+      "cn": "想法；心思；脑子",
+      "root": "pikir",
+      "root_cn": "想；思考",
+      "last_wrong": "2026-12-06T12:31:58.240Z",
+      "last_review": "2026-12-06T12:31:58.240Z",
+      "source": "课程小测",
+      "source_date": "2026-12-06",
+      "session": "18:00",
       "reasons": [
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "lesson_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 7
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "titik": {
       "word": "titik",
@@ -3068,14 +3076,22 @@
     "mikir": {
       "word": "mikir",
       "status": "active",
-      "updated_at": "2026-11-23T04:36:44.896Z",
+      "updated_at": "2026-12-06T12:31:29.527Z",
       "display": "mikir",
-      "last_review": "2026-11-23T04:36:44.824Z",
+      "cn": "想；考虑（口语）",
+      "root": "pikir",
+      "root_cn": "想；思考",
+      "last_wrong": "2026-12-06T12:31:29.443Z",
+      "last_review": "2026-12-06T12:31:29.443Z",
+      "source": "课程小测",
+      "source_date": "2026-12-06",
+      "session": "18:00",
       "reasons": [
-        "memory_dont"
+        "memory_dont",
+        "lesson_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 4
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "sok": {
       "word": "sok",
@@ -8750,8 +8766,11 @@
     "batas": {
       "word": "batas",
       "status": "active",
-      "updated_at": "2026-11-08T07:33:43.580Z",
+      "updated_at": "2026-12-06T12:15:51.447Z",
       "display": "batas",
+      "cn": "界限；限度；期限",
+      "root": "batas",
+      "root_cn": "边界；界限",
       "last_review": "2026-11-08T07:33:43.503Z",
       "reasons": [
         "memory_fuzzy"
@@ -17446,8 +17465,9 @@
     "gugur": {
       "word": "gugur",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:01:01.523Z",
+      "updated_at": "2026-12-06T12:19:53.708Z",
       "display": "gugur",
+      "cn": "落下",
       "last_review": "2026-09-12T14:59:58.794Z",
       "last_mastered": "2026-09-12T14:59:58.794Z",
       "reasons": [],
@@ -22783,10 +22803,11 @@
     "lamaran": {
       "word": "lamaran",
       "status": "active",
-      "updated_at": "2026-11-15T03:36:04.209Z",
+      "updated_at": "2026-12-06T12:20:03.544Z",
       "display": "lamaran",
       "cn": "申请；求婚",
       "root": "lamar",
+      "root_cn": "申请；求婚",
       "last_review": "2026-11-15T03:36:04.147Z",
       "reasons": [
         "memory_dont"
@@ -33397,16 +33418,21 @@
     "singkat": {
       "word": "singkat",
       "status": "active",
-      "updated_at": "2026-12-06T03:52:10.483Z",
+      "updated_at": "2026-12-06T12:33:45.582Z",
       "display": "singkat",
-      "cn": "短的",
-      "source": "每日学习阅读",
+      "cn": "简短的；短暂的",
+      "root": "singkat",
+      "root_cn": "短；简短",
+      "last_wrong": "2026-12-06T12:33:45.499Z",
+      "last_review": "2026-12-06T12:33:45.499Z",
+      "source": "课程小测",
       "source_date": "2026-12-06",
-      "session": "08:00",
+      "session": "18:00",
       "reasons": [
-        "manual_unknown"
+        "manual_unknown",
+        "lesson_wrong"
       ],
-      "wrong_count": 0,
+      "wrong_count": 1,
       "right_streak": 0
     },
     "puskesmas": {
