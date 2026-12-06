@@ -1,18 +1,8 @@
 const { asList, text, normalize, stableId, splitNote, chat, card } = require('./cards');
 const join = (...lines) => lines.filter(Boolean).join('\n');
 const wordName = value => typeof value === 'string' ? value : text(value && (value.word || value.display));
-const wordCharacters = (() => {
-  const properties = '\\p{L}\\p{N}';
-  try {
-    new RegExp('[' + properties + ']', 'u');
-    return properties;
-  } catch (_) {
-    // Some WeChat runtimes reject Unicode properties in dynamically constructed expressions.
-    // Keep Latin spellings, digits and adjacent Chinese characters inside a word.
-    return 'A-Za-z0-9\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F\u1E00-\u1EFF' +
+const wordCharacters = 'A-Za-z0-9\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F\u1E00-\u1EFF' +
       '\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\uFF10-\uFF19\uFF21-\uFF3A\uFF41-\uFF5A';
-  }
-})();
 
 function sentenceParts(source) {
   const parts = text(source).match(/[\s\S]+?(?:[.!?]+["'”’»)]*(?=\s|$)|$)/g) || [];

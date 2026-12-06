@@ -1,0 +1,66 @@
+<view class="container stack">
+  <view class="between home-heading">
+    <view class="date-label">{{dateLabel}}</view>
+    <text wx:if="{{day}}" class="muted">{{owner ? '学习第 ' + day + ' 天' : '第 ' + day + ' 课 · A2–B1'}}</text>
+  </view>
+
+  <view wx:if="{{daily}}" class="surface daily">
+    <view class="ring" style="background:conic-gradient(#3157d5 {{daily.percent}}%, #e6ebfa 0);">
+      <view><text>{{daily.rated}}</text><text class="ring-target"> / {{daily.target}}</text></view>
+    </view>
+    <view>
+      <view class="section-title">今天已刷 {{daily.rated}} 张</view>
+      <view class="muted">{{daily.remaining ? '再刷 ' + daily.remaining + ' 张完成今天' : '今天完成了'}}</view>
+      <view class="muted">{{owner ? '连续 ' + daily.streak + ' 天' : '已学 ' + daily.studyDays + ' 天'}}</view>
+    </view>
+  </view>
+
+  <button class="primary-deck" disabled="{{busy && !total}}" bindtap="openDeck">
+    <view class="section-title">{{total ? '开始刷卡' : busy ? '正在准备今日卡片…' : '先看看往期课程'}}</view>
+    <block wx:if="{{total}}">
+      <view class="composition">
+        <text>今日新词 {{counts.fresh}}</text>
+        <text>{{owner ? '弱项' : '我的错题'}} {{counts.weak}}</text>
+        <text>到期复习 {{counts.due}}</text>
+      </view>
+      <view class="deck-note">共 {{total}} 张，每组约 5 分钟。词卡、句卡、易混卡混着出。</view>
+    </block>
+  </button>
+  <button wx:if="{{courseUnavailable}}" class="text-button" bindtap="refresh">今日课程暂未更新，点此重试</button>
+
+  <view class="specialties">
+    <view class="section-title">专项练习</view>
+    <view class="modes">
+      <button wx:for="{{modes}}" wx:key="key" class="mode surface" data-mode="{{item.key}}" disabled="{{!item.count}}" bindtap="openDeck">
+        <view class="mode-title">{{item.label}}</view>
+        <text wx:if="{{owner && item.key === 'weak'}}" class="private-badge">仅你可见</text>
+        <view class="muted">{{item.count ? item.count + ' 张' : item.empty}}</view>
+      </button>
+    </view>
+  </view>
+
+  <view wx:if="{{owner}}" class="surface stack">
+    <view class="between"><view class="section-title">你最容易忘的词</view><text class="private-badge">仅你可见 · 网站画像</text></view>
+    <view wx:for="{{profileWords}}" wx:key="word" class="between">
+      <text class="indonesian">{{item.word}}</text><text class="muted">{{item.cn}}</text>
+    </view>
+    <view wx:if="{{!profileWords.length}}" class="muted">画像暂时读取不到。</view>
+  </view>
+  <view wx:elif="{{onboarding}}" class="surface stack onboarding">
+    <view class="section-title">第一次来？</view>
+    <view>每天 08:00、18:00 各更新一节课，适合 A2–B1 水平。早课里的连载故事有前后情节，想从头看可以去「往期课程」从第一集读起。</view>
+    <view class="between">
+      <button class="text-button" bindtap="earliest">从第一课开始</button>
+      <button class="text-button" bindtap="dismiss">知道了</button>
+    </view>
+  </view>
+
+  <view class="surface compact-lessons">
+    <view class="between"><view class="section-title">今日课程</view><button class="text-button" bindtap="todayPage">去课程 ›</button></view>
+    <button wx:for="{{lessons}}" wx:key="session" class="lesson-link" bindtap="todayPage">
+      <text>{{item.time}}</text><text class="lesson-title">{{item.title.id || item.label}}</text>
+      <text class="muted">{{item.available ? '已学 ' + item.completed + ' / ' + item.rows.length + ' 段' : item.published ? '已发布' : busy ? '读取中' : courseUnavailable ? '暂未读取' : '未发布'}}</text>
+    </button>
+  </view>
+  <view class="muted local-note">评分先存在这台手机上，下一个版本会写回网站的复习系统。</view>
+</view>

@@ -54,3 +54,5 @@ button, navigator { min-height: 44px; }
 .chat-bubble { max-width: 88%; padding: 16rpx 20rpx; border-radius: 26rpx; background: var(--secondary); }
 .right .chat-bubble { background: var(--soft); }
 .chat-cn { margin-top: 8rpx; }
+
+.private-badge { background: #eef3ff; color: #2445b7; font-size: 22rpx; font-weight: 700; border-radius: 100rpx; padding: 4rpx 12rpx; white-space: nowrap; }
