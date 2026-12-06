@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-06T03:51:15.623Z",
+    "runtime_generated_at": "2026-12-06T03:56:06.926Z",
     "lesson_watermark": "2026-12-06 08:00",
     "index_updated": "2026-12-06",
-    "runtime_hash": "85248454b5f342fc5889918a8b35b5e856e50bd4e584717803654442eda96088",
+    "runtime_hash": "f171625a023410ccd55d1a30a0e2da0eded34d202eec664f8c64db81b33e0cc5",
     "index_hash": "afa3aa3b7c7e63c6249cb10d05c28f0b4acee06a19a6a92be9312667d612681c",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
@@ -48,7 +48,12 @@
     ]
   },
   "candidates": {
-    "new_dont": [],
+    "new_dont": [
+      [
+        "singkat",
+        "短的"
+      ]
+    ],
     "new_fuzzy": [],
     "review": [
       [
