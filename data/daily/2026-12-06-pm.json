@@ -1,0 +1,357 @@
+{
+  "date": "2026-12-06",
+  "session": "pm",
+  "time": "18:00",
+  "day": 107,
+  "title": "18:00 晚课｜Surat Sehat dari Puskesmas · 去卫生所开健康证明",
+  "write_status": "lesson_complete",
+  "phase": {
+    "theme_id": "government",
+    "day_role": "weekly_test"
+  },
+  "new_words": [
+    "singkat",
+    "puskesmas"
+  ],
+  "vocab": [
+    {
+      "word": "singkat",
+      "display": "singkat",
+      "audio_text": "singkat",
+      "cn": "简短的；短暂的",
+      "en": "short; brief",
+      "root": "singkat",
+      "root_cn": "短；简短",
+      "formation": "本身是词根。搭配：jawab singkat、pemeriksaan singkat、waktu yang singkat。派生：singkatan（缩写）、menyingkat（缩短）。",
+      "example": "Bisa dijelasin singkat aja, Pak, isi brosur ini apa?",
+      "example_cn": "能简单给我讲讲这本宣传册写的是什么吗？（dijelasin = dijelaskan）",
+      "synonym_note": "singkat 和 pendek：说时间、讲话、文字简短多用 singkat（penjelasan singkat）；pendek 多说东西的长度（rambut pendek）。短信两种都说：pesan singkat / pesan pendek。",
+      "usage_note": "今天新学，是你之前阅读时标过的陌生词。常用：singkat cerita（长话短说）、secara singkat（简要地）。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "puskesmas",
+      "display": "puskesmas",
+      "audio_text": "puskesmas",
+      "cn": "社区卫生服务中心；（政府办的）卫生所",
+      "en": "community health center",
+      "root": "puskesmas",
+      "root_cn": "Pusat Kesehatan Masyarakat 的缩写",
+      "formation": "缩写词：Pusat Kesehatan Masyarakat（社区健康中心）。搭配：ke puskesmas、berobat di puskesmas、puskesmas kecamatan。",
+      "example": "Kalau mencret dua hari nggak berhenti, langsung ke puskesmas aja.",
+      "example_cn": "要是拉肚子两天还不停，直接去卫生所吧。（nggak = tidak）",
+      "synonym_note": "puskesmas、klinik、rumah sakit：puskesmas 是政府办的基层卫生所，看小病、打疫苗、开健康证明，花费少；klinik 多是私人诊所；rumah sakit 是医院。",
+      "usage_note": "今天新学，是你之前阅读时标过的陌生词。开健康证明（surat keterangan sehat）常去 puskesmas。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "mikir",
+      "display": "mikir",
+      "audio_text": "mikir",
+      "cn": "想；考虑（口语）",
+      "en": "to think",
+      "root": "pikir",
+      "root_cn": "想；思考",
+      "formation": "口语形，正式说 berpikir / memikirkan。搭配：mikir dulu、lagi mikir、mikirin（想着某事）。同词根：pikiran、kepikiran。",
+      "example": "Aku lagi mikir mau makan apa biar kenyang sampai sore.",
+      "example_cn": "我在想吃点什么，能撑到傍晚都不饿。（biar = supaya）",
+      "synonym_note": "mikir 和 kepikiran：mikir 是主动去想；kepikiran 是不想想却老想到，常带担心。正式场合说 berpikir。",
+      "usage_note": "很久没复习的词，今晚和同词根的 pikiran 一起练。口语常说：Bentar, aku mikir dulu.（等等，我想一想。）",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "pikiran",
+      "display": "pikiran",
+      "audio_text": "pikiran",
+      "cn": "想法；心思；脑子",
+      "en": "thought; mind",
+      "root": "pikir",
+      "root_cn": "想；思考",
+      "formation": "pikir + -an（名词）。搭配：pikiran tenang（心里踏实）、banyak pikiran（心事重）、berubah pikiran（改主意）。",
+      "example": "Jalan pagi bikin pikiran segar dan daya tahan tubuh naik.",
+      "example_cn": "早上散步让脑子清醒，抵抗力也会提高。（bikin = membuat）",
+      "synonym_note": "pikiran 和 mikir：pikiran 是名词（想法、心思），mikir 是动词（去想）。biar pikiran tenang 里不能换成 mikir。",
+      "usage_note": "很久没复习的词，和 mikir 同词根。让人放心：biar pikiran tenang。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "mepet",
+      "display": "mepet",
+      "audio_text": "mepet",
+      "cn": "时间很紧；挨得很近",
+      "en": "tight (on time); very close",
+      "root": "mepet",
+      "root_cn": "紧挨；逼近",
+      "formation": "口语词，本身是词根。搭配：waktunya mepet、mepet banget、parkir mepet（停得很近）。",
+      "example": "Tenggatnya mepet banget, besok pagi laporannya udah harus masuk.",
+      "example_cn": "期限卡得很紧，明天早上报告就得交上去。（udah = sudah）",
+      "synonym_note": "mepet 和 sempit：sempit 主要说空间窄（gang sempit）；时间紧日常多说 mepet，正式一点说 waktunya terbatas。",
+      "usage_note": "以前答错过、很久没复习的词。说时间紧：Waktu saya mepet banget.",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "title": "Surat Sehat untuk Lamaran · 求职用的健康证明",
+    "text": "Nadia melamar kerja sebagai staf administrasi di kantor kecamatan. Batas kirim berkasnya besok jam sepuluh pagi. Menurut brosur lowongannya, salah satu syaratnya surat keterangan sehat. Pagi ini dia datang ke puskesmas dekat rumahnya.",
+    "cn": "娜迪亚在应聘县区办事处的行政职位。交材料的截止时间是明天上午十点。招聘宣传册上写着，其中一项条件是健康证明。今天上午，她来到家附近的卫生所。"
+  },
+  "dialogue": {
+    "title": "Di Puskesmas · 在卫生所",
+    "twist": 6,
+    "lines": [
+      {
+        "speaker": "Mbak Rina",
+        "id": "Pagi, Kak. Ada yang bisa dibantu?",
+        "cn": "早上好。有什么能帮您的吗？"
+      },
+      {
+        "speaker": "Nadia",
+        "id": "Pagi, Mbak. Saya mau bikin surat keterangan sehat buat lamaran kerja. Syaratnya apa saja untuk surat itu?",
+        "cn": "早上好。我想开一张健康证明，求职要用。开这个证明需要哪些条件？（bikin = membuat，buat = untuk）"
+      },
+      {
+        "speaker": "Mbak Rina",
+        "id": "Bawa KTP sama pas foto aja, Kak. Nanti ada pemeriksaan singkat: tensi, berat badan, sama tes mata. Bayarnya di kasir, struknya jangan dibuang, ya.",
+        "cn": "带身份证和证件照就行。之后有个简单的检查：量血压、称体重，还有测视力。在收银处交钱，小票别扔哦。（sama = dan，tensi = tekanan darah）"
+      },
+      {
+        "speaker": "Nadia",
+        "id": "Syukurlah. Soalnya waktu saya mepet banget, Mbak. Besok jam sepuluh berkasnya udah harus dikirim. Semalam saya mikir, kalau lamarannya gugur gara-gara surat ini, sayang banget.",
+        "cn": "那就好。因为我时间特别紧，明天十点材料就得交上去。昨晚我在想，要是因为这张证明申请作废了，就太可惜了。（udah = sudah，gara-gara = karena）"
+      },
+      {
+        "speaker": "Mbak Rina",
+        "id": "Tenang, Kak. Di puskesmas ini biasanya setengah jam selesai. Sebentar, saya cek jadwal dokternya dulu.",
+        "cn": "别着急。在我们卫生所一般半个小时就办完了。稍等，我先查一下医生的排班。"
+      },
+      {
+        "speaker": "Nadia",
+        "id": "Oke, Mbak. Saya tunggu di sini.",
+        "cn": "好的，我在这儿等。"
+      },
+      {
+        "speaker": "Mbak Rina",
+        "id": "Waduh, Kak. Dokter Hendra lagi cuti, jadi suratnya harus ditandatangani dokter jaga. Masalahnya, dokter jaganya baru datang jam satu siang.",
+        "cn": "哎呀。亨德拉医生在休假，所以证明得由值班医生签字。问题是，值班医生下午一点才来。"
+      },
+      {
+        "speaker": "Nadia",
+        "id": "Masalahnya, jam dua belas saya harus jaga toko ibu saya. Boleh saya titip berkasnya di sini, terus suratnya diambil sore?",
+        "cn": "问题是，十二点我得去看我妈的店。我可以把材料先放在这儿，傍晚再来取证明吗？"
+      },
+      {
+        "speaker": "Mbak Rina",
+        "id": "Boleh, Kak, asalkan pemeriksaannya selesai pagi ini. Biar pikiran Kakak tenang, saya catat nomor HP Kakak. Kalau suratnya udah ditandatangani, saya kabari.",
+        "cn": "可以，只要检查今天上午做完就行。为了让您放心，我记一下您的手机号。证明签好了，我就通知您。（biar = supaya）"
+      },
+      {
+        "speaker": "Nadia",
+        "id": "Wah, makasih banyak, Mbak. Jadi saya nggak kebentur jadwal jaga toko.",
+        "cn": "哇，太感谢了。这样就不会跟看店的时间撞上了。（makasih = terima kasih，nggak = tidak）"
+      }
+    ],
+    "practice": {
+      "role": "Nadia",
+      "lines": [
+        {
+          "speaker": "Nadia",
+          "id": "Saya mau bikin surat keterangan sehat. Syaratnya apa saja?",
+          "cn": "我想开健康证明。需要什么条件？"
+        },
+        {
+          "speaker": "Mbak Rina",
+          "id": "KTP sama pas foto. Pemeriksaannya singkat, kok.",
+          "cn": "身份证和证件照。检查很快的。"
+        },
+        {
+          "speaker": "Nadia",
+          "id": "Waktu saya mepet, besok jam sepuluh harus dikirim.",
+          "cn": "我时间很紧，明天十点就得交。"
+        },
+        {
+          "speaker": "Mbak Rina",
+          "id": "Dokternya baru datang jam satu, Kak.",
+          "cn": "医生下午一点才来。"
+        },
+        {
+          "speaker": "Nadia",
+          "id": "Boleh saya titip berkasnya, terus ambil suratnya sore?",
+          "cn": "我可以把材料先放这儿，傍晚再来取证明吗？"
+        },
+        {
+          "speaker": "Mbak Rina",
+          "id": "Boleh, asalkan diperiksa pagi ini.",
+          "cn": "可以，只要今天上午做完检查。"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "你就是娜迪亚。医生下午一点才来，可你十二点要去看妈妈的店。先说明情况，再问要不要在这儿等，最后请她上午先做检查、证明傍晚再取。",
+      "frame": "Mbak, saya sudah …… , tapi jam dua belas saya harus …… . Apakah saya perlu …… ? Bisa tolong …… ?",
+      "reference_answer": "Mbak, saya sudah bawa semua syaratnya, tapi jam dua belas saya harus jaga toko ibu saya. Apakah saya perlu nunggu dokternya di sini? Bisa tolong pemeriksaannya dilakukan pagi ini, terus suratnya saya ambil sore?",
+      "reference_cn": "我所有材料都带齐了，可十二点我得去看我妈的店。我需要在这儿等医生吗？能请您上午先给我做检查，证明我傍晚再来取吗？（nunggu = menunggu）"
+    },
+    {
+      "kind": "challenge",
+      "mode": "retell",
+      "words": [
+        "pas foto",
+        "surat pengantar",
+        "stempel",
+        "titip",
+        "ditipu"
+      ],
+      "task": "🎤 本周开口挑战：先别看参考，按顺序说说这一周拉卡办居住证明时发生了什么，每集说一个关键情节，尽量用上提示词。",
+      "reference_answer": "Hari Senin, Raka mau bikin surat domisili, tapi dokumen aslinya ketinggalan dan pas foto-nya salah ukuran. Besoknya dia foto ulang, tapi surat pengantar belum ditandatangani Pak RW. Waktu suratnya jadi, namanya kurang satu huruf, dan stempel harus nunggu Pak Lurah. Raka titip suratnya ke Pak RT, lalu buru-buru ke kantor. Pak Lurah minta Raka bicara di acara warga, karena ada nenek yang ditipu. Di dekat api unggun, Raka menolak tawaran pria berjaket hitam dengan tenang.",
+      "reference_cn": "星期一，拉卡要办居住证明，可原件落在住处，证件照尺寸也不对。第二天他重拍了照片，可介绍信上社区长还没签字。证明办好时，名字少了一个字母，盖章还得等区长。拉卡把证明托给邻里组长，自己赶去上班。区长请拉卡在居民活动上讲讲，因为有位老奶奶被骗了。篝火旁，拉卡平静地拒绝了那个穿黑夹克男人的报价。（bikin = membuat，nunggu = menunggu）"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Mbak Rina: “Kok diem aja, Kak? Lagi ___ apa?” Nadia: “Soal jadwal besok, Mbak.”",
+        "options": [
+          "pikiran",
+          "mikir",
+          "pemikiran",
+          "dipikir"
+        ],
+        "answer_index": 1,
+        "answer": "mikir",
+        "explain": "lagi mikir apa＝在想什么，这里要动词 mikir。pikiran、pemikiran 是名词；dipikir 是被动。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Nadia: “Semua syarat udah aku cek semalam, biar ___ tenang.”",
+        "options": [
+          "kepikiran",
+          "mikir",
+          "pikiran",
+          "kelabakan"
+        ],
+        "answer_index": 2,
+        "answer": "pikiran",
+        "explain": "pikiran tenang＝心里踏实，要用名词 pikiran。mikir 是动词；kepikiran 是放不下心；kelabakan 是手忙脚乱。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Surat pernyataan ini harus ditempel ___ sepuluh ribu dulu, baru ditandatangani.",
+        "options": [
+          "materai",
+          "stempel",
+          "legalisir",
+          "pas foto"
+        ],
+        "answer_index": 0,
+        "answer": "materai",
+        "explain": "先贴再签字的是印花税票 materai。stempel 是盖章；legalisir 是认证复印件；pas foto 是证件照。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Pagi tadi aku ___ nyari pas foto, ternyata keselip di dalam map.",
+        "options": [
+          "nyaris",
+          "mepet",
+          "kepikiran",
+          "kelabakan"
+        ],
+        "answer_index": 3,
+        "answer": "kelabakan",
+        "explain": "慌着到处找用 kelabakan，后面常接 nyari。nyaris 是差点；mepet 说时间紧；kepikiran 是老惦记着。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Waktu saya ___ banget, besok jam sepuluh berkasnya harus masuk.（时间很紧）",
+        "answer": "mepet",
+        "explain": "时间紧日常说 mepet banget。sempit 主要说空间窄。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Tolong jawab ___ aja, Mbak: bisa atau nggak?（简短地）",
+        "answer": "singkat",
+        "explain": "说话、回答简短用 singkat。pendek 多说东西的长度。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Ibu lagi sakit, jadi aku bawa ___ supaya bisa ambil KTP-nya.（委托书）",
+        "answer": "surat kuasa",
+        "explain": "替别人办事、取证件要带 surat kuasa。surat pengantar 是邻里组长开的介绍信。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列印尼语：我需要带邻里组长开的介绍信吗？",
+        "tokens": [
+          "Apakah",
+          "saya perlu",
+          "bawa",
+          "surat pengantar",
+          "dari Pak RT?"
+        ],
+        "answer": "Apakah saya perlu bawa surat pengantar dari Pak RT?",
+        "answer_cn": "我需要带邻里组长开的介绍信吗？",
+        "explain": "本周句型 Apakah saya perlu …? 后面直接接要做的事：bawa …。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列印尼语：我可以用 App 取卫生所的排队号吗？",
+        "tokens": [
+          "Boleh saya",
+          "ambil",
+          "nomor antrean",
+          "puskesmas",
+          "lewat aplikasi?"
+        ],
+        "answer": "Boleh saya ambil nomor antrean puskesmas lewat aplikasi?",
+        "answer_cn": "我可以用 App 取卫生所的排队号吗？",
+        "explain": "Boleh saya … 礼貌地请求；“卫生所的排队号”是 nomor antrean puskesmas，修饰语放后面。"
+      }
+    ],
+    "week_words": [
+      "kelabakan",
+      "materai",
+      "surat kuasa",
+      "surat pengantar",
+      "nomor antrean",
+      "kepikiran",
+      "stempel"
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "mepet",
+      "singkat",
+      "mikir"
+    ],
+    "patterns": [
+      {
+        "pattern": "Boleh saya …?",
+        "cn": "我可以……吗？",
+        "function": "make-request",
+        "example": "Boleh saya titip berkasnya di sini, terus suratnya diambil sore?",
+        "example_cn": "我可以把材料先放在这儿，傍晚再来取证明吗？"
+      },
+      {
+        "pattern": "Syaratnya apa saja untuk …?",
+        "cn": "办……需要哪些条件？",
+        "function": "ask-requirement",
+        "example": "Syaratnya apa saja untuk surat itu?",
+        "example_cn": "开这个证明需要哪些条件？"
+      }
+    ]
+  }
+}
