@@ -52,6 +52,30 @@
         {"word": "coret", "cn": "涂改；划掉", "formal": "mencoret", "note": "Formulirnya jangan dicoret-coret, nanti ditolak. 表格别涂改，不然会被退"},
         {"word": "calo", "cn": "黄牛；（非正规）代办中介", "formal": "", "note": "Jangan lewat calo, urus sendiri saja. 别找黄牛，自己办"}
       ]
+    },
+    {
+      "theme_id": "health",
+      "start_date": "2026-12-07",
+      "approved": true,
+      "approved_note": "2026-12-06 起草，用户可在周一早课前划掉",
+      "words": [
+        {"word": "puskesmas", "cn": "社区卫生所", "formal": "Pusat Kesehatan Masyarakat", "note": "Kalau cuma demam, ke puskesmas saja. 只是发烧的话去卫生所就行"},
+        {"word": "BPJS", "cn": "国家医保", "formal": "BPJS Kesehatan", "note": "挂号常被问：Pakai BPJS atau umum? 用医保还是自费？"},
+        {"word": "poli", "cn": "门诊科室", "formal": "poliklinik", "note": "Daftar ke poli umum dulu, Bu. 先挂普通门诊"},
+        {"word": "tensi", "cn": "量血压；血压", "formal": "tekanan darah", "note": "Tensi dulu ya, Pak, sebelum ketemu dokter. 看医生前先量个血压"},
+        {"word": "meriang", "cn": "发冷发热、浑身不舒服", "formal": "", "note": "Sejak semalam saya meriang. 从昨晚开始我就发冷发热"},
+        {"word": "masuk angin", "cn": "着凉；受了风（浑身不适）", "formal": "", "note": "Kayaknya cuma masuk angin, Dok. 好像只是着凉了"},
+        {"word": "lemas", "cn": "浑身无力；没劲", "formal": "", "note": "Badan saya lemas, tidak mau makan. 浑身没劲，不想吃东西"},
+        {"word": "pegal", "cn": "（肌肉）酸痛", "formal": "", "note": "常说 pegal-pegal：Badan saya pegal-pegal semua. 我浑身酸痛"},
+        {"word": "kambuh", "cn": "（老毛病）又犯了；复发", "formal": "", "note": "Maag saya kambuh lagi. 我胃病又犯了"},
+        {"word": "apotek", "cn": "药店", "formal": "", "note": "也写 apotik：Obatnya beli di apotek depan saja. 药就在前面药店买"},
+        {"word": "aturan pakai", "cn": "用法用量（药盒上）", "formal": "", "note": "Aturan pakainya 3x1 sesudah makan. 一天三次、每次一粒，饭后吃"},
+        {"word": "antibiotik", "cn": "抗生素", "formal": "", "note": "Antibiotiknya harus dihabiskan, ya. 抗生素要吃完"},
+        {"word": "salep", "cn": "药膏", "formal": "", "note": "Salepnya dioles dua kali sehari. 药膏一天抹两次"},
+        {"word": "kontrol", "cn": "复诊", "formal": "periksa ulang", "note": "Minggu depan kontrol lagi, ya. 下周再来复诊"},
+        {"word": "rujukan", "cn": "转诊单；转诊", "formal": "surat rujukan", "note": "Minta rujukan dari puskesmas ke rumah sakit. 让卫生所开转诊单去医院"},
+        {"word": "surat sakit", "cn": "病假条", "formal": "surat keterangan sakit", "note": "Dok, boleh minta surat sakit untuk kantor? 医生，能开张病假条给公司吗？"}
+      ]
     }
   ]
 }
