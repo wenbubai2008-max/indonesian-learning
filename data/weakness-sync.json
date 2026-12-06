@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-05T15:06:35.194Z",
+  "updated_at": "2026-12-06T03:49:31.841Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -3531,8 +3531,9 @@
     "berbisik": {
       "word": "berbisik",
       "status": "active",
-      "updated_at": "2026-10-14T07:00:43.561Z",
+      "updated_at": "2026-12-06T03:49:01.549Z",
       "display": "berbisik",
+      "cn": "低声说",
       "reasons": [
         "memory_dont"
       ],
@@ -32862,14 +32863,18 @@
     "canggung": {
       "word": "canggung",
       "status": "active",
-      "updated_at": "2026-11-14T08:25:51.989Z",
+      "updated_at": "2026-12-06T03:49:21.548Z",
       "display": "canggung",
       "cn": "尴尬拘谨；相处不自然",
       "root": "canggung",
       "root_cn": "拘谨；不自然",
       "last_review": "2026-11-14T08:25:51.925Z",
+      "source": "每日学习阅读",
+      "source_date": "2026-12-06",
+      "session": "08:00",
       "reasons": [
-        "memory_dont"
+        "memory_dont",
+        "manual_unknown"
       ],
       "wrong_count": 0,
       "right_streak": 1
