@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T03:49:31.841Z",
+  "updated_at": "2026-12-06T03:52:20.738Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -8278,8 +8278,11 @@
     "pers": {
       "word": "pers",
       "status": "active",
-      "updated_at": "2026-11-13T06:25:08.099Z",
+      "updated_at": "2026-12-06T03:51:37.277Z",
       "display": "pers",
+      "cn": "媒体；新闻界",
+      "root": "pers",
+      "root_cn": "新闻界；媒体",
       "last_review": "2026-11-13T06:25:08.036Z",
       "reasons": [
         "memory_fuzzy"
@@ -33386,6 +33389,21 @@
         "lesson_wrong"
       ],
       "wrong_count": 1,
+      "right_streak": 0
+    },
+    "singkat": {
+      "word": "singkat",
+      "status": "active",
+      "updated_at": "2026-12-06T03:52:10.483Z",
+      "display": "singkat",
+      "cn": "短的",
+      "source": "每日学习阅读",
+      "source_date": "2026-12-06",
+      "session": "08:00",
+      "reasons": [
+        "manual_unknown"
+      ],
+      "wrong_count": 0,
       "right_streak": 0
     }
   }
