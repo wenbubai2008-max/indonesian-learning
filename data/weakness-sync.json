@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T03:59:47.813Z",
+  "updated_at": "2026-12-06T04:01:16.148Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -33401,6 +33401,21 @@
       "display": "singkat",
       "cn": "短的",
       "source": "每日学习阅读",
+      "source_date": "2026-12-06",
+      "session": "08:00",
+      "reasons": [
+        "manual_unknown"
+      ],
+      "wrong_count": 0,
+      "right_streak": 0
+    },
+    "puskesmas": {
+      "word": "puskesmas",
+      "status": "active",
+      "updated_at": "2026-12-06T04:01:05.678Z",
+      "display": "puskesmas",
+      "cn": "健康中心",
+      "source": "每日学习高频句子",
       "source_date": "2026-12-06",
       "session": "08:00",
       "reasons": [
