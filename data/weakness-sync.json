@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T03:52:20.738Z",
+  "updated_at": "2026-12-06T03:59:47.813Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -20676,19 +20676,20 @@
     "berantakan": {
       "word": "berantakan",
       "status": "active",
-      "updated_at": "2026-11-18T13:52:39.822Z",
+      "updated_at": "2026-12-06T03:59:11.599Z",
       "display": "berantakan",
       "cn": "乱七八糟；凌乱；（计划）全乱了",
       "root": "berantak",
       "root_cn": "乱；散乱",
       "last_wrong": "2026-11-18T13:52:39.732Z",
       "last_review": "2026-11-18T13:52:39.732Z",
-      "source": "课程回想",
-      "source_date": "2026-11-18",
-      "session": "18:00",
+      "source": "每日学习高频句子",
+      "source_date": "2026-12-06",
+      "session": "08:00",
       "reasons": [
         "memory_dont",
-        "lesson_wrong"
+        "lesson_wrong",
+        "manual_unknown"
       ],
       "wrong_count": 2,
       "right_streak": 0
@@ -23712,8 +23713,10 @@
     "jelasin": {
       "word": "jelasin",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:01:14.701Z",
+      "updated_at": "2026-12-06T03:59:37.534Z",
       "display": "jelasin",
+      "cn": "解释；说明",
+      "root": "jelas",
       "last_review": "2026-09-12T17:06:35.670Z",
       "last_mastered": "2026-09-12T17:06:35.670Z",
       "reasons": [],
