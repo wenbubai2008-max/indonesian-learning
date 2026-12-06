@@ -6430,29 +6430,33 @@ window.DAILY_VOCAB_DB = [
     "cn": "时间很紧；卡得很近",
     "en": "tight; close to the deadline",
     "root": "mepet",
-    "example": "Karena waktunya mepet, malam ini aku cuma kerjain yang paling penting.",
-    "example_cn": "因为时间很紧，今晚我只处理最重要的事情。",
+    "example": "Tenggatnya mepet banget, besok pagi laporannya udah harus masuk.",
+    "example_cn": "期限卡得很紧，明天早上报告就得交上去。（udah = sudah）",
     "categories": [
       "每日学习",
       "08:00",
-      "19:00"
+      "19:00",
+      "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-04 08:00",
-    "last_seen": "2026-10-20 08:00",
+    "last_seen": "2026-12-06 18:00",
     "sessions": [
       "08:00",
-      "19:00"
+      "19:00",
+      "18:00"
     ],
     "dates": [
       "2026-09-04",
-      "2026-10-20"
+      "2026-10-20",
+      "2026-12-06"
     ],
     "root_cn": "紧挨；逼近；时间很紧",
     "lesson_occurrences": [
       "2026-09-04 08:00",
       "2026-09-04 19:00",
-      "2026-10-20 08:00"
+      "2026-10-20 08:00",
+      "2026-12-06 18:00"
     ]
   },
   {
@@ -12105,25 +12109,29 @@ window.DAILY_VOCAB_DB = [
     "en": "thought / mind",
     "root": "pikir",
     "root_cn": "想；思考",
-    "example": "Malam hari kadang pikiranku masih penuh.",
-    "example_cn": "晚上有时我的脑子里还是很多事情。",
+    "example": "Jalan pagi bikin pikiran segar dan daya tahan tubuh naik.",
+    "example_cn": "早上散步让脑子清醒，抵抗力也会提高。（bikin = membuat）",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-18 08:00",
-    "last_seen": "2026-10-20 08:00",
+    "last_seen": "2026-12-06 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
       "2026-09-18",
-      "2026-10-20"
+      "2026-10-20",
+      "2026-12-06"
     ],
     "lesson_occurrences": [
       "2026-09-18 08:00",
-      "2026-10-20 08:00"
+      "2026-10-20 08:00",
+      "2026-12-06 18:00"
     ]
   },
   {
@@ -16097,25 +16105,29 @@ window.DAILY_VOCAB_DB = [
     "en": "think (colloquial)",
     "root": "pikir",
     "root_cn": "想；思考",
-    "example": "Aku lagi mikir cara yang paling praktis.",
-    "example_cn": "我正在想最实用的办法。",
+    "example": "Aku lagi mikir mau makan apa biar kenyang sampai sore.",
+    "example_cn": "我在想吃点什么，能撑到傍晚都不饿。（biar = supaya）",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-28 08:00",
-    "last_seen": "2026-10-20 08:00",
+    "last_seen": "2026-12-06 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
       "2026-09-28",
-      "2026-10-20"
+      "2026-10-20",
+      "2026-12-06"
     ],
     "lesson_occurrences": [
       "2026-09-28 08:00",
-      "2026-10-20 08:00"
+      "2026-10-20 08:00",
+      "2026-12-06 18:00"
     ]
   },
   {
@@ -35332,6 +35344,56 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-03 18:00"
+    ]
+  },
+  {
+    "word": "singkat",
+    "cn": "简短的；短暂的",
+    "en": "short; brief",
+    "root": "singkat",
+    "root_cn": "短；简短",
+    "example": "Bisa dijelasin singkat aja, Pak, isi brosur ini apa?",
+    "example_cn": "能简单给我讲讲这本宣传册写的是什么吗？（dijelasin = dijelaskan）",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-06 18:00",
+    "last_seen": "2026-12-06 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-06"
+    ],
+    "lesson_occurrences": [
+      "2026-12-06 18:00"
+    ]
+  },
+  {
+    "word": "puskesmas",
+    "cn": "社区卫生服务中心；（政府办的）卫生所",
+    "en": "community health center",
+    "root": "puskesmas",
+    "root_cn": "Pusat Kesehatan Masyarakat 的缩写",
+    "example": "Kalau mencret dua hari nggak berhenti, langsung ke puskesmas aja.",
+    "example_cn": "要是拉肚子两天还不停，直接去卫生所吧。（nggak = tidak）",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-06 18:00",
+    "last_seen": "2026-12-06 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-06"
+    ],
+    "lesson_occurrences": [
+      "2026-12-06 18:00"
     ]
   }
 ];

@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-06",
-    "session": "pm",
-    "time": "18:00",
-    "day": 107
+    "date": "2026-12-07",
+    "session": "am",
+    "time": "08:00",
+    "day": 108
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-06T09:41:11.031Z",
-    "lesson_watermark": "2026-12-06 08:00",
+    "runtime_generated_at": "2026-12-06T10:49:16.393Z",
+    "lesson_watermark": "2026-12-06 18:00",
     "index_updated": "2026-12-06",
-    "runtime_hash": "c373cbcf0762482959fb12dcc69bb1ed4f88ecfadcf2bf43f736ff649c3570c2",
-    "index_hash": "afa3aa3b7c7e63c6249cb10d05c28f0b4acee06a19a6a92be9312667d612681c",
+    "runtime_hash": "1eb15496fd89ad3657612d531c4a3c10b964237c59f0f4c2806500c9a1884461",
+    "index_hash": "01ca93c6a6fe7febbcc8b116b9831f3ce8923afaa62cc6e1b54208f8644381e1",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
   "schema": {
@@ -50,12 +50,12 @@
   "candidates": {
     "new_dont": [
       [
-        "singkat",
-        "短的"
+        "bpjs",
+        "国家医保"
       ],
       [
-        "puskesmas",
-        "健康中心"
+        "poli",
+        "门诊科室"
       ]
     ],
     "new_fuzzy": [],
@@ -2161,16 +2161,6 @@
         "样子；外形"
       ],
       [
-        "mikir",
-        2,
-        0,
-        "",
-        "2026-11-23T04:36:44.824Z",
-        "想；思考（口语）",
-        "pikir",
-        "想；思考"
-      ],
-      [
         "roboh",
         2,
         0,
@@ -2189,26 +2179,6 @@
         "把时间/安排调到刚好合适（口语）",
         "pas",
         "刚好；合适"
-      ],
-      [
-        "pikiran",
-        3,
-        0,
-        "",
-        "2026-11-18T07:07:16.711Z",
-        "思想",
-        "pikir",
-        "想；思考"
-      ],
-      [
-        "mepet",
-        4,
-        1,
-        "2026-10-19T06:05:32.140Z",
-        "2026-11-29T03:47:16.474Z",
-        "时间很紧；卡得很近",
-        "mepet",
-        "紧挨；逼近；时间很紧"
       ],
       [
         "darurat",
@@ -2259,6 +2229,36 @@
         "收入；进账",
         "masuk",
         "进入"
+      ],
+      [
+        "membutuhkan",
+        4,
+        1,
+        "2026-09-19T03:56:12.208Z",
+        "2026-11-18T07:08:09.616Z",
+        "需要",
+        "butuh",
+        "需要"
+      ],
+      [
+        "empuk",
+        2,
+        0,
+        "",
+        "2026-11-30T03:50:03.910Z",
+        "软的；松软的；软嫩的",
+        "",
+        ""
+      ],
+      [
+        "menyegarkan",
+        2,
+        0,
+        "",
+        "2026-11-30T03:49:21.152Z",
+        "使清爽；使精神焕发",
+        "segar",
+        "清新；清爽"
       ],
       [
         "resi",
@@ -2509,66 +2509,6 @@
         "划掉；（在纸上）涂改",
         "coret",
         "划线；划痕"
-      ],
-      [
-        "gurih",
-        2,
-        0,
-        "",
-        "2026-11-29T01:37:08.653Z",
-        "鲜香；咸香可口",
-        "gurih",
-        "鲜香"
-      ],
-      [
-        "lezat",
-        2,
-        0,
-        "",
-        "2026-11-22T01:48:07.098Z",
-        "美味的；可口的",
-        "lezat",
-        "美味"
-      ],
-      [
-        "kejam",
-        2,
-        0,
-        "",
-        "2026-11-20T05:15:51.388Z",
-        "残忍；狠心；过分",
-        "kejam",
-        "残忍"
-      ],
-      [
-        "kenyal",
-        2,
-        0,
-        "",
-        "2026-11-29T03:42:06.911Z",
-        "Q弹；有嚼劲（有弹性）",
-        "kenyal",
-        "有弹性"
-      ],
-      [
-        "wawancara",
-        3,
-        0,
-        "",
-        "2026-11-23T04:52:11.963Z",
-        "面试；采访",
-        "wawancara",
-        "面试；采访"
-      ],
-      [
-        "menuju",
-        2,
-        0,
-        "",
-        "2026-11-23T04:34:12.028Z",
-        "朝向；前往",
-        "tuju",
-        "方向；目标"
       ]
     ],
     "focus": [
@@ -2848,30 +2788,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-11-29",
-      "session": "am",
-      "review_core": [
-        "tertahan",
-        "membayangkan",
-        "angkot",
-        "bundaran",
-        "cerai"
-      ],
-      "new_words": []
-    },
-    {
-      "date": "2026-11-29",
-      "session": "pm",
-      "review_core": [
-        "ketinggalan",
-        "meninggal",
-        "meninggalkan",
-        "lamaran kerja",
-        "penyayang"
-      ],
-      "new_words": []
-    },
-    {
       "date": "2026-11-30",
       "session": "am",
       "review_core": [
@@ -3050,73 +2966,34 @@
         "gejala"
       ],
       "new_words": []
+    },
+    {
+      "date": "2026-12-06",
+      "session": "pm",
+      "review_core": [
+        "mikir",
+        "pikiran",
+        "mepet"
+      ],
+      "new_words": [
+        "singkat",
+        "puskesmas"
+      ]
     }
   ],
   "previous_pm": {
-    "date": "2026-12-05",
-    "new_words": [],
-    "review_core": [
-      "kepikiran",
-      "sial",
-      "kawasan",
-      "kelabakan",
-      "nyaris"
-    ]
-  },
-  "same_day_am": {
     "date": "2026-12-06",
-    "vocab": [
-      [
-        "gurih",
-        "鲜香；咸香可口",
-        "savory",
-        "gurih",
-        "鲜香"
-      ],
-      [
-        "lezat",
-        "美味的；可口的",
-        "delicious",
-        "lezat",
-        "美味"
-      ],
-      [
-        "kejam",
-        "残忍；狠心；过分",
-        "cruel",
-        "kejam",
-        "残忍"
-      ],
-      [
-        "kenyal",
-        "Q弹；有嚼劲",
-        "chewy; springy",
-        "kenyal",
-        "有弹性"
-      ],
-      [
-        "wawancara",
-        "面试；采访",
-        "interview",
-        "wawancara",
-        "面谈；采访"
-      ],
-      [
-        "menuju",
-        "朝……去；前往",
-        "heading to; toward",
-        "tuju",
-        "方向；目标"
-      ]
+    "new_words": [
+      "singkat",
+      "puskesmas"
     ],
-    "review_vocab": [
-      "beresin",
-      "nimpalin",
-      "boros",
-      "gang",
-      "gejala"
+    "review_core": [
+      "mikir",
+      "pikiran",
+      "mepet"
     ]
   },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
