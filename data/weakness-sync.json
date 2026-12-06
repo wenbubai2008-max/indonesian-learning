@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T04:09:49.900Z",
+  "updated_at": "2026-12-06T07:22:51.994Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -763,15 +763,15 @@
     "antara": {
       "word": "antara",
       "status": "active",
-      "updated_at": "2026-11-06T01:57:26.811Z",
+      "updated_at": "2026-12-06T04:09:58.327Z",
       "display": "antara",
       "cn": "之间",
-      "last_review": "2026-11-06T01:57:26.752Z",
+      "last_review": "2026-12-06T04:09:58.258Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "berbagai": {
       "word": "berbagai",
@@ -914,16 +914,16 @@
     "hukum": {
       "word": "hukum",
       "status": "active",
-      "updated_at": "2026-11-06T01:57:35.596Z",
+      "updated_at": "2026-12-06T04:10:11.721Z",
       "display": "hukum",
       "cn": "法律；惩罚",
       "root": "hukum",
-      "last_review": "2026-11-06T01:57:35.540Z",
+      "last_review": "2026-12-06T04:10:11.654Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "menuju": {
       "word": "menuju",
@@ -1033,17 +1033,17 @@
     "melalui": {
       "word": "melalui",
       "status": "active",
-      "updated_at": "2026-11-17T09:06:22.556Z",
+      "updated_at": "2026-12-06T04:10:14.261Z",
       "display": "melalui",
       "cn": "通过；经由；从……经过",
       "root": "lalu",
       "root_cn": "经过；过去",
-      "last_review": "2026-11-06T01:57:38.989Z",
+      "last_review": "2026-12-06T04:10:14.194Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "seluruh": {
       "word": "seluruh",
@@ -1198,14 +1198,14 @@
     "gua": {
       "word": "gua",
       "status": "active",
-      "updated_at": "2026-11-06T01:57:32.878Z",
+      "updated_at": "2026-12-06T04:10:10.269Z",
       "display": "gua",
-      "last_review": "2026-11-06T01:57:32.821Z",
+      "last_review": "2026-12-06T04:10:10.198Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "barang": {
       "word": "barang",
@@ -1497,13 +1497,13 @@
     "terdapat": {
       "word": "terdapat",
       "status": "active",
-      "updated_at": "2026-11-06T01:57:23.830Z",
+      "updated_at": "2026-12-06T04:09:54.010Z",
       "display": "terdapat",
       "cn": "有；存在；（在某处）可以找到",
       "root": "dapat",
       "root_cn": "得到；能",
       "last_wrong": "2026-10-27T03:07:19.186Z",
-      "last_review": "2026-11-06T01:57:23.770Z",
+      "last_review": "2026-12-06T04:09:53.943Z",
       "source": "课程小测",
       "source_date": "2026-10-27",
       "session": "08:00",
@@ -1512,7 +1512,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 3
+      "right_streak": 4
     },
     "selasa": {
       "word": "selasa",
@@ -6746,14 +6746,14 @@
     "mencampur": {
       "word": "mencampur",
       "status": "active",
-      "updated_at": "2026-11-06T01:57:44.030Z",
+      "updated_at": "2026-12-06T04:10:16.831Z",
       "display": "mencampur",
-      "last_review": "2026-11-06T01:57:43.966Z",
+      "last_review": "2026-12-06T04:10:16.764Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "mengapung": {
       "word": "mengapung",
@@ -7538,14 +7538,14 @@
     "penulis": {
       "word": "penulis",
       "status": "active",
-      "updated_at": "2026-11-06T01:58:01.437Z",
+      "updated_at": "2026-12-06T04:10:38.184Z",
       "display": "penulis",
-      "last_review": "2026-11-06T01:58:01.381Z",
+      "last_review": "2026-12-06T04:10:38.117Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "apabila": {
       "word": "apabila",
@@ -7844,15 +7844,15 @@
     "usia": {
       "word": "usia",
       "status": "active",
-      "updated_at": "2026-12-03T01:32:25.232Z",
+      "updated_at": "2026-12-06T04:10:20.983Z",
       "display": "usia",
       "cn": "年龄；年纪",
-      "last_review": "2026-11-06T01:57:46.294Z",
+      "last_review": "2026-12-06T04:10:20.916Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "angka": {
       "word": "angka",
@@ -7915,14 +7915,14 @@
     "alami": {
       "word": "alami",
       "status": "active",
-      "updated_at": "2026-11-06T01:57:58.940Z",
+      "updated_at": "2026-12-06T04:10:36.455Z",
       "display": "alami",
-      "last_review": "2026-11-06T01:57:58.883Z",
+      "last_review": "2026-12-06T04:10:36.388Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "manfaat": {
       "word": "manfaat",
@@ -8318,17 +8318,17 @@
     "terkadang": {
       "word": "terkadang",
       "status": "active",
-      "updated_at": "2026-12-03T01:33:41.272Z",
+      "updated_at": "2026-12-06T04:10:05.601Z",
       "display": "terkadang",
       "cn": "有时；有时候",
       "root": "kadang",
       "root_cn": "有时",
-      "last_review": "2026-11-06T01:57:30.665Z",
+      "last_review": "2026-12-06T04:10:05.532Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "belanja": {
       "word": "belanja",
@@ -19654,13 +19654,13 @@
     "teratur": {
       "word": "teratur",
       "status": "active",
-      "updated_at": "2026-11-06T01:57:19.127Z",
+      "updated_at": "2026-12-06T04:09:51.061Z",
       "display": "teratur",
       "cn": "有规律的；有条理的",
       "root": "atur",
       "root_cn": "安排、整理",
       "last_wrong": "2026-11-01T04:04:10.422Z",
-      "last_review": "2026-11-06T01:57:19.003Z",
+      "last_review": "2026-12-06T04:09:50.991Z",
       "source": "课程小测",
       "source_date": "2026-11-01",
       "session": "08:00",
@@ -19670,7 +19670,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 3
+      "right_streak": 4
     },
     "dorong": {
       "word": "dorong",
@@ -19833,16 +19833,16 @@
     "kurir": {
       "word": "kurir",
       "status": "active",
-      "updated_at": "2026-11-06T01:57:48.995Z",
+      "updated_at": "2026-12-06T04:10:22.717Z",
       "display": "kurir",
       "cn": "快递员",
       "root": "kurir",
-      "last_review": "2026-11-06T01:57:48.938Z",
+      "last_review": "2026-12-06T04:10:22.648Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "mengelilingi": {
       "word": "mengelilingi",
@@ -20678,7 +20678,7 @@
       "status": "active",
       "updated_at": "2026-12-06T03:59:11.599Z",
       "display": "berantakan",
-      "cn": "乱七八糟；凌乱；（计划）全乱了",
+      "cn": "乱七八糟；一团乱；很凌乱",
       "root": "berantak",
       "root_cn": "乱；散乱",
       "last_wrong": "2026-11-18T13:52:39.732Z",
@@ -22614,13 +22614,13 @@
     "tanggung jawab": {
       "word": "tanggung jawab",
       "status": "active",
-      "updated_at": "2026-11-06T01:57:54.580Z",
+      "updated_at": "2026-12-06T04:10:32.420Z",
       "display": "tanggung jawab",
       "cn": "责任",
       "root": "tanggung",
       "root_cn": "承担",
       "last_wrong": "2026-10-27T14:17:21.987Z",
-      "last_review": "2026-11-06T01:57:54.520Z",
+      "last_review": "2026-12-06T04:10:32.354Z",
       "source": "课程小测",
       "source_date": "2026-10-27",
       "session": "18:00",
@@ -22629,7 +22629,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 2
+      "right_streak": 3
     },
     "atasan": {
       "word": "atasan",
@@ -24563,13 +24563,13 @@
     "lancar": {
       "word": "lancar",
       "status": "active",
-      "updated_at": "2026-11-06T01:57:51.600Z",
+      "updated_at": "2026-12-06T04:10:26.132Z",
       "display": "lancar",
       "cn": "顺利；顺畅；流利",
       "root": "lancar",
       "root_cn": "顺畅",
       "last_wrong": "2026-10-27T14:17:38.631Z",
-      "last_review": "2026-11-06T01:57:51.543Z",
+      "last_review": "2026-12-06T04:10:26.065Z",
       "source": "课程小测",
       "source_date": "2026-10-27",
       "session": "18:00",
@@ -24578,7 +24578,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 2
+      "right_streak": 3
     },
     "jam buka": {
       "word": "jam buka",
