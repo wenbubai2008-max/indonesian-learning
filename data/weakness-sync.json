@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T04:01:16.148Z",
+  "updated_at": "2026-12-06T04:09:49.900Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -597,19 +597,19 @@
     "kebentur": {
       "word": "kebentur",
       "status": "active",
-      "updated_at": "2026-11-06T01:57:02.889Z",
+      "updated_at": "2026-12-06T04:09:17.449Z",
       "display": "kebentur",
       "cn": "碰上阻碍；卡在限制上（口语）",
       "root": "bentur",
       "root_cn": "碰撞；撞上",
       "last_wrong": "2026-10-26T07:48:12.878Z",
-      "last_review": "2026-11-06T01:57:02.752Z",
+      "last_review": "2026-12-06T04:09:17.379Z",
       "last_mastered": "2026-09-22T08:18:21.172Z",
       "reasons": [
         "memory_dont"
       ],
       "wrong_count": 2,
-      "right_streak": 3
+      "right_streak": 4
     },
     "nanggung": {
       "word": "nanggung",
@@ -28544,13 +28544,13 @@
     "mengesankan": {
       "word": "mengesankan",
       "status": "active",
-      "updated_at": "2026-11-06T01:57:16.487Z",
+      "updated_at": "2026-12-06T04:09:39.647Z",
       "display": "mengesankan",
       "cn": "令人印象深刻的",
       "root": "kesan",
       "root_cn": "印象",
       "last_wrong": "2026-10-26T07:52:01.844Z",
-      "last_review": "2026-11-06T01:57:16.361Z",
+      "last_review": "2026-12-06T04:09:39.578Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -28558,7 +28558,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 1,
-      "right_streak": 3
+      "right_streak": 4
     },
     "mengecewakan": {
       "word": "mengecewakan",
@@ -30602,13 +30602,13 @@
     "penanganan": {
       "word": "penanganan",
       "status": "active",
-      "updated_at": "2026-12-01T08:00:37.237Z",
+      "updated_at": "2026-12-06T04:09:31.275Z",
       "display": "penanganan",
       "cn": "处理；应对（过程）",
       "root": "tangan",
       "root_cn": "手",
       "last_wrong": "2026-11-23T12:46:51.522Z",
-      "last_review": "2026-11-23T12:46:51.522Z",
+      "last_review": "2026-12-06T04:09:31.206Z",
       "source": "课程小测",
       "source_date": "2026-11-23",
       "session": "18:00",
@@ -30618,7 +30618,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 5,
-      "right_streak": 0
+      "right_streak": 1
     },
     "tuntas": {
       "word": "tuntas",
@@ -33362,18 +33362,18 @@
     "nomor antrean": {
       "word": "nomor antrean",
       "status": "active",
-      "updated_at": "2026-12-04T02:51:46.547Z",
+      "updated_at": "2026-12-06T04:09:03.976Z",
       "display": "nomor antrean",
       "cn": "排队号；取号的号码",
       "root": "antre",
       "root_cn": "排队",
       "last_wrong": "2026-12-03T01:53:30.489Z",
-      "last_review": "2026-12-04T02:51:46.468Z",
+      "last_review": "2026-12-06T04:09:03.901Z",
       "reasons": [
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 1
+      "right_streak": 2
     },
     "kode pos": {
       "word": "kode pos",
