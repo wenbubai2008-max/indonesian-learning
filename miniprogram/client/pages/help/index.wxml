@@ -1,0 +1,15 @@
+<view class="container stack">
+  <view class="surface stack">
+    <view class="section-title">印尼语学习</view>
+    <view>这是印尼语每日课程的随身复习版，适合 A2–B1 水平。</view>
+    <view>每天 08:00 和 18:00（雅加达时间）各更新一节课。</view>
+  </view>
+  <view class="surface stack">
+    <view class="section-title">怎么用</view>
+    <view>先刷一组卡片，有空再到「课程」看完整内容。想从头读早课连载，可以在「我」的往期课程里打开第一课。</view>
+  </view>
+  <view class="surface stack">
+    <view class="section-title">学习记录</view>
+    <view>刷卡记录和收藏只保存在这台手机上。换手机或删除小程序会清空这些记录。</view>
+  </view>
+</view>

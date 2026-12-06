@@ -1,0 +1,19 @@
+.home-heading { gap: 16rpx; }
+.date-label { font-size: 44rpx; font-weight: 700; }
+.daily { display: flex; align-items: center; gap: 30rpx; }
+.ring { width: 128rpx; height: 128rpx; border-radius: 50%; background: #e6ebfa; display: flex; flex: none; align-items: center; justify-content: center; }
+.ring > view { width: 108rpx; height: 108rpx; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #2445b7; }
+.ring-target { font-size: 22rpx; color: #5f6675; white-space: pre; }
+.primary-deck { padding: 36rpx 28rpx; border-radius: 28rpx; background: #3157d5; color: #fff; text-align: left; width: 100%; }
+.primary-deck[disabled] { background: #e6ebfa; color: #5f6675; }
+.composition { display: flex; gap: 10rpx; flex-wrap: wrap; margin: 16rpx 0; }
+.composition text { padding: 4rpx 14rpx; border-radius: 100rpx; background: #2445b7; font-size: 24rpx; }
+.deck-note { font-size: 26rpx; }
+.modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16rpx; margin-top: 14rpx; }
+.mode { width: 100%; min-height: 144rpx; text-align: left; }
+.mode[disabled] { color: #676e7a; background: #f7f8fa; }
+.mode-title { font-weight: 700; }
+.onboarding { background: #fffaf1; border-color: #efdcbc; color: #7a6a55; }
+.lesson-link { display: flex; align-items: center; gap: 14rpx; width: 100%; text-align: left; border-top: 1rpx solid #e6ebf3; padding: 16rpx 0; }
+.lesson-title { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.local-note { font-size: 24rpx; }

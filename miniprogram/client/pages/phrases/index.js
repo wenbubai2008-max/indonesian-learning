@@ -1,6 +1,6 @@
 const remote = require('../../utils/remote');
 const { dedupe, search } = require('../../utils/phrases');
-const { scenes } = require('../../utils/scenes');
+const { classify, scenes } = require('../../utils/scenes');
 const { read, write } = require('../../utils/storage');
 
 const KEY = 'mini_v11:phrases';
@@ -13,6 +13,7 @@ Page({
 
   onLoad() {
     this.store = read(KEY, { rows: [], completed: {} });
+    this.store.rows = this.store.rows.map(row => ({ ...row, scene: classify(row.id, row.cn) }));
     this.stars = read(STARS, {});
     this.limit = PAGE_SIZE;
   },

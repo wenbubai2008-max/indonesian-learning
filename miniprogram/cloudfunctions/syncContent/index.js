@@ -17,13 +17,14 @@ const MAX_DOC_BYTES = 8 * 1024 * 1024;
 const HASH_FIELD = '_syncHash';
 const LESSON_BATCH_SIZE = 10;
 const LESSON_AUDIT_SIZE = 2;
+const PHRASE_RULES_VERSION = 2;
 
 function allowedPath(path) {
   return typeof path === 'string' && path.length <= 180 && !path.includes('..') &&
     !path.includes('\\') && !path.includes('?') && !path.includes('#') && (
       path === 'data/daily/index.json' ||
       /^data\/daily\/\d{4}-\d{2}-\d{2}-(am|pm)\.json$/.test(path) ||
-      path === 'data/weakness-sync.json' ||
+      path === 'data/vocab-profile.json' ||
       path === 'data/extensive-reading-data.js' ||
       path === 'data/extensive-reading-history.js' ||
       /^data\/extensive-reading-history\/[\w-]+\.js$/.test(path)
@@ -84,7 +85,7 @@ async function fetchAllowed(path, failures) {
   let last;
   for (const base of candidates) {
     try {
-      const response = await requestText(apiContentsUrl(base, path), path === 'data/weakness-sync.json' ? 20000 : 2500);
+      const response = await requestText(apiContentsUrl(base, path), path === 'data/vocab-profile.json' ? 20000 : 2500);
       if (base.includes('api.github.com')) {
         const body = JSON.parse(response);
         if (!body || typeof body.content !== 'string' || body.encoding !== 'base64') throw new Error('invalid GitHub API response');
@@ -214,23 +215,26 @@ async function writePhrases(rows, counts) {
   counts.phraseCount = rows.length;
 }
 
-async function syncStats(failures) {
-  const existing = await getDoc('meta', 'stats');
-  const now = new Date();
-  const day = now.toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
-  if (existing && existing.fetchedDay === day) return existing;
-  const source = await fetchAllowed('data/weakness-sync.json', failures);
-  const snapshot = jsonOrThrow(source, 'weakness-sync');
-  const words = snapshot && snapshot.words && typeof snapshot.words === 'object' ? Object.values(snapshot.words) : [];
-  const result = {
-    mastered: words.filter(row => row && row.status === 'mastered').length,
-    pending: words.filter(row => row && row.status === 'active').length,
-    snapshotDate: snapshot.updated_at || day,
-    fetchedDay: day,
-    syncedAt: new Date().toISOString()
-  };
-  await putDoc('meta', 'stats', result);
-  return result;
+async function syncProfile() {
+  const source = await fetchAllowed('data/vocab-profile.json', []);
+  const snapshot = jsonOrThrow(source, 'vocab-profile');
+  const { taught_total, confirmed_mastered, needs_reinforcement, mastery_percent, source_updated_at } = snapshot;
+  const metrics = [taught_total, confirmed_mastered, needs_reinforcement, mastery_percent];
+  if (!metrics.every(value => Number.isFinite(value) && value >= 0) || typeof source_updated_at !== 'string' ||
+      !Array.isArray(snapshot.focus_words)) throw new Error('invalid vocabulary profile');
+
+  const focus_words = snapshot.focus_words.slice(0, 200)
+    .filter(row => row && typeof row.word === 'string' && typeof row.cn === 'string')
+    .map(({ word, cn, score, signals }) => ({
+      word, cn, score: Number.isFinite(score) ? score : 0,
+      signals: Array.isArray(signals) ? signals.filter(signal => typeof signal === 'string') : []
+    }));
+  const profile = { taught_total, confirmed_mastered, needs_reinforcement, mastery_percent, source_updated_at, focus_words };
+  const hash = crypto.createHash('sha256').update(JSON.stringify(profile)).digest('hex');
+  const previous = await getDoc('private', 'profile');
+  if (!previous || previous[HASH_FIELD] !== hash) {
+    await putDoc('private', 'profile', { ...profile, [HASH_FIELD]: hash });
+  }
 }
 
 async function syncLessons(index, previousState, counts, failures) {
@@ -288,6 +292,9 @@ exports.main = async event => {
   await putDoc('meta', 'sourceState', {
     ...documentFields(previousState), ...lessonState, contentChanged, updatedAt: new Date().toISOString()
   });
+
+  try { await syncProfile(); }
+  catch (_) { failures.push('data/vocab-profile.json: 私人画像同步失败'); }
 
   let latest = [];
   let history = [];
@@ -374,7 +381,7 @@ exports.main = async event => {
     }
   }
 
-  if (contentChanged || !previousState.phrasesReady) {
+  if (contentChanged || !previousState.phrasesReady || previousState.phraseRulesVersion !== PHRASE_RULES_VERSION) {
     const lessonDocs = await allDocs('lessons');
     const storedReading = await allDocs('reading');
     const phraseRows = [];
@@ -387,8 +394,6 @@ exports.main = async event => {
     const phraseIndex = await getDoc('meta', 'phrasesIndex');
     counts.phraseCount = phraseIndex && phraseIndex.count || 0;
   }
-  try { await syncStats(failures); }
-  catch (error) { failures.push('data/weakness-sync.json: ' + error.message); }
   await putDoc('meta', 'sourceState', {
     ...lessonState,
     latestHash: latestSyncComplete ? latestHash : previousState.latestHash || '',
@@ -397,6 +402,7 @@ exports.main = async event => {
     archiveCursor: 0,
     contentChanged: false,
     phrasesReady: true,
+    phraseRulesVersion: PHRASE_RULES_VERSION,
     updatedAt: new Date().toISOString()
   });
 

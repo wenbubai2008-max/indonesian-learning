@@ -78,11 +78,4 @@ const compatibilityRanges = [
   "\\u{1fb94}-\\u{1fbef}\\u{1fbfa}",
 ].join('');
 
-let punctuation;
-try {
-  punctuation = new RegExp('[\\p{P}\\p{S}]', 'gu');
-} catch (_) {
-  punctuation = new RegExp('[' + compatibilityRanges + ']', 'gu');
-}
-
-module.exports = punctuation;
+module.exports = new RegExp('[' + compatibilityRanges + ']', 'gu');

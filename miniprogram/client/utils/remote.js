@@ -1,3 +1,5 @@
+const { classify } = require('./scenes');
+
 const DOCUMENT_TIMEOUT_MS = 8000;
 
 function collection(name) {
@@ -72,17 +74,11 @@ async function phraseRows() {
   const index = await document('meta', 'phrasesIndex');
   if (!index || !Array.isArray(index.ids)) throw new Error('句库尚未同步');
   const pages = await Promise.all(index.ids.map(id => document('meta', id)));
-  return pages.reduce((rows, page) => page && Array.isArray(page.items) ? rows.concat(page.items) : rows, []);
-}
-
-async function stats() {
-  const row = clean(await document('meta', 'stats'));
-  if (!row) throw new Error('统计快照尚未同步');
-  return { ...row, active: row.pending, date: String(row.snapshotDate || '').slice(0, 10) };
+  return pages.reduce((rows, page) => page && Array.isArray(page.items) ? rows.concat(page.items.map(row => ({ ...row, scene: classify(row.id, row.cn) }))) : rows, []);
 }
 
 function syncStatus() {
   return document('meta', 'syncLogLatest');
 }
 
-module.exports = { read, readMany, phraseRows, stats, syncStatus, document };
+module.exports = { read, readMany, phraseRows, syncStatus, document };

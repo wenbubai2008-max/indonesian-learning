@@ -17,8 +17,8 @@
       <view class="pill neutral">模糊 {{counts.fuzzy}}</view>
       <view class="pill amber">忘了 {{counts.forgot}}</view>
     </view>
-    <button class="action" bindtap="again">再刷一组</button>
-    <button class="secondary" bindtap="todayPage">回到今天</button>
+    <button wx:if="{{!fromHome || hasMore}}" class="action" bindtap="again">再刷一组</button>
+    <button class="secondary" bindtap="todayPage">{{fromHome ? '回到刷卡' : '回到课程'}}</button>
   </view>
   <block wx:elif="{{card}}">
     <view class="surface deck-card {{moving ? 'moving' : ''}}">

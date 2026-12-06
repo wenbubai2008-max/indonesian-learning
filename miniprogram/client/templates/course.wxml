@@ -17,7 +17,7 @@
           <view class="segment-title">{{item.name}}</view>
           <view class="muted segment-description">{{item.details}}</view>
         </view>
-        <text class="segment-end">{{item.current ? '继续' : item.minutes + ' 分钟'}}</text>
+        <text class="segment-end">{{item.current ? (item.started ? '继续 · ' : '开始 · ') : ''}}{{item.minutes}} 分钟</text>
       </button>
       <button class="text-button" data-date="{{course.date}}" data-session="{{course.session}}" bindtap="openLesson">看完整课程</button>
     </block>

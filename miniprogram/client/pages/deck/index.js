@@ -3,6 +3,7 @@ const { isPublished } = require('../../utils/data');
 const courses = require('../../utils/course');
 const { segments } = require('../../utils/segments');
 const srs = require('../../utils/srs');
+const study = require('../../utils/study');
 
 const scores = [
   { key: 'forgot', label: '忘了', storyLabel: '没看懂' },
@@ -19,6 +20,11 @@ Page({
 
   onLoad(options) {
     this.options = options;
+    if (options.group === 'home') {
+      this.homeDeck = getApp().globalData.homeDeck;
+      getApp().globalData.homeDeck = null;
+      this.groupIndex = 0;
+    }
     this.load();
   },
 
@@ -28,11 +34,13 @@ Page({
     const { date, session, segment } = this.options;
     this.course = isDate(date) && ['am', 'pm'].includes(session) && segment ? { date, session, segment } : null;
     this.today = jakartaDate();
+    const fromHome = this.options.group === 'home';
     this.counts = { forgot: 0, fuzzy: 0, remembered: 0 };
     this.repeated = new Set();
     const title = !this.course ? '复习' : session === 'am' ? '早课' : '晚课';
     wx.setNavigationBarTitle({ title: '刷卡 · ' + title });
-    this.setData({ busy: true, finished: false, card: null, error: '', counts: this.counts });
+    this.setData({ busy: true, finished: false, card: null, error: '', counts: this.counts, fromHome,
+      hasMore: Boolean(this.homeDeck && this.groupIndex + 1 < this.homeDeck.groups.length) });
 
     try {
       if (this.course) {
@@ -50,6 +58,10 @@ Page({
           this.repeated.add(card.id);
         });
         this.cursor = progress && !progress.done ? Math.min(progress.cursor, Math.max(0, this.queue.length - 1)) : 0;
+      } else if (fromHome) {
+        this.queue = this.homeDeck && this.homeDeck.groups[this.groupIndex] || [];
+        this.cursor = 0;
+        this.retryIndices = [];
       } else {
         const index = courses.cachedIndex();
         const lessons = await Promise.all(['am', 'pm'].map(part => isPublished(index, this.today, part) ?
@@ -91,9 +103,11 @@ Page({
     if (!Object.prototype.hasOwnProperty.call(this.counts, rating)) return;
     const card = this.queue[this.cursor];
     this.counts[rating]++;
+    const today = jakartaDate();
+    study.record(card, today, srs.saved());
     if (srs.eligible(card)) {
-      srs.score(card, rating, this.today);
-      if (rating === 'forgot' && !this.repeated.has(card.id)) {
+      srs.score(card, rating, today);
+      if (!this.homeDeck && rating === 'forgot' && !this.repeated.has(card.id)) {
         this.repeated.add(card.id);
         this.retryIndices.push(this.cursor);
         this.queue.push(card);
@@ -127,12 +141,13 @@ Page({
   },
 
   again() {
-    this.options = {};
+    if (this.homeDeck) this.groupIndex++;
+    else this.options = {};
     this.load();
   },
   close() {
     if (getCurrentPages().length > 1) wx.navigateBack();
     else this.todayPage();
   },
-  todayPage() { wx.switchTab({ url: '/pages/today/index' }); }
+  todayPage() { wx.switchTab({ url: this.homeDeck ? '/pages/home/index' : '/pages/today/index' }); }
 });

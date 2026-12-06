@@ -1,7 +1,9 @@
+const punctuation = require('./punctuation');
+
 const asList = value => Array.isArray(value) ? value : [];
 const text = value => typeof value === 'string' ? value.trim() : '';
 const normalize = value => text(value).normalize('NFKC').toLowerCase()
-  .replace(/[\p{P}\p{S}]/gu, ' ').replace(/\s+/g, ' ').trim();
+  .replace(punctuation, ' ').replace(/\s+/g, ' ').trim();
 
 function stableId(prefix, value) {
   const key = normalize(value);

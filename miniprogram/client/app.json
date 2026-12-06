@@ -1,5 +1,6 @@
 {
   "pages": [
+    "pages/home/index",
     "pages/today/index",
     "pages/phrases/index",
     "pages/me/index",
@@ -7,7 +8,8 @@
     "pages/reading/index",
     "pages/reading/detail",
     "pages/lesson/index",
-    "pages/nettest/index"
+    "pages/nettest/index",
+    "pages/help/index"
   ],
   "window": {
     "navigationBarTitleText": "印尼语学习",
@@ -25,10 +27,16 @@
     "borderStyle": "white",
     "list": [
       {
+        "pagePath": "pages/home/index",
+        "text": "刷卡",
+        "iconPath": "assets/cards.png",
+        "selectedIconPath": "assets/cards-active.png"
+      },
+      {
         "pagePath": "pages/today/index",
-        "text": "今天",
-        "iconPath": "assets/today.png",
-        "selectedIconPath": "assets/today-active.png"
+        "text": "课程",
+        "iconPath": "assets/course.png",
+        "selectedIconPath": "assets/course-active.png"
       },
       {
         "pagePath": "pages/phrases/index",

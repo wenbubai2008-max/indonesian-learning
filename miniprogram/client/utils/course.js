@@ -48,7 +48,7 @@ function courseView(date, session, lesson, morning, published) {
     const done = Boolean(state[key] && state[key].done);
     const current = !done && !hasCurrent;
     if (current) hasCurrent = true;
-    return { key, name, count, details, minutes, done, current, number: i + 1 };
+    return { key, name, count, details, minutes, done, current, started: Boolean(state[key] && state[key].cursor > 0), number: i + 1 };
   });
   const completed = rows.filter(row => row.done).length;
   const label = session === 'am' ? '早课' : '晚课';

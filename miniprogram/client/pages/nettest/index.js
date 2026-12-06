@@ -36,6 +36,10 @@ Page({
   data: { running: false, cloudRows: [], cloudError: '', localError: '', history: [], syncAt: '' },
 
   onLoad() {
+    if (!getApp().isOwnerView()) {
+      wx.switchTab({ url: '/pages/me/index' });
+      return;
+    }
     try { this.setData({ history: readHistory() }); }
     catch (error) { this.setData({ localError: '读取本机历史失败。' }); }
     if (CONFIG.cloudEnv === 'TODO_ENV_ID') this.setData({ cloudError: '云环境未配置' });
@@ -43,7 +47,7 @@ Page({
   },
 
   async start() {
-    if (this.data.running) return;
+    if (!getApp().isOwnerView() || this.data.running) return;
     this.setData({ running: true, cloudRows: [], cloudError: '', localError: '' });
     const now = Date.now();
     try {
