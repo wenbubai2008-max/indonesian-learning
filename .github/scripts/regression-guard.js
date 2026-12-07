@@ -1153,6 +1153,19 @@ try {
     }
   }
 
+
+  // 2026-12-07 (REGRESSION-GUARD §65): compact phone home (<=760px) only; desktop rules untouched.
+  {
+    const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;const idx=read('index.html');
+    const m=idx.indexOf('compact PHONE home only (<=760px)'),blk=m>0?idx.slice(m,idx.indexOf('</style>',m)):'';
+    okNew(m>0&&blk.includes('#home.active{display:flex;flex-direction:column}')&&blk.includes('#home .homeLearningGrid{display:contents}')&&/#vocabCoachHome\{order:2/.test(blk)&&/#home \.homeShortcuts\{order:3/.test(blk)&&/#vocabProfile\{order:4/.test(blk)&&/#home #homeModules\{order:6;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(blk),
+      'phone home order: lessons, 加练, three practice buttons, one-line profile, 3-column tool tiles');
+    okNew(blk.startsWith('compact PHONE home only (<=760px)')&&/@media\(max-width:760px\)\{/.test(blk)&&!/@media\(min-width/.test(blk.split('@media(max-width:380px)')[0]),'compact home rules are phone-only (max-width:760px)');
+    okNew(/#vocabProfile\{order:4;min-height:66px!important/.test(blk)&&blk.includes('@media(max-width:380px){#home .homeLearningGrid > #vocabProfile{min-height:84px!important}}')&&blk.includes('@media(max-width:400px) and (min-width:329px){#home .homeLearningGrid > #vocabCoachHome{min-height:217px}}'),
+      'phone home reserves the final heights of the profile line and the 加练 card (no jump when scripts fill them)');
+    okNew(blk.includes('#home #vocabProfile>:not(.vpHead):not(.vpOpen):not(.vpPending){display:none!important}'),'phone profile keeps its title line and open button');
+  }
+
 } catch (e) {
   failures.push('guard script crashed: ' + (e && e.stack ? e.stack : e));
 }

@@ -101,6 +101,37 @@ body>.app>.top #todayLabel{font-size:13px;letter-spacing:.02em}
   #home .vpMetric b{font-size:21px}
 }
 
+
+/* 2026-12-07 (user decision, REGRESSION-GUARD §65): compact PHONE home only (<=760px); desktop and tablet layouts unchanged.
+   Order: today's lessons -> 可选加练 -> three practice buttons in one row -> one-line 词汇画像 -> six small tool tiles.
+   Pure first-paint CSS (no DOM moves). The earlier per-width rules above stay; these later rules take over on phones. */
+@media(max-width:760px){
+ #home.active{display:flex;flex-direction:column}
+ #home>*{order:9}
+ #home>.hero{order:1}
+ #home .homeLearningGrid{display:contents}
+ #home .homeLearningGrid > #vocabCoachHome{order:2;margin:0 0 10px}
+ #home .homeShortcuts{order:3;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px;margin:0 0 10px}
+ #home .homeShortcuts>.homeShortcut{flex-direction:column;justify-content:center;text-align:center;gap:4px;min-height:0!important;padding:10px 4px!important}
+ #home .homeShortcutIcon,#home .homeShortcuts .listenQuickIcon{width:30px;height:30px;flex:0 0 30px;font-size:17px}
+ #home .homeShortcutText b,#home .homeShortcuts .listenQuickTitle{font-size:14px}
+ #home .homeShortcutText small,#home .homeShortcuts .listenQuickSub,#home .homeShortcuts .listenQuickRight,#home .homeShortcutArrow,#home .homeShortcuts .listenQuickArrow{display:none!important}
+ #home .homeLearningGrid > #vocabProfile{order:4;min-height:66px!important;height:auto;margin:0 0 4px;padding:11px 13px!important;display:flex;align-items:center;justify-content:space-between;gap:10px}
+ #home #vocabProfile>:not(.vpHead):not(.vpOpen):not(.vpPending){display:none!important}
+ #home #vocabProfile .vpHead{flex:1;min-width:0;margin:0!important}
+ #home #vocabProfile .vpHead .pill{display:none!important}
+ #home #vocabProfile .vpHead h3{font-size:16px!important;margin:0!important}
+ #home #vocabProfile .vpHead .muted{font-size:12px!important}
+ #home #vocabProfile .vpOpen{flex:0 0 auto;width:auto!important;margin:0!important;padding:7px 10px!important;font-size:12px!important}
+ #home .homeTrainingTitle{order:5;margin:12px 0 8px}
+ #home #homeModules{order:6;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ #home .modules>.module{min-height:72px!important;padding:10px 6px!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+ #home .modules>.module p,#home .modules>.module .tag{display:none!important}
+ #home .modules>.module>div:first-child{margin:0!important}
+ #home .modules>.module h3{font-size:14px!important;margin:5px 0 0!important}
+}
+@media(max-width:380px){#home .homeLearningGrid > #vocabProfile{min-height:84px!important}}
+@media(max-width:400px) and (min-width:329px){#home .homeLearningGrid > #vocabCoachHome{min-height:217px}}
 </style>
 </head>
 <body><div class="app">
