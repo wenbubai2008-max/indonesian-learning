@@ -838,7 +838,7 @@ try {
     const vl=read('.github/scripts/validate-lesson-candidate.js'),hv=read('data/history-v2.js'),lt=read('data/daily-light-test.js'),rp=JSON.parse(read('data/review-phase.json'));
     okNew(vl.includes('"PHASE_PM_SLIM_REWRITE"')&&vl.includes('"PHASE_PM_SLIM_REVIEW"')&&vl.includes('const SL=session==="pm"&&RP.pmSlim(phase,date);'),'validator: slim review-phase PM (one framed twist rewrite, no self_check, one retell with reference)');
     okNew(rp.pm_slim&&rp.pm_slim.from==='2026-11-17','review phase carries the slim PM rule from 2026-11-17');
-    okNew(/function dlgPractice\(x\)/.test(hv)&&hv.includes("</div></div>`).join('')+dlgPractice(x));")&&lt.includes('dailyLightFrame')&&lt.includes('x.review.retell_reference'),'page: 藏台词 under review-phase dialogues, sentence frame and folded reference retell');
+    okNew(/function dlgPractice\(x\)/.test(hv)&&/<\/div><\/div>`\)\.join\(''\)\+(?:'<\/div>'\+)?dlgPractice\(x\)\);/.test(hv)&&lt.includes('dailyLightFrame')&&lt.includes('x.review.retell_reference'),'page: 藏台词 under review-phase dialogues, sentence frame and folded reference retell');
   }
 
   // 2026-12-03 (REGRESSION-GUARD §62): lighter 08:00 writing + 18:00 shares one of the morning's focus patterns.
@@ -1164,6 +1164,25 @@ try {
     okNew(/#vocabProfile\{order:4;min-height:66px!important/.test(blk)&&blk.includes('@media(max-width:380px){#home .homeLearningGrid > #vocabProfile{min-height:84px!important}}')&&blk.includes('@media(max-width:400px) and (min-width:329px){#home .homeLearningGrid > #vocabCoachHome{min-height:217px}}'),
       'phone home reserves the final heights of the profile line and the 加练 card (no jump when scripts fill them)');
     okNew(blk.includes('#home #vocabProfile>:not(.vpHead):not(.vpOpen):not(.vpPending){display:none!important}'),'phone profile keeps its title line and open button');
+  }
+
+
+  // 2026-12-07 (REGRESSION-GUARD §66): third batch of site review fixes.
+  {
+    const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
+    const hv=read('data/history-v2.js'),lw=read('data/listening-word-training.js'),tsc=read('data/training-sync-client.js'),wk=read('cloudflare/weakness-sync-worker.js');
+    okNew(lw.includes('soundSimilarity(item.word,x.word)')&&/function cnSet\(t\)/.test(lw)&&lw.includes('if(picked.length<2&&ok(o.x))picked.push(o.x)'),'listening drill takes up to 2 wrong options from similar-sounding words');
+    okNew(hv.includes('<div class="dlgFold">')&&hv.includes('window.dlgFoldAll=function(btn)')&&hv.includes('.dlgFold:not(.showCn) .dailyFixItem:not(.cnOpen)>.dailyFixCnLine{display:none}')&&hv.includes('class="dailyFixId dfSentId"><b>${esc2(l.speaker'),
+      'evening dialogue folds the Chinese (per line + show all); the Indonesian line stays a dfSentId for word lookup');
+    okNew(hv.includes('class="secJumpBtn" onclick="secJumpToggle(this)"')&&hv.includes('window.secJumpToggle=function(btn)')&&hv.includes("document.querySelectorAll('#dailyBody h3')"),'lesson pages have a 目录 button listing the sections on the page');
+    okNew(!hv.includes('备用 V2 · 正式早课')&&!hv.includes('ChatGPT · 临时加课')&&!read('data/vocab-profile-ui.js').includes('网站快照'),'no developer wording on the 10-02 lesson tabs or the profile page');
+    okNew(wk.includes("const TRAIN_FIELDS={quick:'last',listen:'last_at',auto:'last_at',done:'at'};")&&wk.includes('if(!t.modes.done)t.modes.done={};')&&tsc.includes('const DONE_RE=/^done_(\\d{4}-\\d{2}-\\d{2}_(?:am|pm))$/;')&&tsc.includes('m.done_supported'),
+      'lesson completion syncs through /training only after the Worker announces modes.done');
+    okNew(read('cloudflare/WEAKNESS_SYNC_SETUP.md').includes('2026-12-07 更新：“我学完了”跨设备同步'),'Worker setup notes say a redeploy is needed for completion sync');
+    if(process.env.GUARD_BASELINE_TREE!=='1'){
+      try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-training-sync.js')],{stdio:'pipe'});ok(true,'training sync tests incl. lesson completion')}
+      catch(e){ok(false,'training sync tests: '+String(e.stderr||e.message).slice(0,300))}
+    }
   }
 
 } catch (e) {

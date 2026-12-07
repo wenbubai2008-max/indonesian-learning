@@ -56,7 +56,8 @@ async function writeGitHub(env,snapshot){
 // 2026-10-14: per-device training schedules (quick / listen / auto) synced across devices. Stored only in KV
 // (never written to GitHub). Each word keeps the record with the newest practice time.
 const TRAIN_KEY='training-state-v1';
-const TRAIN_FIELDS={quick:'last',listen:'last_at',auto:'last_at'};
+// 2026-12-07: done = lesson completion ("我学完了"), key YYYY-MM-DD_am|pm, value {at}. Completion is never undone, so any record counts.
+const TRAIN_FIELDS={quick:'last',listen:'last_at',auto:'last_at',done:'at'};
 function tsAny(v){if(!v)return 0;if(typeof v==='number')return v;const n=Date.parse(String(v).replace(' ','T'));return Number.isFinite(n)?n:0;}
 // 2026-10-16: lesson-end recall (self-report). Per word one history entry per day; the EARLIEST attempt of a day wins,
 // so a later answer on another device never replaces the day's first recall. Same rule as data/lesson-end-recall.js.
@@ -88,6 +89,7 @@ async function loadTraining(env){
   const x=await env.WEAK_SYNC_KV.get(TRAIN_KEY,'json');
   const t=x&&x.modes?x:{version:1,updated_at:null,modes:{quick:{},listen:{},auto:{}}};
   if(!t.modes.recall)t.modes.recall={}; // presence of modes.recall tells the page this Worker can sync lesson-end recall
+  if(!t.modes.done)t.modes.done={}; // 2026-12-07: presence of modes.done tells the page this Worker can sync lesson completion
   return t;
 }
 // 2026-10-14 (user decision): the 5-minute cron used to write every change to GitHub, so practice sessions produced a

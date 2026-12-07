@@ -21,6 +21,10 @@
     Object.keys(remote||{}).forEach(rk=>{const k=norm(rk),m=fn(out[k],remote[rk]);if(m&&JSON.stringify(m)!==JSON.stringify(out[k]||null)){out[k]=m;changed++;}});
     return {merged:out,changed};
   }
+  // 2026-12-07 (user-approved, REGRESSION-GUARD §66): lesson completion ("我学完了", localStorage done_YYYY-MM-DD_am|pm = '1')
+  // is shared too, once the Worker answers GET /training with modes.done (Worker redeployed). Completion is only ever added.
+  const DONE_RE=/^done_(\d{4}-\d{2}-\d{2}_(?:am|pm))$/;
+  function doneKeys(){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),m=DONE_RE.exec(k||'');if(m&&localStorage.getItem(k)==='1')out.push(m[1]);}}catch(e){}return out.sort();}
   let timer=null,busy=false,lastSig='';
   function norm(s){return String(s||'').trim().toLowerCase();}
   function ts(v){if(!v)return 0;if(typeof v==='number')return v;const n=Date.parse(String(v).replace(' ','T'));return Number.isFinite(n)?n:0;}
@@ -59,6 +63,9 @@
       const st=readObj(RECALL_KEY),r=mergeRecallWords(st.words&&typeof st.words==='object'?st.words:{},data.modes.recall);
       if(r.changed){st.version=1;st.words=r.merged;if(writeObj(RECALL_KEY,st)){total+=r.changed;try{window.dispatchEvent(new CustomEvent('lesson-recall-updated',{detail:{source:'training-sync'}}));}catch(e){}}}
     }
+    {const m1=meta(),dsup=!!(data.modes.done&&typeof data.modes.done==='object');if(!!m1.done_supported!==dsup){m1.done_supported=dsup;writeObj(META_KEY,m1);}
+      if(dsup){let added=0;Object.keys(data.modes.done).forEach(k=>{if(/^\d{4}-\d{2}-\d{2}_(?:am|pm)$/.test(k)&&localStorage.getItem('done_'+k)!=='1'){try{localStorage.setItem('done_'+k,'1');added++;}catch(e){}}});
+        if(added){total+=added;try{if(typeof window.updateHome==='function')window.updateHome();window.dispatchEvent(new CustomEvent('lesson-done-synced',{detail:{source:'training-sync',added}}));}catch(e){}}}}
     Object.keys(MODES).forEach(mode=>{
       const def=MODES[mode],r=mergeMode(readObj(def.key),data.modes[mode]||{},def.field);
       if(r.changed&&writeObj(def.key,r.merged)){total+=r.changed;try{window.dispatchEvent(new CustomEvent(def.event,{detail:{source:'training-sync'}}));}catch(e){}}
@@ -77,12 +84,14 @@
       Object.keys(words).forEach(k=>{if(recallTs(words[k])>since0)d[k]=words[k];});
       const keys=Object.keys(d);if(keys.length){modes.recall=d;n+=keys.length;next.recall=Math.max(since0,...keys.map(k=>recallTs(d[k])));}
     }
+    let doneNew=[];
+    if(m.done_supported){const sent=new Set(Array.isArray(m.done_pushed)?m.done_pushed:[]);doneNew=doneKeys().filter(k=>!sent.has(k));if(doneNew.length){const at=Date.now();modes.done=Object.fromEntries(doneNew.map(k=>[k,{at}]));n+=doneNew.length;}}
     if(!n)return 0;
     const res=await call('POST',{modes,device_id:localStorage.getItem(DEVICE_KEY)||''});
-    if(res&&res.ok){const m2=meta();m2.pushed=Object.assign({},m2.pushed||{},next);m2.last_push=new Date().toISOString();writeObj(META_KEY,m2);}
+    if(res&&res.ok){const m2=meta();if(doneNew.length)m2.done_pushed=[...new Set([...(Array.isArray(m2.done_pushed)?m2.done_pushed:[]),...doneNew])].sort().slice(-1000);m2.pushed=Object.assign({},m2.pushed||{},next);m2.last_push=new Date().toISOString();writeObj(META_KEY,m2);}
     return n;
   }
-  function signature(){return Object.keys(MODES).map(m=>MODES[m].key).concat(RECALL_KEY).map(k=>{const s=localStorage.getItem(k)||'';return s.length+':'+s.slice(-64);}).join('|');}
+  function signature(){return Object.keys(MODES).map(m=>MODES[m].key).concat(RECALL_KEY).map(k=>{const s=localStorage.getItem(k)||'';return s.length+':'+s.slice(-64);}).join('|')+'|done:'+doneKeys().length;}
   function recallStatus(){const c=cfg();return c.endpoint&&c.key&&meta().recall_supported?'synced':'local';}
   async function run(){
     const c=cfg();if(busy||!c.endpoint||!c.key||!supported())return;

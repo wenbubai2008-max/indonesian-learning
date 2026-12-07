@@ -126,12 +126,18 @@
     return best;
   }
 
+  // 2026-12-07 (user-approved, REGRESSION-GUARD §66): random meanings could be ruled out without listening. Up to 2 wrong
+  // options now come from the words that SOUND closest (soundSimilarity), the rest stay random. A candidate whose meaning
+  // overlaps the target's (2+ shared content characters) is skipped, since it could also be right. Grading is unchanged.
+  function cnSet(t){return new Set(String(t||'').replace(/[（(][^）)]*[）)]/g,'').split('').filter(c=>/[\u4e00-\u9fff]/.test(c)&&'的了地得是在把被一个和或等让使有某事物'.indexOf(c)<0))}
   function choicesFor(item){
-    const distractors=shuffle(state.pool.filter(x=>x.word!==item.word&&x.cn!==item.cn));
-    const picked=[];
-    for(const x of distractors){
-      if(!picked.some(p=>p.cn===x.cn))picked.push(x);
+    const tc=cnSet(item.cn),picked=[];
+    const ok=x=>x.word!==item.word&&x.cn!==item.cn&&!picked.some(p=>p.cn===x.cn)&&(()=>{let n=0;cnSet(x.cn).forEach(c=>{if(tc.has(c))n++});return n<2})();
+    state.pool.map(x=>({x,s:soundSimilarity(item.word,x.word)})).filter(o=>o.s>=.45&&ok(o.x)).sort((a,b)=>b.s-a.s).slice(0,6)
+      .forEach(o=>{if(picked.length<2&&ok(o.x))picked.push(o.x)});
+    for(const x of shuffle(state.pool)){
       if(picked.length===3)break;
+      if(ok(x))picked.push(x);
     }
     return shuffle([item,...picked]);
   }
