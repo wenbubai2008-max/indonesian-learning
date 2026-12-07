@@ -1,0 +1,288 @@
+{
+  "date": "2026-12-07",
+  "session": "am",
+  "time": "08:00",
+  "day": 108,
+  "title": "08:00 早课｜Ayah yang Keras Kepala · 固执的爸爸",
+  "phase": {
+    "theme_id": "health",
+    "day_role": "core"
+  },
+  "story": {
+    "series": "Klinik Dekat Rumah · 家门口的诊所",
+    "episode": 1,
+    "next_cn": "下集：医生说要给爸爸验个血，可爸爸一听要抽血，马上开始找借口……"
+  },
+  "vocab": [
+    {
+      "word": "BPJS",
+      "display": "BPJS",
+      "audio_text": "BPJS",
+      "cn": "国家医保（BPJS Kesehatan）",
+      "en": "national health insurance (BPJS)",
+      "root": "BPJS",
+      "root_cn": "社会保障机构（缩写）",
+      "formation": "缩写：Badan Penyelenggara Jaminan Sosial，看病说的是 BPJS Kesehatan。常见：pakai BPJS、kartu BPJS、iuran BPJS（医保费）。",
+      "example": "Iuran BPJS saya dipotong dari gaji setiap bulan.",
+      "example_cn": "我的医保费每个月从工资里扣。",
+      "synonym_note": "挂号时常被问 Pakai BPJS atau umum?：umum 是自费、不走医保。BPJS Ketenagakerjaan 是劳工社保，和看病的 BPJS Kesehatan 不是一回事。",
+      "everyday": "日常就说 BPJS（读 bé-pé-jé-és）；正式全称 BPJS Kesehatan",
+      "is_oral_new": false
+    },
+    {
+      "word": "poli",
+      "display": "poli",
+      "audio_text": "poli",
+      "cn": "门诊科室",
+      "en": "outpatient clinic (department)",
+      "root": "poliklinik",
+      "root_cn": "门诊部",
+      "formation": "poliklinik 的简称，指医院、诊所里的门诊科室。常见：poli umum（普通门诊）、poli gigi（牙科）、daftar ke poli …（挂……科）。",
+      "example": "Gigi saya berlubang, jadi saya daftar ke poli gigi untuk menambalnya.",
+      "example_cn": "我的牙有个洞，所以我挂了牙科去补。",
+      "synonym_note": "poli 是某个科的门诊；急诊不叫 poli，叫 UGD（Unit Gawat Darurat）。",
+      "everyday": "日常说 poli；poliklinik 多见于招牌和正式通知",
+      "is_oral_new": false
+    },
+    {
+      "word": "pola",
+      "display": "pola",
+      "audio_text": "pola",
+      "cn": "模式；规律；（裁衣的）纸样",
+      "en": "pattern",
+      "root": "pola",
+      "root_cn": "模式；规律",
+      "formation": "名词，本身就是词根。看病时最常听到：pola makan（饮食习惯）、pola tidur（作息）、pola hidup sehat（健康的生活方式）。",
+      "example": "Sejak pola makannya lebih teratur, Bu Sri jarang sakit maag lagi.",
+      "example_cn": "自从饮食更规律以后，斯莉阿姨就很少胃病发作了。",
+      "synonym_note": "说饮食习惯，pola makan 和 kebiasaan makan 都对；医生、营养师更常说 pola makan。",
+      "is_oral_new": false
+    },
+    {
+      "word": "empuk",
+      "display": "empuk",
+      "audio_text": "empuk",
+      "cn": "软的；松软的；软嫩的",
+      "en": "soft; tender",
+      "root": "empuk",
+      "root_cn": "软",
+      "formation": "形容词。常见：kasur empuk、kursi empuk、dagingnya empuk（肉炖得软嫩）。",
+      "example": "Kasur di kamar rawat itu cukup empuk, tapi Nenek tetap gelisah dan susah tidur.",
+      "example_cn": "病房里的床挺软的，可奶奶还是心神不宁，睡不着。",
+      "synonym_note": "empuk 多说坐卧的东西软、食物软嫩；布料、皮肤、声音的柔软多用 lembut。肉老嚼不动说 alot。",
+      "is_oral_new": false
+    },
+    {
+      "word": "pantas",
+      "display": "pantas",
+      "audio_text": "pantas",
+      "cn": "合适；应当；难怪",
+      "en": "appropriate; deserving; no wonder",
+      "root": "pantas",
+      "root_cn": "合适",
+      "formation": "形容词。常见：harga yang pantas（合理的价钱）、tidak pantas（不得体）、pantas saja …（难怪……）。",
+      "example": "Ternyata dia lembur sampai jam dua pagi, pantas saja matanya merah.",
+      "example_cn": "原来他加班到凌晨两点，难怪眼睛那么红。",
+      "synonym_note": "pantas 三个意思都能用，偏标准；朋友间说“难怪”更常用口语的 pantes / pantesan。说价钱合理，pantas 和 wajar 都可以。",
+      "is_oral_new": false
+    },
+    {
+      "word": "pantes",
+      "display": "pantes",
+      "audio_text": "pantes",
+      "cn": "难怪；怪不得（口语）",
+      "en": "no wonder (colloquial)",
+      "root": "pantas",
+      "root_cn": "合适；难怪",
+      "formation": "pantas 的口语形，日常最常用来说“难怪”：Pantes! / Pantesan …。也能说“配、合适”：Kamu pantes pakai baju itu。",
+      "example": "Pantes kulitmu gatal, sabunnya baru ganti, ya?",
+      "example_cn": "难怪你皮肤痒，是刚换了香皂吧？",
+      "synonym_note": "朋友、家人之间说 pantes / pantesan；正式场合、书面写 pantas（saja）。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "pola",
+    "empuk",
+    "pantas",
+    "pantes"
+  ],
+  "review_vocab": [
+    "singkat",
+    "nentuin",
+    "ngepasin",
+    "darurat",
+    "membutuhkan"
+  ],
+  "sentences": [
+    {
+      "text": "Kalau sesak napas atau pingsan, itu darurat, jadi langsung ke UGD, jangan antre di poli.",
+      "cn": "如果喘不上气或者昏倒，那就是紧急情况，直接去急诊，别在门诊排队。"
+    },
+    {
+      "text": "Kalau berobat pakai BPJS, petugas hanya membutuhkan nomor KTP pasien.",
+      "cn": "用医保看病的话，工作人员只需要病人的身份证号码。"
+    },
+    {
+      "text": "Ceritain gejalanya singkat aja, Yah, dokternya lagi banyak pasien.",
+      "cn": "爸，症状简单说说就行，医生这会儿病人很多。（ceritain = ceritakan，aja = saja，lagi = sedang）"
+    },
+    {
+      "text": "Ayah jangan ngulur lagi, ya. Kali ini dokter yang nentuin, bukan Ayah.",
+      "cn": "爸，别再拖了啊。这次由医生来决定，不是您说了算。（ngulur = mengulur，nentuin = menentukan）"
+    },
+    {
+      "text": "Aku udah ngepasin jadwal cuti sama jam praktik dokternya, jadi hari ini bisa nganter Ayah.",
+      "cn": "我已经把请假时间和医生的门诊时间对上了，所以今天能送爸爸去。（udah = sudah，sama = dengan，nganter = mengantar）"
+    }
+  ],
+  "reading": {
+    "title": "Ayah yang Keras Kepala · 固执的爸爸",
+    "text": "Sudah seminggu Pak Harun batuk, tapi setiap kali diajak ke dokter, dia menjawab, \"Nanti juga sembuh sendiri.\" Ayah Dina memang keras kepala. Senin pagi, Dina akhirnya mengambil cuti dan mengantar ayahnya ke klinik dekat rumah. Di meja pendaftaran, Mbak Rini bertanya, \"Pakai BPJS atau umum, Pak?\" Pak Harun tidak membawa kartunya. \"Kartunya jarang kepake, Ayah lupa taruh di mana,\" katanya. \"Tidak apa-apa, Pak. Kami hanya membutuhkan nomor KTP. Mau ke poli mana?\" Dina menjawab singkat, \"Poli umum, Mbak. Bukan darurat.\" Di ruang tunggu, kursinya empuk, tapi Pak Harun gelisah karena tidak suka bau obat. \"Menunggu memang tidak menyenangkan, Yah,\" kata Dina. Akhirnya nama Pak Harun dipanggil. \"Sejak minggu lalu, saya batuk terus, Dok. Apalagi malam hari,\" katanya. Dokter bertanya tentang pola makan dan pola tidurnya. Waktu Dina bilang ayahnya masih merokok, dokter tersenyum tipis. \"Pantas batuknya tidak sembuh-sembuh.\"",
+    "cn": "哈伦先生已经咳了一个星期，可每次叫他去看医生，他都说：“过几天自己就好了。”迪娜的爸爸就是这么固执。星期一早上，迪娜终于请了假，送爸爸去家附近的诊所。在挂号台，莉妮小姐问：“用医保还是自费，先生？”哈伦先生没带卡。“那张卡很少用，爸爸忘了放哪儿了。”他说。“没关系，先生。我们只需要身份证号码。要挂哪个科？”迪娜简短地回答：“普通门诊，不是急诊。”候诊室的椅子很软，可哈伦先生坐立不安，因为他不喜欢药味。“等着确实不舒服，爸。”迪娜说。终于叫到了哈伦先生的名字。“从上个星期开始，我就一直咳，医生。晚上尤其厉害。”他说。医生问了他的饮食习惯和作息。迪娜说爸爸还在抽烟，医生淡淡地笑了笑：“难怪咳嗽一直好不了。”"
+  },
+  "quiz": [
+    {
+      "question": "Dalam cerita hari ini, kenapa Pak Harun tetap bisa mendaftar walaupun kartunya tidak dibawa?",
+      "options": [
+        "Karena petugas klinik hanya membutuhkan nomor KTP-nya.",
+        "Karena dia memilih bayar sendiri tanpa BPJS.",
+        "Karena Dina sudah membawa kartu ayahnya.",
+        "Karena kondisinya darurat, jadi langsung masuk."
+      ],
+      "answer_index": 0,
+      "answer": "Karena petugas klinik hanya membutuhkan nomor KTP-nya.",
+      "explain": "莉妮说 Kami hanya membutuhkan nomor KTP，所以没带卡也能挂号，A 对。文中没说改成自费（B）；卡是忘在家里，迪娜也没带（C）；迪娜明确说了 Bukan darurat（D）。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "爸爸的情况不算急诊，先挂普通门诊吧。",
+      "target": "darurat",
+      "target_cn": "紧急",
+      "options": [
+        "Kondisi Ayah darurat, jadi daftar ke poli umum dulu aja.",
+        "Kondisi Ayah bukan darurat, jadi daftar ke UGD dulu aja.",
+        "Kondisi Ayah bukan darurat, jadi daftar ke poli umum dulu aja.",
+        "Kondisi Ayah bukan darurat, karena daftar ke poli umum dulu aja."
+      ],
+      "answer_index": 2,
+      "answer": "Kondisi Ayah bukan darurat, jadi daftar ke poli umum dulu aja.",
+      "point": "bukan darurat（不算紧急）；poli umum / UGD；jadi / karena",
+      "explain": "“不算急诊，先挂普通门诊”= bukan darurat, jadi daftar ke poli umum，C 对。A 少了 bukan，意思变成“情况紧急”；B 的 UGD 是急诊，和“普通门诊”相反；D 用 karena（因为）把因果说反了。口语里也常说 nggak darurat。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "要不要验血，由医生来决定。",
+      "target": "nentuin",
+      "target_cn": "决定；定下",
+      "options": [
+        "Mau cek darah atau nggak, dokter yang ditentuin.",
+        "Mau cek darah atau nggak, dokter yang tentu.",
+        "Mau cek darah atau nggak, dokter yang ketentuan.",
+        "Mau cek darah atau nggak, dokter yang nentuin."
+      ],
+      "answer_index": 3,
+      "answer": "Mau cek darah atau nggak, dokter yang nentuin.",
+      "point": "X yang nentuin（由 X 决定）；nentuin / ditentuin（被动）/ tentu / ketentuan",
+      "explain": "“由医生决定”= dokter yang nentuin，D 对。A 的 ditentuin 是被动，变成“医生被决定”；B 的 tentu 是“当然、一定”，不能当动词；C 的 ketentuan 是名词“规定”。正式说法是 dokter yang menentukan。"
+    }
+  ],
+  "output": {
+    "task": "接本集：迪娜在候诊室给哥哥发语音，说说爸爸挂号的情况和接下来的安排。你是迪娜。",
+    "frame": "Kak, Ayah udah daftar ke …… pakai ……, cukup sebut nomor KTP. Nanti dokter yang nentuin Ayah perlu …… atau nggak. Aku udah ngepasin jadwal cuti, jadi bisa nungguin sampai selesai.",
+    "reference_answer": "Kak, Ayah udah daftar ke poli umum pakai BPJS, cukup sebut nomor KTP. Nanti dokter yang nentuin Ayah perlu cek darah atau nggak. Aku udah ngepasin jadwal cuti, jadi bisa nungguin sampai selesai.",
+    "reference_cn": "哥，爸爸已经用医保挂了普通门诊，报身份证号码就行。待会儿由医生决定爸爸要不要验血。我已经把请假时间安排好了，可以一直陪到看完。"
+  },
+  "review": [
+    "3秒主动提取：看中文说出 简短的、（口语）决定、把时间凑到刚好、紧急、需要；再说出 国家医保、门诊科室、模式/规律、软的、合适/难怪（标准）、难怪（口语）。卡住的词回看词卡再说一遍。",
+    "易混词：pantas 是标准形，合适、应当、难怪都能说（Pantas batuknya tidak sembuh-sembuh）；pantes 是口语形，朋友家人间说“难怪”最常用（Pantes kulitmu gatal）。empuk 说床、椅子软或肉软嫩，布料、皮肤柔软多用 lembut。各说一句。",
+    "重点复习词：nentuin 常错，记住 X yang nentuin（由 X 决定），正式说法 menentukan，被动 ditentuin；它和 ngepasin 不一样：nentuin jadwal 是把时间定下来，ngepasin jadwal 是把两边的时间凑到刚好对上。再用 singkat、darurat、membutuhkan 各说一句，例如 Jawab singkat aja；Ini bukan darurat；Klinik membutuhkan nomor KTP。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "cn": "简短的；短暂的",
+        "id": "singkat"
+      },
+      {
+        "cn": "决定；定下（口语）",
+        "id": "nentuin"
+      },
+      {
+        "cn": "把时间/安排凑到刚好（口语）",
+        "id": "ngepasin"
+      },
+      {
+        "cn": "紧急；紧急状况",
+        "id": "darurat"
+      },
+      {
+        "cn": "需要",
+        "id": "membutuhkan"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "pantas",
+            "cn": "合适、应当、难怪（标准）"
+          },
+          {
+            "id": "pantes",
+            "cn": "难怪（口语）"
+          }
+        ],
+        "note": "同一个词的标准形和口语形：书面、正式场合写 pantas（pantas saja）；朋友家人之间说“难怪”多用 pantes / pantesan，两种意思上都相通。"
+      },
+      {
+        "items": [
+          {
+            "id": "nentuin",
+            "cn": "决定、定下"
+          },
+          {
+            "id": "ngepasin",
+            "cn": "凑到刚好、对上"
+          }
+        ],
+        "note": "nentuin 是由谁拍板、把事定下来（dokter yang nentuin）；ngepasin 是调整安排，让两边刚好对上（ngepasin jadwal cuti sama jam praktik dokter）。"
+      },
+      {
+        "items": [
+          {
+            "id": "empuk",
+            "cn": "软（床、椅子、肉）"
+          },
+          {
+            "id": "lembut",
+            "cn": "柔软（布、皮肤、声音）"
+          }
+        ],
+        "note": "kasur empuk、dagingnya empuk；kain lembut、suaranya lembut。肉老嚼不动说 alot。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "BPJS",
+      "poli",
+      "pantas"
+    ],
+    "patterns": [
+      {
+        "pattern": "Sejak …, saya …",
+        "cn": "从……开始，我……",
+        "function": "describe-symptom",
+        "example": "Sejak minggu lalu, saya batuk terus, Dok.",
+        "example_cn": "从上个星期开始，我就一直咳，医生。"
+      },
+      {
+        "pattern": "Pakai … atau …?",
+        "cn": "用……还是……？",
+        "example": "Pakai BPJS atau umum, Pak?",
+        "example_cn": "用医保还是自费，先生？"
+      }
+    ]
+  }
+}
