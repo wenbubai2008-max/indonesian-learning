@@ -919,3 +919,17 @@
 - **晚课（`pm_lite.am_pattern_from` = 2026-12-03）**：2 个重点句型里至少 1 个原样用当天早课的句型，校验码 `PHASE_PM_SHARE_AM_PATTERN`（12-02 晚课按新规则会报，早于生效日）；不重演早课连载的同一件事和人物（只写在 `REVIEW-PHASE.md` 3.2 第 9 条，没有自动校验）。
 - **实现**：`review-phase.js` 新增 `amLite()`，`pmLite()` 多返回 `am_pattern_from`；守卫的“最新早课 synonym_note 非空”改为按日期套用 `ALITE(d)`。
 - **守卫 / 测试**：`test-review-phase.js` 新增 2 项；守卫检查三个校验码和两个生效日。
+
+## 63. 2026-12-07 全站检查后的显示修复（用户决定「你先做能修改的」）
+
+- **起因**：用户请 Claude 以学习者身份检查网站。只修不涉及课程合同、选词和任务的显示问题。
+- **晚课没发布时说清楚**：首页点「打开晚间学习」时，外层包装（`daily-ui-polish.js` 的 `installDailyFallback`）会退回到最近一节，但页面没有任何提示，容易把昨天的晚课当成今天的。现在包装把请求日期放进 `window.__dailyRequested`，`history-v2.js` 的 `openDaily` 读取后清空；显示的日期和请求日期不同时，在日期导航下面加一行 `fallbackNotice`（"今天（D）的 18:00 晚课还没发布，下面先显示 D' 的 18:00 晚课"）。早课同理。日期选择器里选不存在的日期时也会提示。
+- **不再显示内部备注**：`history-v2.js` 不再把课程根字段 `source_note`（"按用户粘贴的原聊天正文恢复……"等迁移说明）渲染到页面；`history_complete===false` / `historical_reconstruction` 的"历史记录不完整"提示保留。课程 JSON 不改。
+- **同一天的第二节课**：2026-08-29 早课文件同时含 Day 7 和 `additional_lessons`（Day 8），`history-v2.js` 原先不渲染 `additional_lessons`，Day 8 的内容在网站上看不到。现在在第一节后面接着渲染，标题"同一天的另一节课：…"。
+- **日期选择器**：按月 `<optgroup>` 分组、最新在上；`index.json` 行里 `additional_days` 显示成 "Day 7 + 8"；`verified` 不是 `generated_daily_lesson` 的早期迁移课标"早期记录"。上一天/下一天按钮和 Day 编号不变。
+- **手机正文变宽**：`index.html` 的 `#dailyBody`、`#readingBody` 原本自己带 `class="loading"`（34px 内边距、居中），内容加载后这个类不会去掉，手机上课文只有约 296px 宽。现在初始提示改为放在里面的 `<div class="loading">`，加载后整块被替换（390px 屏幕上课文约 364px）。泛读页在 `daily-width-fix.css` 加了 ≤520px 的卡片和段落内边距（约 288 → 308px）。桌面端版式不变。
+- **文案**：泛读页删去"历史泛读已改为按篇独立保存。"；词根页提示缩成一句；首页泛读卡由"今日短文"改为"真实新闻改写的短文"（泛读现在不是每天都有新篇）。
+- **提示里不露答案**：`home-learning-upgrade-v2.js` 新增 `cnPromptWithoutWord(cn, word)`（并挂到 `window`）：中文释义里如果引用了答案词本身（如 bakti = "……常见于 kerja bakti"、BPJS = "国家医保（BPJS Kesehatan）"），去掉含该词的括号或分句；去完为空时把词换成"…"。快速练习的题干和自动训练各关的中文提示都改用它。只影响显示，判分、记录、选项不变。当时 1268 个课程词里有 8 个受影响。
+- **缓存版本**：`history-v2.js`、`daily-ui-polish.js` 按 SHA-256 前 12 位更新；其余改动的脚本和 `daily-width-fix.css` 手动改版本号。
+- **不变**：课程 JSON 与合同、选词/复习/掌握规则、首页卡片顺序与首屏布局、定时任务、工作流。
+- **守卫**：`regression-guard.js` §63 检查上述实现，并用 vm 实测 `cnPromptWithoutWord` 的 5 个例子。

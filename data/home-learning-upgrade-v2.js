@@ -1,4 +1,21 @@
 (function(){
+  // 2026-12-07 (user-approved): "看中文选印尼语" prompts must not contain the answer word itself
+  // (e.g. bakti = "奉献；服务；尽心履责，常见于 kerja bakti"). Drops the bracket / clause that holds the word; display only.
+  function cnPromptWithoutWord(cn,word){
+    cn=String(cn==null?'':cn);const w=String(word==null?'':word).trim();if(!cn||!w)return cn;
+    const L='A-Za-z\\u00C0-\\u024F';
+    const re=new RegExp('(^|[^'+L+'])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=$|[^'+L+'])','i');
+    if(!re.test(cn))return cn;
+    let out=cn.replace(/[（(][^（）()]*[）)]/g,function(g){return re.test(g)?'':g;});
+    out=out.split(/([；;])/).map(function(seg){
+      if(/^[；;]$/.test(seg)||!re.test(seg))return seg;
+      return seg.split(/([，,、])/).filter(function(p,i,a){return !re.test(p);}).join('').replace(/^[，,、\s]+|[，,、\s]+$/g,'');
+    }).join('');
+    out=out.replace(/([；;]\s*){2,}/g,'；').replace(/^[；;，,、\s]+|[；;，,、\s（(]+$/g,'').trim();
+    if(!out||re.test(out))out=cn.replace(new RegExp(re.source,'gi'),'$1…');
+    return out;
+  }
+  window.cnPromptWithoutWord=cnPromptWithoutWord;
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
   function norm(s){return String(s||'').trim().toLowerCase();}
   function shuffle(a){return a.slice().sort(function(){return Math.random()-0.5;});}
@@ -103,7 +120,7 @@
       var cnUsed=new Set([String(x.cn).trim()]),wrong=[];
       shuffle(all.filter(y=>norm(y.word)!==norm(x.word))).forEach(y=>{const v=String(y.cn).trim();if(!cnUsed.has(v)&&wrong.length<3){cnUsed.add(v);wrong.push(y.word)}});
       var opts=shuffle([x.word].concat(wrong));
-      html+='<div class="v2-q" data-answer="'+esc(x.word)+'"><b>'+(i+1)+'. '+esc(x.cn)+'</b><div class="v2-opts">';
+      html+='<div class="v2-q" data-answer="'+esc(x.word)+'"><b>'+(i+1)+'. '+esc(cnPromptWithoutWord(x.cn,x.word))+'</b><div class="v2-opts">';
       opts.forEach(function(o){html+='<button type="button" data-v="'+esc(o)+'">'+esc(o)+'</button>';});
       html+='</div><div class="v2-result"></div></div>';
     });

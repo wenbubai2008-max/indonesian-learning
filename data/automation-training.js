@@ -319,9 +319,11 @@
     else if(streak>=3)parts.push('<div class="autoRescueNote strong">顽固词 · 连续 '+streak+' 次没提取出来。系统会缩短再次训练的间隔。</div>');
     box.innerHTML=parts.join('');
   }
+  // 2026-12-07 (user-approved): hide the answer word if the Chinese meaning quotes it (helper lives in home-learning-upgrade-v2.js).
+  function promptCn(item,word){const cn=(item&&item.cn)||'',f=window.cnPromptWithoutWord;return typeof f==='function'?f(cn,word||(item&&item.word)):cn;}
   function renderStage1Typing(card,word,item,state){
     let start=0,firstInputAt=0;
-    card.innerHTML+='<div class="autoRecallBox"><div class="autoRecallWord">'+esc(item.cn||'看中文，想印尼语')+'</div><div class="autoRecallTip">尽量在 3–5 秒内想起答案；输入长短不作为主要判断。</div></div><div class="autoInputRow"><input class="autoAnswer" autocomplete="off" placeholder="输入印尼语"><button class="primary autoSubmit" type="button">确认</button><button class="secondary autoGiveUp" type="button">想不出</button></div><div class="autoResult"></div><div class="autoRescue"></div>';
+    card.innerHTML+='<div class="autoRecallBox"><div class="autoRecallWord">'+esc(promptCn(item,word)||'看中文，想印尼语')+'</div><div class="autoRecallTip">尽量在 3–5 秒内想起答案；输入长短不作为主要判断。</div></div><div class="autoInputRow"><input class="autoAnswer" autocomplete="off" placeholder="输入印尼语"><button class="primary autoSubmit" type="button">确认</button><button class="secondary autoGiveUp" type="button">想不出</button></div><div class="autoResult"></div><div class="autoRescue"></div>';
     const input=card.querySelector('.autoAnswer');
     function begin(){if(!start)start=Date.now();}
     function recallMs(){return firstInputAt&&start?Math.max(0,firstInputAt-start):0;}
@@ -338,8 +340,8 @@
   }
   function renderStage2Typing(card,word,item,state){
     const ctx=contextFor(word,item,state);
-    const sentence=ctx.text||'请用 ______ 表达：「'+(item.cn||'这个意思')+'」';
-    card.innerHTML+='<div class="autoPrompt"><b>'+esc(sentence)+'</b><small>中文提示：'+esc(item.cn||'')+'。没有选项，先自己提取；需要时再逐级看提示。</small></div><div class="autoHintLine" data-level="0"></div><div class="autoInputRow"><input class="autoAnswer" autocomplete="off" placeholder="填入目标词"><button class="primary autoSubmit" type="button">确认</button><button class="secondary autoHint" type="button">提示</button></div><div class="autoResult"></div>';
+    const sentence=ctx.text||'请用 ______ 表达：「'+(promptCn(item,word)||'这个意思')+'」';
+    card.innerHTML+='<div class="autoPrompt"><b>'+esc(sentence)+'</b><small>中文提示：'+esc(promptCn(item,word))+'。没有选项，先自己提取；需要时再逐级看提示。</small></div><div class="autoHintLine" data-level="0"></div><div class="autoInputRow"><input class="autoAnswer" autocomplete="off" placeholder="填入目标词"><button class="primary autoSubmit" type="button">确认</button><button class="secondary autoHint" type="button">提示</button></div><div class="autoResult"></div>';
     const input=card.querySelector('.autoAnswer'),hint=card.querySelector('.autoHintLine');
     card.querySelector('.autoHint').onclick=function(){let level=Number(hint.dataset.level||0)+1;hint.dataset.level=String(Math.min(level,3));if(level===1)hint.textContent='提示 1：'+word.slice(0,1)+'…';else if(level===2)hint.textContent='提示 2：'+word.slice(0,Math.min(3,word.length))+'…';else{hint.textContent='答案：'+word;this.disabled=true;let rescue=card.querySelector('.autoRescue');if(!rescue){rescue=document.createElement('div');rescue.className='autoRescue';card.appendChild(rescue);}failureHelp(card,word,item,Object.assign({},state,{fail_streak:Number(state&&state.fail_streak||0)}),'');}};
     function submit(){if(card.dataset.done)return;const good=norm(input.value)===norm(word);if(!good){resultBox(card,'还不对，可以继续想或点“提示”。',false);return;}const hints=Number(hint.dataset.level||0);finishCard(card,word,2,{ok:true,kind:hints?'hinted':'right',hints:hints},item,hints?'✓ 借助提示答出，暂时不升级，隔一段时间再测':'✓ 无提示完成，下一次进入主动表达');}
@@ -412,7 +414,7 @@
   function cleanCn(s){return String(s||'').replace(/（[^）]*[A-Za-z=][^）]*）/g,'').replace(/\([^)]*[A-Za-z=][^)]*\)/g,'').trim();}
   function renderStage1(card,word,item,state){
     const opts=choicesHtml(word,item);if(!opts)return renderStage1Typing(card,word,item,state);
-    card.innerHTML+='<div class="autoRecallBox"><div class="autoRecallWord">'+esc(item.cn||'看中文，想印尼语')+'</div><div class="autoRecallTip">先在心里说出印尼语，再点选项；5 秒内选对算“秒答”，熟词直接跳到第 3 关。</div></div><div class="autoClock" style="--d:5000ms"><i></i></div>'+opts;
+    card.innerHTML+='<div class="autoRecallBox"><div class="autoRecallWord">'+esc(promptCn(item,word)||'看中文，想印尼语')+'</div><div class="autoRecallTip">先在心里说出印尼语，再点选项；5 秒内选对算“秒答”，熟词直接跳到第 3 关。</div></div><div class="autoClock" style="--d:5000ms"><i></i></div>'+opts;
     let start=0;const host=card.closest('.autoCard')||card;
     function begin(){if(!start){start=Date.now();startClock(card);}}
     if('IntersectionObserver' in window){const io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){begin();io.disconnect();}});},{threshold:0.6});io.observe(host);}else begin();
@@ -427,9 +429,9 @@
   function renderStage2(card,word,item,state){
     const ctx=contextFor(word,item,state);
     const opts=choicesHtml(word,item);if(!opts)return renderStage2Typing(card,word,item,state);
-    const sentence=ctx.text||'请用 ______ 表达：「'+(item.cn||'这个意思')+'」';
+    const sentence=ctx.text||'请用 ______ 表达：「'+(promptCn(item,word)||'这个意思')+'」';
     const ex=examplesFor(item),useCn=!!(ctx.text&&item.example_cn&&ex[ctx.index]===String(item.example||'').trim()&&cleanCn(item.example_cn));
-    const help=useCn?'<span class="autoSentCn">'+esc(cleanCn(item.example_cn))+'</span>读懂整句，再选一个放进空格。':'中文提示：'+esc(item.cn||'')+'。从下面选一个放进空格。';
+    const help=useCn?'<span class="autoSentCn">'+esc(cleanCn(item.example_cn))+'</span>读懂整句，再选一个放进空格。':'中文提示：'+esc(promptCn(item,word))+'。从下面选一个放进空格。';
     card.innerHTML+='<div class="autoPrompt"><b>'+esc(sentence)+'</b><small>'+help+'</small></div>'+opts;
     wireChoices(card,word,item,function(){
       finishCard(card,word,2,{ok:true,kind:'right',hints:0},item,'✓ 选对了，下一次进入拼句子');
@@ -474,8 +476,8 @@
   }
   function renderStage3Choice(card,word,item,state){
     const opts=choicesHtml(word,item);if(!opts)return renderStage4Typing(card,word,item,state,3);
-    const ctx=contextFor(word,item,state),sentence=ctx.text||'请用 ______ 表达：「'+(item.cn||'这个意思')+'」';
-    card.innerHTML+='<div class="autoPrompt"><b>'+esc(sentence)+'</b><small>中文提示：'+esc(item.cn||'')+'。这个词没有可拼的例句，先用选词代替。</small></div>'+opts;
+    const ctx=contextFor(word,item,state),sentence=ctx.text||'请用 ______ 表达：「'+(promptCn(item,word)||'这个意思')+'」';
+    card.innerHTML+='<div class="autoPrompt"><b>'+esc(sentence)+'</b><small>中文提示：'+esc(promptCn(item,word))+'。这个词没有可拼的例句，先用选词代替。</small></div>'+opts;
     wireChoices(card,word,item,function(){finishCard(card,word,3,{ok:true,kind:'right'},item,'✓ 选对了，下一次进入“先想再选”');},
       function(picked){const newState=finishCard(card,word,3,{ok:false,kind:'fail'},item,'');failureHelp(card,word,item,newState,picked);});
   }
@@ -483,7 +485,7 @@
   // (a cross-day verification); right but slower = 模糊 (“hinted”, stays at stage 4, no streak); wrong = 忘了.
   function renderStage4(card,word,item,state){
     const opts=choicesHtml(word,item);if(!opts)return renderStage4Typing(card,word,item,state,4);
-    card.innerHTML+='<div class="autoRecallBox"><div class="autoRecallWord">'+esc(item.cn||'')+'</div><div class="autoRecallTip">先在心里把印尼语说出来，想好了再出选项。出选项后 3 秒内选对算“记得”。</div></div>'+
+    card.innerHTML+='<div class="autoRecallBox"><div class="autoRecallWord">'+esc(promptCn(item,word))+'</div><div class="autoRecallTip">先在心里把印尼语说出来，想好了再出选项。出选项后 3 秒内选对算“记得”。</div></div>'+
       '<div class="autoInputRow autoGate"><button class="primary autoReady" type="button">想好了，出选项</button><button class="secondary autoNoIdea" type="button">想不起来</button></div><div class="autoGated" hidden><div class="autoClock" style="--d:3000ms"><i></i></div>'+opts+'</div>';
     let start=0;const gated=card.querySelector('.autoGated');
     function reveal(){const g=card.querySelector('.autoGate');if(g)g.remove();gated.hidden=false;}
