@@ -91,7 +91,7 @@
       return b.score-a.score||(a.due_at||0)-(b.due_at||0)||Number(b.weak)-Number(a.weak)||String(a.taught_at).localeCompare(String(b.taught_at))||a.word.localeCompare(b.word);
     });
     // Due/weak words first, then unverified words and long-term checks. No random starvation.
-    return arrange(mode,rows);
+    return arrange(mode,rows,now);
   }
   // Recent-new-word lane: three age groups — taught 1-2 days ago, 3-7 days ago, 8-30 days ago (backlog is never dropped
   // after day 7). Quotas cap 4 → 2/1/1, cap 3 → 1/1/1, cap 1 → first non-empty group; unused quota refills in the same
@@ -105,10 +105,20 @@
     for(let i=0;i<3&&left>0;i++){const more=Math.min(left,groups[i].length-take[i]);take[i]+=more;left-=more}
     return groups.flatMap((g,i)=>g.slice(0,take[i]));
   }
-  function arrange(mode,rows){
-    const cfg=LANE[mode];if(!cfg||!rows.some(x=>x.lane))return rows;
-    const picks=new Set(lanePicks(rows,cfg.cap));
-    const rest=rows.filter(x=>!x.lane),top=new Set([...rest.slice(0,Math.max(0,cfg.page-picks.size)),...picks]);
+  // 2026-12-07 (user-approved, REGRESSION-GUARD §64): about half of the words under review had not been in a lesson for 30+ days.
+  // Quick practice keeps up to 4 places on its first page for ready, not-yet-stable words that have gone longest without a
+  // lesson appearance (taught_at = daily-vocab last_seen). Only the order changes; readiness, spacing and scoring stay the same.
+  const STALE={quick:{cap:4,days:30}};
+  function staleDays(x,now){const t=time(x&&x.taught_at);return t?Math.floor((now-t)/DAY):-1}
+  function stalePicks(mode,rows,skip,now=Date.now(),room=4){const cfg=STALE[mode];if(!cfg||room<=0)return [];
+    return rows.filter(x=>!skip.has(x)&&!x.lane&&!x.stable&&x.kind!=='stable'&&x.kind!=='legacy_stable'&&staleDays(x,now)>=cfg.days)
+      .sort((a,b)=>staleDays(b,now)-staleDays(a,now)||String(a.word).localeCompare(String(b.word))).slice(0,Math.min(cfg.cap,room))}
+  function arrange(mode,rows,now=Date.now()){
+    const cfg=LANE[mode];if(!cfg)return rows;
+    const picks=new Set(rows.some(x=>x.lane)?lanePicks(rows,cfg.cap):[]);
+    stalePicks(mode,rows,picks,now,cfg.page-picks.size-4).forEach(x=>picks.add(x)); // keep 4+ places for the highest-scoring (wrong / weak) words
+    if(!picks.size)return rows;
+    const rest=rows.filter(x=>!x.lane&&!picks.has(x)),top=new Set([...rest.slice(0,Math.max(0,cfg.page-picks.size)),...picks]);
     // First page = the best non-lane rows plus at most `cap` lane picks, in the original order; everything else follows unchanged.
     return [...rows.filter(x=>top.has(x)),...rows.filter(x=>!top.has(x))];
   }
@@ -176,7 +186,7 @@
   }
   function plan(now=Date.now()){
     const s=dailySession(now),src=snapshot();return s.items.filter(x=>!s.done[x.mode+'|'+norm(x.word)]).map(x=>{
-      const v=status(x.mode,x.word,now,src);return v&&v.ready?Object.assign({},v,{note:x.mode==='quick'?'识别能力到期验证':x.mode==='listen'?'听觉识别到期验证':'主动提取或跨日验证'}):null;
+      const v=status(x.mode,x.word,now,src);return v&&v.ready?Object.assign({},v,{note:x.mode==='quick'?'该复习':x.mode==='listen'?'该复习':'该复习或隔天验证'}):null;
     }).filter(Boolean);
   }
   function progress(now=Date.now()){const s=dailySession(now);return {total:s.items.length,done:Object.keys(s.done||{}).length,remaining:plan(now).length,waiting:s.items.length-Object.keys(s.done||{}).length-plan(now).length}}
@@ -185,7 +195,7 @@
     rows.sort((a,b)=>Number(b.ready)-Number(a.ready)||b.score-a.score);
     const x=rows[0],ev=root.VocabProfileEvidence?root.VocabProfileEvidence.records().filter(y=>norm(y.word)===norm(word)):[];
     const ability=root.VocabProfileEvidence?root.VocabProfileEvidence.summarize().words.find(y=>norm(y.word)===norm(word)):null;
-    const req=s.requests[norm(word)];return Object.assign({},x,{events:ev,ability,requested:!!req,skills:Object.fromEntries(rows.map(y=>[y.mode,y])),note:x.mode==='auto'?'检查主动提取与语境应用':x.mode==='listen'?'检查首次听音识别':'检查选择识别'});
+    const req=s.requests[norm(word)];return Object.assign({},x,{events:ev,ability,requested:!!req,skills:Object.fromEntries(rows.map(y=>[y.mode,y])),note:x.mode==='auto'?'检查看中文说与语境应用':x.mode==='listen'?'检查首次听音识别':'检查选择识别'});
   }
   function requestVerification(word,now=Date.now()){
     const k=norm(word);if(!taught().has(k))return false;const x=read(KNOWN_KEY,{});x[k]={requested_at:new Date(now).toISOString(),due_at:now+DAY};if(!write(KNOWN_KEY,x))return false;

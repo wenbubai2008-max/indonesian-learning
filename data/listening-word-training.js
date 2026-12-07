@@ -286,7 +286,7 @@
     body.innerHTML='<div class="listenSummary">'+
       '<div class="listenSummaryIcon">✓</div><h3>这一局完成</h3>'+
       '<div class="listenSummaryGrid"><div><b>'+state.correct+' / '+total+'</b><span>答对</span></div><div><b>'+Math.round(state.correct/total*100)+'%</b><span>正确率</span></div><div><b>'+state.fast+'</b><span>3秒内听懂</span></div></div>'+
-      '<p>听觉能力独立管理；本轮结束后可继续练习其他到期词，不重复刚刚作答的词。'+(window.VocabStudyCoach?' 当前剩余到期 '+window.VocabStudyCoach.statistics('listen').due+' 个。':'')+'</p>'+
+      '<p>听觉能力独立管理；本轮结束后可继续练习其他该复习的词，不重复刚刚作答的词。'+(window.VocabStudyCoach?' 当前还要复习 '+window.VocabStudyCoach.statistics('listen').due+' 个。':'')+'</p>'+
       '<button id="listenAgainBtn" class="primary" type="button">查看今日剩余听词</button>'+
       '</div>';
     $('listenAgainBtn').addEventListener('click',()=>startSession(true));

@@ -29,7 +29,7 @@
     insufficient:{train:'quick',text:'再练几次才能判断'},
     recognized:{train:'listen',text:'认得已经验证；听词和自动训练还没测，有机会时补测'},
     excluded:{train:'',text:'已在词汇学习里选择不再训练，不参与诊断'},
-    ok:{train:'',text:'按计划跨日验证即可'}
+    ok:{train:'',text:'按计划隔天验证即可'}
   };
   const num=x=>{const n=Number(x);return Number.isFinite(n)?n:0};
   const ts=x=>{if(!x)return 0;if(typeof x==='number')return x>0?x:0;const t=Date.parse(x);return Number.isFinite(t)?t:0};

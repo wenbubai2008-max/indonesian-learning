@@ -70,7 +70,7 @@
   }
   function candidateList(){
     if(window.VocabStudyCoach){
-      return window.VocabStudyCoach.candidates('auto').map(x=>({word:x.word,cn:x.cn,score:x.score,stage:x.stage,reasons:[x.kind==='verification'?'预约跨日主动验证':x.kind==='stable'?'长期主动抽查':'主动提取或应用到期'],item:x,last_seen:x.last_at||''}));
+      return window.VocabStudyCoach.candidates('auto').map(x=>({word:x.word,cn:x.cn,score:x.score,stage:x.stage,reasons:[x.kind==='verification'?'已约好隔天验证':x.kind==='stable'?'长期主动抽查':'看中文说或用法练习'],item:x,last_seen:x.last_at||''}));
     }
     const now=Date.now(),states=stateMap(),qs=quickState(),mm=memory(),wm=weakMap(),out=[];
     const eligible=window.VocabStudyCoach?window.VocabStudyCoach.eligibleSet(now):null;
@@ -155,10 +155,10 @@
     st=st||{};now=now||Date.now();
     // 2026-11-30: a fast-lane word (stage 1 answered within 5 s) needs 2 cross-day verifications instead of 3.
     const fast=!!st.fast_track,stage=Math.max(1,Math.min(4,Number(st.stage)||1)),v=Math.max(0,Math.min(fast?2:3,Number(st.verify_streak)||0)),next=whenText(Number(st.next_due),now);
-    if(!Number(st.attempts||0)&&!st.last_at)return '第一次训练 · 阶段 1/4 · 跨日验证 0/3';
-    if(st.status==='stable')return '已稳定 · '+(fast?'跨日验证 2/2':'跨日验证 3/3')+(next?' · 下次抽查 '+next:'');
+    if(!Number(st.attempts||0)&&!st.last_at)return '第一次训练 · 阶段 1/4 · 隔天验证 0/3';
+    if(st.status==='stable')return '已稳定 · '+(fast?'隔天验证 2/2':'隔天验证 3/3')+(next?' · 下次抽查 '+next:'');
     const head=after?(st.last_result==='fail'?'这次没通过 · 阶段 '+stage+'/4':'进入阶段 '+stage+'/4'):'阶段 '+stage+'/4';
-    return head+' · '+(fast?'跨日验证 '+v+'/2 · 快车道':'跨日验证 '+v+'/3')+(next&&(after||next!=='现在到期')?' · 下次 '+next:'');
+    return head+' · '+(fast?'隔天验证 '+v+'/2 · 快车道':'隔天验证 '+v+'/3')+(next&&(after||next!=='现在到期')?' · 下次 '+next:'');
   }
   function examplesFor(item){
     const arr=[];
@@ -331,7 +331,7 @@
     input.addEventListener('input',function(){begin();if(!firstInputAt&&input.value.trim())firstInputAt=Date.now();clearResult(card);});
     function finishCorrect(){
       const ms=recallMs(),kind=ms>0&&ms<=5000?'direct':'slow';
-      const msg=kind==='direct'?'✓ 主动提取成功':'✓ 答对了；想到答案稍慢，但输入时长不影响升级，下一次进入语境补词';
+      const msg=kind==='direct'?'✓ 一下就想起来了':'✓ 答对了；想到答案稍慢，但输入时长不影响升级，下一次进入语境补词';
       finishCard(card,word,1,{ok:true,kind:kind,recall_ms:ms},item,msg);
     }
     function submit(){if(card.dataset.done)return;begin();if(norm(input.value)!==norm(word)){resultBox(card,'还不对，再想一下；也可以点“想不出”。',false);return;}finishCorrect();}
@@ -494,8 +494,8 @@
     card.querySelector('.autoNoIdea').onclick=function(){if(card.dataset.done)return;reveal();card.querySelectorAll('.autoChoice').forEach(function(b){if(norm(b.dataset.w)===norm(word))b.classList.add('right');});wrong('');};
     wireChoices(card,word,item,function(){
       const ms=start?Date.now()-start:0,sec=(ms/1000).toFixed(1);
-      if(ms<=3000)finishCard(card,word,4,{ok:true,kind:'right'},item,'✓ 记得（'+sec+' 秒）· 跨日验证 +1');
-      else finishCard(card,word,4,{ok:true,kind:'hinted'},item,'选对了，但用了 '+sec+' 秒，算“模糊”：明天再验证一次，这次不计入跨日验证。');
+      if(ms<=3000)finishCard(card,word,4,{ok:true,kind:'right'},item,'✓ 记得（'+sec+' 秒）· 隔天验证 +1');
+      else finishCard(card,word,4,{ok:true,kind:'hinted'},item,'选对了，但用了 '+sec+' 秒，算“模糊”：明天再验证一次，这次不计入隔天验证。');
     },wrong);
   }
   function renderStage4Typing(card,word,item,state,stage){
@@ -519,7 +519,7 @@
     const plan=loadPlan(),total=Array.isArray(plan.words)?plan.words.length:0,done=plan.results?Object.keys(plan.results).length:0;
     const stats=window.VocabStudyCoach&&window.VocabStudyCoach.statistics('auto');
     // Entering by a single word (openWord) can run before today's round exists; then show only the due count.
-    const parts=[];if(total&&plan.date===today())parts.push('本轮 '+done+'/'+total);if(stats)parts.push('剩余到期 '+stats.due);
+    const parts=[];if(total&&plan.date===today())parts.push('本轮 '+done+'/'+total);if(stats)parts.push('还要复习 '+stats.due);
     meta.textContent=parts.join(' · ');
   }
   // 2026-11-30: one card at a time with a progress rail. Order: today's unanswered plan words, then practice retries
@@ -536,7 +536,7 @@
       else if(p.stage===4&&st.status==='stable'){txt='已掌握';cls='master';mastered++;}
       else if(res==='hinted'){txt=p.stage===4?'模糊 · 明天再验证':'留在阶段 '+now;cls='stay';}
       else if(now>p.stage){txt='阶段 '+p.stage+' → '+now+(now-p.stage>1?'（快车道）':'');cls='up';ups++;}
-      else{txt=p.stage===4?'跨日验证 '+(Number(st.verify_streak)||0)+'/'+(st.fast_track?2:3):'阶段 '+now;cls='up';ups++;}
+      else{txt=p.stage===4?'隔天验证 '+(Number(st.verify_streak)||0)+'/'+(st.fast_track?2:3):'阶段 '+now;cls='up';ups++;}
       if(res&&res!=='fail'&&res!=='hinted')right++;
       if(SESSION.retried[k]==='fail'||Number(st.fail_streak||0)>=2)stubborn.push(p.word);
       const rt=SESSION.retried[k];
@@ -557,7 +557,7 @@
     refreshMeta();
     let html='<div class="autoIntro"><b>一题接一题，全程点选。</b><span>每轮最多 8 个词；第 1 关 5 秒内选对的熟词直接跳到第 3 关。答错的词在本轮最后再练一次，不改进度。</span></div>';
     html+='<div class="autoStages"><span>1 看中文选词</span><span>2 句子选词</span><span>3 点词拼句子</span><span>4 先想再选</span></div>';
-    if(!plan.words||!plan.words.length){html+='<div class="empty"><b>当前没有可练的主动词。</b><div style="margin-top:8px">所有当前到期的主动训练已完成；未到期词仍保留原定验证日期。</div></div>';body.innerHTML=html;return;}
+    if(!plan.words||!plan.words.length){html+='<div class="empty"><b>当前没有可练的主动词。</b><div style="margin-top:8px">所有该复习的“看中文说”训练已完成；其余词仍按原定日期再练。</div></div>';body.innerHTML=html;return;}
     // Words answered today stay in the round; unanswered ones are kept only while still due (今天已记录 / cooldown rule).
     const queue=plan.words.filter(function(p){const word=p.word;return !!done[norm(word)]||!coach||coach.eligible(word,Date.now(),'auto');});
     let cur=queue.find(function(p){return !done[norm(p.word)];}),retry=false;
@@ -589,7 +589,7 @@
     return true;
   }
   function dueCount(){const coach=window.VocabStudyCoach;if(coach)return coach.statistics('auto').due;const p=loadPlan();return p.date===today()&&Array.isArray(p.words)?p.words.filter(x=>!(p.results||{})[norm(x.word)]).length:Math.min(MAX_DAILY,candidateList().length);}
-  function refreshTag(){const tag=document.getElementById('automationTag');if(tag){const n=dueCount();tag.textContent=n?n+' 个待训练':'暂无到期词';}}
+  function refreshTag(){const tag=document.getElementById('automationTag');if(tag){const n=dueCount();tag.textContent=n?n+' 个待训练':'暂无该复习的词';}}
   function open(){ensurePage();if(typeof window.go==='function')window.go('automationTraining');render();}
   function rebuildPlan(){buildPlan(true);render();refreshTag();}
   function style(){
@@ -597,7 +597,7 @@
     const s=document.createElement('style');s.id='automationTrainingStyle';s.textContent='.autoChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.autoChoice{border:1px solid #d9dfea;background:#fff;border-radius:12px;padding:13px 12px;font-size:17px;font-weight:700;color:#1f2937;cursor:pointer;text-align:center;transition:background .15s,border-color .15s}.autoChoice:hover:not(:disabled){border-color:#3a5bd9;background:#f3f6ff}.autoChoice.right{background:#e8f6ec;border-color:#3b9b5a;color:#17652d}.autoChoice.wrong{background:#fdecea;border-color:#d0574c;color:#9d2f28}.autoChoice:disabled{cursor:default;opacity:1}.autoChoiceFoot{display:flex;justify-content:flex-end;margin-top:9px}@media(max-width:520px){.autoChoices{grid-template-columns:1fr}}.autoProgress{margin:-4px 0 10px;font-size:13px;color:#5b6475;background:#f6f7fb;border-radius:8px;padding:5px 9px;display:inline-block}.autoProgress.after{background:#eef6ff;color:#1e4f9a}.autoIntro{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;background:#f8f6ff;border:1px solid #e4def5;border-radius:14px;padding:14px 15px}.autoIntro>b{font-size:16px}.autoIntro>span{grid-column:1/2;color:#667085;font-size:13px;line-height:1.6}.autoIntro>button{grid-column:2;grid-row:1/3}.autoStages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:13px 0}.autoStages span{background:#fff;border:1px solid #e2e6ee;border-radius:10px;padding:9px 8px;text-align:center;font-size:12px;font-weight:800;color:#596579}.autoList{display:grid;gap:11px}.autoCard{border:1px solid #e1e6ef;border-radius:15px;background:#fff;padding:14px}.autoHead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:11px}.autoHead>div{display:flex;align-items:center;gap:8px}.autoNo{display:inline-flex;width:25px;height:25px;border-radius:8px;background:#eee9ff;color:#6549a3;align-items:center;justify-content:center;font-size:12px;font-weight:900}.autoHead small{color:#7a8493;text-align:right}.autoPrompt{background:#f8faff;border-radius:12px;padding:13px 14px;line-height:1.65}.autoPrompt b{display:block;font-size:17px}.autoPrompt small{display:block;color:#667085;margin-top:4px}.autoRecallBox{padding:4px 0 2px}.autoRecallWord{display:inline-block;background:#fff4cf;border:1px solid #f2df96;border-radius:12px;padding:10px 14px;font-size:22px;line-height:1.35;font-weight:900;color:#1f2937;letter-spacing:.01em}.autoRecallTip{margin-top:8px;color:#98a2b3;font-size:12px;line-height:1.45}.autoCard[data-stage="1"] .autoHead b{font-size:15px;font-weight:800;color:#667085}.autoCard[data-stage="1"] .autoHead{margin-bottom:8px}.autoInputRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.autoInputRow input,.autoSentence{border:1px solid #dfe4ec;border-radius:10px;padding:10px 11px;background:#fff}.autoInputRow input{flex:1;min-width:180px}.autoSentence{width:100%;resize:vertical}.autoHintLine{min-height:23px;color:#6b4fa4;font-weight:800;font-size:13px;margin-top:8px}.autoResult{min-height:22px;font-size:13px;margin-top:8px;color:#64748b}.autoResult.ok{color:#17652d}.autoResult.bad{color:#9d2f28}.autoRescue{margin-top:10px}.autoRescue:empty{display:none}.autoRescueTop{display:flex;align-items:center;gap:10px;background:#fff8df;border:1px solid #f1df9b;border-radius:12px;padding:10px 12px}.autoRescueTop span,.autoRescueRow span,.autoRescueExample>span,.autoRescueCompare span{font-size:11px;font-weight:800;color:#8a6d1d;margin-right:8px}.autoRescueTop b{font-size:20px;color:#1f2937}.autoRescueRow{padding:8px 12px 0;font-size:13px;color:#475467}.autoRescueRow strong{color:#1f2937}.autoRescueExample{margin-top:8px;background:#f8faff;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55;color:#344054}.autoRescueExample small{display:block;margin-top:3px;color:#7a8493}.autoRescueCompare{margin-top:8px;border-left:3px solid #d8cdf8;background:#faf8ff;border-radius:8px;padding:9px 11px;font-size:13px;line-height:1.6;color:#475467}.autoRescueCompare b{color:#2d3748}.autoRescueNote{margin-top:8px;font-size:12px;color:#667085;padding:7px 10px;background:#f7f8fa;border-radius:8px}.autoRescueNote.strong{color:#7a4b00;background:#fff4e5}.autoDone{background:#f3faf5;color:#287341;border-radius:10px;padding:11px 12px;font-size:13px}.autoSample{font-size:13px;color:#667085;margin-top:8px}.autoCard[data-done="1"]{opacity:.72}#automationTraining .sectionHead{flex-wrap:wrap;gap:8px}#automationTrainingMeta{white-space:nowrap}.autoRail{height:8px;border-radius:99px;background:#ece9f5;overflow:hidden;margin:14px 0 5px}.autoRail i{display:block;height:100%;background:#6549a3;border-radius:99px;transition:width .3s}.autoRailTxt{display:flex;justify-content:space-between;font-size:13px;color:#667085;margin-bottom:10px}.autoCard[data-retry="1"]{border-color:#f1df9b;background:#fffdf5}.autoClock{height:4px;border-radius:99px;background:#e9edf3;overflow:hidden;margin:12px 0 0}.autoClock i{display:block;height:100%;width:100%;background:#6549a3;transform-origin:left}.autoClock.run i{animation:autoShrink var(--d) linear forwards}@keyframes autoShrink{to{transform:scaleX(0)}}.autoSentCn{display:block;color:#344054;font-size:15px;margin-bottom:3px}.autoBuildCn{font-size:18px}.autoSlot{min-height:56px;border:2px dashed #dfe4ec;border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.autoSlot:empty::before{content:"点下面的词，按顺序拼出句子";color:#98a2b3;font-size:13px;padding-left:4px}.autoBank{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.autoTok{border:1px solid #d9dfea;background:#fff;border-radius:10px;padding:7px 12px;min-height:40px;font-size:16px;font-weight:700;color:#1f2937;cursor:pointer}.autoTok.used{visibility:hidden}.autoTok.good{background:#e8f6ec;border-color:#3b9b5a;color:#17652d}.autoTok.bad{background:#fdecea;border-color:#d0574c;color:#9d2f28}.autoTok:disabled{cursor:default;opacity:1}.autoBuildRow{justify-content:flex-end}.autoGate{margin-top:12px}.autoNextRow{display:flex;justify-content:flex-end;align-items:center;margin-top:12px}.autoNextRow .primary{min-height:44px}.autoSumScore{font-size:44px;font-weight:900;line-height:1;color:#6549a3;margin-top:6px}.autoSumNote{color:#667085;font-size:13px;margin-top:4px}.autoSumStats{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 4px;color:#667085;font-size:13px}.autoSumStats b{display:block;font-size:20px;color:#1f2937}.autoSumList{list-style:none;padding:0;margin:10px 0 0}.autoSumList li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #eef0f4;font-size:15px}.autoSumList small{color:#98a2b3}.autoSumList li>span:last-child{white-space:nowrap;font-size:13px;font-weight:800}.autoSumup{color:#17652d}.autoSumdown{color:#9d2f28}.autoSumstay{color:#667085}.autoSummaster{color:#6549a3}.autoSumWarn{margin-top:10px;background:#fdecea;color:#9d2f28;border-radius:10px;padding:9px 12px;font-size:13px}@media(prefers-reduced-motion:reduce){.autoRail i{transition:none}}@media(max-width:700px){.autoIntro{grid-template-columns:1fr}.autoIntro>span,.autoIntro>button{grid-column:1;grid-row:auto}.autoStages{display:none}.autoHead{align-items:flex-start;flex-direction:column}.autoHead small{text-align:left}}';document.head.appendChild(s);
   }
   window.openAutomationTraining=open;
-  window.AutomationTraining={open:open,openWord:openWord,render:render,rebuildPlan:rebuildPlan,refreshTag:refreshTag,candidates:candidateList,progressText:progressText};
+  window.AutomationTraining={open:open,openWord:openWord,render:render,rebuildPlan:rebuildPlan,refreshTag:refreshTag,candidates:candidateList,progressText:progressText,pickDistractors:pickDistractors};
   window.openAutomationTrainingWord=openWord;
   window.addEventListener('quick-practice-updated',function(){refreshTag();});
   window.addEventListener('weak-pool-changed',function(){refreshTag();});

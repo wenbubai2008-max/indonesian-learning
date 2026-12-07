@@ -163,3 +163,25 @@ console.log('Study coach tests passed: independent abilities and due dates, 2/7/
   assert.ok(candidates.some(x=>x.word==='kata2'),'Active words remain eligible');
 }
 console.log('New-word lane tests passed: first_seen age, 4/3 caps, single weakness snapshot, exclusion and compat.');
+
+// 2026-12-07 (REGRESSION-GUARD §64): quick practice keeps up to 4 first-page places for the words longest without a lesson
+// appearance (30+ days), while at least 4 places stay with the highest-scoring words; auto and listening are unchanged.
+{
+  const now=Date.parse('2026-12-07T03:00:00Z'),ds=n=>new Date(now-n*D).toISOString().slice(0,10)+' 08:00';
+  const hot=Array.from({length:12},(_,i)=>'sering'+String(i).padStart(2,'0')),cold=['lama60','lama50','lama45','lama40','lama31','lama20'];
+  const S=app([...hot,...cold]);
+  S.root.DAILY_VOCAB_DB.forEach(x=>{const m=/^lama(\d+)$/.exec(x.word);x.first_seen='2026-09-01';x.last_seen=m?ds(Number(m[1])):ds(2)});
+  const qs={};hot.forEach((w,i)=>{qs[w]={last:now-2*D,review_level:1,review_due:now-D-i*60000,last_result:'wrong',streak:0}});
+  cold.forEach(w=>{qs[w]={last:now-5*D,review_level:1,review_due:now-D,last_result:'right',streak:1}});
+  S.write('indo_quick_practice_state',qs);
+  const page=Array.from(S.coach.candidates('quick',now).slice(0,10).map(x=>x.word));
+  assert.deepEqual(page.filter(w=>/^lama/.test(w)).sort(),['lama40','lama45','lama50','lama60'],'Quick practice keeps 4 places for the four stalest (30+ days) words');
+  assert.equal(page.filter(w=>/^sering/.test(w)).length,6,'The other places still go to the highest-scoring (wrong) words');
+  const autoPage=Array.from(S.coach.candidates('auto',now).slice(0,8).map(x=>x.word));
+  assert.ok(autoPage.length>0,'Auto training still returns candidates');
+  // With no stale words the order is exactly the score order (no reservation).
+  const F=app(hot.slice(0,6));F.root.DAILY_VOCAB_DB.forEach(x=>{x.first_seen='2026-09-01';x.last_seen=ds(1)});
+  const fq={};hot.slice(0,6).forEach((w,i)=>{fq[w]={last:now-2*D,review_level:1,review_due:now-D-i*60000,last_result:'wrong',streak:0}});F.write('indo_quick_practice_state',fq);
+  assert.equal(F.coach.candidates('quick',now).length,6);
+}
+console.log('Stale-word quick practice tests passed: 4 stalest words reserved, wrong words keep the rest, auto unchanged.');

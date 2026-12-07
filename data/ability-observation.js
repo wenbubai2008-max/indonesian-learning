@@ -2,7 +2,7 @@
 // computed on this device from the existing training records. READ-ONLY: it never writes storage, never changes
 // due dates, mastery, the weakness pool or lesson selection, and nothing else reads its results.
 //   识别达标  quick practice review_level ≥ 3 (three cross-day passes, the trainer's own "visual recognition stable")
-//   听觉识别  listening fast_first_hear_streak ≥ 3 (shown separately)
+//   听音认意思  listening fast_first_hear_streak ≥ 3 (shown separately)
 //   主动掌握  automatic training status 'stable' (three delayed typed recalls 2/4/7 days apart, no options)
 //   要快      automatic-training first recall ≤ 5 s (last_recall_ms); listening keeps its own 3-second figure
 // The three ability counts may overlap and are never added together; 确认掌握 keeps its original definition.
@@ -98,7 +98,7 @@
     let goalsBlock=pg?phaseGoalsLine(pg):'<p class="vpCoverageNote" data-goals-pending>词汇目标建议加载中…</p>';
     if(!pg&&goals&&goals.counts){const c=goals.counts.active;goalsBlock='<p class="vpCoverageNote">待强化的词：建议“会用” '+c.use+' 个（其中“要快” '+c.fast+' 个）、“会认” '+c.recognize+' 个、待确认 '+c.unsure+' 个。只是建议，不影响选词和复习。</p>';}
     return '<div class="vpSection" data-ability-observation><h3>'+(pg?'复习负担与能力指标':'复习负担与能力指标（观察中，不影响学习）')+'</h3>'+src+
-      '<div class="vpMiniStats">'+card(a.confirmed,'确认掌握','原定义不变')+card(a.active,'主动掌握','自动训练三次跨日验证')+card(a.recognition,'识别达标','快速练习跨日第 3 次通过')+card(a.listening,'听觉识别达标','连续 3 次第一遍 3 秒内听懂')+'</div>'+
+      '<div class="vpMiniStats">'+card(a.confirmed,'确认掌握','原定义不变')+card(a.active,'主动掌握','自动训练三次隔天验证')+card(a.recognition,'识别达标','快速练习跨日第 3 次通过')+card(a.listening,'听音认意思达标','连续 3 次第一遍 3 秒内听懂')+'</div>'+
       '<p class="vpCoverageNote">三个数可以重叠，不相加。确认掌握的 '+a.confirmed+' 个里，有主动掌握证据的 '+a.active_and_confirmed+' 个，没有的 '+a.confirmed_without_active+' 个；主动掌握但还没算确认掌握的 '+a.active_not_confirmed+' 个。自动训练第一关 5 秒内想出：'+a.fast+'/'+a.fast_measured+' 个。</p>'+
       '<div style="overflow-x:auto"><table class="vpLoadTable" style="width:100%;border-collapse:collapse;font-size:13px;text-align:center"><thead><tr><th style="text-align:left">训练</th><th>到期</th><th>当天</th><th>超1–3天</th><th>超4–7天</th><th>超8天+</th><th>未练过</th></tr></thead><tbody>'+loadRows+'</tbody></table></div><p class="vpCoverageNote">到期 = 现在就该复习、已经练过的词，按超过到期日几天分档；“未练过”是在这个训练里还没做过的已学词，不算积压。快速 = 快速练习，自动 = 自动训练。</p>'+
       '<p class="vpCoverageNote">长期未出现（课程和训练都 '+r.long_unseen.days+' 天以上没碰到，不含已掌握和退出训练的词）：'+r.long_unseen.count+' 个'+(r.long_unseen.words.length?'，例如 '+r.long_unseen.words.slice(0,8).map(x=>esc(x.word)).join('、'):'')+'。</p>'+

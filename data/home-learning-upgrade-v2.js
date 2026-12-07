@@ -52,10 +52,10 @@
       var first=p.review_first_day||'',n=first?dayDiff(first,today):null,dayNo=n!=null&&n>=0?n+1:null;
       if(level===1)return '答对了。第 1 次验证通过（共需 3 次）。'+(next?'下次验证：'+next+'。':'');
       if(level===2)return '答对了。第 2 次验证通过'+(dayNo?'，距第一次答对第 '+dayNo+' 天':'')+'。'+(next?'下次验证：'+next+'。':'');
-      if(level===3)return '答对了。第 3 次验证通过，视觉识别已稳定'+(dayNo?'（从 '+mdLabel(first)+' 开始，共 '+dayNo+' 天）':'')+'。'+(next?'下次抽查：'+next+'。':'');
+      if(level===3)return '答对了。第 3 次验证通过，看词认意思已稳定'+(dayNo?'（从 '+mdLabel(first)+' 开始，共 '+dayNo+' 天）':'')+'。'+(next?'下次抽查：'+next+'。':'');
       if(level>=4)return '答对了。'+(level===5&&prev.level===5?'已连续验证 5 次以上':'第 '+level+' 次验证通过')+'，已稳定。'+(next?'下次抽查：'+next+'。':'');
     }catch(e){}
-    return ok?'答对了。已记录本次视觉识别，按自身复习周期再次验证。':'正确答案：'+ans+'。已记录识别错题，次日重新验证，并向弱项池提供信号。';
+    return ok?'答对了。已记录这次看词认意思的结果，按自身复习周期再次验证。':'正确答案：'+ans+'。已记录识别错题，次日重新验证，并向弱项池提供信号。';
   }
   function localUnknown(){try{return JSON.parse(localStorage.getItem('indo_unknown_words')||'{}');}catch(e){return {};}}
   function mem(){try{return JSON.parse(localStorage.getItem('indo_mem')||'{}');}catch(e){return {};}}
@@ -104,21 +104,25 @@
     var wanted=norm(focusWord),target=wanted&&taughtSet().has(wanted)?wordMap()[wanted]:null;
     if(wanted&&(!target||coach&&!coach.eligible(wanted,Date.now(),'quick'))){body.innerHTML='<div class="empty">这个词尚未到复习时间，或者不在正式学习词库中。系统不会为了凑题重复测试。</div>';return;}
     const stats=coach?coach.statistics('quick'):null;
-    if(meta)meta.textContent=stats?'今日已练 '+stats.today+' · 剩余到期 '+stats.due+' · 已稳定 '+stats.stable:'到期 '+pool.length+' 词 · 本轮最多10题';
+    if(meta)meta.textContent=stats?'今日已练 '+stats.today+' · 还要复习 '+stats.due+' · 已稳定 '+stats.stable:'到期 '+pool.length+' 词 · 本轮最多10题';
     if(!pool.length&&!target){
       body.innerHTML='<div class="empty"><b>当前没有到期的快速识别词。</b><div style="margin-top:8px">未到期的词保留原定复习日期，不会因为继续点击而重复计分。</div></div>';return;
     }
     const round=coach&&!target?coach.round('quick',Date.now(),!!nextBatch,10):[];
     const picks=target?[target]:(coach?round.map(x=>wordMap()[norm(x.word)]||{word:x.word,cn:x.cn}):sampleWeighted(pool,Math.min(10,pool.length)));
     if(!picks.length){
-      body.innerHTML='<div class="empty"><b>本轮已经完成。</b><div style="margin-top:8px">剩余到期 '+(stats?stats.due:pool.length)+' 个，可以继续下一组。</div><button class="primary" type="button" id="quickContinueBtn">继续下一组 →</button></div>';
+      body.innerHTML='<div class="empty"><b>本轮已经完成。</b><div style="margin-top:8px">还要复习 '+(stats?stats.due:pool.length)+' 个，可以继续下一组。</div><button class="primary" type="button" id="quickContinueBtn">继续下一组 →</button></div>';
       body.querySelector('#quickContinueBtn').onclick=function(){renderQuick('',true)};return;
     }
     const all=Array.from(new Map((window.DAILY_VOCAB_DB||[]).filter(x=>x&&x.word&&x.cn).map(x=>[norm(x.word),x])).values());
-    let html='<div class="v2-refresh"><button class="secondary" type="button" onclick="refreshQuickPracticeV2()">↻ 重看未完成题</button></div><div class="v2-note">每轮最多10题，可继续下一组。跨日正确按2、7、30、90、180天递进；已毕业词仅作低频抽查。相同专项当天不重复计分，其他能力独立训练。</div><div id="quickBatchResult"></div>';
+    let html='<div class="v2-refresh"><button class="secondary" type="button" onclick="refreshQuickPracticeV2()">↻ 重看未完成题</button></div><div class="v2-note">每轮最多10题，可继续下一组。隔天再答对，下次复习就往后推：2、7、30、90、180 天；已经稳定的词只偶尔抽查。同一种练习一天只算一次，其他练习分开算。</div><div id="quickBatchResult"></div>';
     picks.forEach(function(x,i){
       var cnUsed=new Set([String(x.cn).trim()]),wrong=[];
-      shuffle(all.filter(y=>norm(y.word)!==norm(x.word))).forEach(y=>{const v=String(y.cn).trim();if(!cnUsed.has(v)&&wrong.length<3){cnUsed.add(v);wrong.push(y.word)}});
+      // 2026-12-07 (user-approved, REGRESSION-GUARD §64): use the automation-training picker (same root, look-alike, close meaning)
+      // instead of random words that can be ruled out at a glance; fall back to the old random fill if it finds fewer than 3.
+      // Skip a candidate whose meaning overlaps the target's (2+ shared content characters, or same root plus 1, e.g. cobain 试试 vs mencoba 尝试): it could also be right.
+      try{var smart=window.AutomationTraining&&window.AutomationTraining.pickDistractors,cc=function(t){return new Set(String(t||'').replace(/[（(][^）)]*[）)]/g,'').split('').filter(function(c){return /[\u4e00-\u9fff]/.test(c)&&'的了地得是在把被一个和或等让使有某事物'.indexOf(c)<0}))},tc=cc(x.cn);if(typeof smart==='function')smart(x.word,x,8).forEach(function(y){const v=String(y.cn||'').trim();if(!y||!y.word||cnUsed.has(v)||wrong.length>=3||norm(y.word)===norm(x.word))return;let sh=0;cc(y.cn).forEach(function(c){if(tc.has(c))sh++});const rt=norm(x.root),sameRoot=rt.length>=3&&norm(y.word).indexOf(rt)>=0;if(sh>=2||(sameRoot&&sh>=1))return;cnUsed.add(v);wrong.push(y.word)})}catch(e){}
+      shuffle(all.filter(y=>norm(y.word)!==norm(x.word)&&wrong.every(w=>norm(w)!==norm(y.word)))).forEach(y=>{const v=String(y.cn).trim();if(!cnUsed.has(v)&&wrong.length<3){cnUsed.add(v);wrong.push(y.word)}});
       var opts=shuffle([x.word].concat(wrong));
       html+='<div class="v2-q" data-answer="'+esc(x.word)+'"><b>'+(i+1)+'. '+esc(cnPromptWithoutWord(x.cn,x.word))+'</b><div class="v2-opts">';
       opts.forEach(function(o){html+='<button type="button" data-v="'+esc(o)+'">'+esc(o)+'</button>';});
@@ -139,11 +143,11 @@
         try{window.dispatchEvent(new CustomEvent('quick-practice-updated',{detail:{word:ans,ok:ok,state:p}}));}catch(e){}
         btn.classList.add(ok?'v2-ok':'v2-bad');
         row.querySelectorAll('.v2-opts button').forEach(function(b){b.disabled=true;if(b.dataset.v===ans)b.classList.add('v2-ok');});
-        row.querySelector('.v2-result').textContent=coach?quickResultText(ok,ans,prev,p,now):(ok?'答对了。已记录本次视觉识别，按自身复习周期再次验证。':'正确答案：'+ans+'。已记录识别错题，次日重新验证，并向弱项池提供信号。');
+        row.querySelector('.v2-result').textContent=coach?quickResultText(ok,ans,prev,p,now):(ok?'答对了。已记录这次看词认意思的结果，按自身复习周期再次验证。':'正确答案：'+ans+'。已记录识别错题，次日重新验证，并向弱项池提供信号。');
         if(coach){
           const s=coach.statistics('quick'),box=body.querySelector('#quickBatchResult');
-          if(meta)meta.textContent='今日已练 '+s.today+' · 剩余到期 '+s.due+' · 已稳定 '+s.stable;
-          if(box&&Array.from(body.querySelectorAll('.v2-q')).every(x=>x.dataset.done))box.innerHTML='<div class="v2-note">本轮完成 · 还有 '+s.due+' 个到期词。'+(s.due?'<button class="primary" type="button" id="quickContinueBtn">继续下一组 →</button>':'今天可练的到期词已完成。')+'</div>';
+          if(meta)meta.textContent='今日已练 '+s.today+' · 还要复习 '+s.due+' · 已稳定 '+s.stable;
+          if(box&&Array.from(body.querySelectorAll('.v2-q')).every(x=>x.dataset.done))box.innerHTML='<div class="v2-note">本轮完成 · 还有 '+s.due+' 个该复习的词。'+(s.due?'<button class="primary" type="button" id="quickContinueBtn">继续下一组 →</button>':'今天可练的该复习的词已完成。')+'</div>';
           const next=body.querySelector('#quickContinueBtn');if(next)next.onclick=()=>renderQuick('',true);
         }
       };
