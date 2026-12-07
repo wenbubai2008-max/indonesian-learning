@@ -2222,30 +2222,33 @@ window.DAILY_VOCAB_DB = [
   {
     "word": "pantes",
     "cn": "难怪、怪不得",
-    "en": "",
-    "root": "",
+    "en": "no wonder (colloquial)",
+    "root": "pantas",
     "categories": [
       "每日学习",
       "08:00",
       "原始课程",
       "后续纠正版"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-08-30 08:00",
-    "last_seen": "2026-10-14 08:00",
+    "last_seen": "2026-12-07 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-08-30",
-      "2026-10-14"
+      "2026-10-14",
+      "2026-12-07"
     ],
-    "example": "Pantes kamu capek, dari pagi belum istirahat.",
-    "example_cn": "难怪你累，从早上就没休息。",
+    "example": "Pantes kulitmu gatal, sabunnya baru ganti, ya?",
+    "example_cn": "难怪你皮肤痒，是刚换了香皂吧？",
     "lesson_occurrences": [
       "2026-08-30 08:00",
-      "2026-10-14 08:00"
-    ]
+      "2026-10-14 08:00",
+      "2026-12-07 08:00"
+    ],
+    "root_cn": "合适；难怪"
   },
   {
     "word": "kebagian",
@@ -8800,9 +8803,9 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 7,
+    "times_seen": 8,
     "first_seen": "2026-09-10 08:00",
-    "last_seen": "2026-12-04 18:00",
+    "last_seen": "2026-12-07 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -8812,7 +8815,8 @@ window.DAILY_VOCAB_DB = [
       "2026-09-19",
       "2026-09-20",
       "2026-10-19",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
     ],
     "lesson_occurrences": [
       "2026-09-10 08:00",
@@ -8821,7 +8825,8 @@ window.DAILY_VOCAB_DB = [
       "2026-09-20 08:00",
       "2026-09-20 18:00",
       "2026-10-19 08:00",
-      "2026-12-04 18:00"
+      "2026-12-04 18:00",
+      "2026-12-07 08:00"
     ]
   },
   {
@@ -8863,19 +8868,21 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-10 08:00",
-    "last_seen": "2026-10-20 08:00",
+    "last_seen": "2026-12-07 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-09-10",
-      "2026-10-20"
+      "2026-10-20",
+      "2026-12-07"
     ],
     "lesson_occurrences": [
       "2026-09-10 08:00",
-      "2026-10-20 08:00"
+      "2026-10-20 08:00",
+      "2026-12-07 08:00"
     ]
   },
   {
@@ -11323,9 +11330,9 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 7,
+    "times_seen": 8,
     "first_seen": "2026-09-16 08:00",
-    "last_seen": "2026-10-20 18:00",
+    "last_seen": "2026-12-07 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -11335,7 +11342,8 @@ window.DAILY_VOCAB_DB = [
       "2026-09-19",
       "2026-09-20",
       "2026-09-21",
-      "2026-10-20"
+      "2026-10-20",
+      "2026-12-07"
     ],
     "lesson_occurrences": [
       "2026-09-16 08:00",
@@ -11344,7 +11352,8 @@ window.DAILY_VOCAB_DB = [
       "2026-09-20 18:00",
       "2026-09-21 08:00",
       "2026-09-21 18:00",
-      "2026-10-20 18:00"
+      "2026-10-20 18:00",
+      "2026-12-07 08:00"
     ]
   },
   {
@@ -14748,26 +14757,28 @@ window.DAILY_VOCAB_DB = [
     "en": "appropriate; no wonder; deserve",
     "root": "pantas",
     "root_cn": "合适；应当",
-    "example": "Pantas saja pelanggan mengeluh, barangnya datang terlambat.",
-    "example_cn": "难怪客户抱怨，货来晚了。",
+    "example": "Ternyata dia lembur sampai jam dua pagi, pantas saja matanya merah.",
+    "example_cn": "原来他加班到凌晨两点，难怪眼睛那么红。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-25 08:00",
-    "last_seen": "2026-09-25 18:00",
+    "last_seen": "2026-12-07 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-09-25"
+      "2026-09-25",
+      "2026-12-07"
     ],
     "lesson_occurrences": [
       "2026-09-25 08:00",
-      "2026-09-25 18:00"
+      "2026-09-25 18:00",
+      "2026-12-07 08:00"
     ]
   },
   {
@@ -18937,20 +18948,22 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-05 08:00",
-    "last_seen": "2026-10-20 18:00",
+    "last_seen": "2026-12-07 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-10-05",
-      "2026-10-20"
+      "2026-10-20",
+      "2026-12-07"
     ],
     "lesson_occurrences": [
       "2026-10-05 08:00",
-      "2026-10-20 18:00"
+      "2026-10-20 18:00",
+      "2026-12-07 08:00"
     ]
   },
   {
@@ -24287,26 +24300,28 @@ window.DAILY_VOCAB_DB = [
     "en": "pattern",
     "root": "pola",
     "root_cn": "模式；规律（本身即词根）",
-    "example": "Sejak sering lembur, pola tidurku berantakan banget.",
-    "example_cn": "自从经常加班，我的作息完全乱了。",
+    "example": "Sejak pola makannya lebih teratur, Bu Sri jarang sakit maag lagi.",
+    "example_cn": "自从饮食更规律以后，斯莉阿姨就很少胃病发作了。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-20 08:00",
-    "last_seen": "2026-10-20 18:00",
+    "last_seen": "2026-12-07 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-20"
+      "2026-10-20",
+      "2026-12-07"
     ],
     "lesson_occurrences": [
       "2026-10-20 08:00",
-      "2026-10-20 18:00"
+      "2026-10-20 18:00",
+      "2026-12-07 08:00"
     ]
   },
   {
@@ -24656,25 +24671,27 @@ window.DAILY_VOCAB_DB = [
     "word": "empuk",
     "cn": "软的；松软的；软嫩的",
     "en": "soft; tender",
-    "root": "",
-    "root_cn": "",
-    "example": "Panitia menyediakan bantalan empuk untuk kursi penonton lanjut usia.",
-    "example_cn": "工作人员为年长观众的座椅准备了柔软的坐垫。",
+    "root": "empuk",
+    "root_cn": "软",
+    "example": "Kasur di kamar rawat itu cukup empuk, tapi Nenek tetap gelisah dan susah tidur.",
+    "example_cn": "病房里的床挺软的，可奶奶还是心神不宁，睡不着。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-21 08:00",
-    "last_seen": "2026-10-21 08:00",
+    "last_seen": "2026-12-07 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-21"
+      "2026-10-21",
+      "2026-12-07"
     ],
     "lesson_occurrences": [
-      "2026-10-21 08:00"
+      "2026-10-21 08:00",
+      "2026-12-07 08:00"
     ]
   },
   {
@@ -35356,19 +35373,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "能简单给我讲讲这本宣传册写的是什么吗？（dijelasin = dijelaskan）",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-12-06 18:00",
-    "last_seen": "2026-12-06 18:00",
+    "last_seen": "2026-12-07 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-12-06"
+      "2026-12-06",
+      "2026-12-07"
     ],
     "lesson_occurrences": [
-      "2026-12-06 18:00"
+      "2026-12-06 18:00",
+      "2026-12-07 08:00"
     ]
   },
   {
@@ -35394,6 +35415,56 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-06 18:00"
+    ]
+  },
+  {
+    "word": "BPJS",
+    "cn": "国家医保（BPJS Kesehatan）",
+    "en": "national health insurance (BPJS)",
+    "root": "BPJS",
+    "root_cn": "社会保障机构（缩写）",
+    "example": "Iuran BPJS saya dipotong dari gaji setiap bulan.",
+    "example_cn": "我的医保费每个月从工资里扣。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-07 08:00",
+    "last_seen": "2026-12-07 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-07"
+    ],
+    "lesson_occurrences": [
+      "2026-12-07 08:00"
+    ]
+  },
+  {
+    "word": "poli",
+    "cn": "门诊科室",
+    "en": "outpatient clinic (department)",
+    "root": "poliklinik",
+    "root_cn": "门诊部",
+    "example": "Gigi saya berlubang, jadi saya daftar ke poli gigi untuk menambalnya.",
+    "example_cn": "我的牙有个洞，所以我挂了牙科去补。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-07 08:00",
+    "last_seen": "2026-12-07 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-07"
+    ],
+    "lesson_occurrences": [
+      "2026-12-07 08:00"
     ]
   }
 ];

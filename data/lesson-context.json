@@ -3,19 +3,19 @@
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
     "date": "2026-12-07",
-    "session": "am",
-    "time": "08:00",
+    "session": "pm",
+    "time": "18:00",
     "day": 108
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-06T23:40:26.451Z",
-    "lesson_watermark": "2026-12-06 18:00",
-    "index_updated": "2026-12-06",
-    "runtime_hash": "7d1358715ee9a7ccc28b10ec5f32b76b667fba45e59d4424c3a52ffe997c4240",
-    "index_hash": "01ca93c6a6fe7febbcc8b116b9831f3ce8923afaa62cc6e1b54208f8644381e1",
+    "runtime_generated_at": "2026-12-07T00:29:48.954Z",
+    "lesson_watermark": "2026-12-07 08:00",
+    "index_updated": "2026-12-07",
+    "runtime_hash": "95acd8acfd72014aad3b6e2ddf5aa11131b6dd9943cb56a5257c0dca04c706f3",
+    "index_hash": "93ca79247fd3855f5f2a28057be6e4390cb7897634f4a56f97b1004e7c89de2c",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
   "schema": {
@@ -50,12 +50,12 @@
   "candidates": {
     "new_dont": [
       [
-        "bpjs",
-        "国家医保"
+        "tensi",
+        "量血压；血压"
       ],
       [
-        "poli",
-        "门诊科室"
+        "meriang",
+        "发冷发热、浑身不舒服"
       ]
     ],
     "new_fuzzy": [],
@@ -709,16 +709,6 @@
         "地区；区域",
         "wilayah",
         "地区；区域"
-      ],
-      [
-        "pantas",
-        2,
-        0,
-        "",
-        "2026-11-15T03:36:24.163Z",
-        "合适；难怪；值得",
-        "pantas",
-        "合适；应当"
       ],
       [
         "pemasok",
@@ -1741,16 +1731,6 @@
         "温度"
       ],
       [
-        "pantes",
-        3,
-        0,
-        "",
-        "2026-11-23T04:37:40.062Z",
-        "难怪、怪不得",
-        "",
-        ""
-      ],
-      [
         "khas",
         2,
         0,
@@ -2171,36 +2151,6 @@
         ""
       ],
       [
-        "ngepasin",
-        3,
-        2,
-        "2026-10-19T06:10:01.485Z",
-        "2026-11-29T03:47:26.472Z",
-        "把时间/安排调到刚好合适（口语）",
-        "pas",
-        "刚好；合适"
-      ],
-      [
-        "darurat",
-        2,
-        1,
-        "2026-10-19T13:16:17.396Z",
-        "2026-11-29T03:47:30.619Z",
-        "紧急；紧急状况",
-        "darurat",
-        "紧急"
-      ],
-      [
-        "pola",
-        2,
-        1,
-        "2026-10-20T05:14:41.035Z",
-        "2026-11-30T03:48:55.217Z",
-        "模式；规律；（裁衣的）纸样",
-        "pola",
-        "模式；规律（本身即词根）"
-      ],
-      [
         "diam-diam",
         3,
         0,
@@ -2231,26 +2181,6 @@
         "进入"
       ],
       [
-        "membutuhkan",
-        4,
-        1,
-        "2026-09-19T03:56:12.208Z",
-        "2026-11-18T07:08:09.616Z",
-        "需要",
-        "butuh",
-        "需要"
-      ],
-      [
-        "empuk",
-        2,
-        0,
-        "",
-        "2026-11-30T03:50:03.910Z",
-        "软的；松软的；软嫩的",
-        "",
-        ""
-      ],
-      [
         "menyegarkan",
         2,
         0,
@@ -2259,6 +2189,76 @@
         "使清爽；使精神焕发",
         "segar",
         "清新；清爽"
+      ],
+      [
+        "penampilan",
+        2,
+        0,
+        "",
+        "2026-11-30T03:49:28.089Z",
+        "表演；表现；外表",
+        "tampil",
+        "出现；登场；展示"
+      ],
+      [
+        "tegas",
+        2,
+        0,
+        "",
+        "2026-11-14T08:25:21.319Z",
+        "坚定",
+        "tegas",
+        "明确；坚定"
+      ],
+      [
+        "kelepasan",
+        3,
+        2,
+        "2026-10-12T12:44:01.575Z",
+        "2026-11-23T04:22:40.771Z",
+        "一不小心说出/做出；没控制住（口语）",
+        "lepas",
+        "松开；脱离"
+      ],
+      [
+        "menempel",
+        1,
+        1,
+        "2026-10-22T01:54:53.010Z",
+        "2026-11-30T03:49:50.409Z",
+        "贴着；粘在；附着",
+        "tempel",
+        "贴；粘"
+      ],
+      [
+        "mengetahui",
+        1,
+        1,
+        "2026-10-22T01:58:42.053Z",
+        "2026-11-30T03:49:33.358Z",
+        "知道；获悉；了解到",
+        "tahu",
+        "知道"
+      ],
+      [
+        "memaksa",
+        2,
+        0,
+        "",
+        "2026-11-30T03:49:44.606Z",
+        "强迫；逼迫；硬要",
+        "paksa",
+        "强迫；强制"
+      ],
+      [
+        "mengarahkan",
+        2,
+        0,
+        "",
+        "2026-11-23T04:23:09.872Z",
+        "指导 / 导向",
+        "arah",
+        "方向"
       ],
       [
         "resi",
@@ -2509,6 +2509,66 @@
         "划掉；（在纸上）涂改",
         "coret",
         "划线；划痕"
+      ],
+      [
+        "BPJS",
+        2,
+        0,
+        "",
+        "",
+        "国家医保（BPJS Kesehatan）",
+        "BPJS",
+        "社会保障机构（缩写）"
+      ],
+      [
+        "poli",
+        2,
+        0,
+        "",
+        "",
+        "门诊科室",
+        "poliklinik",
+        "门诊部"
+      ],
+      [
+        "pola",
+        2,
+        1,
+        "2026-10-20T05:14:41.035Z",
+        "2026-11-30T03:48:55.217Z",
+        "模式；规律；（裁衣的）纸样",
+        "pola",
+        "模式；规律（本身即词根）"
+      ],
+      [
+        "empuk",
+        2,
+        0,
+        "",
+        "2026-11-30T03:50:03.910Z",
+        "软的；松软的；软嫩的",
+        "empuk",
+        "软"
+      ],
+      [
+        "pantas",
+        2,
+        0,
+        "",
+        "2026-11-15T03:36:24.163Z",
+        "合适；难怪；值得",
+        "pantas",
+        "合适；应当"
+      ],
+      [
+        "pantes",
+        3,
+        0,
+        "",
+        "2026-11-23T04:37:40.062Z",
+        "难怪、怪不得",
+        "pantas",
+        "合适；难怪"
       ]
     ],
     "focus": [
@@ -2979,6 +3039,21 @@
         "singkat",
         "puskesmas"
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "session": "am",
+      "review_core": [
+        "singkat",
+        "nentuin",
+        "ngepasin",
+        "darurat",
+        "membutuhkan"
+      ],
+      "new_words": [
+        "bpjs",
+        "poli"
+      ]
     }
   ],
   "previous_pm": {
@@ -2993,7 +3068,60 @@
       "mepet"
     ]
   },
-  "same_day_am": null,
+  "same_day_am": {
+    "date": "2026-12-07",
+    "vocab": [
+      [
+        "BPJS",
+        "国家医保（BPJS Kesehatan）",
+        "national health insurance (BPJS)",
+        "BPJS",
+        "社会保障机构（缩写）"
+      ],
+      [
+        "poli",
+        "门诊科室",
+        "outpatient clinic (department)",
+        "poliklinik",
+        "门诊部"
+      ],
+      [
+        "pola",
+        "模式；规律；（裁衣的）纸样",
+        "pattern",
+        "pola",
+        "模式；规律"
+      ],
+      [
+        "empuk",
+        "软的；松软的；软嫩的",
+        "soft; tender",
+        "empuk",
+        "软"
+      ],
+      [
+        "pantas",
+        "合适；应当；难怪",
+        "appropriate; deserving; no wonder",
+        "pantas",
+        "合适"
+      ],
+      [
+        "pantes",
+        "难怪；怪不得（口语）",
+        "no wonder (colloquial)",
+        "pantas",
+        "合适；难怪"
+      ]
+    ],
+    "review_vocab": [
+      "singkat",
+      "nentuin",
+      "ngepasin",
+      "darurat",
+      "membutuhkan"
+    ]
+  },
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
