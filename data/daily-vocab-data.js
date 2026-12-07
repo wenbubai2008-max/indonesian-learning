@@ -24930,23 +24930,25 @@ window.DAILY_VOCAB_DB = [
     "en": "to stick; to be attached",
     "root": "tempel",
     "root_cn": "贴；粘",
-    "example": "Panitia menyediakan peta baru yang sekarang menempel di papan pengumuman dekat loket.",
-    "example_cn": "主办方提供了新地图，现在它贴在售票处附近的公告板上。",
+    "example": "Jadwal minum obat Kakek menempel di pintu lemari pendingin.",
+    "example_cn": "爷爷的吃药时间表贴在冰箱门上。",
     "categories": [
       "每日学习",
       "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-21 18:00",
-    "last_seen": "2026-10-21 18:00",
+    "last_seen": "2026-12-07 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
-      "2026-10-21"
+      "2026-10-21",
+      "2026-12-07"
     ],
     "lesson_occurrences": [
-      "2026-10-21 18:00"
+      "2026-10-21 18:00",
+      "2026-12-07 18:00"
     ]
   },
   {
@@ -24955,24 +24957,26 @@ window.DAILY_VOCAB_DB = [
     "en": "to know; to find out",
     "root": "tahu",
     "root_cn": "知道",
-    "example": "Sebelum membalas pesan temannya, Dewi ingin mengetahui alasan perubahan pintu masuk. Ia merasa lega setelah mendengar penjelasannya.",
-    "example_cn": "在回复朋友消息前，德维想先弄清楚入口变更的原因。听完解释后，她松了一口气。",
+    "example": "Dokter perlu mengetahui obat apa saja yang sudah Ibu minum.",
+    "example_cn": "医生需要知道您已经吃过哪些药。",
     "categories": [
       "每日学习",
       "18:00",
       "口语"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-21 18:00",
-    "last_seen": "2026-10-21 18:00",
+    "last_seen": "2026-12-07 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
-      "2026-10-21"
+      "2026-10-21",
+      "2026-12-07"
     ],
     "lesson_occurrences": [
-      "2026-10-21 18:00"
+      "2026-10-21 18:00",
+      "2026-12-07 18:00"
     ]
   },
   {
@@ -35465,6 +35469,81 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-07 08:00"
+    ]
+  },
+  {
+    "word": "tensi",
+    "cn": "量血压；血压（口语）",
+    "en": "blood pressure; to take sb's blood pressure",
+    "root": "tensi",
+    "root_cn": "血压（来自荷兰语）",
+    "example": "Waktu berkunjung ke rumah Nenek, aku bantu cek tensinya.",
+    "example_cn": "去奶奶家看望她的时候，我帮她量了血压。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-07 18:00",
+    "last_seen": "2026-12-07 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-07"
+    ],
+    "lesson_occurrences": [
+      "2026-12-07 18:00"
+    ]
+  },
+  {
+    "word": "meriang",
+    "cn": "发冷发热；浑身不舒服",
+    "en": "feverish; having chills",
+    "root": "meriang",
+    "root_cn": "发冷发热",
+    "example": "Badan saya meriang, kayaknya tubuh lagi melawan virus.",
+    "example_cn": "我浑身发冷发热，大概是身体在和病毒对抗。（kayaknya = sepertinya）",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-07 18:00",
+    "last_seen": "2026-12-07 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-07"
+    ],
+    "lesson_occurrences": [
+      "2026-12-07 18:00"
+    ]
+  },
+  {
+    "word": "sesak",
+    "cn": "喘不过气；胸闷；拥挤",
+    "en": "short of breath; tight; crowded",
+    "root": "sesak",
+    "root_cn": "挤；憋闷",
+    "example": "Sesak napas merupakan tanda yang harus segera dicek dokter.",
+    "example_cn": "呼吸困难是必须马上让医生检查的信号。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-07 18:00",
+    "last_seen": "2026-12-07 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-07"
+    ],
+    "lesson_occurrences": [
+      "2026-12-07 18:00"
     ]
   }
 ];
