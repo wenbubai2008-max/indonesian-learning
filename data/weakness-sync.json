@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T16:33:32.085Z",
+  "updated_at": "2026-12-07T03:05:19.776Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -3385,8 +3385,11 @@
     "menyenangkan": {
       "word": "menyenangkan",
       "status": "active",
-      "updated_at": "2026-11-07T07:19:41.091Z",
+      "updated_at": "2026-12-07T02:26:55.237Z",
       "display": "menyenangkan",
+      "cn": "令人愉快的；让人开心的",
+      "root": "senang",
+      "root_cn": "高兴；喜欢",
       "last_review": "2026-11-07T07:19:41.034Z",
       "reasons": [
         "memory_fuzzy"
@@ -9284,8 +9287,10 @@
     "cuti": {
       "word": "cuti",
       "status": "mastered",
-      "updated_at": "2026-10-25T13:24:58.561Z",
+      "updated_at": "2026-12-07T02:25:05.878Z",
       "display": "cuti",
+      "cn": "休假；年假",
+      "root": "cuti",
       "last_review": "2026-10-25T13:24:58.490Z",
       "last_mastered": "2026-09-12T14:13:50.093Z",
       "reasons": [
@@ -29078,7 +29083,7 @@
     "daya tahan": {
       "word": "daya tahan",
       "status": "active",
-      "updated_at": "2026-11-18T07:05:51.633Z",
+      "updated_at": "2026-12-07T03:05:09.486Z",
       "display": "daya tahan",
       "cn": "抵抗力；耐力",
       "root": "daya / tahan",
@@ -29088,7 +29093,8 @@
       "source_date": "2026-09-17",
       "reasons": [
         "bipa_secondary_fuzzy",
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "automation_fail"
       ],
       "wrong_count": 0,
       "right_streak": 3
@@ -30119,9 +30125,11 @@
     "jarak tempuh": {
       "word": "jarak tempuh",
       "status": "active",
-      "updated_at": "2026-11-29T03:47:38.219Z",
+      "updated_at": "2026-12-07T03:04:12.247Z",
       "display": "jarak tempuh",
       "cn": "行程距离；路程（常用公里或所需时间表示）",
+      "root": "jarak / tempuh",
+      "root_cn": "距离 / 走过（一段路）",
       "last_review": "2026-11-29T03:47:38.155Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
@@ -33418,31 +33426,49 @@
     "singkat": {
       "word": "singkat",
       "status": "active",
-      "updated_at": "2026-12-06T12:33:45.582Z",
+      "updated_at": "2026-12-07T02:43:16.760Z",
       "display": "singkat",
       "cn": "简短的；短暂的",
       "root": "singkat",
       "root_cn": "短；简短",
       "last_wrong": "2026-12-06T12:33:45.499Z",
-      "last_review": "2026-12-06T12:33:45.499Z",
-      "source": "课程小测",
+      "last_review": "2026-12-07T02:43:16.692Z",
+      "source": "每日学习阅读",
       "source_date": "2026-12-06",
-      "session": "18:00",
+      "session": "08:00",
       "reasons": [
         "manual_unknown",
         "lesson_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "puskesmas": {
       "word": "puskesmas",
       "status": "active",
-      "updated_at": "2026-12-06T04:01:05.678Z",
+      "updated_at": "2026-12-07T02:43:13.173Z",
       "display": "puskesmas",
-      "cn": "健康中心",
+      "cn": "社区卫生服务中心；（政府办的）卫生所",
+      "root": "puskesmas",
+      "root_cn": "Pusat Kesehatan Masyarakat 的缩写",
+      "last_review": "2026-12-07T02:43:13.099Z",
       "source": "每日学习高频句子",
       "source_date": "2026-12-06",
+      "session": "08:00",
+      "reasons": [
+        "manual_unknown"
+      ],
+      "wrong_count": 0,
+      "right_streak": 1
+    },
+    "sesak": {
+      "word": "sesak",
+      "status": "active",
+      "updated_at": "2026-12-07T02:32:42.204Z",
+      "display": "sesak",
+      "cn": "拥挤的",
+      "source": "每日学习高频句子",
+      "source_date": "2026-12-07",
       "session": "08:00",
       "reasons": [
         "manual_unknown"
