@@ -173,7 +173,7 @@
       count:Number.isFinite(count)&&count>=0?count:0};
   }
   // 2026-10-25 profile redesign B1: the home card is built by data/word-diagnosis-ui.js (per-layer coverage); the old numbers card is the fallback.
-  function legacyHomeCard(data){const pending=pendingPoolStat(data);return '<div class="vpHead"><div><h3>个人词汇画像</h3><div class="muted">真实学习与验证状态</div></div><span class="pill">网站快照</span></div><div class="vpHomeNumbers"><div><span>正式学习</span><b>'+data.taught_total+'</b></div><div><span>确认掌握</span><b>'+data.confirmed_mastered+'</b></div><div><span>待强化</span><b>'+data.needs_reinforcement+'</b></div><div><span>待验证</span><b>'+data.unverified+'</b></div><div class="vpHomeNumbersLast"><span>'+pending.label+'</span><b>'+pending.count+'</b></div></div><div class="vpWeekDelta" id="vpWeekDelta"></div><button class="vpOpen" type="button" id="openVocabProfile">查看本周情况与查词 →</button>';}
+  function legacyHomeCard(data){const pending=pendingPoolStat(data);return '<div class="vpHead"><div><h3>个人词汇画像</h3><div class="muted">真实学习与验证状态</div></div><span class="pill">网站记录</span></div><div class="vpHomeNumbers"><div><span>正式学习</span><b>'+data.taught_total+'</b></div><div><span>确认掌握</span><b>'+data.confirmed_mastered+'</b></div><div><span>待强化</span><b>'+data.needs_reinforcement+'</b></div><div><span>待验证</span><b>'+data.unverified+'</b></div><div class="vpHomeNumbersLast"><span>'+pending.label+'</span><b>'+pending.count+'</b></div></div><div class="vpWeekDelta" id="vpWeekDelta"></div><button class="vpOpen" type="button" id="openVocabProfile">查看本周情况与查词 →</button>';}
   function renderHomeCard(){
     const box=document.getElementById('vocabProfile');if(!box||!PROFILE)return;
     const diag=window.WordDiagnosisUI?window.WordDiagnosisUI.homeCard(PROFILE):'';
@@ -193,10 +193,10 @@
     ensureDetailPage();renderDetail();renderHomeCoach();
   }
   function trendHTML(data){
-    if(historyState==='idle'||historyState==='loading')return '<div class="vpEmpty">正在读取历史快照…</div>';
-    if(historyState==='error')return '<div class="vpEmpty">历史快照读取失败；不会用当前数据冒充历史。重新打开详情页可重试。</div>';
+    if(historyState==='idle'||historyState==='loading')return '<div class="vpEmpty">正在读取历史记录…</div>';
+    if(historyState==='error')return '<div class="vpEmpty">历史记录读取失败，重新打开详情页再试一次。</div>';
     const rows=Array.isArray(data.history)?data.history:[];
-    if(rows.length<2)return '<div class="vpEmpty"><b>趋势数据正在积累</b><br>目前有 '+rows.length+' 个可靠的日期快照。至少需要两个不同日期的真实快照，才会绘制学习趋势。</div>';
+    if(rows.length<2)return '<div class="vpEmpty"><b>趋势数据正在积累</b><br>目前有 '+rows.length+' 天的记录。至少要有两天的记录，才会画出学习趋势。</div>';
     return trendChartsHTML(rows.slice(-30));
   }
   // Inline-SVG trend: three lines (taught / confirmed mastered / needs reinforcement) + daily net change of needs_reinforcement.
@@ -351,7 +351,7 @@
   function renderDetail(){
     const data=PROFILE,body=document.getElementById('vpDetailBody');if(!body||!data)return;
     activeTab=TAB_ALIAS[activeTab]||'today';
-    body.innerHTML='<div class="vpDetailHero"><div><h2>个人词汇画像</h2><p>'+(reviewOn(data)?'复习进度、遗忘词与下一步练习，一眼看清。':'把学习结果、训练错误和后续验证汇总成一个持续更新的词汇能力档案。')+'</p></div><span class="pill">网站快照＋本机训练</span></div>'+
+    body.innerHTML='<div class="vpDetailHero"><div><h2>个人词汇画像</h2><p>'+(reviewOn(data)?'复习进度、遗忘词与下一步练习，一眼看清。':'把学习结果、训练错误和后续验证汇总成一个持续更新的词汇能力档案。')+'</p></div><span class="pill">网站记录＋本机练习</span></div>'+
       '<div class="vpTabs">'+[['today','今天'],['week','本周'],['words','查词']].map(x=>'<button class="vpTab '+(activeTab===x[0]?'active':'')+'" data-vp-tab="'+x[0]+'" type="button">'+x[1]+'</button>').join('')+'</div>'+
       '<section class="vpPanel '+(activeTab==='today'?'active':'')+'" data-vp-panel="today">'+(activeTab==='today'?todayHTML():'')+'</section>'+
       '<section class="vpPanel '+(activeTab==='week'?'active':'')+'" data-vp-panel="week">'+(activeTab==='week'?weekHTML(data):'')+'</section>'+

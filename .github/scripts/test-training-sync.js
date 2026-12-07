@@ -10,7 +10,7 @@ const repo=path.resolve(__dirname,'..','..');
   function device(name,{supported=true}={}){
     const store=new Map(),events=[];
     store.set('indo_weak_sync_config_v1',JSON.stringify({endpoint:'https://w.example',key:'k'}));
-    const localStorage={getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)};
+    const localStorage={getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k),get length(){return store.size},key:i=>[...store.keys()][i]??null};
     const fetch=async(url,opt)=>{
       if(!supported)return {status:404,ok:false,json:async()=>({error:'not_found'})};
       const req=new Request(url,{method:opt.method,headers:Object.assign({origin:'https://wenbubai2008-max.github.io'},opt.headers),body:opt.body});
@@ -43,6 +43,14 @@ const repo=path.resolve(__dirname,'..','..');
   laptop.write('indo_quick_practice_state',Object.assign(laptop.read('indo_quick_practice_state'),{Tunda:{last:9000,review_level:3}}));
   await laptop.api.run();await phone.api.run();
   assert.equal(before,2);assert.equal(phone.read('indo_quick_practice_state').tunda.review_level,3,'a later answer on the laptop updates the phone');
+  // 2026-12-07 (REGRESSION-GUARD §66): "我学完了" marks (done_YYYY-MM-DD_am|pm) reach the other device; nothing is ever un-done.
+  phone.store.set('done_2026-12-07_am','1');laptop.store.set('done_2026-12-06_pm','1');laptop.store.set('done_note','1');
+  await phone.api.run();await laptop.api.run();await phone.api.run();
+  for(const d of [phone,laptop]){assert.equal(d.store.get('done_2026-12-07_am'),'1','AM completion from the phone is shared');assert.equal(d.store.get('done_2026-12-06_pm'),'1','PM completion from the laptop is shared');}
+  assert.equal(phone.store.has('done_note'),false,'only done_YYYY-MM-DD_am|pm keys are synced');
+  assert.ok(phone.events.includes('lesson-done-synced'),'the page is told to refresh completion marks');
+  assert.ok(Object.keys(JSON.parse(kv.get('training-state-v1')).modes.done).length===2,'the Worker keeps completion in KV');
+  {const before=phone.events.length;await phone.api.run();assert.equal(JSON.parse(phone.store.get('indo_training_sync_meta_v1')).done_pushed.length>=1,true,'pushed completion keys are remembered, not re-sent');}
   // A Worker without /training (not yet redeployed): the client does nothing and backs off.
   const old=device('old',{supported:false});old.write('indo_quick_practice_state',{x:{last:1}});
   await old.api.run();assert.ok(JSON.parse(old.store.get('indo_training_sync_meta_v1')).unsupported_until>Date.now(),'404 is remembered, no retries every minute');
