@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T10:14:41.702Z",
+  "updated_at": "2026-12-07T13:57:22.833Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -2619,19 +2619,22 @@
     "mengetahui": {
       "word": "mengetahui",
       "status": "active",
-      "updated_at": "2026-11-30T03:49:33.427Z",
+      "updated_at": "2026-12-07T13:57:12.282Z",
       "display": "mengetahui",
-      "cn": "知道；获悉；了解到",
-      "last_wrong": "2026-10-22T01:58:42.053Z",
-      "last_review": "2026-11-30T03:49:33.358Z",
-      "source": "课程自检",
-      "source_date": "2026-10-21",
+      "cn": "知道；了解到；获悉",
+      "root": "tahu",
+      "root_cn": "知道",
+      "last_wrong": "2026-12-07T13:57:12.201Z",
+      "last_review": "2026-12-07T13:57:12.201Z",
+      "source": "课程小测",
+      "source_date": "2026-12-07",
+      "session": "18:00",
       "reasons": [
         "memory_fuzzy",
         "lesson_wrong"
       ],
-      "wrong_count": 1,
-      "right_streak": 3
+      "wrong_count": 2,
+      "right_streak": 0
     },
     "ramai": {
       "word": "ramai",
@@ -18475,11 +18478,15 @@
     "keringat": {
       "word": "keringat",
       "status": "active",
-      "updated_at": "2026-10-14T07:01:03.172Z",
+      "updated_at": "2026-12-07T13:49:27.304Z",
       "display": "keringat",
       "cn": "汗",
+      "source": "每日学习对话",
+      "source_date": "2026-12-07",
+      "session": "19:00",
       "reasons": [
-        "memory_dont"
+        "memory_dont",
+        "manual_unknown"
       ],
       "wrong_count": 0,
       "right_streak": 0
