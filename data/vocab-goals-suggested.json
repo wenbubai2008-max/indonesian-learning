@@ -5,14 +5,14 @@
  "counts": {
   "all": {
    "use": 1139,
-   "recognize": 116,
-   "unsure": 30,
+   "recognize": 115,
+   "unsure": 31,
    "fast": 137
   },
   "active": {
-   "use": 713,
-   "recognize": 100,
-   "unsure": 28,
+   "use": 714,
+   "recognize": 99,
+   "unsure": 29,
    "fast": 51
   }
  },
@@ -6604,11 +6604,12 @@
    ]
   },
   "kekerasan": {
-   "goal": "recognize",
+   "goal": "unsure",
    "fast": false,
-   "by": "review",
+   "by": "review+history",
    "status": "active",
    "why": [
+    "答错较多，不建议只要求认识",
     "新闻和事件类词：读懂即可",
     "977 主库第 775 位"
    ]
@@ -11470,7 +11471,7 @@
    "goal": "use",
    "fast": false,
    "by": "rule",
-   "status": "other",
+   "status": "active",
    "why": [
     "课程里出现的派生词或常用表达"
    ]
