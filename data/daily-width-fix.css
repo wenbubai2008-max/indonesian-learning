@@ -56,3 +56,8 @@
   #home .modules{grid-template-columns:1fr!important}
   #home .modules>.module{min-height:0!important}
 }
+/* 2026-12-07 (user-approved): on phones the extensive-reading text was squeezed to ~288px by page + card + paragraph padding. */
+@media (max-width:520px){
+  #extensive>.card{padding:14px 10px!important}
+  #extensive .erPara{padding:14px 12px!important}
+}

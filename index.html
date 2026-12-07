@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>印尼语学习</title>
-<link rel="stylesheet" href="data/daily-width-fix.css?v=20261118-books1">
+<link rel="stylesheet" href="data/daily-width-fix.css?v=20261207-read1">
 <link rel="stylesheet" href="data/listening-word-training.css?v=20260923-listen2">
 <style>
 /* 2026-11-17 (REGRESSION-GUARD §55): vocab cards hide the English line by default (Chinese first); 显示英文 in the toolbar shows it. Beats the flip-card !important rule by specificity. */
@@ -139,9 +139,9 @@ body>.app>.top #todayLabel{font-size:13px;letter-spacing:.02em}
   <div class="modules" id="homeModules"></div>
 </section>
 <section id="listeningWords" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><h2>🔊 听词</h2><span id="listeningWordMeta" class="pill">尚未开始</span></div><div id="listeningWordBody"><div class="loading">准备中…</div></div></div></section>
-<section id="daily" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><h2 id="dailyTitle">每日学习</h2><span id="dailyMeta" class="pill"></span></div><div id="dailyBody" class="loading">加载中…</div></div></section>
+<section id="daily" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><h2 id="dailyTitle">每日学习</h2><span id="dailyMeta" class="pill"></span></div><div id="dailyBody"><div class="loading">加载中…</div></div></div></section>
 <section id="vocab" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="stats" id="statsBar"><button class="stat statAction" type="button" onclick="showUncheckedWords()" title="查看当前词库还没判断的词"><span>未判断</span><b id="vocabCount">…</b></button><button class="stat statAction" type="button" onclick="showKnownWords()" title="查看当前词库已掌握词汇"><span>已掌握</span><b id="knownCount">0</b></button><button class="stat statAction" type="button" onclick="showReviewWords()" title="查看当前词库待掌握词汇"><span>待掌握</span><b id="reviewCount">0</b></button></div><div class="card"><div class="sectionHead"><h2>词汇学习</h2><span id="dbStatus" class="pill">加载中</span></div><div class="toolbar"><input id="search" placeholder="搜索印尼语 / 中文 / 英文" oninput="applyFilter()"><select id="cat" onchange="applyFilter()"><option value="">全部分类</option></select><select id="mode" onchange="renderVocab()"><option value="flash">闪卡</option><option value="quiz">选择题</option></select><button class="secondary" id="vocabEnToggle" type="button" onclick="var v=document.getElementById('vocab'),on=v.classList.toggle('showEn');this.textContent=on?'隐藏英文':'显示英文'">显示英文</button><button class="secondary" id="vocabBatchToggle" type="button" onclick="VocabController.toggleBatch()">批量管理</button><button class="secondary" onclick="loadDB()">重新加载词库</button></div><div id="vocabBatchManager" hidden></div><div id="vocabBox" class="loading">正在读取词库…</div></div></section>
-<section id="readingPage" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><h2>阅读短文</h2><span id="readingMeta" class="pill"></span></div><div class="toolbar"><button class="secondary" onclick="loadReading('am')">08:00短文</button><button class="secondary" onclick="loadReading('pm')">18:00短文</button></div><div id="readingBody" class="loading">读取中…</div></div></section>
+<section id="readingPage" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><h2>阅读短文</h2><span id="readingMeta" class="pill"></span></div><div class="toolbar"><button class="secondary" onclick="loadReading('am')">08:00短文</button><button class="secondary" onclick="loadReading('pm')">18:00短文</button></div><div id="readingBody"><div class="loading">读取中…</div></div></div></section>
 <section id="review" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><h2>错词复习</h2><span id="reviewMeta" class="pill"></span></div><div id="reviewBody"></div></div></section>
 <section id="quickPractice" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><h2>快速练习</h2><span class="pill" id="quickPracticeMeta"></span></div><div id="quickPracticeBody"></div></div></section>
 <section id="weakness" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><h2>弱项强化</h2><span class="pill" id="weaknessMeta"></span></div><div id="weaknessBody"></div></div></section>
@@ -181,26 +181,26 @@ function goReading(){go('readingPage');loadReading('am')}window.goReading=goRead
 function fmtDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}function renderCalendar(){const y=calDate.getFullYear(),m=calDate.getMonth();$('monthLabel').textContent=y+'年 '+(m+1)+'月';let h=['日','一','二','三','四','五','六'].map(x=>'<div class="dow">'+x+'</div>').join('');const start=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();for(let i=0;i<start;i++)h+='<div class="day blank"></div>';for(let n=1;n<=days;n++){const d=fmtDate(new Date(y,m,n));let dots='';for(const s of ['am','pm'])if(hasSession(d,s))dots+='<div class="'+(isDone(d,s)?'dotDone':'dotReady')+'">'+s.toUpperCase()+' '+(isDone(d,s)?'✓':'●')+'</div>';h+='<button class="day '+(d===TODAY?'today':'')+'" onclick="calendarDay('+JSON.stringify(d)+')"><b>'+n+'</b>'+dots+'</button>'}$('cal').innerHTML=h}function moveMonth(n){calDate=new Date(calDate.getFullYear(),calDate.getMonth()+n,1);renderCalendar()}window.moveMonth=moveMonth;function calendarDay(d){if(hasSession(d,'am'))openDaily('am',d);else if(hasSession(d,'pm'))openDaily('pm',d)}window.calendarDay=calendarDay;
 loadArchive();
 </script><script src="data/daily-vocab-data.js?v=1"></script><script src="data/unfamiliar-vocab-data.js?v=20260901-1"></script><script src="data/daily-vocab-examples.js?v=20260902-1"></script>
-<script src="data/history-layout.js?v=2"></script><script src="data/history-v2.js?v=7e616686090c"></script>
+<script src="data/history-layout.js?v=2"></script><script src="data/history-v2.js?v=163002a9b42b"></script>
 <script src="data/daily-light-test.js?v=2914c427654e"></script><script src="data/pronunciation-fix.js?v=20261004-indo-voice1"></script>
 <script src="data/reading-sync.js?v=20260831-4"></script>
 <script src="data/vocab-review-ui.js?v=20260917-retired2"></script>
 <script src="data/weakness-pool.js?v=20261024-perf2"></script>
 <script src="data/reading-word-lookup.js?v=20261119-mtfix1"></script>
-<script src="data/daily-ui-polish.js?v=ea1c27a150f8"></script>
+<script src="data/daily-ui-polish.js?v=988a8749872f"></script>
 <script src="data/daily-density-fix.js?v=20260901-1"></script>
 <script src="data/unfamiliar-daily-review.js?v=20260915-audit1"></script>
 <script src="data/extensive-reading-data.js?v=20260903-3"></script>
 <script src="data/extensive-reading-history.js?v=20260904-1"></script>
 <script src="data/vocab-profile-evidence.js?v=20260928-coach-v3a"></script>
 <script src="data/vocab-study-coach.js?v=20261024-perf2"></script>
-<script src="data/home-learning-upgrade-v2.js?v=20261015-ladder1"></script>
-<script src="data/automation-training.js?v=20261130-flow1"></script>
+<script src="data/home-learning-upgrade-v2.js?v=20261207-cn1"></script>
+<script src="data/automation-training.js?v=20261207-cn1"></script>
 <script src="data/weakness-paging-roots.js?v=20260928-training-integrity-v1"></script>
-<script src="data/extensive-reading-history-ui.js?v=20261008-1"></script>
+<script src="data/extensive-reading-history-ui.js?v=20261207-1"></script>
 <script src="data/today-mastery-test.js?v=20260902-2"></script>
 <script src="data/vocab-dom-compat.js?v=20260916-source1"></script>
-<script src="data/home-modules-layout.js?v=20261130-flow1"></script>
+<script src="data/home-modules-layout.js?v=20261207-read1"></script>
 <script src="data/listening-word-training.js?v=20260928-skill-independent-v2"></script>
 <script src="data/weekly-memory-report.js?v=20261116-review1"></script>
 <script src="data/ability-observation.js?v=20261116-review1"></script>

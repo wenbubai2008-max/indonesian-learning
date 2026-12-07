@@ -175,6 +175,8 @@
       if(date)return original(session,date);
       const requested=jakartaToday();
       const resolved=await latestAvailableDate(session,requested);
+      // 2026-12-07 (user-approved): tell the lesson page which date was asked for, so it can say "today's lesson is not out yet".
+      window.__dailyRequested={session:session,requested:requested,resolved:resolved};
       return original(session,resolved);
     };
     wrapped.__previousLessonFallback=true;

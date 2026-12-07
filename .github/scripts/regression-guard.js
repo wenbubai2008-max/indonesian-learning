@@ -1103,6 +1103,34 @@ try {
     }catch(e){ok(false,'lesson focus cooldown unit tests: '+e.message)}
   }
 
+
+  // 2026-12-07 (REGRESSION-GUARD §63): site review fixes, display only.
+  {
+    const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
+    const hv=read('data/history-v2.js'),pol=read('data/daily-ui-polish.js'),idx=read('index.html'),css=read('data/daily-width-fix.css');
+    const quick=read('data/home-learning-upgrade-v2.js'),auto=read('data/automation-training.js');
+    okNew(pol.includes('window.__dailyRequested={session:session,requested:requested,resolved:resolved}')&&hv.includes('const rq=window.__dailyRequested;window.__dailyRequested=null;')&&/function fallbackNotice\(want,d,s\)/.test(hv)&&hv.includes('if(d!==want)h+=fallbackNotice(want,d,s);'),
+      'lesson page says when today\'s lesson is not out yet and an earlier one is shown');
+    okNew(!hv.includes('if(x.source_note)h+='),'internal source_note is not shown on lesson pages');
+    okNew(hv.includes('x.additional_lessons.forEach(')&&/function pickerOptions\(a,d,s\)/.test(hv)&&hv.includes('<optgroup label=')&&hv.includes("' · 早期记录'"),
+      'same-date extra lessons are shown; date picker is grouped by month, newest first, early records marked');
+    okNew(idx.includes('<div id="dailyBody"><div class="loading">加载中…</div></div>')&&idx.includes('<div id="readingBody"><div class="loading">读取中…</div></div>')&&!idx.includes('id="dailyBody" class="loading"'),
+      'lesson containers do not keep the .loading padding after content loads');
+    okNew(/@media \(max-width:520px\)\{\s*#extensive>\.card\{padding:14px 10px!important\}/.test(css),'extensive reading uses narrower padding on phones');
+    okNew(quick.includes('window.cnPromptWithoutWord=cnPromptWithoutWord;')&&quick.includes('esc(cnPromptWithoutWord(x.cn,x.word))')&&auto.includes('function promptCn(item,word)')&&!auto.includes("esc(item.cn||'')"),
+      'Chinese prompts in quick practice and automation training hide the answer word');
+    if(process.env.GUARD_BASELINE_TREE!=='1'){
+      try{
+        const vm=require('vm');const ctx={window:{}};vm.createContext(ctx);
+        const start=quick.indexOf('function cnPromptWithoutWord('),end=quick.indexOf('window.cnPromptWithoutWord=cnPromptWithoutWord;');
+        vm.runInContext(quick.slice(start,end)+';window.f=cnPromptWithoutWord;',ctx);
+        const f=ctx.window.f;
+        ok(f('奉献；服务；尽心履责，常见于 kerja bakti','bakti')==='奉献；服务；尽心履责'&&f('国家医保（BPJS Kesehatan）','BPJS')==='国家医保'&&f('以及；（baik…maupun…）……和……都','maupun')==='以及；……和……都'&&f('打扰','ganggu')==='打扰'&&f('robot 机器人','bot')==='robot 机器人',
+          'cnPromptWithoutWord removes only the clause or bracket that contains the answer');
+      }catch(e){ok(false,'cnPromptWithoutWord behaviour: '+e.message)}
+    }
+  }
+
 } catch (e) {
   failures.push('guard script crashed: ' + (e && e.stack ? e.stack : e));
 }
