@@ -113,13 +113,13 @@ body>.app>.top #todayLabel{font-size:13px;letter-spacing:.02em}
     <div class="slots">
       <div class="slot">
         <div class="slotHead"><span class="slotTime">08:00</span><span id="amStatus" class="status">待生成</span></div>
-        <p>新词 · 句子 · 阅读 · 小测 · 输出</p>
+        <p>连载故事 · 词汇 · 句子 · 小测 · 输出</p>
         <button type="button" onclick="openDaily('am')">打开早间学习 →</button>
 
       </div>
       <div class="slot">
         <div class="slotHead"><span class="slotTime">18:00</span><span id="pmStatus" class="status">待生成</span></div>
-        <p>重点复习 · 词形训练 · 应用 · 对话</p>
+        <p>词汇 · 情景对话 · 改写 · 小测</p>
         <button type="button" onclick="openDaily('pm')">打开晚间学习 →</button>
       </div>
     </div>
@@ -132,15 +132,15 @@ body>.app>.top #todayLabel{font-size:13px;letter-spacing:.02em}
   </div>
   <div class="homeShortcuts" aria-label="专项训练快捷入口">
     <button id="listenQuickCard" class="homeShortcut homeShortcutListen" type="button" onclick="openListeningWords()"><span class="listenQuickIcon">🔊</span><span class="listenQuickText"><span class="listenQuickTitle">听词训练</span><span class="listenQuickSub">只听声音判断词义</span></span><span class="listenQuickRight"><span id="listenQuickRate" class="listenQuickRate">听音识别</span><span id="listenQuickProgress" class="listenQuickProgress">今日0题</span><span class="listenQuickArrow">→</span></span></button>
-    <button class="homeShortcut homeShortcutQuick" type="button" onclick="openQuickPracticeV2()"><span class="homeShortcutIcon" aria-hidden="true">⚡</span><span class="homeShortcutText"><b>快速练习</b><small>选择识别到期词</small></span><span class="homeShortcutArrow" aria-hidden="true">→</span></button>
-    <button class="homeShortcut homeShortcutAuto" type="button" onclick="openAutomationTraining()"><span class="homeShortcutIcon" aria-hidden="true">⚙️</span><span class="homeShortcutText"><b>自动训练</b><small>主动提取与延迟验证</small></span><span class="homeShortcutArrow" aria-hidden="true">→</span></button>
+    <button class="homeShortcut homeShortcutQuick" type="button" onclick="openQuickPracticeV2()"><span class="homeShortcutIcon" aria-hidden="true">⚡</span><span class="homeShortcutText"><b>快速练习</b><small>看中文选词 · 该复习的词</small></span><span class="homeShortcutArrow" aria-hidden="true">→</span></button>
+    <button class="homeShortcut homeShortcutAuto" type="button" onclick="openAutomationTraining()"><span class="homeShortcutIcon" aria-hidden="true">⚙️</span><span class="homeShortcutText"><b>自动训练</b><small>看中文说印尼语 · 隔天再测</small></span><span class="homeShortcutArrow" aria-hidden="true">→</span></button>
   </div>
   <div class="homeTrainingTitle"><h2>其他学习工具</h2></div>
   <div class="modules" id="homeModules"></div>
 </section>
 <section id="listeningWords" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><h2>🔊 听词</h2><span id="listeningWordMeta" class="pill">尚未开始</span></div><div id="listeningWordBody"><div class="loading">准备中…</div></div></div></section>
 <section id="daily" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><h2 id="dailyTitle">每日学习</h2><span id="dailyMeta" class="pill"></span></div><div id="dailyBody"><div class="loading">加载中…</div></div></div></section>
-<section id="vocab" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="stats" id="statsBar"><button class="stat statAction" type="button" onclick="showUncheckedWords()" title="查看当前词库还没判断的词"><span>未判断</span><b id="vocabCount">…</b></button><button class="stat statAction" type="button" onclick="showKnownWords()" title="查看当前词库已掌握词汇"><span>已掌握</span><b id="knownCount">0</b></button><button class="stat statAction" type="button" onclick="showReviewWords()" title="查看当前词库待掌握词汇"><span>待掌握</span><b id="reviewCount">0</b></button></div><div class="card"><div class="sectionHead"><h2>词汇学习</h2><span id="dbStatus" class="pill">加载中</span></div><div class="toolbar"><input id="search" placeholder="搜索印尼语 / 中文 / 英文" oninput="applyFilter()"><select id="cat" onchange="applyFilter()"><option value="">全部分类</option></select><select id="mode" onchange="renderVocab()"><option value="flash">闪卡</option><option value="quiz">选择题</option></select><button class="secondary" id="vocabEnToggle" type="button" onclick="var v=document.getElementById('vocab'),on=v.classList.toggle('showEn');this.textContent=on?'隐藏英文':'显示英文'">显示英文</button><button class="secondary" id="vocabBatchToggle" type="button" onclick="VocabController.toggleBatch()">批量管理</button><button class="secondary" onclick="loadDB()">重新加载词库</button></div><div id="vocabBatchManager" hidden></div><div id="vocabBox" class="loading">正在读取词库…</div></div></section>
+<section id="vocab" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="stats" id="statsBar"><button class="stat statAction" type="button" onclick="showUncheckedWords()" title="查看当前词库还没判断的词"><span>还没测过</span><b id="vocabCount">…</b></button><button class="stat statAction" type="button" onclick="showKnownWords()" title="查看当前词库已掌握词汇"><span>已掌握</span><b id="knownCount">0</b></button><button class="stat statAction" type="button" onclick="showReviewWords()" title="查看当前词库待掌握词汇"><span>待掌握</span><b id="reviewCount">0</b></button></div><div class="card"><div class="sectionHead"><h2>词汇学习</h2><span id="dbStatus" class="pill">加载中</span></div><div class="toolbar"><input id="search" placeholder="搜索印尼语 / 中文 / 英文" oninput="applyFilter()"><select id="cat" onchange="applyFilter()"><option value="">全部分类</option></select><select id="mode" onchange="renderVocab()"><option value="flash">闪卡</option><option value="quiz">选择题</option></select><button class="secondary" id="vocabEnToggle" type="button" onclick="var v=document.getElementById('vocab'),on=v.classList.toggle('showEn');this.textContent=on?'隐藏英文':'显示英文'">显示英文</button><button class="secondary" id="vocabBatchToggle" type="button" onclick="VocabController.toggleBatch()">批量管理</button><button class="secondary" onclick="loadDB()">重新加载词库</button></div><div id="vocabBatchManager" hidden></div><div id="vocabBox" class="loading">正在读取词库…</div></div></section>
 <section id="readingPage" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><h2>阅读短文</h2><span id="readingMeta" class="pill"></span></div><div class="toolbar"><button class="secondary" onclick="loadReading('am')">08:00短文</button><button class="secondary" onclick="loadReading('pm')">18:00短文</button></div><div id="readingBody"><div class="loading">读取中…</div></div></div></section>
 <section id="review" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><h2>错词复习</h2><span id="reviewMeta" class="pill"></span></div><div id="reviewBody"></div></div></section>
 <section id="quickPractice" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><h2>快速练习</h2><span class="pill" id="quickPracticeMeta"></span></div><div id="quickPracticeBody"></div></div></section>
@@ -181,7 +181,7 @@ function goReading(){go('readingPage');loadReading('am')}window.goReading=goRead
 function fmtDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}function renderCalendar(){const y=calDate.getFullYear(),m=calDate.getMonth();$('monthLabel').textContent=y+'年 '+(m+1)+'月';let h=['日','一','二','三','四','五','六'].map(x=>'<div class="dow">'+x+'</div>').join('');const start=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();for(let i=0;i<start;i++)h+='<div class="day blank"></div>';for(let n=1;n<=days;n++){const d=fmtDate(new Date(y,m,n));let dots='';for(const s of ['am','pm'])if(hasSession(d,s))dots+='<div class="'+(isDone(d,s)?'dotDone':'dotReady')+'">'+s.toUpperCase()+' '+(isDone(d,s)?'✓':'●')+'</div>';h+='<button class="day '+(d===TODAY?'today':'')+'" onclick="calendarDay('+JSON.stringify(d)+')"><b>'+n+'</b>'+dots+'</button>'}$('cal').innerHTML=h}function moveMonth(n){calDate=new Date(calDate.getFullYear(),calDate.getMonth()+n,1);renderCalendar()}window.moveMonth=moveMonth;function calendarDay(d){if(hasSession(d,'am'))openDaily('am',d);else if(hasSession(d,'pm'))openDaily('pm',d)}window.calendarDay=calendarDay;
 loadArchive();
 </script><script src="data/daily-vocab-data.js?v=1"></script><script src="data/unfamiliar-vocab-data.js?v=20260901-1"></script><script src="data/daily-vocab-examples.js?v=20260902-1"></script>
-<script src="data/history-layout.js?v=2"></script><script src="data/history-v2.js?v=163002a9b42b"></script>
+<script src="data/history-layout.js?v=2"></script><script src="data/history-v2.js?v=590eafa05d88"></script>
 <script src="data/daily-light-test.js?v=2914c427654e"></script><script src="data/pronunciation-fix.js?v=20261004-indo-voice1"></script>
 <script src="data/reading-sync.js?v=20260831-4"></script>
 <script src="data/vocab-review-ui.js?v=20260917-retired2"></script>
@@ -193,25 +193,25 @@ loadArchive();
 <script src="data/extensive-reading-data.js?v=20260903-3"></script>
 <script src="data/extensive-reading-history.js?v=20260904-1"></script>
 <script src="data/vocab-profile-evidence.js?v=20260928-coach-v3a"></script>
-<script src="data/vocab-study-coach.js?v=20261024-perf2"></script>
-<script src="data/home-learning-upgrade-v2.js?v=20261207-cn1"></script>
-<script src="data/automation-training.js?v=20261207-cn1"></script>
-<script src="data/weakness-paging-roots.js?v=20260928-training-integrity-v1"></script>
+<script src="data/vocab-study-coach.js?v=20261207-stale2"></script>
+<script src="data/home-learning-upgrade-v2.js?v=20261207-cn3"></script>
+<script src="data/automation-training.js?v=20261207-cn2"></script>
+<script src="data/weakness-paging-roots.js?v=20261207-words1"></script>
 <script src="data/extensive-reading-history-ui.js?v=20261207-1"></script>
 <script src="data/today-mastery-test.js?v=20260902-2"></script>
 <script src="data/vocab-dom-compat.js?v=20260916-source1"></script>
-<script src="data/home-modules-layout.js?v=20261207-read1"></script>
-<script src="data/listening-word-training.js?v=20260928-skill-independent-v2"></script>
+<script src="data/home-modules-layout.js?v=20261207-words1"></script>
+<script src="data/listening-word-training.js?v=20261207-words1"></script>
 <script src="data/weekly-memory-report.js?v=20261116-review1"></script>
-<script src="data/ability-observation.js?v=20261116-review1"></script>
-<script src="data/word-diagnosis.js?v=20261025-diag1"></script>
+<script src="data/ability-observation.js?v=20261207-words1"></script>
+<script src="data/word-diagnosis.js?v=20261207-words1"></script>
 <script src="data/word-diagnosis-ui.js?v=20261025-diag1"></script>
-<script src="data/vocab-profile-ui.js?v=11854c1e5f8d"></script>
+<script src="data/vocab-profile-ui.js?v=e36038a1656e"></script>
 <script src="data/sync-device-setup.js?v=20261014-1"></script>
 <script src="data/lesson-end-recall.js?v=20261024-exclusion1"></script>
 <script src="data/guided-lesson.js?v=20261018-guided2"></script>
 <script src="data/deep-teach.js?v=20261019-deep3"></script>
 <script src="data/training-sync-client.js?v=20261025-pull1"></script>
 <script src="data/lesson-answer-signal.js?v=20261014-2"></script>
-<script src="data/vocab-memory-feedback.js?v=a1ea5be4590f"></script>
+<script src="data/vocab-memory-feedback.js?v=c591cb936eed"></script>
 </body></html>

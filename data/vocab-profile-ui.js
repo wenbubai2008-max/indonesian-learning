@@ -9,7 +9,7 @@
     return window.VocabProfileEvidence?window.VocabProfileEvidence.summarize():{attempts:0,observed:0,active:0,passive:0,forgotten:0,relearned:0};
   }
   const localCoach=()=>window.VocabStudyCoach||null;
-  const modeNames={auto:'主动提取',quick:'快速识别',listen:'听词验证'};
+  const modeNames={auto:'看中文说',quick:'看词认意思',listen:'听音认意思'};
   const normWord=s=>String(s||'').trim().toLowerCase();
   function jakartaTime(ms){
     if(!ms||!Number.isFinite(Number(ms)))return '尚未安排';
@@ -44,16 +44,16 @@
     const next=rows[0]||null,ratio=progress.total?Math.round(progress.done/progress.total*100):0,homeOn=home.classList.contains('active');
     // 2026-11-17 (review phase, REGRESSION-GUARD §55): the morning and evening lessons are the whole daily task; the three
     // trainings are optional extra practice, so this card no longer reads as unfinished work. Same elements and heights.
-    el.innerHTML='<div class="vpCoachTop"><div><h3>可选加练</h3><p>必做是早晚课 · 建议加练 '+rows.length+' 个'+(progress.waiting?' · 等待验证 '+progress.waiting+' 个':'')+'</p></div><button type="button" id="vpCoachStart" '+(!next?'disabled':'')+'>开始加练 →</button></div><div class="vpHomeProgress" aria-label="加练进度"><span style="width:'+Math.max(0,Math.min(100,ratio))+'%"></span></div>'+(next?'<div class="vpHomeNext"><small>下一个建议加练 · '+esc(modeNames[next.mode]||'专项训练')+'</small><b>'+esc(next.word)+'</b><span>'+esc(next.cn)+'</span>'+(homeOn?diagTag(next.word):'')+'</div>':'<div class="vpHomeDone">'+(progress.waiting?'当前任务均在等待验证时间，到期后再练。':'建议的加练都做过了；想多练，各专项还有其他到期词。')+'</div>')+'<button class="vpHomeMore" type="button" id="vpCoachAll">查看全部加练 →</button>';
+    el.innerHTML='<div class="vpCoachTop"><div><h3>可选加练</h3><p>必做是早晚课 · 建议加练 '+rows.length+' 个'+(progress.waiting?' · 等待验证 '+progress.waiting+' 个':'')+'</p></div><button type="button" id="vpCoachStart" '+(!next?'disabled':'')+'>开始加练 →</button></div><div class="vpHomeProgress" aria-label="加练进度"><span style="width:'+Math.max(0,Math.min(100,ratio))+'%"></span></div>'+(next?'<div class="vpHomeNext"><small>下一个建议加练 · '+esc(modeNames[next.mode]||'专项训练')+'</small><b>'+esc(next.word)+'</b><span>'+esc(next.cn)+'</span>'+(homeOn?diagTag(next.word):'')+'</div>':'<div class="vpHomeDone">'+(progress.waiting?'当前任务均在等待验证时间，到期后再练。':'建议的加练都做过了；想多练，各专项还有其他该复习的词。')+'</div>')+'<button class="vpHomeMore" type="button" id="vpCoachAll">查看全部加练 →</button>';
     el.querySelector('#vpCoachStart').onclick=()=>{if(next)openCoachTask(next.word,next.mode)};
     el.querySelector('#vpCoachAll').onclick=()=>openDetail('today');
   }
   function todayHTML(){
     const api=localCoach(),rows=api?api.plan():[],progress=api?api.dailyProgress():{total:0,done:0,waiting:0};
     const cov=api&&api.newWordCoverage?api.newWordCoverage():null;
-    const covLine=cov&&cov.total?'<p class="vpCoverageNote" data-new-word-coverage>最近 7 天新学 '+cov.total+' 个词，已做过主动提取 '+cov.auto+' 个、快速练习 '+cov.quick+' 个（本机记录）。新词会按上限优先进入训练：快速练习每轮最多 4 个、自动训练最多 3 个。</p>':'';
-    const due='<div class="vpMiniStats vpDue">'+[['quick','视觉识别'],['listen','听觉识别'],['auto','主动提取']].map(([mode,label])=>{const s=api?api.statistics(mode):null;return '<div><b>'+esc(s?s.due:'—')+'</b><span>'+esc(label)+' · 当前到期</span><small style="display:block;color:#667085">'+esc(s?'今日已练 '+s.today:'尚无记录')+'</small></div>'}).join('')+'</div>';
-    return '<div class="vpSection"><h3>三个专项的到期情况</h3>'+due+'<p class="vpCoverageNote">仅基于本机的逐词专项记录；三项各自独立到期，互不覆盖。</p></div><div class="vpSection"><h3>今日针对性建议 · 已作答 '+progress.done+'/'+progress.total+'</h3><p class="vpCoverageNote">这里只推荐优先任务；三个专项独立判定到期，同一个词可接受不同能力的交叉验证。作答完成不等于已经掌握。'+(progress.waiting?'另有 '+progress.waiting+' 个词正在等待约定的验证时间。':'')+'</p>'+covLine+taskListHTML(rows)+'</div>';
+    const covLine=cov&&cov.total?'<p class="vpCoverageNote" data-new-word-coverage>最近 7 天新学 '+cov.total+' 个词，已做过“看中文说” '+cov.auto+' 个、快速练习 '+cov.quick+' 个（本机记录）。新词会按上限优先进入训练：快速练习每轮最多 4 个、自动训练最多 3 个。</p>':'';
+    const due='<div class="vpMiniStats vpDue">'+[['quick','看词认意思'],['listen','听音认意思'],['auto','看中文说']].map(([mode,label])=>{const s=api?api.statistics(mode):null;return '<div><b>'+esc(s?s.due:'—')+'</b><span>'+esc(label)+' · 该复习</span><small style="display:block;color:#667085">'+esc(s?'今日已练 '+s.today:'尚无记录')+'</small></div>'}).join('')+'</div>';
+    return '<div class="vpSection"><h3>三项练习各有多少词该复习</h3>'+due+'<p class="vpCoverageNote">仅基于本机的逐词专项记录；三项各自安排复习时间，互不影响。</p></div><div class="vpSection"><h3>今日针对性建议 · 已作答 '+progress.done+'/'+progress.total+'</h3><p class="vpCoverageNote">这里只推荐优先任务；三项练习各自安排复习时间，同一个词可接受不同能力的交叉验证。作答完成不等于已经掌握。'+(progress.waiting?'另有 '+progress.waiting+' 个词正在等待约定的验证时间。':'')+'</p>'+covLine+taskListHTML(rows)+'</div>';
   }
   function wordCandidates(){
     const api=localCoach();return new Map((api?api.words():[]).map(x=>[normWord(x.word),x]));
@@ -85,7 +85,7 @@
     if(!detail)return '<div class="vpEmpty">选择一个正式学过的词，查看下一步训练和实际记录。</div>';
     const ev=detail.events.slice(-12).reverse(),ability=detail.ability||{};
     const status=ability.forgotten?'曾通过验证，后来又遗忘':ability.active?'本机主动验证通过':ability.passive?'本机稳定识别':detail.requested?'已预约跨日确认':'继续积累证据';
-    const skillModes=[['quick','视觉识别'],['listen','听觉识别'],['auto','主动提取']];
+    const skillModes=[['quick','看词认意思'],['listen','听音认意思'],['auto','看中文说']];
     const skillInfo='<div class="vpMiniStats vpSkillStats">'+skillModes.map(([m,label])=>{
       const x=api&&api.status(m,word);if(!x)return '';
       const state=x.last_today?'今日已作答':x.stable?'专项稳定／低频抽查':x.ready?'现在到期':x.kind==='new'?'等待首次验证':'尚未到期';
@@ -99,7 +99,7 @@
   }
   function wordsHTML(){
     const chips=[['weak','弱词'],['due','到期'],['recent','最近练过']].map(f=>'<button type="button" class="vpFilter'+(wordFilter===f[0]?' active':'')+'" data-vp-filter="'+f[0]+'">'+f[1]+'</button>').join('');
-    return '<div class="vpSection"><h3>逐词能力档案</h3><p class="vpCoverageNote">输入印尼语或中文，或按下面的分类看词；点开可看识别、听音、主动提取三项各练到哪一步、下次什么时候练。</p><input class="vpWordSearch" id="vpWordSearch" type="search" placeholder="搜索已学印尼语 / 中文" value="'+esc(wordQuery)+'"><div class="vpFilters">'+chips+'</div><div class="vpWordRows" id="vpSearchResults">'+wordSearchHTML(wordQuery)+'</div></div><div id="vpSelectedWord">'+wordProfileHTML(selectedWord)+'</div>';
+    return '<div class="vpSection"><h3>逐词能力档案</h3><p class="vpCoverageNote">输入印尼语或中文，或按下面的分类看词；点开可看识别、听音、“看中文说”三项各练到哪一步、下次什么时候练。</p><input class="vpWordSearch" id="vpWordSearch" type="search" placeholder="搜索已学印尼语 / 中文" value="'+esc(wordQuery)+'"><div class="vpFilters">'+chips+'</div><div class="vpWordRows" id="vpSearchResults">'+wordSearchHTML(wordQuery)+'</div></div><div id="vpSelectedWord">'+wordProfileHTML(selectedWord)+'</div>';
   }
   function wireWordSearch(body){
     body.querySelectorAll('[data-coach-select]').forEach(b=>b.onclick=()=>{selectedWord=b.dataset.coachSelect;activeTab='words';renderDetail();const el=document.getElementById('vpSelectedWord');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})});
@@ -231,7 +231,7 @@
   function weakDetailHTML(w){
     if(!w)return '';
     const sig=(w.signals||[]).map(x=>'<span class="vpSignal">'+esc(signalLabel[x]||x)+'</span>').join('');
-    const advice=(w.signals||[]).includes('automation_fail')?'优先做主动提取和延迟验证；不要只重复看答案。':(w.signals||[]).includes('quick_wrong')?'先做短时识别练习，再回到主动提取验证。':'继续用间隔复现确认是否已经稳定。';
+    const advice=(w.signals||[]).includes('automation_fail')?'优先做“看中文说印尼语”和隔天再测；不要只重复看答案。':(w.signals||[]).includes('quick_wrong')?'先做短时识别练习，再回到“看中文说”验证。':'继续用间隔复现确认是否已经稳定。';
     const details=[];if(Number.isSafeInteger(w.wrong_count)&&w.wrong_count>0)details.push('累计答错 '+w.wrong_count+' 次');if(w.last_wrong)details.push('最近答错 '+w.last_wrong.slice(0,10));if(w.last_review)details.push('最近复习 '+w.last_review.slice(0,10));
     return '<div class="vpWeakDetail"><b>为什么算弱词</b><div class="vpSignals">'+sig+'</div>'+(details.length?'<div style="font-size:12px;color:#667085;margin-top:8px">'+details.map(esc).join(' · ')+'</div>':'')+'<div style="margin-top:11px;font-size:13px;line-height:1.6;color:#5f6c7d"><b>当前判断：</b>'+esc(advice)+'</div><div class="vpActionRow"><button class="vpActionPrimary" type="button" data-vp-action="automation" data-vp-word="'+esc(w.word)+'">去自动训练</button><button class="vpActionSoft" type="button" data-vp-action="quick" data-vp-word="'+esc(w.word)+'">去快速练习</button></div></div>';
   }
@@ -246,12 +246,12 @@
     const out=[];
     if(recent.length){
       if(local.auto)out.push(['无提示提取','最近7天自动训练有 '+local.auto+' 次提取失败。到期后优先进行对应词的无提示提取。']);
-      if(local.listen)out.push(['听觉识别','最近7天听词有 '+local.listen+' 次答错或反应较慢，优先练对应声音，不把这类错误直接改写为未掌握。']);
-      if(local.quick)out.push(['识别到表达','最近7天快速练习有 '+local.quick+' 次答错。冷却后用主动提取确认，而不是马上重复相同选择题。']);
+      if(local.listen)out.push(['听音认意思','最近7天听词有 '+local.listen+' 次答错或反应较慢，优先练对应声音，不把这类错误直接改写为未掌握。']);
+      if(local.quick)out.push(['识别到表达','最近7天快速练习有 '+local.quick+' 次答错。冷却后用“看中文说”确认，而不是马上重复相同选择题。']);
       if(!out.length)out.push(['保持间隔','最近7天已有 '+recent.length+' 次本机答题，没有记录到上述失败；按到期任务训练，不必额外加量。']);
     }
-    if(!recent.length&&counts.auto)out.push(['主动提取优先','当前重点弱词中有 '+counts.auto+' 个带有自动训练失败信号。接下来应优先练“看到意思就能主动调出印尼语”，而不是继续增加被动曝光。']);
-    if(!recent.length&&counts.quick)out.push(['识别稳定度仍需巩固','当前重点弱词中有 '+counts.quick+' 个近期快速练习答错。建议短时复现后再进入延迟验证。']);
+    if(!recent.length&&counts.auto)out.push(['看中文说优先','当前重点弱词中有 '+counts.auto+' 个带有自动训练失败信号。接下来应优先练“看到意思就能主动调出印尼语”，而不是继续增加被动曝光。']);
+    if(!recent.length&&counts.quick)out.push(['识别稳定度仍需巩固','当前重点弱词中有 '+counts.quick+' 个近期快速练习答错。建议短时复现后再进入隔天再测。']);
     if(!out.length)out.push(['继续观察','当前证据还不足以判断主要瓶颈，先保持现有学习节奏，等待更多跨日记录。']);
     if(!reviewOn(data))out.push(['新词数量先不自动调整','目前画像只给学习方向建议，不会擅自改变08:00或18:00的新词配额。']);
     return out;
@@ -334,7 +334,7 @@
     if(weekDelta&&!review)parts.push('确认掌握近 '+weekDelta.days+' 天 '+(weekDelta.mastered>0?'+':'')+weekDelta.mastered);
     const adv=suggestions(data)[0];
     const conclusion='<div class="vpConclusion"><b>本周结论：</b>'+esc(parts.join('，'))+'。'+(adv&&adv[0]!=='继续观察'?'<br><b>'+esc(adv[0])+'：</b>'+esc(adv[1]):'')+'</div>';
-    const totals='<div class="vpSection"><h3>总体情况</h3><div class="vpMiniStats"><div><b>'+data.taught_total+'</b><span>正式学习</span></div><div><b>'+data.confirmed_mastered+'</b><span>确认掌握</span></div><div><b>'+data.needs_reinforcement+'</b><span>待强化</span></div><div><b>'+data.unverified+'</b><span>尚待验证</span></div></div><div class="vpMiniStats"><div><b>'+active+'</b><span>本机验证的主动词汇</span></div><div><b>'+passive+'</b><span>本机稳定识别词汇</span></div><div><b>'+pending.count+'</b><span>'+pending.label+'</span></div><div><b>'+(ev.relearned||0)+'/'+(ev.forgotten||0)+'</b><span>再次通过 / 验证后又忘</span></div></div><p class="vpCoverageNote">主动词汇：无提示提取、语境补词、自我表达都完成，并在两个不同日期通过延迟验证。稳定识别：最近一次错误后至少三次正确、覆盖两个日期。两者不重复统计，也不把原有 mastered 自动算入。</p></div>';
+    const totals='<div class="vpSection"><h3>总体情况</h3><div class="vpMiniStats"><div><b>'+data.taught_total+'</b><span>正式学习</span></div><div><b>'+data.confirmed_mastered+'</b><span>确认掌握</span></div><div><b>'+data.needs_reinforcement+'</b><span>待强化</span></div><div><b>'+data.unverified+'</b><span>尚待验证</span></div></div><div class="vpMiniStats"><div><b>'+active+'</b><span>本机验证的主动词汇</span></div><div><b>'+passive+'</b><span>本机稳定识别词汇</span></div><div><b>'+pending.count+'</b><span>'+pending.label+'</span></div><div><b>'+(ev.relearned||0)+'/'+(ev.forgotten||0)+'</b><span>再次通过 / 验证后又忘</span></div></div><p class="vpCoverageNote">主动词汇：无提示提取、语境补词、自我表达都完成，并在两个不同日期通过隔天再测。稳定识别：最近一次错误后至少三次正确、覆盖两个日期。两者不重复统计，也不把原有 mastered 自动算入。</p></div>';
     // Preserve complete evidence and three-layer diagnosis; fold secondary information in review phase.
     const obsRaw=window.AbilityObservation?window.AbilityObservation.html(Date.now(),data):'';
     const obs=obsRaw?'<details class="vpObsFold"><summary>'+(reviewOn(data)?'能力指标与复习目标':'观察数据（两周观察期，不影响学习）')+'</summary>'+obsRaw+'</details>':'';

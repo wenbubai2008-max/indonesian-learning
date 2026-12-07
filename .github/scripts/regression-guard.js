@@ -795,7 +795,7 @@ try {
   // 2026-10-16 (REGRESSION-GUARD §25): automatic-training progress line is display-only.
   {
     const at=read('data/automation-training.js');
-    ok(/function progressText\(st,now,after\)/.test(at)&&/跨日验证 '\+v\+'\/3/.test(at)&&/class="autoProgress"/.test(at),'automatic training shows stage x/4, cross-day verifications x/3 and the next verification time per word');
+    ok(/function progressText\(st,now,after\)/.test(at)&&/隔天验证 '\+v\+'\/3/.test(at)&&/class="autoProgress"/.test(at),'automatic training shows stage x/4, cross-day verifications x/3 and the next verification time per word');
     const body=at.slice(at.indexOf('  function progressText('),at.indexOf('  function',at.indexOf('  function progressText(')+10));
     ok(body.length>0&&!/saveState|localStorage|record\(/.test(body),'progress line only reads the state');
   }
@@ -1128,6 +1128,28 @@ try {
         ok(f('奉献；服务；尽心履责，常见于 kerja bakti','bakti')==='奉献；服务；尽心履责'&&f('国家医保（BPJS Kesehatan）','BPJS')==='国家医保'&&f('以及；（baik…maupun…）……和……都','maupun')==='以及；……和……都'&&f('打扰','ganggu')==='打扰'&&f('robot 机器人','bot')==='robot 机器人',
           'cnPromptWithoutWord removes only the clause or bracket that contains the answer');
       }catch(e){ok(false,'cnPromptWithoutWord behaviour: '+e.message)}
+    }
+  }
+
+
+  // 2026-12-07 (REGRESSION-GUARD §64): second batch of site review fixes.
+  {
+    const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
+    const hv=read('data/history-v2.js'),idx=read('index.html'),quick=read('data/home-learning-upgrade-v2.js'),auto=read('data/automation-training.js');
+    const coach=read('data/vocab-study-coach.js'),ren=read('data/vocab-unified-renderer-20260917.js'),lq=read('docs/LESSON-QUALITY.md');
+    okNew(/function quizOrder\(q\)/.test(hv)&&/function quizExplain\(e,ord\)/.test(hv)&&hv.includes('ord=quizOrder(q),ex=quizExplain(q.explain||\'\',ord)'),
+      'AM reading questions show options in a fixed shuffled order and rename letters in the explanation');
+    okNew(lq.includes('读懂本集的理解题不能靠“挑最长的、挑照抄原文的”猜对'),'lesson quality checklist forbids longest / copied-text answers in reading questions');
+    okNew(auto.includes('pickDistractors:pickDistractors}')&&quick.includes('window.AutomationTraining.pickDistractors')&&quick.includes('sameRoot&&sh>=1'),
+      'quick practice uses the automation distractor picker and skips near-synonyms');
+    okNew(idx.includes('<p>连载故事 · 词汇 · 句子 · 小测 · 输出</p>')&&idx.includes('<p>词汇 · 情景对话 · 改写 · 小测</p>'),'home lesson cards describe the current AM / PM sections');
+    okNew(!/主动提取|延迟验证|跨日验证|视觉识别|剩余到期|到期词/.test(idx+quick+auto+read('data/vocab-profile-ui.js')+coach+read('data/listening-word-training.js'))&&idx.includes('<span>还没测过</span>'),
+      'visible training wording is plain (no 主动提取 / 跨日验证 / 到期词 jargon)');
+    okNew(ren.includes('<details class="vocabUnifiedMoreBox"><summary>更多</summary>')&&ren.includes('vocabUnifiedMark(\\\'know\\\')'),'word card shows 会了/模糊/不会 and keeps 不再训练 under 更多');
+    okNew(/const STALE=\{quick:\{cap:4,days:30\}\}/.test(coach)&&coach.includes('stalePicks(mode,rows,picks,now,cfg.page-picks.size-4)'),'quick practice reserves first-page places for words longest without a lesson');
+    if(process.env.GUARD_BASELINE_TREE!=='1'){
+      try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-vocab-study-coach.js')],{stdio:'pipe'});ok(true,'study coach tests incl. stale-word reservation')}
+      catch(e){ok(false,'study coach tests: '+String(e.stderr||e.message).slice(0,300))}
     }
   }
 
