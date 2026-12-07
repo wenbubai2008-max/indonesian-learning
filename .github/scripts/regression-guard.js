@@ -795,7 +795,7 @@ try {
   // 2026-10-16 (REGRESSION-GUARD §25): automatic-training progress line is display-only.
   {
     const at=read('data/automation-training.js');
-    ok(/function progressText\(st,now,after\)/.test(at)&&/隔天验证 '\+v\+'\/3/.test(at)&&/class="autoProgress"/.test(at),'automatic training shows stage x/4, cross-day verifications x/3 and the next verification time per word');
+    ok(/function progressText\(st,now,after\)/.test(at)&&/(?:隔天验证|跨日验证) '\+v\+'\/3/.test(at)&&/class="autoProgress"/.test(at),'automatic training shows stage x/4, cross-day verifications x/3 and the next verification time per word');
     const body=at.slice(at.indexOf('  function progressText('),at.indexOf('  function',at.indexOf('  function progressText(')+10));
     ok(body.length>0&&!/saveState|localStorage|record\(/.test(body),'progress line only reads the state');
   }
