@@ -1,0 +1,283 @@
+{
+  "date": "2026-12-08",
+  "session": "pm",
+  "time": "18:00",
+  "day": 109,
+  "title": "18:00 晚课｜Izin Pulang dan Serah Terima Tugas · 提前请假，也把工作交接好",
+  "write_status": "lesson_complete",
+  "phase": {
+    "theme_id": "health",
+    "day_role": "core"
+  },
+  "new_words": [
+    "pegal",
+    "kambuh"
+  ],
+  "vocab": [
+    {
+      "word": "pegal",
+      "display": "pegal",
+      "audio_text": "pegal",
+      "cn": "（肌肉）酸痛；酸胀",
+      "en": "aching; sore, especially muscles",
+      "root": "pegal",
+      "root_cn": "酸痛；酸胀",
+      "formation": "本身是词根。常用：punggung pegal（背部酸痛）、pegal-pegal（浑身酸痛）。",
+      "example": "Punggung saya pegal setelah membantu memilah barang di ruang penyimpanan.",
+      "example_cn": "帮忙在储物间分拣东西后，我背部酸痛。",
+      "synonym_note": "pegal 偏肌肉酸胀；sakit 更宽泛，可说疼痛或生病。两者不是所有场合都能互换。",
+      "usage_note": "描述身体哪里酸痛：Punggung saya pegal. 不用这个词自行判断病因。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "kambuh",
+      "display": "kambuh",
+      "audio_text": "kambuh",
+      "cn": "（老毛病）又犯了；复发",
+      "en": "to recur; to flare up again",
+      "root": "kambuh",
+      "root_cn": "复发；又犯了",
+      "formation": "本身是词根。常用：sakitnya kambuh（老毛病又犯）、kambuh lagi（又发作）。",
+      "example": "Sakit punggung saya kambuh lagi, jadi saya minta izin pulang.",
+      "example_cn": "我的背痛又犯了，所以我申请回家。",
+      "synonym_note": "kambuh 表示以前有过的问题再次发作；sakit 只说明疼痛或生病，本身不含“再次”。",
+      "usage_note": "常用来说明已有的毛病再次出现；lagi 很常见，但不是必需的。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "sebaiknya",
+      "display": "sebaiknya",
+      "audio_text": "sebaiknya",
+      "cn": "最好……；……比较合适（提出建议）",
+      "en": "had better; it would be advisable to",
+      "root": "baik",
+      "root_cn": "好",
+      "formation": "se- + baik + -nya，整体表示建议。常用：sebaiknya istirahat、sebaiknya kita ubah jadwal。",
+      "example": "Sebaiknya kita ubah jadwalnya supaya tidak terburu-buru.",
+      "example_cn": "我们最好调整一下时间安排，免得太匆忙。",
+      "synonym_note": "sebaiknya 是建议，harus 更强调必须；同根的 perbaiki 是“把……修好、改好”，不表示建议。",
+      "usage_note": "提建议用 sebaiknya + 人或动作。对上级仍可用 saya、Bapak 保持礼貌。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "perbaiki",
+      "display": "perbaiki",
+      "audio_text": "perbaiki",
+      "cn": "修好；改好（请求或指令中的形式）",
+      "en": "repair; fix; improve (request or imperative)",
+      "root": "baik",
+      "root_cn": "好",
+      "formation": "per- + baik + -i；动词 memperbaiki 的请求式常省去 mem-。常用：tolong perbaiki kursinya、perbaiki catatan。",
+      "example": "Tolong perbaiki kursi di ruang penyimpanan sebelum dipakai lagi.",
+      "example_cn": "请把储物间的椅子修好后再使用。",
+      "synonym_note": "perbaiki 强调修好、改进；ganti 是换掉，不一定要修。口语常说 benerin，正式说明多用 memperbaiki。",
+      "usage_note": "请求可说 tolong perbaiki；说明自己要修时常说 saya akan memperbaiki。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false,
+      "everyday": "聊天常说 benerin；向维修人员礼貌请求时，tolong perbaiki 也自然。"
+    },
+    {
+      "word": "kebutuhan",
+      "display": "kebutuhan",
+      "audio_text": "kebutuhan",
+      "cn": "需要；需求；所需的东西",
+      "en": "needs; requirements; necessities",
+      "root": "butuh",
+      "root_cn": "需要",
+      "formation": "ke- + butuh + -an，表示需要或所需的东西。常用：kebutuhan pelanggan、sesuai kebutuhan。",
+      "example": "Saya catat kebutuhan pelanggan supaya pesanannya tidak tercampur.",
+      "example_cn": "我把客户需求记下来，免得订单混在一起。",
+      "synonym_note": "kebutuhan 是名词“需求”；membutuhkan 是动词“需要……”。catat kebutuhan pelanggan 不等于 pelanggan membutuhkan catatan。",
+      "usage_note": "工作交接时可说 kebutuhan yang belum selesai，指尚未处理完的需求。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "title": "Telepon Sebelum Pulang · 回家前的一通电话",
+    "text": "Rani bekerja di toko perlengkapan rumah di Jakarta. Setelah membantu memilah barang di ruang penyimpanan, punggungnya terasa tidak nyaman. Ia menelepon Pak Arif untuk meminta izin pulang dan membahas siapa yang bisa melanjutkan tugasnya.",
+    "cn": "Rani在雅加达一家家居用品店工作。在储物间帮忙分拣东西后，她的背部感觉不舒服。她打电话给主管Arif，想申请提前回家，并商量由谁接着完成工作。"
+  },
+  "dialogue": {
+    "title": "Minta Izin Tanpa Meninggalkan Urusan · 请假也交代清楚",
+    "twist": 4,
+    "lines": [
+      {
+        "speaker": "Rani",
+        "id": "Pak, saya izin pulang lebih awal karena punggung saya pegal. Keluhan lama saya kambuh lagi.",
+        "cn": "主管，我想请假提前回家，因为背部酸痛。我的老毛病又犯了。"
+      },
+      {
+        "speaker": "Pak Arif",
+        "id": "Baik, Rani. Sebaiknya kamu periksa ke dokter. Barang yang tadi kamu pilah sudah aman di ruang penyimpanan?",
+        "cn": "好的，Rani。你最好去让医生检查一下。刚才分拣的东西已经安全放在储物间了吗？"
+      },
+      {
+        "speaker": "Rani",
+        "id": "Iya, Pak. Kebutuhan pelanggan sudah saya catat. Tinggal pasang label pada dua kardus.",
+        "cn": "是的，主管。客户的需求我已经记下来了。只剩下给两个纸箱贴标签。"
+      },
+      {
+        "speaker": "Pak Arif",
+        "id": "Kalau begitu, minta Bimo lanjutkan. Nanti saya minta bagian teknis perbaiki kursi kerjamu.",
+        "cn": "那就让Bimo接着做吧。我待会儿请维修部门修好你的工作椅。"
+      },
+      {
+        "speaker": "Rani",
+        "id": "Masalahnya, Bimo baru bilang motornya rusak. Dia gagal datang tepat waktu.",
+        "cn": "问题是，Bimo刚说他的摩托坏了。他没能按时赶到。"
+      },
+      {
+        "speaker": "Pak Arif",
+        "id": "Kalau begitu, kita ubah pembagiannya. Saya urus dua kardus itu. Kamu kirim catatannya saja.",
+        "cn": "那我们调整一下分工。两个纸箱由我处理，你把记录发来就好。"
+      },
+      {
+        "speaker": "Rani",
+        "id": "Terima kasih, Pak. Saya kirim sekarang. Kebutuhan yang belum selesai sudah saya tandai supaya nggak tercampur.",
+        "cn": "谢谢主管。我现在就发。还没处理完的需求，我已经做了标记，免得混在一起。（nggak = tidak）"
+      },
+      {
+        "speaker": "Pak Arif",
+        "id": "Intinya, saya perlu tahu barang mana yang siap dikirim. Jangan bawa kardus lagi kalau punggungmu pegal.",
+        "cn": "重点是，我需要知道哪些东西可以发货。背部酸痛的话，就别再搬纸箱了。"
+      },
+      {
+        "speaker": "Rani",
+        "id": "Siap, Pak. Sebelum pulang, saya kirim foto kardusnya dulu. Besok saya kabari kondisi saya.",
+        "cn": "好的，主管。回去之前，我先发一张纸箱照片。明天再向您说明我的情况。（kabari = beri kabar kepada）"
+      },
+      {
+        "speaker": "Pak Arif",
+        "id": "Baik. Pulang dulu, ya. Biar saya yang lanjutkan sisanya.",
+        "cn": "好的，你先回去吧。剩下的我来接着做。（biar 此处表示“就让……来”）"
+      }
+    ],
+    "practice": {
+      "role": "Rani",
+      "lines": [
+        {
+          "speaker": "Rani",
+          "id": "Pak, saya izin pulang karena punggung saya pegal lagi.",
+          "cn": "主管，我申请回家，因为背部又酸痛了。"
+        },
+        {
+          "speaker": "Pak Arif",
+          "id": "Sebaiknya periksa dulu. Bimo bisa bantu urus barangnya?",
+          "cn": "最好先去检查一下。Bimo能帮着处理那些东西吗？"
+        },
+        {
+          "speaker": "Rani",
+          "id": "Bimo belum sampai. Kebutuhan pelanggan sudah saya catat.",
+          "cn": "Bimo还没到，客户需求我已经记好了。"
+        },
+        {
+          "speaker": "Pak Arif",
+          "id": "Saya lanjutkan. Kirim catatannya, ya.",
+          "cn": "我来接着做。把记录发来吧。"
+        },
+        {
+          "speaker": "Rani",
+          "id": "Baik, Pak. Keluhan lama saya kambuh. Catatannya saya kirim sekarang.",
+          "cn": "好的，主管。我的老毛病又犯了，记录我现在就发。"
+        },
+        {
+          "speaker": "Pak Arif",
+          "id": "Pulang dulu, ya. Sisanya saya urus.",
+          "cn": "你先回去吧。剩下的我来处理。"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "你是Rani，老毛病又犯了，接手的同事却赶不到。向主管请假，问能否请他接手两个纸箱，并说明你会发去客户需求记录。",
+      "frame": "Pak, saya izin …… karena …… . Bimo belum bisa datang, jadi …… . Catatan kebutuhan pelanggan saya kirim sekarang.",
+      "reference_answer": "Pak, saya izin pulang lebih awal karena punggung saya pegal dan keluhan lama saya kambuh. Bimo belum bisa datang, jadi boleh Bapak lanjutkan dua kardus itu? Catatan kebutuhan pelanggan saya kirim sekarang.",
+      "reference_cn": "主管，我想请假提前回家，因为背部酸痛，老毛病又犯了。Bimo还赶不过来，那可以请您接着处理那两个纸箱吗？客户需求记录我现在就发过去。"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Rani: “Punggung saya pegal, Pak.” Pak Arif: “Kalau begitu, kamu ___ periksa ke dokter dulu. Urusan kardus biar saya.”",
+        "options": [
+          "sebaik-baiknya",
+          "kebaikan",
+          "sebaiknya",
+          "perbaiki"
+        ],
+        "answer_index": 2,
+        "answer": "sebaiknya",
+        "explain": "这里是在提建议，用 sebaiknya。sebaik-baiknya 是“尽可能好地”，kebaikan 是善意，perbaiki 是修好。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Kursi Rani rusak. Pak Arif ingin kursi yang sama bisa dipakai lagi, tanpa membeli yang baru. Pesan mana yang sesuai untuk bagian teknis?",
+        "options": [
+          "Tolong ganti kursinya dengan yang baru.",
+          "Tolong perbaiki kursinya sebelum dipakai lagi.",
+          "Tolong pindahkan kursinya ke ruang depan.",
+          "Tolong buang kursinya setelah toko tutup."
+        ],
+        "answer_index": 1,
+        "answer": "Tolong perbaiki kursinya sebelum dipakai lagi.",
+        "explain": "椅子还能修复，先请人修好最符合语境。其他项分别是换新、搬位置、扔掉，没有回应修理需求。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Keluhan lama saya ___ lagi, jadi saya perlu berhenti bekerja dulu.（又犯了；复发）",
+        "answer": "kambuh",
+        "explain": "kambuh 表示已有的毛病再次出现；不是第一次感到不适。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列印尼语：回去之前，我先把客户需求记录发过去。",
+        "tokens": [
+          "Sebelum pulang,",
+          "saya",
+          "kirim",
+          "catatan",
+          "kebutuhan pelanggan",
+          "dulu."
+        ],
+        "answer": "Sebelum pulang, saya kirim catatan kebutuhan pelanggan dulu.",
+        "answer_cn": "回去之前，我先把客户需求记录发过去。",
+        "explain": "Sebelum …, … dulu 表示做一件事之前先完成另一件事；kebutuhan pelanggan 是客户需求。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "pegal",
+      "kambuh",
+      "sebaiknya"
+    ],
+    "patterns": [
+      {
+        "pattern": "Saya izin … karena …",
+        "cn": "我请假……，因为……",
+        "function": "ask-leave",
+        "example": "Pak, saya izin pulang lebih awal karena punggung saya pegal.",
+        "example_cn": "主管，我想请假提前回家，因为背部酸痛。"
+      },
+      {
+        "pattern": "Sebelum …, … dulu",
+        "cn": "……之前，先……",
+        "example": "Sebelum pulang, saya kirim foto kardusnya dulu.",
+        "example_cn": "回去之前，我先发一张纸箱照片。"
+      }
+    ]
+  }
+}
