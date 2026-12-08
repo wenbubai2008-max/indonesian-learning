@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T15:30:42.184Z",
+  "updated_at": "2026-12-08T02:20:59.619Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-07T10:14:31.414Z",
+      "updated_at": "2026-12-08T01:57:25.524Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -1729,8 +1729,9 @@
     "terkenal": {
       "word": "terkenal",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:00:42.611Z",
+      "updated_at": "2026-12-08T02:02:11.002Z",
       "display": "terkenal",
+      "cn": "著名的",
       "last_review": "2026-10-03T02:30:22.783Z",
       "last_mastered": "2026-10-03T02:30:22.783Z",
       "reasons": [],
@@ -4488,8 +4489,9 @@
     "membasahi": {
       "word": "membasahi",
       "status": "active",
-      "updated_at": "2026-10-14T07:00:44.274Z",
+      "updated_at": "2026-12-08T02:02:49.877Z",
       "display": "membasahi",
+      "cn": "润湿",
       "reasons": [
         "memory_fuzzy"
       ],
@@ -18475,9 +18477,10 @@
     "keringat": {
       "word": "keringat",
       "status": "active",
-      "updated_at": "2026-12-07T13:49:27.304Z",
+      "updated_at": "2026-12-08T02:20:49.126Z",
       "display": "keringat",
       "cn": "汗",
+      "last_review": "2026-12-08T02:20:49.049Z",
       "source": "每日学习对话",
       "source_date": "2026-12-07",
       "session": "19:00",
@@ -18486,7 +18489,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 0
+      "right_streak": 1
     },
     "cemas": {
       "word": "cemas",
@@ -33468,9 +33471,12 @@
     "sesak": {
       "word": "sesak",
       "status": "active",
-      "updated_at": "2026-12-07T02:32:42.204Z",
+      "updated_at": "2026-12-08T02:20:46.885Z",
       "display": "sesak",
-      "cn": "拥挤的",
+      "cn": "喘不过气；胸闷；拥挤",
+      "root": "sesak",
+      "root_cn": "挤；憋闷",
+      "last_review": "2026-12-08T02:20:46.806Z",
       "source": "每日学习高频句子",
       "source_date": "2026-12-07",
       "session": "08:00",
@@ -33478,7 +33484,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 0
+      "right_streak": 1
     },
     "patokan": {
       "word": "patokan",
