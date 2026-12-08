@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-08T02:20:59.619Z",
+  "updated_at": "2026-12-08T08:44:09.094Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -2972,8 +2972,11 @@
     "berbicara": {
       "word": "berbicara",
       "status": "active",
-      "updated_at": "2026-11-15T03:36:55.570Z",
+      "updated_at": "2026-12-08T05:52:04.767Z",
       "display": "berbicara",
+      "cn": "说话",
+      "root": "bicara",
+      "root_cn": "说话；谈话",
       "last_review": "2026-11-15T03:36:55.501Z",
       "reasons": [
         "memory_fuzzy"
@@ -3654,8 +3657,11 @@
     "berpartisipasi": {
       "word": "berpartisipasi",
       "status": "active",
-      "updated_at": "2026-11-18T14:20:41.019Z",
+      "updated_at": "2026-12-08T06:07:26.811Z",
       "display": "berpartisipasi",
+      "cn": "参与；参加（活动、讨论）",
+      "root": "partisipasi",
+      "root_cn": "参与",
       "last_review": "2026-11-18T14:20:40.965Z",
       "reasons": [
         "memory_dont"
@@ -4550,8 +4556,11 @@
     "memeluk": {
       "word": "memeluk",
       "status": "active",
-      "updated_at": "2026-11-22T01:48:59.411Z",
+      "updated_at": "2026-12-08T05:49:18.204Z",
       "display": "memeluk",
+      "cn": "拥抱",
+      "root": "peluk",
+      "root_cn": "抱；拥抱",
       "last_review": "2026-11-22T01:48:59.342Z",
       "reasons": [
         "memory_dont"
@@ -6220,8 +6229,11 @@
     "menutupi": {
       "word": "menutupi",
       "status": "active",
-      "updated_at": "2026-12-02T08:53:56.589Z",
+      "updated_at": "2026-12-08T06:09:58.513Z",
       "display": "menutupi",
+      "cn": "盖住；遮住；掩盖",
+      "root": "tutup",
+      "root_cn": "关；盖",
       "last_review": "2026-12-02T08:53:56.521Z",
       "reasons": [
         "memory_fuzzy"
@@ -6411,18 +6423,22 @@
     "berjanji": {
       "word": "berjanji",
       "status": "active",
-      "updated_at": "2026-11-29T03:42:15.905Z",
+      "updated_at": "2026-12-08T05:59:16.506Z",
       "display": "berjanji",
       "cn": "答应；承诺",
       "root": "janji",
       "root_cn": "约定；承诺",
-      "last_wrong": "2026-10-15T08:24:27.694Z",
-      "last_review": "2026-11-29T03:42:15.836Z",
+      "last_wrong": "2026-12-08T05:59:16.409Z",
+      "last_review": "2026-12-08T05:59:16.409Z",
+      "source": "课程小测",
+      "source_date": "2026-11-26",
+      "session": "18:00",
       "reasons": [
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "lesson_wrong"
       ],
-      "wrong_count": 1,
-      "right_streak": 4
+      "wrong_count": 2,
+      "right_streak": 0
     },
     "menderita": {
       "word": "menderita",
@@ -6883,8 +6899,11 @@
     "pasangan": {
       "word": "pasangan",
       "status": "active",
-      "updated_at": "2026-12-07T15:30:19.436Z",
+      "updated_at": "2026-12-08T05:49:07.070Z",
       "display": "pasangan",
+      "cn": "伴侣；另一半；（一）对",
+      "root": "pasang",
+      "root_cn": "一对；安装",
       "last_review": "2026-12-07T15:30:19.368Z",
       "reasons": [
         "memory_fuzzy"
@@ -8516,14 +8535,22 @@
     "cenderung": {
       "word": "cenderung",
       "status": "active",
-      "updated_at": "2026-11-18T14:21:30.950Z",
+      "updated_at": "2026-12-08T06:18:00.234Z",
       "display": "cenderung",
-      "last_review": "2026-11-18T14:21:30.897Z",
+      "cn": "倾向于；往往（容易这样做、容易这样）",
+      "root": "cenderung",
+      "root_cn": "倾向；偏向",
+      "last_wrong": "2026-12-08T06:18:00.132Z",
+      "last_review": "2026-12-08T06:18:00.132Z",
+      "source": "课程小测",
+      "source_date": "2026-11-27",
+      "session": "18:00",
       "reasons": [
-        "memory_dont"
+        "memory_dont",
+        "lesson_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 4
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "suhu": {
       "word": "suhu",
@@ -8771,17 +8798,17 @@
     "batas": {
       "word": "batas",
       "status": "active",
-      "updated_at": "2026-12-06T12:15:51.447Z",
+      "updated_at": "2026-12-08T08:29:52.849Z",
       "display": "batas",
       "cn": "界限；限度；期限",
       "root": "batas",
       "root_cn": "边界；界限",
-      "last_review": "2026-11-08T07:33:43.503Z",
+      "last_review": "2026-12-08T08:29:52.739Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "rahasia": {
       "word": "rahasia",
@@ -10827,8 +10854,9 @@
     "jalur": {
       "word": "jalur",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:00:51.311Z",
+      "updated_at": "2026-12-08T05:50:21.954Z",
       "display": "jalur",
+      "cn": "路线",
       "last_review": "2026-09-12T14:13:51.884Z",
       "last_mastered": "2026-09-12T14:13:51.884Z",
       "reasons": [],
@@ -11436,8 +11464,11 @@
     "bukti": {
       "word": "bukti",
       "status": "mastered",
-      "updated_at": "2026-10-19T06:06:44.868Z",
+      "updated_at": "2026-12-08T06:08:25.541Z",
       "display": "bukti",
+      "cn": "证据；证明",
+      "root": "bukti",
+      "root_cn": "证据；证明",
       "last_review": "2026-10-19T06:06:44.805Z",
       "last_mastered": "2026-09-12T14:13:52.701Z",
       "reasons": [],
@@ -21013,16 +21044,22 @@
     "kata sandi": {
       "word": "kata sandi",
       "status": "active",
-      "updated_at": "2026-11-20T05:15:28.972Z",
+      "updated_at": "2026-12-08T08:43:58.541Z",
       "display": "kata sandi",
-      "cn": "密码",
-      "root": "kata sandi",
-      "last_review": "2026-11-20T05:15:28.907Z",
+      "cn": "密码（账号、网银、电脑的登录密码）",
+      "root": "sandi",
+      "root_cn": "暗号；密码",
+      "last_wrong": "2026-12-08T08:43:58.415Z",
+      "last_review": "2026-12-08T08:43:58.415Z",
+      "source": "课程小测",
+      "source_date": "2026-11-28",
+      "session": "18:00",
       "reasons": [
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "lesson_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 4
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "masuk": {
       "word": "masuk",
@@ -21085,16 +21122,16 @@
     "hapus": {
       "word": "hapus",
       "status": "active",
-      "updated_at": "2026-11-08T07:33:45.770Z",
+      "updated_at": "2026-12-08T08:29:55.556Z",
       "display": "hapus",
       "cn": "删除",
       "root": "hapus",
-      "last_review": "2026-11-08T07:33:45.707Z",
+      "last_review": "2026-12-08T08:29:55.477Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "bagikan": {
       "word": "bagikan",
@@ -21139,16 +21176,16 @@
     "angkat": {
       "word": "angkat",
       "status": "active",
-      "updated_at": "2026-11-08T07:33:42.042Z",
+      "updated_at": "2026-12-08T08:29:38.367Z",
       "display": "angkat",
       "cn": "接（电话）；抬起",
       "root": "angkat",
-      "last_review": "2026-11-08T07:33:41.961Z",
+      "last_review": "2026-12-08T08:29:38.224Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "matikan telepon": {
       "word": "matikan telepon",
@@ -21784,8 +21821,10 @@
     "belum": {
       "word": "belum",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:01:09.906Z",
+      "updated_at": "2026-12-08T06:09:09.386Z",
       "display": "belum",
+      "cn": "还没",
+      "root": "belum",
       "last_review": "2026-09-12T16:58:30.036Z",
       "last_mastered": "2026-09-12T16:58:30.036Z",
       "reasons": [],
@@ -24388,8 +24427,10 @@
     "dalam": {
       "word": "dalam",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:01:16.395Z",
+      "updated_at": "2026-12-08T06:07:35.313Z",
       "display": "dalam",
+      "cn": "里面；深",
+      "root": "dalam",
       "last_review": "2026-09-12T17:09:04.045Z",
       "last_mastered": "2026-09-12T17:09:04.045Z",
       "reasons": [],
@@ -28633,24 +28674,24 @@
     "mengharukan": {
       "word": "mengharukan",
       "status": "active",
-      "updated_at": "2026-11-19T05:08:12.775Z",
+      "updated_at": "2026-12-08T06:19:25.468Z",
       "display": "mengharukan",
-      "cn": "令人感动的；让人动容的",
+      "cn": "感人的；令人动容的",
       "root": "haru",
       "root_cn": "感动；动容",
-      "last_wrong": "2026-11-10T02:27:07.945Z",
-      "last_review": "2026-11-19T05:08:12.705Z",
+      "last_wrong": "2026-12-08T06:19:25.367Z",
+      "last_review": "2026-12-08T06:19:25.367Z",
       "source": "课程小测",
-      "source_date": "2026-11-10",
-      "session": "08:00",
+      "source_date": "2026-11-27",
+      "session": "18:00",
       "reasons": [
         "bipa_secondary_fuzzy",
         "lesson_wrong",
         "memory_fuzzy",
         "automation_fail"
       ],
-      "wrong_count": 1,
-      "right_streak": 3
+      "wrong_count": 2,
+      "right_streak": 0
     },
     "menakjubkan": {
       "word": "menakjubkan",
@@ -33010,22 +33051,23 @@
     "hiburan": {
       "word": "hiburan",
       "status": "active",
-      "updated_at": "2026-11-16T03:02:00.331Z",
+      "updated_at": "2026-12-08T06:03:38.402Z",
       "display": "hiburan",
-      "cn": "娱乐；消遣；带来愉悦的活动",
+      "cn": "娱乐；消遣（让人放松、开心的事）",
       "root": "hibur",
       "root_cn": "使开心；安慰",
-      "last_wrong": "2026-11-06T13:21:02.697Z",
-      "last_review": "2026-11-16T03:02:00.274Z",
-      "source": "泛读",
-      "source_date": "2026-11-05",
+      "last_wrong": "2026-12-08T06:03:38.302Z",
+      "last_review": "2026-12-08T06:03:38.302Z",
+      "source": "课程回想",
+      "source_date": "2026-11-27",
+      "session": "18:00",
       "reasons": [
         "manual_unknown",
         "lesson_wrong",
         "memory_fuzzy"
       ],
-      "wrong_count": 1,
-      "right_streak": 3
+      "wrong_count": 2,
+      "right_streak": 0
     },
     "minat": {
       "word": "minat",
@@ -33414,13 +33456,13 @@
     "kode pos": {
       "word": "kode pos",
       "status": "active",
-      "updated_at": "2026-12-03T08:14:16.165Z",
+      "updated_at": "2026-12-08T05:43:10.432Z",
       "display": "kode pos",
       "cn": "邮政编码；邮编",
       "root": "kode + pos",
       "root_cn": "kode：代码；pos：邮政",
       "last_wrong": "2026-12-03T08:14:16.067Z",
-      "last_review": "2026-12-03T08:14:16.067Z",
+      "last_review": "2026-12-08T05:43:10.371Z",
       "source": "课程小测",
       "source_date": "2026-11-25",
       "session": "18:00",
@@ -33428,7 +33470,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "singkat": {
       "word": "singkat",
@@ -33500,6 +33542,21 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
+      "right_streak": 0
+    },
+    "asuransi": {
+      "word": "asuransi",
+      "status": "active",
+      "updated_at": "2026-12-08T05:57:06.340Z",
+      "display": "asuransi",
+      "cn": "保险",
+      "source": "每日学习对话",
+      "source_date": "2026-11-26",
+      "session": "19:00",
+      "reasons": [
+        "manual_unknown"
+      ],
+      "wrong_count": 0,
       "right_streak": 0
     }
   }
