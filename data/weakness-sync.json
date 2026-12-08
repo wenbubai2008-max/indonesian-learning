@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-08T08:44:09.094Z",
+  "updated_at": "2026-12-08T13:53:29.003Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -7425,18 +7425,22 @@
     "kebutuhan": {
       "word": "kebutuhan",
       "status": "active",
-      "updated_at": "2026-12-01T04:23:29.533Z",
+      "updated_at": "2026-12-08T13:53:18.260Z",
       "display": "kebutuhan",
-      "cn": "需求；需要的东西",
+      "cn": "需要；需求；所需的东西",
       "root": "butuh",
       "root_cn": "需要",
-      "last_wrong": "2026-10-21T01:42:06.583Z",
-      "last_review": "2026-12-01T04:23:29.461Z",
+      "last_wrong": "2026-12-08T13:53:18.134Z",
+      "last_review": "2026-12-08T13:53:18.134Z",
+      "source": "课程小测",
+      "source_date": "2026-12-08",
+      "session": "18:00",
       "reasons": [
-        "memory_dont"
+        "memory_dont",
+        "lesson_wrong"
       ],
-      "wrong_count": 1,
-      "right_streak": 4
+      "wrong_count": 2,
+      "right_streak": 0
     },
     "penduduk": {
       "word": "penduduk",
@@ -33053,13 +33057,13 @@
       "status": "active",
       "updated_at": "2026-12-08T06:03:38.402Z",
       "display": "hiburan",
-      "cn": "娱乐；消遣（让人放松、开心的事）",
+      "cn": "娱乐；消遣；带来愉悦的活动",
       "root": "hibur",
       "root_cn": "使开心；安慰",
       "last_wrong": "2026-12-08T06:03:38.302Z",
       "last_review": "2026-12-08T06:03:38.302Z",
-      "source": "课程回想",
-      "source_date": "2026-11-27",
+      "source": "泛读",
+      "source_date": "2026-11-05",
       "session": "18:00",
       "reasons": [
         "manual_unknown",
