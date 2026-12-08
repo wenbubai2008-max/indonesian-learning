@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-08T14:00:50.245Z",
+    "runtime_generated_at": "2026-12-08T23:41:13.098Z",
     "lesson_watermark": "2026-12-08 18:00",
     "index_updated": "2026-12-08",
-    "runtime_hash": "f1b51d4a49bd527e239e15877182ff6dd045b5bb6194b352e3b6d6a8a548afc6",
+    "runtime_hash": "f05f46e1d6887a9db7dc719846337cef65e9073f33e13ae499bc8f2c2266b47e",
     "index_hash": "d361eb7c8e6e22e20b296d29eaa61344c84124f3c72d7cbecd2dc7c98ccb58f9",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
@@ -375,6 +375,16 @@
         "喊叫"
       ],
       [
+        "keberadaan",
+        1,
+        3,
+        "2026-12-08T15:26:49.718Z",
+        "2026-12-08T15:26:49.718Z",
+        "存在；所在（的状态）",
+        "ada",
+        "有；在"
+      ],
+      [
         "kekerasan",
         1,
         3,
@@ -473,16 +483,6 @@
         "答应；承诺",
         "janji",
         "约定；承诺"
-      ],
-      [
-        "keberadaan",
-        1,
-        2,
-        "2026-12-07T15:26:38.924Z",
-        "2026-12-07T15:26:38.924Z",
-        "存在；所在（的状态）",
-        "ada",
-        "有；在"
       ],
       [
         "mengetahui",
