@@ -2366,22 +2366,24 @@ window.DAILY_VOCAB_DB = [
       "原始课程",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-08-30 08:00",
-    "last_seen": "2026-10-14 18:00",
+    "last_seen": "2026-12-08 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-08-30",
-      "2026-10-14"
+      "2026-10-14",
+      "2026-12-08"
     ],
-    "example": "Aku penasaran kenapa toko itu selalu ramai.",
-    "example_cn": "我很好奇为什么那家店总是人很多。",
+    "example": "Aku penasaran gimana lukisan sekecil itu bisa dijual semahal itu.",
+    "example_cn": "我很好奇那么小的一幅画怎么能卖那么贵。（gimana = bagaimana）",
     "lesson_occurrences": [
       "2026-08-30 08:00",
-      "2026-10-14 18:00"
+      "2026-10-14 18:00",
+      "2026-12-08 08:00"
     ],
     "root_cn": "好奇（本身当作词根）"
   },
@@ -9314,9 +9316,9 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 4,
+    "times_seen": 5,
     "first_seen": "2026-09-11 08:00",
-    "last_seen": "2026-10-21 08:00",
+    "last_seen": "2026-12-08 08:00",
     "sessions": [
       "08:00"
     ],
@@ -9324,13 +9326,15 @@ window.DAILY_VOCAB_DB = [
       "2026-09-11",
       "2026-10-04",
       "2026-10-13",
-      "2026-10-21"
+      "2026-10-21",
+      "2026-12-08"
     ],
     "lesson_occurrences": [
       "2026-09-11 08:00",
       "2026-10-04 08:00",
       "2026-10-13 08:00",
-      "2026-10-21 08:00"
+      "2026-10-21 08:00",
+      "2026-12-08 08:00"
     ]
   },
   {
@@ -11574,9 +11578,9 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-17 08:00",
-    "last_seen": "2026-10-21 18:00",
+    "last_seen": "2026-12-08 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -11584,12 +11588,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-09-17",
       "2026-10-15",
-      "2026-10-21"
+      "2026-10-21",
+      "2026-12-08"
     ],
     "lesson_occurrences": [
       "2026-09-17 08:00",
       "2026-10-15 18:00",
-      "2026-10-21 18:00"
+      "2026-10-21 18:00",
+      "2026-12-08 08:00"
     ]
   },
   {
@@ -17914,17 +17920,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-02 08:00",
-    "last_seen": "2026-10-02 08:00",
+    "last_seen": "2026-12-08 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-02"
+      "2026-10-02",
+      "2026-12-08"
     ],
     "lesson_occurrences": [
-      "2026-10-02 08:00"
+      "2026-10-02 08:00",
+      "2026-12-08 08:00"
     ]
   },
   {
@@ -19271,23 +19279,25 @@ window.DAILY_VOCAB_DB = [
     "en": "nosy; curious about other people's business",
     "root": "kepo",
     "root_cn": "爱打听（口语）",
-    "example": "Maaf ya kalau aku kepo, tapi kamu sama dia ada hubungan apa?",
-    "example_cn": "不好意思我有点爱打听，不过你和她是什么关系？",
+    "example": "Jangan kepo sama nilai rapor anak tetangga, urus anak sendiri aja.",
+    "example_cn": "别老打听邻居家孩子成绩单上的分数，管好自己的孩子就行。（aja = saja）",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-06 08:00",
-    "last_seen": "2026-10-06 08:00",
+    "last_seen": "2026-12-08 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-06"
+      "2026-10-06",
+      "2026-12-08"
     ],
     "lesson_occurrences": [
-      "2026-10-06 08:00"
+      "2026-10-06 08:00",
+      "2026-12-08 08:00"
     ]
   },
   {
@@ -20845,27 +20855,29 @@ window.DAILY_VOCAB_DB = [
     "en": "stubborn",
     "root": "keras",
     "root_cn": "硬的；强烈的",
-    "example": "Kakek keras kepala, padahal sudah dilarang makan terlalu manis.",
-    "example_cn": "爷爷很固执，明明已经被禁止吃太甜的东西。",
+    "example": "Kakek memang keras kepala, tetap tidak mau mengubah gaya hidupnya.",
+    "example_cn": "爷爷确实很固执，就是不肯改变自己的生活方式。",
     "categories": [
       "每日学习",
       "08:00",
       "口语",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-10 08:00",
-    "last_seen": "2026-10-10 18:00",
+    "last_seen": "2026-12-08 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-10"
+      "2026-10-10",
+      "2026-12-08"
     ],
     "lesson_occurrences": [
       "2026-10-10 08:00",
-      "2026-10-10 18:00"
+      "2026-10-10 18:00",
+      "2026-12-08 08:00"
     ]
   },
   {
@@ -23147,9 +23159,9 @@ window.DAILY_VOCAB_DB = [
       "18:00",
       "08:00"
     ],
-    "times_seen": 4,
+    "times_seen": 5,
     "first_seen": "2026-10-16 18:00",
-    "last_seen": "2026-11-27 08:00",
+    "last_seen": "2026-12-08 08:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -23158,13 +23170,15 @@ window.DAILY_VOCAB_DB = [
       "2026-10-16",
       "2026-10-21",
       "2026-10-27",
-      "2026-11-27"
+      "2026-11-27",
+      "2026-12-08"
     ],
     "lesson_occurrences": [
       "2026-10-16 18:00",
       "2026-10-21 08:00",
       "2026-10-27 18:00",
-      "2026-11-27 08:00"
+      "2026-11-27 08:00",
+      "2026-12-08 08:00"
     ]
   },
   {
@@ -27636,19 +27650,21 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-29 08:00",
-    "last_seen": "2026-10-29 18:00",
+    "last_seen": "2026-12-08 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-29"
+      "2026-10-29",
+      "2026-12-08"
     ],
     "lesson_occurrences": [
       "2026-10-29 08:00",
-      "2026-10-29 18:00"
+      "2026-10-29 18:00",
+      "2026-12-08 08:00"
     ]
   },
   {
@@ -35544,6 +35560,81 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-07 18:00"
+    ]
+  },
+  {
+    "word": "masuk angin",
+    "cn": "着凉；受了风（浑身不适）",
+    "en": "to catch a chill; to feel unwell (lit. wind gets in)",
+    "root": "angin",
+    "root_cn": "风",
+    "example": "Habis berkendara malam-malam tanpa jaket, Raka langsung masuk angin.",
+    "example_cn": "大晚上没穿外套骑车出去一趟，拉卡马上就着凉了。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-08 08:00",
+    "last_seen": "2026-12-08 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-08"
+    ],
+    "lesson_occurrences": [
+      "2026-12-08 08:00"
+    ]
+  },
+  {
+    "word": "lemas",
+    "cn": "浑身无力；没劲",
+    "en": "weak; limp; drained of energy",
+    "root": "lemas",
+    "root_cn": "无力",
+    "example": "Seharian belum makan, badanku lemas, jadi mager banget.",
+    "example_cn": "一整天没吃饭，我浑身没劲，特别懒得动。（mager = malas gerak）",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-08 08:00",
+    "last_seen": "2026-12-08 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-08"
+    ],
+    "lesson_occurrences": [
+      "2026-12-08 08:00"
+    ]
+  },
+  {
+    "word": "keringat",
+    "cn": "汗",
+    "en": "sweat",
+    "root": "keringat",
+    "root_cn": "汗",
+    "example": "Sehabis acara wisuda di bawah matahari, kemejanya basah karena keringat.",
+    "example_cn": "在太阳底下参加完毕业典礼，他的衬衫都被汗湿透了。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-08 08:00",
+    "last_seen": "2026-12-08 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-08"
+    ],
+    "lesson_occurrences": [
+      "2026-12-08 08:00"
     ]
   }
 ];

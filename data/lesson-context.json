@@ -3,19 +3,19 @@
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
     "date": "2026-12-08",
-    "session": "am",
-    "time": "08:00",
+    "session": "pm",
+    "time": "18:00",
     "day": 109
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-07T23:40:33.362Z",
-    "lesson_watermark": "2026-12-07 18:00",
-    "index_updated": "2026-12-07",
-    "runtime_hash": "3cede427596c763aa124da499ab4626a58462216b560dae1e2a232a298342bfc",
-    "index_hash": "a059cec6970c2c3b7bae63fa6a3e8a2dce02633fe45c3256a5e366957574ced5",
+    "runtime_generated_at": "2026-12-08T00:29:31.399Z",
+    "lesson_watermark": "2026-12-08 08:00",
+    "index_updated": "2026-12-08",
+    "runtime_hash": "0852d916f7a6daad91a02b5e4843160d345f8278b3dddd244621d010b4dbb3cb",
+    "index_hash": "deae793e9126b25767c7b136d02883f48ff1df36f32ddab86b8c872fc7ab9eb4",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
   "schema": {
@@ -50,16 +50,12 @@
   "candidates": {
     "new_dont": [
       [
-        "masuk angin",
-        "着凉；受了风（浑身不适）"
+        "pegal",
+        "（肌肉）酸痛"
       ],
       [
-        "lemas",
-        "浑身无力；没劲"
-      ],
-      [
-        "keringat",
-        "汗"
+        "kambuh",
+        "（老毛病）又犯了；复发"
       ]
     ],
     "new_fuzzy": [],
@@ -1055,16 +1051,6 @@
         "故事"
       ],
       [
-        "lepas",
-        2,
-        0,
-        "",
-        "2026-11-22T01:48:03.698Z",
-        "取下；脱下；松开；释放",
-        "lepas",
-        "松开；脱离"
-      ],
-      [
         "pasang",
         2,
         0,
@@ -1253,16 +1239,6 @@
         "确保；弄清楚",
         "pasti",
         "确定；一定"
-      ],
-      [
-        "kepo",
-        2,
-        0,
-        "",
-        "2026-11-20T05:16:15.602Z",
-        "爱打听；好奇想探究别人的事（口语）",
-        "kepo",
-        "爱打听（口语）"
       ],
       [
         "selamanya",
@@ -1505,16 +1481,6 @@
         "仔细的；严谨的"
       ],
       [
-        "keras kepala",
-        2,
-        0,
-        "",
-        "2026-11-23T04:52:35.506Z",
-        "固执；倔",
-        "keras",
-        "硬的；强烈的"
-      ],
-      [
         "tubuh",
         3,
         0,
@@ -1733,16 +1699,6 @@
         "特有的；有特色的",
         "khas",
         "特有的；特色的"
-      ],
-      [
-        "penasaran",
-        2,
-        0,
-        "",
-        "2026-11-15T03:35:14.370Z",
-        "好奇、很想知道",
-        "penasaran",
-        "好奇（本身当作词根）"
       ],
       [
         "rusa",
@@ -2205,16 +2161,6 @@
         "明确；坚定"
       ],
       [
-        "kelepasan",
-        3,
-        2,
-        "2026-10-12T12:44:01.575Z",
-        "2026-11-23T04:22:40.771Z",
-        "一不小心说出/做出；没控制住（口语）",
-        "lepas",
-        "松开；脱离"
-      ],
-      [
         "memaksa",
         2,
         0,
@@ -2245,16 +2191,6 @@
         ""
       ],
       [
-        "sedangkan",
-        2,
-        3,
-        "2026-10-20T05:11:29.697Z",
-        "2026-11-30T03:49:02.649Z",
-        "然而（对比）",
-        "sedang",
-        "正在；中等"
-      ],
-      [
         "jerapah",
         2,
         0,
@@ -2263,6 +2199,66 @@
         "长颈鹿",
         "",
         ""
+      ],
+      [
+        "kangguru",
+        2,
+        0,
+        "",
+        "2026-12-02T08:52:59.988Z",
+        "袋鼠",
+        "",
+        ""
+      ],
+      [
+        "kebutuhan",
+        2,
+        1,
+        "2026-10-21T01:42:06.583Z",
+        "2026-12-01T04:23:29.461Z",
+        "需求；需要的东西",
+        "butuh",
+        "需要"
+      ],
+      [
+        "mengincar",
+        2,
+        0,
+        "",
+        "2026-12-02T08:52:33.480Z",
+        "盯上；瞄准；一心想得到",
+        "incar",
+        "瞄准；盯着"
+      ],
+      [
+        "perbaiki",
+        2,
+        0,
+        "",
+        "2026-11-23T04:42:20.115Z",
+        "修理；改进",
+        "baik",
+        "好"
+      ],
+      [
+        "sebaiknya",
+        2,
+        0,
+        "",
+        "2026-11-15T03:34:26.884Z",
+        "最好；应该（委婉建议）",
+        "baik",
+        "好；良好"
+      ],
+      [
+        "silsilah keluarga",
+        2,
+        0,
+        "",
+        "2026-12-02T08:53:09.001Z",
+        "家谱；家族关系图",
+        "silsilah",
+        "家谱；世系"
       ],
       [
         "resi",
@@ -2543,6 +2539,66 @@
         "量血压；血压（口语）",
         "tensi",
         "血压（来自荷兰语）"
+      ],
+      [
+        "lemas",
+        2,
+        0,
+        "",
+        "",
+        "浑身无力；没劲",
+        "lemas",
+        "无力"
+      ],
+      [
+        "masuk angin",
+        2,
+        0,
+        "",
+        "",
+        "着凉；受了风（浑身不适）",
+        "angin",
+        "风"
+      ],
+      [
+        "keringat",
+        1,
+        0,
+        "",
+        "",
+        "汗",
+        "keringat",
+        "汗"
+      ],
+      [
+        "kepo",
+        2,
+        0,
+        "",
+        "2026-11-20T05:16:15.602Z",
+        "爱打听；好奇想探究别人的事（口语）",
+        "kepo",
+        "爱打听（口语）"
+      ],
+      [
+        "penasaran",
+        2,
+        0,
+        "",
+        "2026-11-15T03:35:14.370Z",
+        "好奇、很想知道",
+        "penasaran",
+        "好奇（本身当作词根）"
+      ],
+      [
+        "keras kepala",
+        2,
+        0,
+        "",
+        "2026-11-23T04:52:35.506Z",
+        "固执；倔",
+        "keras",
+        "硬的；强烈的"
       ]
     ],
     "focus": [
@@ -3011,6 +3067,22 @@
         "meriang",
         "sesak"
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "session": "am",
+      "review_core": [
+        "kelepasan",
+        "lepas",
+        "menjelang",
+        "mengenali",
+        "sedangkan"
+      ],
+      "new_words": [
+        "masuk angin",
+        "lemas",
+        "keringat"
+      ]
     }
   ],
   "previous_pm": {
@@ -3025,7 +3097,60 @@
       "mengetahui"
     ]
   },
-  "same_day_am": null,
+  "same_day_am": {
+    "date": "2026-12-08",
+    "vocab": [
+      [
+        "masuk angin",
+        "着凉；受了风（浑身不适）",
+        "to catch a chill; to feel unwell (lit. wind gets in)",
+        "angin",
+        "风"
+      ],
+      [
+        "lemas",
+        "浑身无力；没劲",
+        "weak; limp; drained of energy",
+        "lemas",
+        "无力"
+      ],
+      [
+        "keringat",
+        "汗",
+        "sweat",
+        "keringat",
+        "汗"
+      ],
+      [
+        "kepo",
+        "爱打听；好奇想探究别人的事（口语）",
+        "nosy (colloquial)",
+        "kepo",
+        "爱打听（口语）"
+      ],
+      [
+        "penasaran",
+        "好奇；很想知道",
+        "curious; eager to know",
+        "penasaran",
+        "好奇（本身当作词根）"
+      ],
+      [
+        "keras kepala",
+        "固执；倔",
+        "stubborn",
+        "keras",
+        "硬的；强烈的"
+      ]
+    ],
+    "review_vocab": [
+      "kelepasan",
+      "lepas",
+      "menjelang",
+      "mengenali",
+      "sedangkan"
+    ]
+  },
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
