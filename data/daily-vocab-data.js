@@ -10979,28 +10979,32 @@ window.DAILY_VOCAB_DB = [
     "en": "should; had better",
     "root": "baik",
     "root_cn": "好；良好",
-    "example": "Kalau arahnya belum jelas, sebaiknya cek lagi sebelum berangkat.",
-    "example_cn": "如果方向还不清楚，最好出发前再确认一下。",
+    "example": "Sebaiknya kita ubah jadwalnya supaya tidak terburu-buru.",
+    "example_cn": "我们最好调整一下时间安排，免得太匆忙。",
     "categories": [
       "每日学习",
       "08:00",
-      "19:00"
+      "19:00",
+      "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-15 08:00",
-    "last_seen": "2026-10-22 08:00",
+    "last_seen": "2026-12-08 18:00",
     "sessions": [
       "08:00",
-      "19:00"
+      "19:00",
+      "18:00"
     ],
     "dates": [
       "2026-09-15",
-      "2026-10-22"
+      "2026-10-22",
+      "2026-12-08"
     ],
     "lesson_occurrences": [
       "2026-09-15 08:00",
       "2026-09-15 19:00",
-      "2026-10-22 08:00"
+      "2026-10-22 08:00",
+      "2026-12-08 18:00"
     ]
   },
   {
@@ -15500,26 +15504,30 @@ window.DAILY_VOCAB_DB = [
     "en": "repair; improve",
     "root": "baik",
     "root_cn": "好",
-    "example": "Saya mau perbaiki cara kerja ini supaya lebih sederhana.",
-    "example_cn": "我想改进这个工作方式，让它更简单。",
+    "example": "Tolong perbaiki kursi di ruang penyimpanan sebelum dipakai lagi.",
+    "example_cn": "请把储物间的椅子修好后再使用。",
     "categories": [
       "每日学习",
       "08:00",
-      "口语"
+      "口语",
+      "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-27 08:00",
-    "last_seen": "2026-10-22 08:00",
+    "last_seen": "2026-12-08 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
       "2026-09-27",
-      "2026-10-22"
+      "2026-10-22",
+      "2026-12-08"
     ],
     "lesson_occurrences": [
       "2026-09-27 08:00",
-      "2026-10-22 08:00"
+      "2026-10-22 08:00",
+      "2026-12-08 18:00"
     ]
   },
   {
@@ -20471,28 +20479,30 @@ window.DAILY_VOCAB_DB = [
     "en": "need; necessity",
     "root": "butuh",
     "root_cn": "需要",
-    "example": "Toko Kakek menjual kebutuhan sehari-hari untuk warga sekitar.",
-    "example_cn": "爷爷的店为附近居民出售日常必需品。",
+    "example": "Saya catat kebutuhan pelanggan supaya pesanannya tidak tercampur.",
+    "example_cn": "我把客户需求记下来，免得订单混在一起。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-10-09 08:00",
-    "last_seen": "2026-10-22 08:00",
+    "last_seen": "2026-12-08 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-10-09",
-      "2026-10-22"
+      "2026-10-22",
+      "2026-12-08"
     ],
     "lesson_occurrences": [
       "2026-10-09 08:00",
       "2026-10-09 18:00",
-      "2026-10-22 08:00"
+      "2026-10-22 08:00",
+      "2026-12-08 18:00"
     ]
   },
   {
@@ -35635,6 +35645,56 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-08 08:00"
+    ]
+  },
+  {
+    "word": "pegal",
+    "cn": "（肌肉）酸痛；酸胀",
+    "en": "aching; sore, especially muscles",
+    "root": "pegal",
+    "root_cn": "酸痛；酸胀",
+    "example": "Punggung saya pegal setelah membantu memilah barang di ruang penyimpanan.",
+    "example_cn": "帮忙在储物间分拣东西后，我背部酸痛。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-08 18:00",
+    "last_seen": "2026-12-08 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-08"
+    ],
+    "lesson_occurrences": [
+      "2026-12-08 18:00"
+    ]
+  },
+  {
+    "word": "kambuh",
+    "cn": "（老毛病）又犯了；复发",
+    "en": "to recur; to flare up again",
+    "root": "kambuh",
+    "root_cn": "复发；又犯了",
+    "example": "Sakit punggung saya kambuh lagi, jadi saya minta izin pulang.",
+    "example_cn": "我的背痛又犯了，所以我申请回家。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-08 18:00",
+    "last_seen": "2026-12-08 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-08"
+    ],
+    "lesson_occurrences": [
+      "2026-12-08 18:00"
     ]
   }
 ];

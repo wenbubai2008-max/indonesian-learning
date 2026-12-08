@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-08",
-    "session": "pm",
-    "time": "18:00",
-    "day": 109
+    "date": "2026-12-09",
+    "session": "am",
+    "time": "08:00",
+    "day": 110
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-08T00:29:31.399Z",
-    "lesson_watermark": "2026-12-08 08:00",
+    "runtime_generated_at": "2026-12-08T10:39:19.994Z",
+    "lesson_watermark": "2026-12-08 18:00",
     "index_updated": "2026-12-08",
-    "runtime_hash": "0852d916f7a6daad91a02b5e4843160d345f8278b3dddd244621d010b4dbb3cb",
-    "index_hash": "deae793e9126b25767c7b136d02883f48ff1df36f32ddab86b8c872fc7ab9eb4",
+    "runtime_hash": "a4c5108cf84ee0b8941ed3fed95d125c2f23fd23185827b2216b9e69edd20113",
+    "index_hash": "d361eb7c8e6e22e20b296d29eaa61344c84124f3c72d7cbecd2dc7c98ccb58f9",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
   "schema": {
@@ -50,12 +50,16 @@
   "candidates": {
     "new_dont": [
       [
-        "pegal",
-        "（肌肉）酸痛"
+        "apotek",
+        "药店"
       ],
       [
-        "kambuh",
-        "（老毛病）又犯了；复发"
+        "aturan pakai",
+        "用法用量（药盒上）"
+      ],
+      [
+        "asuransi",
+        "保险"
       ]
     ],
     "new_fuzzy": [],
@@ -151,6 +155,16 @@
         "惊叹"
       ],
       [
+        "mengharukan",
+        1,
+        2,
+        "2026-12-08T06:19:25.367Z",
+        "2026-12-08T06:19:25.367Z",
+        "令人感动的；让人动容的",
+        "haru",
+        "感动；动容"
+      ],
+      [
         "rupanya",
         1,
         4,
@@ -169,16 +183,6 @@
         "砸到；压到（掉下来落在……上）；（灾祸）降临到",
         "timpa",
         "压下；砸落"
-      ],
-      [
-        "mengharukan",
-        1,
-        1,
-        "2026-11-10T02:27:07.945Z",
-        "2026-11-19T05:08:12.705Z",
-        "令人感动的；让人动容的",
-        "haru",
-        "感动；动容"
       ],
       [
         "tuntas",
@@ -341,6 +345,16 @@
         "意思；目的"
       ],
       [
+        "hiburan",
+        1,
+        2,
+        "2026-12-08T06:03:38.302Z",
+        "2026-12-08T06:03:38.302Z",
+        "娱乐；消遣；带来愉悦的活动",
+        "hibur",
+        "使开心；安慰"
+      ],
+      [
         "peserta",
         1,
         2,
@@ -349,16 +363,6 @@
         "参与者；参加活动的人",
         "serta",
         "共同；参与"
-      ],
-      [
-        "mengabaikan",
-        1,
-        2,
-        "2026-10-15T03:20:48.795Z",
-        "2026-11-29T03:40:47.905Z",
-        "忽视；不理会",
-        "abai",
-        "疏忽；不在意"
       ],
       [
         "berteriak",
@@ -449,6 +453,16 @@
         "心里有点卡；觉得哪里不对劲；有件事没说开（口语）",
         "ganjal",
         "垫住；卡住；妨碍"
+      ],
+      [
+        "berjanji",
+        1,
+        2,
+        "2026-12-08T05:59:16.409Z",
+        "2026-12-08T05:59:16.409Z",
+        "答应；承诺",
+        "janji",
+        "约定；承诺"
       ],
       [
         "keberadaan",
@@ -649,16 +663,6 @@
         "结束；终止（让某事停下来）",
         "akhir",
         "最后；末尾"
-      ],
-      [
-        "komentar",
-        1,
-        2,
-        "2026-10-15T03:20:46.471Z",
-        "2026-11-29T03:40:42.585Z",
-        "评论；留言；意见",
-        "komentar",
-        "评论（外来词）"
       ],
       [
         "nyangka",
@@ -2211,16 +2215,6 @@
         ""
       ],
       [
-        "kebutuhan",
-        2,
-        1,
-        "2026-10-21T01:42:06.583Z",
-        "2026-12-01T04:23:29.461Z",
-        "需求；需要的东西",
-        "butuh",
-        "需要"
-      ],
-      [
         "mengincar",
         2,
         0,
@@ -2231,26 +2225,6 @@
         "瞄准；盯着"
       ],
       [
-        "perbaiki",
-        2,
-        0,
-        "",
-        "2026-11-23T04:42:20.115Z",
-        "修理；改进",
-        "baik",
-        "好"
-      ],
-      [
-        "sebaiknya",
-        2,
-        0,
-        "",
-        "2026-11-15T03:34:26.884Z",
-        "最好；应该（委婉建议）",
-        "baik",
-        "好；良好"
-      ],
-      [
         "silsilah keluarga",
         2,
         0,
@@ -2259,6 +2233,36 @@
         "家谱；家族关系图",
         "silsilah",
         "家谱；世系"
+      ],
+      [
+        "tepat",
+        2,
+        2,
+        "2026-10-21T01:41:38.712Z",
+        "2026-12-01T04:23:24.699Z",
+        "准确的；恰好；正好",
+        "tepat",
+        "准确；恰好"
+      ],
+      [
+        "tidak adil",
+        1,
+        1,
+        "2026-10-22T15:23:05.354Z",
+        "2026-12-02T08:53:18.839Z",
+        "不公平的",
+        "adil",
+        "公平；公正"
+      ],
+      [
+        "fiksi ilmiah",
+        2,
+        0,
+        "",
+        "2026-12-02T08:53:15.618Z",
+        "科幻（作品）",
+        "fiksi + ilmiah",
+        "虚构作品 + 科学的"
       ],
       [
         "resi",
@@ -2561,44 +2565,24 @@
         "风"
       ],
       [
-        "keringat",
-        1,
-        0,
-        "",
-        "",
-        "汗",
-        "keringat",
-        "汗"
-      ],
-      [
-        "kepo",
+        "kambuh",
         2,
         0,
         "",
-        "2026-11-20T05:16:15.602Z",
-        "爱打听；好奇想探究别人的事（口语）",
-        "kepo",
-        "爱打听（口语）"
+        "",
+        "（老毛病）又犯了；复发",
+        "kambuh",
+        "复发；又犯了"
       ],
       [
-        "penasaran",
+        "pegal",
         2,
         0,
         "",
-        "2026-11-15T03:35:14.370Z",
-        "好奇、很想知道",
-        "penasaran",
-        "好奇（本身当作词根）"
-      ],
-      [
-        "keras kepala",
-        2,
-        0,
         "",
-        "2026-11-23T04:52:35.506Z",
-        "固执；倔",
-        "keras",
-        "硬的；强烈的"
+        "（肌肉）酸痛；酸胀",
+        "pegal",
+        "酸痛；酸胀"
       ]
     ],
     "focus": [
@@ -2686,6 +2670,15 @@
         ]
       ],
       [
+        "mengharukan",
+        110,
+        [
+          "automation_fail",
+          "lesson_wrong",
+          "fuzzy"
+        ]
+      ],
+      [
         "rupanya",
         108,
         [
@@ -2696,15 +2689,6 @@
       ],
       [
         "menimpa",
-        108,
-        [
-          "automation_fail",
-          "lesson_wrong",
-          "fuzzy"
-        ]
-      ],
-      [
-        "mengharukan",
         108,
         [
           "automation_fail",
@@ -2856,7 +2840,7 @@
         ]
       ],
       [
-        "peserta",
+        "hiburan",
         90,
         [
           "lesson_wrong",
@@ -2865,11 +2849,11 @@
         ]
       ],
       [
-        "mengabaikan",
-        88,
+        "peserta",
+        90,
         [
           "lesson_wrong",
-          "dont",
+          "unknown",
           "fuzzy"
         ]
       ]
@@ -2877,40 +2861,6 @@
     "oral": []
   },
   "history_7d": [
-    {
-      "date": "2026-12-01",
-      "session": "am",
-      "review_core": [
-        "menyaksikan",
-        "ijazah",
-        "membingungkan",
-        "anggaran",
-        "aset"
-      ],
-      "new_words": [
-        "pas foto",
-        "kk",
-        "persis",
-        "pengantar",
-        "buram",
-        "dinas"
-      ]
-    },
-    {
-      "date": "2026-12-01",
-      "session": "pm",
-      "review_core": [
-        "meningkatkan",
-        "bergabung",
-        "berjuang",
-        "menunjukkan",
-        "dimaksudkan"
-      ],
-      "new_words": [
-        "surat pengantar",
-        "kelurahan"
-      ]
-    },
     {
       "date": "2026-12-02",
       "session": "am",
@@ -3083,74 +3033,34 @@
         "lemas",
         "keringat"
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "session": "pm",
+      "review_core": [
+        "sebaiknya",
+        "perbaiki",
+        "kebutuhan"
+      ],
+      "new_words": [
+        "pegal",
+        "kambuh"
+      ]
     }
   ],
   "previous_pm": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "new_words": [
-      "tensi",
-      "meriang",
-      "sesak"
+      "pegal",
+      "kambuh"
     ],
     "review_core": [
-      "menempel",
-      "mengetahui"
+      "sebaiknya",
+      "perbaiki",
+      "kebutuhan"
     ]
   },
-  "same_day_am": {
-    "date": "2026-12-08",
-    "vocab": [
-      [
-        "masuk angin",
-        "着凉；受了风（浑身不适）",
-        "to catch a chill; to feel unwell (lit. wind gets in)",
-        "angin",
-        "风"
-      ],
-      [
-        "lemas",
-        "浑身无力；没劲",
-        "weak; limp; drained of energy",
-        "lemas",
-        "无力"
-      ],
-      [
-        "keringat",
-        "汗",
-        "sweat",
-        "keringat",
-        "汗"
-      ],
-      [
-        "kepo",
-        "爱打听；好奇想探究别人的事（口语）",
-        "nosy (colloquial)",
-        "kepo",
-        "爱打听（口语）"
-      ],
-      [
-        "penasaran",
-        "好奇；很想知道",
-        "curious; eager to know",
-        "penasaran",
-        "好奇（本身当作词根）"
-      ],
-      [
-        "keras kepala",
-        "固执；倔",
-        "stubborn",
-        "keras",
-        "硬的；强烈的"
-      ]
-    ],
-    "review_vocab": [
-      "kelepasan",
-      "lepas",
-      "menjelang",
-      "mengenali",
-      "sedangkan"
-    ]
-  },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
