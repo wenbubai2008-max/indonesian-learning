@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-08T13:53:29.003Z",
+  "updated_at": "2026-12-08T15:27:00.055Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-08T01:57:25.524Z",
+      "updated_at": "2026-12-08T15:26:23.153Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -8742,18 +8742,18 @@
     "keberadaan": {
       "word": "keberadaan",
       "status": "active",
-      "updated_at": "2026-12-07T15:26:38.995Z",
+      "updated_at": "2026-12-08T15:26:49.789Z",
       "display": "keberadaan",
       "cn": "存在；所在（的状态）",
       "root": "ada",
       "root_cn": "有；在",
-      "last_wrong": "2026-12-07T15:26:38.924Z",
-      "last_review": "2026-12-07T15:26:38.924Z",
+      "last_wrong": "2026-12-08T15:26:49.718Z",
+      "last_review": "2026-12-08T15:26:49.718Z",
       "reasons": [
         "memory_dont",
         "quick_wrong"
       ],
-      "wrong_count": 2,
+      "wrong_count": 3,
       "right_streak": 0
     },
     "karakter": {
