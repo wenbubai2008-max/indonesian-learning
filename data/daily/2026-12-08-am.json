@@ -1,0 +1,287 @@
+{
+  "date": "2026-12-08",
+  "session": "am",
+  "time": "08:00",
+  "day": 109,
+  "title": "08:00 早课｜Takut Jarum · 怕针头",
+  "phase": {
+    "theme_id": "health",
+    "day_role": "core"
+  },
+  "story": {
+    "series": "Klinik Dekat Rumah · 家门口的诊所",
+    "episode": 2,
+    "previously_cn": "上集：固执的哈伦先生咳了一个星期，终于被女儿迪娜带到家门口的诊所。医生一听他还在抽烟，就明白咳嗽为什么一直好不了。",
+    "next_cn": "下集：化验结果出来了，有一项数字偏高，医生要爸爸改掉几个老习惯……"
+  },
+  "vocab": [
+    {
+      "word": "masuk angin",
+      "display": "masuk angin",
+      "audio_text": "masuk angin",
+      "cn": "着凉；受了风（浑身不适）",
+      "en": "to catch a chill; to feel unwell (lit. wind gets in)",
+      "root": "angin",
+      "root_cn": "风",
+      "formation": "masuk（进入）+ angin（风），字面是“风进了身体”。常见：cuma masuk angin、kayaknya masuk angin、obat masuk angin。",
+      "example": "Habis berkendara malam-malam tanpa jaket, Raka langsung masuk angin.",
+      "example_cn": "大晚上没穿外套骑车出去一趟，拉卡马上就着凉了。",
+      "synonym_note": "不是医学病名：印尼人常把头晕、肚子胀、浑身发冷发酸都叫 masuk angin；医生会说 demam（发烧）、flu 等具体的病。",
+      "is_oral_new": false
+    },
+    {
+      "word": "lemas",
+      "display": "lemas",
+      "audio_text": "lemas",
+      "cn": "浑身无力；没劲",
+      "en": "weak; limp; drained of energy",
+      "root": "lemas",
+      "root_cn": "无力",
+      "formation": "形容词，本身就是词根。常见：badan lemas（浑身没劲）、lemas karena belum makan、terasa lemas。",
+      "example": "Seharian belum makan, badanku lemas, jadi mager banget.",
+      "example_cn": "一整天没吃饭，我浑身没劲，特别懒得动。（mager = malas gerak）",
+      "synonym_note": "capek 是累了，歇一歇就好；lemas 是身体发软、使不上劲，常因为生病、饿肚子或抽完血。",
+      "everyday": "口语常说 lemes（Badanku lemes banget）",
+      "is_oral_new": false
+    },
+    {
+      "word": "keringat",
+      "display": "keringat",
+      "audio_text": "keringat",
+      "cn": "汗",
+      "en": "sweat",
+      "root": "keringat",
+      "root_cn": "汗",
+      "formation": "名词，本身就是词根；出汗是 berkeringat。常见：keringat dingin（冷汗）、keluar keringat、basah karena keringat。",
+      "example": "Sehabis acara wisuda di bawah matahari, kemejanya basah karena keringat.",
+      "example_cn": "在太阳底下参加完毕业典礼，他的衬衫都被汗湿透了。",
+      "synonym_note": "keringat 是汗本身；“出汗”说 berkeringat，口语常说 keringetan（出了一身汗）。",
+      "is_oral_new": false
+    },
+    {
+      "word": "kepo",
+      "display": "kepo",
+      "audio_text": "kepo",
+      "cn": "爱打听；好奇想探究别人的事（口语）",
+      "en": "nosy (colloquial)",
+      "root": "kepo",
+      "root_cn": "爱打听（口语）",
+      "formation": "口语形容词。常见：jangan kepo、kepo banget、kepo sama urusan orang（爱打听别人的事）。",
+      "example": "Jangan kepo sama nilai rapor anak tetangga, urus anak sendiri aja.",
+      "example_cn": "别老打听邻居家孩子成绩单上的分数，管好自己的孩子就行。（aja = saja）",
+      "synonym_note": "kepo 偏贬义，是爱打听别人的私事；penasaran 是自己好奇、想知道答案，不一定去打听别人。",
+      "is_oral_new": false
+    },
+    {
+      "word": "penasaran",
+      "display": "penasaran",
+      "audio_text": "penasaran",
+      "cn": "好奇；很想知道",
+      "en": "curious; eager to know",
+      "root": "penasaran",
+      "root_cn": "好奇（本身当作词根）",
+      "formation": "形容词，本身当作词根。常见：penasaran sama …（对……好奇）、bikin penasaran（让人好奇）、penasaran banget。",
+      "example": "Aku penasaran gimana lukisan sekecil itu bisa dijual semahal itu.",
+      "example_cn": "我很好奇那么小的一幅画怎么能卖那么贵。（gimana = bagaimana）",
+      "synonym_note": "penasaran 是自己想知道答案，可以是好事；kepo 是爱打听别人的事，带点嫌弃。书面也说 ingin tahu。",
+      "is_oral_new": false
+    },
+    {
+      "word": "keras kepala",
+      "display": "keras kepala",
+      "audio_text": "keras kepala",
+      "cn": "固执；倔",
+      "en": "stubborn",
+      "root": "keras",
+      "root_cn": "硬的；强烈的",
+      "formation": "keras（硬）+ kepala（头），“头硬”就是听不进劝。常见：memang keras kepala、dasar keras kepala、sifatnya keras kepala。",
+      "example": "Kakek memang keras kepala, tetap tidak mau mengubah gaya hidupnya.",
+      "example_cn": "爷爷确实很固执，就是不肯改变自己的生活方式。",
+      "synonym_note": "keras kepala 说一个人的性格；口语 ngeyel 多说当下被劝了还硬要做、顶嘴。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "kepo",
+    "penasaran",
+    "keras kepala"
+  ],
+  "review_vocab": [
+    "kelepasan",
+    "lepas",
+    "menjelang",
+    "mengenali",
+    "sedangkan"
+  ],
+  "sentences": [
+    {
+      "text": "Menjelang wisuda anaknya, Bu Ani malah masuk angin dan badannya lemas.",
+      "cn": "孩子的毕业典礼快到了，阿妮太太却着凉了，浑身没劲。"
+    },
+    {
+      "text": "Walaupun pakai masker, aku langsung mengenali Bu Tini dari suaranya.",
+      "cn": "虽然戴着口罩，我还是从声音一下就认出了蒂妮阿姨。"
+    },
+    {
+      "text": "Sori, aku kelepasan ngomong soal sakitnya Ayah ke tetangga, nggak sengaja.",
+      "cn": "对不起，我一不小心把爸爸生病的事说给邻居听了，不是故意的。（sori = maaf，ngomong = bicara，nggak = tidak）"
+    },
+    {
+      "text": "Sebelum ditimbang, lepas jaket dan ikat pinggangnya dulu, Pak.",
+      "cn": "称体重之前，先把外套和皮带解下来，先生。"
+    },
+    {
+      "text": "Dina ingin ayahnya berhenti merokok, sedangkan ayahnya hanya mau minum jamu.",
+      "cn": "迪娜想让爸爸戒烟，而爸爸只肯喝草药。"
+    }
+  ],
+  "reading": {
+    "title": "Takut Jarum · 怕针头",
+    "text": "Dokter ingin memeriksa darah Pak Harun. \"Kita cek darah dulu, ya, Pak, supaya jelas penyebab batuknya.\" Wajah Pak Harun langsung pucat. \"Tidak usah, Dok. Saya cuma masuk angin. Minum jamu juga sembuh.\" Dina tahu ayahnya keras kepala, tapi kali ini dokter tidak mau mengalah. Di depan laboratorium, seorang ibu melihat mereka dan langsung mengenali Pak Harun. Ternyata itu Bu Tini, tetangga satu gang. \"Lho, Pak Harun sakit apa? Kok sampai cek darah?\" Bu Tini memang terkenal kepo. Dina kelepasan bilang, \"Ayah takut jarum, Bu.\" Pak Harun pura-pura tidak mendengar. Di dalam, keringat dingin membasahi dahinya. \"Lepas jaketnya dulu, Pak. Tarik napas pelan-pelan,\" kata petugas. Selesai diambil darah, Pak Harun merasa lemas dan minta duduk sebentar. Menjelang siang, petugas bilang hasilnya baru bisa diambil besok pagi. Dina penasaran, sedangkan ayahnya malah terlihat lega.",
+    "cn": "医生想给哈伦先生验个血。“我们先验个血吧，先生，好弄清楚咳嗽的原因。”哈伦先生的脸一下子白了。“不用了，医生。我只是着凉了，喝点草药就好了。”迪娜知道爸爸很固执，可这次医生不肯让步。在化验室门口，一位阿姨看到他们，一眼就认出了哈伦先生。原来是同一条巷子的邻居蒂妮阿姨。“哎，哈伦先生生什么病了？怎么还要验血？”蒂妮阿姨是出了名的爱打听。迪娜一不小心说漏了嘴：“爸爸怕打针，阿姨。”哈伦先生假装没听见。进了化验室，冷汗湿透了他的额头。“先把外套脱了，先生。慢慢吸气。”工作人员说。抽完血，哈伦先生觉得浑身没劲，要求坐一会儿。快到中午时，工作人员说结果要明天早上才能拿。迪娜很想知道结果，而爸爸反倒一脸轻松。"
+  },
+  "quiz": [
+    {
+      "question": "Dalam cerita hari ini, kenapa Pak Harun minta duduk sebentar setelah darahnya diambil?",
+      "options": [
+        "Karena Bu Tini terus bertanya soal sakitnya.",
+        "Karena dia mau menunggu hasilnya di situ.",
+        "Karena dia merasa tidak punya tenaga.",
+        "Karena dia masih takut melihat jarumnya."
+      ],
+      "answer_index": 2,
+      "answer": "Karena dia merasa tidak punya tenaga.",
+      "explain": "文中说抽完血他 merasa lemas（浑身没劲），C 对。蒂妮阿姨的追问发生在抽血之前（A）；结果明天早上才能拿，不是坐着等（B）；怕针头是抽血前的事，抽完才要求坐下（D）。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "不好意思，我一不小心就把这事说出来了。",
+      "target": "kelepasan",
+      "target_cn": "一不小心说出；没忍住",
+      "options": [
+        "Maaf, aku sengaja ngomong soal itu.",
+        "Maaf, aku kelepasan ngomong soal itu.",
+        "Maaf, aku dilepas ngomong soal itu.",
+        "Maaf, aku melepaskan ngomong soal itu."
+      ],
+      "answer_index": 1,
+      "answer": "Maaf, aku kelepasan ngomong soal itu.",
+      "point": "kelepasan（没忍住说漏）/ sengaja（故意）；ke-an 和 di-、meN-kan 的区别",
+      "explain": "“一不小心说出来”= kelepasan ngomong，B 对。A 的 sengaja 是“故意”，意思正相反；C 的 dilepas 是“被放开”；D 的 melepaskan 是“松开、放走（某物）”，后面不能直接接 ngomong。正式说法 kelepasan bicara。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "她戴着口罩，可我一眼就认出她来了。",
+      "target": "mengenali",
+      "target_cn": "认出",
+      "options": [
+        "Dia pakai masker, tapi aku langsung mengetahui dia.",
+        "Dia pakai masker, tapi aku langsung dikenali dia.",
+        "Dia pakai masker, tapi aku langsung memperkenalkan dia.",
+        "Dia pakai masker, tapi aku langsung mengenali dia."
+      ],
+      "answer_index": 3,
+      "answer": "Dia pakai masker, tapi aku langsung mengenali dia.",
+      "point": "mengenali（凭特征认出）/ mengetahui（知道某事）/ dikenali（被认出）/ memperkenalkan（介绍）",
+      "explain": "“认出某人”= mengenali，D 对。A 的 mengetahui 用于知道一件事，不用于认人；B 的 dikenali 是被动，变成“我被她认出”；C 的 memperkenalkan 是“介绍”。口语里也常说 aku langsung kenal。"
+    }
+  ],
+  "output": {
+    "task": "接本集：你是迪娜，给主管发消息，请明天半天假陪爸爸拿化验结果，说说爸爸今天抽血后的情况，再交代工作。",
+    "frame": "Pak, saya izin setengah hari besok karena ……. Tadi ayah saya ……, jadi tidak bisa pergi sendiri. Laporan mingguan sudah saya kirim, sedangkan …… .",
+    "reference_answer": "Pak, saya izin setengah hari besok karena harus menemani ayah saya mengambil hasil cek darah. Tadi ayah saya keluar keringat dingin waktu diambil darah, lalu badannya lemas, jadi tidak bisa pergi sendiri. Laporan mingguan sudah saya kirim, sedangkan sisa pekerjaan akan saya selesaikan dari rumah malam ini.",
+    "reference_cn": "主管您好，我明天想请半天假，因为要陪我爸爸去拿验血结果。我爸爸今天抽血时出了一身冷汗，之后浑身没劲，所以没法自己去。周报我已经发了，剩下的工作我今晚在家做完。"
+  },
+  "review": [
+    "3秒主动提取：看中文说出 着凉、浑身没劲、汗（冷汗）、爱打听、好奇、固执；再说出复习词：一不小心说漏、脱下/松开、临近、认出、而（对比）。卡住的词回看词卡再说一遍。",
+    "易混词：kepo 是爱打听别人的事，带点嫌弃（Bu Tini memang kepo）；penasaran 是自己想知道答案（Dina penasaran sama hasilnya）。lepas 是脱下、松开（Lepas jaketnya dulu）；kelepasan 是没忍住、一不小心说出来（Aku kelepasan ngomong）。各说一句。",
+    "重点复习词：mengenali 常错——凭特征认出某人某物（langsung mengenali Pak Harun）；认识一个人说 kenal / mengenal，知道一件事说 tahu / mengetahui。sedangkan 连接两个对比的情况（Laporan sudah saya kirim, sedangkan sisanya malam ini），一般放在两个分句中间。再用 menjelang 说一句，例如 Menjelang siang, hasilnya belum keluar。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "cn": "一不小心说出/做出；没忍住（口语）",
+        "id": "kelepasan"
+      },
+      {
+        "cn": "脱下；取下；松开",
+        "id": "lepas"
+      },
+      {
+        "cn": "临近；快到……的时候",
+        "id": "menjelang"
+      },
+      {
+        "cn": "认出；辨认出",
+        "id": "mengenali"
+      },
+      {
+        "cn": "而；然而（对比）",
+        "id": "sedangkan"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "kepo",
+            "cn": "爱打听别人的事（口语，带点嫌弃）"
+          },
+          {
+            "id": "penasaran",
+            "cn": "自己好奇、想知道答案"
+          }
+        ],
+        "note": "Bu Tini kepo：追着问别人的私事；Dina penasaran：自己想知道化验结果。说自己好奇用 penasaran，说别人多管闲事用 kepo。"
+      },
+      {
+        "items": [
+          {
+            "id": "lepas",
+            "cn": "脱下、松开"
+          },
+          {
+            "id": "kelepasan",
+            "cn": "没忍住、一不小心说出"
+          }
+        ],
+        "note": "同一个词根 lepas：Lepas jaketnya dulu 是动作“脱下”；kelepasan ngomong 是话没管住、一不小心说出来。"
+      },
+      {
+        "items": [
+          {
+            "id": "mengenali",
+            "cn": "凭特征认出"
+          },
+          {
+            "id": "mengetahui",
+            "cn": "知道（某件事）"
+          }
+        ],
+        "note": "认出人、声音、笔迹用 mengenali；知道一件事用 mengetahui / tahu。口语里“一眼认出”也常说 langsung kenal。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "masuk angin",
+      "lemas",
+      "keringat"
+    ],
+    "patterns": [
+      {
+        "pattern": "Saya izin … karena …",
+        "cn": "我请假……，因为……",
+        "function": "ask-leave",
+        "example": "Pak, saya izin setengah hari besok karena harus menemani ayah saya mengambil hasil cek darah.",
+        "example_cn": "主管您好，我明天想请半天假，因为要陪我爸爸去拿验血结果。"
+      },
+      {
+        "pattern": "Sebelum …, … dulu",
+        "cn": "……之前，先……",
+        "example": "Sebelum ditimbang, lepas jaket dan ikat pinggangnya dulu, Pak.",
+        "example_cn": "称体重之前，先把外套和皮带解下来，先生。"
+      }
+    ]
+  }
+}
