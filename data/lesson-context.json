@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-09T10:41:00.623Z",
+    "runtime_generated_at": "2026-12-09T14:01:08.874Z",
     "lesson_watermark": "2026-12-09 18:00",
     "index_updated": "2026-12-09",
-    "runtime_hash": "26913c6fcec2aff1365e8e682361b7d82023667c3e8327de863bb95d66148f27",
+    "runtime_hash": "ea076524c6d7b7827ac15ea533c876e968bba2d8d8e067456444f63ff52bda3a",
     "index_hash": "1f12f2f5609604268c521bf9999c732382fbcd55567bdb646fc81f2786bcf9cb",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
@@ -56,6 +56,10 @@
       [
         "rujukan",
         "转诊单；转诊"
+      ],
+      [
+        "petunjuk",
+        "指引"
       ],
       [
         "menebak",
