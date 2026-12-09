@@ -264,22 +264,25 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "原始课程"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-08-22 08:00",
-    "last_seen": "2026-10-09 08:00",
+    "last_seen": "2026-12-09 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-08-22",
-      "2026-10-09"
+      "2026-10-09",
+      "2026-12-09"
     ],
-    "example": "Bisnis ini punya keuntungan yang cukup bagus.",
-    "example_cn": "这个生意有不错的利润。",
+    "example": "Salah satu keuntungan tinggal dekat klinik adalah perjalanan yang tidak jauh.",
+    "example_cn": "住在诊所附近的一个好处，是路程不远。",
     "lesson_occurrences": [
       "2026-08-22 08:00",
-      "2026-10-09 08:00"
-    ]
+      "2026-10-09 08:00",
+      "2026-12-09 08:00"
+    ],
+    "root_cn": "有利；利润；幸运"
   },
   {
     "word": "menghadapi",
@@ -14887,23 +14890,25 @@ window.DAILY_VOCAB_DB = [
     "en": "method",
     "root": "metode",
     "root_cn": "方法",
-    "example": "Saya sedang mencari metode belajar yang lebih efektif.",
-    "example_cn": "我正在寻找更有效的学习方法。",
+    "example": "Dina mengembangkan metode sederhana untuk mengingat tugas: satu catatan untuk satu hari.",
+    "example_cn": "迪娜想出了一种简单的记事方法：一天用一张记录。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-25 08:00",
-    "last_seen": "2026-09-25 08:00",
+    "last_seen": "2026-12-09 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-25"
+      "2026-09-25",
+      "2026-12-09"
     ],
     "lesson_occurrences": [
-      "2026-09-25 08:00"
+      "2026-09-25 08:00",
+      "2026-12-09 08:00"
     ]
   },
   {
@@ -20161,19 +20166,21 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-08 08:00",
-    "last_seen": "2026-10-22 08:00",
+    "last_seen": "2026-12-09 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-10-08",
-      "2026-10-22"
+      "2026-10-22",
+      "2026-12-09"
     ],
     "lesson_occurrences": [
       "2026-10-08 08:00",
-      "2026-10-22 08:00"
+      "2026-10-22 08:00",
+      "2026-12-09 08:00"
     ]
   },
   {
@@ -21327,21 +21334,25 @@ window.DAILY_VOCAB_DB = [
     "categories": [
       "每日学习",
       "18:00",
-      "口语"
+      "口语",
+      "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-11 18:00",
-    "last_seen": "2026-11-26 18:00",
+    "last_seen": "2026-12-09 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
       "2026-10-11",
-      "2026-11-26"
+      "2026-11-26",
+      "2026-12-09"
     ],
     "lesson_occurrences": [
       "2026-10-11 18:00",
-      "2026-11-26 18:00"
+      "2026-11-26 18:00",
+      "2026-12-09 08:00"
     ]
   },
   {
@@ -24572,19 +24583,23 @@ window.DAILY_VOCAB_DB = [
     "categories": [
       "每日学习",
       "18:00",
-      "口语"
+      "口语",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-20 18:00",
-    "last_seen": "2026-10-20 18:00",
+    "last_seen": "2026-12-09 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-20"
+      "2026-10-20",
+      "2026-12-09"
     ],
     "lesson_occurrences": [
-      "2026-10-20 18:00"
+      "2026-10-20 18:00",
+      "2026-12-09 08:00"
     ]
   },
   {
@@ -25357,19 +25372,23 @@ window.DAILY_VOCAB_DB = [
     "categories": [
       "每日学习",
       "18:00",
-      "口语"
+      "口语",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-22 18:00",
-    "last_seen": "2026-10-22 18:00",
+    "last_seen": "2026-12-09 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-22"
+      "2026-10-22",
+      "2026-12-09"
     ],
     "lesson_occurrences": [
-      "2026-10-22 18:00"
+      "2026-10-22 18:00",
+      "2026-12-09 08:00"
     ]
   },
   {
@@ -30533,9 +30552,9 @@ window.DAILY_VOCAB_DB = [
       "18:00",
       "08:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-11-06 18:00",
-    "last_seen": "2026-11-27 18:00",
+    "last_seen": "2026-12-09 08:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -30543,12 +30562,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-11-06",
       "2026-11-07",
-      "2026-11-27"
+      "2026-11-27",
+      "2026-12-09"
     ],
     "lesson_occurrences": [
       "2026-11-06 18:00",
       "2026-11-07 08:00",
-      "2026-11-27 18:00"
+      "2026-11-27 18:00",
+      "2026-12-09 08:00"
     ]
   },
   {
@@ -31968,28 +31989,30 @@ window.DAILY_VOCAB_DB = [
     "en": "touching; moving",
     "root": "haru",
     "root_cn": "感动；动容",
-    "example": "Pesan kakek di pernikahan cucunya mengharukan banget: \"Jaga satu sama lain selamanya, ya.\"",
-    "example_cn": "爷爷在孙子婚礼上说的话太感人了：“你们要一辈子互相照顾。”",
+    "example": "Pesan dukungan itu mengharukan, apalagi setelah Dina sempat curhat tentang ayahnya.",
+    "example_cn": "那条支持的消息很让人感动，尤其是迪娜之前刚倾诉过爸爸的事。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-11-10 08:00",
-    "last_seen": "2026-11-27 18:00",
+    "last_seen": "2026-12-09 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-11-10",
-      "2026-11-27"
+      "2026-11-27",
+      "2026-12-09"
     ],
     "lesson_occurrences": [
       "2026-11-10 08:00",
       "2026-11-10 18:00",
-      "2026-11-27 18:00"
+      "2026-11-27 18:00",
+      "2026-12-09 08:00"
     ]
   },
   {
@@ -35695,6 +35718,81 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-08 18:00"
+    ]
+  },
+  {
+    "word": "apotek",
+    "cn": "药店",
+    "en": "pharmacy; drugstore",
+    "root": "apotek",
+    "root_cn": "药店",
+    "example": "Cari apotek dengan papan berbentuk lingkaran di samping klinik.",
+    "example_cn": "找诊所旁边那家招牌呈圆形的药店。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-09 08:00",
+    "last_seen": "2026-12-09 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-09"
+    ],
+    "lesson_occurrences": [
+      "2026-12-09 08:00"
+    ]
+  },
+  {
+    "word": "aturan pakai",
+    "cn": "用法用量；使用说明",
+    "en": "directions for use",
+    "root": "atur; pakai",
+    "root_cn": "安排；使用",
+    "example": "Kalau aturan pakainya belum jelas, saya tanya petugas dulu.",
+    "example_cn": "如果用法用量还不清楚，我会先问工作人员。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-09 08:00",
+    "last_seen": "2026-12-09 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-09"
+    ],
+    "lesson_occurrences": [
+      "2026-12-09 08:00"
+    ]
+  },
+  {
+    "word": "asuransi",
+    "cn": "保险",
+    "en": "insurance",
+    "root": "asuransi",
+    "root_cn": "保险",
+    "example": "Saya membandingkan biaya dan manfaat sebelum memilih asuransi.",
+    "example_cn": "选择保险之前，我会比较费用和保障利益。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-09 08:00",
+    "last_seen": "2026-12-09 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-09"
+    ],
+    "lesson_occurrences": [
+      "2026-12-09 08:00"
     ]
   }
 ];

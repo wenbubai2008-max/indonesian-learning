@@ -634,11 +634,11 @@
     },
     {
       "date": "2026-12-09",
-      "generated_at": "2026-12-08T22:18:38.767Z",
-      "taught_total": 1290,
+      "generated_at": "2026-12-09T00:35:37.761Z",
+      "taught_total": 1293,
       "confirmed_mastered": 313,
-      "needs_reinforcement": 843,
-      "unverified": 32,
+      "needs_reinforcement": 844,
+      "unverified": 34,
       "excluded_from_training": 102
     }
   ]

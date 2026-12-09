@@ -3,19 +3,19 @@
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
     "date": "2026-12-09",
-    "session": "am",
-    "time": "08:00",
+    "session": "pm",
+    "time": "18:00",
     "day": 110
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-08T23:41:13.098Z",
-    "lesson_watermark": "2026-12-08 18:00",
-    "index_updated": "2026-12-08",
-    "runtime_hash": "f05f46e1d6887a9db7dc719846337cef65e9073f33e13ae499bc8f2c2266b47e",
-    "index_hash": "d361eb7c8e6e22e20b296d29eaa61344c84124f3c72d7cbecd2dc7c98ccb58f9",
+    "runtime_generated_at": "2026-12-09T00:35:33.372Z",
+    "lesson_watermark": "2026-12-09 08:00",
+    "index_updated": "2026-12-09",
+    "runtime_hash": "249ac06d2bf7763fdb2db39c39bdc18fcc715c25b525708524957d64407257ef",
+    "index_hash": "4e4c1f4c86de9b7c7b5940fa2ece5bc85df82b89ea84a18dba71a6f9b39c6510",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
   "schema": {
@@ -50,16 +50,12 @@
   "candidates": {
     "new_dont": [
       [
-        "apotek",
-        "药店"
+        "antibiotik",
+        "抗生素"
       ],
       [
-        "aturan pakai",
-        "用法用量（药盒上）"
-      ],
-      [
-        "asuransi",
-        "保险"
+        "salep",
+        "药膏"
       ]
     ],
     "new_fuzzy": [],
@@ -693,16 +689,6 @@
         "若干；一定数量的",
         "jumlah",
         "数量；总数"
-      ],
-      [
-        "metode",
-        2,
-        0,
-        "",
-        "2026-11-15T03:34:04.200Z",
-        "方法",
-        "metode",
-        "方法"
       ],
       [
         "wilayah",
@@ -1363,16 +1349,6 @@
         "合同；租约（有期限的约定）",
         "kontrak",
         "合同"
-      ],
-      [
-        "keuntungan",
-        2,
-        0,
-        "",
-        "2026-11-15T03:35:18.292Z",
-        "利润、好处",
-        "untung",
-        ""
       ],
       [
         "kuno",
@@ -2105,16 +2081,6 @@
         ""
       ],
       [
-        "diam-diam",
-        3,
-        0,
-        "",
-        "2026-11-30T03:49:54.249Z",
-        "偷偷地；暗中；不声不响地",
-        "diam",
-        "安静；不说话"
-      ],
-      [
         "keadaan",
         3,
         0,
@@ -2235,26 +2201,6 @@
         "家谱；世系"
       ],
       [
-        "tepat",
-        2,
-        2,
-        "2026-10-21T01:41:38.712Z",
-        "2026-12-01T04:23:24.699Z",
-        "准确的；恰好；正好",
-        "tepat",
-        "准确；恰好"
-      ],
-      [
-        "tidak adil",
-        1,
-        1,
-        "2026-10-22T15:23:05.354Z",
-        "2026-12-02T08:53:18.839Z",
-        "不公平的",
-        "adil",
-        "公平；公正"
-      ],
-      [
         "fiksi ilmiah",
         2,
         0,
@@ -2263,6 +2209,56 @@
         "科幻（作品）",
         "fiksi + ilmiah",
         "虚构作品 + 科学的"
+      ],
+      [
+        "trailer",
+        2,
+        0,
+        "",
+        "2026-12-02T08:53:21.953Z",
+        "预告片",
+        "trailer",
+        "预告片（英语借词）"
+      ],
+      [
+        "usaha",
+        2,
+        0,
+        "",
+        "2026-11-15T03:36:33.723Z",
+        "努力；生意；企业",
+        "usaha",
+        "努力；事业"
+      ],
+      [
+        "usah",
+        3,
+        0,
+        "",
+        "2026-11-14T08:26:31.832Z",
+        "努力；费心；尝试",
+        "usaha",
+        "努力；事业；尝试"
+      ],
+      [
+        "judul",
+        1,
+        1,
+        "2026-10-22T15:22:58.553Z",
+        "2026-12-02T08:53:25.728Z",
+        "标题；片名；书名",
+        "judul",
+        "标题（本身即词根）"
+      ],
+      [
+        "melindungi",
+        1,
+        1,
+        "2026-10-17T14:21:04.323Z",
+        "2026-11-29T03:46:35.902Z",
+        "保护；使免受（危险、伤害）",
+        "lindung",
+        "庇护；遮蔽"
       ],
       [
         "resi",
@@ -2583,6 +2579,56 @@
         "（肌肉）酸痛；酸胀",
         "pegal",
         "酸痛；酸胀"
+      ],
+      [
+        "apotek",
+        2,
+        0,
+        "",
+        "",
+        "药店",
+        "apotek",
+        "药店"
+      ],
+      [
+        "aturan pakai",
+        2,
+        0,
+        "",
+        "",
+        "用法用量；使用说明",
+        "atur; pakai",
+        "安排；使用"
+      ],
+      [
+        "asuransi",
+        1,
+        0,
+        "",
+        "",
+        "保险",
+        "asuransi",
+        "保险"
+      ],
+      [
+        "keuntungan",
+        2,
+        0,
+        "",
+        "2026-11-15T03:35:18.292Z",
+        "利润、好处",
+        "untung",
+        "有利；利润；幸运"
+      ],
+      [
+        "metode",
+        2,
+        0,
+        "",
+        "2026-11-15T03:34:04.200Z",
+        "方法",
+        "metode",
+        "方法"
       ]
     ],
     "focus": [
@@ -3046,6 +3092,22 @@
         "pegal",
         "kambuh"
       ]
+    },
+    {
+      "date": "2026-12-09",
+      "session": "am",
+      "review_core": [
+        "berjanji",
+        "hiburan",
+        "tidak adil",
+        "tepat",
+        "diam-diam"
+      ],
+      "new_words": [
+        "apotek",
+        "aturan pakai",
+        "asuransi"
+      ]
     }
   ],
   "previous_pm": {
@@ -3060,7 +3122,60 @@
       "kebutuhan"
     ]
   },
-  "same_day_am": null,
+  "same_day_am": {
+    "date": "2026-12-09",
+    "vocab": [
+      [
+        "apotek",
+        "药店",
+        "pharmacy; drugstore",
+        "apotek",
+        "药店"
+      ],
+      [
+        "aturan pakai",
+        "用法用量；使用说明",
+        "directions for use",
+        "atur; pakai",
+        "安排；使用"
+      ],
+      [
+        "asuransi",
+        "保险",
+        "insurance",
+        "asuransi",
+        "保险"
+      ],
+      [
+        "mengharukan",
+        "令人感动的；让人动容的",
+        "touching; moving",
+        "haru",
+        "感动；动容"
+      ],
+      [
+        "keuntungan",
+        "好处；利益；利润",
+        "benefit; advantage; profit",
+        "untung",
+        "有利；利润；幸运"
+      ],
+      [
+        "metode",
+        "方法；有步骤的做法",
+        "method; systematic approach",
+        "metode",
+        "方法"
+      ]
+    ],
+    "review_vocab": [
+      "berjanji",
+      "hiburan",
+      "tidak adil",
+      "tepat",
+      "diam-diam"
+    ]
+  },
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
