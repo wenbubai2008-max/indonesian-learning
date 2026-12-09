@@ -1,4 +1,5 @@
 window.EXTENSIVE_READING_HISTORY_INDEX=[
+{"id":"er-20261207-dmasiv-dari-gang-ke-panggung","date":"2026-12-07","title":"D'MASIV: Dari Gang Kecil ke Panggung Besar","title_cn":"D’MASIV：从小巷走到演唱会舞台","path":"data/extensive-reading-history/2026-12-07.js"},
 {"id":"er-20261205-rekening-diblokir-uang-kembali","date":"2026-12-05","title":"Rekening Diblokir, Uang Korban Sudah Kembali?","title_cn":"账户冻结了，受害者的钱就追回来了吗？","path":"data/extensive-reading-history/2026-12-05.js"},
 {"id":"er-20261203-budaya-tempe-yang-hidup","date":"2026-12-03","title":"Tempe Masuk Daftar UNESCO, Siapa yang Menjaga Budayanya?","title_cn":"天贝文化列入UNESCO名录，谁在让它继续传承？","path":"data/extensive-reading-history/2026-12-03.js"},
 {"id":"er-20261201-catur-dan-ketenangan","date":"2026-12-01","title":"502 Pelajar Belajar Tenang di Papan Catur","title_cn":"502名学生：在棋盘上学习沉着","path":"data/extensive-reading-history/2026-12-01.js"},
