@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T08:24:27.341Z",
+  "updated_at": "2026-12-09T13:46:46.141Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -18230,11 +18230,15 @@
     "petunjuk": {
       "word": "petunjuk",
       "status": "active",
-      "updated_at": "2026-10-14T07:01:02.687Z",
-      "display": "petunjuk",
+      "updated_at": "2026-12-09T13:46:34.903Z",
+      "display": "Petunjuk",
       "cn": "指引",
+      "source": "每日学习对话",
+      "source_date": "2026-12-09",
+      "session": "19:00",
       "reasons": [
-        "memory_dont"
+        "memory_dont",
+        "manual_unknown"
       ],
       "wrong_count": 0,
       "right_streak": 0
