@@ -23497,28 +23497,30 @@ window.DAILY_VOCAB_DB = [
     "en": "to protect; to shelter",
     "root": "lindung",
     "root_cn": "庇护；遮蔽",
-    "example": "Aturan ini dibuat bukan untuk menyusahkan tamu, melainkan untuk melindungi mereka.",
-    "example_cn": "这条规定不是为了给客人添麻烦，而是为了保护他们。",
+    "example": "Untuk melindungi pasien, petugas tidak membagikan informasi tentang keberadaan mereka kepada orang lain.",
+    "example_cn": "为了保护患者，工作人员不向其他人透露患者所在位置的信息。",
     "categories": [
       "每日学习",
       "18:00",
       "口语",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-17 18:00",
-    "last_seen": "2026-10-23 08:00",
+    "last_seen": "2026-12-09 18:00",
     "sessions": [
       "18:00",
       "08:00"
     ],
     "dates": [
       "2026-10-17",
-      "2026-10-23"
+      "2026-10-23",
+      "2026-12-09"
     ],
     "lesson_occurrences": [
       "2026-10-17 18:00",
-      "2026-10-23 08:00"
+      "2026-10-23 08:00",
+      "2026-12-09 18:00"
     ]
   },
   {
@@ -24608,23 +24610,25 @@ window.DAILY_VOCAB_DB = [
     "en": "condition; situation; state",
     "root": "ada",
     "root_cn": "有；在",
-    "example": "Biarpun dalam keadaan sakit, Pak RT tetap datang ke rapat warga.",
-    "example_cn": "尽管身体不舒服，居委会主任还是来参加了居民会议。",
+    "example": "Saya menelepon keluarga untuk menanyakan keadaan Ayah setelah mobilnya menabrak pagar.",
+    "example_cn": "爸爸的车撞到围栏后，我给家里打电话，询问爸爸的情况。",
     "categories": [
       "每日学习",
       "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-20 18:00",
-    "last_seen": "2026-10-20 18:00",
+    "last_seen": "2026-12-09 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
-      "2026-10-20"
+      "2026-10-20",
+      "2026-12-09"
     ],
     "lesson_occurrences": [
-      "2026-10-20 18:00"
+      "2026-10-20 18:00",
+      "2026-12-09 18:00"
     ]
   },
   {
@@ -25338,27 +25342,29 @@ window.DAILY_VOCAB_DB = [
     "en": "title",
     "root": "judul",
     "root_cn": "标题（本身即词根）",
-    "example": "Film berjudul Langit Merah itu bercerita tentang sebuah bangsa yang harus meninggalkan planetnya.",
-    "example_cn": "那部名叫《红色天空》的电影，讲的是一个民族不得不离开自己的星球。",
+    "example": "Judul pesannya terdengar resmi, tetapi saya tetap perlu memeriksa pengirimnya.",
+    "example_cn": "消息标题听起来很正式，但我仍需要核实发送者。",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-22 18:00",
-    "last_seen": "2026-10-23 08:00",
+    "last_seen": "2026-12-09 18:00",
     "sessions": [
       "18:00",
       "08:00"
     ],
     "dates": [
       "2026-10-22",
-      "2026-10-23"
+      "2026-10-23",
+      "2026-12-09"
     ],
     "lesson_occurrences": [
       "2026-10-22 18:00",
-      "2026-10-23 08:00"
+      "2026-10-23 08:00",
+      "2026-12-09 18:00"
     ]
   },
   {
@@ -35793,6 +35799,56 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-09 08:00"
+    ]
+  },
+  {
+    "word": "antibiotik",
+    "cn": "抗生素",
+    "en": "antibiotic",
+    "root": "antibiotik",
+    "root_cn": "抗生素",
+    "example": "Dokter memberi saya resep antibiotik, tetapi tulisan pada catatannya belum jelas.",
+    "example_cn": "医生给我开了抗生素处方，但记录上的字还不清楚。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-09 18:00",
+    "last_seen": "2026-12-09 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-09"
+    ],
+    "lesson_occurrences": [
+      "2026-12-09 18:00"
+    ]
+  },
+  {
+    "word": "salep",
+    "cn": "药膏",
+    "en": "ointment",
+    "root": "salep",
+    "root_cn": "药膏",
+    "example": "Saya ingin memastikan cara memakai salep ini sebelum membuka kemasannya.",
+    "example_cn": "打开包装前，我想确认这支药膏怎么用。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-09 18:00",
+    "last_seen": "2026-12-09 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-09"
+    ],
+    "lesson_occurrences": [
+      "2026-12-09 18:00"
     ]
   }
 ];
