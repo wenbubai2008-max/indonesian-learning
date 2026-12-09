@@ -1192,11 +1192,13 @@
     {
       "date": "2026-12-09",
       "am": true,
-      "pm": false,
+      "pm": true,
       "verified": "generated_daily_lesson",
       "day": 110,
       "am_day": 110,
-      "am_status": "generated"
+      "am_status": "generated",
+      "pm_day": 110,
+      "pm_status": "lesson_complete"
     }
   ],
   "updated": "2026-12-09",
