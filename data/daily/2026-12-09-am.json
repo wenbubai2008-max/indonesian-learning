@@ -1,0 +1,275 @@
+{
+  "date": "2026-12-09",
+  "session": "am",
+  "time": "08:00",
+  "day": 110,
+  "title": "08:00 早课｜Janji di Depan Apotek · 药店门口的承诺",
+  "phase": {
+    "theme_id": "health",
+    "day_role": "core"
+  },
+  "story": {
+    "series": "Klinik Dekat Rumah · 家门口的诊所",
+    "episode": 3,
+    "previously_cn": "上集：哈伦先生终于完成了害怕的抽血检查，迪娜一不小心向邻居说出了爸爸怕针头的事。化验结果要第二天早上才能拿。",
+    "next_cn": "下集：回家后，邻居推荐一种“特别管用”的药，爸爸会不会又自己做主？"
+  },
+  "vocab": [
+    {
+      "word": "apotek",
+      "display": "apotek",
+      "audio_text": "apotek",
+      "cn": "药店",
+      "en": "pharmacy; drugstore",
+      "root": "apotek",
+      "root_cn": "药店",
+      "formation": "名词，本身作词根。常用：beli obat di apotek、apotek dekat rumah。规范拼写是 apotek。",
+      "example": "Cari apotek dengan papan berbentuk lingkaran di samping klinik.",
+      "example_cn": "找诊所旁边那家招牌呈圆形的药店。",
+      "synonym_note": "apotek 是药店；klinik 是诊所。可以去 apotek 取药，不等于去那里看诊。",
+      "is_oral_new": false
+    },
+    {
+      "word": "aturan pakai",
+      "display": "aturan pakai",
+      "audio_text": "aturan pakai",
+      "cn": "用法用量；使用说明",
+      "en": "directions for use",
+      "root": "atur; pakai",
+      "root_cn": "安排；使用",
+      "formation": "aturan（atur + -an，规定）+ pakai（使用）。常用：baca aturan pakai、ikuti aturan pakai。",
+      "example": "Kalau aturan pakainya belum jelas, saya tanya petugas dulu.",
+      "example_cn": "如果用法用量还不清楚，我会先问工作人员。",
+      "synonym_note": "aturan pakai 讲如何使用；jadwal 主要讲时间安排。药品的 aturan pakai 不只是几点吃。",
+      "usage_note": "可用于药品或其他产品；此处指药品标签上的用法用量，不自行编写剂量。",
+      "is_oral_new": false
+    },
+    {
+      "word": "asuransi",
+      "display": "asuransi",
+      "audio_text": "asuransi",
+      "cn": "保险",
+      "en": "insurance",
+      "root": "asuransi",
+      "root_cn": "保险",
+      "formation": "外来名词，本身作词根。常用：asuransi kesehatan（健康保险）、ditanggung asuransi（由保险承担）。",
+      "example": "Saya membandingkan biaya dan manfaat sebelum memilih asuransi.",
+      "example_cn": "选择保险之前，我会比较费用和保障利益。",
+      "synonym_note": "asuransi 是保险的泛称，不专指私人医保，也不等于所有费用都能报销。是否承担某项费用，要具体询问。",
+      "usage_note": "问费用可说：Apakah biaya ini ditanggung asuransi?",
+      "is_oral_new": false
+    },
+    {
+      "word": "mengharukan",
+      "display": "mengharukan",
+      "audio_text": "mengharukan",
+      "cn": "令人感动的；让人动容的",
+      "en": "touching; moving",
+      "root": "haru",
+      "root_cn": "感动；动容",
+      "formation": "meN- + haru + -kan，意为使人感动。常用：cerita mengharukan、pesan yang mengharukan。",
+      "example": "Pesan dukungan itu mengharukan, apalagi setelah Dina sempat curhat tentang ayahnya.",
+      "example_cn": "那条支持的消息很让人感动，尤其是迪娜之前刚倾诉过爸爸的事。",
+      "synonym_note": "mengharukan 说让人感动的事；terharu 说人的感受：Ceritanya mengharukan, saya terharu。",
+      "is_oral_new": false
+    },
+    {
+      "word": "keuntungan",
+      "display": "keuntungan",
+      "audio_text": "keuntungan",
+      "cn": "好处；利益；利润",
+      "en": "benefit; advantage; profit",
+      "root": "untung",
+      "root_cn": "有利；利润；幸运",
+      "formation": "ke- + untung + -an。常用：keuntungan usaha（经营利润）、keuntungan tinggal dekat …（住得近的好处）。",
+      "example": "Salah satu keuntungan tinggal dekat klinik adalah perjalanan yang tidak jauh.",
+      "example_cn": "住在诊所附近的一个好处，是路程不远。",
+      "synonym_note": "谈生意时 keuntungan 可指利润；谈生活选择时可指好处。manfaat 多强调益处、用途，不常用来表示会计利润。",
+      "is_oral_new": false
+    },
+    {
+      "word": "metode",
+      "display": "metode",
+      "audio_text": "metode",
+      "cn": "方法；有步骤的做法",
+      "en": "method; systematic approach",
+      "root": "metode",
+      "root_cn": "方法",
+      "formation": "名词，本身作词根。常用：metode belajar、mengembangkan metode（开发、完善一种方法）。",
+      "example": "Dina mengembangkan metode sederhana untuk mengingat tugas: satu catatan untuk satu hari.",
+      "example_cn": "迪娜想出了一种简单的记事方法：一天用一张记录。",
+      "synonym_note": "metode 偏一套有步骤的做法；cara 更宽泛、日常，很多场合可以互换，不是绝对区分。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "mengharukan",
+    "keuntungan",
+    "metode"
+  ],
+  "review_vocab": [
+    "berjanji",
+    "hiburan",
+    "tidak adil",
+    "tepat",
+    "diam-diam"
+  ],
+  "sentences": [
+    {
+      "text": "Ayah berjanji membaca aturan pakai sebelum minum obat.",
+      "cn": "爸爸答应吃药之前先读用法用量。"
+    },
+    {
+      "text": "Saya ingin membandingkan dua pilihan asuransi supaya bisa memilih yang tepat.",
+      "cn": "我想比较两种保险方案，以便选出合适的那一种。"
+    },
+    {
+      "text": "Setelah urusan di apotek selesai, mereka menonton video lucu sebagai hiburan di rumah.",
+      "cn": "药店的事情办完后，他们回家看搞笑视频消遣。"
+    },
+    {
+      "text": "Aku cuma mau curhat, bukan berantem; menurutku tidak adil kalau urusan Ayah selalu aku yang urus sendiri.",
+      "cn": "我只是想倾诉，不是想吵架；我觉得爸爸的事情总由我一个人处理，不公平。（cuma = hanya；curhat = curahan hati，倾诉；berantem = bertengkar）"
+    },
+    {
+      "text": "Pak Harun diam-diam menyelipkan catatan aturan pakai ke dalam dompet yang terbuat dari kulit.",
+      "cn": "哈伦先生悄悄把用法用量记录塞进了皮钱包里。"
+    }
+  ],
+  "reading": {
+    "title": "Janji di Depan Apotek · 药店门口的承诺",
+    "text": "Rabu pagi, Dina dan Pak Harun kembali ke klinik. Halamannya masih becek setelah hujan. Dokter menunjukkan satu angka pada hasil cek darah yang melewati batas di lembar pemeriksaan. Ia menjelaskan hasilnya dan mengajak Pak Harun membahas kebiasaan sehari-hari, bukan menebak penyakit sendiri.\n\nSetelah itu, mereka menuju apotek di samping klinik. Pak Harun ingin cepat pulang, tetapi Dina meminta ia membaca aturan pakai lebih dulu. Tulisan pada label terlalu kecil, jadi petugas menuliskannya lagi di kertas yang lebih besar. Dina memakai metode sederhana: ayahnya membaca, lalu menjelaskan kembali isinya dengan kata-katanya sendiri.\n\n“Jadi bukan asal minum kalau ingat, ya?” tanya Pak Harun. Dina mengangguk. Ayahnya akhirnya berjanji akan bertanya kalau belum paham. Di pintu, ia menyerahkan bungkus rokoknya kepada Dina. “Simpan dulu. Terima kasih sudah menemani Ayah.” Dina tertawa kecil. Kali ini, ayahnya pulang tanpa mengeluh tentang waktu yang terbuang.",
+    "cn": "星期三早上，迪娜和哈伦先生回到诊所。下过雨，院子里还很泥泞。医生指出，验血结果中有一个数值超过了检查单上的范围。他解释了结果，并请哈伦先生一起谈谈日常习惯，而不是自己猜是什么病。\n\n随后，他们来到诊所旁边的药店。哈伦先生想快点回家，但迪娜请他先读用法用量。标签上的字太小，工作人员便在更大的纸上重新写了一遍。迪娜用了一个简单的方法：让爸爸先读，再用自己的话解释内容。\n\n“所以不是想起来才随便吃，对吧？”哈伦先生问。迪娜点点头。爸爸终于答应，不明白的时候会问。走到门口，他把烟盒交给迪娜。“先帮我收着。谢谢你陪爸爸来。”迪娜轻轻笑了。这一次，爸爸回家时没有再抱怨浪费了时间。"
+  },
+  "quiz": [
+    {
+      "question": "Mengapa Dina meminta Pak Harun menjelaskan kembali isi label?",
+      "options": [
+        "Agar Ayah benar-benar memahami petunjuk obat.",
+        "Agar petugas segera mengganti semua obat.",
+        "Agar Ayah tidak perlu membaca kertas.",
+        "Agar dokter segera mengubah hasil pemeriksaan."
+      ],
+      "answer_index": 0,
+      "answer": "Agar Ayah benar-benar memahami petunjuk obat.",
+      "explain": "A用自己的话概括了“读完再解释”的目的：确认理解。B没有换药情节；C恰好相反，爸爸先读；D把解释说明误成修改检查结果。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "爸爸答应吃药前先读用法用量。",
+      "target": "berjanji",
+      "target_cn": "答应；承诺",
+      "options": [
+        "Ayah berjanji membaca aturan pakai sesudah minum obat.",
+        "Ayah tidak berjanji membaca aturan pakai sebelum minum obat.",
+        "Ayah berjanji membaca aturan pakai sebelum minum obat.",
+        "Ayah dijanjikan membaca aturan pakai sebelum minum obat."
+      ],
+      "answer_index": 2,
+      "answer": "Ayah berjanji membaca aturan pakai sebelum minum obat.",
+      "point": "berjanji 表示本人承诺；sebelum / sesudah 的先后关系",
+      "explain": "C符合意思。A变成吃药后；B否定了承诺；D的被动 dijanjikan 不是“爸爸自己答应做”。berjanji 后可接动作。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "我还不知道这笔费用是否由保险承担。",
+      "target": "asuransi",
+      "target_cn": "保险",
+      "options": [
+        "Saya sudah tahu apakah biaya ini ditanggung asuransi.",
+        "Saya belum tahu apakah biaya ini menanggung asuransi.",
+        "Saya belum tahu mengapa biaya ini ditanggung asuransi.",
+        "Saya belum tahu apakah biaya ini ditanggung asuransi."
+      ],
+      "answer_index": 3,
+      "answer": "Saya belum tahu apakah biaya ini ditanggung asuransi.",
+      "point": "belum tahu 与 sudah tahu；ditanggung 的被动关系",
+      "explain": "D正确。A变成已经知道；B把费用写成主动承担者；C问的是已由保险承担的原因，不是是否承担。"
+    }
+  ],
+  "output": {
+    "task": "接本集：你是迪娜，在药店向工作人员确认爸爸药品的说明，并询问这笔费用能否用保险。",
+    "frame": "Di apotek ini, saya ingin memastikan …… . Apa boleh saya …… ? Saya juga ingin menanyakan apakah biaya ini ditanggung asuransi.",
+    "reference_answer": "Di apotek ini, saya ingin memastikan aturan pakai obat Ayah. Apa boleh saya membaca labelnya dulu sebelum membayar? Saya juga ingin menanyakan apakah biaya ini ditanggung asuransi.",
+    "reference_cn": "在这家药店，我想确认爸爸药品的用法用量。我可以先读一下标签再付款吗？我还想问，这笔费用是否由保险承担。"
+  },
+  "review": [
+    "只回想还不熟的词：看中文说出答应、消遣、不公平、合适、悄悄地；卡住时再点开答案，不把词卡全部重读一遍。",
+    "辨清两组：事物让人感动是 mengharukan，自己觉得感动是 terharu；keuntungan 在生意里可指利润，在生活里可指好处，manfaat 更偏益处和用途。",
+    "用上面的三句参考作一次核对：是否说清了药店、用法用量和保险；不再另写一轮输出。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "cn": "答应；承诺",
+        "id": "berjanji"
+      },
+      {
+        "cn": "消遣；娱乐",
+        "id": "hiburan"
+      },
+      {
+        "cn": "不公平",
+        "id": "tidak adil"
+      },
+      {
+        "cn": "合适；准确",
+        "id": "tepat"
+      },
+      {
+        "cn": "悄悄地；暗中",
+        "id": "diam-diam"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "mengharukan",
+            "cn": "事物令人感动"
+          },
+          {
+            "id": "terharu",
+            "cn": "人感到动容"
+          }
+        ],
+        "note": "Ceritanya mengharukan（故事感人）；Saya terharu（我很感动）。看主语是事情还是感受者。"
+      },
+      {
+        "items": [
+          {
+            "id": "keuntungan",
+            "cn": "利润；好处"
+          },
+          {
+            "id": "manfaat",
+            "cn": "益处；用途"
+          }
+        ],
+        "note": "keuntungan usaha 可说经营利润；manfaat obat 说药物的益处。谈一般好处时有重叠，不是任何场合都不能互换。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "apotek",
+      "aturan pakai",
+      "asuransi"
+    ],
+    "patterns": [
+      {
+        "pattern": "Apa boleh …?",
+        "cn": "可以……吗？",
+        "function": "ask-advice",
+        "example": "Apa boleh saya membaca labelnya dulu sebelum membayar?",
+        "example_cn": "我可以先读一下标签再付款吗？"
+      },
+      {
+        "pattern": "Saya ingin memastikan …",
+        "cn": "我想确认……",
+        "example": "Di apotek ini, saya ingin memastikan aturan pakai obat Ayah.",
+        "example_cn": "在这家药店，我想确认爸爸药品的用法用量。"
+      }
+    ]
+  }
+}
