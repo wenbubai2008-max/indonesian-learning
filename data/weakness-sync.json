@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T03:15:13.324Z",
+  "updated_at": "2026-12-09T08:24:27.341Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -888,14 +888,14 @@
     "daun": {
       "word": "daun",
       "status": "active",
-      "updated_at": "2026-11-09T06:54:25.751Z",
+      "updated_at": "2026-12-09T08:22:52.182Z",
       "display": "daun",
-      "last_review": "2026-11-09T06:54:25.692Z",
+      "last_review": "2026-12-09T08:22:52.113Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "termasuk": {
       "word": "termasuk",
@@ -2420,14 +2420,14 @@
     "sendok": {
       "word": "sendok",
       "status": "active",
-      "updated_at": "2026-11-09T06:54:32.915Z",
+      "updated_at": "2026-12-09T08:23:11.667Z",
       "display": "sendok",
-      "last_review": "2026-11-09T06:54:32.857Z",
+      "last_review": "2026-12-09T08:23:11.596Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "seharusnya": {
       "word": "seharusnya",
@@ -2499,14 +2499,14 @@
     "terbuka": {
       "word": "terbuka",
       "status": "active",
-      "updated_at": "2026-11-09T06:55:10.974Z",
+      "updated_at": "2026-12-09T08:24:10.585Z",
       "display": "terbuka",
-      "last_review": "2026-11-09T06:55:10.908Z",
+      "last_review": "2026-12-09T08:24:10.516Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "perasaan": {
       "word": "perasaan",
@@ -2700,17 +2700,17 @@
     "buruk": {
       "word": "buruk",
       "status": "active",
-      "updated_at": "2026-11-19T02:59:08.717Z",
+      "updated_at": "2026-12-09T08:23:50.063Z",
       "display": "buruk",
       "cn": "坏的；差的；糟糕的",
       "root": "buruk",
       "root_cn": "坏的；差的",
-      "last_review": "2026-11-09T06:54:57.142Z",
+      "last_review": "2026-12-09T08:23:49.994Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "pikiran": {
       "word": "pikiran",
@@ -3129,14 +3129,14 @@
     "asam": {
       "word": "asam",
       "status": "active",
-      "updated_at": "2026-11-09T06:54:23.400Z",
+      "updated_at": "2026-12-09T08:22:49.620Z",
       "display": "asam",
-      "last_review": "2026-11-09T06:54:23.342Z",
+      "last_review": "2026-12-09T08:22:49.552Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "sabar": {
       "word": "sabar",
@@ -3196,17 +3196,17 @@
     "tipis": {
       "word": "tipis",
       "status": "active",
-      "updated_at": "2026-12-01T01:47:15.318Z",
+      "updated_at": "2026-12-09T08:23:15.496Z",
       "display": "tipis",
       "cn": "薄的；（差距、希望等）很小",
       "root": "tipis",
       "root_cn": "薄的",
-      "last_review": "2026-11-09T06:54:36.943Z",
+      "last_review": "2026-12-09T08:23:15.426Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "melainkan": {
       "word": "melainkan",
@@ -3271,17 +3271,17 @@
     "kertas": {
       "word": "kertas",
       "status": "active",
-      "updated_at": "2026-11-09T06:54:13.931Z",
+      "updated_at": "2026-12-09T08:22:41.761Z",
       "display": "kertas",
       "cn": "纸；纸张",
       "root": "kertas",
       "root_cn": "纸",
-      "last_review": "2026-11-09T06:54:13.873Z",
+      "last_review": "2026-12-09T08:22:41.690Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "menjelang": {
       "word": "menjelang",
@@ -4066,13 +4066,13 @@
     "kemungkinan besar": {
       "word": "kemungkinan besar",
       "status": "active",
-      "updated_at": "2026-11-09T06:54:05.031Z",
+      "updated_at": "2026-12-09T08:22:38.558Z",
       "display": "kemungkinan besar",
       "cn": "很可能；大概率；多半",
       "root": "mungkin",
       "root_cn": "可能",
       "last_wrong": "2026-11-01T04:05:21.113Z",
-      "last_review": "2026-11-09T06:54:04.973Z",
+      "last_review": "2026-12-09T08:22:38.487Z",
       "source": "课程小测",
       "source_date": "2026-11-01",
       "session": "08:00",
@@ -4081,7 +4081,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 2
+      "right_streak": 3
     },
     "kendatipun": {
       "word": "kendatipun",
@@ -4613,14 +4613,14 @@
     "memotong": {
       "word": "memotong",
       "status": "active",
-      "updated_at": "2026-11-09T06:54:28.615Z",
+      "updated_at": "2026-12-09T08:23:03.498Z",
       "display": "memotong",
-      "last_review": "2026-11-09T06:54:28.557Z",
+      "last_review": "2026-12-09T08:23:03.430Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "memperhatikan": {
       "word": "memperhatikan",
@@ -6960,14 +6960,14 @@
     "halus": {
       "word": "halus",
       "status": "active",
-      "updated_at": "2026-11-09T06:54:26.963Z",
+      "updated_at": "2026-12-09T08:22:58.355Z",
       "display": "halus",
-      "last_review": "2026-11-09T06:54:26.904Z",
+      "last_review": "2026-12-09T08:22:58.284Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "gagal": {
       "word": "gagal",
@@ -7040,16 +7040,16 @@
     "pegawai": {
       "word": "pegawai",
       "status": "active",
-      "updated_at": "2026-11-09T06:54:17.300Z",
+      "updated_at": "2026-12-09T08:22:27.820Z",
       "display": "pegawai",
       "cn": "职员；公务员",
       "root": "pegawai",
-      "last_review": "2026-11-09T06:54:17.242Z",
+      "last_review": "2026-12-09T08:22:27.748Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "pilot": {
       "word": "pilot",
@@ -7607,15 +7607,15 @@
     "rendah": {
       "word": "rendah",
       "status": "active",
-      "updated_at": "2026-11-09T06:54:47.688Z",
+      "updated_at": "2026-12-09T08:23:37.016Z",
       "display": "rendah",
       "cn": "低的",
-      "last_review": "2026-11-09T06:54:47.630Z",
+      "last_review": "2026-12-09T08:23:36.945Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "wartawan": {
       "word": "wartawan",
@@ -7806,17 +7806,17 @@
     "tanda": {
       "word": "tanda",
       "status": "active",
-      "updated_at": "2026-11-09T06:54:51.097Z",
+      "updated_at": "2026-12-09T08:23:41.834Z",
       "display": "tanda",
       "cn": "迹象；信号；标志；记号",
       "root": "tanda",
       "root_cn": "标记；迹象",
-      "last_review": "2026-11-09T06:54:51.039Z",
+      "last_review": "2026-12-09T08:23:41.763Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "berisi": {
       "word": "berisi",
@@ -7995,14 +7995,14 @@
     "khususnya": {
       "word": "khususnya",
       "status": "active",
-      "updated_at": "2026-11-09T06:55:00.986Z",
+      "updated_at": "2026-12-09T08:23:56.600Z",
       "display": "khususnya",
-      "last_review": "2026-11-09T06:55:00.928Z",
+      "last_review": "2026-12-09T08:23:56.526Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "peduli": {
       "word": "peduli",
@@ -15122,16 +15122,16 @@
     "kalimat": {
       "word": "kalimat",
       "status": "active",
-      "updated_at": "2026-11-09T06:55:12.833Z",
+      "updated_at": "2026-12-09T08:24:14.301Z",
       "display": "kalimat",
       "cn": "句子",
       "root": "kalimat",
-      "last_review": "2026-11-09T06:55:12.774Z",
+      "last_review": "2026-12-09T08:24:14.233Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "betapa": {
       "word": "betapa",
@@ -16482,16 +16482,16 @@
     "arti": {
       "word": "arti",
       "status": "active",
-      "updated_at": "2026-11-09T06:54:53.580Z",
+      "updated_at": "2026-12-09T08:23:47.936Z",
       "display": "arti",
       "cn": "意思；含义",
       "root": "arti",
-      "last_review": "2026-11-09T06:54:53.522Z",
+      "last_review": "2026-12-09T08:23:47.864Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "sisanya": {
       "word": "sisanya",
@@ -20884,16 +20884,16 @@
     "buang": {
       "word": "buang",
       "status": "active",
-      "updated_at": "2026-11-09T06:54:40.492Z",
+      "updated_at": "2026-12-09T08:23:22.251Z",
       "display": "buang",
       "cn": "扔；丢弃",
       "root": "buang",
-      "last_review": "2026-11-09T06:54:40.433Z",
+      "last_review": "2026-12-09T08:23:22.179Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "buka": {
       "word": "buka",
@@ -21723,16 +21723,16 @@
     "saat": {
       "word": "saat",
       "status": "active",
-      "updated_at": "2026-11-09T06:55:05.325Z",
+      "updated_at": "2026-12-09T08:24:03.133Z",
       "display": "saat",
       "cn": "时刻；当……时候",
       "root": "saat",
-      "last_review": "2026-11-09T06:55:05.267Z",
+      "last_review": "2026-12-09T08:24:03.064Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "contohnya": {
       "word": "contohnya",
@@ -23401,16 +23401,16 @@
     "mirip": {
       "word": "mirip",
       "status": "active",
-      "updated_at": "2026-11-09T06:54:30.817Z",
+      "updated_at": "2026-12-09T08:23:08.154Z",
       "display": "mirip",
       "cn": "相似",
       "root": "mirip",
-      "last_review": "2026-11-09T06:54:30.756Z",
+      "last_review": "2026-12-09T08:23:08.085Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "bandingkan": {
       "word": "bandingkan",
@@ -23921,16 +23921,16 @@
     "ukur": {
       "word": "ukur",
       "status": "active",
-      "updated_at": "2026-11-09T06:54:38.364Z",
+      "updated_at": "2026-12-09T08:23:19.264Z",
       "display": "ukur",
       "cn": "测量",
       "root": "ukur",
-      "last_review": "2026-11-09T06:54:38.307Z",
+      "last_review": "2026-12-09T08:23:19.197Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "timbang": {
       "word": "timbang",
@@ -23971,30 +23971,33 @@
     "kurangi": {
       "word": "kurangi",
       "status": "active",
-      "updated_at": "2026-11-09T06:54:45.879Z",
+      "updated_at": "2026-12-09T08:23:30.377Z",
       "display": "kurangi",
-      "cn": "减少",
+      "cn": "（把……）减少；少放",
       "root": "kurang",
-      "last_review": "2026-11-09T06:54:45.821Z",
+      "root_cn": "少；不够",
+      "last_wrong": "2026-12-09T08:23:30.305Z",
+      "last_review": "2026-12-09T08:23:30.305Z",
       "reasons": [
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "quick_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 3
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "ubah": {
       "word": "ubah",
       "status": "active",
-      "updated_at": "2026-11-09T06:55:17.240Z",
+      "updated_at": "2026-12-09T08:24:16.792Z",
       "display": "ubah",
       "cn": "改变；修改",
       "root": "ubah",
-      "last_review": "2026-11-09T06:55:17.182Z",
+      "last_review": "2026-12-09T08:24:16.721Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "pulang": {
       "word": "pulang",
@@ -24254,16 +24257,16 @@
     "sebut": {
       "word": "sebut",
       "status": "active",
-      "updated_at": "2026-11-09T06:54:20.566Z",
+      "updated_at": "2026-12-09T08:22:46.715Z",
       "display": "sebut",
       "cn": "提到；称呼",
       "root": "sebut",
-      "last_review": "2026-11-09T06:54:20.508Z",
+      "last_review": "2026-12-09T08:22:46.643Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "sebutan": {
       "word": "sebutan",
@@ -29117,13 +29120,13 @@
     "penyebab": {
       "word": "penyebab",
       "status": "active",
-      "updated_at": "2026-11-09T06:53:38.460Z",
+      "updated_at": "2026-12-09T08:22:33.579Z",
       "display": "penyebab",
       "cn": "原因；起因（导致某个结果的因素）",
       "root": "sebab",
       "root_cn": "原因；因为",
       "last_wrong": "2026-10-30T01:55:34.716Z",
-      "last_review": "2026-11-09T06:53:38.329Z",
+      "last_review": "2026-12-09T08:22:33.510Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -29131,7 +29134,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 1,
-      "right_streak": 3
+      "right_streak": 4
     },
     "daya tahan": {
       "word": "daya tahan",
@@ -29173,13 +29176,13 @@
     "menekan": {
       "word": "menekan",
       "status": "active",
-      "updated_at": "2026-11-09T06:53:23.373Z",
+      "updated_at": "2026-12-09T08:22:30.691Z",
       "display": "menekan",
       "cn": "按；压；压低（成本）；施压",
       "root": "tekan",
       "root_cn": "压；按",
       "last_wrong": "2026-10-30T01:56:09.743Z",
-      "last_review": "2026-11-09T06:53:23.201Z",
+      "last_review": "2026-12-09T08:22:30.621Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -29187,7 +29190,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 1,
-      "right_streak": 3
+      "right_streak": 4
     },
     "menekan-nekan": {
       "word": "menekan-nekan",
@@ -30373,22 +30376,21 @@
     "lamaran kerja": {
       "word": "lamaran kerja",
       "status": "active",
-      "updated_at": "2026-12-02T04:09:57.530Z",
+      "updated_at": "2026-12-09T08:22:21.949Z",
       "display": "lamaran kerja",
       "cn": "求职申请；求职信",
       "root": "lamar",
       "root_cn": "申请；求职；求婚",
       "last_wrong": "2026-11-29T03:39:56.932Z",
-      "last_review": "2026-12-02T04:09:57.456Z",
+      "last_review": "2026-12-09T08:22:21.793Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
         "bipa_secondary_dont",
-        "memory_fuzzy",
-        "quick_wrong"
+        "memory_fuzzy"
       ],
       "wrong_count": 1,
-      "right_streak": 2
+      "right_streak": 3
     },
     "lampiran": {
       "word": "lampiran",
@@ -30705,24 +30707,23 @@
     "tuntas": {
       "word": "tuntas",
       "status": "active",
-      "updated_at": "2026-12-02T04:10:02.177Z",
+      "updated_at": "2026-12-09T08:22:25.904Z",
       "display": "tuntas",
       "cn": "彻底完成；解决完",
       "root": "tuntas",
       "root_cn": "彻底完成",
       "last_wrong": "2026-11-30T06:20:26.919Z",
-      "last_review": "2026-12-02T04:10:02.100Z",
+      "last_review": "2026-12-09T08:22:25.694Z",
       "source": "课程回想",
       "source_date": "2026-11-29",
       "session": "18:00",
       "reasons": [
         "bipa_secondary_dont",
         "memory_dont",
-        "quick_wrong",
         "lesson_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 2
+      "right_streak": 3
     },
     "khas": {
       "word": "khas",
@@ -33559,9 +33560,9 @@
       "root_cn": "保险",
       "last_wrong": "2026-12-09T03:07:44.946Z",
       "last_review": "2026-12-09T03:15:02.936Z",
-      "source": "课程小测",
-      "source_date": "2026-12-09",
-      "session": "08:00",
+      "source": "每日学习对话",
+      "source_date": "2026-11-26",
+      "session": "19:00",
       "reasons": [
         "manual_unknown",
         "lesson_wrong"
