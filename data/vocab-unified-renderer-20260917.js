@@ -92,7 +92,8 @@
   }
   let fixing=false;const obs=new MutationObserver(()=>{if(fixing)return;const box=$('vocabBox');if(!box)return;if(box.querySelector(':scope>.flash,:scope>.cleanFlash,:scope>.bipaV7Card,:scope>.bipaStableCard')){fixing=true;render();queueMicrotask(()=>{fixing=false})}});
   function boot(){enforce();const box=$('vocabBox');if(box)obs.observe(box,{childList:true,subtree:false});window.VocabController?.refresh?.(false);render()}
-  if(document.readyState==='complete')setTimeout(boot,0);else window.addEventListener('load',()=>setTimeout(boot,0),{once:true});
+  // Install the renderer synchronously before the subsequent UI guard captures it.
+  if(document.readyState!=='loading')boot();else document.addEventListener('DOMContentLoaded',boot,{once:true});
   window.addEventListener('vocab-controller-ready',()=>setTimeout(()=>{enforce();window.VocabController?.refresh?.(false);render()},0));
   window.addEventListener('vocab-library-ready',()=>setTimeout(render,0));
 })();

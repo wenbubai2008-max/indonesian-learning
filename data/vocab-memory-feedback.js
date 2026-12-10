@@ -1,7 +1,7 @@
 (function(){
   function load(src){return window.SiteResources.script(src);}
-  let runtimeTask=null;
-  async function boot(){
+  let coreTask=null,runtimeTask=null;
+  async function bootCore(){
       /*
        * 性能原则：BIPA 数据只在真正进入/切换到对应级别时加载。
        * A1/A2/B1/B2 各自独立压缩；进入 B2 只请求和解压 B2，不加载其他三个级别。
@@ -9,23 +9,49 @@
        */
       await load('data/bipa-json-loader-20260917.js?v=20260917-level1');
       await load('data/vocab-controller-20260917.js?v=8d10c708fe4b');
-      await load('data/vocab-unified-renderer-20260917.js?v=20261207-more1');
+      if(!window.VocabController||typeof window.VocabController.init!=='function')throw Error('词汇控制器未就绪');
+      await window.VocabController.init();
+  }
+  function ensureVocabCore(){
+    if(!coreTask)coreTask=bootCore().catch(e=>{coreTask=null;throw e});
+    return coreTask;
+  }
+  async function boot(){
+      await ensureVocabCore();
+      await load('data/vocab-unified-renderer-20260917.js?v=20261210-entry1');
       await load('data/vocab-bipa-toolbar-compact-20260917.js?v=20261014-mobile');
       await load('data/vocab-unified-ui-guard-20260917.js?v=20260917-level1');
       await load('data/vocab-flip-content-fix-20260917.js?v=20260917-level1');
-      if(!window.VocabController||typeof window.VocabController.init!=='function')throw Error('词汇控制器未就绪');
-      await window.VocabController.init();
   }
   function ensureVocabRuntime(){
     if(!runtimeTask)runtimeTask=boot().catch(e=>{runtimeTask=null;throw e});
     return runtimeTask;
   }
   window.ensureVocabRuntime=ensureVocabRuntime;
+  window.ensureVocabCore=ensureVocabCore;
+  // Only the vocabulary route requests the four presentation scripts.
+  let presentationTask=null;
+  function prepareVocabPage(){
+    const page=document.getElementById('vocab'),box=document.getElementById('vocabBox');
+    if(!page?.classList.contains('active'))return Promise.resolve();
+    if(presentationTask)return presentationTask;
+    presentationTask=ensureVocabRuntime().catch(e=>{
+      presentationTask=null;
+      console.warn('[vocab presentation]',e);
+      if(page.classList.contains('active')&&box){
+        box.innerHTML='<div class="empty">词卡界面暂时无法加载。<button type="button" class="primary">重试</button></div>';
+        box.querySelector('button').onclick=prepareVocabPage;
+      }
+    });
+    return presentationTask;
+  }
+  window.prepareVocabPage=prepareVocabPage;
   // Weakness synchronization has no dependency on the vocabulary renderer.
-  // Retain the existing startup event; start both independent paths even if one fails.
+  // Core master data is still initialized at the original startup event for lookup and repair.
+  // The presentation is not loaded until the vocabulary route is entered.
   function start(){
     window.SiteResources.script('data/weakness-sync-client.js?v=20261014-batch1',()=>typeof window.WeaknessSync?.pull==='function',true).catch(e=>console.warn('[weakness sync boot]',e));
-    ensureVocabRuntime().catch(e=>{console.error('[vocab controller boot]',e);var st=document.getElementById('dbStatus');if(st)st.textContent='词汇页面加载失败，请刷新页面重试';});
+    ensureVocabCore().catch(e=>{console.error('[vocab controller boot]',e);var st=document.getElementById('dbStatus');if(st)st.textContent='词汇页面加载失败，请刷新页面重试';});
   }
   if(document.readyState==='complete')setTimeout(start,40);else window.addEventListener('load',function(){setTimeout(start,40)},{once:true});
 })();
