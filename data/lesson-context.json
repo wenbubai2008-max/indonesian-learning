@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-10",
-    "session": "pm",
-    "time": "18:00",
-    "day": 111
+    "date": "2026-12-11",
+    "session": "am",
+    "time": "08:00",
+    "day": 112
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-10T10:51:20.307Z",
-    "lesson_watermark": "2026-12-10 08:00",
+    "runtime_generated_at": "2026-12-10T11:01:24.995Z",
+    "lesson_watermark": "2026-12-10 18:00",
     "index_updated": "2026-12-10",
-    "runtime_hash": "3836b4a14e1f4822ca6c6288442887df26b367855d9dbbeac25475d1bbb4e5f6",
-    "index_hash": "b3538fa3a0d4e811e9a8bb57f557809f997bc5cd36e4942e6fd4779dee812482",
+    "runtime_hash": "0423b2e08de0453cb1d7bcbc382f0d029535dedaf43284b3cb1b2f535d687b60",
+    "index_hash": "fdea549ebc757d0940144e3d63fe6c16432a1c8ed7197d1e837478217c70d6e8",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
   "schema": {
@@ -48,12 +48,7 @@
     ]
   },
   "candidates": {
-    "new_dont": [
-      [
-        "surat sakit",
-        "病假条"
-      ]
-    ],
+    "new_dont": [],
     "new_fuzzy": [],
     "review": [
       [
@@ -1327,16 +1322,6 @@
         "监狱"
       ],
       [
-        "kuno",
-        2,
-        0,
-        "",
-        "2026-11-22T01:47:42.259Z",
-        "古老的；老式的；过时的",
-        "kuno",
-        "古老的；陈旧的"
-      ],
-      [
         "mengembangkan",
         2,
         0,
@@ -1555,16 +1540,6 @@
         "数；计算",
         "hitung",
         "数、算"
-      ],
-      [
-        "lampiran",
-        2,
-        0,
-        "",
-        "2026-11-29T03:39:21.142Z",
-        "附件；附录",
-        "lampir",
-        "附上；随附"
       ],
       [
         "pengumuman",
@@ -2257,6 +2232,26 @@
         ""
       ],
       [
+        "unta",
+        2,
+        0,
+        "",
+        "2026-12-02T08:54:22.075Z",
+        "骆驼",
+        "",
+        ""
+      ],
+      [
+        "kelewatan",
+        3,
+        0,
+        "",
+        "2026-11-15T03:30:59.330Z",
+        "错过；坐过站；超过头；过分（口语）",
+        "lewat",
+        "经过；超过"
+      ],
+      [
         "resi",
         2,
         0,
@@ -2627,34 +2622,14 @@
         "转介；参照"
       ],
       [
-        "petunjuk",
-        1,
+        "surat sakit",
+        2,
         0,
         "",
-        "2026-12-10T02:44:13.731Z",
-        "指示；说明；操作指引",
-        "tunjuk",
-        "指；指出"
-      ],
-      [
-        "menebak",
-        1,
-        0,
         "",
-        "2026-12-10T02:44:06.716Z",
-        "猜；猜测",
-        "tebak",
-        "猜"
-      ],
-      [
-        "pemasok",
-        1,
-        1,
-        "2026-12-10T02:27:27.147Z",
-        "2026-12-10T02:27:27.147Z",
-        "供应商",
-        "pasok",
-        "供应；供给"
+        "病假条；医生出具的患病证明",
+        "surat; sakit",
+        "信；文件 / 生病；疼痛"
       ]
     ],
     "focus": [
@@ -2933,34 +2908,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-12-03",
-      "session": "am",
-      "review_core": [
-        "menguasai",
-        "surat kuasa",
-        "persis",
-        "menyediakan",
-        "lengkap"
-      ],
-      "new_words": [
-        "nomor antrean",
-        "stempel"
-      ]
-    },
-    {
-      "date": "2026-12-03",
-      "session": "pm",
-      "review_core": [
-        "nyusahin",
-        "kode pos",
-        "beresin"
-      ],
-      "new_words": [
-        "coret",
-        "calo"
-      ]
-    },
-    {
       "date": "2026-12-04",
       "session": "am",
       "review_core": [
@@ -3135,74 +3082,34 @@
         "petunjuk",
         "menebak"
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "session": "pm",
+      "review_core": [
+        "kuno",
+        "lampiran",
+        "pengantar",
+        "dinas"
+      ],
+      "new_words": [
+        "surat sakit"
+      ]
     }
   ],
   "previous_pm": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "new_words": [
-      "antibiotik",
-      "salep"
+      "surat sakit"
     ],
     "review_core": [
-      "judul",
-      "melindungi",
-      "keadaan"
+      "kuno",
+      "lampiran",
+      "pengantar",
+      "dinas"
     ]
   },
-  "same_day_am": {
-    "date": "2026-12-10",
-    "vocab": [
-      [
-        "kontrol",
-        "复诊；按安排再去检查",
-        "follow-up visit; return for a check-up",
-        "kontrol",
-        "检查；控制"
-      ],
-      [
-        "rujukan",
-        "转诊；转诊单",
-        "referral; referral letter",
-        "rujuk",
-        "转介；参照"
-      ],
-      [
-        "petunjuk",
-        "指示；说明；操作指引",
-        "instructions; guidance",
-        "tunjuk",
-        "指；指出"
-      ],
-      [
-        "menebak",
-        "猜；猜测",
-        "to guess",
-        "tebak",
-        "猜"
-      ],
-      [
-        "mengenali",
-        "认出；辨认出",
-        "to recognize; identify",
-        "kenal",
-        "认识；熟悉"
-      ],
-      [
-        "pemasok",
-        "供应商；供货者",
-        "supplier",
-        "pasok",
-        "供应；供给"
-      ]
-    ],
-    "review_vocab": [
-      "patokan",
-      "rangkap",
-      "mengeluarkan",
-      "khas",
-      "kontrak"
-    ]
-  },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"

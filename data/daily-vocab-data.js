@@ -20389,23 +20389,27 @@ window.DAILY_VOCAB_DB = [
     "en": "ancient; old-fashioned",
     "root": "kuno",
     "root_cn": "古老的；陈旧的",
-    "example": "Modelnya memang kuno, tapi barang di toko itu lengkap dan murah.",
-    "example_cn": "样式确实老旧，不过那家店东西齐全又便宜。",
+    "example": "Kalung kuno itu disimpan di dalam kotak kecil.",
+    "example_cn": "那条古老的项链存放在一个小盒子里。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-09 08:00",
-    "last_seen": "2026-10-09 08:00",
+    "last_seen": "2026-12-10 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-09"
+      "2026-10-09",
+      "2026-12-10"
     ],
     "lesson_occurrences": [
-      "2026-10-09 08:00"
+      "2026-10-09 08:00",
+      "2026-12-10 18:00"
     ]
   },
   {
@@ -22007,23 +22011,27 @@ window.DAILY_VOCAB_DB = [
     "en": "attachment; appendix",
     "root": "lampir",
     "root_cn": "附上；随附",
-    "example": "Maaf, lampiran di email tadi belum terkirim.",
-    "example_cn": "抱歉，刚才邮件里的附件没有发出去。",
+    "example": "Lampiran email saya berisi foto surat sakit dari dokter.",
+    "example_cn": "我的邮件附件里有医生开具的病假条照片。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-13 08:00",
-    "last_seen": "2026-10-13 08:00",
+    "last_seen": "2026-12-10 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-13"
+      "2026-10-13",
+      "2026-12-10"
     ],
     "lesson_occurrences": [
-      "2026-10-13 08:00"
+      "2026-10-13 08:00",
+      "2026-12-10 18:00"
     ]
   },
   {
@@ -35086,23 +35094,27 @@ window.DAILY_VOCAB_DB = [
     "en": "cover letter / referral letter; preface; deliverer",
     "root": "antar",
     "root_cn": "送；陪同前往",
-    "example": "Sebelum ke kelurahan, minta surat pengantar dulu ke Pak RT, ya.",
-    "example_cn": "去区公所之前，先找邻里组长开一张介绍信，好吗？",
+    "example": "Apakah saya juga perlu menyertakan surat pengantar dari atasan?",
+    "example_cn": "我还需要附上主管的介绍信吗？",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-12-01 08:00",
-    "last_seen": "2026-12-01 08:00",
+    "last_seen": "2026-12-10 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-12-01"
+      "2026-12-01",
+      "2026-12-10"
     ],
     "lesson_occurrences": [
-      "2026-12-01 08:00"
+      "2026-12-01 08:00",
+      "2026-12-10 18:00"
     ]
   },
   {
@@ -35138,25 +35150,29 @@ window.DAILY_VOCAB_DB = [
     "en": "government agency/office; official duty",
     "root": "dinas",
     "root_cn": "公务；职能部门（外来词，来自荷兰语 dienst）",
-    "example": "Di setiap kota terdapat Dinas Dukcapil yang mengurus KTP dan KK.",
-    "example_cn": "每个城市都有人口与民事登记局，负责办身份证和户口本。",
+    "example": "Para peserta berbaris di depan gedung dinas yang megah itu.",
+    "example_cn": "参加者在那座气派的政府部门办公楼前排队。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-12-01 08:00",
-    "last_seen": "2026-12-02 08:00",
+    "last_seen": "2026-12-10 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
       "2026-12-01",
-      "2026-12-02"
+      "2026-12-02",
+      "2026-12-10"
     ],
     "lesson_occurrences": [
       "2026-12-01 08:00",
-      "2026-12-02 08:00"
+      "2026-12-02 08:00",
+      "2026-12-10 18:00"
     ]
   },
   {
@@ -35969,6 +35985,31 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-10 08:00"
+    ]
+  },
+  {
+    "word": "surat sakit",
+    "cn": "病假条；医生出具的患病证明",
+    "en": "medical certificate; sick note",
+    "root": "surat; sakit",
+    "root_cn": "信；文件 / 生病；疼痛",
+    "example": "Saya mengirim surat sakit sebagai lampiran email yang berkaitan dengan izin tidak masuk kerja.",
+    "example_cn": "我把病假条作为请假邮件的附件发了过去。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-10 18:00",
+    "last_seen": "2026-12-10 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-10"
+    ],
+    "lesson_occurrences": [
+      "2026-12-10 18:00"
     ]
   }
 ];
