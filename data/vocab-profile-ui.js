@@ -40,7 +40,7 @@
     if(!home||!profile||!api)return;
     let el=document.getElementById('vocabCoachHome');
     if(!el){el=document.createElement('section');el.id='vocabCoachHome';el.className='vpCoachHome';profile.insertAdjacentElement('beforebegin',el)}
-    const rows=api.plan(),progress=api.dailyProgress();
+    const {rows,progress}=api.planSummary?api.planSummary():{rows:api.plan(),progress:api.dailyProgress()};
     const next=rows[0]||null,ratio=progress.total?Math.round(progress.done/progress.total*100):0,homeOn=home.classList.contains('active');
     // 2026-11-17 (review phase, REGRESSION-GUARD §55): the morning and evening lessons are the whole daily task; the three
     // trainings are optional extra practice, so this card no longer reads as unfinished work. Same elements and heights.
@@ -49,7 +49,7 @@
     el.querySelector('#vpCoachAll').onclick=()=>openDetail('today');
   }
   function todayHTML(){
-    const api=localCoach(),rows=api?api.plan():[],progress=api?api.dailyProgress():{total:0,done:0,waiting:0};
+    const api=localCoach(),{rows,progress}=api&&api.planSummary?api.planSummary():{rows:api?api.plan():[],progress:api?api.dailyProgress():{total:0,done:0,waiting:0}};
     const cov=api&&api.newWordCoverage?api.newWordCoverage():null;
     const covLine=cov&&cov.total?'<p class="vpCoverageNote" data-new-word-coverage>最近 7 天新学 '+cov.total+' 个词，已做过“看中文说” '+cov.auto+' 个、快速练习 '+cov.quick+' 个（本机记录）。新词会按上限优先进入训练：快速练习每轮最多 4 个、自动训练最多 3 个。</p>':'';
     const due='<div class="vpMiniStats vpDue">'+[['quick','看词认意思'],['listen','听音认意思'],['auto','看中文说']].map(([mode,label])=>{const s=api?api.statistics(mode):null;return '<div><b>'+esc(s?s.due:'—')+'</b><span>'+esc(label)+' · 该复习</span><small style="display:block;color:#667085">'+esc(s?'今日已练 '+s.today:'尚无记录')+'</small></div>'}).join('')+'</div>';
@@ -190,7 +190,7 @@
     if(!box){box=document.createElement('section');box.id='vocabProfile';box.className='vocabProfile';const hero=home.querySelector(':scope > .hero'),mods=document.getElementById('homeModules');if(hero)hero.insertAdjacentElement('afterend',box);else if(mods&&mods.parentNode)mods.parentNode.insertBefore(box,mods);else home.appendChild(box)}
     if(window.IntersectionObserver&&!homeSeen){homeSeen=true;new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))flushHome()}).observe(box)}
     renderHomeCard();
-    ensureDetailPage();renderDetail();renderHomeCoach();
+    const detail=ensureDetailPage();if(detail&&detail.classList.contains('active'))renderDetail();renderHomeCoach();
   }
   function trendHTML(data){
     if(historyState==='idle'||historyState==='loading')return '<div class="vpEmpty">正在读取历史记录…</div>';
@@ -408,7 +408,7 @@
   }
   function openDetail(tab){if(typeof tab==='string'&&TAB_ALIAS[tab])activeTab=TAB_ALIAS[tab];ensureDetailPage();renderDetail();if(typeof window.go==='function')window.go('vocabProfileDetail');loadHistory()}
   window.openVocabProfileDetail=openDetail;
-  function refreshCoachView(){markHomeDirty();renderHomeCoach();const page=document.getElementById('vocabProfileDetail');if(page&&page.classList.contains('active'))renderDetail()}
+  function refreshCoachView(){markHomeDirty();const home=document.getElementById('home');if(!home||!home.classList.contains('active'))renderHomeCoach();const page=document.getElementById('vocabProfileDetail');if(page&&page.classList.contains('active'))renderDetail()}
   window.addEventListener('vocab-coach-updated',refreshCoachView);
   window.addEventListener('vocab-profile-evidence-updated',refreshCoachView);
   async function load(){ensureStyle();try{const r=await fetch('data/vocab-profile.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);mount(await r.json())}catch(e){console.warn('vocab profile unavailable',e);const box=document.getElementById('vocabProfile');if(box)box.innerHTML='<h3 style="margin:0 0 5px;font-size:18px">个人词汇画像</h3><p style="margin:0;color:#667085;font-size:13px">暂时无法读取统计，其他学习模块可以正常使用。</p>';renderHomeCoach()}}
