@@ -721,6 +721,15 @@ try {
     ok(!/\{key:'(?:quick|automation)'/.test(layout)&&!layout.includes('setTimeout(function(){renderHomeModules()')&&!/data-home-module="(?:quick|automation)"[^>]*>/.test(staticHome?.[1]||''),'hidden duplicate training cards are not created');
     ok(indexHtml.indexOf('loadArchive();\n</script>')<indexHtml.indexOf('<script src="data/vocab-data.js')&&indexHtml.includes('window.openHomeLesson=openHomeLesson'),'index starts before vocabulary; early course click is wired');
     try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-home-first-paint.js')],{stdio:'pipe'});ok(true,'homepage early status, click replay and index failure/retry tests pass')}catch(e){ok(false,'homepage early status test: '+String(e.stderr||e.message))}
+    // Browser acceptance on frontend PRs; do not add another workflow or touch release jobs.
+    if(process.env.GITHUB_EVENT_NAME==='pull_request'){
+      let changed=false;
+      try{changed=!!require('child_process').execFileSync('git',['diff','--name-only','HEAD^','HEAD','--','index.html','data/home-modules-layout.js','data/history-v2.js','data/site-resource-loader.js','.github/scripts/test-home-browser.js'],{encoding:'utf8'}).trim()}catch(e){changed=true}
+      if(changed){
+        try{const log=require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-home-browser.js')],{stdio:'pipe',timeout:65000});console.log(String(log));ok(true,'real Chromium browser: desktop cold start, index failure/retry and mobile AM/PM clicks')}
+        catch(e){ok(false,'real Chromium browser acceptance: '+String(e.stderr||e.message).slice(-4000))}
+      }
+    }
     try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-home-request-cache.js')],{stdio:'pipe'});ok(true,'homepage request cache shares course responses, keeps independent JSON and retries failures')}catch(e){ok(false,'homepage request cache test: '+String(e.stderr||e.message))}
   }
   if(process.env.GUARD_BASELINE_TREE!=='1'){

@@ -378,13 +378,13 @@
       if(x.session&&x.session!==s)throw Error('课程时段与请求不一致');
       if(d===TODAY&&x.date&&x.date!==d)throw Error('课程日期与请求不一致');
       if(d===TODAY&&typeof confirmPublished==='function')confirmPublished(d,s);
-      $('dailyTitle').textContent=x.title||(s==='am'?'08:00 早间学习':pmTimeForDate(d)+' 晚间学习');$('dailyMeta').textContent=d;let h=nav(d,s)+(s==='am'&&d===COMPARE_DATE?comparisonTabs(false):'')+chips(x);if(d!==want)h+=fallbackNotice(want,d,s);if(x.history_complete===false||x.historical_reconstruction)h+=`<div class="historyNotice">历史记录不完整：仅展示可确认的原始内容。</div>`;h+=`<div class="secJump"><div class="secJumpList" hidden></div><button type="button" class="secJumpBtn" onclick="secJumpToggle(this)" aria-label="本课目录">目录</button></div>`;h+=content(x);if(Array.isArray(x.additional_lessons))x.additional_lessons.forEach(y=>{if(!y||typeof y!=='object')return;h+=`<div class="historyNotice"><b>同一天的另一节课：${esc2(y.title||'')}</b></div>`+content(Object.assign({date:x.date,session:x.session},y))});h+=`<div style="text-align:center;margin-top:18px"><button class="primary" onclick="completeSession('${d}','${s}')">${isDone(d,s)?'✓ 已学完':'我学完了'}</button></div>`;$('dailyBody').innerHTML=h;
+      $('dailyTitle').textContent=x.title||(s==='am'?'08:00 早间学习':pmTimeForDate(d)+' 晚间学习');$('dailyMeta').textContent=d;let h=nav(d,s)+(s==='am'&&d===COMPARE_DATE?comparisonTabs(false):'')+chips(x);if(d!==want)h+=fallbackNotice(want,d,s);if(x.history_complete===false||x.historical_reconstruction)h+=`<div class="historyNotice">历史记录不完整：仅展示可确认的原始内容。</div>`;h+=`<div class="secJump"><div class="secJumpList" hidden></div><button type="button" class="secJumpBtn" onclick="secJumpToggle(this)" aria-label="本课目录">目录</button></div>`;h+=content(x);if(Array.isArray(x.additional_lessons))x.additional_lessons.forEach(y=>{if(!y||typeof y!=='object')return;h+=`<div class="historyNotice"><b>同一天的另一节课：${esc2(y.title||'')}</b></div>`+content(Object.assign({date:x.date,session:x.session},y))});h+=`<div style="text-align:center;margin-top:18px"><button class="primary" onclick="completeSession('${d}','${s}')">${isDone(d,s)?'✓ 已学完':'我学完了'}</button></div>`;$('dailyBody').innerHTML=h;setTimeout(vcEvenRows,0);
       // A late index refresh updates only the navigation, never the lesson or its answers.
       if(typeof archiveRequest!=='undefined'&&archiveRequest)archiveRequest.then(ok=>{if(ok&&isCurrent()){
         const body=$('dailyBody'),oldNav=body.querySelector('.dailyFixNav'),oldPicker=body.querySelector('.dailyFixPicker');
         if(oldNav&&oldPicker){oldNav.insertAdjacentHTML('beforebegin',nav(d,s));oldNav.remove();oldPicker.remove()}
       }});
-      setTimeout(vcEvenRows,0);setTimeout(vcEvenRows,400);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(vcEvenRows);return {date:d,session:s,lesson:x,isCurrent};
+      setTimeout(vcEvenRows,400);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(vcEvenRows);return {date:d,session:s,lesson:x,isCurrent};
     }catch(e){if(isCurrent())$('dailyBody').innerHTML=`<div class="error">课程读取失败<div class="diag">${esc2(e.message)}</div>${retry}</div>`;}
   }
 })();
