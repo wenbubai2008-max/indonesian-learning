@@ -244,6 +244,7 @@
     const range=sel.getRangeAt(0),node=range.commonAncestorContainer.nodeType===1?range.commonAncestorContainer:range.commonAncestorContainer.parentElement;
     if(!node||!node.closest||!node.closest(LOOKUP_SCOPE))return;
     const rect=range.getBoundingClientRect();if(!rect||(!rect.width&&!rect.height))return;
+    if(window.LearningData&&!window.LearningData.isReady())return window.LearningData.run(()=>{if(node.isConnected)handleSelection()});
     const sig=norm(txt)+'|'+Math.round(rect.left)+'|'+Math.round(rect.top),now=Date.now();if(sig===lastSelection&&now-lastSelectionAt<350)return;lastSelection=sig;lastSelectionAt=now;show(txt,rect,node);
   }
 
@@ -265,6 +266,7 @@
     return best;
   }
   function repairMachineMeanings(){
+    if(window.LearningData&&!window.LearningData.isReady())return 0;
     const p=weakPool();if(!p||typeof p.all!=='function'||typeof p.enrich!=='function')return 0;
     let n=0;const um=unknownMap(),meanings=curatedMeanings();let umChanged=false;
     p.all().forEach(function(r){
