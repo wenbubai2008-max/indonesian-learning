@@ -1222,6 +1222,17 @@ try {
     catch(e){ok(false,'learning data loader tests: '+String(e.stderr||e.message).slice(0,800))}
   }
 
+
+  // Phase 4: independent read-only page modules do not run or fetch at home.
+  if(process.env.GUARD_BASELINE_TREE!=='1'){
+    const tpl=indexHtml.match(/<template id="learningPageScripts">([\s\S]*?)<\/template>/);
+    const eager=indexHtml.replace(/<template\b[^>]*>[\s\S]*?<\/template>/g,'');
+    const pages=['reading-sync.js','extensive-reading-history-ui.js','listening-word-training.js'];
+    ok(!!tpl&&pages.every(f=>tpl[1].includes('data/'+f+'?v=')&&!eager.includes('<script src="data/'+f+'?')),'reading, extensive reading and listening UI scripts are inert until their entries open');
+    try{require('child_process').execFileSync(process.execPath,[rel('.github/scripts/test-lazy-learning-pages.js')],{stdio:'pipe'});ok(true,'lazy learning page exact-word entry, shared data, cancellation and retry tests pass')}
+    catch(e){ok(false,'lazy learning page tests: '+String(e.stderr||e.message).slice(0,800))}
+  }
+
 } catch (e) {
   failures.push('guard script crashed: ' + (e && e.stack ? e.stack : e));
 }

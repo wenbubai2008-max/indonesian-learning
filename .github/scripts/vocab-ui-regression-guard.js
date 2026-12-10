@@ -80,8 +80,9 @@ try{
   const coachPos=externalScripts.findIndex(x=>x.includes('data/vocab-study-coach.js'));
   const autoPos=externalScripts.findIndex(x=>x.includes('data/automation-training.js'));
   const quickPos=externalScripts.findIndex(x=>x.includes('data/home-learning-upgrade-v2.js'));
-  const listeningPos=externalScripts.findIndex(x=>x.includes('data/listening-word-training.js'));
-  ok(evidencePos>=0&&coachPos>evidencePos&&coachPos<autoPos&&coachPos<quickPos&&coachPos<listeningPos&&profileScriptPos>coachPos,'shared coach loads after evidence and before all training/profile entry modules');
+  const pageTemplate=index.match(/<template id="learningPageScripts">([\s\S]*?)<\/template>/);
+  const pageLoaderPos=externalScripts.findIndex(x=>x.includes('data/lazy-learning-pages.js'));
+  ok(evidencePos>=0&&coachPos>evidencePos&&coachPos<autoPos&&coachPos<quickPos&&coachPos<pageLoaderPos&&profileScriptPos>coachPos&&!!pageTemplate&&pageTemplate[1].includes('data/listening-word-training.js?v=')&&!externalScripts.some(x=>x.includes('data/listening-word-training.js')),'shared coach loads after evidence and before eager training modules and lazy listening/profile entries');
   ok(studyCoach.includes('eligibleSet')&&studyCoach.includes('requestVerification'),'coach must keep targeted self-verification and typed eligibility');
   ok(studyCoach.includes('indo_vocab_skill_rounds_v1')&&studyCoach.includes('round(mode,')&&studyCoach.includes('markAnswer(mode,'),'three modes must share a small stable round mechanism');
   ok(studyCoach.includes("status(mode,word")&&studyCoach.includes("mode==='quick'")&&studyCoach.includes("mode==='listen'")&&studyCoach.includes("mode==='auto'"),'skill states must have independent eligibility and due dates');
