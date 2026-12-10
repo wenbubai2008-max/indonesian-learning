@@ -6,8 +6,6 @@
     {key:'weak',title:'弱项强化',icon:'🎯',desc:'只看快练错题与阅读陌生词；掌握另需验证。',tag:'专项错词',open:function(){if(typeof window.openWeaknessV2==='function')window.openWeaknessV2();}},
     {key:'difficulty',title:'难点解释',icon:'💡',desc:'辨析易混词，理解构词和真实用法。',tag:'7 个难点',id:'difficultyModule',open:function(){showDifficultyList();if(typeof window.go==='function')window.go('difficulty');}},
     {key:'books',title:'双语书籍',icon:'📖',desc:'现代小说 · 逐段印中对照 · 书架阅读。',tag:'进入书架',open:function(){window.location.href='books/index.html';}},
-    {key:'quick',title:'快速练习',icon:'⚡',desc:'短时练习该复习的词和容易答错的词。',tag:'间隔复现',open:function(){if(typeof window.openQuickPracticeV2==='function')window.openQuickPracticeV2();}},
-    {key:'automation',title:'自动训练',icon:'⚙️',desc:'看中文选词 · 句子选词 · 拼句子 · 先想再选。',tag:'计算中',tagId:'automationTag',open:function(){if(typeof window.openAutomationTraining==='function')window.openAutomationTraining();}},
 
   ];
 
@@ -26,7 +24,6 @@
     // The library-aware VocabController owns this label once loaded; re-rendering the card must not replace it.
     if(vt&&window.VocabController&&typeof window.VocabController.updateStats==='function')window.VocabController.updateStats();
     else if(vt&&count)vt.textContent=count+' 个词';
-    if(window.AutomationTraining&&typeof window.AutomationTraining.refreshTag==='function')setTimeout(window.AutomationTraining.refreshTag,0);
   }
   window.renderHomeModules=renderHomeModules;
 
@@ -210,7 +207,7 @@
     style();
     installHistoryNavigation();
     installNavBars();
-    setTimeout(function(){renderHomeModules();installNavBars();},180);
+    setTimeout(installNavBars,180);
   }
 
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});
