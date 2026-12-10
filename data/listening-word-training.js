@@ -354,6 +354,6 @@
   window.openListeningWords=openListeningWords;
   window.ListeningWordTraining={open:openListeningWords,openWord:openWord,start:startSession,getProfileSummary,refresh:updateCard};
   window.openListeningWordTarget=openWord;
-  document.addEventListener('DOMContentLoaded',()=>{updateCard();updateMeta();});
-  setTimeout(()=>{updateCard();updateMeta();},0);
+  function initialRefresh(){updateCard();updateMeta();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialRefresh,{once:true});else initialRefresh();
 })();

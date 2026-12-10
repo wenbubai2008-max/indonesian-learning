@@ -362,7 +362,11 @@
     body.querySelectorAll('[data-vp-action]').forEach(btn=>btn.onclick=()=>{const word=btn.dataset.vpWord;if(btn.dataset.vpAction==='automation'&&typeof window.openAutomationTrainingWord==='function')window.openAutomationTrainingWord(word);else if(btn.dataset.vpAction==='quick'&&typeof window.openQuickPracticeWordV2==='function')window.openQuickPracticeWordV2(word)});
   }
   // 2026-10-14: a one-line 7-day change on the home card, so a stalled mastery count is visible without opening the trend tab.
-  let weekDelta=null,weekDeltaLoading=false;
+  let weekDelta=null,weekDeltaLoading=false,profileHistoryRequest=null;
+  function readProfileHistory(){
+    if(!profileHistoryRequest)profileHistoryRequest=fetch('data/vocab-profile-history.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).catch(e=>{profileHistoryRequest=null;throw e});
+    return profileHistoryRequest;
+  }
   function weekDeltaHTML(x){
     if(!x)return '';
     const sign=n=>(n>0?'+':'')+n,warn=x.taught>0&&x.mastered<=0;
@@ -373,8 +377,8 @@
     if(weekDelta){if(el)el.innerHTML=weekDeltaHTML(weekDelta);return}
     if(weekDeltaLoading)return;weekDeltaLoading=true;
     try{
-      const res=await fetch('data/vocab-profile-history.json?v='+Date.now(),{cache:'no-store'});if(!res.ok)return;
-      const rows=((await res.json()).snapshots||[]).filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)).sort((a,b)=>a.date.localeCompare(b.date));
+      const doc=await readProfileHistory();
+      const rows=(doc.snapshots||[]).filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)).sort((a,b)=>a.date.localeCompare(b.date));
       if(rows.length<2)return;
       const last=rows[rows.length-1],cut=new Date(Date.parse(last.date+'T00:00:00Z')-7*86400000).toISOString().slice(0,10);
       const base=rows.filter(x=>x.date<=cut).pop()||rows[0];
@@ -388,9 +392,7 @@
     if(historyState==='loading'||historyState==='ready')return;
     historyState='loading';renderDetail();
     try{
-      const res=await fetch('data/vocab-profile-history.json?v='+Date.now(),{cache:'no-store'});
-      if(!res.ok)throw new Error('HTTP '+res.status);
-      const doc=await res.json();
+      const doc=await readProfileHistory();
       if(!doc||doc.version!==1||doc.timezone!=='Asia/Jakarta'||!Array.isArray(doc.snapshots))throw new Error('Invalid history schema');
       const seen=new Set(),rows=[];
       doc.snapshots.forEach(x=>{
@@ -403,7 +405,7 @@
       });
       if(PROFILE)PROFILE.history=rows.sort((a,b)=>a.date.localeCompare(b.date));
       historyState='ready';
-    }catch(e){historyState='error';console.warn('vocab profile history unavailable',e)}
+    }catch(e){profileHistoryRequest=null;historyState='error';console.warn('vocab profile history unavailable',e)}
     renderDetail();
   }
   function openDetail(tab){if(typeof tab==='string'&&TAB_ALIAS[tab])activeTab=TAB_ALIAS[tab];ensureDetailPage();renderDetail();if(typeof window.go==='function')window.go('vocabProfileDetail');loadHistory()}
@@ -411,6 +413,6 @@
   function refreshCoachView(){markHomeDirty();const home=document.getElementById('home');if(!home||!home.classList.contains('active'))renderHomeCoach();const page=document.getElementById('vocabProfileDetail');if(page&&page.classList.contains('active'))renderDetail()}
   window.addEventListener('vocab-coach-updated',refreshCoachView);
   window.addEventListener('vocab-profile-evidence-updated',refreshCoachView);
-  async function load(){ensureStyle();try{const r=await fetch('data/vocab-profile.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);mount(await r.json())}catch(e){console.warn('vocab profile unavailable',e);const box=document.getElementById('vocabProfile');if(box)box.innerHTML='<h3 style="margin:0 0 5px;font-size:18px">个人词汇画像</h3><p style="margin:0;color:#667085;font-size:13px">暂时无法读取统计，其他学习模块可以正常使用。</p>';renderHomeCoach()}}
+  async function load(){ensureStyle();try{const r=await fetch('data/vocab-profile.json',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);mount(await r.json())}catch(e){console.warn('vocab profile unavailable',e);const box=document.getElementById('vocabProfile');if(box)box.innerHTML='<h3 style="margin:0 0 5px;font-size:18px">个人词汇画像</h3><p style="margin:0;color:#667085;font-size:13px">暂时无法读取统计，其他学习模块可以正常使用。</p>';renderHomeCoach()}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
 })();
