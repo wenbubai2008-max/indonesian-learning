@@ -135,4 +135,50 @@
   root.openExtensiveV2=()=>openReading('extensive');
   root.goReading=()=>openReading('readingPage');
   root.loadReading=root.goReading;
+  // The homepage badge needs only the local daily counter, not the training UI or bank.
+  function refreshListeningHomeCard(){
+    const progress=doc.getElementById('listenQuickProgress'),rate=doc.getElementById('listenQuickRate');
+    if(!progress&&!rate)return;
+    let date,rows={};
+    try{date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+    catch(e){date=new Date().toISOString().slice(0,10)}
+    try{rows=JSON.parse(root.localStorage.getItem('indo_listen_daily_v1')||'{}')||{}}catch(e){}
+    const row=rows[date]||{},attempts=Number(row.attempts)||0,correct=Number(row.correct)||0;
+    if(progress)progress.textContent='今日已答 '+attempts+' 题';
+    if(rate)rate.textContent=attempts?'正确率 '+Math.round(correct/attempts*100)+'%':'只听声音 · 判断意思';
+  }
+  root.refreshListeningHomeCard=refreshListeningHomeCard;
+  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',refreshListeningHomeCard,{once:true});else refreshListeningHomeCard();
+  let listeningSequence=0;
+  async function openListening(word){
+    const page=doc.getElementById('listeningWords'),body=doc.getElementById('listeningWordBody');
+    if(!page||!body)return;
+    // Preserve the old invalid-target behavior when the bank is already available.
+    if(word!==undefined&&Array.isArray(root.DAILY_VOCAB_DB)&&root.DAILY_VOCAB_DB.length&&!root.DAILY_VOCAB_DB.some(x=>x?.cn&&String(x.word||'').trim().toLowerCase()===String(word||'').trim().toLowerCase()))return false;
+    const current=()=>page.classList.contains('active');
+    if(!current()&&typeof root.go==='function')root.go('listeningWords');
+    const ticket=++listeningSequence,valid=()=>current()&&ticket===listeningSequence;
+    body.innerHTML='<div class="loading">正在准备听词训练…</div>';
+    try{
+      const ready=()=>typeof root.ListeningWordTraining?.open==='function'&&typeof root.ListeningWordTraining?.openWord==='function';
+      const tag=doc.getElementById('listeningModuleScripts')?.content?.querySelector('script[src]'),src=tag?.getAttribute('src');
+      if(!src||src.split('?')[0]!=='data/listening-word-training.js')throw Error('听词模块清单不完整');
+      await Promise.all([ensureDailyVocab(),ready()?Promise.resolve():script(src,ready,true)]);
+      if(!valid())return;
+      if(word!==undefined){
+        const result=await root.ListeningWordTraining.openWord(word);
+        if(result===false&&valid())body.innerHTML='<div class="empty">这个词不在已学词库中。</div>';
+        return result;
+      }
+      return root.ListeningWordTraining.open();
+    }catch(e){
+      if(valid()){
+        body.innerHTML='<div class="error">听词训练暂时无法加载。<button type="button" class="secondary">重试</button></div>';
+        body.querySelector('button').onclick=()=>openListening(word);
+      }
+      console.warn('listening module unavailable',e);
+    }
+  }
+  root.openListeningWords=()=>openListening();
+  root.openListeningWordTarget=word=>openListening(word);
 })(window);

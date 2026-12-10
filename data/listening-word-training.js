@@ -5,7 +5,7 @@
   const DAILY_KEY='indo_listen_daily_v1';
   const SESSION_SIZE=10;
   const FAST_MS=3000;
-  let state={pool:[],queue:[],pos:0,correct:0,fast:0,replays:0,startedAt:0,answered:false,current:null,focus:new Set()};
+  let state={pool:[],queue:[],pos:0,correct:0,fast:0,replays:0,startedAt:0,answered:false,current:null,focus:new Set()},sessionSequence=0;
 
   const $=id=>document.getElementById(id);
   const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -276,8 +276,9 @@
   }
 
   async function startSession(nextBatch){
-    const body=$('listeningWordBody');if(body)body.innerHTML='<div class="loading">正在准备已学词…</div>';
+    const ticket=++sessionSequence,body=$('listeningWordBody');if(body)body.innerHTML='<div class="loading">正在准备已学词…</div>';
     await loadFocus();
+    if(ticket!==sessionSequence||!$('listeningWords')?.classList.contains('active'))return;
     buildQueue(nextBatch);
     if(!state.queue.length){
       if(body){const n=window.VocabStudyCoach?window.VocabStudyCoach.statistics('listen').due:0;body.innerHTML='<div class="empty">'+(n?'本轮已完成，还有 '+n+' 个到期听觉词。<button id="listenMore" class="primary" type="button">继续下一组 →</button>':'当前没有到期的听词练习，等待下一次到期再验证。')+'</div>';const next=$('listenMore');if(next)next.onclick=()=>startSession(true);}
@@ -317,19 +318,7 @@
     };
   }
 
-  function todayRow(){
-    const x=allDaily()[dateJakarta()]||{};
-    return {attempts:Number(x.attempts)||0,correct:Number(x.correct)||0,fast:Number(x.fast)||0};
-  }
-
-  function updateCard(){
-    const row=todayRow(), progress=$('listenQuickProgress'), rate=$('listenQuickRate');
-    if(progress)progress.textContent='今日已答 '+row.attempts+' 题';
-    if(rate){
-      if(row.attempts)rate.textContent='正确率 '+Math.round(row.correct/row.attempts*100)+'%';
-      else rate.textContent='只听声音 · 判断意思';
-    }
-  }
+  function updateCard(){if(typeof window.refreshListeningHomeCard==='function')window.refreshListeningHomeCard()}
 
   function updateMeta(){
     const el=$('listeningWordMeta');if(!el)return;
@@ -340,20 +329,19 @@
   async function openWord(word){
     const k=String(word||'').trim().toLowerCase(),found=taughtPool().find(x=>x.word.toLowerCase()===k);
     if(!found)return false;
+    const ticket=++sessionSequence;
     if(typeof window.go==='function')window.go('listeningWords');
     const coach=window.VocabStudyCoach;
     if(coach&&!coach.eligible(k,Date.now(),'listen')){const body=$( 'listeningWordBody' );if(body)body.innerHTML='<div class="empty">这个词的听觉复习尚未到期，请按听词专项的日期验证。</div>';return true;}
     const body=$('listeningWordBody');if(body)body.innerHTML='<div class="loading">正在准备指定词听音…</div>';
-    await loadFocus();state.pool=taughtPool();state.queue=[found];state.pos=0;state.correct=0;state.fast=0;renderQuestion();return true;
+    await loadFocus();if(ticket!==sessionSequence||!$('listeningWords')?.classList.contains('active'))return;state.pool=taughtPool();state.queue=[found];state.pos=0;state.correct=0;state.fast=0;renderQuestion();return true;
   }
   function openListeningWords(){
+    ++sessionSequence;
     if(typeof window.go==='function')window.go('listeningWords');
     renderStart();
   }
 
-  window.openListeningWords=openListeningWords;
+  // SiteResources owns the public openListeningWords/openListeningWordTarget dispatchers.
   window.ListeningWordTraining={open:openListeningWords,openWord:openWord,start:startSession,getProfileSummary,refresh:updateCard};
-  window.openListeningWordTarget=openWord;
-  function initialRefresh(){updateCard();updateMeta();}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialRefresh,{once:true});else initialRefresh();
 })();

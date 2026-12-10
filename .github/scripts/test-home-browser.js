@@ -137,6 +137,16 @@ async function connect(url){
  await wait(()=>evalJS("document.getElementById('readingPage')?.classList.contains('active')&&!!document.querySelector('#readingBody .rl-text')?.textContent.trim()"),'direct historical reading route restores and renders',20000);
  assert(requests.some(p=>p.endsWith('/reading-sync.js')),'legacy archive UI requested only on entry');
  console.log('BROWSER PASS: direct historical reading route');
+ assert(!requests.some(p=>p.endsWith('/listening-word-training.js')),'listening UI is not loaded by any earlier module');
+ await click('#readingPage .navHome');
+ assert(await evalJS("document.getElementById('listenQuickProgress').textContent==='今日已答 0 题'"),'homepage listening counter is available without UI');
+ await click('#listenQuickCard');
+ await wait(()=>evalJS("document.getElementById('listeningWords').classList.contains('active')&&!!document.getElementById('listenStartBtn')"),'actual listening entry');
+ assert(requests.some(p=>p.endsWith('/listening-word-training.js')),'listening script requested on entry');
+ await click('#listenStartBtn');
+ await wait(()=>evalJS("!!document.querySelector('#listeningWordBody .listenOption')"),'actual listening exercise has answer options');
+ const answer=await evalJS("document.querySelector('#listeningWordBody .listenOption')?.textContent");assert(answer?.trim(),'nonempty real answer choices');
+ console.log('BROWSER PASS: lazy listening entry and real exercise options');
 
 })().catch(e=>{console.error(e.stack||e);console.error(chromeLog);process.exitCode=1}).finally(async()=>{
  try{ws?.close()}catch(e){}

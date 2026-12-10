@@ -138,6 +138,7 @@
     }
     if(id==='extensive'&&typeof window.openExtensiveV2==='function')setTimeout(()=>{if(currentPage()==='extensive')window.openExtensiveV2()},0);
     if(id==='readingPage'&&typeof window.goReading==='function')setTimeout(()=>{if(currentPage()==='readingPage')window.goReading()},0);
+    if(id==='listeningWords'&&typeof window.openListeningWords==='function')setTimeout(()=>{if(currentPage()==='listeningWords')window.openListeningWords()},0);
     if(id==='weakness'&&typeof window.openWeaknessV2==='function'){
       setTimeout(function(){
         if(currentPage()==='weakness')window.openWeaknessV2();

@@ -1224,6 +1224,8 @@ try {
     const readingTemplate=indexHtml.match(/<template id="readingModuleScripts">([\s\S]*?)<\/template>/);
     const readingScripts=[...(readingTemplate?.[1]||'').matchAll(/<script\s+src="([^"]+)"><\/script>/g)].map(m=>m[1].split('?')[0]);
     ok(JSON.stringify(readingScripts)===JSON.stringify(['data/reading-sync.js','data/extensive-reading-history-ui.js'])&&readingScripts.every(f=>!eager.includes('<script src="'+f+'?')),'both reading UI scripts are inert until a reading route is opened');
+    const listeningTemplate=indexHtml.match(/<template id="listeningModuleScripts">([\s\S]*?)<\/template>/);
+    ok(listeningTemplate?.[1].includes('data/listening-word-training.js?v=')&&!eager.includes('<script src="data/listening-word-training.js?')&&read('data/site-resource-loader.js').includes('root.refreshListeningHomeCard=refreshListeningHomeCard'),'listening UI is inert; homepage badge reads the local counter independently');
     const runtimeLoader=read('data/vocab-memory-feedback.js');
     ok(runtimeLoader.includes('window.ensureVocabCore=ensureVocabCore')&&runtimeLoader.includes('window.prepareVocabPage=prepareVocabPage')&&layout.includes("actual==='vocab'&&typeof window.prepareVocabPage"),'only vocabulary route starts its lazy presentation, while shared data core stays eager');
     ok(runtimeLoader.includes('window.ensureVocabRuntime=ensureVocabRuntime')&&!runtimeLoader.includes("await load('data/weakness-sync-client.js"),'vocabulary runtime and weakness synchronization have separate startup paths');
