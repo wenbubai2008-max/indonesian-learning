@@ -154,7 +154,8 @@
     if(!result||!result.isCurrent())return;
     const {date,lesson:x,isCurrent}=result;
     try{
-      await markSameDayAm(x,date,s,isCurrent);
+      // The AM-source labels are supplemental, not a prerequisite for the lesson's own exercises.
+      void markSameDayAm(x,date,s,isCurrent).catch(()=>{});
       if(!isCurrent())return;
       const body=document.getElementById('dailyBody');if(!body)return;
       const done=body.lastElementChild;
@@ -162,7 +163,10 @@
         const wrap=document.createElement('div');wrap.innerHTML=rewriteHtml(x);const node=wrap.firstElementChild;if(node){if(done)body.insertBefore(node,done);else body.appendChild(node)}
       }
       if(Array.isArray(x.rewrite)&&x.rewrite.some(r=>r&&r.kind==='challenge')&&!body.querySelector('.dailyChallengePatch')){
-        let fnNames={};try{const th=await fetchJSON('data/themes.json');(th.themes||[]).forEach(t=>(t.functions||[]).forEach(f=>{if(f&&f.id)fnNames[f.id]=f.cn||''}))}catch(e){}
+        let fnNames={};
+        if(x.rewrite.some(r=>r&&r.kind==='challenge'&&r.mode!=='retell'&&Array.isArray(r.functions)&&r.functions.length)){
+          try{const th=await fetchJSON('data/themes.json');(th.themes||[]).forEach(t=>(t.functions||[]).forEach(f=>{if(f&&f.id)fnNames[f.id]=f.cn||''}))}catch(e){}
+        }
         if(!isCurrent())return;
         const wrap=document.createElement('div');wrap.innerHTML=challengeHtml(x,fnNames);const node=wrap.firstElementChild;if(node){if(done)body.insertBefore(node,done);else body.appendChild(node)}
       }

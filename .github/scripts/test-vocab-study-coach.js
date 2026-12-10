@@ -203,3 +203,13 @@ console.log('Stale-word quick practice tests passed: 4 stalest words reserved, w
   assert.deepEqual(after.progress,S.coach.dailyProgress(start+1000));
 }
 console.log('Homepage shared-plan snapshot tests passed.');
+
+// Batch status reading is exactly equivalent to independent status calls and reads the pool only once.
+{
+  const P=app(['satu','dua','tiga']);let reads=0;P.root.WeaknessPool.all=()=>{reads++;return []};
+  P.quick('satu',true,start);P.listen('dua','fast_first',start);
+  const pairs=['quick','listen','auto'].flatMap(mode=>['satu','dua','tiga','missing'].map(word=>[mode,word]));
+  const expected=pairs.map(([m,w])=>P.coach.status(m,w,start));reads=0;
+  const reader=P.coach.statusReader(start);assert.deepEqual(pairs.map(([m,w])=>reader(m,w)),expected);assert.equal(reads,1);
+  P.quick('tiga',true,start+1000);assert.equal(P.coach.statusReader(start+1000)('quick','tiga').last_today,true);
+}

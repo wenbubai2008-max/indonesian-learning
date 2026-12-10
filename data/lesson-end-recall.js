@@ -40,9 +40,10 @@
     return out;
   }
   function masteredSet(){try{const p=root.WeaknessPool,rows=p&&typeof p.all==='function'?p.all().filter(x=>x&&x.status==='mastered'):(p&&p.listMastered?p.listMastered():[]);return new Set(rows.map(x=>norm(x&&x.word)));}catch(e){return new Set();}}
-  function practicedToday(word,now){const c=root.VocabStudyCoach;if(!c||typeof c.status!=='function')return false;
-    return ['quick','listen','auto'].some(m=>{try{const s=c.status(m,word,now);return !!(s&&s.last_today);}catch(e){return false;}});}
-  function autoChecked(word,now){const c=root.VocabStudyCoach;try{const s=c&&c.status('auto',word,now);return !!(s&&s.last_at);}catch(e){return false;}}
+  function makeStatusReader(now){const c=root.VocabStudyCoach;if(!c||typeof c.status!=='function')return ()=>null;
+    return typeof c.statusReader==='function'?c.statusReader(now):(mode,word)=>c.status(mode,word,now);}
+  function practicedToday(word,readStatus){return ['quick','listen','auto'].some(m=>{try{const s=readStatus(m,word);return !!(s&&s.last_today);}catch(e){return false;}});}
+  function autoChecked(word,readStatus){try{const s=readStatus('auto',word);return !!(s&&s.last_at);}catch(e){return false;}}
   const RANK={fail:0,slow:1,'':2,fast:3};
 
   // Picks are frozen per lesson so a refresh shows the same words with their answers.
@@ -52,15 +53,15 @@
   function select(date,session,now=Date.now()){
     const state=load(),id=date+'-'+session;
     if(state.lessons[id]&&Array.isArray(state.lessons[id].words)){const mastered=masteredSet();return state.lessons[id].words.filter(w=>!mastered.has(norm(w.word))).slice();}
-    const mastered=masteredSet(),yesterday=shift(date,-1);
-    const ok=x=>!mastered.has(norm(x.word))&&!practicedToday(x.word,now);
+    const mastered=masteredSet(),yesterday=shift(date,-1),readStatus=makeStatusReader(now);
+    const ok=x=>!mastered.has(norm(x.word))&&!practicedToday(x.word,readStatus);
     const main=taughtOn(yesterday,session).filter(ok);
     const focus=focusSet(),fo=w=>focus.has(norm(w))?0:1;
     let words=main.map(x=>({word:x.word,cn:x.cn,group:'yesterday'})).sort((a,b)=>fo(a.word)-fo(b.word));
     if(session==='pm'){
       const taken=new Set(words.map(x=>norm(x.word))),pool=[],seen=new Set();
       (root.DAILY_VOCAB_DB||[]).forEach(x=>{const k=norm(x&&x.word),f=String(x&&x.first_seen||'').slice(0,10);if(!k||!x.cn||seen.has(k)||taken.has(k)||!/^\d{4}-\d{2}-\d{2}$/.test(f))return;seen.add(k);
-        const age=diff(f,date);if(age<2||age>30||!ok(x)||autoChecked(x.word,now))return;
+        const age=diff(f,date);if(age<2||age>30||!ok(x)||autoChecked(x.word,readStatus))return;
         const r=state.words[k];if(r&&r.day>=yesterday)return; // recalled at the previous lesson end or earlier today
         pool.push({word:x.word,cn:x.cn,age,prev:r&&r.result||''});});
       const rank=x=>RANK[x.prev]-(focus.has(norm(x.word))?0.5:0); // a focus word comes right after earlier misses

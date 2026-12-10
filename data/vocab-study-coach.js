@@ -16,7 +16,8 @@
   const time=v=>{const n=typeof v==='number'?v:Date.parse(String(v||''));return Number.isFinite(n)&&n>0?n:0};
   const read=(key,fallback)=>{try{const x=JSON.parse(root.localStorage.getItem(key)||'null');return x&&typeof x==='object'?x:fallback}catch(e){return fallback}};
   const write=(key,x)=>{try{root.localStorage.setItem(key,JSON.stringify(x));return true}catch(e){return false}};
-  function day(now){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(now)),m=Object.fromEntries(p.filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));return m.year+'-'+m.month+'-'+m.day}
+  const dayFormatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'});
+  function day(now){const p=dayFormatter.formatToParts(new Date(now)),m=Object.fromEntries(p.filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));return m.year+'-'+m.month+'-'+m.day}
   function taught(){const m=new Map();(root.DAILY_VOCAB_DB||[]).forEach(x=>{const k=norm(x&&x.word);if(k&&x.cn&&!m.has(k))m.set(k,{word:x.word,cn:x.cn,last_seen:x.last_seen||x.first_seen||'',first:String(x.first_seen||'').slice(0,10)})});return m}
   // Age in Jakarta days since the word was FIRST formally taught (first_seen), not since it last appeared in a lesson.
   function ageDays(first,now){if(!/^\d{4}-\d{2}-\d{2}$/.test(first||''))return null;const a=Date.parse(first+'T00:00:00Z'),b=Date.parse(day(now)+'T00:00:00Z');return Number.isFinite(a)&&Number.isFinite(b)?Math.round((b-a)/DAY):null}
@@ -43,6 +44,8 @@
     }catch(e){}
     return {items:taught(),mastered,weak,excluded,quick:read('indo_quick_practice_state',{}),listen:read('indo_listen_stats_v1',{}),auto:read('indo_automation_training_state_v1',{}),requests:read(KNOWN_KEY,{}),recall:recallMap()};
   }
+  // A synchronous selection pass shares a single read-only snapshot; never reuse it across user actions.
+  function statusReader(now=Date.now()){const src=snapshot();return (mode,word)=>status(mode,word,now,src)}
   function status(mode,word,now=Date.now(),src){
     const s=src||snapshot(),k=norm(word),item=s.items.get(k);if(!item||!['quick','listen','auto'].includes(mode)||s.mastered[k]||(s.excluded?s.excluded.has(k):root.WeaknessPool?.isExcluded?.(word)))return null;
     const old=s[mode][k]||s[mode][item.word]||{},mastered=s.mastered[k]||null,weak=s.weak[k]||null;
@@ -208,7 +211,7 @@
   const assigned=(mode,now=Date.now())=>plan(now).filter(x=>x.mode===mode);
   const eligible=(word,now=Date.now(),mode='auto')=>{const x=status(mode,word,now);return !!x&&x.ready};
   const eligibleSet=(now=Date.now(),mode='auto')=>new Set(candidates(mode,now).map(x=>norm(x.word)));
-  root.VocabStudyCoach={day,status,candidates,statistics,round,markAnswer,plan,assigned,assignedSet:(mode,now=Date.now())=>new Set(assigned(mode,now).map(x=>norm(x.word))),dailyProgress:progress,planSummary,detail,eligible,eligibleSet,supplement:(mode,now=Date.now(),max=10)=>candidates(mode,now).slice(0,max),quickSupplement:(now=Date.now(),max=10)=>candidates('quick',now).slice(0,max),pendingSet:()=>new Set(Object.keys(read(KNOWN_KEY,{}))),requestVerification,clearRequest,newWordCoverage,words:()=>[...taught().values()]};
+  root.VocabStudyCoach={day,status,statusReader,candidates,statistics,round,markAnswer,plan,assigned,assignedSet:(mode,now=Date.now())=>new Set(assigned(mode,now).map(x=>norm(x.word))),dailyProgress:progress,planSummary,detail,eligible,eligibleSet,supplement:(mode,now=Date.now(),max=10)=>candidates(mode,now).slice(0,max),quickSupplement:(now=Date.now(),max=10)=>candidates('quick',now).slice(0,max),pendingSet:()=>new Set(Object.keys(read(KNOWN_KEY,{}))),requestVerification,clearRequest,newWordCoverage,words:()=>[...taught().values()]};
   root.addEventListener('automation-training-updated',e=>{const d=e&&e.detail||{};if(d.word&&d.state)clearRequest(d.word,d.state.last_at)});
   // Freeze only the small recommendation list, never freeze any mode's full eligible vocabulary.
   if(root.document){if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',()=>dailySession());else dailySession()}

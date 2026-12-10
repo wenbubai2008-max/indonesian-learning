@@ -750,6 +750,11 @@ try {
   ok(/pmTimeForDate\(info\.date\)/.test(polish), 'completion toast uses date-aware PM time');
 
   const light = read('data/daily-light-test.js');
+  if(process.env.GUARD_BASELINE_TREE!=='1'){
+    ok(read('data/lesson-end-recall.js').includes('readStatus=makeStatusReader(now)')&&read('data/vocab-study-coach.js').includes('function statusReader(now=Date.now())'),'lesson recall shares one coach snapshot per selection');
+    ok(indexHtml.includes('function prefetchPublishedToday()')&&indexHtml.includes("if(hasSession(TODAY,s))fetchText('data/daily/'"),'only published today lessons are prefetched');
+    try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-lesson-end-recall.js')],{stdio:'pipe'});ok(true,'lesson recall eligibility and batched reads regression')}catch(e){ok(false,'lesson recall test: '+String(e.stderr||e.message))}
+  }
   ok(/function choiceAnswerIndex/.test(light) && /it\.answer_index/.test(light) && /it\.answer/.test(light), 'PM choice renderer supports canonical answer_index and legacy answer fallback');
   ok(/if\(!ok\)btn\.classList\.add\('wrong'\)/.test(light) && /data-correct=['\"]?1/.test(light), 'PM choice UI distinguishes correct green from wrong red');
   ok(/function selfCheckHtml\(items\)/.test(light) && !/function selfCheckHtml\([^)]*\)\{return ''/.test(light), 'PM self_check is rendered');
