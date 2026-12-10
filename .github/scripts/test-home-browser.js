@@ -1,0 +1,109 @@
+'use strict';
+// Full browser smoke test using the runner's Chrome/Chromium and Node's native WebSocket.
+// No real learning records, no remote service, no writeable server, no production URL.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),http=require('node:http'),net=require('node:net'),cp=require('node:child_process');
+const root=path.resolve(__dirname,'../..'),prefix='/indonesian-learning/';
+const index=JSON.parse(fs.readFileSync(path.join(root,'data/daily/index.json'),'utf8'));
+const today=index.dates.filter(x=>x.am&&x.pm).map(x=>x.date).sort().at(-1);
+assert(today,'need a real published AM and PM pair');
+const lessons=Object.fromEntries(['am','pm'].map(s=>[s,JSON.parse(fs.readFileSync(path.join(root,'data/daily/'+today+'-'+s+'.json'),'utf8'))]));
+const browser=process.env.HOME_BROWSER_BIN||['google-chrome','chromium','chromium-browser','google-chrome-stable'].map(x=>{try{return cp.execFileSync('which',[x],{encoding:'utf8'}).trim()}catch(e){return ''}}).find(Boolean);
+assert(browser,'Chrome/Chromium required for front-end browser acceptance');
+const profile=fs.mkdtempSync(path.join(os.tmpdir(),'indo-home-browser-'));
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+const requests=[],bankPending=[],indexPending=[];let holdBank=true,holdIndex=true,chrome,ws,server,chromeLog='';
+function sendFile(res,file){
+ const ext=path.extname(file),mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp'}[ext]||'application/octet-stream';
+ try{const bytes=fs.readFileSync(file);res.writeHead(200,{'Content-Type':mime+'; charset=utf-8','Cache-Control':'no-store'});res.end(bytes)}
+ catch(e){res.writeHead(404);res.end('Not found')}
+}
+async function wait(test,label,timeout=10000){
+ const until=Date.now()+timeout;let last;
+ while(Date.now()<until){try{if(await test())return}catch(e){last=e}await delay(60)}
+ throw Error('Browser timeout: '+label+(last?' / '+last.message:''));
+}
+async function connect(url){
+ ws=new WebSocket(url);await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true})});
+ let id=0;const inflight=new Map();
+ ws.addEventListener('message',ev=>{const m=JSON.parse(ev.data);if(m.id&&inflight.has(m.id)){const x=inflight.get(m.id);inflight.delete(m.id);m.error?x.reject(Error(m.error.message)):x.resolve(m.result)}});
+ return (method,params={})=>new Promise((resolve,reject)=>{const n=++id;inflight.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}))});
+}
+(async()=>{
+ server=http.createServer((req,res)=>{
+  const url=new URL(req.url,'http://127.0.0.1');const p=url.pathname;requests.push(p);
+  if(req.method!=='GET'||!p.startsWith(prefix)){res.writeHead(403);res.end();return}
+  const file=path.resolve(root,decodeURIComponent(p.slice(prefix.length)||'index.html'));
+  if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return}
+  if(p===prefix+'data/vocab-data.js'&&holdBank){bankPending.push(()=>sendFile(res,file));return}
+  if(p===prefix+'data/daily/index.json'&&holdIndex){indexPending.push(ok=>{if(ok)sendFile(res,file);else{res.writeHead(500);res.end('Simulated index failure')}});return}
+  sendFile(res,file);
+ });
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const origin='http://127.0.0.1:'+server.address().port;
+ const probe=net.createServer();
+ await new Promise(r=>probe.listen(0,'127.0.0.1',r));
+ const port=probe.address().port;
+ await new Promise(r=>probe.close(r));
+ chrome=cp.spawn(browser,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-sync','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1','--disable-gpu','--disable-extensions','--disable-component-update','--remote-debugging-port='+port,'--remote-debugging-address=127.0.0.1','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','pipe']});
+ chrome.stderr.on('data',x=>chromeLog=(chromeLog+String(x)).slice(-2000));
+ let targets=[];
+ await wait(async()=>{
+   if(chrome.exitCode!==null)throw Error('Chrome exited '+chrome.exitCode);
+   const r=await fetch('http://127.0.0.1:'+port+'/json/list',{signal:AbortSignal.timeout(1000)});
+   targets=await r.json();return targets.some(t=>t.type==='page'&&t.webSocketDebuggerUrl);
+ },'Chrome debugger startup',30000);
+ const c=await connect(targets.find(t=>t.type==='page').webSocketDebuggerUrl);
+ await c('Page.enable');await c('Runtime.enable');await c('Network.enable');
+ // Block all requests to external HTTPS services (including the real sync worker).
+ await c('Network.setBlockedURLs',{urls:['https://*','http://github.com/*','http://*.github.io/*']});
+ await c('Network.setCacheDisabled',{cacheDisabled:true});
+ const stamp=Date.parse(today+'T20:00:00+07:00');
+ await c('Page.addScriptToEvaluateOnNewDocument',{source:'{const D=Date,off='+stamp+'-D.now();globalThis.Date=new Proxy(D,{construct(t,a){return Reflect.construct(t,a.length?a:[D.now()+off])},apply(){return new D(D.now()+off).toString()},get(t,k){return k==="now"?()=>D.now()+off:Reflect.get(t,k)}})}'});
+ const evalJS=async expression=>{const r=await c('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value};
+ const click=async selector=>{
+   const pt=await evalJS('(()=>{const e=document.querySelector('+JSON.stringify(selector)+');if(!e)throw Error("missing button");e.scrollIntoView({block:"center"});const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,w:r.width,h:r.height}})()');
+   assert(pt.w>0&&pt.h>0,'button actually visible: '+selector);
+   await c('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,x:pt.x,y:pt.y});
+   await c('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,x:pt.x,y:pt.y});
+ };
+ const visibleCards=()=>evalJS("Array.from(document.querySelectorAll('#homeModules [data-home-module]')).filter(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0).length===6");
+ const status=(s,t)=>evalJS("document.getElementById("+JSON.stringify(s+'Status')+")?.textContent==="+JSON.stringify(t));
+ const lessonVisible=s=>evalJS("document.getElementById('daily')?.classList.contains('active')&&document.getElementById('dailyTitle')?.textContent==="+JSON.stringify(lessons[s].title)+"&&document.querySelectorAll('#dailyBody .dailyFixSec').length>0");
+ const navHome=()=>click('#daily .navHome');
+ await c('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+ await c('Page.navigate',{url:origin+prefix+'index.html'});
+ await wait(()=>evalJS("typeof openHomeLesson==='function'&&document.readyState==='loading'"),'early inline ready before delayed vocab');
+ await wait(()=>indexPending.length&&bankPending.length,'index started while vocab response still blocked');
+ assert(await visibleCards(),'all six tool cards visible before script chain finishes');
+ assert(await status('pm','正在检查'),'pending index is checking, not missing');
+ await click('#pmEntry');
+ await wait(()=>requests.includes(prefix+'data/daily/'+today+'-pm.json'),'early click requests actual PM while banks/index blocked');
+ assert(await evalJS("document.getElementById('pmEntry').textContent==='正在读取课程…'"),'early click shows feedback');
+ holdBank=false;bankPending.splice(0).forEach(fn=>fn());
+ await wait(()=>lessonVisible('pm'),'actual PM body rendered before index returns');
+ assert(holdIndex&&indexPending.length>0,'PM is independent from the pending index');
+ console.log('BROWSER PASS: desktop cold start, all tools visible, early PM click, lesson before index');
+ holdIndex=false;indexPending.splice(0).forEach(fn=>fn(false));
+ await navHome();
+ await wait(()=>status('am','暂时无法确认'),'failed index status');
+ assert(await status('pm','已生成'),'confirmed PM remains ready despite index failure');
+ assert(await evalJS("!document.getElementById('amStatusRetry').hidden"),'retry is available');
+ await click('#amStatusRetry');await wait(()=>status('am','已生成'),'index retry succeeds');
+ await click('#amEntry');await wait(()=>lessonVisible('am'),'actual AM click after retry');
+ console.log('BROWSER PASS: index failure and real retry, AM and PM navigation');
+ await evalJS("localStorage.setItem('done_"+today+"_am','1');true");
+ await c('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ await c('Page.navigate',{url:origin+prefix+'index.html?mobile=1'});
+ await wait(()=>evalJS("document.readyState==='complete'&&typeof openHomeLesson==='function'"),'mobile load');
+ await wait(visibleCards,'six mobile cards');
+ assert(await status('am','已完成'),'local completed record survives reload');
+ await click('#pmEntry');await wait(()=>lessonVisible('pm'),'mobile PM entry');
+ await navHome();await click('#amEntry');await wait(()=>lessonVisible('am'),'mobile AM entry');
+ console.log('BROWSER PASS: mobile 390px, completion record, real AM/PM clicks');
+
+})().catch(e=>{console.error(e.stack||e);console.error(chromeLog);process.exitCode=1}).finally(async()=>{
+ try{ws?.close()}catch(e){}
+ try{chrome?.kill('SIGKILL')}catch(e){}
+ if(server){server.closeAllConnections?.();server.close()}
+ await delay(150);try{fs.rmSync(profile,{recursive:true,force:true})}catch(e){}
+});

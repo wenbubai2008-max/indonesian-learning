@@ -614,9 +614,11 @@ try {
   ok(!/homeModulesCompact|homeMod(?:Vocab|Reading|Quick|Weak|Automation|Difficulty)/.test(layout), '2026-10-14: home-modules-layout.js must not restyle/reorder the tool cards after load (daily-width-fix.css is the single source of the card grid, colours, sizes and order)');
   ok(css.includes('min-height:139px!important') && css.includes('#home .modules>.module:hover{transform:translateY(-2px)'), 'first-paint card CSS owns final card height and hover effect');
   const indexHtml = read('index.html');
-  ok(homeKeys(layout).startsWith(hasBooksShelf?'reading,vocab,roots,weak,difficulty,books':'reading,vocab,roots,weak,difficulty'), 'JS card order matches the protected order in this worktree');
+  const staticHome=indexHtml.match(/<div class="modules" id="homeModules">([\s\S]*?)<\/div>\s*<\/section>/);
+  const cardKeys=staticHome?[...staticHome[1].matchAll(/data-home-module="(\w+)"/g)].map(x=>x[1]).join(','):'';
+  ok((process.env.GUARD_BASELINE_TREE==='1'?cardKeys||homeKeys(layout):cardKeys)===(hasBooksShelf?'reading,vocab,roots,weak,difficulty,books':'reading,vocab,roots,weak,difficulty'), 'homepage card order matches protected order');
   if(hasBooksShelf){
-    ok(layout.includes("key:'books'") && layout.includes("books/index.html"), 'bilingual bookshelf homepage shortcut exists');
+    ok((indexHtml.includes('data-home-module="books"')&&indexHtml.includes('books/index.html'))||(process.env.GUARD_BASELINE_TREE==='1'&&layout.includes("key:'books'")&&layout.includes("books/index.html")), 'bilingual bookshelf homepage shortcut exists');
     const bookPage = read('books/index.html');
     ok(bookPage.includes('id="bookGrid"') && bookPage.includes('id="readerPage"'), 'bookshelf and reader entrypoints exist');
     const encryptedBook = 'books/private/seporsi-claude-v1.enc.json';
@@ -668,9 +670,9 @@ try {
   ok(layout.includes("data/difficulty-lessons.js?v=") && /window\.showDifficultyList\s*=\s*showDifficultyList/.test(layout), 'homepage script lazy-loads the difficulty lessons from a stub');
   ok(/<section id="difficulty" class="page">/.test(read('index.html')), 'index keeps the difficulty page placeholder (hash/history navigation needs it at load)');
   ok(['difficulty01','difficulty02','difficulty03','difficulty04','difficulty05','difficulty06','difficulty07'].every(id => diffLessons.includes('id="'+id+'"')) && diffLessons.includes('window.__difficultyLessons=') && diffLessons.includes('window.answerDpQuiz=') && diffLessons.includes('window.openDifficulty07='), 'difficulty-lessons.js defines all 7 lessons and their handlers');
-  ok(layout.includes("key:'roots'") && layout.includes("root-families/index.html"), 'root family homepage shortcut exists');
-  ok(layout.includes('const HOME_MODULES=[') && layout.includes('window.renderHomeModules=renderHomeModules'), 'homepage has one HOME_MODULES renderer');
-  ok(indexHtml.includes('<div class="modules" id="homeModules"></div>'), 'index keeps only the homepage module mount point');
+  ok((indexHtml.includes('data-home-module="roots"')&&indexHtml.includes('root-families/index.html'))||(process.env.GUARD_BASELINE_TREE==='1'&&layout.includes("key:'roots'")&&layout.includes("root-families/index.html")), 'root family homepage shortcut exists');
+  ok(layout.includes('window.renderHomeModules=renderHomeModules')&&(process.env.GUARD_BASELINE_TREE==='1'||!layout.includes('box.replaceChildren()')),'homepage updater preserves static cards');
+  ok(!!staticHome||(process.env.GUARD_BASELINE_TREE==='1'&&indexHtml.includes('<div class="modules" id="homeModules"></div>')),'homepage tools exist at first paint');
   const rootData=readJSON('root-families/roots.json');
   const rootPage=read('root-families/index.html');
   ok(rootData.version===1 && Array.isArray(rootData.families) && rootData.families.length>=100, 'root family library has 100+ expandable records');
@@ -689,7 +691,7 @@ try {
   // Now: every homepage JS/CSS file that changed since the base commit must carry a different ?v= than the base.
   // Data files rewritten by the lesson/reading bots and the hash-injected profile UI manage their own loading.
   (process.env.GUARD_BASELINE_TREE==='1'?function(){}:cacheKeyBumpCheck)(indexHtml);
-  ok(!/<div class="modules"[^>]*>\s*<button/s.test(indexHtml), 'index does not hard-code homepage cards');
+  ok(process.env.GUARD_BASELINE_TREE==='1'||(!!staticHome&&cardKeys.split(',').length===6&&!layout.includes('const HOME_MODULES=[')), 'static HTML is the single source of the six tool cards');
   if(fs.existsSync(rel('data/home-modules-stability.js'))){
     const stability = read('data/home-modules-stability.js');
     ok(/Retired 2026-09-19/.test(stability) && !/const ORDER=|MutationObserver/.test(stability), 'retired homepage stability script cannot reorder cards');
@@ -710,13 +712,24 @@ try {
   const historyV2 = read('data/history-v2.js');
   ok(historyV2.includes("const PM_SWITCH_DATE='2026-09-16'") && /pmTimeForDate\(d\)/.test(historyV2), 'loaded lesson renderer handles 18:00/19:00 by lesson date');
   if(process.env.GUARD_BASELINE_TREE!=='1'){
-    ok(historyV2.includes('async function resolveDaily(s,want)')&&historyV2.includes('if(exists(want,s))return')&&historyV2.includes('await loadArchive()'),'known lessons open directly; missing lessons share the publication index refresh');
+    ok(historyV2.includes('async function resolveDaily(s,want)')&&historyV2.includes('if(exists(want,s))return')&&historyV2.includes('await loadArchive()')&&historyV2.includes('if(want===TODAY)')&&historyV2.includes('if(e.status!==404)throw e'),'current lesson request bypasses index; only confirmed missing lessons fall back');
     ok(historyV2.includes('ticket===dailyLoadSequence')&&historyV2.includes('x.session!==s')&&layout.includes('history.state?.lesson'),'lesson navigation rejects stale responses and restores the requested session');
     try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-daily-navigation.js')],{stdio:'pipe'});ok(true,'daily navigation tests pass')}catch(e){ok(false,'daily navigation tests: '+String(e.stderr||e.message))}
   }
 
   if(process.env.GUARD_BASELINE_TREE!=='1'){
-    ok(!/\{key:'(?:quick|automation)'/.test(layout)&&!layout.includes('setTimeout(function(){renderHomeModules()'),'hidden duplicate training cards are not created or counted, and home tools render once');
+    ok(!/\{key:'(?:quick|automation)'/.test(layout)&&!layout.includes('setTimeout(function(){renderHomeModules()')&&!/data-home-module="(?:quick|automation)"[^>]*>/.test(staticHome?.[1]||''),'hidden duplicate training cards are not created');
+    ok(indexHtml.indexOf('loadArchive();\n</script>')<indexHtml.indexOf('<script src="data/vocab-data.js')&&indexHtml.includes('window.openHomeLesson=openHomeLesson'),'index starts before vocabulary; early course click is wired');
+    try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-home-first-paint.js')],{stdio:'pipe'});ok(true,'homepage early status, click replay and index failure/retry tests pass')}catch(e){ok(false,'homepage early status test: '+String(e.stderr||e.message))}
+    // Browser acceptance on frontend PRs; do not add another workflow or touch release jobs.
+    if(process.env.GITHUB_EVENT_NAME==='pull_request'){
+      let changed=false;
+      try{changed=!!require('child_process').execFileSync('git',['diff','--name-only','HEAD^','HEAD','--','index.html','data/home-modules-layout.js','data/history-v2.js','data/site-resource-loader.js','.github/scripts/test-home-browser.js'],{encoding:'utf8'}).trim()}catch(e){changed=true}
+      if(changed){
+        try{const log=require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-home-browser.js')],{stdio:'pipe',timeout:100000});console.log(String(log));ok(true,'real Chromium browser: desktop cold start, index failure/retry and mobile AM/PM clicks')}
+        catch(e){ok(false,'real Chromium browser acceptance: '+String(e.stderr||e.message).slice(-4000))}
+      }
+    }
     try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-home-request-cache.js')],{stdio:'pipe'});ok(true,'homepage request cache shares course responses, keeps independent JSON and retries failures')}catch(e){ok(false,'homepage request cache test: '+String(e.stderr||e.message))}
   }
   if(process.env.GUARD_BASELINE_TREE!=='1'){
