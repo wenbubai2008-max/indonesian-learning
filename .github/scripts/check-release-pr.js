@@ -3,11 +3,11 @@
 /** Read-only PR release gate. Baseline is the exact PR base SHA; candidate is the exact PR head SHA. */
 const fs=require('node:fs'),cp=require('node:child_process'),crypto=require('node:crypto');
 const {plan}=require('./plan-lesson-publication');
-const {collectReviewHistory}=require('./validate-lesson-candidate');
+const {collectReviewHistory,pmReviewCandidates}=require('./validate-lesson-candidate');
 const sha256=x=>crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const pattern=/^lesson-release-(\d{4}-\d{2}-\d{2})-(am|pm)$/;
-function inspect({baseSha,headSha,branch,files,read}){
+function inspect({baseSha,headSha,branch,files,read,baselineRoot}){
  const errors=[],add=(code,detail)=>errors.push({code,detail});
  const match=pattern.exec(branch||'');
  if(!match)add('RELEASE_BRANCH_INVALID','Expected exact lesson-release-YYYY-MM-DD-am|pm');
@@ -38,7 +38,7 @@ function inspect({baseSha,headSha,branch,files,read}){
      source.index_hash!==sha256(index)||source.rules_hash!==sha256(rules))
     add('CONTEXT_SOURCE_MISMATCH','Context must be built from the exact current baseline sources');
   const result=plan({lesson,index,runtime,rules,expectedDate:date,expectedSession:session,
-    mainHead:baseSha,sameDayAm,previousPm,reviewHistory:history});
+    mainHead:baseSha,sameDayAm,previousPm,reviewHistory:history,getEligibleReview:baselineRoot?pmReviewCandidates(date,session,rules,baselineRoot):undefined});
   if(!result.ok||result.status!=='ready')errors.push(...(result.errors||[{code:'PLAN_NOT_READY',detail:result.status}]));
   if(result.ok&&result.status==='ready'&&!equal(next,JSON.parse(result.files[1].content)))
     add('INDEX_TRANSACTION_MISMATCH','Index differs from exact two-file publication plan; historical rows/other session cannot change');
@@ -61,7 +61,7 @@ if(require.main===module){
   // falsely counts main-only changes when the release branch is behind main.
   // inspect still validates eligibility and the exact index against baseSha.
   const files=git('diff','--name-only',baseSha+'...'+headSha).split('\n').filter(Boolean);
-  const report=inspect({baseSha,headSha,branch,files,read});
+  const report=inspect({baseSha,headSha,branch,files,read,baselineRoot:require('node:path').resolve(__dirname,'../..')});
   console.log('RELEASE_PREFLIGHT '+JSON.stringify(report));
   if(!report.ok)process.exitCode=1;
  }catch(e){console.error('RELEASE_PREFLIGHT '+JSON.stringify({ok:false,status:'blocked',errors:[{code:'GIT_OR_INPUT_ERROR',detail:String(e.message||e)}]}));process.exitCode=1;}

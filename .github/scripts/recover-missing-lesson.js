@@ -9,7 +9,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const {plan}=require('./plan-lesson-publication');
-const {collectReviewHistory}=require('./validate-lesson-candidate');
+const {collectReviewHistory,pmReviewCandidates}=require('./validate-lesson-candidate');
 
 const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')&&
   !Number.isNaN(Date.parse(s+'T00:00:00Z'))&&
@@ -25,7 +25,7 @@ const json=(x)=>JSON.stringify(x,null,2)+'\n';
 
 function recover({
   date,session,mainHead,index,runtime,rules,read,originalCandidate,
-  planner=plan,historyBuilder=collectReviewHistory
+  planner=plan,historyBuilder=collectReviewHistory,baselineRoot
 }){
   requireIt(validDate(date)&&['am','pm'].includes(session),'TARGET_INVALID','Expected real YYYY-MM-DD and am|pm');
   requireIt(/^[a-f0-9]{40}$/i.test(mainHead||''),'HEAD_INVALID','A pinned 40-character main SHA is required');
@@ -60,7 +60,7 @@ function recover({
     try{
       const planned=planner({
         lesson:originalCandidate,index,runtime,rules,expectedDate:date,
-        expectedSession:session,mainHead,sameDayAm,previousPm,reviewHistory
+        expectedSession:session,mainHead,sameDayAm,previousPm,reviewHistory,getEligibleReview:baselineRoot?pmReviewCandidates(date,session,rules,baselineRoot):undefined
       });
       if(planned.ok&&planned.status==='ready'&&planned.files?.length===2&&
         planned.files[0].path===target&&planned.files[1].path==='data/daily/index.json'){
@@ -109,7 +109,7 @@ function run(args,root=process.cwd()){
   const outcome=recover({
     date:a.date,session:a.session,mainHead:a['main-head'],originalCandidate,
     index:read('data/daily/index.json'),runtime:read('data/learning-runtime.json'),
-    rules:read('data/learning-pool-rules.json'),read
+    rules:read('data/learning-pool-rules.json'),read,baselineRoot:root
   });
   if(outcome.status==='ready'&&a.write){
     requireIt(!fs.existsSync(resolve(outcome.target)),'TARGET_RACE','Lesson unexpectedly exists; refusing overwrite');

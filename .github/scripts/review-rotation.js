@@ -157,7 +157,7 @@ function checkCore({date,session,runtime,reviewHistory,selected}){
 }
 
 /** Returns validator errors [{code,detail}] for a PM candidate; empty when compliant or when alternatives are insufficient. */
-function checkPm({date,runtime,rotation,reviewHistory,review,application,newWords,amReview}){
+function checkPm({date,runtime,rotation,reviewHistory,review,application,newWords,amReview,eligibleReview}){
  const cfg=config(rotation,date),errors=[];
  if(!cfg.recent&&!cfg.focus&&!cfg.appAm)return errors;
  const ctx=analyze({date,session:'pm',runtime,reviewHistory,ledger:cfg.ledger});
@@ -169,12 +169,14 @@ function checkPm({date,runtime,rotation,reviewHistory,review,application,newWord
   if(excess>0&&alts.length>=excess)errors.push({code:'PM_RECENT_CORE_LIMIT',detail:'At most '+cfg.recent.max+' core-review words may come from the last '+cfg.recent.days+' days while '+alts.length+' eligible low-exposure alternatives exist; selected: '+recent.join(', ')});
  }
  if(cfg.focus){
+  const selectable=eligibleReview?new Set(eligibleReview):null;
+  const focusAlternatives=selectable?alts.filter(w=>selectable.has(w)):alts;
   const focusSel=review.filter(w=>ctx.focus.has(w));
   const excess=focusSel.length-cfg.focus.max;
-  const nonFocusAlts=alts.filter(w=>!ctx.focus.has(w));
+  const nonFocusAlts=focusAlternatives.filter(w=>!ctx.focus.has(w));
   if(excess>0&&nonFocusAlts.length>=excess)errors.push({code:'PM_FOCUS_MIX_HIGH',detail:'Use at most '+cfg.focus.max+' focus_pool words among the core reviews when non-focus eligible alternatives exist; selected '+focusSel.length+': '+focusSel.join(', ')});
   const lack=cfg.focus.min-focusSel.length;
-  const focusAlts=alts.filter(w=>ctx.focus.has(w));
+  const focusAlts=focusAlternatives.filter(w=>ctx.focus.has(w));
   if(lack>0&&focusAlts.length>=lack&&review.length>=4)errors.push({code:'PM_FOCUS_MIX_LOW',detail:'Use at least '+cfg.focus.min+' focus_pool words when eligible focus alternatives exist; selected '+focusSel.length});
  }
  if(cfg.appAm){
@@ -402,7 +404,7 @@ function rank({date,session='pm',runtime,rotation,reviewHistory,longHistory=null
  // Words actively used very recently (or on a streak): keep them out of tonight's reading/dialogue/examples too.
  const avoid=L?items.filter(x=>!used.has(x.word)&&!amSet.has(x.word)&&x.blocked_by.some(r=>r.startsWith('active_')||r.startsWith('streak_'))).map(x=>x.word).sort():[];
  return {date,session,review_cycle:cycle,card_weekly:cardInfo?{...cardInfo,blocked_count:cardInfo.blocked.length,blocked:cardInfo.blocked.slice(0,40)}:null,review_sweep:sweepInfo?{...sweepInfo,passed_count:sweepInfo.passed.length,passed:sweepInfo.passed.slice(0,40)}:null,review_pool_size:items.length,recent_window_days:recentCfg?recentCfg.days:null,
-  recommended_review:pick.map(x=>x.word),recommended_detail:pick,
+  eligible_review:usable.map(x=>x.word),recommended_review:pick.map(x=>x.word),recommended_detail:pick,
   counts:{recent4:recentUsed,focus:focusUsed,heavy_3plus:heavyUsed,fresh_errors:freshUsed,fresh_error_cap:Number.isFinite(errCap)?errCap:null},
   fresh_errors_deferred:deferred,application_candidates:apps,avoid_in_text:avoid,notes,ranking_top:items.filter(x=>!x.blocked).slice(0,25),
   review_groups:reviewGroups,review_group_applied:groupApplied};

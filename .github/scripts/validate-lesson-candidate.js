@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 const fs=require('fs'),path=require('path'),crypto=require('crypto');
-const {checkCore,checkPm,checkExposure}=require('./review-rotation');
+const {checkCore,checkPm,checkExposure,config}=require('./review-rotation');
 const {checkFocus}=require('./lesson-focus-rotation');
 const RP=require('./review-phase');
 const TWP=require('./theme-word-pool');
@@ -38,7 +38,7 @@ const FOCUS_REQUIRED_FROM="2026-10-18 18:00"; // first required lesson (that mor
 const JARGON_FROM="2026-10-23";
 const JARGON=/runtime|\b[a-z]+_pool\b|source_group|is_oral_new|\bis_new\b|exposure_ledger|natural_recurrence|review_cycle|cycle_vocab|review_vocab|lesson_focus|validator|（hard）|\(hard\)|hard\s*词|hard=|\bapplication\b/i;
 const JARGON_SKIP=new Set(["en","source_group","session","write_status","date","time","day","group"]);
-const validate=function validate({lesson,index,runtime,rules,expectedDate,expectedSession,sameDayAm,previousPm,reviewHistory,focusRequiredFrom,jargonFrom,reviewPhase,themes,weekAms,themeWords}) {
+const validate=function validate({lesson,index,runtime,rules,expectedDate,expectedSession,sameDayAm,previousPm,reviewHistory,getEligibleReview,focusRequiredFrom,jargonFrom,reviewPhase,themes,weekAms,themeWords}) {
   const errors=[], add=(code,detail)=>errors.push({code,detail});
   const check=(c,code,detail)=>{if(!c)add(code,detail);return !!c};
   const has=(o,k)=>Object.prototype.hasOwnProperty.call(o||{},k);
@@ -397,7 +397,8 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
     for(const e of checkCore({date,session,runtime,reviewHistory,selected}))add(e.code,e.detail);
     if(session==='pm'){ // executable recent-4-day / focus-mix / application rules (see review-rotation.js)
      const groupWords=g=>ws(vocab.filter(v=>v?.source_group===g));
-     for(const e of checkPm({date,runtime,rotation,reviewHistory,review:groupWords('review'),application:groupWords('application'),newWords:groupWords('new'),amReview:[...amReviewWords]}))add(e.code,e.detail);
+     const eligibleReview=getEligibleReview?.();
+     for(const e of checkPm({date,runtime,rotation,reviewHistory,eligibleReview,review:groupWords('review'),application:groupWords('application'),newWords:groupWords('new'),amReview:[...amReviewWords]}))add(e.code,e.detail);
     }
     // Exposure ledger (2026-10-08+): application counts as an active exposure; no core slot right after an active
     // exposure or on the third day in a row. Only raised when enough legal alternatives exist (see review-rotation.js).
@@ -412,5 +413,11 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
 function cli(argv){const a={};for(let i=0;i<argv.length;i++){if(!argv[i].startsWith('--')||!argv[i+1]||argv[i+1].startsWith('--'))throw Error('Expected --key value');a[argv[i++].slice(2)]=argv[i]}return a}
 function read(f){return JSON.parse(fs.readFileSync(path.resolve(process.cwd(),f),'utf8'))}
 function optional(f){return fs.existsSync(path.resolve(process.cwd(),f))?read(f):null}
-if(require.main===module){try{const a=cli(process.argv.slice(2));if(!a.candidate||!a.date||!a.session)throw Error('--candidate, --date, --session required');const date=a.date;const prev=new Date(Date.parse(date+'T00:00:00Z')-86400000).toISOString().slice(0,10);const lesson=read(a.candidate),index=read(a.index||'data/daily/index.json'),runtime=read(a.runtime||'data/learning-runtime.json'),rules=read(a.rules||'data/learning-pool-rules.json');const result=validate({lesson,index,runtime,rules,expectedDate:date,expectedSession:a.session,sameDayAm:optional(a['same-day-am']||'data/daily/'+date+'-am.json'),previousPm:optional(a['previous-pm']||'data/daily/'+prev+'-pm.json'),reviewHistory:collectReviewHistory(index,date,a.session,p=>read(p))});result.baselineFingerprint=crypto.createHash('sha256').update(JSON.stringify({index,runtime,rules})).digest('hex');console.log(JSON.stringify(result,null,2));process.exitCode=result.ok?0:1}catch(e){console.error(JSON.stringify({ok:false,errors:[{code:'VALIDATOR_INPUT_ERROR',detail:e.message}]}));process.exitCode=2}}
-module.exports={validate,collectReviewHistory,FOCUS_REQUIRED_FROM,JARGON_FROM};
+// Use the same production ranker and trusted baseline as the lesson generator.
+function pmReviewCandidates(date,session,rules,root=process.cwd()){
+ const {cardWeek,sweep}=config(rules.review_rotation,date);
+ if(session!=='pm'||(!cardWeek&&!sweep))return undefined;
+ return ()=>require('./rank-review-candidates').main(['--date',date,'--session',session,'--root',root]).eligible_review;
+}
+module.exports={pmReviewCandidates,validate,collectReviewHistory,FOCUS_REQUIRED_FROM,JARGON_FROM};
+if(require.main===module){try{const a=cli(process.argv.slice(2));if(!a.candidate||!a.date||!a.session)throw Error('--candidate, --date, --session required');const date=a.date;const prev=new Date(Date.parse(date+'T00:00:00Z')-86400000).toISOString().slice(0,10);const lesson=read(a.candidate),index=read(a.index||'data/daily/index.json'),runtime=read(a.runtime||'data/learning-runtime.json'),rules=read(a.rules||'data/learning-pool-rules.json');const result=validate({lesson,index,runtime,rules,expectedDate:date,expectedSession:a.session,sameDayAm:optional(a['same-day-am']||'data/daily/'+date+'-am.json'),previousPm:optional(a['previous-pm']||'data/daily/'+prev+'-pm.json'),getEligibleReview:pmReviewCandidates(date,a.session,rules),reviewHistory:collectReviewHistory(index,date,a.session,p=>read(p))});result.baselineFingerprint=crypto.createHash('sha256').update(JSON.stringify({index,runtime,rules})).digest('hex');console.log(JSON.stringify(result,null,2));process.exitCode=result.ok?0:1}catch(e){console.error(JSON.stringify({ok:false,errors:[{code:'VALIDATOR_INPUT_ERROR',detail:e.message}]}));process.exitCode=2}}
