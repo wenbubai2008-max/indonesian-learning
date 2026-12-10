@@ -80,8 +80,9 @@ try{
   const coachPos=externalScripts.findIndex(x=>x.includes('data/vocab-study-coach.js'));
   const autoPos=externalScripts.findIndex(x=>x.includes('data/automation-training.js'));
   const quickPos=externalScripts.findIndex(x=>x.includes('data/home-learning-upgrade-v2.js'));
+  const listeningTemplate=index.match(/<template id="listeningModuleScripts">([\s\S]*?)<\/template>/);
   const listeningPos=externalScripts.findIndex(x=>x.includes('data/listening-word-training.js'));
-  ok(evidencePos>=0&&coachPos>evidencePos&&coachPos<autoPos&&coachPos<quickPos&&coachPos<listeningPos&&profileScriptPos>coachPos,'shared coach loads after evidence and before all training/profile entry modules');
+  ok(evidencePos>=0&&coachPos>evidencePos&&coachPos<autoPos&&coachPos<quickPos&&listeningPos===-1&&listeningTemplate?.[1].includes('data/listening-word-training.js')&&profileScriptPos>coachPos,'shared coach precedes training entry modules; listening UI stays inert until opened');
   ok(studyCoach.includes('eligibleSet')&&studyCoach.includes('requestVerification'),'coach must keep targeted self-verification and typed eligibility');
   ok(studyCoach.includes('indo_vocab_skill_rounds_v1')&&studyCoach.includes('round(mode,')&&studyCoach.includes('markAnswer(mode,'),'three modes must share a small stable round mechanism');
   ok(studyCoach.includes("status(mode,word")&&studyCoach.includes("mode==='quick'")&&studyCoach.includes("mode==='listen'")&&studyCoach.includes("mode==='auto'"),'skill states must have independent eligibility and due dates');
@@ -103,7 +104,7 @@ try{
   ok(listenUi.includes('const allowed=rootCoachEligible(),used=new Set(state.queue.map')&&listenUi.includes('allowed&&!allowed.has(k)')&&!listenUi.includes('state.queue.splice('),'listening contrasts must not inject unreserved scored questions');
   ok(automation.includes("st.last_result=result.kind==='self_checked'?'self_checked':'right'"),'stage-three self-assessment must retain its own evidence type');
 
-  ok(quick.includes('openQuickPracticeWordV2')&&listenUi.includes('openListeningWordTarget'),'quick and listening practice must support exact-word entry');
+  ok(quick.includes('openQuickPracticeWordV2')&&listenUi.includes('openWord:openWord')&&read('data/site-resource-loader.js').includes('root.openListeningWordTarget=word=>openListening(word)'),'quick and listening practice must support exact-word entry');
   ok(profileEvidence.includes('indo_vocab_profile_evidence_v2')&&profileEvidence.includes('DAILY_VOCAB_DB'),'local evidence must limit observations to formally taught words');
   ok(profileEvidence.includes('quick-practice-updated')&&profileEvidence.includes('listening-answer-recorded')&&profileEvidence.includes('automation-training-updated'),'profile must capture all three actual training result events');
   ok(listenUi.includes("new CustomEvent('listening-answer-recorded'"),'listening module must emit per-answer evidence');
