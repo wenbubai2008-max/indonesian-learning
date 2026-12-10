@@ -50,24 +50,63 @@ function weekForDate(doc,date){
   for(const w of readThemeWeeks(doc)){const s=Date.parse(w.start_date+'T00:00:00Z');if(s<=at&&at<s+7*DAY)hit=w;}
   return hit;
 }
-module.exports={collectThemeWords,readThemeWeeks,weekForDate};
+// Positive evidence only: these runtime pools are taught-word pools, never infer teaching from absence in new_pool.
+// Do not use a snapshot from this lesson or a future lesson when validating historical candidates.
+function priorTaughtThemeWords(runtime,date,session){
+  const target=String(date||'')+' '+(session==='am'?'08:00':'18:00'),wm=String(runtime&&runtime.lesson_watermark||'');
+  if(!/^\d{4}-\d{2}-\d{2} (08:00|18:00|19:00)$/.test(wm)||wm>=target)return new Set();
+  const names=x=>Array.isArray(x)?x.map(v=>key(Array.isArray(v)?v[0]:typeof v==='string'?v:v&&v.word)).filter(Boolean):[];
+  const fresh=new Set(names(runtime.new_pool));
+  return new Set([...names(runtime.review_pool),...names(runtime.recurrence_pool)].filter(w=>!fresh.has(w)));
+}
+
+// Independent theme-list maintenance only. Reads local sources and emits candidate-level decisions, never source data.
+function checkDraft(words,{dailySet,weakMap,primarySet,secondarySet,priorSet}){
+  if(!Array.isArray(words))throw Error('Draft must be a JSON array of word objects');
+  const seen=new Set();
+  return words.map(x=>{
+    const word=String(x&&x.word||'').trim(),k=key(word),reasons=[];
+    if(!validWord(word)||!String(x&&x.cn||'').trim())reasons.push('invalid');
+    if(seen.has(k))reasons.push('duplicate_draft');seen.add(k);
+    if(dailySet.has(k))reasons.push('already_taught');
+    if(weakMap.get(k)?.status==='mastered')reasons.push('mastered');
+    if(primarySet.has(k))reasons.push('primary_library');
+    if(secondarySet.has(k))reasons.push('secondary_library');
+    if(priorSet.has(k))reasons.push('prior_theme');
+    return {word,ok:reasons.length===0,reasons};
+  });
+}
+function checkDraftLocal(root,words){
+  const fs=require('fs'),path=require('path'),vm=require('vm');
+  const rd=f=>fs.readFileSync(path.join(root,f),'utf8'),ctx={window:{}};vm.createContext(ctx);
+  for(const f of ['data/master-vocab-data.js','data/master-vocab-data-2.js','data/master-vocab-data-3.js','data/master-vocab-secondary.js','data/daily-vocab-data.js'])vm.runInContext(rd(f),ctx,{filename:f});
+  const names=x=>{if(!Array.isArray(x))throw Error('Missing vocabulary source');return new Set(x.map(v=>key(Array.isArray(v)?v[0]:v&&v.word)).filter(Boolean))};
+  const weak=JSON.parse(rd('data/weakness-sync.json')),rows=weak&&weak.words&&typeof weak.words==='object'?Object.values(weak.words):Array.isArray(weak)?weak:Object.values(weak||{}).filter(v=>v&&typeof v==='object'&&v.word);
+  const doc=JSON.parse(rd('data/theme-words.json')),priorSet=new Set((doc.weeks||[]).flatMap(w=>(w.words||[]).map(v=>key(v.word))));
+  return checkDraft(words,{dailySet:names(ctx.window.DAILY_VOCAB_DB),weakMap:new Map(rows.filter(v=>v&&v.word).map(v=>[key(v.word),v])),primarySet:names(ctx.window.MASTER_VOCAB_DB),secondarySet:names(ctx.window.SECONDARY_MASTER_VOCAB_DB),priorSet});
+}
+module.exports={collectThemeWords,readThemeWeeks,weekForDate,priorTaughtThemeWords,checkDraft,checkDraftLocal};
 
 // CLI for lesson generators (2026-12-02, 先教后用): node .github/scripts/theme-word-pool.js --date D --session am|pm
 // prints this week's theme words split into taught (on a card of an earlier lesson this week, or of today's 08:00 for an
-// 18:00 lesson) and not_yet_taught. Words in not_yet_taught must not appear in the lesson unless they are on its own cards
+// 18:00 lesson) and not_yet_taught, including positive prior-taught evidence from the synchronized runtime. Words in not_yet_taught must not appear in the lesson unless they are on its own cards
 // (normally exactly runtime.theme_new_pool). Read-only.
 if(require.main===module){
   const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..','..');
   const arg=k=>{const i=process.argv.indexOf('--'+k);return i>0?process.argv[i+1]:undefined};
+  const draft=arg('check-draft');
+  if(draft){try{const results=checkDraftLocal(root,JSON.parse(fs.readFileSync(draft,'utf8')));console.log(JSON.stringify({results,accepted:results.filter(x=>x.ok).length},null,1));}catch(e){console.error(e.message);process.exitCode=2;}return;}
   const date=arg('date'),session=arg('session');
   if(!/^\d{4}-\d{2}-\d{2}$/.test(String(date||''))||!['am','pm'].includes(session)){console.error('usage: --date YYYY-MM-DD --session am|pm');process.exit(2);}
   const rd=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
   const doc=rd('data/theme-words.json'),week=weekForDate(doc,date);
   const out={date,session,teach_first_from:doc.teach_first_from||null,rule_on:!!(doc.teach_first_from&&date>=doc.teach_first_from&&week),theme_id:week?week.theme_id:null,start_date:week?week.start_date:null,taught:[],not_yet_taught:[]};
   if(week){
-    const taught=new Set(),index=rd('data/daily/index.json');
+    const index=rd('data/daily/index.json'),runtime=rd('data/learning-runtime.json');
+    const taught=priorTaughtThemeWords(runtime.lesson_watermark===index.dates.flatMap(r=>[...(r.am?[r.date+' 08:00']:[]),...(r.pm?[r.date+(r.date>='2026-09-16'?' 18:00':' 19:00')]:[])]).sort().at(-1)?runtime:null,date,session);
+    const from=new Date(Date.parse(date+'T00:00:00Z')-7*DAY).toISOString().slice(0,10);
     for(const row of index.dates||[]){
-      if(!row||row.date<week.start_date||row.date>date)continue;
+      if(!row||row.date<from||row.date>date)continue;
       for(const s of ['am','pm']){
         if(row[s]!==true||(row.date===date&&(s==='pm'||session==='am')))continue;
         const f=path.join(root,'data','daily',row.date+'-'+s+'.json');if(!fs.existsSync(f))continue;

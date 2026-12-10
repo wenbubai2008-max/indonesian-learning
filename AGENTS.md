@@ -21,7 +21,7 @@ Then follow this mandatory sequence:
 
 - Do not create temporary GitHub Actions/workflows for one-off debugging, recovery, or lesson generation.
 - Do not add duplicate writers for `data/daily-vocab-data.js`; `sync-daily-vocab.yml` is the single writer.
-- Lesson and reading generators (Claude scheduled tasks since 2026-10; formerly ChatGPT) must not directly read/replace the large `weakness-sync.json` or `daily-vocab-data.js`; use `data/learning-runtime.json` for eligibility.
+- Lesson and reading generators (ChatGPT Work since 2026-11-03, replacing the former Claude tasks) must not directly read/replace the large `weakness-sync.json` or `daily-vocab-data.js`; use `data/learning-runtime.json` for eligibility. The separate theme-list maintenance procedure may run the local read-only candidate membership check in `theme-word-pool.js --check-draft`; it returns only candidate-level exclusions, never dumps or rewrites source databases.
 - Do not compress or simplify the AM/PM lesson contract while fixing an unrelated problem.
 - Do not use whole-page/character-data MutationObservers to change static UI text, time labels, or layout.
 - Do not render one layout first and then transform it into another with JS; critical first-paint layout must exist in early CSS.
