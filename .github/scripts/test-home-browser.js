@@ -107,6 +107,13 @@ async function connect(url){
  await click('#openVocabProfile');
  await wait(()=>evalJS("document.getElementById('vocabProfileDetail')?.classList.contains('active')&&typeof window.WordDiagnosisUI==='object'&&document.querySelector('#vpDetailBody')?.innerText.includes('本周')"),'profile opens through the shared daily bank');
  console.log('BROWSER PASS: original bank arrays reused and actual profile click');
+ await wait(()=>evalJS("typeof window.WeaknessSync?.pull==='function'&&typeof window.ensureVocabRuntime==='function'"),'independent weakness sync startup');
+ assert(await evalJS("ensureVocabRuntime()===ensureVocabRuntime()"),'runtime requests coalesce');
+ await wait(()=>evalJS("window.VocabController?.dataReady()===true"),'existing vocabulary controller initializes');
+ await click('#vocabProfileDetail .navHome');
+ await click('[data-home-module="vocab"]');
+ await wait(()=>evalJS("document.getElementById('vocab').classList.contains('active')&&!!document.getElementById('librarySelect')&&window.VocabController.dataReady()"),'actual vocabulary entry after independent sync startup');
+ console.log('BROWSER PASS: independent sync and actual vocabulary entry');
 
 })().catch(e=>{console.error(e.stack||e);console.error(chromeLog);process.exitCode=1}).finally(async()=>{
  try{ws?.close()}catch(e){}
