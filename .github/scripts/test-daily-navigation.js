@@ -15,9 +15,11 @@ const tick=()=>new Promise(r=>setImmediate(r)),file=(d,s)=>'data/daily/'+d+'-'+s
  const early=window.openDaily('am');await tick();assert.equal(elements.dailyTitle.textContent,'08:00 早课');assert.equal(refreshes,0);assert.equal(history.state.lesson.session,'am');
  pending.get(file(TODAY,'am')).r(answer(TODAY,'am'));const first=await early;assert.equal(first.session,'am');assert.match(elements.dailyBody.innerHTML,/am lesson/);
  pending.get(file(TODAY,'pm')).r(answer(TODAY,'pm'));assert.equal(await late,undefined);assert.equal(elements.dailyTitle.textContent,'am lesson');assert.match(elements.dailyBody.innerHTML,/am lesson/);
- known.delete(TODAY+'-pm');const fallback=window.openDaily('pm');await tick();assert.equal(refreshes,1);pending.get(file(prev,'pm')).r(answer(prev,'pm'));await fallback;assert.match(elements.dailyBody.innerHTML,/fallback:pm/);assert.equal(history.state.lesson.session,'pm');
+ known.delete(TODAY+'-pm');const fallback=window.openDaily('pm');await tick();assert.equal(refreshes,0);pending.get(file(TODAY,'pm')).j(Object.assign(Error('404'),{status:404}));await tick();assert.equal(refreshes,1);pending.get(file(prev,'pm')).r(answer(prev,'pm'));await fallback;assert.match(elements.dailyBody.innerHTML,/fallback:pm/);assert.equal(history.state.lesson.session,'pm');
  const mismatch=window.openDaily('am');await tick();pending.get(file(TODAY,'am')).r(answer(TODAY,'pm'));await mismatch;assert.match(elements.dailyBody.innerHTML,/课程时段与请求不一致/);assert.match(elements.dailyBody.innerHTML,/重新读取/);
  const abandoned=window.openDaily('am');await tick();active=false;pending.get(file(TODAY,'am')).r(answer(TODAY,'am'));assert.equal(await abandoned,undefined);
  const failed=window.openDaily('am');await tick();pending.get(file(TODAY,'am')).j(Error('network'));await failed;assert.match(elements.dailyBody.innerHTML,/重新读取/);
- console.log('daily navigation race, same-session fallback and retry tests passed');
+ known.delete(TODAY+'-am');failIndex=true;const direct=window.openDaily('am');await tick();assert.equal(refreshes,1);pending.get(file(TODAY,'am')).r(answer(TODAY,'am'));assert.equal((await direct).date,TODAY);assert.match(elements.dailyBody.innerHTML,/am lesson/);
+ const unavailable=window.openDaily('pm');await tick();pending.get(file(TODAY,'pm')).j(Object.assign(Error('404'),{status:404}));await unavailable;assert.match(elements.dailyBody.innerHTML,/重新读取/);assert.equal(refreshes,2);
+ console.log('daily navigation race, direct current lesson, same-session fallback and retry tests passed');
 })().catch(e=>{console.error(e);process.exitCode=1});

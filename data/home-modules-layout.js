@@ -1,25 +1,6 @@
 (function(){
-  const HOME_MODULES=[
-    {key:'reading',title:'泛读',icon:'📚',desc:'真实新闻改写的短文 · 自然复现 · 划词查义。',tag:'划词查义 · 可加陌生词',open:function(){if(typeof window.openExtensiveV2==='function')window.openExtensiveV2();}},
-    {key:'vocab',title:'词汇学习',icon:'🧠',desc:'按词库学习，结合闪卡、例句和发音。',tag:'词库',tagId:'vocabTag',open:function(){if(typeof window.go==='function')window.go('vocab');}},
-    {key:'roots',title:'词根家族',icon:'🌱',desc:'从一个词根，理解同根表达与口语变体。',tag:'词根资料库',tagId:'rootFamilyTag',open:function(){window.location.href='root-families/index.html';}},
-    {key:'weak',title:'弱项强化',icon:'🎯',desc:'只看快练错题与阅读陌生词；掌握另需验证。',tag:'专项错词',open:function(){if(typeof window.openWeaknessV2==='function')window.openWeaknessV2();}},
-    {key:'difficulty',title:'难点解释',icon:'💡',desc:'辨析易混词，理解构词和真实用法。',tag:'7 个难点',id:'difficultyModule',open:function(){showDifficultyList();if(typeof window.go==='function')window.go('difficulty');}},
-    {key:'books',title:'双语书籍',icon:'📖',desc:'现代小说 · 逐段印中对照 · 书架阅读。',tag:'进入书架',open:function(){window.location.href='books/index.html';}},
-
-  ];
-
+  // Fixed tool cards are defined once in index.html; only the existing dynamic count is refreshed.
   function renderHomeModules(){
-    const box=document.querySelector('#home .modules');if(!box)return;
-    box.replaceChildren();
-    HOME_MODULES.forEach(function(def){
-      const card=document.createElement('button');
-      card.type='button';card.className='module';
-      if(def.id)card.id=def.id;
-      card.setAttribute('data-home-module',def.key);
-      card.innerHTML='<div>'+def.icon+'</div><h3>'+def.title+'</h3><p>'+def.desc+'</p><span class="tag"'+(def.tagId?' id="'+def.tagId+'"':'')+'>'+def.tag+'</span>';
-      card.addEventListener('click',def.open);box.appendChild(card);
-    });
     const vt=document.getElementById('vocabTag'),count=(window.DAILY_VOCAB_DB||[]).length||(window.EMBEDDED_DB||[]).length||0;
     // The library-aware VocabController owns this label once loaded; re-rendering the card must not replace it.
     if(vt&&window.VocabController&&typeof window.VocabController.updateStats==='function')window.VocabController.updateStats();

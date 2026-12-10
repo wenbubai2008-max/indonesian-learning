@@ -56,7 +56,7 @@
   function sessionName(s,d){return s==='am'?'08:00 早课':pmTimeForDate(d)+' 晚课'}
   function fallbackNotice(want,d,s){const msg=want===TODAY?`今天（${want}）的${sessionName(s,want)}还没发布，下面先显示 ${d} 的${sessionName(s,d)}。`:`${want} 没有${sessionName(s,want)}，下面显示最近的一节（${d}）。`;return `<div class="historyNotice dailyFallbackNotice">${esc2(msg)}</div>`}
   function pickerOptions(a,d,s){const g={};a.forEach(x=>{const m=x.slice(0,7);(g[m]=g[m]||[]).push(x)});return Object.keys(g).sort().reverse().map(m=>`<optgroup label="${esc2(m.replace('-','年')+'月')}">${g[m].slice().reverse().map(x=>`<option value="${x}" ${x===d?'selected':''}>${esc2(titleLabel(x,s))}</option>`).join('')}</optgroup>`).join('')}
-  function nav(d,s){const a=dates(s),i=a.indexOf(d),p=i>0?a[i-1]:null,n=i>=0&&i<a.length-1?a[i+1]:null;return `<div class="dailyFixNav"><button ${p?'':'disabled'} ${p?`onclick="openDaily('${s}','${p}')"`:''}>← 上一天</button><div class="dailyFixMid"><b>${esc2(d)}</b><span>${s==='am'?'08:00 早间学习':pmTimeForDate(d)+' 晚间学习'}</span></div><button ${n?'':'disabled'} ${n?`onclick="openDaily('${s}','${n}')"`:''}>下一天 →</button></div><div class="dailyFixPicker"><span class="muted">按日期查看</span><select onchange="openDaily('${s}',this.value)">${pickerOptions(a,d,s)}</select></div>`}
+  function nav(d,s){const a=[...new Set([...dates(s),d])].sort(),i=a.indexOf(d),p=i>0?a[i-1]:null,n=i>=0&&i<a.length-1?a[i+1]:null;return `<div class="dailyFixNav"><button ${p?'':'disabled'} ${p?`onclick="openDaily('${s}','${p}')"`:''}>← 上一天</button><div class="dailyFixMid"><b>${esc2(d)}</b><span>${s==='am'?'08:00 早间学习':pmTimeForDate(d)+' 晚间学习'}</span></div><button ${n?'':'disabled'} ${n?`onclick="openDaily('${s}','${n}')"`:''}>下一天 →</button></div><div class="dailyFixPicker"><span class="muted">按日期查看</span><select onchange="openDaily('${s}',this.value)">${pickerOptions(a,d,s)}</select></div>`}
   function chips(x){const a=[];if(x.day)a.push('Day '+x.day);a.push(x.session==='pm'?pmTimeForDate(x.date)+' 晚间学习':'08:00 早间学习');if(x.vocab?.length)a.push('词汇 '+x.vocab.length);if(x.sentences?.length)a.push('句子 '+x.sentences.length);if(x.reading&&!x.reading.intro)a.push('阅读 1');if(x.quiz?.length)a.push('小测 '+x.quiz.length);return `<div class="dailyFixChips">${a.map(t=>`<span class="dailyFixChip">${esc2(t)}</span>`).join('')}</div>`}
   function sec(no,title,body){return `<div class="dailyFixSec"><h3><span class="dailyFixNo">${String(no).padStart(2,'0')}</span>${esc2(title)}</h3>${body}</div>`}
   // 2026-10-16 (user-approved): review points are long single strings. Display only, never guesses answers:
@@ -348,6 +348,15 @@
     if(history.state?.__indoSite&&history.state.page==='daily')history.replaceState({...history.state,lesson:{session:s,date:d,compare}},'');
   }
   async function resolveDaily(s,want){
+    if(want===TODAY){
+      // The actual current lesson is authoritative; a slow or stale index cannot block it.
+      try{return {date:want,lesson:await fetchJSON('data/daily/'+want+'-'+s+'.json')}}
+      catch(e){if(e.status!==404)throw e;
+        const verified=await loadArchive();
+        if(!verified||exists(want,s))throw e;
+        return {date:latest(s),verified:true};
+      }
+    }
     if(exists(want,s))return {date:want,verified:true};
     const verified=await loadArchive();
     return {date:exists(want,s)?want:(verified?latest(s):want),verified};
@@ -365,10 +374,17 @@
       const resolved=await resolveDaily(s,want);if(!isCurrent())return;
       d=resolved.date;
       if(!d){$('dailyBody').innerHTML='<div class="empty">暂无课程 '+retry+'</div>';return;}
-      const x=await fetchJSON('data/daily/'+d+'-'+s+'.json');if(!isCurrent())return;
+      const x=resolved.lesson||await fetchJSON('data/daily/'+d+'-'+s+'.json');if(!isCurrent())return;
       if(x.session&&x.session!==s)throw Error('课程时段与请求不一致');
       if(d===TODAY&&x.date&&x.date!==d)throw Error('课程日期与请求不一致');
-      $('dailyTitle').textContent=x.title||(s==='am'?'08:00 早间学习':pmTimeForDate(d)+' 晚间学习');$('dailyMeta').textContent=d;let h=nav(d,s)+(s==='am'&&d===COMPARE_DATE?comparisonTabs(false):'')+chips(x);if(d!==want)h+=fallbackNotice(want,d,s);if(x.history_complete===false||x.historical_reconstruction)h+=`<div class="historyNotice">历史记录不完整：仅展示可确认的原始内容。</div>`;h+=`<div class="secJump"><div class="secJumpList" hidden></div><button type="button" class="secJumpBtn" onclick="secJumpToggle(this)" aria-label="本课目录">目录</button></div>`;h+=content(x);if(Array.isArray(x.additional_lessons))x.additional_lessons.forEach(y=>{if(!y||typeof y!=='object')return;h+=`<div class="historyNotice"><b>同一天的另一节课：${esc2(y.title||'')}</b></div>`+content(Object.assign({date:x.date,session:x.session},y))});h+=`<div style="text-align:center;margin-top:18px"><button class="primary" onclick="completeSession('${d}','${s}')">${isDone(d,s)?'✓ 已学完':'我学完了'}</button></div>`;$('dailyBody').innerHTML=h;setTimeout(vcEvenRows,0);setTimeout(vcEvenRows,400);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(vcEvenRows);return {date:d,session:s,lesson:x,isCurrent};
+      if(d===TODAY&&typeof confirmPublished==='function')confirmPublished(d,s);
+      $('dailyTitle').textContent=x.title||(s==='am'?'08:00 早间学习':pmTimeForDate(d)+' 晚间学习');$('dailyMeta').textContent=d;let h=nav(d,s)+(s==='am'&&d===COMPARE_DATE?comparisonTabs(false):'')+chips(x);if(d!==want)h+=fallbackNotice(want,d,s);if(x.history_complete===false||x.historical_reconstruction)h+=`<div class="historyNotice">历史记录不完整：仅展示可确认的原始内容。</div>`;h+=`<div class="secJump"><div class="secJumpList" hidden></div><button type="button" class="secJumpBtn" onclick="secJumpToggle(this)" aria-label="本课目录">目录</button></div>`;h+=content(x);if(Array.isArray(x.additional_lessons))x.additional_lessons.forEach(y=>{if(!y||typeof y!=='object')return;h+=`<div class="historyNotice"><b>同一天的另一节课：${esc2(y.title||'')}</b></div>`+content(Object.assign({date:x.date,session:x.session},y))});h+=`<div style="text-align:center;margin-top:18px"><button class="primary" onclick="completeSession('${d}','${s}')">${isDone(d,s)?'✓ 已学完':'我学完了'}</button></div>`;$('dailyBody').innerHTML=h;
+      // A late index refresh updates only the navigation, never the lesson or its answers.
+      if(typeof archiveRequest!=='undefined'&&archiveRequest)archiveRequest.then(ok=>{if(ok&&isCurrent()){
+        const body=$('dailyBody'),oldNav=body.querySelector('.dailyFixNav'),oldPicker=body.querySelector('.dailyFixPicker');
+        if(oldNav&&oldPicker){oldNav.insertAdjacentHTML('beforebegin',nav(d,s));oldNav.remove();oldPicker.remove()}
+      }});
+      setTimeout(vcEvenRows,0);setTimeout(vcEvenRows,400);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(vcEvenRows);return {date:d,session:s,lesson:x,isCurrent};
     }catch(e){if(isCurrent())$('dailyBody').innerHTML=`<div class="error">课程读取失败<div class="diag">${esc2(e.message)}</div>${retry}</div>`;}
   }
 })();
