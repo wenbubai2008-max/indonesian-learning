@@ -114,6 +114,7 @@
     const actual=el.id;
     const sb=document.getElementById('statsBar');
     if(sb)sb.style.display=actual==='home'?'none':'grid';
+    if(actual==='vocab'&&typeof window.prepareVocabPage==='function')void window.prepareVocabPage();
     if(actual==='difficulty')showDifficultyList();
     if(actual==='vocabProfileDetail'&&typeof window.loadVocabProfileDetail==='function')void window.loadVocabProfileDetail();
     window.scrollTo(0,0);

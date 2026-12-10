@@ -110,11 +110,16 @@ async function connect(url){
  console.log('BROWSER PASS: original bank arrays reused and actual profile click');
  await wait(()=>syncPending.length>0,'sync request made even while its response is delayed');
  assert(await evalJS("typeof window.WeaknessSync==='undefined'"),'sync response remains blocked');
- assert(await evalJS("ensureVocabRuntime()===ensureVocabRuntime()"),'runtime requests coalesce');
+ assert(await evalJS("ensureVocabCore()===ensureVocabCore()"),'core requests coalesce');
  await wait(()=>evalJS("window.VocabController?.dataReady()===true"),'existing vocabulary controller initializes');
+ assert(!requests.some(p=>/\/vocab-(unified-renderer|bipa-toolbar-compact|unified-ui-guard|flip-content-fix)-/.test(p)),'no word-card presentation requests before vocabulary entry');
  await click('#vocabProfileDetail .navHome');
  await click('[data-home-module="vocab"]');
- await wait(()=>evalJS("document.getElementById('vocab').classList.contains('active')&&!!document.getElementById('librarySelect')&&window.VocabController.dataReady()"),'actual vocabulary entry after independent sync startup');
+ await wait(()=>evalJS("document.getElementById('vocab').classList.contains('active')&&!!document.getElementById('librarySelect')&&window.VocabController.dataReady()&&!!document.getElementById('vocabUnifiedFlipBtn')&&window.__VOCAB_FLIP_CONTENT_FIX_20260917__"),'actual vocabulary entry and flash card after lazy presentation');
+ await click('#vocabUnifiedFlipBtn');
+ await wait(()=>evalJS("document.getElementById('vocabUnifiedCard')?.classList.contains('revealed')&&!!document.querySelector('#vocabUnifiedCard .vocabUnifiedCn')?.textContent.trim()"),'actual flip reveals meaning');
+ assert(requests.some(p=>/\/vocab-unified-renderer-/.test(p)),'presentation requested on first entry');
+ console.log('BROWSER PASS: no eager word-card presentation; actual click and flip');
  assert(holdSync,'vocabulary opens while sync request remains blocked');
  holdSync=false;syncPending.splice(0).forEach(fn=>fn());
  await wait(()=>evalJS("typeof window.WeaknessSync?.pull==='function'"),'independent weakness sync finishes');
