@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-10T02:08:22.232Z",
+  "updated_at": "2026-12-10T08:45:18.339Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-08T15:26:23.153Z",
+      "updated_at": "2026-12-10T02:12:45.451Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -3431,23 +3431,22 @@
     "rupanya": {
       "word": "rupanya",
       "status": "active",
-      "updated_at": "2026-12-03T06:37:58.140Z",
+      "updated_at": "2026-12-10T08:44:43.232Z",
       "display": "rupanya",
       "cn": "原来（才发现）；看来",
       "root": "rupa",
       "root_cn": "样子；外貌",
       "last_wrong": "2026-11-30T06:21:56.708Z",
-      "last_review": "2026-12-03T06:37:58.041Z",
+      "last_review": "2026-12-10T08:44:43.101Z",
       "source": "课程回想",
       "source_date": "2026-11-29",
       "session": "18:00",
       "reasons": [
         "memory_dont",
-        "quick_wrong",
         "lesson_wrong"
       ],
       "wrong_count": 4,
-      "right_streak": 2
+      "right_streak": 3
     },
     "amat / sangat": {
       "word": "amat / sangat",
@@ -6689,13 +6688,13 @@
     "mengenali": {
       "word": "mengenali",
       "status": "active",
-      "updated_at": "2026-12-09T03:13:16.864Z",
+      "updated_at": "2026-12-10T05:54:16.139Z",
       "display": "mengenali",
       "cn": "认出；辨认出（凭特征认出来）",
       "root": "kenal",
       "root_cn": "认识；熟悉",
       "last_wrong": "2026-12-09T03:13:16.751Z",
-      "last_review": "2026-12-09T03:13:16.751Z",
+      "last_review": "2026-12-10T05:54:16.067Z",
       "source": "课程自检",
       "source_date": "2026-10-16",
       "session": "18:00",
@@ -6705,7 +6704,7 @@
         "quick_wrong"
       ],
       "wrong_count": 5,
-      "right_streak": 0
+      "right_streak": 1
     },
     "majalah": {
       "word": "majalah",
@@ -8742,19 +8741,19 @@
     "keberadaan": {
       "word": "keberadaan",
       "status": "active",
-      "updated_at": "2026-12-08T15:26:49.789Z",
+      "updated_at": "2026-12-10T02:42:53.100Z",
       "display": "keberadaan",
       "cn": "存在；所在（的状态）",
       "root": "ada",
       "root_cn": "有；在",
       "last_wrong": "2026-12-08T15:26:49.718Z",
-      "last_review": "2026-12-08T15:26:49.718Z",
+      "last_review": "2026-12-10T02:42:53.039Z",
       "reasons": [
         "memory_dont",
         "quick_wrong"
       ],
       "wrong_count": 3,
-      "right_streak": 0
+      "right_streak": 1
     },
     "karakter": {
       "word": "karakter",
@@ -8998,8 +8997,9 @@
     "cocok": {
       "word": "cocok",
       "status": "mastered",
-      "updated_at": "2026-10-24T03:48:21.719Z",
+      "updated_at": "2026-12-10T02:20:41.173Z",
       "display": "cocok",
+      "cn": "合适、适合、搭",
       "last_review": "2026-10-24T03:48:21.657Z",
       "last_mastered": "2026-09-12T14:13:49.785Z",
       "reasons": [
@@ -12448,8 +12448,9 @@
     "di": {
       "word": "di",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:00:53.623Z",
+      "updated_at": "2026-12-10T02:17:36.004Z",
       "display": "di",
+      "cn": "在",
       "last_review": "2026-09-12T14:13:54.131Z",
       "last_mastered": "2026-09-12T14:13:54.131Z",
       "reasons": [],
@@ -14177,8 +14178,9 @@
     "segar": {
       "word": "segar",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:00:56.309Z",
+      "updated_at": "2026-12-10T02:18:25.620Z",
       "display": "segar",
+      "cn": "清新、精神",
       "last_review": "2026-09-12T14:13:56.860Z",
       "last_mastered": "2026-09-12T14:13:56.860Z",
       "reasons": [],
@@ -15310,13 +15312,13 @@
     "persis": {
       "word": "persis",
       "status": "active",
-      "updated_at": "2026-12-03T03:28:12.749Z",
+      "updated_at": "2026-12-10T05:54:51.827Z",
       "display": "persis",
       "cn": "正好、恰好（时间、位置）；一模一样（sama persis）",
       "root": "persis",
       "root_cn": "确切、正好（外来词，来自荷兰语 precies）",
       "last_wrong": "2026-12-01T01:57:03.996Z",
-      "last_review": "2026-12-03T03:28:12.675Z",
+      "last_review": "2026-12-10T05:54:51.757Z",
       "source": "每日学习阅读",
       "source_date": "2026-11-30",
       "session": "08:00",
@@ -15326,7 +15328,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 2
+      "right_streak": 3
     },
     "kontrak": {
       "word": "kontrak",
@@ -18230,9 +18232,12 @@
     "petunjuk": {
       "word": "petunjuk",
       "status": "active",
-      "updated_at": "2026-12-09T13:46:34.903Z",
+      "updated_at": "2026-12-10T02:44:13.790Z",
       "display": "Petunjuk",
-      "cn": "指引",
+      "cn": "指示；说明；操作指引",
+      "root": "tunjuk",
+      "root_cn": "指；指出",
+      "last_review": "2026-12-10T02:44:13.731Z",
       "source": "每日学习对话",
       "source_date": "2026-12-09",
       "session": "19:00",
@@ -18241,7 +18246,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 0
+      "right_streak": 1
     },
     "kebingungan": {
       "word": "kebingungan",
@@ -18519,10 +18524,10 @@
     "keringat": {
       "word": "keringat",
       "status": "active",
-      "updated_at": "2026-12-08T02:20:49.126Z",
+      "updated_at": "2026-12-10T02:43:00.729Z",
       "display": "keringat",
       "cn": "汗",
-      "last_review": "2026-12-08T02:20:49.049Z",
+      "last_review": "2026-12-10T02:43:00.666Z",
       "source": "每日学习对话",
       "source_date": "2026-12-07",
       "session": "19:00",
@@ -18531,7 +18536,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 1
+      "right_streak": 2
     },
     "cemas": {
       "word": "cemas",
@@ -23010,16 +23015,21 @@
     "pemasok": {
       "word": "pemasok",
       "status": "active",
-      "updated_at": "2026-11-23T04:38:08.082Z",
+      "updated_at": "2026-12-10T02:27:27.234Z",
       "display": "pemasok",
-      "cn": "供应商",
+      "cn": "供应商；供货者",
       "root": "pasok",
-      "last_review": "2026-11-23T04:38:08.014Z",
+      "last_wrong": "2026-12-10T02:27:27.147Z",
+      "last_review": "2026-12-10T02:27:27.147Z",
+      "source": "课程回想",
+      "source_date": "2026-12-10",
+      "session": "08:00",
       "reasons": [
-        "memory_dont"
+        "memory_dont",
+        "lesson_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 4
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "vendor": {
       "word": "vendor",
@@ -23975,19 +23985,19 @@
     "kurangi": {
       "word": "kurangi",
       "status": "active",
-      "updated_at": "2026-12-09T08:23:30.377Z",
+      "updated_at": "2026-12-10T08:44:28.158Z",
       "display": "kurangi",
-      "cn": "（把……）减少；少放",
+      "cn": "减少",
       "root": "kurang",
       "root_cn": "少；不够",
       "last_wrong": "2026-12-09T08:23:30.305Z",
-      "last_review": "2026-12-09T08:23:30.305Z",
+      "last_review": "2026-12-10T08:44:28.096Z",
       "reasons": [
         "memory_fuzzy",
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "ubah": {
       "word": "ubah",
@@ -28273,22 +28283,21 @@
     "peregangan": {
       "word": "peregangan",
       "status": "active",
-      "updated_at": "2026-12-03T03:28:10.075Z",
+      "updated_at": "2026-12-10T05:54:42.460Z",
       "display": "peregangan",
       "cn": "拉伸；伸展运动",
       "root": "regang",
       "root_cn": "绷紧；伸展",
       "last_wrong": "2026-11-30T02:25:48.115Z",
-      "last_review": "2026-12-03T03:28:09.971Z",
+      "last_review": "2026-12-10T05:54:42.308Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
         "bipa_secondary_dont",
-        "memory_dont",
-        "quick_wrong"
+        "memory_dont"
       ],
       "wrong_count": 2,
-      "right_streak": 2
+      "right_streak": 3
     },
     "gerakan statis": {
       "word": "gerakan statis",
@@ -29537,22 +29546,21 @@
     "menyaksikan": {
       "word": "menyaksikan",
       "status": "active",
-      "updated_at": "2026-12-03T06:38:01.264Z",
+      "updated_at": "2026-12-10T08:45:07.355Z",
       "display": "menyaksikan",
       "cn": "观看；亲眼目睹；见证",
       "root": "saksi",
       "root_cn": "证人；见证",
       "last_wrong": "2026-11-30T03:49:08.481Z",
-      "last_review": "2026-12-03T06:38:01.190Z",
+      "last_review": "2026-12-10T08:45:07.230Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
         "bipa_secondary_dont",
-        "memory_dont",
-        "quick_wrong"
+        "memory_dont"
       ],
       "wrong_count": 1,
-      "right_streak": 2
+      "right_streak": 3
     },
     "nuansa": {
       "word": "nuansa",
@@ -33335,33 +33343,34 @@
     "pengantar": {
       "word": "pengantar",
       "status": "active",
-      "updated_at": "2026-12-03T03:28:27.624Z",
+      "updated_at": "2026-12-10T05:55:20.938Z",
       "display": "pengantar",
       "cn": "介绍信（surat pengantar）；引言、前言（kata pengantar）；递送的人",
       "root": "antar",
       "root_cn": "送；陪同前往",
-      "last_wrong": "2026-12-01T01:59:53.247Z",
-      "last_review": "2026-12-03T03:28:27.553Z",
+      "last_wrong": "2026-12-10T05:55:20.866Z",
+      "last_review": "2026-12-10T05:55:20.866Z",
       "source": "每日学习阅读",
       "source_date": "2026-11-30",
       "session": "08:00",
       "reasons": [
         "manual_unknown",
-        "lesson_wrong"
+        "lesson_wrong",
+        "quick_wrong"
       ],
-      "wrong_count": 1,
-      "right_streak": 2
+      "wrong_count": 2,
+      "right_streak": 0
     },
     "ijazah": {
       "word": "ijazah",
       "status": "active",
-      "updated_at": "2026-12-03T01:52:59.772Z",
+      "updated_at": "2026-12-10T02:43:17.099Z",
       "display": "ijazah",
       "cn": "毕业证书；学历证书",
       "root": "ijazah",
       "root_cn": "毕业证书",
       "last_wrong": "2026-11-30T13:59:29.329Z",
-      "last_review": "2026-12-03T01:52:59.689Z",
+      "last_review": "2026-12-10T02:43:17.039Z",
       "source": "每日学习阅读",
       "source_date": "2026-11-29",
       "session": "19:00",
@@ -33370,18 +33379,18 @@
         "lesson_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 2
+      "right_streak": 3
     },
     "buram": {
       "word": "buram",
       "status": "active",
-      "updated_at": "2026-12-03T03:28:17.467Z",
+      "updated_at": "2026-12-10T05:54:54.269Z",
       "display": "buram",
       "cn": "模糊、不清楚（照片、复印件、字迹）；（玻璃）磨砂的",
       "root": "buram",
       "root_cn": "模糊；暗淡",
       "last_wrong": "2026-12-01T02:00:24.708Z",
-      "last_review": "2026-12-03T03:28:17.393Z",
+      "last_review": "2026-12-10T05:54:54.199Z",
       "source": "每日学习阅读",
       "source_date": "2026-11-30",
       "session": "19:00",
@@ -33390,44 +33399,49 @@
         "lesson_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 2
+      "right_streak": 3
     },
     "dinas": {
       "word": "dinas",
       "status": "active",
-      "updated_at": "2026-12-03T03:28:21.319Z",
+      "updated_at": "2026-12-10T05:55:02.878Z",
       "display": "dinas",
       "cn": "（政府的）厅、局、部门；公务（lagi dinas = 出差）",
       "root": "dinas",
       "root_cn": "公务；职能部门（外来词，来自荷兰语 dienst）",
-      "last_wrong": "2026-12-01T02:01:11.837Z",
-      "last_review": "2026-12-03T03:28:21.244Z",
+      "last_wrong": "2026-12-10T05:55:02.807Z",
+      "last_review": "2026-12-10T05:55:02.807Z",
       "source": "每日学习对话",
       "source_date": "2026-11-30",
       "session": "19:00",
       "reasons": [
         "manual_unknown",
-        "lesson_wrong"
+        "lesson_wrong",
+        "quick_wrong"
       ],
-      "wrong_count": 1,
-      "right_streak": 2
+      "wrong_count": 2,
+      "right_streak": 0
     },
     "rangkap": {
       "word": "rangkap",
       "status": "active",
-      "updated_at": "2026-12-09T03:14:27.674Z",
+      "updated_at": "2026-12-10T05:54:19.823Z",
       "display": "rangkap",
       "cn": "（文件、复印件）份；一式几份；双重的",
       "root": "rangkap",
       "root_cn": "成双；重叠",
-      "last_wrong": "2026-12-09T03:14:27.569Z",
-      "last_review": "2026-12-09T03:14:27.569Z",
+      "last_wrong": "2026-12-10T02:32:59.809Z",
+      "last_review": "2026-12-10T05:54:19.751Z",
+      "source": "课程小测",
+      "source_date": "2026-12-10",
+      "session": "08:00",
       "reasons": [
         "automation_fail",
-        "quick_wrong"
+        "quick_wrong",
+        "lesson_wrong"
       ],
-      "wrong_count": 1,
-      "right_streak": 0
+      "wrong_count": 2,
+      "right_streak": 1
     },
     "mengangguk": {
       "word": "mengangguk",
@@ -33523,12 +33537,12 @@
     "sesak": {
       "word": "sesak",
       "status": "active",
-      "updated_at": "2026-12-08T02:20:46.885Z",
+      "updated_at": "2026-12-10T02:43:32.900Z",
       "display": "sesak",
       "cn": "喘不过气；胸闷；拥挤",
       "root": "sesak",
       "root_cn": "挤；憋闷",
-      "last_review": "2026-12-08T02:20:46.806Z",
+      "last_review": "2026-12-10T02:43:32.843Z",
       "source": "每日学习高频句子",
       "source_date": "2026-12-07",
       "session": "08:00",
@@ -33536,23 +33550,23 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 1
+      "right_streak": 2
     },
     "patokan": {
       "word": "patokan",
       "status": "active",
-      "updated_at": "2026-12-09T03:12:57.308Z",
+      "updated_at": "2026-12-10T05:54:10.337Z",
       "display": "patokan",
       "cn": "参照物；地标（报地址、认路用）；（另义）标准、参考",
       "root": "patok",
       "root_cn": "桩子；标桩",
       "last_wrong": "2026-12-09T03:12:57.216Z",
-      "last_review": "2026-12-09T03:12:57.216Z",
+      "last_review": "2026-12-10T05:54:10.262Z",
       "reasons": [
         "quick_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 0
+      "right_streak": 1
     },
     "asuransi": {
       "word": "asuransi",
@@ -33577,9 +33591,12 @@
     "menebak": {
       "word": "menebak",
       "status": "active",
-      "updated_at": "2026-12-09T02:48:43.971Z",
+      "updated_at": "2026-12-10T02:44:06.776Z",
       "display": "menebak",
-      "cn": "猜测",
+      "cn": "猜；猜测",
+      "root": "tebak",
+      "root_cn": "猜",
+      "last_review": "2026-12-10T02:44:06.716Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-09",
       "session": "08:00",
@@ -33587,6 +33604,22 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
+      "right_streak": 1
+    },
+    "lemas": {
+      "word": "lemas",
+      "status": "active",
+      "updated_at": "2026-12-10T02:43:04.306Z",
+      "display": "lemas",
+      "cn": "浑身无力；没劲",
+      "root": "lemas",
+      "root_cn": "无力",
+      "last_wrong": "2026-12-10T02:43:04.249Z",
+      "last_review": "2026-12-10T02:43:04.249Z",
+      "reasons": [
+        "quick_wrong"
+      ],
+      "wrong_count": 1,
       "right_streak": 0
     }
   }
