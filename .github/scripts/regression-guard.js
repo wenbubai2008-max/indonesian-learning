@@ -1043,6 +1043,7 @@ try {
     okNew(/word-diagnosis\.js\?v=[^"]+"><\/script>\s*<script src="data\/word-diagnosis-ui\.js\?v=[^"]+"><\/script>\s*<script src="data\/vocab-profile-ui\.js/.test(indexHtml),'diagnosis modules load right before the profile UI');
     const vpui=read('data/vocab-profile-ui.js');
     okNew(vpui.includes('WordDiagnosisUI.homeCard(')&&vpui.includes('legacyHomeCard(')&&vpui.includes('function markHomeDirty()'),'profile UI builds the home card from the diagnosis UI, keeps the old card as fallback, and only refreshes it while the home page is visible');
+    okNew(vpui.includes('api.planSummary?api.planSummary()')&&vpui.includes("if(detail&&detail.classList.contains('active'))renderDetail()")&&read('data/vocab-study-coach.js').includes('function planSummary('),'homepage avoids repeated plan computation and hidden detail rendering');
     // §42 (2026-10-25, step B2): word page diagnosis block, task-row tags (home tag only while the home page is visible), "掌握后又答错" naming.
     okNew(vpui.includes('WordDiagnosisUI.word(detail.word)')&&vpui.includes('function diagTag(')&&vpui.includes('homeOn?diagTag(next.word)')&&read('data/word-diagnosis.js').includes("forgetting:'掌握后又答错'")&&!/forgetting:'反复遗忘'/.test(read('data/word-diagnosis.js')+read('data/word-diagnosis-ui.js')),'word page shows the diagnosis block, task rows carry diagnosis tags, and the diagnosis never reuses the weekly report\'s name 反复遗忘');
   }

@@ -184,12 +184,15 @@
     }
     const s={version:2,day:d,items:all,done:{}};write(SESSION_KEY,s);return s;
   }
-  function plan(now=Date.now()){
-    const s=dailySession(now),src=snapshot();return s.items.filter(x=>!s.done[x.mode+'|'+norm(x.word)]).map(x=>{
+  function readyPlan(s,now){
+    const src=snapshot();return s.items.filter(x=>!s.done[x.mode+'|'+norm(x.word)]).map(x=>{
       const v=status(x.mode,x.word,now,src);return v&&v.ready?Object.assign({},v,{note:x.mode==='quick'?'该复习':x.mode==='listen'?'该复习':'该复习或隔天验证'}):null;
     }).filter(Boolean);
   }
-  function progress(now=Date.now()){const s=dailySession(now);return {total:s.items.length,done:Object.keys(s.done||{}).length,remaining:plan(now).length,waiting:s.items.length-Object.keys(s.done||{}).length-plan(now).length}}
+  function plan(now=Date.now()){return readyPlan(dailySession(now),now)}
+  // Compute the visible plan and its progress from the same snapshot, once per render.
+  function planSummary(now=Date.now()){const s=dailySession(now),rows=readyPlan(s,now),done=Object.keys(s.done||{}).length;return {rows,progress:{total:s.items.length,done,remaining:rows.length,waiting:s.items.length-done-rows.length}}}
+  function progress(now=Date.now()){return planSummary(now).progress}
   function detail(word,now=Date.now()){
     const s=snapshot(),rows=['auto','listen','quick'].map(m=>status(m,word,now,s)).filter(Boolean);if(!rows.length)return null;
     rows.sort((a,b)=>Number(b.ready)-Number(a.ready)||b.score-a.score);
@@ -205,7 +208,7 @@
   const assigned=(mode,now=Date.now())=>plan(now).filter(x=>x.mode===mode);
   const eligible=(word,now=Date.now(),mode='auto')=>{const x=status(mode,word,now);return !!x&&x.ready};
   const eligibleSet=(now=Date.now(),mode='auto')=>new Set(candidates(mode,now).map(x=>norm(x.word)));
-  root.VocabStudyCoach={day,status,candidates,statistics,round,markAnswer,plan,assigned,assignedSet:(mode,now=Date.now())=>new Set(assigned(mode,now).map(x=>norm(x.word))),dailyProgress:progress,detail,eligible,eligibleSet,supplement:(mode,now=Date.now(),max=10)=>candidates(mode,now).slice(0,max),quickSupplement:(now=Date.now(),max=10)=>candidates('quick',now).slice(0,max),pendingSet:()=>new Set(Object.keys(read(KNOWN_KEY,{}))),requestVerification,clearRequest,newWordCoverage,words:()=>[...taught().values()]};
+  root.VocabStudyCoach={day,status,candidates,statistics,round,markAnswer,plan,assigned,assignedSet:(mode,now=Date.now())=>new Set(assigned(mode,now).map(x=>norm(x.word))),dailyProgress:progress,planSummary,detail,eligible,eligibleSet,supplement:(mode,now=Date.now(),max=10)=>candidates(mode,now).slice(0,max),quickSupplement:(now=Date.now(),max=10)=>candidates('quick',now).slice(0,max),pendingSet:()=>new Set(Object.keys(read(KNOWN_KEY,{}))),requestVerification,clearRequest,newWordCoverage,words:()=>[...taught().values()]};
   root.addEventListener('automation-training-updated',e=>{const d=e&&e.detail||{};if(d.word&&d.state)clearRequest(d.word,d.state.last_at)});
   // Freeze only the small recommendation list, never freeze any mode's full eligible vocabulary.
   if(root.document){if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',()=>dailySession());else dailySession()}

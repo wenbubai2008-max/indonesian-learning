@@ -185,3 +185,21 @@ console.log('New-word lane tests passed: first_seen age, 4/3 caps, single weakne
   assert.equal(F.coach.candidates('quick',now).length,6);
 }
 console.log('Stale-word quick practice tests passed: 4 stalest words reserved, wrong words keep the rest, auto unchanged.');
+
+// Homepage performance: the plan and its progress share one ready-plan snapshot.
+{
+  const S=app(['satu','dua','tiga','empat']);
+  let reads=0;S.root.WeaknessPool.all=()=>{reads++;return []};
+  S.coach.plan(start); // freeze the same daily selection before counting reads
+  const expected=S.coach.plan(start),progress=S.coach.dailyProgress(start);
+  reads=0;const summary=S.coach.planSummary(start);
+  assert.equal(reads,1,'combined homepage summary reads the weakness pool once');
+  assert.deepEqual(summary.rows,expected);
+  assert.deepEqual(summary.progress,progress);
+  assert.equal(summary.progress.remaining,summary.rows.length);
+  S.quick('satu',false,start+1000);
+  const after=S.coach.planSummary(start+1000);
+  assert.deepEqual(after.rows,S.coach.plan(start+1000));
+  assert.deepEqual(after.progress,S.coach.dailyProgress(start+1000));
+}
+console.log('Homepage shared-plan snapshot tests passed.');
