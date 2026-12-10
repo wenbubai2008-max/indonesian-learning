@@ -11,21 +11,17 @@
     "mencapai":["Kita belum mencapai target bulan ini, tapi masih ada waktu.","我们这个月还没达到目标，不过还有时间。"],
     "mendukung":["Tim lokal harus saling mendukung biar kerjaannya lebih lancar.","本地团队要互相支持，这样工作会更顺。"]
   };
-  function applyExamples(){
-    const db=Array.isArray(window.DAILY_VOCAB_DB)?window.DAILY_VOCAB_DB:[];
-    db.forEach(x=>{
+  const db=Array.isArray(window.DAILY_VOCAB_DB)?window.DAILY_VOCAB_DB:[];
+  db.forEach(x=>{
     if(!x||!x.word||x.example)return;
     const hit=examples[String(x.word).trim().toLowerCase()];
     if(hit){x.example=hit[0];x.example_cn=hit[1];x.example_source='学习例句';}
-    });
-  }
-  if(Array.isArray(window.DAILY_VOCAB_DB))applyExamples();
-  else window.addEventListener('learning-data-ready',applyExamples,{once:true});
+  });
 })();
 (function(){
   if(document.querySelector('script[data-weakness-dismiss-loader]'))return;
   const s=document.createElement('script');
-  s.src='data/weakness-dismiss.js?v=20261210-lazydata1';
+  s.src='data/weakness-dismiss.js?v=20260909-1';
   s.async=false;
   s.setAttribute('data-weakness-dismiss-loader','1');
   document.head.appendChild(s);

@@ -138,7 +138,6 @@
     else if(sec.parentElement!==body)body.appendChild(sec);
   }
   function inject(){
-    if(window.LearningData&&!window.LearningData.isReady())return;
     const daily=document.getElementById('daily'),body=document.getElementById('dailyBody');
     if(!body||(daily&&!daily.classList.contains('active')))return;
     const cur=currentLesson();if(!cur||cur.date!==jkt(Date.now()))return; // today's lesson only

@@ -101,7 +101,6 @@
   }
 
   async function openLibrary(){
-    if(window.LearningData&&!window.LearningData.isReady())return window.LearningData.run(()=>openLibrary());
     injectStyle();
     go('readingPage');
     $('readingBody').innerHTML='<div class="loading">正在整理每日学习中的全部阅读…</div>';

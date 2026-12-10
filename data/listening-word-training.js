@@ -276,7 +276,6 @@
   }
 
   async function startSession(nextBatch){
-    if(window.LearningData&&!window.LearningData.isReady())return window.LearningData.run(()=>startSession(nextBatch));
     const body=$('listeningWordBody');if(body)body.innerHTML='<div class="loading">正在准备已学词…</div>';
     await loadFocus();
     buildQueue(nextBatch);
@@ -339,7 +338,6 @@
   }
 
   async function openWord(word){
-    if(window.LearningData&&!window.LearningData.isReady())return window.LearningData.run(()=>openWord(word));
     const k=String(word||'').trim().toLowerCase(),found=taughtPool().find(x=>x.word.toLowerCase()===k);
     if(!found)return false;
     if(typeof window.go==='function')window.go('listeningWords');
@@ -349,7 +347,6 @@
     await loadFocus();state.pool=taughtPool();state.queue=[found];state.pos=0;state.correct=0;state.fast=0;renderQuestion();return true;
   }
   function openListeningWords(){
-    if(window.LearningData&&!window.LearningData.isReady())return window.LearningData.run(()=>openListeningWords());
     if(typeof window.go==='function')window.go('listeningWords');
     renderStart();
   }
@@ -357,6 +354,6 @@
   window.openListeningWords=openListeningWords;
   window.ListeningWordTraining={open:openListeningWords,openWord:openWord,start:startSession,getProfileSummary,refresh:updateCard};
   window.openListeningWordTarget=openWord;
-  function initialRefresh(){/* detailed listening statistics are shown on entry */}
+  function initialRefresh(){updateCard();updateMeta();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialRefresh,{once:true});else initialRefresh();
 })();

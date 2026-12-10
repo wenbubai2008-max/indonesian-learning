@@ -134,7 +134,6 @@
     s.items.forEach((_,k)=>{const x=status(mode,k,now,s);if(!x)return;if(x.stable)result.stable++;if(x.kind==='new')result.unverified++;if(x.last_today)result.today++;if(x.ready)result.due++;else result.future++});return result;
   }
   function round(mode,now=Date.now(),advance=false,max=10){
-    if(!Array.isArray(root.DAILY_VOCAB_DB))throw new Error('正式教学词库尚未就绪');
     if(!['quick','listen','auto'].includes(mode))return [];
     const all=read(ROUND_KEY,{}),d=day(now),old=all[mode],valid=old&&old.version===1&&old.day===d&&Array.isArray(old.items);
     const pending=valid?old.items.filter(k=>!old.done||!old.done[k]).filter(k=>{const x=status(mode,k,now);return x&&x.ready}):[];
@@ -170,7 +169,6 @@
     return status(mode,k,now);
   }
   function dailySession(now=Date.now()){
-    if(!Array.isArray(root.DAILY_VOCAB_DB))throw new Error('正式教学词库尚未就绪');
     const old=read(SESSION_KEY,{}),d=day(now);
     if(old.version===2&&old.day===d&&Array.isArray(old.items))return old;
     const all=[],laneUsed=new Set();for(const mode of ['auto','listen','quick']){
@@ -213,9 +211,5 @@
   root.VocabStudyCoach={day,status,candidates,statistics,round,markAnswer,plan,assigned,assignedSet:(mode,now=Date.now())=>new Set(assigned(mode,now).map(x=>norm(x.word))),dailyProgress:progress,planSummary,detail,eligible,eligibleSet,supplement:(mode,now=Date.now(),max=10)=>candidates(mode,now).slice(0,max),quickSupplement:(now=Date.now(),max=10)=>candidates('quick',now).slice(0,max),pendingSet:()=>new Set(Object.keys(read(KNOWN_KEY,{}))),requestVerification,clearRequest,newWordCoverage,words:()=>[...taught().values()]};
   root.addEventListener('automation-training-updated',e=>{const d=e&&e.detail||{};if(d.word&&d.state)clearRequest(d.word,d.state.last_at)});
   // Freeze only the small recommendation list, never freeze any mode's full eligible vocabulary.
-  if(root.document){
-    const freeze=()=>{if(Array.isArray(root.DAILY_VOCAB_DB))dailySession()};
-    if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',freeze,{once:true});else freeze();
-    root.addEventListener('learning-data-ready',freeze,{once:true});
-  }
+  if(root.document){if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',()=>dailySession());else dailySession()}
 })(window);
