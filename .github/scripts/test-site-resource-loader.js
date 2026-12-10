@@ -1,0 +1,60 @@
+const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require('vm'),os=require('os'),cp=require('child_process');
+const ROOT=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(ROOT,p),'utf8');
+const index=read('index.html'),source=read('data/site-resource-loader.js');
+const urls=[...index.match(/<template id="profileModuleScripts">([\s\S]*?)<\/template>/)[1].matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]);
+const tick=async()=>{for(let i=0;i<30;i++)await Promise.resolve()};
+function harness(startActive=false){
+  let active=startActive,selected='today',renders=0;
+  const pending=new Map(),requests=[],retry={},body={innerHTML:'',querySelector:()=>retry};
+  const root={console:{warn(){}},go(id){active=id==='vocabProfileDetail';if(active)root.loadVocabProfileDetail();}};
+  const doc={getElementById(id){
+    if(id==='vocabProfileDetail')return {classList:{contains:k=>k==='active'&&active}};
+    if(id==='vpDetailBody')return body;
+    if(id==='profileModuleScripts')return {content:{querySelectorAll:()=>urls.map(url=>({getAttribute:()=>url}))}};
+    return null;
+  },createElement(){return {remove(){this.removed=true}}},head:{appendChild(s){requests.push(s.src);pending.set(s.src,s)}}};
+  root.document=doc;
+  vm.runInNewContext(source,{window:root,console:root.console,Promise,Map,Object,Array});
+  function finish(i,ok=true){
+    const url=urls[i],s=pending.get(url);assert(s,'script requested '+i);pending.delete(url);
+    if(!ok){s.onerror();return;}
+    if(i===0)root.WeeklyMemoryReport={};
+    if(i===1)root.AbilityObservation={};
+    if(i===2)root.WordDiagnosis={};
+    if(i===3)root.WordDiagnosisUI={};
+    if(i===4){
+      root.selectVocabProfileTab=tab=>{selected=tab};
+      root.loadVocabProfileDetail=async()=>{if(active)renders++};
+      root.openVocabProfileDetail=async tab=>{selected=tab;active=true;renders++};
+    }
+    s.onload();
+  }
+  return {root,requests,pending,body,retry,finish,selected:()=>selected,renders:()=>renders,active:()=>active,setActive:v=>active=v};
+}
+(async()=>{
+  const a=harness();
+  assert.equal(a.requests.length,0,'nothing requested at home');
+  const one=a.root.openVocabProfileDetail('week'),two=a.root.openVocabProfileDetail('today');
+  assert.strictEqual(one,two,'concurrent route calls share work');await tick();
+  assert.deepStrictEqual(a.requests,urls.slice(0,4),'four read-only modules requested concurrently');
+  for(let i=0;i<4;i++)a.finish(i);await tick();
+  assert.deepStrictEqual(a.requests,urls,'profile UI is requested only after all four modules installed');
+  a.finish(4);await one;assert.equal(a.selected(),'today','latest requested tab wins');assert.equal(a.renders(),1);
+  await a.root.openVocabProfileDetail('week');assert.equal(a.requests.length,5);assert.equal(a.selected(),'week');
+  const b=harness(true);const direct=b.root.loadVocabProfileDetail();await tick();for(let i=0;i<4;i++)b.finish(i);await tick();b.setActive(false);b.finish(4);await direct;
+  assert.equal(b.renders(),0,'leaving before load completes never renders hidden page');
+  b.setActive(true);await b.root.loadVocabProfileDetail();assert.equal(b.renders(),1,'direct link or history restore uses loaded module');
+  const c=harness();const fail=c.root.openVocabProfileDetail('week');await tick();c.finish(0,false);for(let i=1;i<4;i++)c.finish(i);await fail;
+  assert(c.body.innerHTML.includes('重试'));assert.equal(c.requests.length,4,'UI is not loaded with missing dependencies');
+  const retry=c.retry.onclick();await tick();assert.equal(c.requests.length,5,'only failed script retried');assert.equal(c.requests[4],urls[0]);c.finish(0);await tick();c.finish(4);await retry;assert.equal(c.renders(),1);
+  const d=harness();const generic=d.root.SiteResources.script('data/example.js',()=>false);assert.strictEqual(generic,d.root.SiteResources.script('data/example.js'));d.pending.get('data/example.js').onload();
+  await assert.rejects(generic,/模块加载失败/);const again=d.root.SiteResources.script('data/example.js',()=>true);assert.equal(d.requests.length,2);d.pending.get('data/example.js').onload();await again;
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'indo-profile-version-'));
+  try{
+    fs.mkdirSync(path.join(tmp,'data'));fs.writeFileSync(path.join(tmp,'index.html'),index);fs.writeFileSync(path.join(tmp,'data/vocab-profile-ui.js'),read('data/vocab-profile-ui.js'));
+    cp.execFileSync(process.execPath,[path.join(ROOT,'.github/scripts/inject-vocab-profile.js')],{cwd:tmp});
+    const result=fs.readFileSync(path.join(tmp,'index.html'),'utf8'),template=result.match(/<template id="profileModuleScripts">([\s\S]*?)<\/template>/);
+    assert(template&&/data\/vocab-profile-ui\.js\?v=[a-f0-9]{12}"/.test(template[1]));assert(!result.replace(template[0],'').includes('<script src="data/vocab-profile-ui.js?'),'injector never restores eager loading');
+  }finally{fs.rmSync(tmp,{recursive:true,force:true})}
+  console.log('Site resource loader tests passed');
+})().catch(e=>{console.error(e);process.exitCode=1});

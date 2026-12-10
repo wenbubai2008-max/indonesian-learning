@@ -37,7 +37,10 @@ try{
     ['data/vocab-review-ui.js',reviewStub]
   ].forEach(([name,code])=>new vm.Script(code,{filename:name}));
 
-  const externalScripts=[...index.matchAll(/<script\s+src=["']([^"']+)["']/g)].map(m=>m[1]);
+  const profileTemplate=index.match(/<template id="profileModuleScripts">([\s\S]*?)<\/template>/);
+  const profileScripts=[...(profileTemplate?.[1]||'').matchAll(/<script\s+src=["']([^"']+)["']/g)].map(m=>m[1]);
+  const executableIndex=index.replace(/<template\b[^>]*>[\s\S]*?<\/template>/g,'');
+  const externalScripts=[...executableIndex.matchAll(/<script\s+src=["']([^"']+)["']/g)].map(m=>m[1]);
   const memoryPos=externalScripts.findIndex(x=>x.includes('vocab-memory-feedback.js'));
   ok(memoryPos>=0,'index must load vocab-memory-feedback.js');
   ok(memoryPos===externalScripts.length-1,'vocab-memory-feedback.js must remain the last external script in index.html');
@@ -72,13 +75,13 @@ try{
   new vm.Script(quick,{filename:'data/home-learning-upgrade-v2.js'});
   new vm.Script(listenUi,{filename:'data/listening-word-training.js'});
   const evidencePos=externalScripts.findIndex(x=>x.includes('data/vocab-profile-evidence.js'));
-  const profileScriptPos=externalScripts.findIndex(x=>x.includes('data/vocab-profile-ui.js'));
-  ok(evidencePos>=0&&profileScriptPos>evidencePos,'local profile evidence must load before profile UI');
+  const profileScriptPos=externalScripts.findIndex(x=>x.includes('data/site-resource-loader.js'));
+  ok(evidencePos>=0&&profileScriptPos>evidencePos&&profileScripts.some(x=>x.includes('data/vocab-profile-ui.js'))&&!externalScripts.some(x=>x.includes('data/vocab-profile-ui.js')),'local profile evidence starts before the lazy profile route; profile UI is not eager-loaded');
   const coachPos=externalScripts.findIndex(x=>x.includes('data/vocab-study-coach.js'));
   const autoPos=externalScripts.findIndex(x=>x.includes('data/automation-training.js'));
   const quickPos=externalScripts.findIndex(x=>x.includes('data/home-learning-upgrade-v2.js'));
   const listeningPos=externalScripts.findIndex(x=>x.includes('data/listening-word-training.js'));
-  ok(evidencePos>=0&&coachPos>evidencePos&&coachPos<autoPos&&coachPos<quickPos&&coachPos<listeningPos&&profileScriptPos>coachPos,'shared coach loads after evidence and before all training/profile modules');
+  ok(evidencePos>=0&&coachPos>evidencePos&&coachPos<autoPos&&coachPos<quickPos&&coachPos<listeningPos&&profileScriptPos>coachPos,'shared coach loads after evidence and before all training/profile entry modules');
   ok(studyCoach.includes('eligibleSet')&&studyCoach.includes('requestVerification'),'coach must keep targeted self-verification and typed eligibility');
   ok(studyCoach.includes('indo_vocab_skill_rounds_v1')&&studyCoach.includes('round(mode,')&&studyCoach.includes('markAnswer(mode,'),'three modes must share a small stable round mechanism');
   ok(studyCoach.includes("status(mode,word")&&studyCoach.includes("mode==='quick'")&&studyCoach.includes("mode==='listen'")&&studyCoach.includes("mode==='auto'"),'skill states must have independent eligibility and due dates');

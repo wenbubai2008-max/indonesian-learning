@@ -45,7 +45,7 @@ body>.app>.top #todayLabel{font-size:13px;letter-spacing:.02em}
 #home .homeLearningGrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:12px;margin:0 0 12px;align-items:stretch}
 #home .homeLearningGrid > #vocabCoachHome,#home .homeLearningGrid > #vocabProfile{min-width:0;min-height:112px;height:100%;margin:0;padding:16px 18px;border-radius:18px;display:flex;flex-direction:column;justify-content:center;gap:8px}
 /* Static home entries: no delayed statistics or height changes. */
-#home #vocabProfile{background:#fff;border:1px solid #e5e9f1}#home #vocabProfile h3{margin:0 0 4px;font-size:19px}#home #vocabProfile .muted{font-size:12px}#home #vocabProfile .vpOpen,#home #vocabCoachHome .primary{align-self:flex-start;margin:0}
+#home #vocabProfile{background:#fff;border:1px solid #e5e9f1}#home #vocabProfile h3{margin:0 0 4px;font-size:19px}#home #vocabProfile .muted{font-size:12px}#home #vocabProfile .vpOpen,#home #vocabCoachHome .primary{align-self:flex-start;margin:0}#home #vocabProfile .vpOpen{width:auto;border:0;background:var(--blue);color:#fff;padding:10px 14px;font-size:inherit}#home #vocabCoachHome .vpCoachTop p{margin:0}
 #home .homeShortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
 #home .homeShortcuts>.homeShortcut{min-width:0;width:100%;min-height:82px;margin:0;border:1px solid #dce5f4;border-radius:15px;background:#fff;display:flex;align-items:center;text-align:left;gap:10px;padding:12px;cursor:pointer;color:#172033;box-shadow:0 2px 8px rgba(23,32,51,.025)}
 #home .homeShortcuts>.homeShortcut:hover{border-color:#9cb4e8;background:#f8faff}
@@ -163,6 +163,7 @@ body>.app>.top #todayLabel{font-size:13px;letter-spacing:.02em}
   <div class="homeTrainingTitle"><h2>其他学习工具</h2></div>
   <div class="modules" id="homeModules"></div>
 </section>
+<section id="vocabProfileDetail" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card vpDetailCard"><div id="vpDetailBody"><div class="loading">正在准备个人词汇画像…</div></div></div></section>
 <section id="listeningWords" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><h2>🔊 听词</h2><span id="listeningWordMeta" class="pill">尚未开始</span></div><div id="listeningWordBody"><div class="loading">准备中…</div></div></div></section>
 <section id="daily" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><h2 id="dailyTitle">每日学习</h2><span id="dailyMeta" class="pill"></span></div><div id="dailyBody"><div class="loading">加载中…</div></div></div></section>
 <section id="vocab" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="stats" id="statsBar"><button class="stat statAction" type="button" onclick="showUncheckedWords()" title="查看当前词库还没判断的词"><span>还没测过</span><b id="vocabCount">…</b></button><button class="stat statAction" type="button" onclick="showKnownWords()" title="查看当前词库已掌握词汇"><span>已掌握</span><b id="knownCount">0</b></button><button class="stat statAction" type="button" onclick="showReviewWords()" title="查看当前词库待掌握词汇"><span>待掌握</span><b id="reviewCount">0</b></button></div><div class="card"><div class="sectionHead"><h2>词汇学习</h2><span id="dbStatus" class="pill">加载中</span></div><div class="toolbar"><input id="search" placeholder="搜索印尼语 / 中文 / 英文" oninput="applyFilter()"><select id="cat" onchange="applyFilter()"><option value="">全部分类</option></select><select id="mode" onchange="renderVocab()"><option value="flash">闪卡</option><option value="quiz">选择题</option></select><button class="secondary" id="vocabEnToggle" type="button" onclick="var v=document.getElementById('vocab'),on=v.classList.toggle('showEn');this.textContent=on?'隐藏英文':'显示英文'">显示英文</button><button class="secondary" id="vocabBatchToggle" type="button" onclick="VocabController.toggleBatch()">批量管理</button><button class="secondary" onclick="loadDB()">重新加载词库</button></div><div id="vocabBatchManager" hidden></div><div id="vocabBox" class="loading">正在读取词库…</div></div></section>
@@ -251,11 +252,15 @@ loadArchive();
 <script src="data/vocab-dom-compat.js?v=20260916-source1"></script>
 <script src="data/home-modules-layout.js?v=20261210-entry1"></script>
 <script src="data/listening-word-training.js?v=20261210-perf2"></script>
+<!-- Inert script manifest: the normal profile-version injector still updates the exact tag inside the template. -->
+<template id="profileModuleScripts">
 <script src="data/weekly-memory-report.js?v=20261116-review1"></script>
 <script src="data/ability-observation.js?v=20261207-words1"></script>
 <script src="data/word-diagnosis.js?v=20261207-words1"></script>
 <script src="data/word-diagnosis-ui.js?v=20261025-diag1"></script>
-<script src="data/vocab-profile-ui.js?v=69c4f602fbae"></script>
+<script src="data/vocab-profile-ui.js?v=20261210-lazy2"></script>
+</template>
+<script src="data/site-resource-loader.js?v=20261210-1"></script>
 <script src="data/sync-device-setup.js?v=20261014-1"></script>
 <script src="data/lesson-end-recall.js?v=20261024-exclusion1"></script>
 <script src="data/training-sync-client.js?v=20261207-done1"></script>
