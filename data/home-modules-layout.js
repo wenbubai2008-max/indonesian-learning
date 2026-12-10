@@ -140,6 +140,19 @@
   }
 
   function refreshHistoryPage(id){
+    if(id==='daily'){
+      const lesson=history.state?.lesson;
+      setTimeout(function(){
+        if(currentPage()!=='daily')return;
+        if(lesson?.compare&&typeof window.openDailyCompare==='function')window.openDailyCompare();
+        else if(lesson&&['am','pm'].includes(lesson.session)&&typeof window.openDaily==='function')window.openDaily(lesson.session,lesson.date);
+        else{
+          document.getElementById('dailyTitle').textContent='每日学习';
+          document.getElementById('dailyMeta').textContent='';
+          document.getElementById('dailyBody').innerHTML='<div class="empty">请选择课程<br><button class="primary" onclick="openDaily(\'am\')">打开早课</button> <button class="primary" onclick="openDaily(\'pm\')">打开晚课</button></div>';
+        }
+      },0);
+    }
     if(id==='weakness'&&typeof window.openWeaknessV2==='function'){
       setTimeout(function(){
         if(currentPage()==='weakness')window.openWeaknessV2();
@@ -153,9 +166,11 @@
     const initial=currentPage();
     const hashPage=(location.hash||'').replace(/^#/,'');
     const wanted=document.getElementById(hashPage)&&document.getElementById(hashPage).classList.contains('page')?hashPage:initial;
-    history.replaceState({__indoSite:true,page:wanted,depth:0},'',wanted==='home'?location.pathname+location.search:'#'+wanted);
+    const saved=history.state;
+    const restore=wanted==='daily'&&saved?.__indoSite&&saved.page==='daily'?saved.lesson:undefined;
+    history.replaceState({__indoSite:true,page:wanted,depth:0,...(restore?{lesson:restore}:{})},'',wanted==='home'?location.pathname+location.search:'#'+wanted);
     if(wanted!==initial)renderPage(wanted);
-    if(wanted!==initial)refreshHistoryPage(wanted);
+    if(wanted!==initial||wanted==='daily')refreshHistoryPage(wanted);
 
     window.go=function(id,options){
       options=options||{};

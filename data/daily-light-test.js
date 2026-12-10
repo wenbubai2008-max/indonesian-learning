@@ -122,9 +122,10 @@
     return sec(x.review.title||'最后 5 分钟复盘',steps.map(s=>{const t=typeof s==='string'?s:(s.text||'');return typeof window.reviewReadableHtml==='function'?window.reviewReadableHtml(t,x.vocab):`<div class="dailyFixItem">${esc(t)}</div>`}).join('')+ref,'dailyLightExtra dailyReviewPatch');
   }
 
-  async function markSameDayAm(x,date,s){
-    if(s!=='pm'||!Array.isArray(x.vocab))return;
+  async function markSameDayAm(x,date,s,isCurrent){
+    if(s!=='pm'||!Array.isArray(x.vocab)||!x.vocab.some(v=>v.source_group==='application'))return;
     let am;try{am=await fetchJSON(`data/daily/${date}-am.json`)}catch(e){return}
+    if(!isCurrent())return;
     const amNew=new Set((am.vocab||[]).map(v=>norm(typeof v==='string'?v:v.word)));
     const amReview=new Set((am.review_vocab||[]).map(v=>norm(typeof v==='string'?v:v.word)));
     const cards=[...document.querySelectorAll('#dailyBody .dailyFixVocab')];
@@ -149,11 +150,12 @@
   window.dailyLightSelf=function(btn,key,val){try{localStorage.setItem('daily_light_self_'+key,val)}catch(e){}btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('correct'));btn.classList.add('correct')};
 
   window.openDaily=async function(s,d){
-    await base(s,d);
-    const date=(document.getElementById('dailyMeta')?.textContent||d||'').trim();if(!date)return;
+    const result=await base(s,d);
+    if(!result||!result.isCurrent())return;
+    const {date,lesson:x,isCurrent}=result;
     try{
-      const x=await fetchJSON(`data/daily/${date}-${s}.json`);
-      await markSameDayAm(x,date,s);
+      await markSameDayAm(x,date,s,isCurrent);
+      if(!isCurrent())return;
       const body=document.getElementById('dailyBody');if(!body)return;
       const done=body.lastElementChild;
       if(Array.isArray(x.rewrite)&&x.rewrite.length&&!body.querySelector('.dailyRewritePatch')){
@@ -161,6 +163,7 @@
       }
       if(Array.isArray(x.rewrite)&&x.rewrite.some(r=>r&&r.kind==='challenge')&&!body.querySelector('.dailyChallengePatch')){
         let fnNames={};try{const th=await fetchJSON('data/themes.json');(th.themes||[]).forEach(t=>(t.functions||[]).forEach(f=>{if(f&&f.id)fnNames[f.id]=f.cn||''}))}catch(e){}
+        if(!isCurrent())return;
         const wrap=document.createElement('div');wrap.innerHTML=challengeHtml(x,fnNames);const node=wrap.firstElementChild;if(node){if(done)body.insertBefore(node,done);else body.appendChild(node)}
       }
       if(x.daily_test&&!body.querySelector('.dailyLightTest')){
@@ -170,5 +173,6 @@
         const wrap=document.createElement('div');wrap.innerHTML=finalReviewHtml(x);const node=wrap.firstElementChild;if(node){if(done)body.insertBefore(node,done);else body.appendChild(node)}
       }
     }catch(e){}
+    return isCurrent()?result:undefined;
   };
 })();
