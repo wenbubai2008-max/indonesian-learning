@@ -1,0 +1,288 @@
+{
+  "date": "2026-12-10",
+  "session": "am",
+  "time": "08:00",
+  "day": 111,
+  "title": "08:00 早课｜Foto Obat di Ponsel · 手机上的药品照片",
+  "phase": {
+    "theme_id": "health",
+    "day_role": "variation"
+  },
+  "story": {
+    "series": "Klinik Dekat Rumah · 家门口的诊所",
+    "episode": 4,
+    "previously_cn": "上集：迪娜陪爸爸取回验血结果，在药店请他先读清用法用量。爸爸愿意遇到不明白的地方先问，还把烟盒交给了女儿。",
+    "next_cn": "下集：诊所给出的复诊时间与迪娜的工作冲突，爸爸能不能自己把事情说清楚？"
+  },
+  "vocab": [
+    {
+      "word": "kontrol",
+      "display": "kontrol",
+      "audio_text": "kontrol",
+      "cn": "复诊；按安排再去检查",
+      "en": "follow-up visit; return for a check-up",
+      "root": "kontrol",
+      "root_cn": "检查；控制",
+      "formation": "外来词；这里用作医疗场景里的“复诊”。常用：jadwal kontrol（复诊安排）、kontrol lagi（再次复诊）。",
+      "example": "Saya ingin menanyakan jadwal kontrol Ayah kepada petugas klinik.",
+      "example_cn": "我想向诊所工作人员询问爸爸的复诊时间。",
+      "synonym_note": "医疗场景的 kontrol 常指复诊；periksa 更宽泛，可指初次检查。也有“控制、检查”等其他义。",
+      "is_oral_new": false,
+      "usage_note": "日常可说 besok kontrol；正式说法可用 periksa ulang。"
+    },
+    {
+      "word": "rujukan",
+      "display": "rujukan",
+      "audio_text": "rujukan",
+      "cn": "转诊；转诊单",
+      "en": "referral; referral letter",
+      "root": "rujuk",
+      "root_cn": "转介；参照",
+      "formation": "rujuk + -an → rujukan。常用：surat rujukan（转诊单）、meminta rujukan（请求转诊）。",
+      "example": "Apakah Ayah perlu rujukan untuk pemeriksaan lanjutan?",
+      "example_cn": "爸爸做进一步检查需要转诊单吗？",
+      "synonym_note": "医疗场景的 rujukan 指转介或相应文件；resep 是处方，不能拿转诊单当处方。",
+      "is_oral_new": false,
+      "usage_note": "问需不需要：Apakah perlu rujukan? 不凭这个词判断自己是否需要转诊。"
+    },
+    {
+      "word": "petunjuk",
+      "display": "petunjuk",
+      "audio_text": "petunjuk",
+      "cn": "指示；说明；操作指引",
+      "en": "instructions; guidance",
+      "root": "tunjuk",
+      "root_cn": "指；指出",
+      "formation": "tunjuk → petunjuk，是固定派生形式。常用：petunjuk penggunaan（使用说明）、ikuti petunjuk（按指示做）。",
+      "example": "Baca petunjuk penggunaan setrika sebelum memakainya.",
+      "example_cn": "使用熨斗前，先读使用说明。",
+      "synonym_note": "petunjuk 讲怎么做；anjuran 偏建议。说明书的操作步骤和别人的建议，不一定是一回事。",
+      "is_oral_new": false
+    },
+    {
+      "word": "menebak",
+      "display": "menebak",
+      "audio_text": "menebak",
+      "cn": "猜；猜测",
+      "en": "to guess",
+      "root": "tebak",
+      "root_cn": "猜",
+      "formation": "meN- + tebak → menebak（t 脱落）。常用：menebak jawaban、jangan menebak。",
+      "example": "Daripada menebak, saya akan bertanya kepada petugas.",
+      "example_cn": "与其猜，我会去问工作人员。",
+      "synonym_note": "menebak 是不知道而猜；memastikan 是核实、确认。口语常省去 meN- 说 tebak。",
+      "is_oral_new": false
+    },
+    {
+      "word": "mengenali",
+      "display": "mengenali",
+      "audio_text": "mengenali",
+      "cn": "认出；辨认出",
+      "en": "to recognize; identify",
+      "root": "kenal",
+      "root_cn": "认识；熟悉",
+      "formation": "meN- + kenal + -i → mengenali（k 脱落）。常用：mengenali suara、mengenali wajah。",
+      "example": "Saya mengenali suara Mbak Rini meskipun belum melihat wajahnya.",
+      "example_cn": "虽然还没看到莉妮小姐的脸，我已经认出了她的声音。",
+      "synonym_note": "mengenali 常指凭特征认出；mengetahui 是知道信息。口语常说 ngenalin，正式说明用 mengenali。",
+      "is_oral_new": false,
+      "usage_note": "这次练从声音认出一个人，不只看中文选词。"
+    },
+    {
+      "word": "pemasok",
+      "display": "pemasok",
+      "audio_text": "pemasok",
+      "cn": "供应商；供货者",
+      "en": "supplier",
+      "root": "pasok",
+      "root_cn": "供应；供给",
+      "formation": "peN- + pasok → pemasok（p 脱落）。常用：pemasok obat、pemasok barang。",
+      "example": "Pemasok seprai itu meminta jadwal pengiriman yang jelas.",
+      "example_cn": "那家床单供应商要求有明确的送货安排。",
+      "synonym_note": "pemasok 强调给别的商家或机构供货；penjual 泛指卖东西的人，两种身份可能重叠。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "mengenali",
+    "pemasok"
+  ],
+  "review_vocab": [
+    "patokan",
+    "rangkap",
+    "mengeluarkan",
+    "khas",
+    "kontrak"
+  ],
+  "sentences": [
+    {
+      "text": "Dina memakai pangkalan becak sebagai patokan untuk mencari klinik itu.",
+      "cn": "迪娜把人力三轮车候车点当作找那家诊所的参照物。"
+    },
+    {
+      "text": "Tolong siapkan surat rujukan rangkap dua.",
+      "cn": "请准备两份转诊单。"
+    },
+    {
+      "text": "Pak Harun mengeluarkan buku bertema kesehatan dari tas saat menunggu dokter.",
+      "cn": "等医生的时候，哈伦先生从包里拿出了一本健康主题的书。"
+    },
+    {
+      "text": "Mbak Rini punya lesung pipit dan logat khas Jawa.",
+      "cn": "莉妮小姐有酒窝，还带着爪哇特有的口音。（punya = mempunyai）"
+    },
+    {
+      "text": "Sebelum mengubah jadwal kerja, Dina membaca kembali kontrak kerjanya.",
+      "cn": "调整工作时间安排前，迪娜重新读了一遍劳动合同。"
+    }
+  ],
+  "reading": {
+    "title": "Foto Obat di Ponsel · 手机上的药品照片",
+    "text": "Kamis pagi, setelah kerja bakti di gang, Bu Tini mampir ke rumah Pak Harun. Ia membawa foto obat yang katanya cepat membuat badan terasa segar. Pak Harun hampir memesan, tetapi Dina meminta ia membaca petunjuknya dulu.\n\n“Obatnya dari mana, Bu?” tanya Dina. Bu Tini hanya tahu nomor penjualnya. Pada foto itu, tulisan kecilnya tidak jelas. Pak Harun mengenali nama obatnya, tetapi belum tahu apakah obat itu cocok untuknya. “Daripada menebak, tanya klinik aja, Yah,” kata Dina.\n\nDina lalu menelepon Mbak Rini. Ia menanyakan jadwal kontrol dan apakah ayahnya perlu rujukan. Rini mencatat pertanyaan itu untuk diteruskan kepada dokter.\n\nPak Harun akhirnya meletakkan ponselnya. “Ayah belum pesan, kok.” Ia mengambil map hasil pemeriksaan, lalu menulis pertanyaannya sendiri. Dina tersenyum: kali ini ayahnya ikut menyiapkan apa yang perlu ditanyakan. Namun, saat memeriksa kalender, ia baru ingat jadwal kerjanya bentrok dengan waktu yang ditawarkan klinik.",
+    "cn": "星期四早上，在巷子里参加完集体清扫后，蒂妮阿姨顺路来到哈伦先生家。她带来一张药品照片，说这药能很快让人精神起来。哈伦先生差点就下单了，但迪娜请他先读一下说明。\n\n“这药是从哪里来的呀，阿姨？”迪娜问。蒂妮阿姨只知道卖家的电话号码。照片上的小字看不清。哈伦先生认出了药名，却还不知道这药是否适合自己。“与其猜，不如问诊所吧，爸。”迪娜说。\n\n接着，迪娜打电话给莉妮小姐，询问爸爸复诊的时间，以及是否需要转诊单。莉妮把问题记下来，准备转交给医生。\n\n哈伦先生终于放下手机。“爸爸还没下单呢。”他拿来装检查结果的文件夹，自己写下要问的问题。迪娜笑了：这一次，爸爸也一起准备要问什么。不过，查看日历时，她才想起自己的工作安排与诊所提供的时间冲突了。"
+  },
+  "quiz": [
+    {
+      "question": "Mengapa Pak Harun tidak langsung memesan obat yang ditunjukkan Bu Tini?",
+      "options": [
+        "Karena klinik meminta ia segera membeli obat tetangga.",
+        "Karena Bu Tini sudah membawakan obat sesuai resepnya.",
+        "Karena ia ingin memastikan penggunaannya sebelum membeli.",
+        "Karena Dina sudah memesan obat itu lewat ponselnya."
+      ],
+      "answer_index": 2,
+      "answer": "Karena ia ingin memastikan penggunaannya sebelum membeli.",
+      "explain": "C概括了先读说明、再问医生的决定。A没有这项要求；B只带来照片；D没有下单。认出药名，不等于确认适合自己。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "请准备两份转诊单。",
+      "target": "rangkap",
+      "target_cn": "（文件）份；一式几份",
+      "options": [
+        "Tolong siapkan surat rujukan rangkap dua.",
+        "Tolong simpan surat rujukan rangkap dua.",
+        "Tolong siapkan surat rujukan rangkap tiga.",
+        "Tolong jangan siapkan surat rujukan rangkap dua."
+      ],
+      "answer_index": 0,
+      "answer": "Tolong siapkan surat rujukan rangkap dua.",
+      "point": "rangkap dua 表示两份；siapkan / simpan 与肯定、否定",
+      "explain": "A是准备两份。B的 simpan 是收好；C变成三份；D是否定请求。rangkap dua 和 dua rangkap 都常见，本题不把后一种当错项。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "我从声音认出了莉妮小姐。",
+      "target": "mengenali",
+      "target_cn": "认出",
+      "options": [
+        "Saya mengenalkan Mbak Rini dari suaranya.",
+        "Saya dikenali Mbak Rini dari suaranya.",
+        "Saya belum mengenali Mbak Rini dari suaranya.",
+        "Saya mengenali Mbak Rini dari suaranya."
+      ],
+      "answer_index": 3,
+      "answer": "Saya mengenali Mbak Rini dari suaranya.",
+      "point": "mengenali / mengenalkan / dikenali 的词形和主被动",
+      "explain": "D表示我凭声音认出她。A的 mengenalkan 是介绍；B变成我被她认出；C表示还没认出。注意识别者和被认出的对象。"
+    }
+  ],
+  "output": {
+    "task": "接本集：你是迪娜，打给诊所，问爸爸复诊的时间及是否需要转诊单，并请求医生解释邻居推荐的药品说明。",
+    "frame": "Selamat pagi, saya ingin menanyakan …… . Saya belum memahami …… dan tidak ingin menebak. Apa boleh …… ?",
+    "reference_answer": "Selamat pagi, saya ingin menanyakan jadwal kontrol Ayah dan apakah ia perlu rujukan. Saya belum memahami petunjuk obat dari tetangga dan tidak ingin menebak. Apa boleh saya meminta dokter menjelaskannya lewat telepon?",
+    "reference_cn": "早上好，我想询问爸爸的复诊时间，以及他是否需要转诊单。我还没弄明白邻居推荐的药品说明，也不想靠猜。可以请医生通过电话解释一下吗？"
+  },
+  "review": [
+    "只回想今天还不熟的复习词：参照物、两份、拿出、特有的、合同；卡住再看答案，不把词卡重新全部背一遍。",
+    "分清三组：petunjuk 侧重操作说明，anjuran 偏建议；mengenali 是认出，mengetahui 是知道信息；pemasok 强调供货，penjual 泛指卖家，两种身份可重叠。",
+    "用主动输出的三句骨架检查：是否问到了复诊时间、转诊单和药品说明；不要再增加一轮造句。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "cn": "参照物；认路地标",
+        "id": "patokan"
+      },
+      {
+        "cn": "（文件）份；一式几份",
+        "id": "rangkap"
+      },
+      {
+        "cn": "拿出；掏出",
+        "id": "mengeluarkan"
+      },
+      {
+        "cn": "特有的；有特色的",
+        "id": "khas"
+      },
+      {
+        "cn": "合同；租约",
+        "id": "kontrak"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "petunjuk",
+            "cn": "指示；操作说明"
+          },
+          {
+            "id": "anjuran",
+            "cn": "建议；劝告"
+          }
+        ],
+        "note": "说明怎么做，多用 petunjuk；劝人选择某种做法，多用 anjuran。医生给的信息可能同时包含两种内容，不能绝对分割。"
+      },
+      {
+        "items": [
+          {
+            "id": "mengenali",
+            "cn": "凭特征认出"
+          },
+          {
+            "id": "mengetahui",
+            "cn": "知道信息"
+          }
+        ],
+        "note": "mengenali nama obat 是认出药名；mengetahui cara memakainya 是知道怎么用。认出了，不代表相关信息都知道。"
+      },
+      {
+        "items": [
+          {
+            "id": "pemasok",
+            "cn": "供应商；供货者"
+          },
+          {
+            "id": "penjual",
+            "cn": "卖家；销售者"
+          }
+        ],
+        "note": "pemasok 强调向商家或机构供货；penjual 是卖东西的人。同一个经营者可以兼具这两种身份，不是互相排斥。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "kontrol",
+      "rujukan",
+      "menebak"
+    ],
+    "patterns": [
+      {
+        "pattern": "Apa boleh …?",
+        "cn": "可以……吗？",
+        "function": "ask-advice",
+        "example": "Apa boleh saya meminta dokter menjelaskannya lewat telepon?",
+        "example_cn": "可以请医生通过电话解释一下吗？"
+      },
+      {
+        "pattern": "Daripada …, …",
+        "cn": "与其……，不如……",
+        "example": "Daripada menebak, saya akan bertanya kepada petugas.",
+        "example_cn": "与其猜，我会去问工作人员。"
+      }
+    ]
+  }
+}
