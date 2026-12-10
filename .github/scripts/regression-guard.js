@@ -790,8 +790,8 @@ try {
   }
   // 2026-12-10: static profile and extra-practice entries supersede script-filled dashboard heights.
   if(process.env.GUARD_BASELINE_TREE!=='1'){
-    ok(/#home \.homeLearningGrid > #vocabCoachHome,#home \.homeLearningGrid > #vocabProfile\{[^}]*min-height:112px/.test(index),'static paired home entries have a bounded desktop first-paint height');
-    ok(index.includes("openVocabProfileDetail('today')")&&index.includes("openVocabProfileDetail('week')")&&!index.includes('正在核对可选的加练')&&!index.includes('个人词汇画像加载中'),'home entries have real links and no async-stat placeholders');
+    ok(/#home \.homeLearningGrid > #vocabProfile\{[^}]*min-height:112px/.test(index)&&!index.includes('id="vocabCoachHome"'),'static profile entry has bounded first-paint height; daily plan removed');
+    ok(!index.includes("openVocabProfileDetail('today')")&&index.includes("openVocabProfileDetail('week')")&&!index.includes('正在核对可选的加练')&&!index.includes('个人词汇画像加载中'),'home entries have real links and no async-stat placeholders');
   }
   ok(index.includes("loadReading('pm')\">18:00短文"), 'index source PM reading button first paint is 18:00');
   ok(index.includes("const PM_SWITCH_DATE='2026-09-16'") && /function pmTimeForDate\(d\)/.test(index), 'index source keeps historical PM switch date');
@@ -803,7 +803,7 @@ try {
   {
     const coach=read('data/vocab-study-coach.js');
     ok(/first:String\(x\.first_seen\|\|''\)/.test(coach)&&/function ageDays\(first,now\)/.test(coach),'coach counts new-word age from first_seen, not last_seen');
-    ok(coach.includes("LANE={quick:{page:10,cap:4},auto:{page:8,cap:3}}")&&coach.includes('PLAN_LANE={auto:1,quick:1}'),'new-word lane caps stay quick 4/10, auto 3/8, daily plan <= 2 (listening unchanged)');
+    ok(coach.includes("LANE={quick:{page:10,cap:4},auto:{page:8,cap:3}}")&&(process.env.GUARD_BASELINE_TREE==='1'||!coach.includes('PLAN_LANE')),'new-word lane caps stay quick 4/10 and auto 3/8 (listening unchanged); no unified plan');
     ok(coach.includes("RECALL_KEY='indo_lesson_recall_v1'")&&!/recordLessonWrong/.test(coach),'lesson-end recall is read-only in the coach and never written as a lesson error');
   }
 
@@ -903,7 +903,7 @@ try {
   {
     const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
     const vc=read('data/vocab-controller-20260917.js'),pu=read('data/vocab-profile-ui.js');
-    okNew(index.includes('aria-label="可选加练"><div class="vpCoachTop"><div><h3>可选加练</h3>')&&index.includes('必做是早晚课')&&pu.includes('function todayHTML('),'homepage coach card reads as optional extra practice (script and first-paint placeholder)');
+    okNew(!index.includes('id="vocabCoachHome"')&&pu.includes('function todayHTML(')&&!pu.includes('今日针对性建议'),'retired extra plan removed; today retains review statistics');
     okNew(vc.includes("const DEFAULT_VIEW={daily:'review'}")&&vc.includes("window.showUncheckedWords=()=>setView('')")&&index.includes('onclick="showUncheckedWords()"'),'daily library opens on 待掌握; 未判断 stays one tap away');
     okNew(index.includes('#vocab:not(.showEn) .vocabUnifiedEn{display:none!important}')&&index.includes('id="vocabEnToggle"'),'vocab cards hide English by default with a toggle');
   }
@@ -1069,9 +1069,9 @@ try {
     okNew(/word-diagnosis\.js\?v=[^"]+"><\/script>\s*<script src="data\/word-diagnosis-ui\.js\?v=[^"]+"><\/script>\s*<script src="data\/vocab-profile-ui\.js/.test(indexHtml),'profile manifest lists diagnosis modules before the profile UI');
     const vpui=read('data/vocab-profile-ui.js');
     okNew(vpui.includes('WordDiagnosisUI.detail(data)')&&vpui.includes('function detailVisible()')&&vpui.includes('if(!detailVisible())return;')&&!vpui.includes('function renderHomeCard('),'diagnosis remains on the profile detail page; homepage does not compute or render it');
-    okNew(vpui.includes('api.planSummary?api.planSummary()')&&vpui.includes('if(detailVisible())renderDetail()')&&read('data/vocab-study-coach.js').includes('function planSummary('),'homepage avoids repeated plan computation and hidden detail rendering');
+    okNew(!vpui.includes('planSummary')&&vpui.includes('if(detailVisible())renderDetail()')&&!read('data/vocab-study-coach.js').includes('dailySession'),'no homepage plan computation; profile only renders when visible');
     // §42 (2026-10-25, step B2): word page diagnosis block, task-row tags (home tag only while the home page is visible), "掌握后又答错" naming.
-    okNew(vpui.includes('WordDiagnosisUI.word(detail.word)')&&vpui.includes('function diagTag(')&&vpui.includes('diagTag(x.word)')&&read('data/word-diagnosis.js').includes("forgetting:'掌握后又答错'")&&!/forgetting:'反复遗忘'/.test(read('data/word-diagnosis.js')+read('data/word-diagnosis-ui.js')),'word page shows the diagnosis block, task rows carry diagnosis tags, and the diagnosis never reuses the weekly report\'s name 反复遗忘');
+    okNew(vpui.includes('WordDiagnosisUI.word(detail.word)')&&read('data/word-diagnosis.js').includes("forgetting:'掌握后又答错'")&&!/forgetting:'反复遗忘'/.test(read('data/word-diagnosis.js')+read('data/word-diagnosis-ui.js')),'word page shows the diagnosis block, and the diagnosis never reuses the weekly report\'s name 反复遗忘');
   }
 
 
@@ -1185,11 +1185,11 @@ try {
   {
     const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;const idx=read('index.html');
     const m=idx.indexOf('compact PHONE home only (<=760px)'),blk=m>0?idx.slice(m,idx.indexOf('</style>',m)):'';
-    okNew(m>0&&blk.includes('#home.active{display:flex;flex-direction:column}')&&blk.includes('#home .homeLearningGrid{display:contents}')&&/#vocabCoachHome\{order:2/.test(blk)&&/#home \.homeShortcuts\{order:3/.test(blk)&&/#vocabProfile\{order:4/.test(blk)&&/#home #homeModules\{order:6;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(blk),
-      'phone home order: lessons, 加练, three practice buttons, one-line profile, 3-column tool tiles');
+    okNew(m>0&&blk.includes('#home.active{display:flex;flex-direction:column}')&&blk.includes('#home .homeLearningGrid{display:contents}')&&/#home \.homeShortcuts\{order:3/.test(blk)&&/#vocabProfile\{order:4/.test(blk)&&/#home #homeModules\{order:6;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(blk),
+      'phone home order: lessons, three practice buttons, one-line profile, 3-column tool tiles');
     okNew(blk.startsWith('compact PHONE home only (<=760px)')&&/@media\(max-width:760px\)\{/.test(blk)&&!/@media\(min-width/.test(blk.split('@media(max-width:380px)')[0]),'compact home rules are phone-only (max-width:760px)');
-    okNew(/#vocabProfile\{order:4;min-height:66px!important/.test(blk)&&blk.includes('@media(max-width:380px){#home .homeLearningGrid > #vocabProfile{min-height:84px!important}}')&&blk.includes('#home .homeLearningGrid > #vocabCoachHome{order:2;'),
-      'phone home preserves the compact static profile and extra-practice entries');
+    okNew(/#vocabProfile\{order:4;min-height:66px!important/.test(blk)&&blk.includes('@media(max-width:380px){#home .homeLearningGrid > #vocabProfile{min-height:84px!important}}'),
+      'phone home preserves the compact static profile');
     okNew(blk.includes('#home #vocabProfile>:not(.vpHead):not(.vpOpen):not(.vpPending){display:none!important}'),'phone profile keeps its title line and open button');
   }
 
