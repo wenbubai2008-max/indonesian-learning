@@ -37,8 +37,6 @@
     const body=doc.getElementById('vpDetailBody');
     if(body)body.innerHTML='<div class="loading">正在准备个人词汇画像…</div>';
     profileTask=Promise.resolve().then(async()=>{
-      if(root.LearningData)await root.LearningData.ensure();
-      if(!visible()){profileTask=null;return;}
       const urls=sources();
       await Promise.all(urls.slice(0,4).map((url,i)=>script(url,modules[i][1])));
       await script(urls[4],modules[4][1]);

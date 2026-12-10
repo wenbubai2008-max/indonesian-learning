@@ -1211,28 +1211,6 @@ try {
     catch(e){ok(false,'site resource loader tests: '+String(e.stderr||e.message).slice(0,600))}
   }
 
-
-  // 2026-12-10: on-demand complete vocabulary banks; no empty plan before the data-ready event.
-  if(process.env.GUARD_BASELINE_TREE!=='1'){
-    const manifest=indexHtml.match(/<template id="learningDataScripts">([\s\S]*?)<\/template>/);
-    const eager=indexHtml.replace(/<template\b[^>]*>[\s\S]*?<\/template>/g,'');
-    ok(!!manifest&&manifest[1].includes('data/vocab-data.js?v=')&&manifest[1].includes('data/daily-vocab-data.js?v=')&&!/<script src="data\/(?:daily-)?vocab-data\.js/.test(eager),'complete vocabulary banks are not requested on home');
-    ok(eager.includes('data/weakness-sync-client.js?v=')&&!read('data/vocab-memory-feedback.js').includes("await load('data/weakness-sync-client.js"),'weakness synchronization starts independently from vocabulary UI');
-    try{require('child_process').execFileSync(process.execPath,[rel('.github/scripts/test-learning-data-loader.js')],{stdio:'pipe'});ok(true,'learning data loading, failure/retry, navigation cancellation and empty-plan protection tests pass')}
-    catch(e){ok(false,'learning data loader tests: '+String(e.stderr||e.message).slice(0,800))}
-  }
-
-
-  // Phase 4: independent read-only page modules do not run or fetch at home.
-  if(process.env.GUARD_BASELINE_TREE!=='1'){
-    const tpl=indexHtml.match(/<template id="learningPageScripts">([\s\S]*?)<\/template>/);
-    const eager=indexHtml.replace(/<template\b[^>]*>[\s\S]*?<\/template>/g,'');
-    const pages=['reading-sync.js','extensive-reading-history-ui.js','listening-word-training.js'];
-    ok(!!tpl&&pages.every(f=>tpl[1].includes('data/'+f+'?v=')&&!eager.includes('<script src="data/'+f+'?')),'reading, extensive reading and listening UI scripts are inert until their entries open');
-    try{require('child_process').execFileSync(process.execPath,[rel('.github/scripts/test-lazy-learning-pages.js')],{stdio:'pipe'});ok(true,'lazy learning page exact-word entry, shared data, cancellation and retry tests pass')}
-    catch(e){ok(false,'lazy learning page tests: '+String(e.stderr||e.message).slice(0,800))}
-  }
-
 } catch (e) {
   failures.push('guard script crashed: ' + (e && e.stack ? e.stack : e));
 }

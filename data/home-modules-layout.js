@@ -20,7 +20,10 @@
       card.innerHTML='<div>'+def.icon+'</div><h3>'+def.title+'</h3><p>'+def.desc+'</p><span class="tag"'+(def.tagId?' id="'+def.tagId+'"':'')+'>'+def.tag+'</span>';
       card.addEventListener('click',def.open);box.appendChild(card);
     });
-    // Home cards are static entries; word statistics are computed inside the vocabulary page.
+    const vt=document.getElementById('vocabTag'),count=(window.DAILY_VOCAB_DB||[]).length||(window.EMBEDDED_DB||[]).length||0;
+    // The library-aware VocabController owns this label once loaded; re-rendering the card must not replace it.
+    if(vt&&window.VocabController&&typeof window.VocabController.updateStats==='function')window.VocabController.updateStats();
+    else if(vt&&count)vt.textContent=count+' 个词';
   }
   window.renderHomeModules=renderHomeModules;
 
@@ -134,18 +137,10 @@
     if(actual==='vocabProfileDetail'&&typeof window.loadVocabProfileDetail==='function')void window.loadVocabProfileDetail();
     window.scrollTo(0,0);
     if(actual==='calendar'&&typeof window.renderCalendar==='function')window.renderCalendar();
-    if(actual==='vocab'&&window.LearningData&&!window.LearningData.isReady())void window.LearningData.run(()=>{});
-    if(actual==='review'&&typeof window.renderReview==='function'){
-      if(window.LearningData&&!window.LearningData.isReady())void window.LearningData.run(()=>{if(currentPage()==='review')window.renderReview()});
-      else window.renderReview();
-    }
+    if(actual==='review'&&typeof window.renderReview==='function')window.renderReview();
   }
 
-  function refreshHistoryPage(id,cold=false){
-    if(cold){
-      const open={quickPractice:'openQuickPracticeV2',automationTraining:'openAutomationTraining',listeningWords:'openListeningWords',extensive:'openExtensiveV2',readingPage:'goReading'}[id];
-      if(open&&typeof window[open]==='function'){setTimeout(function(){if(currentPage()===id)window[open]()},0);return;}
-    }
+  function refreshHistoryPage(id){
     if(id==='daily'){
       const lesson=history.state?.lesson;
       setTimeout(function(){
@@ -176,7 +171,7 @@
     const restore=wanted==='daily'&&saved?.__indoSite&&saved.page==='daily'?saved.lesson:undefined;
     history.replaceState({__indoSite:true,page:wanted,depth:0,...(restore?{lesson:restore}:{})},'',wanted==='home'?location.pathname+location.search:'#'+wanted);
     if(wanted!==initial)renderPage(wanted);
-    if(wanted!==initial||wanted==='daily')refreshHistoryPage(wanted,true);
+    if(wanted!==initial||wanted==='daily')refreshHistoryPage(wanted);
 
     window.go=function(id,options){
       options=options||{};
