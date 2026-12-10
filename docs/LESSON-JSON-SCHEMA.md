@@ -1,8 +1,6 @@
 # Lesson-generation JSON shape / 课程生成结构检查表
 
-**Source of truth:** `.github/scripts/validate-lesson-candidate.js`, date-effective `review-phase.js` and `data/learning-pool-rules.json`. This is a key map, not a second validator. Before writing any new candidate, run `node .github/scripts/review-phase.js --date D --session am|pm` and read the latest successfully published lesson of the same session. Copy structural keys only, never its words, dates or answers.
-
-**Current contract (review phase active from 2026-11-16):** The sections below describe the current AM/PM shapes (AM lite from 2026-12-04, PM lite from 2026-12-02). Earlier dates, or a future explicitly disabled phase, use the date-effective validator and the [archived schema](tasks/archive/2026-12-10-before-consolidation/LESSON-JSON-SCHEMA.md), not the current counts. Full generation instructions: [AM](tasks/AM-LESSON.md), [PM](tasks/PM-LESSON.md), [shared review phase](tasks/REVIEW-PHASE.md).
+**Current key map:** `.github/scripts/validate-lesson-candidate.js`, date-effective `review-phase.js`, `data/learning-pool-rules.json`. Run phase CLI; copy keys only (not words, dates or answers) from the newest same-session published lesson. Review phase active 2026-11-16; current AM lite 2026-12-04, PM lite 2026-12-02. Earlier/off dates use the date-effective validator and [archived schema](tasks/archive/2026-12-10-before-consolidation/LESSON-JSON-SCHEMA.md). Execution: [AM](tasks/AM-LESSON.md), [PM](tasks/PM-LESSON.md), [REVIEW-PHASE](tasks/REVIEW-PHASE.md).
 
 ## AM — 08:00 (current)
 
@@ -32,20 +30,12 @@
 - `phase: {theme_id,day_role}` matches the effective plan.
 - `lesson_focus: {words:[3 words],patterns:[2 objects]}`. Patterns `{pattern,cn,example,example_cn,function?}`; examples verbatim from permitted lesson text. AM focus prioritizes actual new cards, then cycle, then review_vocab; PM focus only vocab; existing independent cooldown applies. At least one pattern exactly from the weekly functions with its function id and fixed parts in the example. From 2026-12-03 PM also uses one of the same day's AM patterns in dialogue or rewrite reference answer. No new word slot or task.
 - Optional `vocab[].everyday` is a nonempty short Chinese usage note (VOCAB_EVERYDAY_INVALID if empty).
-- Natural recurrence: use `rank-review-candidates.js` output `natural_recurrence.min_required` and `check-recurrence.js` (current AM/PM 6/6, fewer only as the existing checker allows). Historical base thresholds stay unchanged.
-- Theme teach-first: follow REVIEW-PHASE §四 and the read-only theme-word check; genuinely untaught listed theme words cannot appear before their cards. Earlier formal learning evidence is not a new-word slot.
-- Deep teach cancelled 2026-11-10: do not generate `lesson_focus.teach`, sidecar teach files, or deep-teach PRs. Historical format only: [archived schema](tasks/archive/2026-12-10-before-consolidation/LESSON-JSON-SCHEMA.md) and [DEEP-TEACH](tasks/DEEP-TEACH.md).
+- Non-structural rules: natural recurrence (`natural_recurrence.min_required`, current 6/6), teach-first and valid prior learning evidence follow COMMON / REVIEW-PHASE. Deep teach cancelled 2026-11-10: no `lesson_focus.teach`, sidecar or teach PR; historical format in original archive/DEEP-TEACH.
 
 ## Generation-to-publication checks
 
-1. Generate using the **same-session** published lesson as an exact key/layout model, replacing content only after validating current runtime eligibility, full lesson contract and completed seven-day review history. Use `validate-lesson-candidate.js` for truth rather than inferring shape from prose.
-2. Before the first release write, audit every card/array/question against this key map. Check answer-index consistency and that actual answer words qualify.
-3. Release PR preflight is mandatory and read-only. If its log reports a **pure JSON structure error** (such as missing display/audio_text, AM `id` vs `text`, AM `prompt` vs `question`), retain the original candidate and perform at most **one bounded correction on the SAME release branch**, preserving word identities, review selection and teaching content. Re-run the exact head-SHA PR preflight. Conversion of AM fill to choice needs a real answer/options, not blind renaming.
-4. Stop rather than auto-repair if errors concern word eligibility, seven-day cooldown, wrong answer semantics, incomplete source history, stale runtime, changed published lesson or a second failed preflight. Never relax the validator to make invalid content pass.
-5. Only approved unchanged candidate proceeds to two-file PR/squash publication. CI regression cases permanently exercise the historical AM/PM key mixups.
-
-Current structural examples: `data/daily/2026-12-10-am.json` and `data/daily/2026-12-10-pm.json` (use the newest same-session example each run). Older examples are historical only.
+Use latest same-session structure, effective runtime eligibility, full contract and completed seven-day history. Before first release write audit all keys, arrays, answer/index consistency and target eligibility; actually run Validator and required AM/PM checks. Follow [LESSON-RECOVERY.md](LESSON-RECOVERY.md) for exact-head read-only preflight, at most one auditable same-branch structure-only correction (not semantic/eligibility/history/stale-runtime changes), unchanged original and two-file release. AM fill-to-choice requires real options/answer, not blind renaming. Stop on second failed preflight; never weaken Validator.
 
 ## Review cycle (date-effective)
 
-Use `review-phase.js` and ranking output; no manual flag. For current AM keep 5–7 cards and list cycle words in cycle_vocab, disjoint from review_vocab, is_oral_new=false. For current PM use 4–6 cards with zero application and remaining eligible new words up to the effective cap. Cycle words count as active reviews, not new; mastered words exit. Legacy 10-card / 10–12-card contracts and pre-lite intermediate formats are preserved in the archived schema for their effective dates.
+Use phase/ranking output, no manual flag. Current counts and `cycle_vocab` / `new_words` follow AM/PM sections above; cycle words are active reviews, not new; mastered exit. Historical 10-card / 10–12-card and intermediate contracts remain in the original archive. Full pre-compaction key map and recovery explanation: [snapshot](tasks/archive/2026-12-10-before-runbook-compaction/LESSON-JSON-SCHEMA.md).
