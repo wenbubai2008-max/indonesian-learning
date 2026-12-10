@@ -127,6 +127,7 @@
   }
 
   function renderFiltered(){
+    if(window.LearningData&&!window.LearningData.isReady())return;
     const body=document.getElementById('weaknessBody');
     if(!body||!document.getElementById('weakness')?.classList.contains('active'))return;
     if(!sessionItems.length){
@@ -201,6 +202,7 @@
     if(window.openWeaknessV2&&window.openWeaknessV2.__sourceFiltered)return;
     originalOpen=window.openWeaknessV2;
     const wrapped=function(){
+      if(window.LearningData&&!window.LearningData.isReady())return window.LearningData.run(()=>wrapped.apply(this,arguments));
       let r;
       if(typeof originalOpen==='function')r=originalOpen.apply(this,arguments);
       else if(typeof window.go==='function')window.go('weakness');

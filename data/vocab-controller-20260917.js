@@ -232,7 +232,7 @@
     if($('vocabCount'))$('vocabCount').textContent=s.unchecked;if($('knownCount'))$('knownCount').textContent=s.known;if($('reviewCount'))$('reviewCount').textContent=s.review;
     let suffix='';if(activeView==='known')suffix=' · 查看已掌握';else if(activeView==='review')suffix=' · 查看待掌握';else if(!isPendingKey()&&activeKey!=='unknown')suffix=' · 查看还没测过的词';
     if($('dbStatus'))$('dbStatus').textContent=isPendingKey()?labelFor()+' · '+s.total+' 个合法待学词 · 会了即可移出（同步后下次课程排除）':activeKey==='unknown'?labelFor()+' · '+s.total+' 个词 · 点击「翻卡」看中文、听发音，再标记会了／模糊／不会':labelFor()+' · '+s.unchecked+' 还没测过 · '+s.review+' 待掌握 · '+s.known+' 已掌握 · '+s.excluded+' 已排除 · '+s.total+' 总词'+suffix;
-    if($('vocabTag'))$('vocabTag').textContent=labelFor()+' '+s.total+' 词';return s;
+    return s;
   }
   function currentFilterPredicate(x,mem=memoryFor(),excludedKeys=new Set()){
     if(!x||!x.word)return false;if((x.categories||[]).includes('粗口/俚语'))return false;
@@ -450,7 +450,7 @@
   }
   function prepareHiddenLibrary(stored){
     activeKey=stored;activeView=defaultViewFor(stored);const select=$('librarySelect');if(select)select.value=stored;syncUiMode();
-    const count=libraryCount(stored);if($('vocabTag'))$('vocabTag').textContent=labelFor(stored)+' '+count+' 词';
+
     const sec=$('vocab');if(!sec)return;
     const open=()=>{if(!sec.classList.contains('active'))return;vocabOpenObserver&&vocabOpenObserver.disconnect();vocabOpenObserver=null;void setLibrary(stored,{restore:true})};
     if(sec.classList.contains('active'))open();else{vocabOpenObserver=new MutationObserver(open);vocabOpenObserver.observe(sec,{attributes:true,attributeFilter:['class']})}
