@@ -65,35 +65,35 @@
       "is_oral_new": false
     },
     {
-      "word": "langkah",
-      "display": "langkah",
-      "audio_text": "langkah",
-      "cn": "步骤；措施；脚步",
-      "en": "step; measure; footstep",
-      "root": "langkah",
-      "root_cn": "步；步子",
-      "formation": "本身作词根。常用：langkah pertama（第一步）、langkah berikutnya（下一步）。",
-      "example": "Langkah berikutnya adalah mengirim foto dokumen melalui chat pribadi.",
-      "example_cn": "下一步是通过私聊发送文件照片。",
-      "synonym_note": "langkah 可说办事步骤；jalan 常说道路或办法，具体用法有重叠，不是所有场合都能替换。",
-      "usage_note": "问后续操作：Langkah berikutnya apa?",
+      "word": "pengantar",
+      "display": "pengantar",
+      "audio_text": "pengantar",
+      "cn": "引言；介绍信中的“介绍”；递送人",
+      "en": "introduction; cover; person who delivers",
+      "root": "antar",
+      "root_cn": "送；陪同前往",
+      "formation": "peng- + antar → pengantar。常用：surat pengantar（介绍信、转介函）、kata pengantar（前言）。",
+      "example": "Apakah saya juga perlu menyertakan surat pengantar dari atasan?",
+      "example_cn": "我还需要附上主管的介绍信吗？",
+      "synonym_note": "surat pengantar 用来介绍或说明来意。lampiran 是随信附上的文件。",
+      "usage_note": "提交材料时，可以问 Perlu surat pengantar juga?（还需要介绍信吗？）",
       "source_group": "review",
       "is_new": false,
       "is_oral_new": false
     },
     {
-      "word": "lapangan",
-      "display": "lapangan",
-      "audio_text": "lapangan",
-      "cn": "场地；空地；（工作）现场",
-      "en": "field; open ground; work site",
-      "root": "lapang",
-      "root_cn": "宽敞的；空旷的",
-      "formation": "lapang + -an → lapangan。常用：di lapangan（在现场）、tugas lapangan（外勤任务）。",
-      "example": "Anak-anak berbaris di lapangan dekat gedung megah itu.",
-      "example_cn": "孩子们在那座气派建筑旁的场地上列队。",
-      "synonym_note": "lapangan 可指场地，也可在 tugas lapangan 中指外勤现场；ruangan 是房间或室内空间。",
-      "usage_note": "此处说外勤任务，不一定是在运动场上工作。",
+      "word": "dinas",
+      "display": "dinas",
+      "audio_text": "dinas",
+      "cn": "（政府的）厅、局、部门；公务",
+      "en": "government department; official duty",
+      "root": "dinas",
+      "root_cn": "公务；职能部门",
+      "formation": "借词，本身作词根。常用：dinas kesehatan（卫生部门）、perjalanan dinas（公务出差）。",
+      "example": "Para peserta berbaris di depan gedung dinas yang megah itu.",
+      "example_cn": "参加者在那座气派的政府部门办公楼前排队。",
+      "synonym_note": "dinas 可以指政府部门，也能在 perjalanan dinas 中指公务。kantor 通常指办公室或办公场所。",
+      "usage_note": "Lagi dinas ke luar kota 表示正在外地出公差。",
       "source_group": "review",
       "is_new": false,
       "is_oral_new": false
@@ -116,18 +116,18 @@
       },
       {
         "speaker": "Bu Maya",
-        "id": "Baik, Pak. Lampiran emailnya sudah masuk. Izin Bapak berkaitan dengan tugas di lapangan besok, ya?",
-        "cn": "好的，先生。邮件附件已经收到了。您请假涉及明天的外勤任务，对吧？"
+        "id": "Baik, Pak. Lampiran emailnya sudah masuk. Izin Bapak berkaitan dengan tugas dinas di lapangan besok, ya?",
+        "cn": "好的，先生。邮件附件已经收到了。您请假涉及明天的外勤公务，对吧？"
       },
       {
         "speaker": "Anda",
-        "id": "Iya. Saya tidak ikut tugas di lapangan. Apa boleh saya minta konfirmasi kalau berkasnya sudah lengkap?",
-        "cn": "是的，我不能参加外勤任务。材料齐全后，可以请您给我确认一下吗？"
+        "id": "Iya, Bu. Perlu surat pengantar dari atasan juga? Apa boleh saya minta konfirmasi kalau berkasnya sudah lengkap?",
+        "cn": "是的。还需要主管的介绍信吗？材料齐全后，可以请您给我确认一下吗？"
       },
       {
         "speaker": "Bu Maya",
-        "id": "Boleh. Saya buka dulu, ya. Sistem kami masih kuno, jadi kadang lambat.",
-        "cn": "可以。我先打开看看。我们的系统还比较老式，有时候会很慢。"
+        "id": "Surat pengantar nggak perlu, Pak. Saya buka berkasnya dulu, ya. Sistem kami masih kuno, jadi kadang lambat.",
+        "cn": "不用介绍信，先生。我先打开文件看看。我们的系统还比较老，有时候会很慢。"
       },
       {
         "speaker": "Bu Maya",
@@ -260,7 +260,7 @@
     "words": [
       "surat sakit",
       "lampiran",
-      "langkah"
+      "pengantar"
     ],
     "patterns": [
       {
