@@ -1,6 +1,6 @@
 (function(){
   'use strict';
-  let PROFILE=null,profileRequest=null,activeTab='today',historyState='idle',selectedWord='',wordQuery='',wordFilter='weak';
+  let PROFILE=null,profileRequest=null,detailLoadPromise=null,activeTab='today',historyState='idle',selectedWord='',wordQuery='',wordFilter='weak';
   // 2026-10-16: seven tabs merged into three (今天 / 本周 / 查词). Old tab names still open the tab that now holds them.
   const TAB_ALIAS={today:'today',overview:'week',trend:'week',weekly:'week',advice:'week',week:'week',words:'words',weak:'words'};
   const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[m]));
@@ -374,7 +374,12 @@
     if(detailVisible())renderDetail();
   }
   function detailVisible(){return !!document.getElementById('vocabProfileDetail')?.classList.contains('active')}
-  async function loadDetail(){
+  function loadDetail(){
+    if(!detailVisible())return Promise.resolve();
+    if(!detailLoadPromise)detailLoadPromise=Promise.resolve().then(readDetail).finally(()=>{detailLoadPromise=null});
+    return detailLoadPromise;
+  }
+  async function readDetail(){
     if(!detailVisible())return;
     ensureStyle();
     const body=document.getElementById('vpDetailBody');
@@ -392,12 +397,14 @@
     loadHistory();
     renderWeekDelta();
   }
+  function selectDetailTab(tab){if(typeof tab==='string'&&TAB_ALIAS[tab])activeTab=TAB_ALIAS[tab];}
   function openDetail(tab){
-    if(typeof tab==='string'&&TAB_ALIAS[tab])activeTab=TAB_ALIAS[tab];
+    selectDetailTab(tab);
     ensureDetailPage();
-    if(typeof window.go==='function')window.go('vocabProfileDetail');
+    if(!detailVisible()&&typeof window.go==='function')window.go('vocabProfileDetail');
     return loadDetail();
   }
+  window.selectVocabProfileTab=selectDetailTab;
   window.openVocabProfileDetail=openDetail;
   window.loadVocabProfileDetail=loadDetail;
   function refreshCoachView(){

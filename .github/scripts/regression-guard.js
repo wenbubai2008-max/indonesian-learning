@@ -816,7 +816,7 @@ try {
   // 2026-10-16 (REGRESSION-GUARD §26): weekly memory report is read-only and keeps self-report apart from accuracy.
   {
     const wr=read('data/weekly-memory-report.js'),ui=read('data/vocab-profile-ui.js');
-    ok(indexHtml.includes('data/weekly-memory-report.js?v=')&&indexHtml.indexOf('data/weekly-memory-report.js')<indexHtml.indexOf('data/vocab-profile-ui.js'),'index loads the weekly report before the profile UI');
+    ok(indexHtml.includes('data/weekly-memory-report.js?v=')&&indexHtml.indexOf('data/weekly-memory-report.js')<indexHtml.indexOf('data/vocab-profile-ui.js'),'profile manifest lists the weekly report before the profile UI');
     ok(!/setItem|removeItem|recordLessonWrong|markMastered/.test(wr),'weekly report never writes');
     ok(/MIN_SAMPLE=10/.test(wr)&&/样本不足/.test(ui)&&/age<7\|\|age>30/.test(wr),'retention uses formal answers on words 7-30 days after first teaching, with a 10-answer minimum');
     ok(/\['week','本周'\]/.test(ui)&&/weeklyHTML\((data)?\)/.test(ui),'profile 本周 tab shows the weekly report');
@@ -1053,7 +1053,7 @@ try {
     // §41 (2026-10-25, profile redesign step B1): the home card and detail section come from word-diagnosis-ui.js (pure builders, read-only).
     const wdui=fs.existsSync(rel('data/word-diagnosis-ui.js'))?read('data/word-diagnosis-ui.js'):'';
     okNew(wdui.length>0&&!/setItem|removeItem|localStorage\.(set|remove|clear)|MutationObserver|fetch\(|XMLHttpRequest/.test(wdui),'word diagnosis UI exists and is read-only (no storage writes, no observers, no network)');
-    okNew(/word-diagnosis\.js\?v=[^"]+"><\/script>\s*<script src="data\/word-diagnosis-ui\.js\?v=[^"]+"><\/script>\s*<script src="data\/vocab-profile-ui\.js/.test(indexHtml),'diagnosis modules load right before the profile UI');
+    okNew(/word-diagnosis\.js\?v=[^"]+"><\/script>\s*<script src="data\/word-diagnosis-ui\.js\?v=[^"]+"><\/script>\s*<script src="data\/vocab-profile-ui\.js/.test(indexHtml),'profile manifest lists diagnosis modules before the profile UI');
     const vpui=read('data/vocab-profile-ui.js');
     okNew(vpui.includes('WordDiagnosisUI.detail(data)')&&vpui.includes('function detailVisible()')&&vpui.includes('if(!detailVisible())return;')&&!vpui.includes('function renderHomeCard('),'diagnosis remains on the profile detail page; homepage does not compute or render it');
     okNew(vpui.includes('api.planSummary?api.planSummary()')&&vpui.includes('if(detailVisible())renderDetail()')&&read('data/vocab-study-coach.js').includes('function planSummary('),'homepage avoids repeated plan computation and hidden detail rendering');
@@ -1197,6 +1197,18 @@ try {
       try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-training-sync.js')],{stdio:'pipe'});ok(true,'training sync tests incl. lesson completion')}
       catch(e){ok(false,'training sync tests: '+String(e.stderr||e.message).slice(0,300))}
     }
+  }
+
+  // 2026-12-10 phase two: inert profile manifest plus shared retryable script loading.
+  if(process.env.GUARD_BASELINE_TREE!=='1'){
+    const profileTemplate=indexHtml.match(/<template id="profileModuleScripts">([\s\S]*?)<\/template>/);
+    const profileScripts=[...(profileTemplate?.[1]||'').matchAll(/<script\s+src="([^"]+)"><\/script>/g)].map(m=>m[1].split('?')[0]);
+    const expectedProfile=['data/weekly-memory-report.js','data/ability-observation.js','data/word-diagnosis.js','data/word-diagnosis-ui.js','data/vocab-profile-ui.js'];
+    const eager=indexHtml.replace(/<template\b[^>]*>[\s\S]*?<\/template>/g,'');
+    ok(JSON.stringify(profileScripts)===JSON.stringify(expectedProfile)&&expectedProfile.every(f=>!eager.includes('<script src="'+f+'?')),'all five profile scripts are inert on home and retain manifest dependency order');
+    ok(eager.includes('id="vocabProfileDetail"')&&eager.includes('id="vpDetailBody"')&&eager.includes('data/site-resource-loader.js?v='),'static profile route and shared loader are available before history restore');
+    try{require('child_process').execFileSync(process.execPath,[rel('.github/scripts/test-site-resource-loader.js')],{stdio:'pipe'});ok(true,'lazy profile route, shared request, failure/retry and version injection tests pass')}
+    catch(e){ok(false,'site resource loader tests: '+String(e.stderr||e.message).slice(0,600))}
   }
 
 } catch (e) {
