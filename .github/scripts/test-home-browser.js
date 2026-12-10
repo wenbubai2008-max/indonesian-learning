@@ -1,7 +1,7 @@
 'use strict';
 // Full browser smoke test using the runner's Chrome/Chromium and Node's native WebSocket.
 // No real learning records, no remote service, no writeable server, no production URL.
-const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),http=require('node:http'),cp=require('node:child_process');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),http=require('node:http'),net=require('node:net'),cp=require('node:child_process');
 const root=path.resolve(__dirname,'../..'),prefix='/indonesian-learning/';
 const index=JSON.parse(fs.readFileSync(path.join(root,'data/daily/index.json'),'utf8'));
 const today=index.dates.filter(x=>x.am&&x.pm).map(x=>x.date).sort().at(-1);
@@ -40,11 +40,18 @@ async function connect(url){
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const origin='http://127.0.0.1:'+server.address().port;
- chrome=cp.spawn(browser,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-sync','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1','--remote-debugging-port=0','--remote-debugging-address=127.0.0.1','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','pipe']});
+ const probe=net.createServer();
+ await new Promise(r=>probe.listen(0,'127.0.0.1',r));
+ const port=probe.address().port;
+ await new Promise(r=>probe.close(r));
+ chrome=cp.spawn(browser,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-sync','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1','--disable-gpu','--disable-extensions','--disable-component-update','--remote-debugging-port='+port,'--remote-debugging-address=127.0.0.1','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','pipe']});
  chrome.stderr.on('data',x=>chromeLog=(chromeLog+String(x)).slice(-2000));
- await wait(()=>fs.existsSync(path.join(profile,'DevToolsActivePort')),'Chrome startup');
- const port=fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0];
- const targets=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
+ let targets=[];
+ await wait(async()=>{
+   if(chrome.exitCode!==null)throw Error('Chrome exited '+chrome.exitCode);
+   const r=await fetch('http://127.0.0.1:'+port+'/json/list',{signal:AbortSignal.timeout(1000)});
+   targets=await r.json();return targets.some(t=>t.type==='page'&&t.webSocketDebuggerUrl);
+ },'Chrome debugger startup',30000);
  const c=await connect(targets.find(t=>t.type==='page').webSocketDebuggerUrl);
  await c('Page.enable');await c('Runtime.enable');await c('Network.enable');
  // Block all requests to external HTTPS services (including the real sync worker).
@@ -93,7 +100,7 @@ async function connect(url){
  await click('#pmEntry');await wait(()=>lessonVisible('pm'),'mobile PM entry');
  await navHome();await click('#amEntry');await wait(()=>lessonVisible('am'),'mobile AM entry');
  console.log('BROWSER PASS: mobile 390px, completion record, real AM/PM clicks');
- await c('Browser.close').catch(()=>{});
+
 })().catch(e=>{console.error(e.stack||e);console.error(chromeLog);process.exitCode=1}).finally(async()=>{
  try{ws?.close()}catch(e){}
  try{chrome?.kill('SIGKILL')}catch(e){}

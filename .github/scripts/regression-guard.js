@@ -726,7 +726,7 @@ try {
       let changed=false;
       try{changed=!!require('child_process').execFileSync('git',['diff','--name-only','HEAD^','HEAD','--','index.html','data/home-modules-layout.js','data/history-v2.js','data/site-resource-loader.js','.github/scripts/test-home-browser.js'],{encoding:'utf8'}).trim()}catch(e){changed=true}
       if(changed){
-        try{const log=require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-home-browser.js')],{stdio:'pipe',timeout:65000});console.log(String(log));ok(true,'real Chromium browser: desktop cold start, index failure/retry and mobile AM/PM clicks')}
+        try{const log=require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-home-browser.js')],{stdio:'pipe',timeout:100000});console.log(String(log));ok(true,'real Chromium browser: desktop cold start, index failure/retry and mobile AM/PM clicks')}
         catch(e){ok(false,'real Chromium browser acceptance: '+String(e.stderr||e.message).slice(-4000))}
       }
     }
