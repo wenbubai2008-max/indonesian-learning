@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generated_at": "2026-12-10T00:28:16.079Z",
-  "source_updated_at": "2026-12-09T13:46:46.141Z",
+  "generated_at": "2026-12-10T10:51:20.443Z",
+  "source_updated_at": "2026-12-10T08:45:18.339Z",
   "taught_total": 1299,
   "confirmed_mastered": 313,
-  "needs_reinforcement": 846,
+  "needs_reinforcement": 847,
   "excluded_from_training": 102,
-  "unverified": 38,
+  "unverified": 37,
   "mastery_percent": 24.1,
   "primary_master_total": 977,
   "primary_taught_unique": 647,
@@ -22,10 +22,10 @@
       "use": 706,
       "fast": 51,
       "recognize": 99,
-      "none": 41
+      "none": 42
     }
   },
-  "focus_total": 838,
+  "focus_total": 839,
   "focus_words": [
     {
       "word": "berlaku sampai",
@@ -53,6 +53,19 @@
       "last_wrong": "2026-11-13T02:22:53.157Z",
       "last_review": "2026-11-13T02:22:53.157Z",
       "cn": "指出"
+    },
+    {
+      "word": "rangkap",
+      "score": 126,
+      "signals": [
+        "automation_fail",
+        "quick_wrong",
+        "lesson_wrong"
+      ],
+      "wrong_count": 2,
+      "last_wrong": "2026-12-10T02:32:59.809Z",
+      "last_review": "2026-12-10T05:54:19.751Z",
+      "cn": "（文件、复印件）份；一式几份；双重的"
     },
     {
       "word": "kelabakan",
@@ -118,19 +131,6 @@
       "last_wrong": "2026-10-28T15:40:31.426Z",
       "last_review": "2026-11-15T03:34:21.955Z",
       "cn": "建设；发展；建造过程"
-    },
-    {
-      "word": "mengharukan",
-      "score": 110,
-      "signals": [
-        "automation_fail",
-        "lesson_wrong",
-        "fuzzy"
-      ],
-      "wrong_count": 2,
-      "last_wrong": "2026-12-08T06:19:25.367Z",
-      "last_review": "2026-12-08T06:19:25.367Z",
-      "cn": "令人感动的；让人动容的"
     }
   ],
   "definitions": {
