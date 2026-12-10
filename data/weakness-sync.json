@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-10T14:05:06.405Z",
+  "updated_at": "2026-12-10T16:30:35.072Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-10T14:04:56.102Z",
+      "updated_at": "2026-12-10T16:30:24.215Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -614,13 +614,13 @@
     "nanggung": {
       "word": "nanggung",
       "status": "active",
-      "updated_at": "2026-11-18T14:18:07.193Z",
+      "updated_at": "2026-12-10T15:22:01.767Z",
       "display": "nanggung",
       "cn": "做到一半很尴尬；不上不下；既然都做到这了（口语）",
       "root": "tanggung",
       "root_cn": "承担；未完全结束（相关语境）",
       "last_wrong": "2026-11-08T07:34:43.306Z",
-      "last_review": "2026-11-18T14:18:07.072Z",
+      "last_review": "2026-12-10T15:22:01.740Z",
       "reasons": [
         "listening_slow",
         "memory_fuzzy"
@@ -1235,16 +1235,20 @@
     "maupun": {
       "word": "maupun",
       "status": "active",
-      "updated_at": "2026-12-01T03:05:33.361Z",
+      "updated_at": "2026-12-10T15:44:47.116Z",
       "display": "maupun",
-      "cn": "以及/或者",
-      "last_review": "2026-11-10T15:10:05.955Z",
+      "cn": "以及；（baik…maupun…）……和……都",
+      "root": "maupun",
+      "root_cn": "以及",
+      "last_wrong": "2026-12-10T15:44:47.092Z",
+      "last_review": "2026-12-10T15:44:47.092Z",
       "reasons": [
         "memory_fuzzy",
-        "automation_fail"
+        "automation_fail",
+        "quick_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 3
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "pusat": {
       "word": "pusat",
@@ -1555,14 +1559,14 @@
     "badan": {
       "word": "badan",
       "status": "active",
-      "updated_at": "2026-11-10T15:10:40.789Z",
+      "updated_at": "2026-12-10T15:45:24.915Z",
       "display": "badan",
-      "last_review": "2026-11-10T15:10:40.740Z",
+      "last_review": "2026-12-10T15:45:24.892Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "pula": {
       "word": "pula",
@@ -2913,17 +2917,17 @@
     "positif": {
       "word": "positif",
       "status": "active",
-      "updated_at": "2026-11-18T13:54:48.507Z",
+      "updated_at": "2026-12-10T15:45:07.984Z",
       "display": "positif",
       "cn": "积极的；正面的；（检测）阳性",
       "root": "positif",
       "root_cn": "积极的；阳性的",
-      "last_review": "2026-11-10T15:10:28.937Z",
+      "last_review": "2026-12-10T15:45:07.959Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "lezat": {
       "word": "lezat",
@@ -2960,14 +2964,14 @@
     "terbang": {
       "word": "terbang",
       "status": "active",
-      "updated_at": "2026-11-10T15:10:56.307Z",
+      "updated_at": "2026-12-10T15:45:46.200Z",
       "display": "terbang",
-      "last_review": "2026-11-10T15:10:56.257Z",
+      "last_review": "2026-12-10T15:45:46.176Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "berbicara": {
       "word": "berbicara",
@@ -3767,14 +3771,14 @@
     "bijak": {
       "word": "bijak",
       "status": "active",
-      "updated_at": "2026-11-10T15:10:35.207Z",
+      "updated_at": "2026-12-10T15:45:15.749Z",
       "display": "bijak",
-      "last_review": "2026-11-10T15:10:35.152Z",
+      "last_review": "2026-12-10T15:45:15.726Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "bolak-balik": {
       "word": "bolak-balik",
@@ -3893,16 +3897,16 @@
     "detik": {
       "word": "detik",
       "status": "active",
-      "updated_at": "2026-11-10T15:10:37.264Z",
+      "updated_at": "2026-12-10T15:45:20.695Z",
       "display": "detik",
       "cn": "秒",
       "root": "detik",
-      "last_review": "2026-11-10T15:10:37.215Z",
+      "last_review": "2026-12-10T15:45:20.669Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "di puncak": {
       "word": "di puncak",
@@ -4198,14 +4202,14 @@
     "lemah": {
       "word": "lemah",
       "status": "active",
-      "updated_at": "2026-11-10T15:10:44.440Z",
+      "updated_at": "2026-12-10T15:45:29.230Z",
       "display": "lemah",
-      "last_review": "2026-11-10T15:10:44.390Z",
+      "last_review": "2026-12-10T15:45:29.209Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "mager": {
       "word": "mager",
@@ -6131,13 +6135,13 @@
     "adil": {
       "word": "adil",
       "status": "active",
-      "updated_at": "2026-11-10T15:10:39.370Z",
+      "updated_at": "2026-12-10T15:45:23.320Z",
       "display": "adil",
       "cn": "公平的；公正的",
       "root": "adil",
       "root_cn": "公平；公正",
       "last_wrong": "2026-10-31T13:05:46.556Z",
-      "last_review": "2026-11-10T15:10:39.316Z",
+      "last_review": "2026-12-10T15:45:23.297Z",
       "source": "课程小测",
       "source_date": "2026-10-31",
       "session": "18:00",
@@ -6146,7 +6150,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 3
+      "right_streak": 4
     },
     "melindungi": {
       "word": "melindungi",
@@ -6569,14 +6573,14 @@
     "memukul": {
       "word": "memukul",
       "status": "active",
-      "updated_at": "2026-11-10T15:10:51.890Z",
+      "updated_at": "2026-12-10T15:45:38.855Z",
       "display": "memukul",
-      "last_review": "2026-11-10T15:10:51.834Z",
+      "last_review": "2026-12-10T15:45:38.827Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "kejam": {
       "word": "kejam",
@@ -6793,13 +6797,13 @@
     "mengapung": {
       "word": "mengapung",
       "status": "active",
-      "updated_at": "2026-11-10T15:10:15.085Z",
+      "updated_at": "2026-12-10T15:44:40.077Z",
       "display": "mengapung",
       "cn": "漂浮；浮在水面上",
       "root": "apung",
       "root_cn": "浮",
       "last_wrong": "2026-11-01T04:04:37.271Z",
-      "last_review": "2026-11-10T15:10:15.033Z",
+      "last_review": "2026-12-10T15:44:40.053Z",
       "source": "课程小测",
       "source_date": "2026-11-01",
       "session": "08:00",
@@ -6808,7 +6812,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 3
+      "right_streak": 4
     },
     "lusa": {
       "word": "lusa",
@@ -7727,17 +7731,17 @@
     "sungguh": {
       "word": "sungguh",
       "status": "active",
-      "updated_at": "2026-11-12T03:52:54.040Z",
+      "updated_at": "2026-12-10T15:45:12.636Z",
       "display": "sungguh",
       "cn": "真的；实在；确实",
       "root": "sungguh",
       "root_cn": "真的；确实",
-      "last_review": "2026-11-10T15:10:33.051Z",
+      "last_review": "2026-12-10T15:45:12.613Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "kekayaan": {
       "word": "kekayaan",
@@ -7836,14 +7840,14 @@
     "gaya": {
       "word": "gaya",
       "status": "active",
-      "updated_at": "2026-11-10T15:10:54.143Z",
+      "updated_at": "2026-12-10T15:45:41.810Z",
       "display": "gaya",
-      "last_review": "2026-11-10T15:10:54.092Z",
+      "last_review": "2026-12-10T15:45:41.785Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "pemuda": {
       "word": "pemuda",
@@ -8828,17 +8832,19 @@
     "perintah": {
       "word": "perintah",
       "status": "active",
-      "updated_at": "2026-11-10T15:10:23.311Z",
+      "updated_at": "2026-12-10T15:45:00.881Z",
       "display": "perintah",
       "cn": "命令；指令",
       "root": "perintah",
       "root_cn": "命令",
-      "last_review": "2026-11-10T15:10:23.257Z",
+      "last_wrong": "2026-12-10T15:45:00.857Z",
+      "last_review": "2026-12-10T15:45:00.857Z",
       "reasons": [
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "quick_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 3
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "hutang": {
       "word": "hutang",
@@ -30407,20 +30413,23 @@
     "lampiran": {
       "word": "lampiran",
       "status": "active",
-      "updated_at": "2026-11-29T03:39:21.208Z",
+      "updated_at": "2026-12-10T14:23:11.086Z",
       "display": "lampiran",
       "cn": "附件；附录",
       "root": "lampir",
       "root_cn": "附上；随附",
-      "last_review": "2026-11-29T03:39:21.142Z",
-      "source": "BIPA secondary selection",
-      "source_date": "2026-09-17",
+      "last_wrong": "2026-12-10T14:23:11.004Z",
+      "last_review": "2026-12-10T14:23:11.004Z",
+      "source": "课程小测",
+      "source_date": "2026-12-10",
+      "session": "18:00",
       "reasons": [
         "bipa_secondary_dont",
-        "memory_dont"
+        "memory_dont",
+        "lesson_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 4
+      "wrong_count": 2,
+      "right_streak": 0
     },
     "lowongan kerja": {
       "word": "lowongan kerja",
@@ -33616,6 +33625,41 @@
       "root_cn": "无力",
       "last_wrong": "2026-12-10T02:43:04.249Z",
       "last_review": "2026-12-10T02:43:04.249Z",
+      "reasons": [
+        "quick_wrong"
+      ],
+      "wrong_count": 1,
+      "right_streak": 0
+    },
+    "surat sakit": {
+      "word": "surat sakit",
+      "status": "active",
+      "updated_at": "2026-12-10T14:27:20.113Z",
+      "display": "surat sakit",
+      "cn": "病假条；医生出具的患病证明",
+      "root": "surat; sakit",
+      "root_cn": "信；文件 / 生病；疼痛",
+      "last_wrong": "2026-12-10T14:23:59.031Z",
+      "last_review": "2026-12-10T14:27:20.038Z",
+      "source": "课程小测",
+      "source_date": "2026-12-10",
+      "session": "18:00",
+      "reasons": [
+        "lesson_wrong"
+      ],
+      "wrong_count": 1,
+      "right_streak": 1
+    },
+    "kambuh": {
+      "word": "kambuh",
+      "status": "active",
+      "updated_at": "2026-12-10T14:27:11.582Z",
+      "display": "kambuh",
+      "cn": "（老毛病）又犯了；复发",
+      "root": "kambuh",
+      "root_cn": "复发；又犯了",
+      "last_wrong": "2026-12-10T14:27:11.505Z",
+      "last_review": "2026-12-10T14:27:11.505Z",
       "reasons": [
         "quick_wrong"
       ],
