@@ -4,9 +4,9 @@
 
 ## 〇、背景与约束
 
-- 用户在学印尼语（A2+ → B1，目标是实用的日常印尼语，中文是工作语言）。每天 08:00 早课、18:00 晚课由另外两个 Claude 定时任务负责，本任务**不要碰课程**。
-- 2026-10-08 起泛读由本任务生成（取代原来的 ChatGPT 任务），约 11:24 开始。用户的要求：**泛读要尽量复用“学过但还没掌握”的词，让同一个弱词隔几天在不同场景里反复出现**，同时仍然是基于真实、近期新闻改写的短文。规则来源：`data/learning-pool-rules.json` 的 `review_rotation.extensive_reading_recurrence`、`docs/REGRESSION-GUARD.md` §12。
-- 每天只发一篇。分支 `extensive-reading-D`，候选文件 `data/extensive-reading-candidate.json`。
+- 用户在学印尼语（A2+ → B1，目标是实用的日常印尼语，中文是工作语言）。每天 08:00 早课、18:00 晚课由另外两个 ChatGPT Work 定时任务负责，本任务**不要碰课程**。
+- 2026-11-03 起由 ChatGPT Work 接替原 Claude 泛读任务，按现有两天一次的定时计划约 11:24 开始（12:00 泛读）。用户的要求：**泛读要尽量复用“学过但还没掌握”的词，让同一个弱词隔几天在不同场景里反复出现**，同时仍然是基于真实、近期新闻改写的短文。规则来源：`data/learning-pool-rules.json` 的 `review_rotation.extensive_reading_recurrence`、`docs/REGRESSION-GUARD.md` §12。
+- 每个计划运行日最多发布一篇，不自行添加每日任务、单双日判断或补发非计划日内容。分支 `extensive-reading-D`，候选文件 `data/extensive-reading-candidate.json`。
 - 不得手动修改 `data/extensive-reading-data.js`、`data/extensive-reading-history.js` 或历史归档；不得自行合并 PR。
 
 ## 一、先确认远端状态（checkpoint，先恢复、后生成）

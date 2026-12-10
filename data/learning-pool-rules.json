@@ -256,7 +256,7 @@
     "extensive_reading_recurrence": {
       "enabled": true,
       "effective_date": "2026-10-08",
-      "generator": "12:00 泛读由 Claude 定时任务生成（约 11:24 开始），取代原 ChatGPT 任务；发布仍走 sync-daily-vocab.yml 的 extensive_reading_release，一天只发一篇。",
+      "generator": "2026-11-03 起 12:00 泛读由 ChatGPT Work 接替原 Claude 任务，按现有两天一次的定时计划运行（约 11:24 开始）；发布仍走 sync-daily-vocab.yml 的 extensive_reading_release，每个计划运行日最多一篇，不自行新增每日任务或补发非计划日。",
       "topic_selection": {
         "enabled": true,
         "effective_date": "2026-11-19",
@@ -306,7 +306,7 @@
         "pm": 15
       },
       "list_size": 30,
-      "gate": "2026-10-15（用户要求改进复习覆盖）：旧的“早课至少2个、晚课至少3个”软规则实际没有执行（10-08至10-15共15节课，6节一个没带、只有3节达标，同一批46天没出现的词一直排在最前）。现在由 node .github/scripts/check-recurrence.js --candidate <课程JSON> --date D --session am|pm 在推送前检查：名单里的词出现在课文（见 placement）中（可带 -nya/-lah/-kah/-pun/-ku/-mu）的数量须达到 min_per_lesson（2026-10-15 首版早 5、晚 8，同日用户决定提到早 10、晚 15），不够就改稿再查。只在生成端执行，不进入 Validator、不卡发布。",
+      "gate": "2026-10-15（用户要求改进复习覆盖）：旧的“早课至少2个、晚课至少3个”软规则实际没有执行（10-08至10-15共15节课，6节一个没带、只有3节达标，同一批46天没出现的词一直排在最前）。现在由 node .github/scripts/check-recurrence.js --candidate <课程JSON> --date D --session am|pm 在推送前检查：名单里的词出现在课文（见 placement）中（可带 -nya/-lah/-kah/-pun/-ku/-mu）的数量须达到排序输出 natural_recurrence.min_required（基础/历史 min_per_lesson：2026-10-15 首版早 5、晚 8，同日提高到早 10、晚 15；复习阶段由 review-phase.js 按日期覆盖，现行早晚均为 6；候选不足按 checker 的既有实际合法数判断），不够就改稿再查。只在生成端执行，不进入 Validator、不卡发布。",
       "overuse": {
         "window_lessons": 6,
         "max_lessons": 3,

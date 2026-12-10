@@ -11,7 +11,7 @@
 | 18:00 晚课 | 17:30（实际可能晚几分钟） | `docs/tasks/PM-LESSON.md` |
 | 早课、晚课之后的深讲 | **2026-11-10 起已取消，不再生成** | `docs/tasks/DEEP-TEACH.md`（仅存历史格式） |
 
-三个任务互不触碰对方的产物。从 2026-11-03 起，用户指定 ChatGPT Work 接替原 Claude 任务，三个现有任务是唯一正式自动生成入口；不得并行启用另一生成者。泛读按已设定的两天一次计划运行。
+三个课程/泛读生成任务互不触碰对方的产物。从 2026-11-03 起，用户指定 ChatGPT Work 接替原 Claude 任务，三个现有任务是唯一正式自动生成入口；不得并行启用另一生成者。泛读按已设定的两天一次计划运行，每个计划运行日最多一篇。独立的每周主题词表维护流程见 [THEME-WORDS.md](THEME-WORDS.md)（不属于第四个课程生成入口；不据此创建、恢复或启动定时任务）。
 
 ## 1. 身份、日期与仓库
 
@@ -31,7 +31,8 @@
 - 除此之外，禁止 `-v2`、`-fix`、`-new` 之类的第二条分支，禁止第二个 PR、第二份课程或第二篇泛读。
 - 不直接写 main；不写 `data/daily/index.json`、`data/daily-vocab-data.js`、`data/learning-runtime.json`、`data/lesson-context.json`、`data/weakness-sync.json`、词库、mastered 状态、规则、Validator、Workflow，也不写本目录以外的任何文档。不新增工作流、定时任务、数据写入者或外部 API。
 - **一次性 push**：从最新 `origin/main` 在本地建分支，只提交自己的那一个文件，一次 push。不要先推空分支，不要 force push。push 后回读远端文件，确认内容完整、可解析，记下 commit SHA。
-- **不自己合并**。仓库 `sync-daily-vocab.yml` 的 `lesson_release` / `extensive_reading_release` / `teach_release` job 负责最终校验、生成派生文件、squash merge、触发 Sync 和 Pages。PR 页面出现绿勾不等于已发布。
+- **课程与泛读任务不自己合并**。仓库 `sync-daily-vocab.yml` 的 `lesson_release` / `extensive_reading_release` / `teach_release` job 负责最终校验、生成派生文件、squash merge、触发 Sync 和 Pages。PR 页面出现绿勾不等于已发布。
+- **仅限既有主题词表维护授权的例外**：`THEME-WORDS.md` 的 `theme-words-N` 分支只追加 `data/theme-words.json` 中下周词表，单独 PR，按其原有授权及检查合并；不使用课程发布 marker、不写课程或派生数据、不新增定时任务。避开雅加达 06:40–08:30 / 17:20–18:30；若课程、泛读、同步、runtime 重建仍在运行或 main 已前进，暂不合并，先核验或报告。合并后确认已有 runtime 重建工作流结果，不自行写 runtime。
 
 ## 3. 先恢复、后生成
 

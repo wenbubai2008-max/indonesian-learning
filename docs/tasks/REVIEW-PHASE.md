@@ -34,7 +34,7 @@ node .github/scripts/review-phase.js --date D --session am|pm
 - **主题新词（2026-11-21 用户同意）**：主题周另配一张用户确认过的场景高频词表 `data/theme-words.json`（只收没学过的词；用户划掉的直接删除）。它们不用你挑：runtime 在上周日晚课发布后，每次只把下 2 个未教的主题词放进 `new_pool`（归为 dont），所以早课、晚课照现有规则「先教合法新词，其余是复习循环词」就会每节教 2 个，词卡总数不变。写这两张词卡时看 `runtime.theme_new_pool`（`[word, cn, formal, note, theme_id]`）：
   - 词卡的 `word` 写印尼人平时真说的形式（如 `ongkir`、`resi`、`COD`），`formal` 不为空时在释义或用法里用括号注正式说法（如「运费（正式：ongkos kirim）」）；`note` 是给你的用法提示，可以化用，不要原样整句照抄成内部说明。
   - 这两个词要在本课阅读 / 对话里自然出现，最好正好落在本周连载的情节里。
-  - **先教后用（2026-12-02 用户同意，`theme-words.json` 的 `teach_first_from` 起）**：本周还没教过的主题词，不能出现在课文的任何地方——阅读、连载标题、句子、对话、词卡释义/例句/辨析、参考答案都算。生成前运行 `node .github/scripts/theme-word-pool.js --date D --session S`：`not_yet_taught` 里除了今天要教的（就是 `runtime.theme_new_pool`）都不能写；剧情需要时换成学过的说法（如 tempat tinggal 代替 domisili、antre 代替 nomor antrean），或把那段情节放到教过以后。起因：11-30 那周周一的连载就用了 5 个还没教的主题词，用户先在课文里碰到，过一两天才在词卡上见到。校验码 `THEME_WORD_NOT_TAUGHT_YET`。
+  - **先教后用（2026-12-02 用户同意，`theme-words.json` 的 `teach_first_from` 起）**：本周词表中此前尚无正式学习证据的主题词，不能出现在课文的任何地方——阅读、连载标题、句子、对话、词卡释义/例句/辨析、参考答案都算。生成前运行 `node .github/scripts/theme-word-pool.js --date D --session S`：`not_yet_taught` 里除了今天要教的（就是 `runtime.theme_new_pool`）都不能写；已教词证据包括已完成课程的词卡、目标课之前且水位一致的 runtime 旧词复习/自然复现池（不包括新词池）。错误收入本周词表的已教旧词不因周界重变成新词；缺少证据时仍不得提前使用；剧情需要时换成学过的说法（如 tempat tinggal 代替 domisili、antre 代替 nomor antrean），或把那段情节放到教过以后。起因：11-30 那周周一的连载就用了 5 个还没教的主题词，用户先在课文里碰到，过一两天才在词卡上见到。校验码 `THEME_WORD_NOT_TAUGHT_YET`。
   - 词表的顺序就是教的顺序，所以起草时按场景先后排（先出现的环节在前，如先取号、填表，再盖章、领证）。
   - 教过以后它们和别的词一样进复习（没有 weakness 记录的主题词以 priority 2 出现在 `review_pool`），不用另外处理。
   - 每周日上午由定时任务按下周主题起草下一张词表（先和全部学过 / 标过的词逐个比对，去掉学过的），推送给用户看；用户要划掉的词，下周一早课前删掉即可。

@@ -222,7 +222,7 @@ function phasePm(){
   return L;
 }
 const sameAm=phaseAm(),rtPm=rtWith([...pm14.vocab.map(w),...amWords]);
-const runPm=(L,reviewPhase=ON,extra={})=>codes(validate({lesson:L,index,runtime:rtPm,rules,expectedDate:extra.date||'2026-10-14',expectedSession:'pm',sameDayAm:extra.am||sameAm,previousPm:null,reviewHistory:extra.history||[],reviewPhase,themes,themeWords:extra.themeWords}));
+const runPm=(L,reviewPhase=ON,extra={})=>codes(validate({lesson:L,index:extra.index||index,runtime:extra.runtime||rtPm,rules,expectedDate:extra.date||'2026-10-14',expectedSession:'pm',sameDayAm:extra.am||sameAm,previousPm:null,reviewHistory:extra.history||[],reviewPhase,themes,themeWords:extra.themeWords}));
 const PM_PHASE=['PM_CORE_COUNT','PM_GROUP_COUNT','PM_DIALOGUE_INVALID','PHASE_PM_TWIST','PHASE_TAG_MISSING','PHASE_TAG_MISMATCH'];
 t('on PM: 7 cards (0 new / 5 review / 2 application), 8-line dialogue with a twist pass every phase rule',()=>{
   const c=runPm(phasePm());for(const k of PM_PHASE)assert.ok(!c.has(k),k);
@@ -391,6 +391,13 @@ t('theme words: an untaught word of this week may not appear before its card; ta
   assert.ok(!runPm(use(),ONL,{themeWords:TW('2026-10-01'),am:{...sameAm,vocab:[...sameAm.vocab,{word:'nomor antrean'}]}}).has('THEME_WORD_NOT_TAUGHT_YET'),'taught this morning');
   assert.ok(!runPm(use(),ONL,{themeWords:TW('2026-10-15')}).has('THEME_WORD_NOT_TAUGHT_YET'),'before teach_first_from');
   assert.ok(!runPm(use(),ONL,{themeWords:{...TW('2026-10-01'),weeks:[{...TW('2026-10-01').weeks[0],start_date:'2026-10-05'}]}}).has('THEME_WORD_NOT_TAUGHT_YET'),'only the week the lesson falls in');
+  // A prior week's card or verified runtime old-word pool is positive evidence, not a new-word exemption by absence.
+  const oldHist=[{date:'2026-10-10',session:'pm',vocab:[{word:'nomor antrean'}]}];
+  assert.ok(!runPm(use(),ONL,{themeWords:TW('2026-10-01'),history:oldHist}).has('THEME_WORD_NOT_TAUGHT_YET'),'card before this week');
+  const idx={updated:'2026-10-13',dates:[{date:'2026-10-13',am:true,pm:true}]},rt={...rtPm,lesson_watermark:'2026-10-13 18:00',recurrence_pool:[['nomor antrean',1,'排队号']],new_pool:[]};
+  assert.ok(!runPm(use(),ONL,{themeWords:TW('2026-10-01'),index:idx,runtime:rt}).has('THEME_WORD_NOT_TAUGHT_YET'),'synchronized prior recurrence pool');
+  assert.ok(runPm(use(),ONL,{themeWords:TW('2026-10-01'),index:idx,runtime:{...rt,lesson_watermark:'2026-10-12 18:00'}}).has('THEME_WORD_NOT_TAUGHT_YET'),'stale runtime cannot authorize');
+  assert.ok(runPm(use(),ONL,{themeWords:TW('2026-10-01'),index:idx,runtime:{...rt,new_pool:[['nomor antrean']]}}).has('THEME_WORD_NOT_TAUGHT_YET'),'contradictory new-pool entry cannot authorize');
   assert.equal(read('data/theme-words.json').teach_first_from,'2026-12-02');
 });
 

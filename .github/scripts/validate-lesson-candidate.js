@@ -297,13 +297,13 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
     check(ph&&typeof ph==="object"&&!Array.isArray(ph)&&str(ph.theme_id)&&str(ph.day_role),"PHASE_TAG_MISSING","Review phase: root phase {theme_id, day_role} required");
     if(plan&&ph)check(ph.theme_id===plan.theme_id&&ph.day_role===plan.day_role,"PHASE_TAG_MISMATCH","Review phase: expected theme "+plan.theme_id+" / "+plan.day_role+" for "+date);
     // 先教后用 (2026-12-02 user decision, REVIEW-PHASE.md 第四节): from theme-words.json teach_first_from on, a theme word of
-    // this week may appear anywhere in the lesson only once it is taught — on a card of an earlier lesson this week or of
-    // this lesson (18:00: also today's 08:00). The 11-30 story used five of the week's words days before their cards.
+    // this week may appear only once there is positive formal-learning evidence: a prior card, a synchronized
+    // prior runtime taught-word pool, or this lesson's own card (18:00: also today's 08:00). The 11-30 story used five of the week's words days before their cards.
     {const TW=themeWords===undefined?loadThemeWords():themeWords,from=TW&&TW.teach_first_from;
       const wk=validDate(from)&&date>=from?TWP.weekForDate(TW,date):null;
-      if(wk){const taught=new Set();
+      if(wk){const taught=TWP.priorTaughtThemeWords(runtime.lesson_watermark===watermark?runtime:null,date,session);
         for(const h of [...(Array.isArray(reviewHistory)?reviewHistory:[]),session==="pm"?sameDayAm:null,lesson].filter(Boolean))
-          if(String(h.date||"")>=wk.start_date&&String(h.date||"")<=date)ws(h.vocab).forEach(w=>taught.add(w));
+          if(validDate(h.date)&&(h.date<date||(h.date===date&&(h===lesson||(session==='pm'&&h.session==='am')))))ws(h.vocab).forEach(w=>taught.add(w));
         const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),texts=[];
         const walk=(o,p)=>{if(typeof o==="string")texts.push([p,o.toLowerCase()]);else if(Array.isArray(o))o.forEach((x,i)=>walk(x,p+"["+i+"]"));else if(o&&typeof o==="object")for(const k of Object.keys(o))if(k!=="phase")walk(o[k],p?p+"."+k:k);};
         walk(lesson,"");

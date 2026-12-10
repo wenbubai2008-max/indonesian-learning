@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {collectThemeWords,weekForDate}=require('./theme-word-pool');
+const {collectThemeWords,weekForDate,priorTaughtThemeWords,checkDraft,checkDraftLocal}=require('./theme-word-pool');
 let checks=0;
 const t=(name,fn)=>{try{fn();checks++;}catch(e){e.message=name+': '+e.message;throw e}};
 function run(){
@@ -28,6 +28,22 @@ t('keeps meta for lesson generation',()=>assert.deepEqual(at('2026-11-22 18:00')
 t('weekForDate: the approved week a date falls in (start .. start+6), else null',()=>{
   assert.equal(weekForDate(doc,'2026-11-29').theme_id,'logistics');assert.equal(weekForDate(doc,'2026-11-30').theme_id,'government');
   assert.equal(weekForDate(doc,'2026-12-06').theme_id,'government');assert.equal(weekForDate(doc,'2026-12-07'),null,'unapproved week');assert.equal(weekForDate(doc,'2026-11-22'),null);});
+t('prior taught evidence is date-safe and never treats a new-pool word as taught',()=>{
+  const rt={lesson_watermark:'2026-12-10 18:00',review_pool:[['lama']],recurrence_pool:[['puskesmas'],['belum']],new_pool:[['belum']]};
+  assert.deepEqual([...priorTaughtThemeWords(rt,'2026-12-11','am')],['lama','puskesmas']);
+  assert.equal(priorTaughtThemeWords(rt,'2026-12-10','pm').size,0);
+  assert.equal(priorTaughtThemeWords(rt,'2026-12-09','am').size,0);
+});
+t('draft rejects taught, mastered, library, previous-theme and duplicate candidates',()=>{
+  const rows=['old','known','primary','secondary','previous','fresh','fresh'].map(word=>({word,cn:'例'}));
+  const out=checkDraft(rows,{dailySet:new Set(['old']),weakMap:new Map([['known',{status:'mastered'}]]),primarySet:new Set(['primary']),secondarySet:new Set(['secondary']),priorSet:new Set(['previous'])});
+  assert.deepEqual(out.map(x=>x.ok),[false,false,false,false,false,true,false]);
+  assert.deepEqual(out.map(x=>x.reasons[0]),['already_taught','mastered','primary_library','secondary_library','prior_theme',undefined,'duplicate_draft']);
+});
+t('real local draft check excludes puskesmas as already taught',()=>{
+  const result=checkDraftLocal(require('path').resolve(__dirname,'..','..'),[{word:'puskesmas',cn:'社区卫生所'}])[0];
+  assert.ok(!result.ok&&result.reasons.includes('already_taught'));
+});
 t('per_lesson is capped at 3 and the real data file is well-formed',()=>{
   assert.equal(collectThemeWords({...base,doc:{...doc,per_lesson:9},lessonWatermark:'2026-11-22 18:00'}).perLesson,3);
   const real=JSON.parse(require('fs').readFileSync('data/theme-words.json','utf8'));
