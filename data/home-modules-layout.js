@@ -134,6 +134,7 @@
     const sb=document.getElementById('statsBar');
     if(sb)sb.style.display=actual==='home'?'none':'grid';
     if(actual==='difficulty')showDifficultyList();
+    if(actual==='vocabProfileDetail'&&typeof window.loadVocabProfileDetail==='function')void window.loadVocabProfileDetail();
     window.scrollTo(0,0);
     if(actual==='calendar'&&typeof window.renderCalendar==='function')window.renderCalendar();
     if(actual==='review'&&typeof window.renderReview==='function')window.renderReview();

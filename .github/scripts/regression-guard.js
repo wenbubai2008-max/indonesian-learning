@@ -775,12 +775,11 @@ try {
     ok(used.size >= 25, 'storage-key scan finds the known indo_* keys (' + used.size + ')');
     ok(missing.length === 0, 'every indo_* storage key is documented in docs/STORAGE-KEYS.md' + (missing.length ? ': ' + missing.join(', ') : ''));
   }
-  // 2026-10-14: the two script-filled home cards must reserve their FINAL height in the early CSS, otherwise filling them pushes the training cards down (up to ~270px on phones).
-  ok(/#home \.homeLearningGrid > #vocabCoachHome,#home \.homeLearningGrid > #vocabProfile\{[^}]*min-height:273px/.test(index), 'home first paint reserves the final height of the coach/profile cards (desktop; 2026-10-25 coverage-ladder card measured 273px)');
-  ok(/@media\(max-width:900px\) and \(min-width:761px\)\{[^}]*#vocabCoachHome[^}]*\{min-height:291px\}\}/.test(index), 'home first paint reserves the final height of the coach/profile cards (narrow two-column)');
-  ok(/#home \.homeLearningGrid > #vocabCoachHome\{min-height:191px\}/.test(index) && /#home \.homeLearningGrid > #vocabProfile\{min-height:273px\}/.test(index) && /@media\(max-width:350px\)\{#home \.homeLearningGrid > #vocabProfile\{min-height:291px\}\}/.test(index), 'home first paint reserves the final height of the coach/profile cards (phones, stacked; 273px, 291px on very narrow screens)');
-  ok(/@media\(max-width:480px\)\{#home \.homeLearningGrid > #vocabCoachHome\{min-height:209px\}\}/.test(index) && /@media\(max-width:328px\)\{#home \.homeLearningGrid > #vocabCoachHome\{min-height:235px\}\}/.test(index) && /@media\(max-width:324px\)\{#home \.homeLearningGrid > #vocabCoachHome\{min-height:253px\}\}/.test(index), 'coach card reserves the height it grows to once it has tasks (2026-10-25: 209px up to 480px wide, 235/253px on the narrowest screens), so the shortcuts row below no longer moves');
-  ok(!/#vocabCoachHome,#home \.homeLearningGrid > #vocabProfile\{min-height:0\}/.test(index), 'coach/profile placeholder height must never collapse to 0 on phones');
+  // 2026-12-10: static profile and extra-practice entries supersede script-filled dashboard heights.
+  if(process.env.GUARD_BASELINE_TREE!=='1'){
+    ok(/#home \.homeLearningGrid > #vocabCoachHome,#home \.homeLearningGrid > #vocabProfile\{[^}]*min-height:112px/.test(index),'static paired home entries have a bounded desktop first-paint height');
+    ok(index.includes("openVocabProfileDetail('today')")&&index.includes("openVocabProfileDetail('week')")&&!index.includes('正在核对可选的加练')&&!index.includes('个人词汇画像加载中'),'home entries have real links and no async-stat placeholders');
+  }
   ok(index.includes("loadReading('pm')\">18:00短文"), 'index source PM reading button first paint is 18:00');
   ok(index.includes("const PM_SWITCH_DATE='2026-09-16'") && /function pmTimeForDate\(d\)/.test(index), 'index source keeps historical PM switch date');
   ok(/pmTimeForDate\(d\)\+' 晚间学习'/.test(index), 'index source lesson title is date-aware');
@@ -891,7 +890,7 @@ try {
   {
     const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
     const vc=read('data/vocab-controller-20260917.js'),pu=read('data/vocab-profile-ui.js');
-    okNew(pu.includes('<h3>可选加练</h3>')&&index.includes('aria-label="可选加练"><div class="vpCoachTop"><div><h3>可选加练</h3>'),'homepage coach card reads as optional extra practice (script and first-paint placeholder)');
+    okNew(index.includes('aria-label="可选加练"><div class="vpCoachTop"><div><h3>可选加练</h3>')&&index.includes('必做是早晚课')&&pu.includes('function todayHTML('),'homepage coach card reads as optional extra practice (script and first-paint placeholder)');
     okNew(vc.includes("const DEFAULT_VIEW={daily:'review'}")&&vc.includes("window.showUncheckedWords=()=>setView('')")&&index.includes('onclick="showUncheckedWords()"'),'daily library opens on 待掌握; 未判断 stays one tap away');
     okNew(index.includes('#vocab:not(.showEn) .vocabUnifiedEn{display:none!important}')&&index.includes('id="vocabEnToggle"'),'vocab cards hide English by default with a toggle');
   }
@@ -1056,10 +1055,10 @@ try {
     okNew(wdui.length>0&&!/setItem|removeItem|localStorage\.(set|remove|clear)|MutationObserver|fetch\(|XMLHttpRequest/.test(wdui),'word diagnosis UI exists and is read-only (no storage writes, no observers, no network)');
     okNew(/word-diagnosis\.js\?v=[^"]+"><\/script>\s*<script src="data\/word-diagnosis-ui\.js\?v=[^"]+"><\/script>\s*<script src="data\/vocab-profile-ui\.js/.test(indexHtml),'diagnosis modules load right before the profile UI');
     const vpui=read('data/vocab-profile-ui.js');
-    okNew(vpui.includes('WordDiagnosisUI.homeCard(')&&vpui.includes('legacyHomeCard(')&&vpui.includes('function markHomeDirty()'),'profile UI builds the home card from the diagnosis UI, keeps the old card as fallback, and only refreshes it while the home page is visible');
-    okNew(vpui.includes('api.planSummary?api.planSummary()')&&vpui.includes("if(detail&&detail.classList.contains('active'))renderDetail()")&&read('data/vocab-study-coach.js').includes('function planSummary('),'homepage avoids repeated plan computation and hidden detail rendering');
+    okNew(vpui.includes('WordDiagnosisUI.detail(data)')&&vpui.includes('function detailVisible()')&&vpui.includes('if(!detailVisible())return;')&&!vpui.includes('function renderHomeCard('),'diagnosis remains on the profile detail page; homepage does not compute or render it');
+    okNew(vpui.includes('api.planSummary?api.planSummary()')&&vpui.includes('if(detailVisible())renderDetail()')&&read('data/vocab-study-coach.js').includes('function planSummary('),'homepage avoids repeated plan computation and hidden detail rendering');
     // §42 (2026-10-25, step B2): word page diagnosis block, task-row tags (home tag only while the home page is visible), "掌握后又答错" naming.
-    okNew(vpui.includes('WordDiagnosisUI.word(detail.word)')&&vpui.includes('function diagTag(')&&vpui.includes('homeOn?diagTag(next.word)')&&read('data/word-diagnosis.js').includes("forgetting:'掌握后又答错'")&&!/forgetting:'反复遗忘'/.test(read('data/word-diagnosis.js')+read('data/word-diagnosis-ui.js')),'word page shows the diagnosis block, task rows carry diagnosis tags, and the diagnosis never reuses the weekly report\'s name 反复遗忘');
+    okNew(vpui.includes('WordDiagnosisUI.word(detail.word)')&&vpui.includes('function diagTag(')&&vpui.includes('diagTag(x.word)')&&read('data/word-diagnosis.js').includes("forgetting:'掌握后又答错'")&&!/forgetting:'反复遗忘'/.test(read('data/word-diagnosis.js')+read('data/word-diagnosis-ui.js')),'word page shows the diagnosis block, task rows carry diagnosis tags, and the diagnosis never reuses the weekly report\'s name 反复遗忘');
   }
 
 
@@ -1176,8 +1175,8 @@ try {
     okNew(m>0&&blk.includes('#home.active{display:flex;flex-direction:column}')&&blk.includes('#home .homeLearningGrid{display:contents}')&&/#vocabCoachHome\{order:2/.test(blk)&&/#home \.homeShortcuts\{order:3/.test(blk)&&/#vocabProfile\{order:4/.test(blk)&&/#home #homeModules\{order:6;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(blk),
       'phone home order: lessons, 加练, three practice buttons, one-line profile, 3-column tool tiles');
     okNew(blk.startsWith('compact PHONE home only (<=760px)')&&/@media\(max-width:760px\)\{/.test(blk)&&!/@media\(min-width/.test(blk.split('@media(max-width:380px)')[0]),'compact home rules are phone-only (max-width:760px)');
-    okNew(/#vocabProfile\{order:4;min-height:66px!important/.test(blk)&&blk.includes('@media(max-width:380px){#home .homeLearningGrid > #vocabProfile{min-height:84px!important}}')&&blk.includes('@media(max-width:400px) and (min-width:329px){#home .homeLearningGrid > #vocabCoachHome{min-height:217px}}'),
-      'phone home reserves the final heights of the profile line and the 加练 card (no jump when scripts fill them)');
+    okNew(/#vocabProfile\{order:4;min-height:66px!important/.test(blk)&&blk.includes('@media(max-width:380px){#home .homeLearningGrid > #vocabProfile{min-height:84px!important}}')&&blk.includes('#home .homeLearningGrid > #vocabCoachHome{order:2;'),
+      'phone home preserves the compact static profile and extra-practice entries');
     okNew(blk.includes('#home #vocabProfile>:not(.vpHead):not(.vpOpen):not(.vpPending){display:none!important}'),'phone profile keeps its title line and open button');
   }
 

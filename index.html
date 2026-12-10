@@ -43,9 +43,9 @@ body>.app>.top #todayLabel{font-size:13px;letter-spacing:.02em}
 #home #listenQuickCard:hover{border-color:#b4c8fa;background:#f3f7ff}
 /* First-paint dashboard: two aligned primary cards, then three compact training shortcuts. */
 #home .homeLearningGrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:12px;margin:0 0 12px;align-items:stretch}
-#home .homeLearningGrid > #vocabCoachHome,#home .homeLearningGrid > #vocabProfile{min-width:0;min-height:273px;height:100%;margin:0;padding:16px 18px;border-radius:18px}
-/* First paint reserves the FINAL height of the two script-filled cards (measured per width), so filling them never pushes the training cards down. */
-@media(max-width:900px) and (min-width:761px){#home .homeLearningGrid > #vocabCoachHome,#home .homeLearningGrid > #vocabProfile{min-height:291px}}
+#home .homeLearningGrid > #vocabCoachHome,#home .homeLearningGrid > #vocabProfile{min-width:0;min-height:112px;height:100%;margin:0;padding:16px 18px;border-radius:18px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+/* Static home entries: no delayed statistics or height changes. */
+#home #vocabProfile{background:#fff;border:1px solid #e5e9f1}#home #vocabProfile h3{margin:0 0 4px;font-size:19px}#home #vocabProfile .muted{font-size:12px}#home #vocabProfile .vpOpen,#home #vocabCoachHome .primary{align-self:flex-start;margin:0}
 #home .homeShortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
 #home .homeShortcuts>.homeShortcut{min-width:0;width:100%;min-height:82px;margin:0;border:1px solid #dce5f4;border-radius:15px;background:#fff;display:flex;align-items:center;text-align:left;gap:10px;padding:12px;cursor:pointer;color:#172033;box-shadow:0 2px 8px rgba(23,32,51,.025)}
 #home .homeShortcuts>.homeShortcut:hover{border-color:#9cb4e8;background:#f8faff}
@@ -66,8 +66,7 @@ body>.app>.top #todayLabel{font-size:13px;letter-spacing:.02em}
 #home .homeTrainingTitle{margin:12px 0 9px}
 @media(max-width:760px){
  #home .homeLearningGrid{grid-template-columns:1fr}
- #home .homeLearningGrid > #vocabCoachHome{min-height:191px}
- #home .homeLearningGrid > #vocabProfile{min-height:273px}
+ #home .homeLearningGrid > #vocabCoachHome,#home .homeLearningGrid > #vocabProfile{min-height:100px}
  #home .homeShortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
  #home .homeShortcuts>.homeShortcut{padding:10px 7px;gap:5px;min-height:78px}
  #home .homeShortcutIcon,#home .homeShortcuts .listenQuickIcon{width:29px;height:29px;flex-basis:29px;font-size:16px}
@@ -75,10 +74,6 @@ body>.app>.top #todayLabel{font-size:13px;letter-spacing:.02em}
  #home .homeShortcutText small,#home .homeShortcuts .listenQuickSub{font-size:11px}
  #home .homeShortcuts .listenQuickProgress,#home .homeShortcutArrow,#home .homeShortcuts .listenQuickArrow{display:none}
 }
-@media(max-width:480px){#home .homeLearningGrid > #vocabCoachHome{min-height:209px}}
-@media(max-width:350px){#home .homeLearningGrid > #vocabProfile{min-height:291px}}
-@media(max-width:328px){#home .homeLearningGrid > #vocabCoachHome{min-height:235px}}
-@media(max-width:324px){#home .homeLearningGrid > #vocabCoachHome{min-height:253px}}
 @media(max-width:410px){
  #home .homeShortcuts{grid-template-columns:1fr}
  #home .homeShortcuts>.homeShortcut{min-height:58px;padding:9px 11px}
@@ -116,7 +111,7 @@ body>.app>.top #todayLabel{font-size:13px;letter-spacing:.02em}
  #home .homeShortcutIcon,#home .homeShortcuts .listenQuickIcon{width:30px;height:30px;flex:0 0 30px;font-size:17px}
  #home .homeShortcutText b,#home .homeShortcuts .listenQuickTitle{font-size:14px}
  #home .homeShortcutText small,#home .homeShortcuts .listenQuickSub,#home .homeShortcuts .listenQuickRight,#home .homeShortcutArrow,#home .homeShortcuts .listenQuickArrow{display:none!important}
- #home .homeLearningGrid > #vocabProfile{order:4;min-height:66px!important;height:auto;margin:0 0 4px;padding:11px 13px!important;display:flex;align-items:center;justify-content:space-between;gap:10px}
+ #home .homeLearningGrid > #vocabProfile{order:4;min-height:66px!important;height:auto;margin:0 0 4px;padding:11px 13px!important;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
  #home #vocabProfile>:not(.vpHead):not(.vpOpen):not(.vpPending){display:none!important}
  #home #vocabProfile .vpHead{flex:1;min-width:0;margin:0!important}
  #home #vocabProfile .vpHead .pill{display:none!important}
@@ -131,7 +126,6 @@ body>.app>.top #todayLabel{font-size:13px;letter-spacing:.02em}
  #home .modules>.module h3{font-size:14px!important;margin:5px 0 0!important}
 }
 @media(max-width:380px){#home .homeLearningGrid > #vocabProfile{min-height:84px!important}}
-@media(max-width:400px) and (min-width:329px){#home .homeLearningGrid > #vocabCoachHome{min-height:217px}}
 </style>
 </head>
 <body><div class="app">
@@ -156,9 +150,9 @@ body>.app>.top #todayLabel{font-size:13px;letter-spacing:.02em}
     </div>
   </div>
   <div class="homeLearningGrid" aria-label="今日训练和个人词汇画像">
-    <section id="vocabCoachHome" class="vpCoachHome" aria-label="可选加练"><div class="vpCoachTop"><div><h3>可选加练</h3><p>必做是早晚课 · 到期才出现</p></div></div><div class="vpCoachIntro">正在核对可选的加练…</div></section>
+    <section id="vocabCoachHome" class="vpCoachHome" aria-label="可选加练"><div class="vpCoachTop"><div><h3>可选加练</h3><p>必做是早晚课 · 按需安排加练</p></div></div><button class="primary" type="button" onclick="openVocabProfileDetail('today')">查看加练 →</button></section>
     <section id="vocabProfile" class="vocabProfile" aria-label="个人词汇画像">
-      <div class="vpPending" role="status">个人词汇画像加载中…</div>
+      <div class="vpHead"><div><h3>个人词汇画像</h3><div class="muted">学习进度与能力诊断</div></div></div><button class="vpOpen primary" type="button" id="openVocabProfile" onclick="openVocabProfileDetail('week')">查看画像 →</button>
     </section>
   </div>
   <div class="homeShortcuts" aria-label="专项训练快捷入口">
@@ -255,13 +249,13 @@ loadArchive();
 <script src="data/weakness-paging-roots.js?v=20261207-words1"></script>
 <script src="data/extensive-reading-history-ui.js?v=20261210-lazy1"></script>
 <script src="data/vocab-dom-compat.js?v=20260916-source1"></script>
-<script src="data/home-modules-layout.js?v=20261210-route1"></script>
+<script src="data/home-modules-layout.js?v=20261210-entry1"></script>
 <script src="data/listening-word-training.js?v=20261210-perf2"></script>
 <script src="data/weekly-memory-report.js?v=20261116-review1"></script>
 <script src="data/ability-observation.js?v=20261207-words1"></script>
 <script src="data/word-diagnosis.js?v=20261207-words1"></script>
 <script src="data/word-diagnosis-ui.js?v=20261025-diag1"></script>
-<script src="data/vocab-profile-ui.js?v=8d3c1a63c332"></script>
+<script src="data/vocab-profile-ui.js?v=20261210-entry1"></script>
 <script src="data/sync-device-setup.js?v=20261014-1"></script>
 <script src="data/lesson-end-recall.js?v=20261024-exclusion1"></script>
 <script src="data/training-sync-client.js?v=20261207-done1"></script>

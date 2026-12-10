@@ -1,6 +1,6 @@
 (function(){
   'use strict';
-  let PROFILE=null,homeDirty=false,homeSeen=false,activeTab='today',historyState='idle',selectedWord='',wordQuery='',wordFilter='weak';
+  let PROFILE=null,profileRequest=null,activeTab='today',historyState='idle',selectedWord='',wordQuery='',wordFilter='weak';
   // 2026-10-16: seven tabs merged into three (今天 / 本周 / 查词). Old tab names still open the tab that now holds them.
   const TAB_ALIAS={today:'today',overview:'week',trend:'week',weekly:'week',advice:'week',week:'week',words:'words',weak:'words'};
   const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[m]));
@@ -32,21 +32,8 @@
   function bindCoachActions(root){
     root.querySelectorAll('[data-coach-start]').forEach(b=>b.onclick=()=>openCoachTask(b.dataset.coachStart,b.dataset.coachMode));
     root.querySelectorAll('[data-coach-known]').forEach(b=>b.onclick=()=>{
-      const api=localCoach();if(api&&api.requestVerification(b.dataset.coachKnown)){renderHomeCoach();renderDetail();}
+      const api=localCoach();if(api&&api.requestVerification(b.dataset.coachKnown)){renderDetail();}
     });
-  }
-  function renderHomeCoach(){
-    const home=document.getElementById('home'),profile=document.getElementById('vocabProfile'),api=localCoach();
-    if(!home||!profile||!api)return;
-    let el=document.getElementById('vocabCoachHome');
-    if(!el){el=document.createElement('section');el.id='vocabCoachHome';el.className='vpCoachHome';profile.insertAdjacentElement('beforebegin',el)}
-    const {rows,progress}=api.planSummary?api.planSummary():{rows:api.plan(),progress:api.dailyProgress()};
-    const next=rows[0]||null,ratio=progress.total?Math.round(progress.done/progress.total*100):0,homeOn=home.classList.contains('active');
-    // 2026-11-17 (review phase, REGRESSION-GUARD §55): the morning and evening lessons are the whole daily task; the three
-    // trainings are optional extra practice, so this card no longer reads as unfinished work. Same elements and heights.
-    el.innerHTML='<div class="vpCoachTop"><div><h3>可选加练</h3><p>必做是早晚课 · 建议加练 '+rows.length+' 个'+(progress.waiting?' · 等待验证 '+progress.waiting+' 个':'')+'</p></div><button type="button" id="vpCoachStart" '+(!next?'disabled':'')+'>开始加练 →</button></div><div class="vpHomeProgress" aria-label="加练进度"><span style="width:'+Math.max(0,Math.min(100,ratio))+'%"></span></div>'+(next?'<div class="vpHomeNext"><small>下一个建议加练 · '+esc(modeNames[next.mode]||'专项训练')+'</small><b>'+esc(next.word)+'</b><span>'+esc(next.cn)+'</span>'+(homeOn?diagTag(next.word):'')+'</div>':'<div class="vpHomeDone">'+(progress.waiting?'当前任务均在等待验证时间，到期后再练。':'建议的加练都做过了；想多练，各专项还有其他该复习的词。')+'</div>')+'<button class="vpHomeMore" type="button" id="vpCoachAll">查看全部加练 →</button>';
-    el.querySelector('#vpCoachStart').onclick=()=>{if(next)openCoachTask(next.word,next.mode)};
-    el.querySelector('#vpCoachAll').onclick=()=>openDetail('today');
   }
   function todayHTML(){
     const api=localCoach(),{rows,progress}=api&&api.planSummary?api.planSummary():{rows:api?api.plan():[],progress:api?api.dailyProgress():{total:0,done:0,waiting:0}};
@@ -171,26 +158,6 @@
     const count=Number(secondary?data.secondary_eligible_new_total:data.primary_eligible_new_total);
     return {label:secondary?'第二词库当前待学习':'主词库当前待学习',
       count:Number.isFinite(count)&&count>=0?count:0};
-  }
-  // 2026-10-25 profile redesign B1: the home card is built by data/word-diagnosis-ui.js (per-layer coverage); the old numbers card is the fallback.
-  function legacyHomeCard(data){const pending=pendingPoolStat(data);return '<div class="vpHead"><div><h3>个人词汇画像</h3><div class="muted">真实学习与验证状态</div></div><span class="pill">网站记录</span></div><div class="vpHomeNumbers"><div><span>正式学习</span><b>'+data.taught_total+'</b></div><div><span>确认掌握</span><b>'+data.confirmed_mastered+'</b></div><div><span>待强化</span><b>'+data.needs_reinforcement+'</b></div><div><span>待验证</span><b>'+data.unverified+'</b></div><div class="vpHomeNumbersLast"><span>'+pending.label+'</span><b>'+pending.count+'</b></div></div><div class="vpWeekDelta" id="vpWeekDelta"></div><button class="vpOpen" type="button" id="openVocabProfile">查看本周情况与查词 →</button>';}
-  function renderHomeCard(){
-    const box=document.getElementById('vocabProfile');if(!box||!PROFILE)return;
-    const diag=window.WordDiagnosisUI?window.WordDiagnosisUI.homeCard(PROFILE):'';
-    box.innerHTML=diag||legacyHomeCard(PROFILE);
-    const open=box.querySelector('#openVocabProfile');if(open)open.onclick=()=>openDetail('week');
-    renderWeekDelta();
-  }
-  // Practice events only mark the card dirty; it is rebuilt when the home page is on screen, never per answer on a training page.
-  function flushHome(){if(!homeDirty)return;homeDirty=false;if(window.WordDiagnosisUI)window.WordDiagnosisUI.reset();renderHomeCard();renderHomeCoach()}
-  function markHomeDirty(){homeDirty=true;const h=document.getElementById('home');if(h&&h.classList.contains('active'))flushHome()}
-  function mount(data){
-    PROFILE=data;const home=document.getElementById('home');if(!home)return;
-    let box=document.getElementById('vocabProfile');
-    if(!box){box=document.createElement('section');box.id='vocabProfile';box.className='vocabProfile';const hero=home.querySelector(':scope > .hero'),mods=document.getElementById('homeModules');if(hero)hero.insertAdjacentElement('afterend',box);else if(mods&&mods.parentNode)mods.parentNode.insertBefore(box,mods);else home.appendChild(box)}
-    if(window.IntersectionObserver&&!homeSeen){homeSeen=true;new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))flushHome()}).observe(box)}
-    renderHomeCard();
-    const detail=ensureDetailPage();if(detail&&detail.classList.contains('active'))renderDetail();renderHomeCoach();
   }
   function trendHTML(data){
     if(historyState==='idle'||historyState==='loading')return '<div class="vpEmpty">正在读取历史记录…</div>';
@@ -354,7 +321,7 @@
     body.innerHTML='<div class="vpDetailHero"><div><h2>个人词汇画像</h2><p>'+(reviewOn(data)?'复习进度、遗忘词与下一步练习，一眼看清。':'把学习结果、训练错误和后续验证汇总成一个持续更新的词汇能力档案。')+'</p></div><span class="pill">网站记录＋本机练习</span></div>'+
       '<div class="vpTabs">'+[['today','今天'],['week','本周'],['words','查词']].map(x=>'<button class="vpTab '+(activeTab===x[0]?'active':'')+'" data-vp-tab="'+x[0]+'" type="button">'+x[1]+'</button>').join('')+'</div>'+
       '<section class="vpPanel '+(activeTab==='today'?'active':'')+'" data-vp-panel="today">'+(activeTab==='today'?todayHTML():'')+'</section>'+
-      '<section class="vpPanel '+(activeTab==='week'?'active':'')+'" data-vp-panel="week">'+(activeTab==='week'?weekHTML(data):'')+'</section>'+
+      '<section class="vpPanel '+(activeTab==='week'?'active':'')+'" data-vp-panel="week">'+(activeTab==='week'?(weekDelta?'<div class="vpWeekDelta">'+weekDeltaHTML(weekDelta)+'</div>':'')+weekHTML(data):'')+'</section>'+
       '<section class="vpPanel '+(activeTab==='words'?'active':'')+'" data-vp-panel="words">'+(activeTab==='words'?wordsHTML():'')+'</section>';
     body.querySelectorAll('[data-vp-tab]').forEach(btn=>btn.onclick=()=>{activeTab=btn.dataset.vpTab;renderDetail()});
     bindCoachActions(body);wireWordSearch(body);
@@ -373,8 +340,7 @@
     return '<span>近 '+x.days+' 天</span><b>正式学习 '+sign(x.taught)+'</b><b class="'+(warn?'vpWarn':'')+'">确认掌握 '+sign(x.mastered)+'</b><b>待强化 '+sign(x.needs)+'</b>';
   }
   async function renderWeekDelta(){
-    const el=document.getElementById('vpWeekDelta');
-    if(weekDelta){if(el)el.innerHTML=weekDeltaHTML(weekDelta);return}
+    if(weekDelta)return;
     if(weekDeltaLoading)return;weekDeltaLoading=true;
     try{
       const doc=await readProfileHistory();
@@ -384,13 +350,12 @@
       const base=rows.filter(x=>x.date<=cut).pop()||rows[0];
       const days=Math.round((Date.parse(last.date)-Date.parse(base.date))/86400000);if(days<1)return;
       weekDelta={days,taught:last.taught_total-base.taught_total,mastered:last.confirmed_mastered-base.confirmed_mastered,needs:last.needs_reinforcement-base.needs_reinforcement};
-      const now=document.getElementById('vpWeekDelta');if(now)now.innerHTML=weekDeltaHTML(weekDelta);
       const page=document.getElementById('vocabProfileDetail');if(activeTab==='week'&&page&&page.classList.contains('active'))renderDetail();
     }catch(e){}finally{weekDeltaLoading=false}
   }
   async function loadHistory(){
     if(historyState==='loading'||historyState==='ready')return;
-    historyState='loading';renderDetail();
+    historyState='loading';if(detailVisible())renderDetail();
     try{
       const doc=await readProfileHistory();
       if(!doc||doc.version!==1||doc.timezone!=='Asia/Jakarta'||!Array.isArray(doc.snapshots))throw new Error('Invalid history schema');
@@ -406,13 +371,41 @@
       if(PROFILE)PROFILE.history=rows.sort((a,b)=>a.date.localeCompare(b.date));
       historyState='ready';
     }catch(e){profileHistoryRequest=null;historyState='error';console.warn('vocab profile history unavailable',e)}
-    renderDetail();
+    if(detailVisible())renderDetail();
   }
-  function openDetail(tab){if(typeof tab==='string'&&TAB_ALIAS[tab])activeTab=TAB_ALIAS[tab];ensureDetailPage();renderDetail();if(typeof window.go==='function')window.go('vocabProfileDetail');loadHistory()}
+  function detailVisible(){return !!document.getElementById('vocabProfileDetail')?.classList.contains('active')}
+  async function loadDetail(){
+    if(!detailVisible())return;
+    ensureStyle();
+    const body=document.getElementById('vpDetailBody');
+    if(!PROFILE){
+      if(body)body.innerHTML='<div class="loading">正在读取个人词汇画像…</div>';
+      if(!profileRequest)profileRequest=fetch('data/vocab-profile.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(data=>{PROFILE=data;return data}).catch(e=>{profileRequest=null;throw e});
+      try{await profileRequest}catch(e){
+        if(detailVisible()&&body){body.innerHTML='<div class="vpEmpty">暂时无法读取画像，其他学习功能不受影响。<button type="button" class="primary">重试</button></div>';body.querySelector('button').onclick=loadDetail}
+        return;
+      }
+    }
+    if(!detailVisible())return;
+    if(window.WordDiagnosisUI)window.WordDiagnosisUI.reset();
+    renderDetail();
+    loadHistory();
+    renderWeekDelta();
+  }
+  function openDetail(tab){
+    if(typeof tab==='string'&&TAB_ALIAS[tab])activeTab=TAB_ALIAS[tab];
+    ensureDetailPage();
+    if(typeof window.go==='function')window.go('vocabProfileDetail');
+    return loadDetail();
+  }
   window.openVocabProfileDetail=openDetail;
-  function refreshCoachView(){markHomeDirty();const home=document.getElementById('home');if(!home||!home.classList.contains('active'))renderHomeCoach();const page=document.getElementById('vocabProfileDetail');if(page&&page.classList.contains('active'))renderDetail()}
+  window.loadVocabProfileDetail=loadDetail;
+  function refreshCoachView(){
+    if(window.WordDiagnosisUI)window.WordDiagnosisUI.reset();
+    if(detailVisible())renderDetail();
+  }
   window.addEventListener('vocab-coach-updated',refreshCoachView);
   window.addEventListener('vocab-profile-evidence-updated',refreshCoachView);
-  async function load(){ensureStyle();try{const r=await fetch('data/vocab-profile.json',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);mount(await r.json())}catch(e){console.warn('vocab profile unavailable',e);const box=document.getElementById('vocabProfile');if(box)box.innerHTML='<h3 style="margin:0 0 5px;font-size:18px">个人词汇画像</h3><p style="margin:0;color:#667085;font-size:13px">暂时无法读取统计，其他学习模块可以正常使用。</p>';renderHomeCoach()}}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
+  // Install the empty route before history navigation restores a direct hash. No fetch or computation on home.
+  ensureDetailPage();
 })();

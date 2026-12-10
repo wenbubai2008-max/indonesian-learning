@@ -89,8 +89,8 @@ try{
   ok(quick.includes("coach.round('quick'")&&quick.includes('继续下一组')&&quick.includes("coach.markAnswer('quick'"),'quick can continue ten-word rounds and records independent visual results');
   ok(automation.includes('old.words.length&&(!force||old.words.some')&&automation.includes('今天已记录')&&automation.includes("coach.eligible(word,Date.now(),'auto')"),'automation persists unanswered cards and honors active-only cooldown');
   ok(listenUi.includes('state.queue=coach.round')&&listenUi.includes('查看今日剩余听词')&&listenUi.includes("VocabStudyCoach.markAnswer('listen'"),'listening uses stable per-mode batches and records first-hear quality');
-  ok(profileUi.includes('可选加练')&&profileUi.includes('必做是早晚课')&&profileUi.includes('逐词能力档案')&&profileUi.includes('data-coach-start')&&(profileUi.includes('网站记录＋本机练习')||profileUi.includes('网站快照＋本机训练')),'profile must distinguish remote mastery from local skill progress');
-  ok(profileUi.includes('vpHomeNext')&&profileUi.includes('vpHomeNumbers')&&profileUi.includes('查看全部加练 →'),'homepage must show only next recommended word and compact metrics while keeping the complete detail page');
+  ok(index.includes('可选加练')&&index.includes('必做是早晚课')&&profileUi.includes('逐词能力档案')&&profileUi.includes('data-coach-start')&&(profileUi.includes('网站记录＋本机练习')||profileUi.includes('网站快照＋本机训练')),'profile must distinguish remote mastery from local skill progress');
+  ok(index.includes("openVocabProfileDetail('today')")&&index.includes("openVocabProfileDetail('week')")&&profileUi.includes('function loadDetail()')&&!profileUi.includes('function renderHomeCoach(')&&!profileUi.includes('function renderHomeCard('),'home profile and extra practice are static entries; detailed statistics load on entry only');
   ok(automation.includes('openAutomationTrainingWord')&&automation.includes('function buildSentence(item)')&&automation.includes('data-retry'),'automation must directly train selected words, grade stage-three sentence building and keep end-of-round retries practice-only');
 
   ok(studyCoach.includes('overdue')&&studyCoach.includes('category(a)')&&studyCoach.includes('statistics(mode'),'due backlog, unverified and low-frequency review must be globally visible');
@@ -105,7 +105,7 @@ try{
   ok(profileEvidence.includes('quick-practice-updated')&&profileEvidence.includes('listening-answer-recorded')&&profileEvidence.includes('automation-training-updated'),'profile must capture all three actual training result events');
   ok(listenUi.includes("new CustomEvent('listening-answer-recorded'"),'listening module must emit per-answer evidence');
   ok(profileUi.includes('VocabProfileEvidence.summarize()'),'profile detail ability totals must use local verified evidence');
-  ok(profileUi.includes("home.querySelector(':scope > .hero')"),'profile fallback must mount directly after daily hero');
+  ok(profileUi.includes('ensureDetailPage();')&&profileUi.includes('window.loadVocabProfileDetail=loadDetail'),'profile installs its empty detail route and exposes on-demand initialization');
   ok(!profileUi.includes('DAILY_VOCAB_DB')&&!profileUi.includes('WeaknessPool'),'profile homepage must not recompute full vocab databases');
   ok(profileUi.includes('openVocabProfileDetail'),'profile summary must expose a clickable detail entry');
   ok(profileUi.includes('主词库当前待学习')&&profileUi.includes('第二词库当前待学习')&&
