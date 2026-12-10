@@ -91,7 +91,7 @@
 
 - **新词三次接触**：词卡理解 → 在阅读、对话或 sentences 中以真实语境出现 → 在选择题、fill、order、rewrite / output 或复盘的“3 秒主动提取”里再用一次。只有“词卡 + 一句例句”的新词不合格；用现有题目改造补齐，逐词核对。
 - 只在词卡（和实用句）里出现过的核心词，必须在题目、主动输出或复盘的“3 秒主动提取”里至少再复现一次。
-- **复习词不必硬塞进阅读和对话**：现行晚课所有词卡词必须进主对话；在锁词前按合法排序候选选能自然用于口语的词。其余词只要在词卡、题目、主动输出或复盘里真实出现过即可。真实反例：“Saya nggak niat nyinggung, Bu, tapi lain kali jangan dikejar sendiri.” 能懂但很刻意（nyinggung 已在复习题里），更自然的是 “Maaf ya, Bu, bukan mau nyalahin, tapi lain kali jangan kejar pencurinya sendiri. Bahaya.”。写不自然就删掉。
+- **复习词不必硬塞进阅读和对话**：现行晚课所有词卡词必须进主对话；在锁词前按合法排序候选选能自然用于口语的词。其他复习词按各时段合同在相应板块自然出现即可。真实反例：“Saya nggak niat nyinggung, Bu, tapi lain kali jangan dikejar sendiri.” 能懂但很刻意（nyinggung 已在复习题里），更自然的是 “Maaf ya, Bu, bukan mau nyalahin, tapi lain kali jangan kejar pencurinya sendiri. Bahaya.”。写不自然的非必需复现就删掉；现行 PM 必须出现的词卡词要改写成自然台词，不得直接删掉覆盖要求。
 - 排序脚本 `avoid_in_text` 里的词不写进阅读、对话和例句（除非是本课核心词）；`natural_recurrence` 的最低数以排序输出 `natural_recurrence.min_required` 为准（2026-10-15 起由 `check-recurrence.js` 在推送前检查），新增的优先放在词卡例句、sentences、rewrite / output 参考答案里，在自然的前提下带入，写不自然的跳过换名单里的下一个；`overused_in_text` 里的词不要刻意写进去。
 - **复习词成组（2026-10-15）**：核心复习里有可用的同词根组时放 1 组 2–3 个，让学习者看到同一词根的不同词形；没有时可用 1 对反义词，或 1 对近义词（必须讲清区别，不能让两个都没掌握的近义词只是并排出现）。
 - 复盘重点放在 3 秒主动提取、易混词、薄弱词和真实表达，不是让学习者重读词卡。

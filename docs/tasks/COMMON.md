@@ -71,14 +71,14 @@ V4 备用课程生成入口和自动生成代码已从正式发布链路删除�
 
 曝光账本（`review_rotation.exposure_ledger`，2026-10-08 起生效；详见 `docs/REGRESSION-GUARD.md` §13）：
 
-- **主动曝光** = AM 的 review_vocab、AM 的 cycle_vocab（复习循环词）、PM 中 source_group=review 和 source_group=application 的词。application 是完整词卡，要主动使用，和重点复习一样算一次。AM 新词不算复习曝光。
+- **主动曝光** = AM 的 review_vocab、AM 的 cycle_vocab（复习循环词）、PM 中 source_group=review 和 source_group=application 的词。历史/非现行阶段的 application 是完整词卡，和重点复习一样算一次；现行晚课不新增 application。AM 新词不算复习曝光。
 - 阅读、对话、例句里的出现不算复习，只用于“连续出现”判断。排序脚本还会把 12:00 泛读计入这项判断。
 - 最近 2 节已完成课程（早课看昨晚 PM、昨天 AM；晚课看当天 AM、昨晚 PM）里有主动曝光的词，本节不再占对应核心复习名额。
 - 前 2 天每天都以任何形式出现过、且其中至少一次是主动曝光的词，本节不占核心复习名额（避免连续第 3 天出现）。
 - 真实新错可以解除冷却：last_wrong 晚于该词最近一次主动曝光（含 application），且不晚于 runtime.generated_at。7 天内没有主动曝光、但 7 天内答错过的词也算新错。旧的答错记录不能解除冷却；不得伪造历史、答错时间或掌握状态。
 - **新错间隔（2026-11-20 起）**：上一节刚有过主动曝光的词，即使之后答错，本节也不占相应复习名额，隔一节课再回来；最近 7 天已有 3 次主动曝光的词，新错不再解除冷却。排序脚本已执行，照用它的输出即可。权威配置 `review_rotation.exposure_ledger.fresh_error_spacing`。
 - **按顺序轮、会了先跳过（2026-11-20 起，用户决定）**：复习词按“离上次上词卡最久”的顺序排队。上次主动复习之后没有再答错的词算“这一轮已过”，30 天内不再占核心名额（排序输出 `review_sweep.passed`、`reasons` 里的 `sweep_passed_Nd`）；之后又答错的词照常回来。没过的词不够时，脚本用最早复习过的已过词补位。照用排序输出即可，不要手工把已过的词挑回来。权威配置 `review_rotation.review_sweep`；确认掌握的定义不变。
-- **词卡一周一次（2026-11-20 起，用户决定）**：最近 7 天上过词卡（早课 vocab 含循环词、晚课任何一组）的词，本节不再上词卡，答错也不例外；它可以进早课 review_vocab（实用句、小测、复习卡回想），也可以在阅读、对话、例句里自然出现。排序脚本已执行（`card_weekly.blocked`、`reasons` 里的 `card_Nd_ago`），照用推荐，不要手工把这些词挑回词卡。权威配置 `review_rotation.card_weekly`。
+- **词卡一周一次（2026-11-20 起，用户决定）**：最近 7 天上过词卡（早课 vocab 含循环词、晚课任何一组）的词，本节不再上词卡，答错也不例外；它可以进早课 review_vocab（实用句、小测、复习卡回想），也可以在阅读、对话、例句里自然出现。排序脚本已执行（`card_weekly.blocked`、`reasons` 里的 `card_Nd_ago`），照用推荐，不要手工把这些词挑回词卡；合法候选不足时只允许脚本按既有规则补位。权威配置 `review_rotation.card_weekly`。
 
 - 复习资格与优先级以排序脚本和有效配置为准；真实新错、冷却、七天词卡规则和三十天轮换不得自行放宽。各时段特有的复习配额及例外见对应说明书。
 - `natural_recurrence.min_required` 是本节自然复现最低数；候选不足时 `check-recurrence.js` 按实际合法候选数检查。名单词优先自然进入实用句、例句、阅读、对话及 output/rewrite 参考答案；本课核心词和仅出现于小测的词不计入。`avoid_in_text` 里的词除非本课核心词，不写进阅读、对话和例句；`overused_in_text` 不刻意重复。具体统计以脚本为准，不为凑数写别扭句子。

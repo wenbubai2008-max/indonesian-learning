@@ -58,7 +58,7 @@ runtime 尚未同步时，不得用过期词池生成新课；先确认现有 Sy
 
 ### 4.3 复习词：4–6 个（根字段 `review_vocab`，字符串数组）
 
-资格：每个词必须属于 runtime.review_pool，不与 本节词卡的词重叠。focus_pool 是高优先候选，不是独立资格来源。
+资格：每个词必须属于 runtime.review_pool，不与本节词卡的词重叠。focus_pool 是高优先候选，不是独立资格来源。
 
 以排序脚本输出的 recommended_review 为起点锁定复习词。
 
@@ -78,11 +78,11 @@ runtime 尚未同步时，不得用过期词池生成新课；先确认现有 Sy
 
 ### 4.5 复习循环
 
-- `cycle_vocab` 恰好列出词卡中非新词；循环词必须在 runtime.review_pool，`is_oral_new=false`，不得与 review_vocab 重复。照 `review_cycle.cycle_words` 及有效配额，不让已学词冒充新词；一个词确认掌握后自动退出。
+- `cycle_vocab` 恰好列出词卡中非新词；循环词必须在 runtime.review_pool，`is_oral_new=false`，不得与 review_vocab 重复；合法新词已足够填满本节卡片时，不得写非空 cycle_vocab。照 `review_cycle.cycle_words` 及有效配额，不让已学词冒充新词；一个词确认掌握后自动退出。
 - 循环词的词卡同样要有完整的构词、搭配、例句和辨析，但写法按“复习”来：先让学习者回忆，再给新的语境和新的搭配，不要照抄该词以前课程里的例句。阅读和输出任务要让循环词在新场景里主动使用。
 - Validator 错误码：CYCLE_NOT_ACTIVE、CYCLE_NEW_REQUIRED、CYCLE_VOCAB_MISMATCH、CYCLE_WORD_INELIGIBLE、CYCLE_ORAL_FLAG。
 
-### 2.3 复习词卡成组（2026-11-17 用户决定，2026-11-18 早课起）
+### 4.6 复习词卡成组（原复习阶段 2.3）（2026-11-17 用户决定，2026-11-18 早课起）
 
 为什么：近义词、反义词、长得像的词放在一起学，更容易分清，也记得牢。
 
@@ -98,11 +98,11 @@ runtime 尚未同步时，不得用过期词池生成新课；先确认现有 Sy
 
 - **根字段**：date、session="am"、time="08:00"、day（按正式 index 确认，不是运行天数）、title（以 "08:00" 开头；标题双语（2026-10-17 用户要求）：`时间 早课/晚课｜印尼语标题 · 中文标题`，两种语言说同一件事，例如 `08:00 早课｜Main ke Rumah Baru Tante Lia · 去莉亚阿姨的新家做客`）、vocab、review_vocab、sentences、reading、quiz、output、review；复习循环时另加 cycle_vocab。可保留 Schema 允许的其他元数据，不得混入 PM 结构。
 - **vocab**：按有效 `counts`（5–7 张）。每张有 word、display、audio_text（通常同 word，非空）、cn、en、root、root_cn（root 非空时必填）、formation（优先写构词关系、真实搭配和使用场景，不写空洞语法描述）、example、example_cn、synonym_note（实用辨析）、is_oral_new（布尔值）。
-- **sentences**：恰好 5 句 `{"text","cn"}`，尽量复现当天核心词，围绕真实情境（日常沟通、购物交通、办公室、朋友、家庭等），不要 5 句互不相关的字典例句。至少 1 句是自然口语（`docs/LESSON-QUALITY.md` §7b）。
+- **sentences**：恰好 5 句 `{"text","cn"}`，每句自然带一两个复习词，尽量复现当天核心词，围绕真实情境（日常沟通、购物交通、办公室、朋友、家庭等），不要 5 句互不相关的字典例句。至少 1 句是自然口语（`docs/LESSON-QUALITY.md` §7b）。
 
 - `phase` 根字段：`{"theme_id":"...","day_role":"..."}` 照 `review-phase.js` 输出 `plan`；本周句型见 REVIEW-PHASE 第四节。
 
-### 2.1 每周连载（2026-11-16 用户决定，2026-11-17 早课起）
+### 5.1 每周连载（原复习阶段 2.1）（2026-11-16 用户决定，2026-11-17 早课起）
 
 为什么：学过的词要在不同的文章里碰到很多次才记得住；有情节的故事读起来不枯燥，会想知道后面发生什么。所以早课的阅读不再是一篇孤立的短文，而是**一周一个故事，每天一集**。
 
@@ -122,7 +122,7 @@ runtime 尚未同步时，不得用过期词池生成新课；先确认现有 Sy
 - **页面**：带 `story` 的早课先显示本集（上集回顾 → 正文 → 下集预告），再显示词卡和其余部分。
 - 校验码：`PHASE_AM_STORY_MISSING`（缺 story）、`PHASE_AM_STORY_INVALID`（字段不全、缺本集标题或第 2 集起缺上集回顾）、`PHASE_AM_STORY_EPISODE`（集数不对）、`PHASE_AM_STORY_SERIES`（连载名和本周前几集不同）、`READING_INVALID`（不在 110–160 词）。
 
-### 2.5 小测里的「中文 → 选印尼语」（2026-11-17 用户决定，2026-11-18 早课起）
+### 5.2 小测（原复习阶段 2.5）里的「中文 → 选印尼语」（2026-11-17 用户决定，2026-11-18 早课起）
 
 为什么：复习阶段的目标是能用印尼语说出来。只看印尼语选中文，练的是认得；先看中文、在心里说出印尼语、再从相近的句子里挑对，更接近真正开口，又不会多数题都答不上来。
 
@@ -143,13 +143,13 @@ runtime 尚未同步时，不得用过期词池生成新课；先确认现有 Sy
 - 校验码：`PHASE_AM_ZH2ID_COUNT`（不是恰好 2 题，或 2 题 target 相同）、`PHASE_AM_ZH2ID_INVALID`（字段不全、题干不是中文、选项不是印尼语句子、target 不在本课词里或不在正确句子里）、`PHASE_AM_ZH2ID_EASY`（错项和正确句子差太多）。
 - 汇报里写出 2 题各考什么。
 
-### 主动输出、词卡与复习卡
+### 5.3 主动输出、词卡与复习卡（原复习阶段 2.2、2.6）
 
 - **词卡变薄**：字段不变；`formation` 一行（词根 + 构词 + 最常用的 2 个搭配），**不超过 150 字**；`synonym_note` 只在真有容易混的词时写，不超过 150 字，没有就写 `""`（字段保留）；`example` 一句。校验码 `PHASE_AM_LITE_CARD`。
 - **主动输出 3 句**：`reference_answer` 正好 **3 句**；`frame` 是它的骨架，**2–3 个** `……`；`task` **不超过 100 字**，只交代你是谁、跟谁说、要办成什么——要用的句型和词放进 `frame`，不在 `task` 里再列一遍。仍然接着本集故事。校验码 `PHASE_AM_LITE_OUTPUT`。
 - `output` 含 task、frame、reference_answer、reference_cn；任务使用至少 2 个本课重点词；骨架与参考答案一一对应。
-- `review_cards` 按现行要求必填；`recall` 2–6 个 `{cn,id}`，只放 `review_vocab` 中未上词卡的词；`contrasts` 1–3 组（每组 2–3 个词，格式 `{items:[{id,cn}],note}`），不写 `frames` / `apply`。同组辨析见上。仍写 `review` 3 条备用文本（3 秒主动提取、易混词或搭配、实际应用）。校验码 `PHASE_AM_SLIM_OUTPUT`、`PHASE_AM_SLIM_REVIEW_CARDS`。
-  - 预检报 `AM_REVIEW_CARDS_INVALID` / `AM_REVIEW_CARDS_ANSWER` 时，按报错改一次；仍不通过就**删掉整个 review_cards**（课程照样有效，网页退回显示 3 段文字），不得为此改动 review 或其他内容。
+- `review_cards` 按现行要求必填；`recall` 2–6 个 `{cn,id}`（现行 Validator 还同时检查旧版 4–12 范围，因此实际填 4–6 个可同时满足两项检查），只放 `review_vocab` 中未上词卡的词；`contrasts` 1–3 组（每组 2–3 个词，格式 `{items:[{id,cn}],note}`），不写 `frames` / `apply`。同组辨析见上。仍写 `review` 3 条备用文本（3 秒主动提取、易混词或搭配、实际应用）。校验码 `PHASE_AM_SLIM_OUTPUT`、`PHASE_AM_SLIM_REVIEW_CARDS`。
+  - 预检报 `AM_REVIEW_CARDS_INVALID` / `AM_REVIEW_CARDS_ANSWER` 时，按报错改一次；仍不通过就**删掉整个 review_cards**（既有校验和网页容错：仅在改一次仍无法通过时使用，正常生成仍按现行要求写齐；网页退回显示 3 段文字），不得为此改动 review 或其他内容。
 
 - **lesson_focus**（今天的重点，2026-10-18 用户决定；**2026-10-18 晚课起每节必填**）：**不新增任何词或任务**，只是从本课已有内容里标出最值得掌握的部分（不是多学五项）。格式 `{"words":[3 个词],"patterns":[2 个 {pattern, cn, example, example_cn}]}`：
   - **2026-11-05 起早课强制新词优先**：words 恰好 3 个；本课至少有 3 个新词时，3 个必须全部从本课新词 `vocab`（扣除 `cycle_vocab`）中挑选。昨晚答错、近期很弱的老词仍留在 `review_vocab`、题目及回顾中，不得挤占今天新词的3个重点；选新词时优先实用、易忘、值得主动说出口的词。合法新词不足3个时，把这些新词**全部**列为重点，其余位置优先从本课 `cycle_vocab` 补足；循环词也不足时才从 `review_vocab` 补。11月4日及以前的已发布早课不追溯改动。

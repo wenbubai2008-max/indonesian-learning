@@ -39,13 +39,13 @@
 
 `node .github/scripts/rank-review-candidates.js --date YYYY-MM-DD --session pm`
 
-按脚本 `counts`、`test` 和 `review_cycle` 选词。**词卡 4–6 张，目标 5 张，没有应用卡**：新词 = 合法新词（主题新词通常 2 个，最多 3 个）；复习词 = 排序输出的 `review_cycle.review_target`（一般 3 个，没有新词时 5 个）；`application` 0 个（排序输出的 `application_candidates` 在这一天是空的）。复习词优先选**办事、聊天时真会说的词**；偏书面的词（如 seraya、berangsur）写不进口语对话就换排序推荐里的下一个，交给早课的连载阅读去复习。
+按复习阶段脚本输出的 `counts`、`test` 和排序脚本的 `review_cycle` 选词。**词卡 4–6 张，目标 5 张，没有应用卡**：新词 = 合法新词（主题新词通常 2 个，最多 3 个）；复习词 = 排序输出的 `review_cycle.review_target`（一般 3 个，没有新词时 5 个）；`application` 0 个（排序输出的 `application_candidates` 在这一天是空的）。复习词优先选**办事、聊天时真会说的词**；偏书面的词（如 seraya、berangsur）写不进口语对话就换排序推荐里的下一个，交给早课的连载阅读去复习。
 
 **A. 新词资格**
 
 **2026-11-05 起阅读陌生词直接融入晚课**：第二词库阶段，`runtime.unfamiliar_new_pool` 中用户主动标记且尚未正式学过的陌生词已经属于合法 `runtime.new_pool_dont`；早课当日未用到的应优先纳入本节合法 new 名额（有合法候选时至少1个），不额外增加总词卡数量、不挤占有效复习配额。若早课已正式教过，该词必须进入 `review_pool` 按原冷却复现，不能再次算新。中文释义、搭配、口语差异、例句按正式晚课词卡质量完整审稿；不要机械采用划词时的初始翻译。
 
-必须属于 runtime.new_pool 以及 new_pool_dont 或 new_pool_fuzzy；按有效配额和 Validator 选，不得选用 unclassified、mastered 或当天早课已正式学过的词。合法新词不足不凑数、不让旧词冒充新词。
+必须属于 runtime.new_pool 以及 new_pool_dont 或 new_pool_fuzzy；按有效配额和 Validator 选：当合法 fuzzy 至少 2 个且 dont 至少 1 个时，遵守 `PM_FUZZY_PRIORITY`、`PM_DONT_REQUIRED`（至少 2 个 fuzzy 和 1 个 dont），其余按合法候选补足。不得选用 unclassified、mastered 或当天早课已正式学过的词。合法新词不足不凑数、不让旧词冒充新词。
 
 口语新词按 Validator 的 `PM_ORAL_COUNT` 执行：当晚有合法口语新词候选时至少用 1 个（最多 2 个，结合当天 08:00 已用的口语新词数；不另加新词名额）；没有就是 0 个，不凑数（`docs/LESSON-QUALITY.md` §7b）。is_oral_new 必须以 runtime.oral_new_pool 为准，绝不能凭个人感觉标记（读取时按 Validator 的 word 归一化：字符串直接取词，数组取第一个元素，对象取 word 字段，再 trim/lowercase）。
 
@@ -93,25 +93,26 @@
 - vocab 按有效配额 4–6 张，每张含：word, display, audio_text, cn, en, root, root_cn, formation, example, example_cn, synonym_note, usage_note, source_group, is_new, is_oral_new。source_group 只能是 new、review、application。is_new 只能在 source_group=new 时为 true。根字段 new_words 必须恰好列出所有 new 组词汇，不能混入 review 或 application。当前只有 new 和 review，application 为 0。
 - dialogue 必须是 {title,lines:[{speaker,id,cn},...]}，其中 id 存放印尼语台词，不是数字编号。
 
-2. **词卡变薄**：字段不变（缺字段仍然报错），但
+- **词卡变薄**：字段不变（缺字段仍然报错），但
    - `formation` 一行：词根 + 构词 + 最常用的 2 个搭配，**不超过 150 字**；
    - `synonym_note` 只在真有容易混的词时写，不超过 150 字；没有就写空字符串 `""`（字段要保留）；
    - `example` 一句，`usage_note`、`everyday` 照旧简短。
-3. **阅读换成对话背景**：`reading` 仍是 `{title, text, cn}`，另加 `"intro": true`；`text` 是 2–3 句、**25–60 个印尼语词**的背景，交代谁、在哪、为什么要办这件事，直接接到对话第一句；`cn` 是对应中文（网页先折起来）。`title` 可以写短一点或省掉，网页标题显示「对话背景」。
-4. **每个词卡词都要在对话里出现**（可带 -nya 等后缀，多词短语原样出现），最好两个角色都用到；能放进藏台词或转折题参考答案的也放进去。对话 **8–10 行**（`dialogue.twist` 是转折行从 0 开始的下标，不能为 0；围绕一件要办成的事）。
-5. **转折应对**：仍只 1 个 `kind: "twist"`，带 `frame`；`task` 的中文说明**不超过 120 字**（两三句：发生了什么、你要做到哪几步），要用的句型和词交给 `frame`，不在 `task` 里再列一遍。
-6. **小测**：平时 **2 选择 + 1 填空 + 1 排序**；周日本周小测仍是 REVIEW-PHASE 第四节的 9 题。每题 `explain` **不超过 90 字**（一两句：为什么对、最容易错成什么）。
-7. **不写 `review`**（30 秒复述去掉，挪到周日开口挑战，见 REVIEW-PHASE 第四节）。`lesson_focus` 照旧：句型 `example` 从背景、对话、词卡例句或转折题参考答案里逐字摘。
+- **对话背景**：`reading` 仍是 `{title, text, cn}`，另加 `"intro": true`；`text` 是 2–3 句、**25–60 个印尼语词**的背景，交代谁、在哪、为什么要办这件事，直接接到对话第一句；`cn` 是对应中文（网页先折起来）。`title` 可以写短一点或省掉，网页标题显示「对话背景」。
+- **每个词卡词都要在对话里出现**（可带 -nya 等后缀，多词短语原样出现），最好两个角色都用到；能放进藏台词或转折题参考答案的也放进去。对话 **8–10 行**（`dialogue.twist` 是转折行从 0 开始的下标，不能为 0；围绕一件要办成的事）。
+- **转折应对**：仍只 1 个 `kind: "twist"`，带 `frame`；`task` 的中文说明**不超过 120 字**（两三句：发生了什么、你要做到哪几步），要用的句型和词交给 `frame`，不在 `task` 里再列一遍。
+- **小测**：平时 **2 选择 + 1 填空 + 1 排序**；周日本周小测仍是 REVIEW-PHASE 第四节的 9 题。每题 `explain` **不超过 90 字**（一两句：为什么对、最容易错成什么）。
+- **不写 `review`**（30 秒复述去掉，挪到周日开口挑战，见 REVIEW-PHASE 第四节）。`lesson_focus` 照旧：句型 `example` 从背景、对话、词卡例句或转折题参考答案里逐字摘。
 
-- `rewrite` 只写 1 个 `kind: "twist"`（周日另加一个 challenge），格式 `{kind,task,frame,reference_answer,reference_cn}`。   - `frame` = 参考答案的**句子骨架**：保留开头、连接词和本周句型，把关键内容换成 `……`（2–4 处），让学习者只填关键部分。例：`Mohon maaf, Kak, …… . Saya mau menegaskan bahwa …… . Kakak bebas pilih: …… atau …… .`
-   - `reference_answer` 是填好的完整版，和 `frame` 一一对应。
-   - 周日（`day_role` = `weekly_test`）另加REVIEW-PHASE 第四节的挑战题（`kind: "challenge"`），共 2 个。不写别的改写题。
+- `rewrite` 只写 1 个 `kind: "twist"`（周日另加一个 challenge），格式 `{kind,task,frame,reference_answer,reference_cn}`。
+  - `frame` = 参考答案的**句子骨架**：保留开头、连接词和本周句型，把关键内容换成 `……`（2–4 处），让学习者只填关键部分。例：`Mohon maaf, Kak, …… . Saya mau menegaskan bahwa …… . Kakak bebas pilih: …… atau …… .`
+  - `reference_answer` 是填好的完整版，和 `frame` 一一对应。
+  - 周日（`day_role` = `weekly_test`）另加 REVIEW-PHASE 第四节的挑战题（`kind: "challenge"`），共 2 个。不写别的改写题。
 - `daily_test.questions`（禁用 items）按下列格式；不写 `self_check`：
   - choice：{type:"choice",prompt,options,answer_index,answer,explain}
   - fill：{type:"fill",prompt,answer,explain}
   - order：{type:"order",prompt,tokens,answer,answer_cn,explain}
 
-### **藏台词用精简版对话 `dialogue.practice`**（2026-11-17 用户决定，2026-11-18 晚课起）：网页的「藏台词」不再整段照搬原对话，而是用这一段。
+### 藏台词：精简版 `dialogue.practice`（2026-11-17 用户决定，2026-11-18 晚课起）：网页的「藏台词」不再整段照搬原对话，而是用这一段。
    ```json
    "practice": {"role": "学习者要说的角色（必须是对话里的一个 speaker）", "lines": [{"speaker": "……", "id": "……", "cn": "……"}]}
    ```
@@ -121,9 +122,9 @@
    - `cn` 是自然中文，学习者看着它说印尼语；不在中文里透露印尼语答案。
    - 校验码 `PHASE_PM_PRACTICE`。
 
-8. **自然复现最低数以排序输出 `natural_recurrence.min_required` 为准**：放进对话（两个角色都要有）、背景和词卡例句；背景只有两三句，复现主要靠对话。
-9. **（2026-12-03 起）不重演早课的故事**：晚课不能再演当天早课连载里的同一件事、同一批人物（例如早课拉卡在区公所窗口交材料，晚课就不要再是去区公所交材料）。同一主题里换一个小场景、换角色，最好让学习者自己当主角（「你」去办自己的事、帮同事问、接电话、遇到黄牛搭话……）。早课是读别人的故事，晚课是自己开口。
-10. **（2026-12-03 起，`pm_lite.am_pattern_from`）用一个早课句型**：`lesson_focus.patterns` 的 2 个句型里，至少 1 个是当天早课 `lesson_focus.patterns` 里的句型（`pattern` 原样照抄），并且在对话或转折题参考答案里真的用上（`example` 照旧从本课逐字摘）。早上在故事里读到，晚上自己说出来。校验码 `PHASE_PM_SHARE_AM_PATTERN`。
+- **自然复现最低数以排序输出 `natural_recurrence.min_required` 为准**：放进对话（两个角色都要有）、背景和词卡例句；背景只有两三句，复现主要靠对话。
+- **（2026-12-03 起）不重演早课的故事**：晚课不能再演当天早课连载里的同一件事、同一批人物（例如早课拉卡在区公所窗口交材料，晚课就不要再是去区公所交材料）。同一主题里换一个小场景、换角色，最好让学习者自己当主角（「你」去办自己的事、帮同事问、接电话、遇到黄牛搭话……）。早课是读别人的故事，晚课是自己开口。
+- **（2026-12-03 起，`pm_lite.am_pattern_from`）用一个早课句型**：`lesson_focus.patterns` 的 2 个句型里，至少 1 个是当天早课 `lesson_focus.patterns` 里的句型（`pattern` 原样照抄），并且在对话或转折题参考答案里真的用上（`example` 照旧从本课逐字摘）。早上在故事里读到，晚上自己说出来。校验码 `PHASE_PM_SHARE_AM_PATTERN`。
 
 校验码：`PHASE_PM_LITE_CARD`（formation / synonym_note 太长或缺 synonym_note 字段）、`PHASE_PM_LITE_INTRO`（`reading.intro` 不是 true）、`READING_INVALID`（背景不是 25–60 词或缺中文）、`PHASE_PM_LITE_DIALOGUE_WORDS`（有词卡词没进对话）、`PHASE_PM_LITE_TWIST`（转折题说明太长）、`PHASE_PM_LITE_EXPLAIN`（解析太长）、`PHASE_PM_LITE_REVIEW`（还写了 review）、`PM_CORE_COUNT` / `PM_GROUP_COUNT`（不是 4–6 张或有应用卡）、`PM_TEST_SCHEMA`（不是 2 + 1 + 1）。
 
@@ -140,12 +141,11 @@
 
 ## 7. 生成完成后的双重检查
 
-第一次远程写入前执行质量标准的第二遍审稿，再运行 `node .github/scripts/check-collocations.js --candidate data/daily/YYYY-MM-DD-pm.json`（警告先修，无法修则说明）。核对资格、分组、冷却、有效数量、字段、题目答案和实际词数。以下脚本必须真实运行通过才可推送：
-- 写入前必须在本地真实运行并通过：
+第一次远程写入前执行质量标准的第二遍审稿，再运行 `node .github/scripts/check-collocations.js --candidate data/daily/YYYY-MM-DD-pm.json`（警告先修，无法修则说明）。核对资格、分组、冷却、有效数量、字段、题目答案和实际词数。以下检查必须在本地真实运行，通过后才可推送：
   1. `node .github/scripts/validate-lesson-candidate.js --candidate data/daily/D-pm.json --date D --session pm`（ok=true）
   2. `node .github/scripts/plan-lesson-publication.js --candidate data/daily/D-pm.json --date D --session pm --main-head "$(git rev-parse HEAD)"`（ok=true，status=ready）
   3. `node .github/scripts/regression-guard.js`
-  4. 复现检查：`node .github/scripts/check-recurrence.js --candidate data/daily/D-pm.json --date D --session pm`（输出 RECURRENCE_CHECK，ok=true，即 达到排序输出 `natural_recurrence.min_required` 的名单词出现在课文里，且有可用同词根组时重点复习里用了其中一组）。不够就按 suggestions 优先在例句、rewrite 参考答案里自然补上再查；必须在推送前通过。
+  4. 复现检查：`node .github/scripts/check-recurrence.js --candidate data/daily/D-pm.json --date D --session pm`（输出 RECURRENCE_CHECK，ok=true，即达到排序输出 `natural_recurrence.min_required` 的名单词出现在课文里，且排序脚本判定有可用同词根组时重点复习里用了其中一组）。不够就按 suggestions 优先在例句、rewrite 参考答案里自然补上再查；必须在推送前通过。
 - 内容守卫：课程中所有印尼语文本（阅读、对话、例句、选项、参考答案）不得出现 runtime.new_pool 中、但不属于今晚核心词的未教词。用脚本把文本分词后与 new_pool 比对，发现就换成已学或基础词。
 
 任何资格或内容错误，先修改同一份尚未提交的原稿；不降低 validator 标准，不借修复结构之名更换已锁定的合法核心词。
