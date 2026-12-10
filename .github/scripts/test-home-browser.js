@@ -124,6 +124,19 @@ async function connect(url){
  holdSync=false;syncPending.splice(0).forEach(fn=>fn());
  await wait(()=>evalJS("typeof window.WeaknessSync?.pull==='function'"),'independent weakness sync finishes');
  console.log('BROWSER PASS: vocabulary entry while sync is blocked; sync finishes independently');
+ const readingRequest=p=>/\/(reading-sync|extensive-reading-history-ui)\.js$/.test(p);
+ assert(!requests.some(readingRequest),'neither reading UI requested by home, courses, profile or vocabulary');
+ await click('#vocab .navHome');
+ await click('[data-home-module="reading"]');
+ await wait(()=>evalJS("document.getElementById('extensive').classList.contains('active')&&!!document.querySelector('#extensiveBody .erParaText')?.textContent.trim()"),'actual extensive reading article');
+ assert(requests.some(p=>p.endsWith('/extensive-reading-history-ui.js'))&&!requests.some(p=>p.endsWith('/reading-sync.js')),'only the chosen reading UI requested');
+ await click('#extensive .erParaActions button[onclick*="toggleExtensiveParagraphCn"]');
+ await wait(()=>evalJS("!!document.querySelector('#extensiveBody .erParaCn.show')"),'actual paragraph translation toggle');
+ console.log('BROWSER PASS: on-demand extensive reading and paragraph translation');
+ await c('Page.navigate',{url:origin+prefix+'index.html?archive=1#readingPage'});
+ await wait(()=>evalJS("document.getElementById('readingPage')?.classList.contains('active')&&!!document.querySelector('#readingBody .rl-text')?.textContent.trim()"),'direct historical reading route restores and renders',20000);
+ assert(requests.some(p=>p.endsWith('/reading-sync.js')),'legacy archive UI requested only on entry');
+ console.log('BROWSER PASS: direct historical reading route');
 
 })().catch(e=>{console.error(e.stack||e);console.error(chromeLog);process.exitCode=1}).finally(async()=>{
  try{ws?.close()}catch(e){}

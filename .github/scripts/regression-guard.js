@@ -742,7 +742,7 @@ try {
   const extensiveUi = read('data/extensive-reading-history-ui.js');
   ok(/function loadFreshSource\(path\)/.test(extensiveUi) && /\?v='\+Date\.now\(\)/.test(extensiveUi), 'extensive reading entry bypasses stale browser cache on demand');
   ok(/loadFreshSource\('data\/extensive-reading-data\.js'\)/.test(extensiveUi) && /loadFreshSource\('data\/extensive-reading-history\.js'\)/.test(extensiveUi), 'extensive reading refreshes current article and history index on entry');
-  ok(/window\.openExtensiveV2=async function\(\).*await refreshLatestSources\(\)/s.test(extensiveUi), 'extensive reading loads latest available content when opened');
+  ok(/window\.(?:ExtensiveReadingPage\.open|openExtensiveV2)=async function\(\).*await refreshLatestSources\(\)/s.test(extensiveUi), 'extensive reading loads latest available content when opened');
   ok(!/setInterval\s*\(|new MutationObserver|location\.reload\s*\(/.test(historyV2+extensiveUi), 'on-demand refresh adds no polling, whole-page observer, or forced reload');
   // New with the 2026-10-08 reading change; the PR preflight also runs this guard on the pre-change main tree.
   const readingOk=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
@@ -1221,6 +1221,9 @@ try {
     ok(JSON.stringify(profileScripts)===JSON.stringify(expectedProfile)&&expectedProfile.every(f=>!eager.includes('<script src="'+f+'?')),'all five profile scripts are inert on home and retain manifest dependency order');
     ok(eager.includes('id="vocabProfileDetail"')&&eager.includes('id="vpDetailBody"')&&eager.includes('data/site-resource-loader.js?v='),'static profile route and shared loader are available before history restore');
     ok(eager.includes('data/vocab-data.js?v=')&&eager.includes('data/daily-vocab-data.js?v='),'bank migration foundation preserves the original eager startup until consumers are migrated');
+    const readingTemplate=indexHtml.match(/<template id="readingModuleScripts">([\s\S]*?)<\/template>/);
+    const readingScripts=[...(readingTemplate?.[1]||'').matchAll(/<script\s+src="([^"]+)"><\/script>/g)].map(m=>m[1].split('?')[0]);
+    ok(JSON.stringify(readingScripts)===JSON.stringify(['data/reading-sync.js','data/extensive-reading-history-ui.js'])&&readingScripts.every(f=>!eager.includes('<script src="'+f+'?')),'both reading UI scripts are inert until a reading route is opened');
     const runtimeLoader=read('data/vocab-memory-feedback.js');
     ok(runtimeLoader.includes('window.ensureVocabCore=ensureVocabCore')&&runtimeLoader.includes('window.prepareVocabPage=prepareVocabPage')&&layout.includes("actual==='vocab'&&typeof window.prepareVocabPage"),'only vocabulary route starts its lazy presentation, while shared data core stays eager');
     ok(runtimeLoader.includes('window.ensureVocabRuntime=ensureVocabRuntime')&&!runtimeLoader.includes("await load('data/weakness-sync-client.js"),'vocabulary runtime and weakness synchronization have separate startup paths');

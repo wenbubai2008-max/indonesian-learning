@@ -96,4 +96,43 @@
   }
   root.openVocabProfileDetail=openProfile;
   root.loadVocabProfileDetail=loadProfile;
+  // Reading pages use stable dispatchers. Their modules install private implementations,
+  // not replacement entry handlers, so a late script cannot re-open an abandoned page.
+  const readingDefs={
+    readingPage:{file:'reading-sync.js',api:'ReadingArchivePage',body:'readingBody',label:'历史短文',banks:false},
+    extensive:{file:'extensive-reading-history-ui.js',api:'ExtensiveReadingPage',body:'extensiveBody',label:'泛读',banks:true}
+  };
+  const readingSequence={readingPage:0,extensive:0};
+  function readingSource(file){
+    const t=doc.getElementById('readingModuleScripts');
+    const list=t?.content?Array.from(t.content.querySelectorAll('script[src]'),el=>el.getAttribute('src')):[];
+    const src=list.find(url=>url?.split('?')[0]==='data/'+file);
+    if(!src)throw Error('阅读模块清单不完整：'+file);
+    return src;
+  }
+  async function openReading(page){
+    const def=readingDefs[page],el=doc.getElementById(page),body=doc.getElementById(def.body);
+    if(!el||!body)return;
+    const current=()=>el.classList.contains('active');
+    if(!current()&&typeof root.go==='function')root.go(page);
+    const ticket=++readingSequence[page],valid=()=>current()&&readingSequence[page]===ticket;
+    body.innerHTML='<div class="loading">正在准备'+def.label+'…</div>';
+    try{
+      const ready=()=>typeof root[def.api]?.open==='function';
+      await Promise.all([
+        ready()?Promise.resolve():script(readingSource(def.file),ready,true),
+        def.banks?Promise.all([ensureDailyVocab(),ensureMasterVocab()]):Promise.resolve()
+      ]);
+      if(valid())return await root[def.api].open();
+    }catch(e){
+      if(valid()){
+        body.innerHTML='<div class="error">'+def.label+'暂时无法加载。<button class="secondary" type="button">重试</button></div>';
+        body.querySelector('button').onclick=()=>openReading(page);
+      }
+      console.warn('reading module unavailable',e);
+    }
+  }
+  root.openExtensiveV2=()=>openReading('extensive');
+  root.goReading=()=>openReading('readingPage');
+  root.loadReading=root.goReading;
 })(window);

@@ -104,8 +104,14 @@
     injectStyle();
     go('readingPage');
     $('readingBody').innerHTML='<div class="loading">正在整理每日学习中的全部阅读…</div>';
+    if(!archive.dates?.length&&!await loadArchive()){
+      if($('readingPage').classList.contains('active'))$('readingBody').innerHTML='<div class="error">历史短文目录暂时无法读取。<button class="secondary" onclick="goReading()">重试</button></div>';
+      return;
+    }
+    if(!$('readingPage').classList.contains('active'))return;
     if(!libraryRequest)libraryRequest=collectArticles().finally(()=>{libraryRequest=null});
     ARTICLE_LIST=await libraryRequest;
+    if(!$('readingPage').classList.contains('active'))return;
     currentIndex=Math.max(0,ARTICLE_LIST.length-1);
     renderArticle();
   }
@@ -113,6 +119,5 @@
   window.readingJump=function(i){currentIndex=Math.max(0,Math.min(ARTICLE_LIST.length-1,i));renderArticle()};
   window.readingPrev=function(){if(currentIndex>0){currentIndex--;renderArticle()}};
   window.readingNext=function(){if(currentIndex<ARTICLE_LIST.length-1){currentIndex++;renderArticle()}};
-  window.goReading=openLibrary;
-  window.loadReading=function(){openLibrary()};
+  window.ReadingArchivePage={open:openLibrary};
 })();
