@@ -28,7 +28,7 @@ node .github/scripts/review-phase.js --date D --session am|pm
 - 周日晚课 = 本周小测 + 开口挑战：
   - `daily_test` 另加 `week_words`，列出 6–12 个本周（周一起）课程里教过或复习过的词，每个词都要在某道题里真的考到。**2026-11-29 起（2026-11-22 用户决定，`weekly_test_size`）周日小测加量到 9 题：4 选择 + 3 填空 + 2 排序**（每种题型的写法和平时一样，`week_words` 也随之可以多列几个、最多 12 个）。网页会把这一节标成「本周小测」并列出 `week_words`，把挑战题单独标成「🎤 开口挑战」。
 
-  - **2026-12-06 起（`pm_lite`，见 3.2）开口挑战为复述本周连载**：`{"kind": "challenge","mode":"retell","words":[3–6 个提示词],"task":"……","reference_answer":"……","reference_cn":"……"}`，不写 `functions`。`task` 一两句中文：不看参考，按顺序说说这一周连载里发生了什么（可以点出每集一个关键情节）；`words` 是本周（周一起）早晚课教过或复习过的词，每个都要用在参考复述里；`reference_answer` 是 40–100 词的印尼语参考复述（按集数顺序、口语化），`reference_cn` 是中文。网页标成「🎤 开口挑战」并列出提示词。校验码仍是 `PHASE_WEEKLY_CHALLENGE`。
+  - **2026-12-06 起（`pm_lite`，见 PM-LESSON.md 现行合同）开口挑战为复述本周连载**：`{"kind": "challenge","mode":"retell","words":[3–6 个提示词],"task":"……","reference_answer":"……","reference_cn":"……"}`，不写 `functions`。`task` 一两句中文：不看参考，按顺序说说这一周连载里发生了什么；在同一 `task` 内给 3–4 个按实际已发布集数顺序排列的简短中文剧情锚点（用短语或箭头串联，不透露完整参考答案），实际可用事件不足时只写真实事件，不硬编未发布剧情；`words` 是本周（周一起）早晚课教过或复习过的词，每个都要用在参考复述里；`reference_answer` 是 40–100 词的印尼语参考复述（按集数顺序、口语化），`reference_cn` 是中文。网页标成「🎤 开口挑战」并列出提示词。校验码仍是 `PHASE_WEEKLY_CHALLENGE`。
 
 - 主题只决定场景，不决定选哪些词：核心复习词仍由排序脚本按轮换、冷却和错词规则选；主题词靠阅读、对话和例句自然复现。学过的词不会因为换周而退出复习。
 - **主题新词（2026-11-21 用户同意）**：主题周另配一张用户确认过的场景高频词表 `data/theme-words.json`（只收没学过的词；用户划掉的直接删除）。它们不用你挑：runtime 在上周日晚课发布后，每次只把下 2 个未教的主题词放进 `new_pool`（归为 dont），所以早课、晚课照现有规则「先教合法新词，其余是复习循环词」就会每节教 2 个，词卡总数不变。写这两张词卡时看 `runtime.theme_new_pool`（`[word, cn, formal, note, theme_id]`）：
