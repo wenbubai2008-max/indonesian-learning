@@ -15090,24 +15090,28 @@ window.DAILY_VOCAB_DB = [
     "en": "supplier",
     "root": "pasok",
     "root_cn": "供应；供给",
-    "example": "Saya akan menghubungi pemasok untuk memastikan jadwal pengiriman.",
-    "example_cn": "我会联系供应商确认发货时间。",
+    "example": "Pemasok seprai itu meminta jadwal pengiriman yang jelas.",
+    "example_cn": "那家床单供应商要求有明确的送货安排。",
     "categories": [
       "每日学习",
       "18:00",
-      "口语"
+      "口语",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-25 18:00",
-    "last_seen": "2026-09-25 18:00",
+    "last_seen": "2026-12-10 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-09-25"
+      "2026-09-25",
+      "2026-12-10"
     ],
     "lesson_occurrences": [
-      "2026-09-25 18:00"
+      "2026-09-25 18:00",
+      "2026-12-10 08:00"
     ]
   },
   {
@@ -20223,19 +20227,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "他的工作合同只有一年，不过工资相当不错。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-08 18:00",
-    "last_seen": "2026-10-08 18:00",
+    "last_seen": "2026-12-10 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-08"
+      "2026-10-08",
+      "2026-12-10"
     ],
     "lesson_occurrences": [
-      "2026-10-08 18:00"
+      "2026-10-08 18:00",
+      "2026-12-10 08:00"
     ]
   },
   {
@@ -22389,19 +22397,21 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-14 08:00",
-    "last_seen": "2026-10-14 18:00",
+    "last_seen": "2026-12-10 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-14"
+      "2026-10-14",
+      "2026-12-10"
     ],
     "lesson_occurrences": [
       "2026-10-14 08:00",
-      "2026-10-14 18:00"
+      "2026-10-14 18:00",
+      "2026-12-10 08:00"
     ]
   },
   {
@@ -22853,20 +22863,22 @@ window.DAILY_VOCAB_DB = [
       "口语",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-15 18:00",
-    "last_seen": "2026-10-23 08:00",
+    "last_seen": "2026-12-10 08:00",
     "sessions": [
       "18:00",
       "08:00"
     ],
     "dates": [
       "2026-10-15",
-      "2026-10-23"
+      "2026-10-23",
+      "2026-12-10"
     ],
     "lesson_occurrences": [
       "2026-10-15 18:00",
-      "2026-10-23 08:00"
+      "2026-10-23 08:00",
+      "2026-12-10 08:00"
     ]
   },
   {
@@ -23173,16 +23185,16 @@ window.DAILY_VOCAB_DB = [
     "en": "to recognize",
     "root": "kenal",
     "root_cn": "认识；熟悉",
-    "example": "Polisi mengenali pria itu dari rekaman CCTV, dan sekarang dia sudah di penjara.",
-    "example_cn": "警察从监控录像里认出了那个男人，现在他已经进了监狱。",
+    "example": "Saya mengenali suara Mbak Rini meskipun belum melihat wajahnya.",
+    "example_cn": "虽然还没看到莉妮小姐的脸，我已经认出了她的声音。",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 5,
+    "times_seen": 6,
     "first_seen": "2026-10-16 18:00",
-    "last_seen": "2026-12-08 08:00",
+    "last_seen": "2026-12-10 08:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -23192,14 +23204,16 @@ window.DAILY_VOCAB_DB = [
       "2026-10-21",
       "2026-10-27",
       "2026-11-27",
-      "2026-12-08"
+      "2026-12-08",
+      "2026-12-10"
     ],
     "lesson_occurrences": [
       "2026-10-16 18:00",
       "2026-10-21 08:00",
       "2026-10-27 18:00",
       "2026-11-27 08:00",
-      "2026-12-08 08:00"
+      "2026-12-08 08:00",
+      "2026-12-10 08:00"
     ]
   },
   {
@@ -34627,19 +34641,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "如果地址不好找，就给个明显的参照物，比如清真寺或者便利店。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-24 18:00",
-    "last_seen": "2026-11-24 18:00",
+    "last_seen": "2026-12-10 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-11-24"
+      "2026-11-24",
+      "2026-12-10"
     ],
     "lesson_occurrences": [
-      "2026-11-24 18:00"
+      "2026-11-24 18:00",
+      "2026-12-10 08:00"
     ]
   },
   {
@@ -34891,17 +34909,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-30 08:00",
-    "last_seen": "2026-11-30 08:00",
+    "last_seen": "2026-12-10 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-11-30"
+      "2026-11-30",
+      "2026-12-10"
     ],
     "lesson_occurrences": [
-      "2026-11-30 08:00"
+      "2026-11-30 08:00",
+      "2026-12-10 08:00"
     ]
   },
   {
@@ -35849,6 +35869,106 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-09 18:00"
+    ]
+  },
+  {
+    "word": "kontrol",
+    "cn": "复诊；按安排再去检查",
+    "en": "follow-up visit; return for a check-up",
+    "root": "kontrol",
+    "root_cn": "检查；控制",
+    "example": "Saya ingin menanyakan jadwal kontrol Ayah kepada petugas klinik.",
+    "example_cn": "我想向诊所工作人员询问爸爸的复诊时间。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-10 08:00",
+    "last_seen": "2026-12-10 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-10"
+    ],
+    "lesson_occurrences": [
+      "2026-12-10 08:00"
+    ]
+  },
+  {
+    "word": "rujukan",
+    "cn": "转诊；转诊单",
+    "en": "referral; referral letter",
+    "root": "rujuk",
+    "root_cn": "转介；参照",
+    "example": "Apakah Ayah perlu rujukan untuk pemeriksaan lanjutan?",
+    "example_cn": "爸爸做进一步检查需要转诊单吗？",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-10 08:00",
+    "last_seen": "2026-12-10 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-10"
+    ],
+    "lesson_occurrences": [
+      "2026-12-10 08:00"
+    ]
+  },
+  {
+    "word": "petunjuk",
+    "cn": "指示；说明；操作指引",
+    "en": "instructions; guidance",
+    "root": "tunjuk",
+    "root_cn": "指；指出",
+    "example": "Baca petunjuk penggunaan setrika sebelum memakainya.",
+    "example_cn": "使用熨斗前，先读使用说明。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-10 08:00",
+    "last_seen": "2026-12-10 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-10"
+    ],
+    "lesson_occurrences": [
+      "2026-12-10 08:00"
+    ]
+  },
+  {
+    "word": "menebak",
+    "cn": "猜；猜测",
+    "en": "to guess",
+    "root": "tebak",
+    "root_cn": "猜",
+    "example": "Daripada menebak, saya akan bertanya kepada petugas.",
+    "example_cn": "与其猜，我会去问工作人员。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-10 08:00",
+    "last_seen": "2026-12-10 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-10"
+    ],
+    "lesson_occurrences": [
+      "2026-12-10 08:00"
     ]
   }
 ];

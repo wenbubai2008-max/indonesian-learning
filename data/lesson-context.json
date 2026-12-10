@@ -3,19 +3,19 @@
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
     "date": "2026-12-10",
-    "session": "am",
-    "time": "08:00",
+    "session": "pm",
+    "time": "18:00",
     "day": 111
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-09T14:01:08.874Z",
-    "lesson_watermark": "2026-12-09 18:00",
-    "index_updated": "2026-12-09",
-    "runtime_hash": "ea076524c6d7b7827ac15ea533c876e968bba2d8d8e067456444f63ff52bda3a",
-    "index_hash": "1f12f2f5609604268c521bf9999c732382fbcd55567bdb646fc81f2786bcf9cb",
+    "runtime_generated_at": "2026-12-10T00:28:09.354Z",
+    "lesson_watermark": "2026-12-10 08:00",
+    "index_updated": "2026-12-10",
+    "runtime_hash": "50bb4d3c62d857db4e3a58a48e4045de320aa37a15022c5c1be9ca0938c04a27",
+    "index_hash": "b3538fa3a0d4e811e9a8bb57f557809f997bc5cd36e4942e6fd4779dee812482",
     "rules_hash": "255c864b764a64ffa460a0b41c52293ebad361298baffea76092873909dca182"
   },
   "schema": {
@@ -50,20 +50,8 @@
   "candidates": {
     "new_dont": [
       [
-        "kontrol",
-        "复诊"
-      ],
-      [
-        "rujukan",
-        "转诊单；转诊"
-      ],
-      [
-        "petunjuk",
-        "指引"
-      ],
-      [
-        "menebak",
-        "猜测"
+        "surat sakit",
+        "病假条"
       ]
     ],
     "new_fuzzy": [],
@@ -709,16 +697,6 @@
         "地区；区域"
       ],
       [
-        "pemasok",
-        2,
-        0,
-        "",
-        "2026-11-23T04:38:08.014Z",
-        "供应商",
-        "pasok",
-        "供应；供给"
-      ],
-      [
         "rapat",
         3,
         0,
@@ -1349,16 +1327,6 @@
         "监狱"
       ],
       [
-        "kontrak",
-        3,
-        0,
-        "",
-        "2026-11-22T01:47:40.856Z",
-        "合同；租约（有期限的约定）",
-        "kontrak",
-        "合同"
-      ],
-      [
         "kuno",
         2,
         0,
@@ -1677,16 +1645,6 @@
         "温度；气温；体温",
         "suhu",
         "温度"
-      ],
-      [
-        "khas",
-        2,
-        0,
-        "",
-        "2026-11-29T03:40:35.425Z",
-        "特有的；有特色的",
-        "khas",
-        "特有的；特色的"
       ],
       [
         "rusa",
@@ -2239,16 +2197,6 @@
         "努力；事业；尝试"
       ],
       [
-        "mengeluarkan",
-        1,
-        1,
-        "2026-10-15T11:40:40.930Z",
-        "2026-11-29T01:36:52.982Z",
-        "拿出；掏出；花（钱）；发出",
-        "keluar",
-        "出去；出来"
-      ],
-      [
         "betina",
         2,
         0,
@@ -2265,6 +2213,46 @@
         "",
         "2026-12-02T08:53:33.307Z",
         "雄性的（动物）；公的",
+        "",
+        ""
+      ],
+      [
+        "lemari pajangan",
+        2,
+        0,
+        "",
+        "2026-12-02T08:53:42.521Z",
+        "展示柜；陈列柜",
+        "pajang",
+        "陈列；摆出来给人看"
+      ],
+      [
+        "pengeluaran",
+        2,
+        0,
+        "",
+        "2026-11-15T03:31:37.342Z",
+        "支出；花销",
+        "keluar",
+        ""
+      ],
+      [
+        "perfeksionis",
+        2,
+        0,
+        "",
+        "2026-12-02T08:54:01.734Z",
+        "完美主义的；完美主义者",
+        "",
+        ""
+      ],
+      [
+        "unta",
+        2,
+        0,
+        "",
+        "2026-12-02T08:54:22.075Z",
+        "骆驼",
         "",
         ""
       ],
@@ -2627,6 +2615,56 @@
         "药膏",
         "salep",
         "药膏"
+      ],
+      [
+        "kontrol",
+        2,
+        0,
+        "",
+        "",
+        "复诊；按安排再去检查",
+        "kontrol",
+        "检查；控制"
+      ],
+      [
+        "rujukan",
+        2,
+        0,
+        "",
+        "",
+        "转诊；转诊单",
+        "rujuk",
+        "转介；参照"
+      ],
+      [
+        "petunjuk",
+        1,
+        0,
+        "",
+        "",
+        "指示；说明；操作指引",
+        "tunjuk",
+        "指；指出"
+      ],
+      [
+        "menebak",
+        1,
+        0,
+        "",
+        "",
+        "猜；猜测",
+        "tebak",
+        "猜"
+      ],
+      [
+        "pemasok",
+        2,
+        0,
+        "",
+        "2026-11-23T04:38:08.014Z",
+        "供应商",
+        "pasok",
+        "供应；供给"
       ]
     ],
     "focus": [
@@ -3089,6 +3127,23 @@
         "antibiotik",
         "salep"
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "session": "am",
+      "review_core": [
+        "patokan",
+        "rangkap",
+        "mengeluarkan",
+        "khas",
+        "kontrak"
+      ],
+      "new_words": [
+        "kontrol",
+        "rujukan",
+        "petunjuk",
+        "menebak"
+      ]
     }
   ],
   "previous_pm": {
@@ -3103,7 +3158,60 @@
       "keadaan"
     ]
   },
-  "same_day_am": null,
+  "same_day_am": {
+    "date": "2026-12-10",
+    "vocab": [
+      [
+        "kontrol",
+        "复诊；按安排再去检查",
+        "follow-up visit; return for a check-up",
+        "kontrol",
+        "检查；控制"
+      ],
+      [
+        "rujukan",
+        "转诊；转诊单",
+        "referral; referral letter",
+        "rujuk",
+        "转介；参照"
+      ],
+      [
+        "petunjuk",
+        "指示；说明；操作指引",
+        "instructions; guidance",
+        "tunjuk",
+        "指；指出"
+      ],
+      [
+        "menebak",
+        "猜；猜测",
+        "to guess",
+        "tebak",
+        "猜"
+      ],
+      [
+        "mengenali",
+        "认出；辨认出",
+        "to recognize; identify",
+        "kenal",
+        "认识；熟悉"
+      ],
+      [
+        "pemasok",
+        "供应商；供货者",
+        "supplier",
+        "pasok",
+        "供应；供给"
+      ]
+    ],
+    "review_vocab": [
+      "patokan",
+      "rangkap",
+      "mengeluarkan",
+      "khas",
+      "kontrak"
+    ]
+  },
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
