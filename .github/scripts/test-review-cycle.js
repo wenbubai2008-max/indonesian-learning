@@ -116,7 +116,9 @@ t('R1 cycle words are active reviews in the exposure ledger',()=>{
 t('R2 ranking fills cycle slots half weakest, half longest unseen, disjoint from review_vocab',()=>{
  const out=rank({date:'2026-10-15',session:'am',runtime:baseRuntime,rotation:rules.review_rotation,reviewHistory:[],longHistory:[],reviewCount:5,cycleCount:6});
  const c=out.review_cycle;assert.ok(c&&c.active);assert.equal(c.cycle_words.length,6);
- assert.equal(new Set(c.cycle_words).size,6);assert.equal(c.weak.length,3);assert.equal(c.stale.length,3);
+ assert.equal(new Set(c.cycle_words).size,6);assert.equal(c.weak.length,3);
+ // A same-root or look-alike partner can replace a stale filler, but not a weak pick.
+ assert.equal(c.stale.length+c.group.length,3);
  assert.ok(c.cycle_words.every(x=>!out.recommended_review.includes(x)),'disjoint from review_vocab');
  const none=rank({date:'2026-10-15',session:'am',runtime:baseRuntime,rotation:rules.review_rotation,reviewHistory:[],longHistory:[],reviewCount:5});
  assert.equal(none.review_cycle,null,'no cycle in normal mode');

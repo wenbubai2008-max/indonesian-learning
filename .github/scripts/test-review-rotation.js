@@ -333,6 +333,25 @@ t('L13 review sweep: passed words wait, wrong-since words stay, the oldest passe
  const s2=rankL({date:'2026-10-09',runtime:small,rotation:rotW,reviewHistory:hist,longHistory:sl,reviewCount:4});
  assert.equal(s2.recommended_review.length,4);assert.equal(s2.review_sweep.refilled[0],'p1');
 });
+t('PM focus quota uses the final pool after sweep and weekly card filters',()=>{
+ const date='2026-10-09';
+ const config={...rotation,card_weekly:{enabled:true,effective_date:'2026-10-01',days:7},
+  review_sweep:{enabled:true,effective_date:'2026-10-01',pass_days:30}};
+ const rt=rtL();
+ rt.focus_pool=['a1','a2'].map(w=>[w]);
+ const recent=amL('2026-10-03',[],{vocab:[{word:'a1'}]});
+ const passed=amL('2026-10-01',['a2']);
+ const rankInput={date,runtime:rt,rotation:config,reviewCount:4,reviewHistory:[recent],longHistory:[passed,recent]};
+ const ranked=rank(rankInput);
+ assert.ok(!ranked.eligible_review.includes('a1'),'weekly card rule excludes a1');
+ assert.ok(!ranked.eligible_review.includes('a2'),'review sweep excludes a2');
+ const input={...rankInput,review:ranked.recommended_review,application:[],newWords:[],amReview:[]};
+ assert.ok(checkPm(input).some(e=>e.code==='PM_FOCUS_MIX_LOW'),'unfiltered alternatives reproduce false rejection');
+ assert.ok(!checkPm({...input,eligibleReview:ranked.eligible_review}).some(e=>e.code==='PM_FOCUS_MIX_LOW'));
+ const available=rank({...rankInput,reviewHistory:[],longHistory:[]}).eligible_review;
+ assert.ok(checkPm({...input,reviewHistory:[],eligibleReview:available}).some(e=>e.code==='PM_FOCUS_MIX_LOW'),
+  'two genuinely selectable focus words still trigger the minimum');
+});
 // L14 card once a week (2026-11-20, user decision): a word carded in the last 7 days gets no card now, even with a new
 // wrong answer; it may still be an AM review_vocab word; today's AM new words are no longer PM application cards.
 t('L14 card once a week: no second card within 7 days (errors included); AM review_vocab and text still allowed',()=>{
