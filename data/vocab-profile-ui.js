@@ -355,7 +355,7 @@
   }
   async function loadHistory(){
     if(historyState==='loading'||historyState==='ready')return;
-    historyState='loading';renderDetail();
+    historyState='loading';if(detailVisible())renderDetail();
     try{
       const doc=await readProfileHistory();
       if(!doc||doc.version!==1||doc.timezone!=='Asia/Jakarta'||!Array.isArray(doc.snapshots))throw new Error('Invalid history schema');
@@ -371,7 +371,7 @@
       if(PROFILE)PROFILE.history=rows.sort((a,b)=>a.date.localeCompare(b.date));
       historyState='ready';
     }catch(e){profileHistoryRequest=null;historyState='error';console.warn('vocab profile history unavailable',e)}
-    renderDetail();
+    if(detailVisible())renderDetail();
   }
   function detailVisible(){return !!document.getElementById('vocabProfileDetail')?.classList.contains('active')}
   async function loadDetail(){
