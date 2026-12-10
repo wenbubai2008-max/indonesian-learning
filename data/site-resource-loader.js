@@ -2,9 +2,9 @@
   'use strict';
   const doc=root.document,requests=new Map();
   // Concurrent callers share requests. Failed requests are removed so the next attempt can retry.
-  function script(src,ready){
+  function script(src,ready,independent=false){
     if(requests.has(src))return requests.get(src);
-    const el=doc.createElement('script');el.src=src;el.async=false;
+    const el=doc.createElement('script');el.src=src;el.async=independent;
     const p=new Promise((resolve,reject)=>{
       const fail=()=>{el.remove();reject(new Error('模块加载失败：'+src));};
       el.onload=()=>{try{if(ready&&!ready())throw new Error('missing module');resolve(el)}catch(e){fail()}};

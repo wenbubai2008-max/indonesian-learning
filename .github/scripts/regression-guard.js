@@ -1221,6 +1221,9 @@ try {
     ok(JSON.stringify(profileScripts)===JSON.stringify(expectedProfile)&&expectedProfile.every(f=>!eager.includes('<script src="'+f+'?')),'all five profile scripts are inert on home and retain manifest dependency order');
     ok(eager.includes('id="vocabProfileDetail"')&&eager.includes('id="vpDetailBody"')&&eager.includes('data/site-resource-loader.js?v='),'static profile route and shared loader are available before history restore');
     ok(eager.includes('data/vocab-data.js?v=')&&eager.includes('data/daily-vocab-data.js?v='),'bank migration foundation preserves the original eager startup until consumers are migrated');
+    const runtimeLoader=read('data/vocab-memory-feedback.js');
+    ok(runtimeLoader.includes('window.ensureVocabRuntime=ensureVocabRuntime')&&!runtimeLoader.includes("await load('data/weakness-sync-client.js"),'vocabulary runtime and weakness synchronization have separate startup paths');
+    try{require('child_process').execFileSync(process.execPath,[rel('.github/scripts/test-vocab-runtime-loading.js')],{stdio:'pipe'});ok(true,'vocabulary runtime coalescing, retry and independent sync failure tests pass')}catch(e){ok(false,'vocabulary runtime loading: '+String(e.stderr||e.message))}
     try{require('child_process').execFileSync(process.execPath,[rel('.github/scripts/test-site-resource-loader.js')],{stdio:'pipe'});ok(true,'lazy profile route, shared request, failure/retry and version injection tests pass')}
     catch(e){ok(false,'site resource loader tests: '+String(e.stderr||e.message).slice(0,600))}
   }
