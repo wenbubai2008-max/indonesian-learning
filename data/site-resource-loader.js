@@ -13,7 +13,42 @@
     }).catch(e=>{requests.delete(src);throw e});
     requests.set(src,p);return p;
   }
-  root.SiteResources=Object.freeze({script});
+  // Each bank has its own readiness contract. No data call starts the vocabulary UI.
+  // In this migration batch the original eager script tags stay in place. A failed
+  // original request can be retried using the same versioned source from HTML.
+  const bankDefs={
+    daily:{global:'DAILY_VOCAB_DB',file:'daily-vocab-data.js'},
+    master:{global:'EMBEDDED_DB',file:'vocab-data.js'}
+  },bankRequests=new Map();
+  function bankSource(file){
+    const tag=doc.querySelector('script[src^="data/'+file+'?"]');
+    if(!tag)throw Error('缺少词库资源入口：'+file);
+    return tag.getAttribute('src');
+  }
+  function validBank(key){
+    const a=root[bankDefs[key].global];
+    return Array.isArray(a)&&a.length>0;
+  }
+  function ensureBank(key){
+    if(bankRequests.has(key))return bankRequests.get(key);
+    const def=bankDefs[key];
+    // Use the exact existing array, not a copied or derived vocabulary list.
+    const ready=()=>validBank(key);
+    const examples=async()=>{
+      if(key!=='daily')return;
+      if(typeof root.applyDailyVocabExamples!=='function')await script(bankSource('daily-vocab-examples.js'),()=>typeof root.applyDailyVocabExamples==='function');
+      root.applyDailyVocabExamples();
+    };
+    const p=Promise.resolve().then(async()=>{
+      if(!ready())await script(bankSource(def.file),ready);
+      await examples();
+      return root[def.global];
+    }).finally(()=>{bankRequests.delete(key)});
+    bankRequests.set(key,p);return p;
+  }
+  function ensureDailyVocab(){return ensureBank('daily')}
+  function ensureMasterVocab(){return ensureBank('master')}
+  root.SiteResources=Object.freeze({script,ensureDailyVocab,ensureMasterVocab});
   // The first four read-only builders do not compute at script evaluation.
   // Evidence collection, scheduling and synchronization remain eager.
   const modules=[
@@ -37,6 +72,7 @@
     const body=doc.getElementById('vpDetailBody');
     if(body)body.innerHTML='<div class="loading">正在准备个人词汇画像…</div>';
     profileTask=Promise.resolve().then(async()=>{
+      await ensureDailyVocab();
       const urls=sources();
       await Promise.all(urls.slice(0,4).map((url,i)=>script(url,modules[i][1])));
       await script(urls[4],modules[4][1]);

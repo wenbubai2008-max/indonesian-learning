@@ -100,6 +100,13 @@ async function connect(url){
  await click('#pmEntry');await wait(()=>lessonVisible('pm'),'mobile PM entry');
  await navHome();await click('#amEntry');await wait(()=>lessonVisible('am'),'mobile AM entry');
  console.log('BROWSER PASS: mobile 390px, completion record, real AM/PM clicks');
+ await navHome();
+ const before=requests.filter(p=>p===prefix+'data/daily-vocab-data.js'||p===prefix+'data/vocab-data.js').length;
+ assert(await evalJS("Promise.all([SiteResources.ensureDailyVocab(),SiteResources.ensureMasterVocab()]).then(([d,m])=>d===DAILY_VOCAB_DB&&m===EMBEDDED_DB&&d.length>0&&m.length>0)"),'real bank APIs return the original loaded arrays');
+ assert.equal(requests.filter(p=>p===prefix+'data/daily-vocab-data.js'||p===prefix+'data/vocab-data.js').length,before,'no duplicate bank fetch');
+ await click('#openVocabProfile');
+ await wait(()=>evalJS("document.getElementById('vocabProfileDetail')?.classList.contains('active')&&typeof window.WordDiagnosisUI==='object'&&document.querySelector('#vpDetailBody')?.innerText.includes('本周')"),'profile opens through the shared daily bank');
+ console.log('BROWSER PASS: original bank arrays reused and actual profile click');
 
 })().catch(e=>{console.error(e.stack||e);console.error(chromeLog);process.exitCode=1}).finally(async()=>{
  try{ws?.close()}catch(e){}
