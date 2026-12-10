@@ -187,7 +187,7 @@ function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta'
 function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='calendar')renderCalendar();if(id==='review')renderReview()}window.go=go;
 function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot',"'":'&#39;'}[m]))}
 // A course's renderer and its follow-up modules share one short-lived response; JSON consumers still get independent objects.
-const lessonTextCache=new Map(),LESSON_TEXT_TTL=10000,LESSON_TEXT_LIMIT=16;
+const lessonTextCache=new Map(),LESSON_TEXT_TTL=120000,LESSON_TEXT_LIMIT=16;
 function isLessonText(path){return /^data\/daily\/\d{4}-\d{2}-\d{2}-(am|pm)\.json$/.test(path)}
 function xhrText(path){
   const lesson=isLessonText(path),current=lesson&&path.includes(TODAY);
@@ -228,9 +228,15 @@ function memory(){return JSON.parse(localStorage.getItem('indo_mem')||'{}')}
 let archiveRequest=null;
 function loadArchive(){
   if(archiveRequest)return archiveRequest;
-  archiveRequest=fetchJSON('data/daily/index.json').then(data=>{if(!Array.isArray(data?.dates))throw Error('Invalid course index');archive=data;updateHome();return true;}).catch(()=>false).finally(()=>{archiveRequest=null});
+  archiveRequest=fetchJSON('data/daily/index.json').then(data=>{if(!Array.isArray(data?.dates))throw Error('Invalid course index');archive=data;updateHome();if(document.readyState==='complete')prefetchPublishedToday();return true;}).catch(()=>false).finally(()=>{archiveRequest=null});
   return archiveRequest;
 }
+function prefetchPublishedToday(){
+  if(!$('home')?.classList.contains('active'))return;
+  // Only the two published small course files, after the page is loaded. No learning state is touched.
+  for(const s of ['am','pm'])if(hasSession(TODAY,s))fetchText('data/daily/'+TODAY+'-'+s+'.json').catch(()=>{});
+}
+window.addEventListener('load',prefetchPublishedToday,{once:true});
 function archiveRow(d){return (archive.dates||[]).find(x=>(typeof x==='string'?x:x.date)===d)||null}function hasSession(d,s){const r=archiveRow(d);if(!r)return false;return typeof r==='string'?false:!!r[s]}function isDone(d,s){return localStorage.getItem('done_'+d+'_'+s)==='1'}
 function updateHome(){['am','pm'].forEach(s=>{const el=$(s+'Status');if(isDone(TODAY,s)){el.textContent='已完成';el.className='status done'}else if(hasSession(TODAY,s)){el.textContent='已生成';el.className='status ready'}else{el.textContent='待生成';el.className='status'}});if(window.VocabController&&typeof window.VocabController.updateStats==='function')window.VocabController.updateStats()}
 async function openDaily(s,d=TODAY){go('daily');$('dailyTitle').textContent=(s==='am'?'08:00 早间学习':pmTimeForDate(d)+' 晚间学习');$('dailyMeta').textContent=d;$('dailyBody').innerHTML='<div class="loading">加载中…</div>';try{const x=await fetchJSON('data/daily/'+d+'-'+s+'.json');let h='';if(x.vocab?.length)h+='<div class="contentSection"><h3>词汇</h3>'+x.vocab.map(v=>'<div class="vocabRow"><b>'+esc(v.display||v.word)+'</b> <button class="sound" onclick="speak('+JSON.stringify(v.audio_text||v.word)+')">🔊</button><div>'+esc(v.cn)+'</div><div class="muted">'+esc(v.root?'词根：'+v.root:'')+' '+esc(v.formation||'')+'</div><div>'+esc(v.example||'')+'</div><div class="muted">'+esc(v.example_cn||'')+'</div></div>').join('')+'</div>';if(x.sentences?.length)h+='<div class="contentSection"><h3>句子</h3>'+x.sentences.map(v=>'<div class="item"><div>'+esc(v.id||v.text||'')+'</div><div class="muted">'+esc(v.cn||'')+'</div></div>').join('')+'</div>';if(x.reading)h+='<div class="contentSection"><h3>阅读：'+esc(x.reading.title||'')+'</h3><div class="reading">'+esc(x.reading.text||'')+'</div><div class="answer">'+esc(x.reading.cn||'')+'</div></div>';if(x.quiz?.length)h+='<div class="contentSection"><h3>小测</h3>'+x.quiz.map((q,i)=>'<div class="item"><b>'+(i+1)+'. '+esc(q.question)+'</b><div>'+q.options.map((o,j)=>String.fromCharCode(65+j)+'. '+esc(o)).join('<br>')+'</div><div class="answer">答案：'+String.fromCharCode(65+(q.answer_index||0))+'｜'+esc(q.explain||'')+'</div></div>').join('')+'</div>';if(x.output)h+='<div class="contentSection"><h3>主动输出</h3><div class="item">'+esc(x.output.task||'')+'<div class="answer">参考：'+esc(x.output.reference_answer||'')+'<br>'+esc(x.output.reference_cn||'')+'</div></div></div>';if(x.rewrite?.length)h+='<div class="contentSection"><h3>造句 / 改写</h3>'+x.rewrite.map(r=>'<div class="item">'+esc(r.task)+'<div class="answer">'+esc(r.reference_answer)+'<br>'+esc(r.reference_cn||'')+'</div></div>').join('')+'</div>';if(x.dialogue?.lines)h+='<div class="contentSection"><h3>情景对话</h3>'+x.dialogue.lines.map(l=>'<div class="item"><b>'+esc(l.speaker)+':</b> '+esc(l.id)+'<div class="muted">'+esc(l.cn||'')+'</div></div>').join('')+'</div>';h+='<div class="contentSection" style="text-align:center"><button class="primary" onclick="completeSession('+JSON.stringify(d)+','+JSON.stringify(s)+')">'+(isDone(d,s)?'✓ 已学完':'我学完了')+'</button></div>';$('dailyBody').innerHTML=h||'<div class="empty">当天内容为空</div>'}catch(e){$('dailyBody').innerHTML='<div class="error">当天内容暂未生成<div class="diag">'+esc(e.message)+'</div></div>'}}
@@ -240,7 +246,7 @@ function fmtDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2
 loadArchive();
 </script><script src="data/daily-vocab-data.js?v=1"></script><script src="data/unfamiliar-vocab-data.js?v=20260901-1"></script><script src="data/daily-vocab-examples.js?v=20260902-1"></script>
 <script src="data/history-layout.js?v=2"></script><script src="data/history-v2.js?v=e9fca60f6457"></script>
-<script src="data/daily-light-test.js?v=109bea765eff"></script><script src="data/pronunciation-fix.js?v=20261004-indo-voice1"></script>
+<script src="data/daily-light-test.js?v=982823588749"></script><script src="data/pronunciation-fix.js?v=20261004-indo-voice1"></script>
 <script src="data/reading-sync.js?v=20261210-perf3"></script>
 <script src="data/vocab-review-ui.js?v=20260917-retired2"></script>
 <script src="data/weakness-pool.js?v=20261024-perf2"></script>
@@ -249,7 +255,7 @@ loadArchive();
 <script src="data/daily-density-fix.js?v=20260901-1"></script>
 <script src="data/unfamiliar-daily-review.js?v=20260915-audit1"></script>
 <script src="data/vocab-profile-evidence.js?v=20260928-coach-v3a"></script>
-<script src="data/vocab-study-coach.js?v=20261210-homeperf1"></script>
+<script src="data/vocab-study-coach.js?v=20261210-recallperf1"></script>
 <script src="data/home-learning-upgrade-v2.js?v=20261207-cn3"></script>
 <script src="data/automation-training.js?v=20261207-cn2"></script>
 <script src="data/weakness-paging-roots.js?v=20261207-words1"></script>
@@ -263,7 +269,7 @@ loadArchive();
 <script src="data/word-diagnosis-ui.js?v=20261025-diag1"></script>
 <script src="data/vocab-profile-ui.js?v=8d3c1a63c332"></script>
 <script src="data/sync-device-setup.js?v=20261014-1"></script>
-<script src="data/lesson-end-recall.js?v=20261024-exclusion1"></script>
+<script src="data/lesson-end-recall.js?v=20261210-recallperf1"></script>
 <script src="data/training-sync-client.js?v=20261207-done1"></script>
 <script src="data/lesson-answer-signal.js?v=20261014-2"></script>
 <script src="data/vocab-memory-feedback.js?v=c591cb936eed"></script>

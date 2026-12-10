@@ -115,3 +115,14 @@ const db=[
   assert.equal(laptop.R.todayResult('a5',now+2*H),'fail');
   console.log('Lesson-end recall tests passed: real counts, backlog, first attempt wins, no side effects, coach order, two-device sync, old Worker = local only.');
 })().catch(e=>{console.error(e);process.exit(1);});
+
+// Real-sized backlog: identical selection to the old independent calls, with one coach snapshot + one mastered read.
+{
+  const expanded=db.concat(Array.from({length:100},(_,i)=>w('extra'+i,'2026-10-08 18:00')));
+  const A=page(expanded),B=page(expanded);let reads=0;
+  A.root.WeaknessPool.all=()=>{reads++;return []};B.root.WeaknessPool.all=()=>[];
+  delete B.C.statusReader;
+  const a=A.R.select(today,'pm',now),b=B.R.select(today,'pm',now);
+  assert.deepEqual(JSON.parse(JSON.stringify(a)),JSON.parse(JSON.stringify(b)));
+  assert.equal(reads,2,'recall reads the pool once for mastered and once for all statuses');
+}
