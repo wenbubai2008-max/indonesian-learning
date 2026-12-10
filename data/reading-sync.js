@@ -1,6 +1,6 @@
 (function(){
   let ARTICLE_LIST=[];
-  let currentIndex=0;
+  let currentIndex=0,libraryRequest=null;
   const READING_START_DATE='2026-08-30';
 
   const titleTranslations={
@@ -10,7 +10,7 @@
 
   function rows(){return (archive.dates||[]).map(x=>typeof x==='string'?{date:x}:x)}
   function sessionRank(s){return s==='am'?0:1}
-  function sourceLabel(a){return `${a.date} · ${a.session==='am'?'08:00':'19:00'}`}
+  function sourceLabel(a){return `${a.date} · ${a.session==='am'?'08:00':pmTimeForDate(a.date)}`}
   function chineseTitle(r){
     const title=(r.title||'').trim();
     if(!title)return '';
@@ -20,14 +20,14 @@
   async function collectArticles(){
     const out=[];
     const rs=rows().filter(x=>x.date>=READING_START_DATE).slice().sort((a,b)=>a.date.localeCompare(b.date));
-    for(const row of rs){
-      for(const session of ['am','pm']){
-        if(!row[session])continue;
+    const jobs=rs.flatMap(row=>['am','pm'].filter(session=>row[session]).map(session=>({row,session})));
+    let next=0;
+    async function worker(){
+      while(next<jobs.length){
+        const {row,session}=jobs[next++];
         try{
           const x=await fetchJSON(`data/daily/${row.date}-${session}.json`);
-          if(x&&x.reading&&x.reading.text){
-            out.push({date:row.date,session,day:x.day||row.day||null,reading:x.reading});
-          }
+          if(x&&x.reading&&x.reading.text)out.push({date:row.date,session,day:x.day||row.day||null,reading:x.reading});
           if(Array.isArray(x&&x.additional_lessons)){
             x.additional_lessons.forEach((lesson,extraIndex)=>{
               const lessonDate=lesson.date||row.date;
@@ -39,6 +39,7 @@
         }catch(e){}
       }
     }
+    await Promise.all(Array.from({length:Math.min(6,jobs.length)},worker));
     out.sort((a,b)=>a.date.localeCompare(b.date)||sessionRank(a.session)-sessionRank(b.session)||(a.day||0)-(b.day||0)||(a.extraIndex||0)-(b.extraIndex||0));
     return out;
   }
@@ -67,7 +68,7 @@
 
   function articleOption(a,i){
     const sameDateCount=ARTICLE_LIST.filter(x=>x.date===a.date).length;
-    const time=sameDateCount>1?` · ${a.session==='am'?'08:00':'19:00'}`:'';
+    const time=sameDateCount>1?` · ${a.session==='am'?'08:00':pmTimeForDate(a.date)}`:'';
     return `<option value="${i}" ${i===currentIndex?'selected':''}>第${i+1}篇 · ${esc(a.date)}${time}</option>`;
   }
 
@@ -103,7 +104,8 @@
     injectStyle();
     go('readingPage');
     $('readingBody').innerHTML='<div class="loading">正在整理每日学习中的全部阅读…</div>';
-    ARTICLE_LIST=await collectArticles();
+    if(!libraryRequest)libraryRequest=collectArticles().finally(()=>{libraryRequest=null});
+    ARTICLE_LIST=await libraryRequest;
     currentIndex=Math.max(0,ARTICLE_LIST.length-1);
     renderArticle();
   }

@@ -236,22 +236,19 @@ loadArchive();
 </script><script src="data/daily-vocab-data.js?v=1"></script><script src="data/unfamiliar-vocab-data.js?v=20260901-1"></script><script src="data/daily-vocab-examples.js?v=20260902-1"></script>
 <script src="data/history-layout.js?v=2"></script><script src="data/history-v2.js?v=0d2fc5b14b2c"></script>
 <script src="data/daily-light-test.js?v=2914c427654e"></script><script src="data/pronunciation-fix.js?v=20261004-indo-voice1"></script>
-<script src="data/reading-sync.js?v=20260831-4"></script>
+<script src="data/reading-sync.js?v=20261210-perf3"></script>
 <script src="data/vocab-review-ui.js?v=20260917-retired2"></script>
 <script src="data/weakness-pool.js?v=20261024-perf2"></script>
 <script src="data/reading-word-lookup.js?v=20261210-perf2"></script>
 <script src="data/daily-ui-polish.js?v=988a8749872f"></script>
 <script src="data/daily-density-fix.js?v=20260901-1"></script>
 <script src="data/unfamiliar-daily-review.js?v=20260915-audit1"></script>
-<script src="data/extensive-reading-data.js?v=20260903-3"></script>
-<script src="data/extensive-reading-history.js?v=20260904-1"></script>
 <script src="data/vocab-profile-evidence.js?v=20260928-coach-v3a"></script>
 <script src="data/vocab-study-coach.js?v=20261210-homeperf1"></script>
 <script src="data/home-learning-upgrade-v2.js?v=20261207-cn3"></script>
 <script src="data/automation-training.js?v=20261207-cn2"></script>
 <script src="data/weakness-paging-roots.js?v=20261207-words1"></script>
-<script src="data/extensive-reading-history-ui.js?v=20261210-perf2"></script>
-<script src="data/today-mastery-test.js?v=20260902-2"></script>
+<script src="data/extensive-reading-history-ui.js?v=20261210-lazy1"></script>
 <script src="data/vocab-dom-compat.js?v=20260916-source1"></script>
 <script src="data/home-modules-layout.js?v=20261210-perf2"></script>
 <script src="data/listening-word-training.js?v=20261210-perf2"></script>
@@ -262,9 +259,55 @@ loadArchive();
 <script src="data/vocab-profile-ui.js?v=8d3c1a63c332"></script>
 <script src="data/sync-device-setup.js?v=20261014-1"></script>
 <script src="data/lesson-end-recall.js?v=20261024-exclusion1"></script>
-<script src="data/guided-lesson.js?v=20261018-guided2"></script>
-<script src="data/deep-teach.js?v=20261019-deep3"></script>
 <script src="data/training-sync-client.js?v=20261207-done1"></script>
 <script src="data/lesson-answer-signal.js?v=20261014-2"></script>
 <script src="data/vocab-memory-feedback.js?v=c591cb936eed"></script>
+<script>
+/* Lazy lesson extras: old guided mode is paused; only historical teaching content and the one dated mastery test need these scripts. */
+(function(){
+  window.__lazyLessonExtras=true;
+  const LAST_EXTERNAL_TEACH='2026-11-10'; // 2026-11-10 decision: AM/PM deep teaching generation paused.
+  const urls={deep:'data/deep-teach.js?v=20261210-lazy1',mastery:'data/today-mastery-test.js?v=20261210-lazy1'};
+  const pending=new Map();
+  function loadExtra(key){
+    if(pending.has(key))return pending.get(key);
+    const p=new Promise((resolve,reject)=>{
+      const el=document.createElement('script');el.src=urls[key];
+      el.onload=()=>resolve();el.onerror=()=>{el.remove();reject(new Error('历史课程附加模块加载失败：'+key));};document.head.appendChild(el);
+    }).catch(e=>{pending.delete(key);throw e});
+    pending.set(key,p);return p;
+  }
+  let seq=0;
+  const base=window.openDaily;
+  window.openDaily=async function(session,date){
+    const ticket=++seq,result=await base.apply(this,arguments);
+    const page=document.getElementById('daily'),body=document.getElementById('dailyBody');
+    const active=()=>ticket===seq&&page?.classList.contains('active');
+    if(!body||!active())return result;
+    const actual=document.getElementById('dailyMeta')?.textContent.trim();
+    if(actual==='2026-09-02'&&session==='pm'){
+      try{await loadExtra('mastery');if(active())window.TodayMasteryTest?.inject();}catch(e){console.warn(e);}
+    }
+    if(!active())return result;
+    const buttons=[...body.querySelectorAll('[data-guided-start][hidden]')];
+    if(buttons.length){
+      try{
+        // Embedded teaching remains supported even after the external generator was paused.
+        const needs=await Promise.all(buttons.map(async b=>{
+          const m=String(b.dataset.guidedStart||'').match(/^(\d{4}-\d{2}-\d{2})-(am|pm)$/);
+          if(!m)return false;
+          if(m[1]<=LAST_EXTERNAL_TEACH)return true;
+          const lesson=await fetchJSON('data/daily/'+m[1]+'-'+m[2]+'.json');
+          return !!lesson?.lesson_focus?.teach;
+        }));
+        if(active()&&needs.some(Boolean)){
+          await loadExtra('deep');
+          if(active())await window.DeepTeach?.revealStarts(body);
+        }
+      }catch(e){console.warn(e);}
+    }
+    return result;
+  };
+})();
+</script>
 </body></html>

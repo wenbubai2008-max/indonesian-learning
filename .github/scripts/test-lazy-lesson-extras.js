@@ -1,0 +1,27 @@
+'use strict';
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');
+const html=fs.readFileSync(path.resolve(__dirname,'../../index.html'),'utf8');
+const code=html.slice(html.indexOf('/* Lazy lesson extras:'),html.lastIndexOf('</script>'));
+const calls=[],buttons=[],meta={textContent:''},page={classList:{contains:()=>true}},body={querySelectorAll:()=>buttons};
+const window={openDaily:async(s,d)=>{meta.textContent=d;return 'result'}};
+const doc={getElementById:id=>({daily:page,dailyBody:body,dailyMeta:meta}[id]),createElement:()=>({remove(){}}),head:{appendChild(el){calls.push(el.src);if(el.src.includes('deep-teach'))window.DeepTeach={revealStarts:async()=>calls.push('reveal')};else window.TodayMasteryTest={inject:()=>calls.push('inject')};el.onload()}}};
+let embedded=false;
+vm.runInNewContext(code,{window,document:doc,console,fetchJSON:async()=>({lesson_focus:{teach:embedded?{}:null}})});
+(async()=>{
+ assert.equal(calls.length,0,'homepage requests no historical extra');
+ buttons.push({dataset:{guidedStart:'2026-12-10-pm'}});
+ assert.equal(await window.openDaily('pm','2026-12-10'),'result');
+ assert.equal(calls.length,0,'new un-taught lesson requests no extras');
+ buttons[0].dataset.guidedStart='2026-10-19-am';
+ await window.openDaily('am','2026-10-19');
+ assert.equal(calls.filter(x=>x.includes('deep-teach')).length,1);assert.equal(calls.filter(x=>x==='reveal').length,1);
+ await window.openDaily('am','2026-10-19');
+ assert.equal(calls.filter(x=>x.includes('deep-teach')).length,1);assert.equal(calls.filter(x=>x==='reveal').length,2);
+ buttons[0].dataset.guidedStart='2026-12-10-pm';embedded=true;
+ await window.openDaily('pm','2026-12-10');
+ assert.equal(calls.filter(x=>x==='reveal').length,3,'embedded teaching remains supported');
+ buttons.length=0;await window.openDaily('am','2026-09-02');assert(!calls.some(x=>x.includes('mastery')));
+ await window.openDaily('pm','2026-09-02');
+ assert.equal(calls.filter(x=>x.includes('mastery')).length,1);assert.equal(calls.filter(x=>x==='inject').length,1);
+ console.log('Lazy lesson extras tests passed');
+})().catch(e=>{console.error(e);process.exitCode=1});
