@@ -716,6 +716,13 @@ try {
     ok(!/\{key:'(?:quick|automation)'/.test(layout)&&!layout.includes('setTimeout(function(){renderHomeModules()'),'hidden duplicate training cards are not created or counted, and home tools render once');
     try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-home-request-cache.js')],{stdio:'pipe'});ok(true,'homepage request cache shares course responses, keeps independent JSON and retries failures')}catch(e){ok(false,'homepage request cache test: '+String(e.stderr||e.message))}
   }
+  if(process.env.GUARD_BASELINE_TREE!=='1'){
+    ok(!/<script\s+src="data\/(?:extensive-reading-data|extensive-reading-history|today-mastery-test|deep-teach|guided-lesson)\.js/.test(indexHtml),'reading data and historical extras are not eager-loaded');
+    const cutoff=indexHtml.match(/LAST_EXTERNAL_TEACH='(\d{4}-\d{2}-\d{2})'/)?.[1];
+    const teachDates=fs.readdirSync(rel('data/teach')).filter(n=>/^\d{4}-\d{2}-\d{2}-(am|pm)\.json$/.test(n));
+    ok(!!cutoff&&teachDates.every(n=>n.slice(0,10)<=cutoff),'lazy teaching cutoff covers every published historical deep-teach file; update it if external teaching resumes');
+    try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-lazy-lesson-extras.js')],{stdio:'pipe'});ok(true,'historical extra loading tests pass')}catch(e){ok(false,'historical extra loading test: '+String(e.stderr||e.message))}
+  }
   const extensiveUi = read('data/extensive-reading-history-ui.js');
   ok(/function loadFreshSource\(path\)/.test(extensiveUi) && /\?v='\+Date\.now\(\)/.test(extensiveUi), 'extensive reading entry bypasses stale browser cache on demand');
   ok(/loadFreshSource\('data\/extensive-reading-data\.js'\)/.test(extensiveUi) && /loadFreshSource\('data\/extensive-reading-history\.js'\)/.test(extensiveUi), 'extensive reading refreshes current article and history index on entry');
@@ -915,7 +922,7 @@ try {
     const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
     const gl=fs.existsSync(rel('data/guided-lesson.js'))?read('data/guided-lesson.js'):'',hv=read('data/history-v2.js');
     okNew(gl.includes("const KEY='indo_guided_lesson_v1'")&&/function buildSteps\(x,am\)/.test(gl)&&!/recordLessonWrong|markAnswer|indo_lesson_recall_v1|indo_automation_training_state_v1|indo_quick_practice_state|markMastered/.test(gl),'guided mode builds steps from the lesson and writes only its own progress');
-    okNew(hv.includes('data-guided-start=')&&indexHtml.includes('data/guided-lesson.js?v='),'guided mode starts from the 今天的重点 card; the full page stays');
+    okNew(hv.includes('data-guided-start=')&&!/<script\s+src="data\/guided-lesson\.js/.test(indexHtml),'paused guided mode source is retained but not loaded by the homepage');
   }
 
   // 2026-10-18 (REGRESSION-GUARD §32): word cards — example first, root on one line, details folded, display only.
@@ -991,7 +998,7 @@ try {
     const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
     const exists=fs.existsSync(rel('data/deep-teach.js'));
     const dt=exists?read('data/deep-teach.js'):'';
-    okNew(exists&&/data\/deep-teach\.js\?v=[^"']+/.test(indexHtml),'deep teach exists and loads with a manual cache version');
+    okNew(exists&&/data\/deep-teach\.js\?v=[^"']+/.test(indexHtml)&&!/<script\s+src="data\/deep-teach\.js/.test(indexHtml),'deep teach exists and is loaded on demand with a manual cache version');
     okNew(!/localStorage|sessionStorage|indexedDB|recordLessonWrong|markMastered|indo_lesson_recall_v1|indo_automation_training_state_v1|WeaknessPool|LessonRecall|TrainingSync/.test(dt),'deep teach does not write learning, recall, training, mastery or preference records');
     okNew(dt.includes("mode:'none'")&&!dt.includes('GuidedLesson.open')&&dt.includes('revealStarts')&&dt.includes('selectTeach'),'deep teach: no usable teaching data → no start button (old 带学 paused 2026-10-19)');
     okNew(read('data/history-v2.js').includes('class="lfStart" hidden data-guided-start='),'the 带学 start button is rendered hidden and only revealed when teaching data exists');

@@ -424,7 +424,9 @@ active={close:teardown};overlay.querySelector('[data-dt-close]').focus({preventS
 start(0);return true;
 }
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-guided-start]');if(!b)return;const m=String(b.dataset.guidedStart||'').match(/^(\d{4}-\d{2}-\d{2})-(am|pm)$/);if(!m)return;e.preventDefault();e.stopImmediatePropagation();launch(m[1],m[2])},true);
-if(typeof window.openDaily==='function'){const base=window.openDaily;window.openDaily=async function(){const r=await base.apply(this,arguments);revealStarts().catch(()=>{});return r}}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>revealStarts().catch(()=>{}));else revealStarts().catch(()=>{});
+if(!window.__lazyLessonExtras){
+ if(typeof window.openDaily==='function'){const base=window.openDaily;window.openDaily=async function(){const r=await base.apply(this,arguments);revealStarts().catch(()=>{});return r}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>revealStarts().catch(()=>{}));else revealStarts().catch(()=>{});
+}
 window.DeepTeach={open,close,launch,selectTeach,validateShape,dueRecalls,classify,md,revealStarts};
 })();
