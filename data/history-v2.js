@@ -322,12 +322,14 @@
     </div>`;
   }
   window.openDailyCompare=async function(){
-    go('daily');
+    const ticket=++dailyLoadSequence;
+    go('daily');rememberDaily('am',COMPARE_DATE,true);
+    const isCurrent=()=>ticket===dailyLoadSequence&&$('daily').classList.contains('active');
     $('dailyTitle').textContent='08:00 早课｜同日加课';
     $('dailyMeta').textContent=COMPARE_DATE;
     $('dailyBody').innerHTML='<div class="loading">加载加课…</div>';
     try{
-      const x=await fetchJSON(COMPARE_FILE);
+      const x=await fetchJSON(COMPARE_FILE);if(!isCurrent())return;
       if(x.date!==COMPARE_DATE||x.session!=='am'||x.vocab?.length!==10)throw Error('加课内容不完整');
       const done=localStorage.getItem(COMPARE_DONE)==='1';
       let h=nav(COMPARE_DATE,'am')+comparisonTabs(true)+
@@ -335,12 +337,38 @@
         chips(x)+content(x);
       h+=`<div style="text-align:center;margin-top:18px"><button type="button" class="primary" onclick="completeComparisonAm()" ${done?'disabled':''}>${done?'✓ 加课已学完':'我学完了 · 加课'}</button></div>`;
       $('dailyBody').innerHTML=h;
-    }catch(e){$('dailyBody').innerHTML=`<div class="error">加课读取失败<div class="diag">${esc2(e.message)}</div></div>`;}
+    }catch(e){if(isCurrent())$('dailyBody').innerHTML=`<div class="error">加课读取失败<div class="diag">${esc2(e.message)}</div><button type="button" class="secondary" onclick="openDailyCompare()">重新读取</button></div>`;}
   };
   window.completeComparisonAm=function(){
     localStorage.setItem(COMPARE_DONE,'1');
     window.openDailyCompare();
   };
-  async function refreshDailyArchiveOnOpen(){try{archive=await fetchJSON('data/daily/index.json');if(typeof updateHome==='function')updateHome();return true}catch(e){return false}}
-  window.openDaily=async function(s,d){const app=document.querySelector('.app');if(app)app.classList.add('learningMode');const rq=window.__dailyRequested;window.__dailyRequested=null;const want=(rq&&rq.session===s&&rq.resolved===d&&rq.requested)?rq.requested:(d||TODAY);if(!d||d===TODAY){await refreshDailyArchiveOnOpen();d=exists(TODAY,s)?TODAY:latest(s)}else if(!exists(d,s))d=latest(s);if(!d){go('daily');$('dailyBody').innerHTML='<div class="empty">暂无课程</div>';return}go('daily');$('dailyBody').innerHTML='<div class="loading">加载中…</div>';try{const x=await fetchJSON(`data/daily/${d}-${s}.json`);$('dailyTitle').textContent=x.title||(s==='am'?'08:00 早间学习':pmTimeForDate(d)+' 晚间学习');$('dailyMeta').textContent=d;let h=nav(d,s)+(s==='am'&&d===COMPARE_DATE?comparisonTabs(false):'')+chips(x);if(d!==want)h+=fallbackNotice(want,d,s);if(x.history_complete===false||x.historical_reconstruction)h+=`<div class="historyNotice">历史记录不完整：仅展示可确认的原始内容。</div>`;h+=`<div class="secJump"><div class="secJumpList" hidden></div><button type="button" class="secJumpBtn" onclick="secJumpToggle(this)" aria-label="本课目录">目录</button></div>`;h+=content(x);if(Array.isArray(x.additional_lessons))x.additional_lessons.forEach(y=>{if(!y||typeof y!=='object')return;h+=`<div class="historyNotice"><b>同一天的另一节课：${esc2(y.title||'')}</b></div>`+content(Object.assign({date:x.date,session:x.session},y))});h+=`<div style="text-align:center;margin-top:18px"><button class="primary" onclick="completeSession('${d}','${s}')">${isDone(d,s)?'✓ 已学完':'我学完了'}</button></div>`;$('dailyBody').innerHTML=h;setTimeout(vcEvenRows,0);setTimeout(vcEvenRows,400);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(vcEvenRows)}catch(e){$('dailyBody').innerHTML=`<div class="error">课程读取失败<div class="diag">${esc2(e.message)}</div></div>`}}
+  let dailyLoadSequence=0;
+  function rememberDaily(s,d,compare=false){
+    if(history.state?.__indoSite&&history.state.page==='daily')history.replaceState({...history.state,lesson:{session:s,date:d,compare}},'');
+  }
+  async function resolveDaily(s,want){
+    if(exists(want,s))return {date:want,verified:true};
+    const verified=await loadArchive();
+    return {date:exists(want,s)?want:(verified?latest(s):want),verified};
+  }
+  window.openDaily=async function(s,d){
+    if(!['am','pm'].includes(s))return;
+    const want=/^\d{4}-\d{2}-\d{2}$/.test(d||'')?d:TODAY;
+    const ticket=++dailyLoadSequence,app=document.querySelector('.app');if(app)app.classList.add('learningMode');
+    go('daily');rememberDaily(s,want);
+    $('dailyTitle').textContent=sessionName(s,want);$('dailyMeta').textContent=want;
+    $('dailyBody').innerHTML='<div class="loading">正在读取课程…</div>';
+    const isCurrent=()=>ticket===dailyLoadSequence&&$('daily').classList.contains('active');
+    const retry='<button type="button" class="secondary" onclick="openDaily(\''+s+'\',\''+want+'\')">重新读取</button>';
+    try{
+      const resolved=await resolveDaily(s,want);if(!isCurrent())return;
+      d=resolved.date;
+      if(!d){$('dailyBody').innerHTML='<div class="empty">暂无课程 '+retry+'</div>';return;}
+      const x=await fetchJSON('data/daily/'+d+'-'+s+'.json');if(!isCurrent())return;
+      if(x.session&&x.session!==s)throw Error('课程时段与请求不一致');
+      if(d===TODAY&&x.date&&x.date!==d)throw Error('课程日期与请求不一致');
+      $('dailyTitle').textContent=x.title||(s==='am'?'08:00 早间学习':pmTimeForDate(d)+' 晚间学习');$('dailyMeta').textContent=d;let h=nav(d,s)+(s==='am'&&d===COMPARE_DATE?comparisonTabs(false):'')+chips(x);if(d!==want)h+=fallbackNotice(want,d,s);if(x.history_complete===false||x.historical_reconstruction)h+=`<div class="historyNotice">历史记录不完整：仅展示可确认的原始内容。</div>`;h+=`<div class="secJump"><div class="secJumpList" hidden></div><button type="button" class="secJumpBtn" onclick="secJumpToggle(this)" aria-label="本课目录">目录</button></div>`;h+=content(x);if(Array.isArray(x.additional_lessons))x.additional_lessons.forEach(y=>{if(!y||typeof y!=='object')return;h+=`<div class="historyNotice"><b>同一天的另一节课：${esc2(y.title||'')}</b></div>`+content(Object.assign({date:x.date,session:x.session},y))});h+=`<div style="text-align:center;margin-top:18px"><button class="primary" onclick="completeSession('${d}','${s}')">${isDone(d,s)?'✓ 已学完':'我学完了'}</button></div>`;$('dailyBody').innerHTML=h;setTimeout(vcEvenRows,0);setTimeout(vcEvenRows,400);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(vcEvenRows);return {date:d,session:s,lesson:x,isCurrent};
+    }catch(e){if(isCurrent())$('dailyBody').innerHTML=`<div class="error">课程读取失败<div class="diag">${esc2(e.message)}</div>${retry}</div>`;}
+  }
 })();

@@ -135,58 +135,8 @@
     showCompleteToast(label+' · 已记录完成');
   }
 
-  function currentArchiveHas(date,session){
-    try{return typeof window.hasSession==='function'&&window.hasSession(date,session);}catch(e){return false;}
-  }
-
-  function adoptArchive(data){
-    try{
-      if(data&&Array.isArray(data.dates)&&typeof archive!=='undefined')archive=data;
-      if(typeof window.updateHome==='function')window.updateHome();
-    }catch(e){}
-  }
-
-  async function latestAvailableDate(session,requested){
-    // Normal path: the homepage already loaded index.json and knows today's
-    // lesson exists. Do not request index.json again just to open it.
-    if(currentArchiveHas(requested,session))return requested;
-    try{
-      // Fallback path: refresh the index only when today's lesson is not in
-      // the in-memory archive (for example, the page was opened before the
-      // lesson was generated), then find today or the latest previous lesson.
-      const r=await fetch('/indonesian-learning/data/daily/index.json?v='+Date.now(),{cache:'no-store'});
-      if(!r.ok)throw new Error(String(r.status));
-      const data=await r.json();
-      adoptArchive(data);
-      const rows=(data&&Array.isArray(data.dates)?data.dates:[]).filter(function(x){return x&&typeof x==='object'&&x.date;});
-      const exact=rows.find(function(x){return x.date===requested;});
-      if(exact&&exact[session])return requested;
-      const previous=rows.filter(function(x){return x.date<requested&&x[session];}).sort(function(a,b){return a.date<b.date?1:-1;})[0];
-      return previous?previous.date:requested;
-    }catch(e){
-      return requested;
-    }
-  }
-
-  function installDailyFallback(){
-    const original=window.openDaily;
-    if(typeof original!=='function'||original.__previousLessonFallback)return;
-    const wrapped=async function(session,date){
-      if(date)return original(session,date);
-      const requested=jakartaToday();
-      const resolved=await latestAvailableDate(session,requested);
-      // 2026-12-07 (user-approved): tell the lesson page which date was asked for, so it can say "today's lesson is not out yet".
-      window.__dailyRequested={session:session,requested:requested,resolved:resolved};
-      return original(session,resolved);
-    };
-    wrapped.__previousLessonFallback=true;
-    wrapped.__original=original;
-    window.openDaily=wrapped;
-  }
-
   function bootCompletionFix(){
     document.addEventListener('click',handleCompleteClick,true);
-    installDailyFallback();
     syncCompletionButtons();
     const daily=document.getElementById('daily');
     if(daily){

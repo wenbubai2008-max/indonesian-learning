@@ -709,8 +709,11 @@ try {
 
   const historyV2 = read('data/history-v2.js');
   ok(historyV2.includes("const PM_SWITCH_DATE='2026-09-16'") && /pmTimeForDate\(d\)/.test(historyV2), 'loaded lesson renderer handles 18:00/19:00 by lesson date');
-  ok(/async function refreshDailyArchiveOnOpen\(\)/.test(historyV2) && /fetchJSON\('data\/daily\/index\.json'\)/.test(historyV2), 'daily lesson entry refreshes the course index only when opened');
-  ok(/await refreshDailyArchiveOnOpen\(\);d=exists\(TODAY,s\)\?TODAY:latest\(s\)/.test(historyV2), 'daily lesson entry prefers today and falls back to latest available lesson');
+  if(process.env.GUARD_BASELINE_TREE!=='1'){
+    ok(historyV2.includes('async function resolveDaily(s,want)')&&historyV2.includes('if(exists(want,s))return')&&historyV2.includes('await loadArchive()'),'known lessons open directly; missing lessons share the publication index refresh');
+    ok(historyV2.includes('ticket===dailyLoadSequence')&&historyV2.includes('x.session!==s')&&layout.includes('history.state?.lesson'),'lesson navigation rejects stale responses and restores the requested session');
+    try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-daily-navigation.js')],{stdio:'pipe'});ok(true,'daily navigation tests pass')}catch(e){ok(false,'daily navigation tests: '+String(e.stderr||e.message))}
+  }
 
   if(process.env.GUARD_BASELINE_TREE!=='1'){
     ok(!/\{key:'(?:quick|automation)'/.test(layout)&&!layout.includes('setTimeout(function(){renderHomeModules()'),'hidden duplicate training cards are not created or counted, and home tools render once');
@@ -1121,7 +1124,7 @@ try {
     const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
     const hv=read('data/history-v2.js'),pol=read('data/daily-ui-polish.js'),idx=read('index.html'),css=read('data/daily-width-fix.css');
     const quick=read('data/home-learning-upgrade-v2.js'),auto=read('data/automation-training.js');
-    okNew(pol.includes('window.__dailyRequested={session:session,requested:requested,resolved:resolved}')&&hv.includes('const rq=window.__dailyRequested;window.__dailyRequested=null;')&&/function fallbackNotice\(want,d,s\)/.test(hv)&&hv.includes('if(d!==want)h+=fallbackNotice(want,d,s);'),
+    okNew(!pol.includes('installDailyFallback()')&&hv.includes('const want=')&&/function fallbackNotice\(want,d,s\)/.test(hv)&&hv.includes('if(d!==want)h+=fallbackNotice(want,d,s);'),
       'lesson page says when today\'s lesson is not out yet and an earlier one is shown');
     okNew(!hv.includes('if(x.source_note)h+='),'internal source_note is not shown on lesson pages');
     okNew(hv.includes('x.additional_lessons.forEach(')&&/function pickerOptions\(a,d,s\)/.test(hv)&&hv.includes('<optgroup label=')&&hv.includes("' · 早期记录'"),
