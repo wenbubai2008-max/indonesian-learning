@@ -1,6 +1,6 @@
 # 定时任务共用规则（08:00 早课 · 18:00 晚课 · 12:00 泛读）
 
-本目录是三个 Claude 定时任务的**完整说明书**（2026-10-14 起）。定时任务本身的提示词只负责添加仓库、clone，然后读本目录；任务行为的任何修改都在这里通过 PR 完成，回归守卫会检查关键要求没有被删弱。不要再把规则写回定时任务提示词里，也不要在提示词里另加“补充”段落。
+本目录是三个正式定时任务的**完整说明书**（2026-10-14 起）。定时任务本身的提示词只负责添加仓库、clone，然后读本目录；任务行为的任何修改都在这里通过 PR 完成，回归守卫会检查关键要求没有被删弱。不要再把规则写回定时任务提示词里，也不要在提示词里另加“补充”段落。
 
 每个任务开始时先读本文件，再读自己的说明书：
 
@@ -11,7 +11,7 @@
 | 18:00 晚课 | 17:30（实际可能晚几分钟） | `docs/tasks/PM-LESSON.md` |
 | 早课、晚课之后的深讲 | **2026-11-10 起已取消，不再生成** | `docs/tasks/DEEP-TEACH.md`（仅存历史格式） |
 
-三个任务互不触碰对方的产物。Claude 是唯一的自动课程/泛读生成者。
+三个任务互不触碰对方的产物。从 2026-11-03 起，用户指定 ChatGPT Work 接替原 Claude 任务，三个现有任务是唯一正式自动生成入口；不得并行启用另一生成者。泛读按已设定的两天一次计划运行。
 
 ## 1. 身份、日期与仓库
 
@@ -27,7 +27,7 @@
   - 早课：分支 `lesson-release-D-am`，文件 `data/daily/D-am.json`
   - 晚课：分支 `lesson-release-D-pm`，文件 `data/daily/D-pm.json`
   - 泛读：分支 `extensive-reading-D`，文件 `data/extensive-reading-candidate.json`
-- 深讲已取消（2026-11-10 用户决定）：早课、晚课任务不再写深讲文件、不建 `teach-` 分支、不开深讲 PR，见 `docs/tasks/DEEP-TEACH.md` 开头。以下为 2026-10-21 至 2026-11-10 期间的历史例外，现已失效：早课、晚课任务在课程 PR 开出之后，按 `docs/tasks/DEEP-TEACH.md` 另在 `teach-D-am` / `teach-D-pm` 分支只提交 `data/teach/D-am.json` / `data/teach/D-pm.json` 一个文件，开一个深讲 PR（正文单独一行 `AUTO_PUBLISH_TEACH=1`），由 `teach_release` job 合并。深讲的任何问题都不得影响课程。
+- 深讲已取消（2026-11-10 用户决定）：早课、晚课任务不再写深讲文件、不建 `teach-` 分支、不开深讲 PR。`docs/tasks/DEEP-TEACH.md` 仅为历史格式记录，不是当前执行步骤。已发布历史数据、显示及历史兼容发布机制保持不变。
 - 除此之外，禁止 `-v2`、`-fix`、`-new` 之类的第二条分支，禁止第二个 PR、第二份课程或第二篇泛读。
 - 不直接写 main；不写 `data/daily/index.json`、`data/daily-vocab-data.js`、`data/learning-runtime.json`、`data/lesson-context.json`、`data/weakness-sync.json`、词库、mastered 状态、规则、Validator、Workflow，也不写本目录以外的任何文档。不新增工作流、定时任务、数据写入者或外部 API。
 - **一次性 push**：从最新 `origin/main` 在本地建分支，只提交自己的那一个文件，一次 push。不要先推空分支，不要 force push。push 后回读远端文件，确认内容完整、可解析，记下 commit SHA。
@@ -42,7 +42,7 @@
 - 未实际运行的检查不得声称通过。“人工预检通过”和“权威 Validator 实际运行通过”要分开说明。
 - 发布后核验说明哪些是直接核验（看到了日志里的标记），哪些是间接核验（Actions 日志因网络限制下载不了，改看 PR merged、main 上的文件、后续 Sync、水位、Pages 状态）。
 - 课程或泛读已发布、但 Pages 尚未确认时，要明确这样说，不能虚报完全成功。
-- 如果本说明与仓库当前的权威规则（`data/learning-pool-rules.json`、Validator、`docs/` 下其他文档）冲突，以仓库为准，但不得自行放宽任何标准。
+- 有效规则以课程日期及 `review-phase.js`、`rank-review-candidates.js` 输出、`data/learning-pool-rules.json` 和 Validator 为准；JSON 字段参照 `docs/LESSON-JSON-SCHEMA.md`。当前课程结构分别只读 AM/PM 对应说明书，复习阶段共用机制见 `REVIEW-PHASE.md`，教学审稿见 `docs/LESSON-QUALITY.md`，发布恢复见 `docs/LESSON-RECOVERY.md`。遇到冲突不得自行放宽标准。历史说明书在 `docs/tasks/archive/2026-12-10-before-consolidation/`，仅用于明确的历史日期或停用复习阶段时恢复原合同，不是当前出课指令。
 
 ## 5. 失败处理
 
@@ -63,6 +63,22 @@ V4 备用课程生成入口和自动生成代码已从正式发布链路删除�
 
 ## 7. 修改本目录的规则
 
-- 用户对课程或泛读提出新的要求或点评时：教学质量写进 `docs/LESSON-QUALITY.md`，流程和选词步骤写进对应说明书，规则写进 `data/learning-pool-rules.json`；不改定时任务提示词。
+- 新要求按权威来源维护：教学质量写入 `docs/LESSON-QUALITY.md`；课程结构和任务专用流程写入 AM/PM/泛读说明书；共用流程、复习机制分别写在 COMMON、REVIEW-PHASE；机器规则写入对应配置和校验器。替换失效条款，必要时归档，不重复追加覆盖层；不改定时任务提示词。
 - 修改后运行 `node .github/scripts/regression-guard.js`；守卫会检查三份说明书仍包含发布标记、分支命名、必跑脚本、备用生成已移除、验收标准等关键要求。
 - 不得借修改说明书删弱 AM/PM 合同（见 `docs/REGRESSION-GUARD.md` §2.A）。
+
+## 8. 早晚课共用的选词与复现约束
+
+曝光账本（`review_rotation.exposure_ledger`，2026-10-08 起生效；详见 `docs/REGRESSION-GUARD.md` §13）：
+
+- **主动曝光** = AM 的 review_vocab、AM 的 cycle_vocab（复习循环词）、PM 中 source_group=review 和 source_group=application 的词。application 是完整词卡，要主动使用，和重点复习一样算一次。AM 新词不算复习曝光。
+- 阅读、对话、例句里的出现不算复习，只用于“连续出现”判断。排序脚本还会把 12:00 泛读计入这项判断。
+- 最近 2 节已完成课程（早课看昨晚 PM、昨天 AM；晚课看当天 AM、昨晚 PM）里有主动曝光的词，本节不再占对应核心复习名额。
+- 前 2 天每天都以任何形式出现过、且其中至少一次是主动曝光的词，本节不占核心复习名额（避免连续第 3 天出现）。
+- 真实新错可以解除冷却：last_wrong 晚于该词最近一次主动曝光（含 application），且不晚于 runtime.generated_at。7 天内没有主动曝光、但 7 天内答错过的词也算新错。旧的答错记录不能解除冷却；不得伪造历史、答错时间或掌握状态。
+- **新错间隔（2026-11-20 起）**：上一节刚有过主动曝光的词，即使之后答错，本节也不占相应复习名额，隔一节课再回来；最近 7 天已有 3 次主动曝光的词，新错不再解除冷却。排序脚本已执行，照用它的输出即可。权威配置 `review_rotation.exposure_ledger.fresh_error_spacing`。
+- **按顺序轮、会了先跳过（2026-11-20 起，用户决定）**：复习词按“离上次上词卡最久”的顺序排队。上次主动复习之后没有再答错的词算“这一轮已过”，30 天内不再占核心名额（排序输出 `review_sweep.passed`、`reasons` 里的 `sweep_passed_Nd`）；之后又答错的词照常回来。没过的词不够时，脚本用最早复习过的已过词补位。照用排序输出即可，不要手工把已过的词挑回来。权威配置 `review_rotation.review_sweep`；确认掌握的定义不变。
+- **词卡一周一次（2026-11-20 起，用户决定）**：最近 7 天上过词卡（早课 vocab 含循环词、晚课任何一组）的词，本节不再上词卡，答错也不例外；它可以进早课 review_vocab（实用句、小测、复习卡回想），也可以在阅读、对话、例句里自然出现。排序脚本已执行（`card_weekly.blocked`、`reasons` 里的 `card_Nd_ago`），照用推荐，不要手工把这些词挑回词卡。权威配置 `review_rotation.card_weekly`。
+
+- 复习资格与优先级以排序脚本和有效配置为准；真实新错、冷却、七天词卡规则和三十天轮换不得自行放宽。各时段特有的复习配额及例外见对应说明书。
+- `natural_recurrence.min_required` 是本节自然复现最低数；候选不足时 `check-recurrence.js` 按实际合法候选数检查。名单词优先自然进入实用句、例句、阅读、对话及 output/rewrite 参考答案；本课核心词和仅出现于小测的词不计入。`avoid_in_text` 里的词除非本课核心词，不写进阅读、对话和例句；`overused_in_text` 不刻意重复。具体统计以脚本为准，不为凑数写别扭句子。
