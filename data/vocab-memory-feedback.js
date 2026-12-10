@@ -24,7 +24,7 @@
   // Weakness synchronization has no dependency on the vocabulary renderer.
   // Retain the existing startup event; start both independent paths even if one fails.
   function start(){
-    load('data/weakness-sync-client.js?v=20261014-batch1').catch(e=>console.warn('[weakness sync boot]',e));
+    window.SiteResources.script('data/weakness-sync-client.js?v=20261014-batch1',()=>typeof window.WeaknessSync?.pull==='function',true).catch(e=>console.warn('[weakness sync boot]',e));
     ensureVocabRuntime().catch(e=>{console.error('[vocab controller boot]',e);var st=document.getElementById('dbStatus');if(st)st.textContent='词汇页面加载失败，请刷新页面重试';});
   }
   if(document.readyState==='complete')setTimeout(start,40);else window.addEventListener('load',function(){setTimeout(start,40)},{once:true});

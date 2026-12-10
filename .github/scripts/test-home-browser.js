@@ -11,7 +11,7 @@ const browser=process.env.HOME_BROWSER_BIN||['google-chrome','chromium','chromiu
 assert(browser,'Chrome/Chromium required for front-end browser acceptance');
 const profile=fs.mkdtempSync(path.join(os.tmpdir(),'indo-home-browser-'));
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
-const requests=[],bankPending=[],indexPending=[];let holdBank=true,holdIndex=true,chrome,ws,server,chromeLog='';
+const requests=[],bankPending=[],indexPending=[],syncPending=[];let holdBank=true,holdIndex=true,holdSync=true,chrome,ws,server,chromeLog='';
 function sendFile(res,file){
  const ext=path.extname(file),mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp'}[ext]||'application/octet-stream';
  try{const bytes=fs.readFileSync(file);res.writeHead(200,{'Content-Type':mime+'; charset=utf-8','Cache-Control':'no-store'});res.end(bytes)}
@@ -36,6 +36,7 @@ async function connect(url){
   if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return}
   if(p===prefix+'data/vocab-data.js'&&holdBank){bankPending.push(()=>sendFile(res,file));return}
   if(p===prefix+'data/daily/index.json'&&holdIndex){indexPending.push(ok=>{if(ok)sendFile(res,file);else{res.writeHead(500);res.end('Simulated index failure')}});return}
+  if(p===prefix+'data/weakness-sync-client.js'&&holdSync){syncPending.push(()=>sendFile(res,file));return}
   sendFile(res,file);
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -107,13 +108,17 @@ async function connect(url){
  await click('#openVocabProfile');
  await wait(()=>evalJS("document.getElementById('vocabProfileDetail')?.classList.contains('active')&&typeof window.WordDiagnosisUI==='object'&&document.querySelector('#vpDetailBody')?.innerText.includes('本周')"),'profile opens through the shared daily bank');
  console.log('BROWSER PASS: original bank arrays reused and actual profile click');
- await wait(()=>evalJS("typeof window.WeaknessSync?.pull==='function'&&typeof window.ensureVocabRuntime==='function'"),'independent weakness sync startup');
+ await wait(()=>syncPending.length>0,'sync request made even while its response is delayed');
+ assert(await evalJS("typeof window.WeaknessSync==='undefined'"),'sync response remains blocked');
  assert(await evalJS("ensureVocabRuntime()===ensureVocabRuntime()"),'runtime requests coalesce');
  await wait(()=>evalJS("window.VocabController?.dataReady()===true"),'existing vocabulary controller initializes');
  await click('#vocabProfileDetail .navHome');
  await click('[data-home-module="vocab"]');
  await wait(()=>evalJS("document.getElementById('vocab').classList.contains('active')&&!!document.getElementById('librarySelect')&&window.VocabController.dataReady()"),'actual vocabulary entry after independent sync startup');
- console.log('BROWSER PASS: independent sync and actual vocabulary entry');
+ assert(holdSync,'vocabulary opens while sync request remains blocked');
+ holdSync=false;syncPending.splice(0).forEach(fn=>fn());
+ await wait(()=>evalJS("typeof window.WeaknessSync?.pull==='function'"),'independent weakness sync finishes');
+ console.log('BROWSER PASS: vocabulary entry while sync is blocked; sync finishes independently');
 
 })().catch(e=>{console.error(e.stack||e);console.error(chromeLog);process.exitCode=1}).finally(async()=>{
  try{ws?.close()}catch(e){}

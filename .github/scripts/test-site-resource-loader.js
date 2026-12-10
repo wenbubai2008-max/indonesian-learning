@@ -64,6 +64,7 @@ function harness(startActive=false){
   const f=harness();delete f.root.DAILY_VOCAB_DB;delete f.root.applyDailyVocabExamples;
   const recover=f.root.SiteResources.ensureDailyVocab();await tick();f.root.DAILY_VOCAB_DB=daily;f.pending.get(f.banks[0]).onload();await tick();assert.deepStrictEqual(f.requests,[f.banks[0],f.banks[2]]);
   let applied=0;f.root.applyDailyVocabExamples=()=>applied++;f.pending.get(f.banks[2]).onload();assert.strictEqual(await recover,daily);assert.equal(applied,1);
+  const independent=e.root.SiteResources.script('data/independent.js',()=>true,true);assert.equal(e.pending.get('data/independent.js').async,true);e.pending.get('data/independent.js').onload();await independent;
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'indo-profile-version-'));
   try{
     fs.mkdirSync(path.join(tmp,'data'));fs.writeFileSync(path.join(tmp,'index.html'),index);fs.writeFileSync(path.join(tmp,'data/vocab-profile-ui.js'),read('data/vocab-profile-ui.js'));
