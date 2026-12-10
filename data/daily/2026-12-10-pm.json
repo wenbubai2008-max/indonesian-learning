@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-10",
+  "session": "pm",
+  "time": "18:00",
+  "day": 111,
+  "title": "18:00 晚课｜Surat Sakit, Lampiran Tak Bisa Dibuka · 病假条附件打不开",
+  "write_status": "lesson_complete",
+  "phase": {
+    "theme_id": "health",
+    "day_role": "variation"
+  },
+  "new_words": [
+    "surat sakit"
+  ],
+  "vocab": [
+    {
+      "word": "surat sakit",
+      "display": "surat sakit",
+      "audio_text": "surat sakit",
+      "cn": "病假条；医生出具的患病证明",
+      "en": "medical certificate; sick note",
+      "root": "surat; sakit",
+      "root_cn": "信；文件 / 生病；疼痛",
+      "formation": "surat（文件）+ sakit（生病）。常用：meminta surat sakit、mengirim surat sakit。正式常说 surat keterangan sakit。",
+      "example": "Saya mengirim surat sakit sebagai lampiran email yang berkaitan dengan izin tidak masuk kerja.",
+      "example_cn": "我把病假条作为请假邮件的附件发了过去。",
+      "synonym_note": "surat sakit 是证明文件；izin sakit 是因病请假这件事，不能把文件和请假本身直接等同。",
+      "usage_note": "日常常说 surat sakit；正式名称常为 surat keterangan sakit。向医生请求可说：Boleh minta surat sakit untuk kantor?",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "kuno",
+      "display": "kuno",
+      "audio_text": "kuno",
+      "cn": "古老的；老式的；陈旧的",
+      "en": "ancient; old-fashioned; outdated",
+      "root": "kuno",
+      "root_cn": "古老的；老式的",
+      "formation": "本身作词根。常用：benda kuno（古物）、sistem kuno（老式系统）。",
+      "example": "Kalung kuno itu disimpan di dalam kotak kecil.",
+      "example_cn": "那条古老的项链存放在一个小盒子里。",
+      "synonym_note": "kuno 可说古老或老式；lama 只说时间久，不一定显得过时。kuno 也不自动等于 rusak（坏了）。",
+      "usage_note": "说公司的系统 kuno 带有评价；正式汇报可具体说功能有什么问题。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "lampiran",
+      "display": "lampiran",
+      "audio_text": "lampiran",
+      "cn": "附件；附录",
+      "en": "attachment; appendix",
+      "root": "lampir",
+      "root_cn": "附上；随附",
+      "formation": "lampir + -an → lampiran。常用：lampiran email、buka lampiran（打开附件）。",
+      "example": "Lampiran email saya berisi foto surat sakit dari dokter.",
+      "example_cn": "我的邮件附件里有医生开具的病假条照片。",
+      "synonym_note": "lampiran 是附带的文件；pesan 是消息内容。邮件收到了，不等于附件一定能打开。",
+      "usage_note": "邮件常写：Silakan lihat lampiran. 对话里也常说 attachment。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "langkah",
+      "display": "langkah",
+      "audio_text": "langkah",
+      "cn": "步骤；措施；脚步",
+      "en": "step; measure; footstep",
+      "root": "langkah",
+      "root_cn": "步；步子",
+      "formation": "本身作词根。常用：langkah pertama（第一步）、langkah berikutnya（下一步）。",
+      "example": "Langkah berikutnya adalah mengirim foto dokumen melalui chat pribadi.",
+      "example_cn": "下一步是通过私聊发送文件照片。",
+      "synonym_note": "langkah 可说办事步骤；jalan 常说道路或办法，具体用法有重叠，不是所有场合都能替换。",
+      "usage_note": "问后续操作：Langkah berikutnya apa?",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "lapangan",
+      "display": "lapangan",
+      "audio_text": "lapangan",
+      "cn": "场地；空地；（工作）现场",
+      "en": "field; open ground; work site",
+      "root": "lapang",
+      "root_cn": "宽敞的；空旷的",
+      "formation": "lapang + -an → lapangan。常用：di lapangan（在现场）、tugas lapangan（外勤任务）。",
+      "example": "Anak-anak berbaris di lapangan dekat gedung megah itu.",
+      "example_cn": "孩子们在那座气派建筑旁的场地上列队。",
+      "synonym_note": "lapangan 可指场地，也可在 tugas lapangan 中指外勤现场；ruangan 是房间或室内空间。",
+      "usage_note": "此处说外勤任务，不一定是在运动场上工作。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "title": "Telepon ke Bagian HR · 打给人事部门",
+    "text": "Anda baru pulang dari klinik dan diminta beristirahat oleh dokter. Besok Anda dijadwalkan membantu tim di lapangan, dan ini pertama kalinya Anda mengurus izin sakit. Anda sudah mengirim surat sakit lewat email, lalu menelepon Bu Maya dari bagian HR untuk memastikan dokumennya diterima.",
+    "cn": "你刚从诊所回到家，医生让你休息。明天原本安排你协助外勤团队，而这是你第一次在这家公司办病假。你已经通过邮件发了病假条，接着打电话给人事部门的Maya女士，确认文件是否收到。"
+  },
+  "dialogue": {
+    "title": "Minta Izin dan Cari Cara Lain · 请假并找到替代办法",
+    "twist": 4,
+    "lines": [
+      {
+        "speaker": "Anda",
+        "id": "Bu, saya izin tidak masuk kerja besok karena harus istirahat. Surat sakit dari dokter sudah saya kirim.",
+        "cn": "我想请假，明天不来上班，因为需要休息。医生开的病假条我已经发过去了。"
+      },
+      {
+        "speaker": "Bu Maya",
+        "id": "Baik, Pak. Lampiran emailnya sudah masuk. Izin Bapak berkaitan dengan tugas di lapangan besok, ya?",
+        "cn": "好的，先生。邮件附件已经收到了。您请假涉及明天的外勤任务，对吧？"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Iya. Saya tidak ikut tugas di lapangan. Apa boleh saya minta konfirmasi kalau berkasnya sudah lengkap?",
+        "cn": "是的，我不能参加外勤任务。材料齐全后，可以请您给我确认一下吗？"
+      },
+      {
+        "speaker": "Bu Maya",
+        "id": "Boleh. Saya buka dulu, ya. Sistem kami masih kuno, jadi kadang lambat.",
+        "cn": "可以。我先打开看看。我们的系统还比较老式，有时候会很慢。"
+      },
+      {
+        "speaker": "Bu Maya",
+        "id": "Ternyata file-nya tidak bisa dibuka. Fungsi baca PDF-nya sedang bermasalah.",
+        "cn": "结果文件打不开。读取PDF的功能现在出了问题。"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Kalau begitu, langkah berikutnya apa, Bu? Saya bisa kirim foto surat sakit lewat chat pribadi.",
+        "cn": "那么，下一步该怎么办？我可以通过私聊发送病假条照片。"
+      },
+      {
+        "speaker": "Bu Maya",
+        "id": "Bisa, Pak. Kirim ke akun resmi bagian HR saja, bukan ke grup. Pastikan semua tulisan terlihat.",
+        "cn": "可以，先生。发到人事部门的正式账号就好，别发到群里。请确保所有字都看得见。"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Baik. Saya kirim sekarang. Apa boleh dokumen aslinya saya serahkan setelah kembali bekerja?",
+        "cn": "好的，我现在就发。可以等我回来上班后再交原件吗？"
+      },
+      {
+        "speaker": "Bu Maya",
+        "id": "Boleh. Fotonya sudah terbaca. Saya catat izin Bapak dan teruskan perubahan jadwal ke koordinator lapangan.",
+        "cn": "可以。照片已经看得清了。我会登记您的请假，并把时间安排的变化转告外勤协调员。"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Makasih, Bu. Saya kira percakapan ini bakal menegangkan, ternyata Ibu bantu cari jalan keluar.",
+        "cn": "谢谢您。我原以为这通电话会让人紧张，没想到您帮着找到了解决办法。（makasih = terima kasih；bakal = akan；bantu = membantu）"
+      }
+    ],
+    "practice": {
+      "role": "Anda",
+      "lines": [
+        {
+          "speaker": "Anda",
+          "id": "Bu, saya izin besok. Surat sakit sudah saya kirim.",
+          "cn": "我想请明天的假，病假条已经发过去了。"
+        },
+        {
+          "speaker": "Bu Maya",
+          "id": "Lampirannya masuk, tapi file PDF-nya belum bisa dibuka.",
+          "cn": "附件收到了，但PDF文件还打不开。"
+        },
+        {
+          "speaker": "Anda",
+          "id": "Langkah berikutnya apa? Apa boleh saya kirim foto lewat chat?",
+          "cn": "下一步怎么办？我可以通过私聊发照片吗？"
+        },
+        {
+          "speaker": "Bu Maya",
+          "id": "Bisa. Sistem kami kuno. Kirim ke akun HR saja.",
+          "cn": "可以。我们的系统老式，发到人事账号就好。"
+        },
+        {
+          "speaker": "Anda",
+          "id": "Saya kirim sekarang. Dokumen asli saya bawa setelah kembali bekerja.",
+          "cn": "我现在就发。回来上班后，我再带来原件。"
+        },
+        {
+          "speaker": "Bu Maya",
+          "id": "Sudah jelas. Jadwal tim lapangan akan saya ubah.",
+          "cn": "已经清楚了，我会调整外勤团队的安排。"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "你申请明天病假，邮件附件却打不开。提出通过私聊发照片，确认对方能看清，并询问能否返岗后补交原件。",
+      "frame": "Bu, surat sakit saya …… . Kalau lampirannya belum bisa dibuka, saya akan …… . Tolong pastikan semua tulisannya terbaca, ya, Bu. Apa boleh …… ?",
+      "reference_answer": "Bu, surat sakit saya sudah dikirim lewat email. Kalau lampirannya belum bisa dibuka, saya akan mengirim foto dokumennya lewat chat pribadi. Tolong pastikan semua tulisannya terbaca, ya, Bu. Apa boleh dokumen aslinya saya serahkan setelah kembali bekerja?",
+      "reference_cn": "我的病假条已经通过邮件发过去了。如果附件还打不开，我会通过私聊发送文件照片。麻烦您确认上面所有的字都看得清。可以等我回来上班后再交原件吗？"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Anda ingin tahu apa yang harus dilakukan setelah lampiran gagal dibuka. Pertanyaan mana yang paling sesuai?",
+        "options": [
+          "Lapangan berikutnya di mana, Bu?",
+          "Lampiran berikutnya dari siapa, Bu?",
+          "Langkah berikutnya apa, Bu?",
+          "Sistem kunonya dari mana, Bu?"
+        ],
+        "answer_index": 2,
+        "answer": "Langkah berikutnya apa, Bu?",
+        "explain": "问接下来怎么做，用 langkah berikutnya。lapangan 是场地或现场；lampiran 是附件；另一个问题只问系统来源。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Bu Maya: “Emailnya sudah masuk, tetapi ___ belum bisa saya buka.” Kata mana yang paling sesuai?",
+        "options": [
+          "lampirkan",
+          "melampirkan",
+          "terlampir",
+          "lampirannya"
+        ],
+        "answer_index": 3,
+        "answer": "lampirannya",
+        "explain": "这里需要作对象的名词“它的附件”，用 lampirannya。lampirkan、melampirkan 是动作；terlampir 常表示随附状态。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Saya mengirim ___ dari dokter sebagai bukti untuk izin tidak masuk kerja.（病假条）",
+        "answer": "surat sakit",
+        "explain": "surat sakit 是证明文件；izin sakit 是因病请假这件事。正式常说 surat keterangan sakit。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列印尼语：可以等我回来上班后再交病假条原件吗？",
+        "tokens": [
+          "Apa boleh",
+          "surat sakit asli",
+          "saya",
+          "serahkan",
+          "setelah",
+          "kembali bekerja?"
+        ],
+        "answer": "Apa boleh surat sakit asli saya serahkan setelah kembali bekerja?",
+        "answer_cn": "可以等我回来上班后再交病假条原件吗？",
+        "explain": "Apa boleh …? 礼貌询问是否可以；surat sakit asli 是病假条原件，serahkan 表示交上去。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "surat sakit",
+      "lampiran",
+      "langkah"
+    ],
+    "patterns": [
+      {
+        "pattern": "Apa boleh …?",
+        "cn": "可以……吗？",
+        "function": "ask-advice",
+        "example": "Apa boleh dokumen aslinya saya serahkan setelah kembali bekerja?",
+        "example_cn": "可以等我回来上班后再交原件吗？"
+      },
+      {
+        "pattern": "Kalau …, saya akan …",
+        "cn": "如果……，我会……",
+        "function": "ask-leave",
+        "example": "Kalau lampirannya belum bisa dibuka, saya akan mengirim foto dokumennya lewat chat pribadi.",
+        "example_cn": "如果附件还打不开，我会通过私聊发送文件照片。"
+      }
+    ]
+  }
+}
