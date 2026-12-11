@@ -724,7 +724,7 @@ try {
     // Browser acceptance on frontend PRs; do not add another workflow or touch release jobs.
     if(process.env.GITHUB_EVENT_NAME==='pull_request'){
       let changed=false;
-      try{changed=!!require('child_process').execFileSync('git',['diff','--name-only','HEAD^','HEAD','--','index.html','data/home-modules-layout.js','data/history-v2.js','data/site-resource-loader.js','.github/scripts/test-home-browser.js'],{encoding:'utf8'}).trim()}catch(e){changed=true}
+      try{changed=!!require('child_process').execFileSync('git',['diff','--name-only','HEAD^','HEAD','--','index.html','data/home-modules-layout.js','data/history-v2.js','data/site-resource-loader.js','data/vocab-profile-ui.js','data/word-diagnosis-ui.js','.github/scripts/test-home-browser.js'],{encoding:'utf8'}).trim()}catch(e){changed=true}
       if(changed){
         try{const log=require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-home-browser.js')],{stdio:'pipe',timeout:100000});console.log(String(log));ok(true,'real Chromium browser: desktop cold start, index failure/retry and mobile AM/PM clicks')}
         catch(e){ok(false,'real Chromium browser acceptance: '+String(e.stderr||e.message).slice(-4000))}
@@ -832,13 +832,13 @@ try {
     ok(indexHtml.includes('data/weekly-memory-report.js?v=')&&indexHtml.indexOf('data/weekly-memory-report.js')<indexHtml.indexOf('data/vocab-profile-ui.js'),'profile manifest lists the weekly report before the profile UI');
     ok(!/setItem|removeItem|recordLessonWrong|markMastered/.test(wr),'weekly report never writes');
     ok(/MIN_SAMPLE=10/.test(wr)&&/样本不足/.test(ui)&&/age<7\|\|age>30/.test(wr),'retention uses formal answers on words 7-30 days after first teaching, with a 10-answer minimum');
-    ok(/\['week','本周'\]/.test(ui)&&/weeklyHTML\((data)?\)/.test(ui),'profile 本周 tab shows the weekly report');
+    ok((process.env.GUARD_BASELINE_TREE==='1'?/\['week','本周'\]|\['week','学习总览'\]/:/\['week','学习总览'\]/).test(ui)&&/weeklyHTML\((data)?\)/.test(ui),'profile overview keeps the weekly report');
     // §57 (2026-11-17, user decision): 中文 → 选印尼语 sentence items in the review-phase AM quiz from am_zh2id.from.
     {const okNew57=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;const vl57=read('.github/scripts/validate-lesson-candidate.js'),hv57=read('data/history-v2.js'),rp57=JSON.parse(read('data/review-phase.json'));
     okNew57(rp57.am_zh2id&&rp57.am_zh2id.from==='2026-11-18'&&['PHASE_AM_ZH2ID_COUNT','PHASE_AM_ZH2ID_INVALID','PHASE_AM_ZH2ID_EASY'].every(c=>vl57.includes(c))&&hv57.includes('function zhQuizHtml(')&&hv57.includes('window.zqAfter=')&&hv57.includes("q.kind==='zh2id'"),'AM quiz 中文→选印尼语 items: dated rule, validator codes and recall-first rendering');}
     // §53 (2026-11-16, user decision): in the review phase the profile reports review, not new words.
     const okNew51=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
-    okNew51(ui.includes('function reviewWeeklyHTML(r)')&&ui.includes('本周课程复习到的词')&&ui.includes("data.active_master_pool==='exhausted'")&&ui.includes('if(!reviewOn(data))out.push([\'新词数量先不自动调整\'')&&read('data/ability-observation.js').includes('复习目标已生效')&&read('.github/scripts/build-vocab-profile.js').includes('review_phase:{active:phaseOn'),'profile switches to review-phase wording: new words finished, weekly review numbers, goals in force');
+    okNew51(ui.includes('function reviewWeeklyHTML(r)')&&(ui.includes('本周课程复习到的词')||ui.includes('课程复习词数'))&&ui.includes("data.active_master_pool==='exhausted'")&&ui.includes('if(!reviewOn(data))out.push([\'新词数量先不自动调整\'')&&read('data/ability-observation.js').includes('复习目标已生效')&&read('.github/scripts/build-vocab-profile.js').includes('review_phase:{active:phaseOn'),'profile switches to review-phase wording: new words finished, weekly review numbers, goals in force');
   }
 
   // 2026-11-16 (REGRESSION-GUARD §50): weekly serial story in review-phase AM, sentence audio, 会了 on review-cycle cards.
