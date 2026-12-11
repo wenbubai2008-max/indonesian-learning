@@ -1,0 +1,261 @@
+{
+  "date": "2026-12-11",
+  "session": "am",
+  "time": "08:00",
+  "day": 112,
+  "title": "08:00 早课｜Pak Harun Menelepon Sendiri · 哈伦先生自己打电话",
+  "phase": {
+    "theme_id": "health",
+    "day_role": "variation"
+  },
+  "story": {
+    "series": "Klinik Dekat Rumah · 家门口的诊所",
+    "episode": 5,
+    "previously_cn": "上集：哈伦先生没有下单买邻居推荐的药，自己写下了想问诊所的问题。迪娜发现诊所给的复诊时间和工作冲突。"
+  },
+  "vocab": [
+    {
+      "word": "rangkap",
+      "display": "rangkap",
+      "audio_text": "rangkap",
+      "cn": "（文件）份；一式几份",
+      "en": "copy; duplicate",
+      "root": "rangkap",
+      "root_cn": "成叠；重复",
+      "formation": "基础词。常用：rangkap dua（一式两份）、rangkap tiga（一式三份）。",
+      "example": "Panitia meminta formulir yang mencantumkan tempat lahir itu dibuat rangkap dua.",
+      "example_cn": "主办方要求那份填有出生地的表格一式两份。",
+      "synonym_note": "rangkap 也能表示兼任，如 rangkap jabatan。",
+      "is_oral_new": false
+    },
+    {
+      "word": "nyindir",
+      "display": "nyindir",
+      "audio_text": "nyindir",
+      "cn": "拿话影射；挖苦",
+      "en": "to make a snide remark",
+      "root": "sindir",
+      "root_cn": "影射；讽刺",
+      "formation": "sindir → menyindir；nyindir 是常见口语形。常用：suka nyindir（爱挖苦人）、nyindir teman（影射朋友）。",
+      "example": "Dia suka nyindir teman yang datang terlambat, tetapi hari ini dia sendiri yang telat.",
+      "example_cn": "他爱挖苦迟到的朋友，可今天迟到的倒是他自己。",
+      "synonym_note": "口语说 nyindir，正式表达用 menyindir。",
+      "is_oral_new": false
+    },
+    {
+      "word": "luar biasa",
+      "display": "luar biasa",
+      "audio_text": "luar biasa",
+      "cn": "非同寻常；太棒了",
+      "en": "extraordinary; amazing",
+      "root": "luar + biasa",
+      "root_cn": "外面＋寻常",
+      "formation": "luar + biasa 构成固定短语。常用：hasil yang luar biasa（非凡的成果）、luar biasa indah（美极了）。",
+      "example": "Pemandangannya luar biasa indah saat kami mendaki pagi-pagi.",
+      "example_cn": "我们一早登山时，景色美极了。",
+      "synonym_note": "也能强调负面的程度，例如 panas luar biasa（热得厉害）。",
+      "is_oral_new": false
+    },
+    {
+      "word": "rapat",
+      "display": "rapat",
+      "audio_text": "rapat",
+      "cn": "会议；开会",
+      "en": "meeting; to meet",
+      "root": "rapat",
+      "root_cn": "会议；紧密",
+      "formation": "基础词。会议义常用：ikut rapat（参加会议）、ruang rapat（会议室）。",
+      "example": "Sebelum masuk ruang rapat, Dina melepas jasnya karena gerah.",
+      "example_cn": "进去开会前，迪娜觉得闷热，脱下了西装外套。",
+      "synonym_note": "在 tutup rapat（关严）里，rapat 表示紧密。",
+      "is_oral_new": false
+    },
+    {
+      "word": "wilayah",
+      "display": "wilayah",
+      "audio_text": "wilayah",
+      "cn": "地区；范围",
+      "en": "region; area",
+      "root": "wilayah",
+      "root_cn": "区域；范围",
+      "formation": "基础词。常用：wilayah kerja（工作辖区）、wilayah pesisir（沿海地区）。",
+      "example": "Toko itu mengirim barang ke beberapa wilayah di bagian tenggara negara ini.",
+      "example_cn": "那家店向这个国家东南部的几个地区发货。",
+      "synonym_note": "wilayah 常用来谈范围；daerah 常直接指某个地方，两者经常有重叠。",
+      "is_oral_new": false
+    },
+    {
+      "word": "omzet",
+      "display": "omzet",
+      "audio_text": "omzet",
+      "cn": "营业额",
+      "en": "turnover; gross sales",
+      "root": "omzet",
+      "root_cn": "营业额",
+      "formation": "借词。常用：omzet bulanan（月营业额）、omzet naik（营业额上升）。",
+      "example": "Omzet toko kebaya naik menjelang Lebaran, tetapi biaya kain juga naik.",
+      "example_cn": "开斋节前，可巴雅服装店的营业额涨了，布料成本也涨了。",
+      "synonym_note": "omzet 看销售收入，laba 看扣掉成本后赚了多少。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "rangkap",
+    "nyindir",
+    "luar biasa",
+    "rapat",
+    "wilayah",
+    "omzet"
+  ],
+  "review_vocab": [
+    "maupun",
+    "asuransi",
+    "kelewatan",
+    "langkah",
+    "lapangan"
+  ],
+  "sentences": [
+    {
+      "text": "Pukul empat cocok untuk Dina maupun Pak Harun.",
+      "cn": "下午四点对迪娜和哈伦先生都合适。"
+    },
+    {
+      "text": "Pak Harun bertanya kepada Rini apakah ia perlu membawa kartu asuransi.",
+      "cn": "哈伦先生问莉妮是否需要带保险卡。"
+    },
+    {
+      "text": "Yah, pasang alarm aja biar jadwalnya nggak kelewatan.",
+      "cn": "爸，设个闹钟吧，免得错过预约。（aja = saja，biar = supaya，nggak = tidak）"
+    },
+    {
+      "text": "Langkah pertama Pak Harun adalah menelepon klinik untuk mencari waktu yang kosong pada sore hari.",
+      "cn": "哈伦先生第一步是打电话给诊所询问下午的时间。"
+    },
+    {
+      "text": "Kalau sudah isi bensin, Dina akan menjemput Ayah di dekat lapangan.",
+      "cn": "加完油后，迪娜会去球场附近接爸爸。"
+    }
+  ],
+  "reading": {
+    "title": "Pak Harun Menelepon Sendiri · 哈伦先生自己打电话",
+    "text": "Jumat pagi, Dina harus ikut rapat pada jam yang sama dengan jadwal kontrol Pak Harun. Dina sempat menawarkan diri untuk izin, tetapi ayahnya ingin mencoba mengurus jadwalnya sendiri. Ia membuka map, mengambil catatan yang ditulisnya kemarin, lalu menelepon klinik.\n\n“Selamat pagi, Mbak Rini. Apa boleh saya geser jadwal kontrol ke sore hari? Anak saya ada rapat pagi ini,” katanya. Rini mengecek jadwal. Dokter masih bisa menerima pasien pukul empat sore. Rini juga mengingatkan Pak Harun untuk membawa hasil pemeriksaan. Pak Harun menulis jamnya di kalender supaya tidak kelewatan.\n\nSaat Dina keluar dari kamar, Pak Harun sudah menutup telepon. “Jam empat, Nak. Kalau kamu masih kerja, Ayah akan berangkat sendiri.” Dina menunjuk tulisan di kalender sambil tersenyum. “Jam empat aku sudah bisa, Yah. Kita berangkat bareng.”",
+    "cn": "星期五早上，迪娜要在哈伦先生复诊的同一时间开会。迪娜提出可以请假，但爸爸想试着自己调整时间。他打开文件夹，拿出昨天写的笔记，然后打给诊所。\n\n“早上好，莉妮。可以把我的复诊改到下午吗？我女儿今天早上要开会。”他说。莉妮查了时间。医生下午四点还可以接诊。莉妮又提醒哈伦先生带上检查结果。哈伦先生把时间写在日历上，免得错过。\n\n迪娜走出房间时，哈伦先生已经挂了电话。“四点，孩子。如果你还在工作，爸爸就自己去。”迪娜笑着指了指日历上的字。“爸，四点我就有空了。咱们一起去。”"
+  },
+  "quiz": [
+    {
+      "question": "Bagaimana akhirnya Pak Harun mengatasi benturan jadwal itu?",
+      "options": [
+        "Ia tetap pergi pagi hari tanpa ditemani Dina.",
+        "Ia mengatur waktu baru saat Dina bisa ikut.",
+        "Ia meminta Dina izin dari rapat pagi itu.",
+        "Ia menunda kunjungan sampai hari berikutnya."
+      ],
+      "answer_index": 1,
+      "answer": "Ia mengatur waktu baru saat Dina bisa ikut.",
+      "explain": "B对，爸爸把复诊换到同一天下午，迪娜也能陪同。A仍是早上；C是迪娜起初的提议；D把日期改成了隔天。"
+    },
+    {
+      "question": "我昨天错过了和医生的预约。",
+      "options": [
+        "Saya hampir kelewatan janji dengan dokter kemarin.",
+        "Saya kelewatan janji dengan dokter tadi pagi.",
+        "Saya tidak kelewatan janji dengan dokter kemarin.",
+        "Saya kelewatan janji dengan dokter kemarin."
+      ],
+      "answer_index": 3,
+      "answer": "Saya kelewatan janji dengan dokter kemarin.",
+      "explain": "D对。A只是差点错过；B变成今天早上；C表示没错过。也常说 melewatkan janji。",
+      "kind": "zh2id",
+      "target": "kelewatan",
+      "point": "实际错过、差点错过与时间表达"
+    },
+    {
+      "question": "请把这份表格准备成一式两份。",
+      "options": [
+        "Tolong siapkan formulir ini rangkap dua.",
+        "Tolong simpan formulir ini rangkap dua.",
+        "Tolong siapkan formulir ini rangkap tiga.",
+        "Tolong siapkan formulir itu rangkap dua."
+      ],
+      "answer_index": 0,
+      "answer": "Tolong siapkan formulir ini rangkap dua.",
+      "explain": "A对。B是收好；C变成三份；D用 itu 指那份。口语里也会说 bikin dua rangkap。",
+      "kind": "zh2id",
+      "target": "rangkap",
+      "point": "文件份数及 ini 与 itu"
+    }
+  ],
+  "output": {
+    "task": "你是哈伦先生。假设诊所四点也满了，而且迪娜要开会到五点。说明改约的原因，问要带几份表格，并说五点后有号时你怎么去。",
+    "frame": "Anak saya ada …… . Apa boleh saya bawa formulir …… ? Kalau ……, saya akan datang sendiri.",
+    "reference_answer": "Anak saya ada rapat sampai pukul lima. Apa boleh saya bawa formulir rangkap dua? Kalau dokter masih ada setelah pukul lima, saya akan datang sendiri.",
+    "reference_cn": "我女儿要开会到五点。可以带一式两份的表格吗？如果医生五点后还在，我就自己过来。"
+  },
+  "review": [
+    "三秒回想：影射别人、非同寻常、工作辖区、营业额，分别怎么说？卡住再看词卡。",
+    "试着解释 omzet naik 还不能推出 laba naik 的原因。再用一句话区分直说和 nyindir。",
+    "用三句骨架完成改约。说完确认自己讲清了原因、份数和能过去的条件。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "id": "maupun",
+        "cn": "以及；和……都"
+      },
+      {
+        "id": "asuransi",
+        "cn": "保险"
+      },
+      {
+        "id": "kelewatan",
+        "cn": "错过；没赶上"
+      },
+      {
+        "id": "langkah",
+        "cn": "步骤；步"
+      },
+      {
+        "id": "lapangan",
+        "cn": "球场；空地"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "omzet",
+            "cn": "营业额"
+          },
+          {
+            "id": "laba",
+            "cn": "利润"
+          }
+        ],
+        "note": "omzet 看卖了多少钱；laba 看扣掉成本后赚了多少。营业额增加时，如果成本涨得更多，利润仍可能下降。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "rangkap",
+      "nyindir",
+      "luar biasa"
+    ],
+    "patterns": [
+      {
+        "pattern": "Apa boleh …?",
+        "cn": "可以……吗？",
+        "function": "ask-advice",
+        "example": "Apa boleh saya geser jadwal kontrol ke sore hari?",
+        "example_cn": "可以把我的复诊改到下午吗？"
+      },
+      {
+        "pattern": "Kalau …, saya akan …",
+        "cn": "如果……，我会……",
+        "function": "ask-leave",
+        "example": "Kalau dokter masih ada setelah pukul lima, saya akan datang sendiri.",
+        "example_cn": "如果医生五点后还在，我就自己过来。"
+      }
+    ]
+  }
+}
