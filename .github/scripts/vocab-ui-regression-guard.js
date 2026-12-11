@@ -105,7 +105,7 @@ try{
   ok(listenUi.includes('const allowed=rootCoachEligible(),used=new Set(state.queue.map')&&listenUi.includes('allowed&&!allowed.has(k)')&&!listenUi.includes('state.queue.splice('),'listening contrasts must not inject unreserved scored questions');
   ok(automation.includes("st.last_result=result.kind==='self_checked'?'self_checked':'right'"),'stage-three self-assessment must retain its own evidence type');
 
-  ok(quick.includes('openQuickPracticeWordV2')&&listenUi.includes('openWord:openWord')&&read('data/site-resource-loader.js').includes('root.openListeningWordTarget=word=>openListening(word)'),'quick and listening practice must support exact-word entry');
+  ok(read('data/site-resource-loader.js').includes('root.openQuickPracticeWordV2=word=>openQuick(word)')&&listenUi.includes('openWord:openWord')&&read('data/site-resource-loader.js').includes('root.openListeningWordTarget=word=>openListening(word)'),'quick and listening practice must support exact-word entry');
   ok(profileEvidence.includes('indo_vocab_profile_evidence_v2')&&profileEvidence.includes('DAILY_VOCAB_DB'),'local evidence must limit observations to formally taught words');
   ok(profileEvidence.includes('quick-practice-updated')&&profileEvidence.includes('listening-answer-recorded')&&profileEvidence.includes('automation-training-updated'),'profile must capture all three actual training result events');
   ok(listenUi.includes("new CustomEvent('listening-answer-recorded'"),'listening module must emit per-answer evidence');
