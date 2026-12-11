@@ -153,6 +153,17 @@ async function connect(url){
  await wait(()=>evalJS("!!document.querySelector('#listeningWordBody .listenOption')"),'actual listening exercise has answer options');
  const answer=await evalJS("document.querySelector('#listeningWordBody .listenOption')?.textContent");assert(answer?.trim(),'nonempty real answer choices');
  console.log('BROWSER PASS: lazy listening entry and real exercise options');
+ // Before moving either vocabulary bank off the homepage, cover the remaining consumers.
+ await click('#listeningWords .navHome');
+ await click('.homeShortcutQuick');
+ await wait(()=>evalJS("document.getElementById('quickPractice')?.classList.contains('active')&&!!document.querySelector('#quickPracticeBody .v2-q .v2-opts button')?.textContent.trim()"),'actual quick practice answer options');
+ await click('#quickPractice .navHome');
+ await click('.homeShortcutAuto');
+ await wait(()=>evalJS("document.getElementById('automationTraining')?.classList.contains('active')&&!!document.querySelector('#automationTrainingBody .autoCard .autoTask')?.textContent.trim()"),'actual automatic training task');
+ await click('#automationTraining .navHome');
+ await click('[data-home-module="weak"]');
+ await wait(()=>evalJS("document.getElementById('weakness')?.classList.contains('active')&&!!document.querySelector('#weaknessBody .weakRestoreBtn')"),'actual weakness entry');
+ console.log('BROWSER PASS: quick practice, automatic training and weakness entry');
 
 })().catch(e=>{console.error(e.stack||e);console.error(chromeLog);process.exitCode=1}).finally(async()=>{
  try{ws?.close()}catch(e){}

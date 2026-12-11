@@ -3,12 +3,14 @@ const ROOT=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(ROO
 const index=read('index.html'),source=read('data/site-resource-loader.js');
 const urls=[...index.match(/<template id="profileModuleScripts">([\s\S]*?)<\/template>/)[1].matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]);
 const tick=async()=>{for(let i=0;i<30;i++)await Promise.resolve()};
-function harness(startActive=false){
+function harness(startActive=false,inertBanks=false){
   let active=startActive,selected='today',renders=0;
   const pending=new Map(),requests=[],retry={},body={innerHTML:'',querySelector:()=>retry};
   const root={DAILY_VOCAB_DB:[{word:'satu',cn:'一'}],EMBEDDED_DB:[{word:'dua',cn:'二'}],applyDailyVocabExamples(){},console:{warn(){}},go(id){active=id==='vocabProfileDetail';if(active)root.loadVocabProfileDetail();}};
   const banks=['daily-vocab-data.js','vocab-data.js','daily-vocab-examples.js'].map(file=>index.match(new RegExp('<script src="(data/'+file.replace('.','\\.')+'\\?[^"]+)"'))[1]);
-  const doc={querySelector(q){const file=banks.find(x=>q.includes(x.split('?')[0]+'?'));return file?{getAttribute:()=>file}:null},getElementById(id){
+  function bankTag(q){const file=banks.find(x=>q.includes(x.split('?')[0]+'?'));return file?{getAttribute:()=>file}:null}
+  const doc={querySelector(q){return inertBanks?null:bankTag(q)},getElementById(id){
+    if(id==='vocabBankScripts'&&inertBanks)return {content:{querySelector:bankTag}};
     if(id==='vocabProfileDetail')return {classList:{contains:k=>k==='active'&&active}};
     if(id==='vpDetailBody')return body;
     if(id==='profileModuleScripts')return {content:{querySelectorAll:()=>urls.map(url=>({getAttribute:()=>url}))}};
@@ -61,6 +63,13 @@ function harness(startActive=false){
   const failed=assert.rejects(mp,/模块加载失败/);e.pending.get(e.banks[1]).onerror();await failed;
   const retryMaster=api.ensureMasterVocab();await tick();e.root.EMBEDDED_DB=master;e.pending.get(e.banks[1]).onload();assert.strictEqual(await retryMaster,master);
   assert(!e.root.VocabController,'data readiness never installs the vocabulary controller');
+  const inert=harness(false,true);
+  delete inert.root.EMBEDDED_DB;delete inert.root.DAILY_VOCAB_DB;
+  assert.equal(inert.requests.length,0,'inert manifest does not initiate requests');
+  const onlyOld=inert.root.SiteResources.ensureMasterVocab();await tick();
+  assert.deepStrictEqual(inert.requests,[inert.banks[1]],'only the requested bank loads from the inert manifest');
+  inert.root.EMBEDDED_DB=master;inert.pending.get(inert.banks[1]).onload();assert.strictEqual(await onlyOld,master);
+  assert.equal(inert.root.DAILY_VOCAB_DB,undefined,'the other bank remains unloaded');
   const f=harness();delete f.root.DAILY_VOCAB_DB;delete f.root.applyDailyVocabExamples;
   const recover=f.root.SiteResources.ensureDailyVocab();await tick();f.root.DAILY_VOCAB_DB=daily;f.pending.get(f.banks[0]).onload();await tick();assert.deepStrictEqual(f.requests,[f.banks[0],f.banks[2]]);
   let applied=0;f.root.applyDailyVocabExamples=()=>applied++;f.pending.get(f.banks[2]).onload();assert.strictEqual(await recover,daily);assert.equal(applied,1);

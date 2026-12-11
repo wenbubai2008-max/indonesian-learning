@@ -21,7 +21,9 @@
     master:{global:'EMBEDDED_DB',file:'vocab-data.js'}
   },bankRequests=new Map();
   function bankSource(file){
-    const tag=doc.querySelector('script[src^="data/'+file+'?"]');
+    const selector='script[src^="data/'+file+'?"]';
+    // Accept a future inert manifest without changing existing eager requests.
+    const tag=doc.querySelector(selector)||doc.getElementById('vocabBankScripts')?.content?.querySelector(selector);
     if(!tag)throw Error('缺少词库资源入口：'+file);
     return tag.getAttribute('src');
   }
