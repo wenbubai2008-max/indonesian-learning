@@ -929,7 +929,12 @@ try {
   {
     const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
     const lk=read('data/reading-word-lookup.js');
-    okNew(lk.includes('function repairMachineMeanings()')&&lk.includes("includes('manual_unknown')")&&/function curatedMeanings\(\)[\s\S]{0,200}DAILY_VOCAB_DB[\s\S]{0,120}MASTER_VOCAB_OBJECTS/.test(lk)&&!/function curatedMeanings\(\)[\s\S]{0,300}UNFAMILIAR_VOCAB_DB/.test(lk)&&lk.includes('setTimeout(repairMachineMeanings,1500)')&&lk.includes('meanings.get(k)'),'lookup: curated meanings (lesson + master only) replace machine meanings on 加入陌生词 records at boot');
+    okNew(lk.includes('function repairMachineMeanings()')&&lk.includes("includes('manual_unknown')")&&/function curatedMeanings\(targetKeys\)[\s\S]{0,200}DAILY_VOCAB_DB[\s\S]{0,120}MASTER_VOCAB_OBJECTS/.test(lk)&&!/function curatedMeanings\(targetKeys\)[\s\S]{0,300}UNFAMILIAR_VOCAB_DB/.test(lk)&&lk.includes('setTimeout(repairMachineMeanings,1500)')&&lk.includes('meanings.get(k)'),'lookup: curated meanings (lesson + master only) replace machine meanings on 加入陌生词 records at boot');
+  }
+
+  if(process.env.GUARD_BASELINE_TREE!=='1'){
+    try{require('child_process').execFileSync(process.execPath,[rel('.github/scripts/test-targeted-bank-maintenance.js')],{stdio:'pipe'});ok(true,'targeted maintenance preserves historical signals and curated meanings without empty-bank scans')}
+    catch(e){ok(false,'targeted bank maintenance: '+String(e.stderr||e.message))}
   }
 
   // 2026-10-18 (REGRESSION-GUARD §33): 带学模式 — a view over the lesson's own content; own progress key only.

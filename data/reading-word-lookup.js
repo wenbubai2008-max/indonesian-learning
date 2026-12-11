@@ -255,20 +255,22 @@
   // machine translation of the bare word, which can be badly wrong. Once a lesson (DAILY_VOCAB_DB) or the master list has a
   // curated meaning for that exact word, the curated meaning replaces the machine one — only for 加入陌生词 records
   // (reason manual_unknown), only cn/en/root fields, idempotent. Runs on every device, so each one repairs its own pool.
-  function curatedMeanings(){
+  function curatedMeanings(targetKeys){
     const best=new Map();
     [].concat(Array.isArray(window.DAILY_VOCAB_DB)?window.DAILY_VOCAB_DB:[],Array.isArray(window.MASTER_VOCAB_OBJECTS)?window.MASTER_VOCAB_OBJECTS:[]).forEach(function(x){
       if(!x||!x.cn||String(x.cn).trim()==='')return;
-      const k=norm(x.word),old=best.get(k);
+      const k=norm(x.word);if(!targetKeys.has(k))return;
+      const old=best.get(k);
       if(!old||String(x.last_seen||x.date||'')>String(old.last_seen||old.date||''))best.set(k,x);
     });
     return best;
   }
   function repairMachineMeanings(){
     const p=weakPool();if(!p||typeof p.all!=='function'||typeof p.enrich!=='function')return 0;
-    let n=0;const um=unknownMap(),meanings=curatedMeanings();let umChanged=false;
-    p.all().forEach(function(r){
-      if(!r||!r.word||![].concat(r.reasons||[],r.reason_history||[]).includes('manual_unknown'))return;
+    const targets=p.all().filter(r=>r&&r.word&&[].concat(r.reasons||[],r.reason_history||[]).includes('manual_unknown'));
+    if(!targets.length)return 0;
+    let n=0;const um=unknownMap(),meanings=curatedMeanings(new Set(targets.map(r=>norm(r.word))));let umChanged=false;
+    targets.forEach(function(r){
       const k=norm(r.word),c=meanings.get(k);if(!c)return;
       if(String(r.cn||'').trim()===String(c.cn).trim())return;
       p.enrich(k,{cn:c.cn,en:c.en||'',root:c.root||'',root_cn:c.root_cn||''});n++;
