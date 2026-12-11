@@ -12,6 +12,7 @@ assert(browser,'Chrome/Chromium required for front-end browser acceptance');
 const profile=fs.mkdtempSync(path.join(os.tmpdir(),'indo-home-browser-'));
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const requests=[],bankPending=[],indexPending=[],syncPending=[];let holdBank=true,holdIndex=true,holdSync=true,chrome,ws,server,chromeLog='';
+const isBank=p=>p===prefix+'data/vocab-data.js'||p===prefix+'data/daily-vocab-data.js';
 function sendFile(res,file){
  const ext=path.extname(file),mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp'}[ext]||'application/octet-stream';
  try{const bytes=fs.readFileSync(file);res.writeHead(200,{'Content-Type':mime+'; charset=utf-8','Cache-Control':'no-store'});res.end(bytes)}
@@ -34,7 +35,7 @@ async function connect(url){
   if(req.method!=='GET'||!p.startsWith(prefix)){res.writeHead(403);res.end();return}
   const file=path.resolve(root,decodeURIComponent(p.slice(prefix.length)||'index.html'));
   if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return}
-  if(p===prefix+'data/vocab-data.js'&&holdBank){bankPending.push(()=>sendFile(res,file));return}
+  if(isBank(p)&&holdBank){bankPending.push(()=>sendFile(res,file));return}
   if(p===prefix+'data/daily/index.json'&&holdIndex){indexPending.push(ok=>{if(ok)sendFile(res,file);else{res.writeHead(500);res.end('Simulated index failure')}});return}
   if(p===prefix+'data/weakness-sync-client.js'&&holdSync){syncPending.push(()=>sendFile(res,file));return}
   sendFile(res,file);
@@ -73,16 +74,24 @@ async function connect(url){
  const navHome=()=>click('#daily .navHome');
  await c('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
  await c('Page.navigate',{url:origin+prefix+'index.html'});
- await wait(()=>evalJS("typeof openHomeLesson==='function'&&document.readyState==='loading'"),'early inline ready before delayed vocab');
- await wait(()=>indexPending.length&&bankPending.length,'index started while vocab response still blocked');
+ await wait(()=>evalJS("typeof openHomeLesson==='function'&&document.readyState==='complete'"),'homepage ready while bank responses would be blocked');
+ await wait(()=>indexPending.length,'index starts independently');
+ await delay(2200);
+ assert.equal(requests.filter(isBank).length,0,'cold homepage must make zero requests for both complete banks');
+ assert(!requests.some(p=>/\/master-vocab-data(?:-2|-3)?\.js$/.test(p)),'cold homepage does not fetch 977 master bank either');
+ console.log('BROWSER PASS: cold homepage makes zero full or master vocabulary bank requests');
  assert(await visibleCards(),'all six tool cards visible before script chain finishes');
  assert(await evalJS("!document.getElementById('vocabCoachHome')"),'retired daily plan card absent from first paint');
  assert(await status('pm','正在检查'),'pending index is checking, not missing');
  await click('#pmEntry');
  await wait(()=>requests.includes(prefix+'data/daily/'+today+'-pm.json'),'early click requests actual PM while banks/index blocked');
- assert(await evalJS("document.getElementById('pmEntry').textContent==='正在读取课程…'"),'early click shows feedback');
+ await wait(()=>lessonVisible('pm'),'actual PM body rendered before index or either bank returns');
+ assert(holdBank,'lesson opens while both full bank responses are still blocked');
+ assert(!requests.includes(prefix+'data/vocab-data.js'),'ordinary course never requests the old base bank');
+ await wait(()=>evalJS("!!document.querySelector('#dailyBody .dailyFixChoice[data-correct=\"1\"]')"),'actual lesson test available while banks held');
+ await click('#dailyBody .dailyFixChoice[data-correct="1"]');
+ assert(await evalJS("Array.from(document.querySelectorAll('#dailyBody .dailyFixFeedback')).some(e=>e.textContent.trim())"),'actual lesson answer works without banks');
  holdBank=false;bankPending.splice(0).forEach(fn=>fn());
- await wait(()=>lessonVisible('pm'),'actual PM body rendered before index returns');
  assert(holdIndex&&indexPending.length>0,'PM is independent from the pending index');
  console.log('BROWSER PASS: desktop cold start, all tools visible, early PM click, lesson before index');
  holdIndex=false;indexPending.splice(0).forEach(fn=>fn(false));
@@ -103,9 +112,14 @@ async function connect(url){
  await navHome();await click('#amEntry');await wait(()=>lessonVisible('am'),'mobile AM entry');
  console.log('BROWSER PASS: mobile 390px, completion record, real AM/PM clicks');
  await navHome();
- const before=requests.filter(p=>p===prefix+'data/daily-vocab-data.js'||p===prefix+'data/vocab-data.js').length;
- assert(await evalJS("Promise.all([SiteResources.ensureDailyVocab(),SiteResources.ensureMasterVocab()]).then(([d,m])=>d===DAILY_VOCAB_DB&&m===EMBEDDED_DB&&d.length>0&&m.length>0)"),'real bank APIs return the original loaded arrays');
- assert.equal(requests.filter(p=>p===prefix+'data/daily-vocab-data.js'||p===prefix+'data/vocab-data.js').length,before,'no duplicate bank fetch');
+ assert(!requests.includes(prefix+'data/vocab-data.js'),'old base bank absent until a real consumer requests it');
+ await click('.homeShortcutQuick');
+ await wait(()=>evalJS("!!document.querySelector('#quickPracticeBody .v2-opts button')"),'first actual quick practice fetches missing bank');
+ assert.equal(requests.filter(p=>p===prefix+'data/vocab-data.js').length,1,'quick practice fetches old bank once');
+ await click('#quickPractice .navHome');
+ const before=requests.filter(isBank).length;
+ assert(await evalJS("Promise.all([SiteResources.ensureDailyVocab(),SiteResources.ensureMasterVocab()]).then(([d,m])=>d===DAILY_VOCAB_DB&&m===EMBEDDED_DB&&d.length>0&&m.length>0)"),'real bank APIs return original arrays');
+ assert.equal(requests.filter(isBank).length,before,'no duplicate bank fetch');
  await click('#openVocabProfile');
  await wait(()=>evalJS("document.getElementById('vocabProfileDetail')?.classList.contains('active')&&typeof window.WordDiagnosisUI==='object'&&document.querySelector('#vpDetailBody')?.innerText.includes('本周')"),'profile opens through the shared daily bank');
  console.log('BROWSER PASS: original bank arrays reused and actual profile click');
@@ -153,6 +167,17 @@ async function connect(url){
  await wait(()=>evalJS("!!document.querySelector('#listeningWordBody .listenOption')"),'actual listening exercise has answer options');
  const answer=await evalJS("document.querySelector('#listeningWordBody .listenOption')?.textContent");assert(answer?.trim(),'nonempty real answer choices');
  console.log('BROWSER PASS: lazy listening entry and real exercise options');
+ // Before moving either vocabulary bank off the homepage, cover the remaining consumers.
+ await click('#listeningWords .navHome');
+ await click('.homeShortcutQuick');
+ await wait(()=>evalJS("document.getElementById('quickPractice')?.classList.contains('active')&&!!document.querySelector('#quickPracticeBody .v2-q .v2-opts button')?.textContent.trim()"),'actual quick practice answer options');
+ await click('#quickPractice .navHome');
+ await click('.homeShortcutAuto');
+ await wait(()=>evalJS("document.getElementById('automationTraining')?.classList.contains('active')&&!!document.querySelector('#automationTrainingBody .autoCard .autoTask')?.textContent.trim()"),'actual automatic training task');
+ await click('#automationTraining .navHome');
+ await click('[data-home-module="weak"]');
+ await wait(()=>evalJS("document.getElementById('weakness')?.classList.contains('active')&&!!document.querySelector('#weaknessBody .weakRestoreBtn')"),'actual weakness entry');
+ console.log('BROWSER PASS: quick practice, automatic training and weakness entry');
 
 })().catch(e=>{console.error(e.stack||e);console.error(chromeLog);process.exitCode=1}).finally(async()=>{
  try{ws?.close()}catch(e){}

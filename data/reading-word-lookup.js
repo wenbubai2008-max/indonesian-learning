@@ -227,8 +227,14 @@
     saveStore('indo_unknown_words',m);window.dispatchEvent(new CustomEvent('unknown-vocab-changed'));enqueueWeakExampleTranslation(item.word,item);
   }
 
-  function show(raw,rect,node){
-    const hit=lookup(raw,node);if(!hit)return;hide();ensureStyle();
+  async function show(raw,rect,node){
+    hide();ensureStyle();const ticket=popupSeq;
+    if(window.SiteResources&&(!window.SiteResources.banksReady()||!window.MASTER_VOCAB_OBJECTS?.length)){
+      try{await window.SiteResources.ensureTrainingBanks();}
+      catch(e){if(ticket===popupSeq&&node.isConnected){popup=document.createElement('div');popup.className='rw-popup';popup.textContent='词库加载失败，请重新划词重试';popup.style.left=Math.max(8,rect.left)+'px';popup.style.top=Math.max(8,rect.bottom+8)+'px';document.body.appendChild(popup);}return;}
+      if(ticket!==popupSeq||!node.isConnected)return;
+    }
+    const hit=lookup(raw,node);if(!hit)return;
     const seq=popupSeq,added=isUnknown(hit.base||hit.word);popup=document.createElement('div');popup.className='rw-popup';
     popup.innerHTML='<div class="rw-word">'+escapeHtml(hit.word)+'</div><div class="'+(hit.cn?'rw-cn':'rw-empty')+'">'+escapeHtml(hit.cn||'查询中文释义…')+'</div><div class="rw-actions"><button class="rw-add '+(added?'added':'')+'" type="button">'+(added?'✓ 已在弱项':'＋ 加入陌生词')+'</button></div>';
     const currentPopup=popup,cnEl=popup.children[1],btn=popup.querySelector('.rw-add');
@@ -269,6 +275,7 @@
     const p=weakPool();if(!p||typeof p.all!=='function'||typeof p.enrich!=='function')return 0;
     const targets=p.all().filter(r=>r&&r.word&&[].concat(r.reasons||[],r.reason_history||[]).includes('manual_unknown'));
     if(!targets.length)return 0;
+    if(window.SiteResources&&(!Array.isArray(window.DAILY_VOCAB_DB)||!window.MASTER_VOCAB_OBJECTS?.length))return 0;
     let n=0;const um=unknownMap(),meanings=curatedMeanings(new Set(targets.map(r=>norm(r.word))));let umChanged=false;
     targets.forEach(function(r){
       const k=norm(r.word),c=meanings.get(k);if(!c)return;
@@ -283,6 +290,6 @@
   window.ReadingLookupRepair=repairMachineMeanings;
   let repairTimer;
   function scheduleMeaningRepair(){clearTimeout(repairTimer);repairTimer=setTimeout(repairMachineMeanings,1500);}
-  function boot(){ensureStyle();seedOldMissingOnce();scheduleWeakWorker(800);scheduleMeaningRepair();window.addEventListener('vocab-controller-ready',scheduleMeaningRepair);}
+  function boot(){ensureStyle();seedOldMissingOnce();scheduleWeakWorker(800);scheduleMeaningRepair();window.addEventListener('vocab-controller-ready',scheduleMeaningRepair);window.addEventListener('vocab-bank-ready',scheduleMeaningRepair);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();

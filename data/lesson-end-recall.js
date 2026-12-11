@@ -143,6 +143,12 @@
     const cur=currentLesson();if(!cur||cur.date!==jkt(Date.now()))return; // today's lesson only
     const old=body.querySelector('.lessonRecall');
     if(old){place(body,old,cur.btn);return;} // later sections (test, review) may be added after us: stay last
+    if(root.SiteResources&&!Array.isArray(root.DAILY_VOCAB_DB)){
+      if(body.querySelector('.lessonRecallLoad'))return;
+      const note=document.createElement('div');note.className='lessonRecallLoad';note.textContent='正在准备课末回想（不影响阅读和答题）…';place(body,note,cur.btn);
+      root.SiteResources.ensureDailyVocab().then(()=>{note.remove();inject();}).catch(()=>{if(note.isConnected){note.innerHTML='课末回想暂未加载。<button type="button" class="secondary">重试</button>';note.querySelector('button').onclick=()=>{note.remove();inject()};}});
+      return;
+    }
     const words=select(cur.date,cur.session);if(!words.length)return;
     css();
     const sec=document.createElement('section');sec.className='dailyFixSec lessonRecall';sec.dataset.lesson=cur.date+'-'+cur.session;

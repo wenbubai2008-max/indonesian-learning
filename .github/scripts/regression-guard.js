@@ -719,7 +719,7 @@ try {
 
   if(process.env.GUARD_BASELINE_TREE!=='1'){
     ok(!/\{key:'(?:quick|automation)'/.test(layout)&&!layout.includes('setTimeout(function(){renderHomeModules()')&&!/data-home-module="(?:quick|automation)"[^>]*>/.test(staticHome?.[1]||''),'hidden duplicate training cards are not created');
-    ok(indexHtml.indexOf('loadArchive();\n</script>')<indexHtml.indexOf('<script src="data/vocab-data.js')&&indexHtml.includes('window.openHomeLesson=openHomeLesson'),'index starts before vocabulary; early course click is wired');
+    ok(indexHtml.indexOf('loadArchive();\n</script>')<indexHtml.indexOf('<template id="vocabBankScripts">')&&indexHtml.includes('window.openHomeLesson=openHomeLesson'),'index starts before vocabulary; early course click is wired');
     try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-home-first-paint.js')],{stdio:'pipe'});ok(true,'homepage early status, click replay and index failure/retry tests pass')}catch(e){ok(false,'homepage early status test: '+String(e.stderr||e.message))}
     // Browser acceptance on frontend PRs; do not add another workflow or touch release jobs.
     if(process.env.GITHUB_EVENT_NAME==='pull_request'){
@@ -1231,14 +1231,16 @@ try {
     const eager=indexHtml.replace(/<template\b[^>]*>[\s\S]*?<\/template>/g,'');
     ok(JSON.stringify(profileScripts)===JSON.stringify(expectedProfile)&&expectedProfile.every(f=>!eager.includes('<script src="'+f+'?')),'all five profile scripts are inert on home and retain manifest dependency order');
     ok(eager.includes('id="vocabProfileDetail"')&&eager.includes('id="vpDetailBody"')&&eager.includes('data/site-resource-loader.js?v='),'static profile route and shared loader are available before history restore');
-    ok(eager.includes('data/vocab-data.js?v=')&&eager.includes('data/daily-vocab-data.js?v='),'bank migration foundation preserves the original eager startup until consumers are migrated');
+    const bankTemplate=indexHtml.match(/<template id="vocabBankScripts">([\s\S]*?)<\/template>/);
+    const bankFiles=['data/vocab-data.js','data/daily-vocab-data.js','data/daily-vocab-examples.js'];
+    ok(bankFiles.every(f=>bankTemplate?.[1].includes(f+'?')&&!eager.includes('<script src="'+f+'?')),'both full banks and example data must be absent from the eager homepage execution chain');
     const readingTemplate=indexHtml.match(/<template id="readingModuleScripts">([\s\S]*?)<\/template>/);
     const readingScripts=[...(readingTemplate?.[1]||'').matchAll(/<script\s+src="([^"]+)"><\/script>/g)].map(m=>m[1].split('?')[0]);
     ok(JSON.stringify(readingScripts)===JSON.stringify(['data/reading-sync.js','data/extensive-reading-history-ui.js'])&&readingScripts.every(f=>!eager.includes('<script src="'+f+'?')),'both reading UI scripts are inert until a reading route is opened');
     const listeningTemplate=indexHtml.match(/<template id="listeningModuleScripts">([\s\S]*?)<\/template>/);
     ok(listeningTemplate?.[1].includes('data/listening-word-training.js?v=')&&!eager.includes('<script src="data/listening-word-training.js?')&&read('data/site-resource-loader.js').includes('root.refreshListeningHomeCard=refreshListeningHomeCard'),'listening UI is inert; homepage badge reads the local counter independently');
     const runtimeLoader=read('data/vocab-memory-feedback.js');
-    ok(runtimeLoader.includes('window.ensureVocabCore=ensureVocabCore')&&runtimeLoader.includes('window.prepareVocabPage=prepareVocabPage')&&layout.includes("actual==='vocab'&&typeof window.prepareVocabPage"),'only vocabulary route starts its lazy presentation, while shared data core stays eager');
+    ok(runtimeLoader.includes('window.ensureVocabCore=ensureVocabCore')&&runtimeLoader.includes('window.prepareVocabPage=prepareVocabPage')&&layout.includes("actual==='vocab'&&typeof window.prepareVocabPage"),'only vocabulary route starts presentation, and other consumers can request the shared core');
     ok(runtimeLoader.includes('window.ensureVocabRuntime=ensureVocabRuntime')&&!runtimeLoader.includes("await load('data/weakness-sync-client.js"),'vocabulary runtime and weakness synchronization have separate startup paths');
     try{require('child_process').execFileSync(process.execPath,[rel('.github/scripts/test-vocab-runtime-loading.js')],{stdio:'pipe'});ok(true,'vocabulary runtime coalescing, retry and independent sync failure tests pass')}catch(e){ok(false,'vocabulary runtime loading: '+String(e.stderr||e.message))}
     try{require('child_process').execFileSync(process.execPath,[rel('.github/scripts/test-site-resource-loader.js')],{stdio:'pipe'});ok(true,'lazy profile route, shared request, failure/retry and version injection tests pass')}
