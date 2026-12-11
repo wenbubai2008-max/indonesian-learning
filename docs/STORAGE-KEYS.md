@@ -40,7 +40,7 @@
 
 | 键 | 用途 | 格式 | 写入 | 读取 |
 |---|---|---|---|---|
-| `indo_vocab_coach_daily_session_v1` | 今天的统一训练清单及完成情况 | 对象：`{version: 2, day: 'YYYY-MM-DD', items: [{mode, word…}], done: {}}` | `vocab-study-coach.js` | 同左 |
+| `indo_vocab_coach_daily_session_v1` | 已退役（2026-12-10 用户取消每日统一加练计划） | 历史对象：`{version: 2, day: 'YYYY-MM-DD', items: [{mode, word…}], done: {}}` | 不再读写，原数据保留 | 无 |
 | `indo_vocab_coach_verify_requests_v1` | "再验证一次"的请求 | 对象：单词 → `{requested_at: ISO 时间, due_at: 毫秒时间戳}` | `vocab-study-coach.js` | 同左 |
 | `indo_guided_lesson_v1` | 带学模式的进度（本机） | 对象：`{version: 1, lessons: {'YYYY-MM-DD-am': {step, phase, sub, res: {带学里的自查结果}, updated_at, finished_at}}（最近 30 节）, days: ['YYYY-MM-DD'…]（完成带学的日期，算连续天数）}` | `guided-lesson.js` | 同左；不写训练、回想、课程错题或掌握。2026-10-19 起旧版带学暂停，不再写入，键保留 |
 | `indo_lesson_focus_v1` | 打开过的课程的“今天的重点”词（只用于课末回想排序） | 对象：`{version: 1, lessons: {'YYYY-MM-DD-am': {words: [3 个词], at: ISO 时间}}}`，保留最近 14 节 | `lesson-end-recall.js`（只读，重点词排前，资格规则不变） | `history-v2.js`（渲染带 lesson_focus 的课程时写入） |

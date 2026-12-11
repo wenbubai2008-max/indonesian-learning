@@ -76,6 +76,7 @@ async function connect(url){
  await wait(()=>evalJS("typeof openHomeLesson==='function'&&document.readyState==='loading'"),'early inline ready before delayed vocab');
  await wait(()=>indexPending.length&&bankPending.length,'index started while vocab response still blocked');
  assert(await visibleCards(),'all six tool cards visible before script chain finishes');
+ assert(await evalJS("!document.getElementById('vocabCoachHome')"),'retired daily plan card absent from first paint');
  assert(await status('pm','正在检查'),'pending index is checking, not missing');
  await click('#pmEntry');
  await wait(()=>requests.includes(prefix+'data/daily/'+today+'-pm.json'),'early click requests actual PM while banks/index blocked');
@@ -108,6 +109,11 @@ async function connect(url){
  await click('#openVocabProfile');
  await wait(()=>evalJS("document.getElementById('vocabProfileDetail')?.classList.contains('active')&&typeof window.WordDiagnosisUI==='object'&&document.querySelector('#vpDetailBody')?.innerText.includes('本周')"),'profile opens through the shared daily bank');
  console.log('BROWSER PASS: original bank arrays reused and actual profile click');
+ assert(await evalJS("localStorage.getItem('indo_vocab_coach_daily_session_v1')===null"),'home and profile never generate a daily plan');
+ await click('#vocabProfileDetail [data-vp-tab="today"]');
+ await wait(()=>evalJS("document.getElementById('vpDetailBody')?.innerText.includes('三项练习各有多少词该复习')&&!document.getElementById('vpDetailBody').innerText.includes('今日针对性建议')"),'today review statistics retained without unified plan');
+ assert(await evalJS("localStorage.getItem('indo_vocab_coach_daily_session_v1')===null"),'today statistics do not generate a plan');
+ console.log('BROWSER PASS: retired daily plan absent, today statistics retained');
  await wait(()=>syncPending.length>0,'sync request made even while its response is delayed');
  assert(await evalJS("typeof window.WeaknessSync==='undefined'"),'sync response remains blocked');
  assert(await evalJS("ensureVocabCore()===ensureVocabCore()"),'core requests coalesce');
