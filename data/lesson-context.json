@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-11T00:32:40.443Z",
+    "runtime_generated_at": "2026-12-11T03:41:12.205Z",
     "lesson_watermark": "2026-12-11 08:00",
     "index_updated": "2026-12-11",
-    "runtime_hash": "9d9fee8dfce8466f2b0254f1d7d1d74a3bd5dcff13bf52970725dbe3395d2952",
+    "runtime_hash": "cb3da3406d050dcb9af8143e0b93a66c7466cb12d3934bee79c77581b585eaa3",
     "index_hash": "ff32cbf75b7ceb45c89d64e9012a7f0f6b86116680b1068d01822b1103f20fc2",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
@@ -572,16 +572,6 @@
         "寄放；托付"
       ],
       [
-        "meningkatkan",
-        1,
-        2,
-        "2026-11-30T14:03:48.357Z",
-        "2026-12-04T02:52:00.251Z",
-        "提高某事物",
-        "tingkat",
-        "层；级别"
-      ],
-      [
         "penyayang",
         1,
         2,
@@ -650,6 +640,16 @@
         "逐渐（好转或变化）",
         "angsur",
         "一点一点地推进"
+      ],
+      [
+        "pengaturan",
+        1,
+        2,
+        "2026-11-17T11:18:10.164Z",
+        "2026-11-22T07:51:16.210Z",
+        "设置；安排；管理",
+        "atur",
+        "安排；整理"
       ],
       [
         "nyangka",
