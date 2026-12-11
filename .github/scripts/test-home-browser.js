@@ -11,7 +11,7 @@ const browser=process.env.HOME_BROWSER_BIN||['google-chrome','chromium','chromiu
 assert(browser,'Chrome/Chromium required for front-end browser acceptance');
 const profile=fs.mkdtempSync(path.join(os.tmpdir(),'indo-home-browser-'));
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
-const requests=[],bankPending=[],indexPending=[],syncPending=[];let holdBank=true,holdIndex=true,holdSync=true,chrome,ws,server,chromeLog='';
+const requests=[],bankPending=[],indexPending=[],syncPending=[],lessonPending=[],vocabPending=[];let holdLesson=true,holdVocab=true,holdBank=true,holdIndex=true,holdSync=true,chrome,ws,server,chromeLog='';
 const isBank=p=>p===prefix+'data/vocab-data.js'||p===prefix+'data/daily-vocab-data.js';
 function sendFile(res,file){
  const ext=path.extname(file),mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp'}[ext]||'application/octet-stream';
@@ -35,6 +35,8 @@ async function connect(url){
   if(req.method!=='GET'||!p.startsWith(prefix)){res.writeHead(403);res.end();return}
   const file=path.resolve(root,decodeURIComponent(p.slice(prefix.length)||'index.html'));
   if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return}
+  if(p.endsWith('/history-layout.js')&&holdLesson){lessonPending.push(()=>sendFile(res,file));return}
+  if(p.endsWith('/vocab-unified-renderer-20260917.js')&&holdVocab){vocabPending.push(()=>sendFile(res,file));return}
   if(isBank(p)&&holdBank){bankPending.push(()=>sendFile(res,file));return}
   if(p===prefix+'data/daily/index.json'&&holdIndex){indexPending.push(ok=>{if(ok)sendFile(res,file);else{res.writeHead(500);res.end('Simulated index failure')}});return}
   if(p===prefix+'data/weakness-sync-client.js'&&holdSync){syncPending.push(()=>sendFile(res,file));return}
@@ -83,6 +85,7 @@ async function connect(url){
  assert(!requests.some(p=>/\/(automation-training|weakness-paging-roots)\.js$/.test(p)),'no automatic/weakness UI on the cold homepage');
  const deferredUI=p=>/\/(history-layout|history-v2|daily-light-test|daily-ui-polish|daily-density-fix|lesson-answer-signal|lesson-recall-ui|home-learning-upgrade-v2|reading-word-lookup)\.js$/.test(p);
  assert(!requests.some(deferredUI),'cold homepage does not request course, quick or lookup presentation');
+ assert(!requests.some(p=>p.endsWith('/listening-word-training.css')||p.endsWith('/vocab-review-ui.js')||p.endsWith('/favicon.ico')),'no listening stylesheet, retired review stub or default favicon request on home');
  console.log('BROWSER PASS: cold homepage makes zero full or master vocabulary bank requests and no automatic/weakness UI requests');
  assert(await visibleCards(),'all six tool cards visible before script chain finishes');
  assert(await trainingLayout(),'desktop profile link is compact, three shortcuts share a row and keep hero width');
@@ -91,6 +94,9 @@ async function connect(url){
  assert(await status('pm','正在检查'),'pending index is checking, not missing');
  await click('#pmEntry');
  await wait(()=>requests.includes(prefix+'data/daily/'+today+'-pm.json'),'early click requests actual PM while banks/index blocked');
+ await wait(()=>lessonPending.length&&requests.some(p=>p.endsWith('/daily-light-test.js')),'later lesson scripts start downloading while first is held');
+ assert(await evalJS("typeof window.__dailyRender==='undefined'"),'later course code is not executed out of order');
+ holdLesson=false;lessonPending.splice(0).forEach(fn=>fn());
  await wait(()=>lessonVisible('pm'),'actual PM body rendered before index or either bank returns');
  assert(requests.some(p=>p.endsWith('/history-v2.js')),'lesson renderer requested on real course entry');
  assert(!requests.some(p=>p.endsWith('/home-learning-upgrade-v2.js')||p.endsWith('/reading-word-lookup.js')),'course entry does not request quick or lookup UI');
@@ -159,6 +165,9 @@ async function connect(url){
  assert(!requests.some(p=>/\/vocab-(unified-renderer|bipa-toolbar-compact|unified-ui-guard|flip-content-fix)-/.test(p)),'no word-card presentation requests before vocabulary entry');
  await click('#vocabProfileDetail .navHome');
  await click('[data-home-module="vocab"]');
+ await wait(()=>vocabPending.length&&requests.some(p=>p.endsWith('/vocab-flip-content-fix-20260917.js')),'later vocab scripts start downloading while renderer is held');
+ assert(await evalJS("!window.__VOCAB_FLIP_CONTENT_FIX_20260917__"),'dependent vocabulary code has not executed early');
+ holdVocab=false;vocabPending.splice(0).forEach(fn=>fn());
  await wait(()=>evalJS("document.getElementById('vocab').classList.contains('active')&&!!document.getElementById('librarySelect')&&window.VocabController.dataReady()&&!!document.getElementById('vocabUnifiedFlipBtn')&&window.__VOCAB_FLIP_CONTENT_FIX_20260917__"),'actual vocabulary entry and flash card after lazy presentation');
  await click('#vocabUnifiedFlipBtn');
  await wait(()=>evalJS("document.getElementById('vocabUnifiedCard')?.classList.contains('revealed')&&!!document.querySelector('#vocabUnifiedCard .vocabUnifiedCn')?.textContent.trim()"),'actual flip reveals meaning');
@@ -188,9 +197,11 @@ async function connect(url){
  assert(!requests.some(p=>p.endsWith('/listening-word-training.js')),'listening UI is not loaded by any earlier module');
  await click('#readingPage .navHome');
  assert(await evalJS("document.getElementById('listenQuickProgress').textContent==='今日已答 0 题'"),'homepage listening counter is available without UI');
+ assert(!requests.some(p=>p.endsWith('/listening-word-training.css')),'listening stylesheet remains deferred through other routes');
  await click('#listenQuickCard');
  await wait(()=>evalJS("document.getElementById('listeningWords').classList.contains('active')&&!!document.getElementById('listenStartBtn')"),'actual listening entry');
  assert(requests.some(p=>p.endsWith('/listening-word-training.js')),'listening script requested on entry');
+ assert(requests.some(p=>p.endsWith('/listening-word-training.css')),'listening stylesheet loaded on real entry');
  await click('#listenStartBtn');
  await wait(()=>evalJS("!!document.querySelector('#listeningWordBody .listenOption')"),'actual listening exercise has answer options');
  const answer=await evalJS("document.querySelector('#listeningWordBody .listenOption')?.textContent");assert(answer?.trim(),'nonempty real answer choices');

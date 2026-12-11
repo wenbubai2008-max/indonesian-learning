@@ -3,10 +3,10 @@ const ROOT=path.resolve(__dirname,'../..'),code=fs.readFileSync(path.join(ROOT,'
 const tick=async()=>{for(let i=0;i<30;i++)await Promise.resolve()};
 const ui=['vocab-unified-renderer','vocab-bipa-toolbar','vocab-unified-ui-guard','vocab-flip-content-fix'];
 function harness(){
- const calls=[],pending=new Map(),cache=new Map(),events={},status={},timers=[],retry={};let inits=0,active=false;
+ const preloads=[],calls=[],pending=new Map(),cache=new Map(),events={},status={},timers=[],retry={};let inits=0,active=false;
  const page={classList:{contains:()=>active}},box={innerHTML:'',querySelector:()=>retry};
  const window={__masterTop1000WeakMergeLoaded:true,addEventListener:(name,f)=>events[name]=f,
- SiteResources:{script(url){
+ SiteResources:{preloadScripts(urls){preloads.push(...urls)},script(url){
    if(cache.has(url))return cache.get(url);
    calls.push(url);const p=new Promise((resolve,reject)=>pending.set(url,{resolve,reject})).catch(e=>{cache.delete(url);throw e});cache.set(url,p);return p;
  }}};
@@ -14,12 +14,12 @@ function harness(){
  vm.runInNewContext(code,{window,document:doc,setTimeout:f=>timers.push(f),console:{warn(){},error(){}}});
  function finish(file,ok=true){const url=[...pending.keys()].find(k=>k.includes(file));assert(url,'pending '+file);const req=pending.get(url);pending.delete(url);if(ok){if(file.includes('vocab-controller'))window.VocabController={init:async()=>{inits++}};req.resolve()}else req.reject(Error('network'));}
  function startup(){events.load();timers.shift()()}
- return{window,calls,finish,startup,status,box,retry,setActive:v=>active=v,inits:()=>inits}
+ return{window,calls,preloads,finish,startup,status,box,retry,setActive:v=>active=v,inits:()=>inits}
 }
 (async()=>{
- const a=harness();assert.equal(a.calls.length,0);a.startup();
+ const a=harness();assert.equal(a.calls.length,0);assert.equal(a.preloads.length,0);a.startup();
  assert.equal(a.calls.length,1);assert(a.calls[0].includes('weakness-sync-client'));
- const core=a.window.ensureVocabCore();assert.strictEqual(core,a.window.ensureVocabCore());a.finish('bipa-json-loader',false);
+ const core=a.window.ensureVocabCore();assert.strictEqual(core,a.window.ensureVocabCore());assert.equal(a.preloads.length,2);assert(!a.preloads.some(x=>ui.some(f=>x.includes(f))));a.finish('bipa-json-loader',false);
  a.finish('weakness-sync-client');await assert.rejects(core,/network/);assert.equal(a.inits(),0);assert.equal(a.status.textContent,undefined);
  const retry=a.window.ensureVocabCore();
  for(const f of ['bipa-json-loader','vocab-controller']){a.finish(f);await tick()}
@@ -27,7 +27,7 @@ function harness(){
  assert(!a.calls.some(x=>ui.some(f=>x.includes(f))),'no presentation requests on home');
  await a.window.prepareVocabPage();assert(!a.calls.some(x=>ui.some(f=>x.includes(f))));
  a.setActive(true);const first=a.window.prepareVocabPage();assert.strictEqual(first,a.window.prepareVocabPage());await tick();
- a.finish(ui[0],false);await first;assert.match(a.box.innerHTML,/重试/);
+ assert(ui.every(f=>a.preloads.some(x=>x.includes(f))),'all UI downloads hinted before first renderer executes');a.finish(ui[0],false);await first;assert.match(a.box.innerHTML,/重试/);
  const resume=a.retry.onclick();await tick();for(const f of ui){a.finish(f);await tick()}await resume;
  assert.equal(a.inits(),1);assert.strictEqual(a.window.ensureVocabRuntime(),a.window.ensureVocabRuntime());
  const b=harness();b.startup();const task=b.window.ensureVocabCore();b.finish('weakness-sync-client',false);

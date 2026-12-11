@@ -1,13 +1,29 @@
 (function(root){
   'use strict';
-  const doc=root.document,requests=new Map();
+  const doc=root.document,requests=new Map(),preloads=new Map(),styles=new Map();
+  // Start downloads on a real route entry; execution still uses the original ordered awaits.
+  function clearPreload(src){const el=preloads.get(src);if(el){preloads.delete(src);el.remove();}}
+  function preloadScripts(urls){
+    for(const src of urls){if(requests.has(src)||preloads.has(src))continue;
+      const el=doc.createElement("link");el.rel="preload";el.as="script";el.href=src;
+      el.onerror=()=>{if(preloads.get(src)===el)clearPreload(src);};preloads.set(src,el);doc.head.appendChild(el);
+    }
+  }
+  function stylesheet(src){
+    if(styles.has(src))return styles.get(src);
+    const el=doc.createElement("link");el.rel="stylesheet";el.href=src;
+    const p=new Promise((resolve,reject)=>{el.onload=()=>resolve(el);el.onerror=()=>{el.remove();reject(Error("样式加载失败："+src));};
+      // Preserve the cascade position of the old head stylesheet, before inline styles.
+      const before=doc.head.querySelector("style");if(before)doc.head.insertBefore(el,before);else doc.head.appendChild(el);
+    }).catch(e=>{styles.delete(src);throw e});styles.set(src,p);return p;
+  }
   // Concurrent callers share requests. Failed requests are removed so the next attempt can retry.
   function script(src,ready,independent=false){
     if(requests.has(src))return requests.get(src);
     const el=doc.createElement('script');el.src=src;el.async=independent;
     const p=new Promise((resolve,reject)=>{
-      const fail=()=>{el.remove();reject(new Error('模块加载失败：'+src));};
-      el.onload=()=>{try{if(ready&&!ready())throw new Error('missing module');resolve(el)}catch(e){fail()}};
+      const fail=()=>{el.remove();clearPreload(src);reject(new Error('模块加载失败：'+src));};
+      el.onload=()=>{try{if(ready&&!ready())throw new Error('missing module');clearPreload(src);resolve(el)}catch(e){fail()}};
       el.onerror=fail;
       doc.head.appendChild(el);
     }).catch(e=>{requests.delete(src);throw e});
@@ -100,6 +116,8 @@
   function ensureLesson(){
     if(lessonTask)return lessonTask;
     lessonTask=Promise.resolve().then(async()=>{
+      const files=['history-layout.js','history-v2.js','daily-light-test.js','daily-ui-polish.js','daily-density-fix.js','lesson-answer-signal.js','lesson-recall-ui.js'];
+      preloadScripts(files.map(file=>moduleUrl('lessonModuleScripts',file)));
       await lessonScript('history-layout.js',()=>typeof root.__legacyDailyRenderer==='function');
       await lessonScript('history-v2.js',()=>typeof root.__dailyRender==='function'&&typeof root.__dailyCompare==='function');
       await lessonScript('daily-light-test.js',()=>typeof root.dailyLightChoice==='function');
@@ -150,7 +168,7 @@
     else{doc.addEventListener('mouseup',()=>setTimeout(handleSelection,0));doc.addEventListener('touchend',()=>setTimeout(handleSelection,80));}
     doc.addEventListener('mousedown',e=>{if(!e.target.closest('.rw-popup'))hideLookup();});doc.addEventListener('scroll',hideLookup,true);
   }
-  root.SiteResources=Object.freeze({script,ensureDailyVocab,ensureMasterVocab,ensureTrainingBanks,banksReady,enterWithBanks,ensureAutomationModule});
+  root.SiteResources=Object.freeze({script,preloadScripts,ensureDailyVocab,ensureMasterVocab,ensureTrainingBanks,banksReady,enterWithBanks,ensureAutomationModule});
   root.openAutomationTraining=()=>openAutomation();
   root.openAutomationTrainingWord=word=>openAutomation(word);
   root.openWeaknessV2=openWeakness;
@@ -268,7 +286,9 @@
       const ready=()=>typeof root.ListeningWordTraining?.open==='function'&&typeof root.ListeningWordTraining?.openWord==='function';
       const tag=doc.getElementById('listeningModuleScripts')?.content?.querySelector('script[src]'),src=tag?.getAttribute('src');
       if(!src||src.split('?')[0]!=='data/listening-word-training.js')throw Error('听词模块清单不完整');
-      await Promise.all([ensureDailyVocab(),ready()?Promise.resolve():script(src,ready,true)]);
+      const css=doc.getElementById('listeningModuleScripts')?.content?.querySelector('link[rel="stylesheet"]')?.getAttribute('href');
+      if(!css||css.split('?')[0]!=='data/listening-word-training.css')throw Error('听词样式清单不完整');
+      await Promise.all([ensureDailyVocab(),ready()?Promise.resolve():script(src,ready,true),stylesheet(css)]);
       if(!valid())return;
       if(word!==undefined){
         const result=await root.ListeningWordTraining.openWord(word);
