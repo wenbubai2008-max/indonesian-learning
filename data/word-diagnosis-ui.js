@@ -60,7 +60,7 @@
     const groups=GROUPS.map(g=>{
       const list=items.filter(x=>x.type===g.type);if(!list.length)return '';
       const shown=list.slice(0,MAX_PER_GROUP).map(r=>itemHTML(r,m.cnOf)).join('');
-      return '<details class="vdGroup"'+''+'><summary>'+g.name+' <b>'+list.length+'</b> 个</summary><div class="vdHint">怎么练：'+g.hint+'</div>'+shown+(list.length>MAX_PER_GROUP?'<div class="vdMore">还有 '+(list.length-MAX_PER_GROUP)+' 个</div>':'')+'</details>';
+      return '<details class="vdGroup"><summary>'+g.name+' <b>'+list.length+'</b> 个</summary><div class="vdHint">怎么练：'+g.hint+'</div>'+shown+(list.length>MAX_PER_GROUP?'<div class="vdMore">还有 '+(list.length-MAX_PER_GROUP)+' 个</div>':'')+'</details>';
     }).join('');
     const t=s.types,rest=[];
     if(t.recognized)rest.push('认得没问题、但听词或自动训练还没测：'+t.recognized+' 个');
@@ -102,7 +102,7 @@
 .vdRow{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 0}
 .vdName{font-size:14px;font-weight:700;color:#172033}
 .vdBar{height:8px;border-radius:99px;background:#eef1f7;overflow:hidden}
-.vdBar i{display:block;height:100%;border-radius:99px;background:#5b7be0;min-width:2px}
+.vdBar i{display:block;height:100%;border-radius:99px;background:#5b7be0;min-width:0}
 .vdMeta{font-size:12px;color:#5b667a;white-space:nowrap;text-align:right}
 .vdMeta b{color:#172033}
 .vdMeta em{font-style:normal;color:#a45a12;font-weight:700;margin-left:6px}
