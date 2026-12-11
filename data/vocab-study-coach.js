@@ -2,7 +2,6 @@
   'use strict';
   // One scheduler over three existing local skill records. Never changes lesson eligibility.
   const KNOWN_KEY='indo_vocab_coach_verify_requests_v1';
-  const SESSION_KEY='indo_vocab_coach_daily_session_v1';
   const ROUND_KEY='indo_vocab_skill_rounds_v1';
   const HOUR=3600000,DAY=24*HOUR;
   // 2026-10-15 (user-approved plan): words first taught 1-30 days ago that a skill has never checked get a capped share of
@@ -10,7 +9,7 @@
   // back to the normal order. Listening is unchanged. RECALL_KEY is written by the lesson-end recall (self-report only):
   // it only reorders training, never counts as a pass, never touches mastery or due dates.
   const RECALL_KEY='indo_lesson_recall_v1';
-  const LANE={quick:{page:10,cap:4},auto:{page:8,cap:3}},LANE_MAX_AGE=30,PLAN_LANE={auto:1,quick:1};
+  const LANE={quick:{page:10,cap:4},auto:{page:8,cap:3}},LANE_MAX_AGE=30;
   const RECALL_RANK={fail:0,slow:1,'':2,fast:3};
   const norm=s=>String(s||'').trim().toLowerCase();
   const time=v=>{const n=typeof v==='number'?v:Date.parse(String(v||''));return Number.isFinite(n)&&n>0?n:0};
@@ -162,37 +161,9 @@
       }
     }
     const all=read(ROUND_KEY,{}),r=all[mode];if(r&&r.day===day(now)&&r.items&&r.items.includes(k)){r.done=r.done||{};r.done[k]=true;write(ROUND_KEY,all)}
-    const session=read(SESSION_KEY,{});if(session&&session.version===2&&session.day===day(now)&&session.items){
-      const id=mode+'|'+k;if(session.items.some(x=>x.mode===mode&&norm(x.word)===k)){session.done=session.done||{};session.done[id]=true;write(SESSION_KEY,session)}
-    }
     try{root.dispatchEvent(new CustomEvent('vocab-coach-updated',{detail:{word:k,mode}}))}catch(e){}
     return status(mode,k,now);
   }
-  function dailySession(now=Date.now()){
-    const old=read(SESSION_KEY,{}),d=day(now);
-    if(old.version===2&&old.day===d&&Array.isArray(old.items))return old;
-    const all=[],laneUsed=new Set();for(const mode of ['auto','listen','quick']){
-      const quota=mode==='auto'?3:mode==='listen'?3:2,rows=candidates(mode,now);
-      // At most PLAN_LANE[mode] recent new words per skill (<= 2 of the 8); a word already picked for another skill is skipped.
-      // Today's words are age 0 and never in the lane, so a plan frozen before today's lesson publishes misses nothing and
-      // is never reset; yesterday's words are already age 1 at midnight.
-      const lanes=PLAN_LANE[mode]?lanePicks(rows,PLAN_LANE[mode],laneUsed):[];
-      lanes.forEach(x=>laneUsed.add(norm(x.word)));
-      const pick=[...lanes,...rows.filter(x=>!x.lane)].slice(0,quota);
-      if(pick.length<quota)rows.filter(x=>x.lane&&!pick.includes(x)).slice(0,quota-pick.length).forEach(x=>pick.push(x));
-      pick.forEach(x=>all.push({word:x.word,mode,stage:x.stage}));
-    }
-    const s={version:2,day:d,items:all,done:{}};write(SESSION_KEY,s);return s;
-  }
-  function readyPlan(s,now){
-    const src=snapshot();return s.items.filter(x=>!s.done[x.mode+'|'+norm(x.word)]).map(x=>{
-      const v=status(x.mode,x.word,now,src);return v&&v.ready?Object.assign({},v,{note:x.mode==='quick'?'该复习':x.mode==='listen'?'该复习':'该复习或隔天验证'}):null;
-    }).filter(Boolean);
-  }
-  function plan(now=Date.now()){return readyPlan(dailySession(now),now)}
-  // Compute the visible plan and its progress from the same snapshot, once per render.
-  function planSummary(now=Date.now()){const s=dailySession(now),rows=readyPlan(s,now),done=Object.keys(s.done||{}).length;return {rows,progress:{total:s.items.length,done,remaining:rows.length,waiting:s.items.length-done-rows.length}}}
-  function progress(now=Date.now()){return planSummary(now).progress}
   function detail(word,now=Date.now()){
     const s=snapshot(),rows=['auto','listen','quick'].map(m=>status(m,word,now,s)).filter(Boolean);if(!rows.length)return null;
     rows.sort((a,b)=>Number(b.ready)-Number(a.ready)||b.score-a.score);
@@ -205,11 +176,9 @@
     try{root.dispatchEvent(new CustomEvent('vocab-coach-updated',{detail:{word:k}}))}catch(e){}return true;
   }
   function clearRequest(word,at){const k=norm(word),all=read(KNOWN_KEY,{});if(!all[k]||time(at)<Number(all[k].due_at))return;delete all[k];write(KNOWN_KEY,all)}
-  const assigned=(mode,now=Date.now())=>plan(now).filter(x=>x.mode===mode);
   const eligible=(word,now=Date.now(),mode='auto')=>{const x=status(mode,word,now);return !!x&&x.ready};
   const eligibleSet=(now=Date.now(),mode='auto')=>new Set(candidates(mode,now).map(x=>norm(x.word)));
-  root.VocabStudyCoach={day,status,candidates,statistics,round,markAnswer,plan,assigned,assignedSet:(mode,now=Date.now())=>new Set(assigned(mode,now).map(x=>norm(x.word))),dailyProgress:progress,planSummary,detail,eligible,eligibleSet,supplement:(mode,now=Date.now(),max=10)=>candidates(mode,now).slice(0,max),quickSupplement:(now=Date.now(),max=10)=>candidates('quick',now).slice(0,max),pendingSet:()=>new Set(Object.keys(read(KNOWN_KEY,{}))),requestVerification,clearRequest,newWordCoverage,words:()=>[...taught().values()]};
+  root.VocabStudyCoach={day,status,candidates,statistics,round,markAnswer,detail,eligible,eligibleSet,supplement:(mode,now=Date.now(),max=10)=>candidates(mode,now).slice(0,max),quickSupplement:(now=Date.now(),max=10)=>candidates('quick',now).slice(0,max),pendingSet:()=>new Set(Object.keys(read(KNOWN_KEY,{}))),requestVerification,clearRequest,newWordCoverage,words:()=>[...taught().values()]};
   root.addEventListener('automation-training-updated',e=>{const d=e&&e.detail||{};if(d.word&&d.state)clearRequest(d.word,d.state.last_at)});
-  // Freeze only the small recommendation list, never freeze any mode's full eligible vocabulary.
-  if(root.document){if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',()=>dailySession());else dailySession()}
+  // No homepage daily plan: each explicit training mode retains its own queue and review dates.
 })(window);

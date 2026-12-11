@@ -16,12 +16,6 @@
     if(Number(ms)<1e12)return '现在可练'; // never practised: the scheduler's due time is only a placeholder near 1970
     return new Date(ms).toLocaleString('zh-CN',{timeZone:'Asia/Jakarta',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
   }
-  // Diagnosis tag for a word (data/word-diagnosis-ui.js); '' when the module is missing or the word has no clear problem.
-  function diagTag(w){return window.WordDiagnosisUI?window.WordDiagnosisUI.tag(w):''}
-  function taskListHTML(rows){
-    if(!rows.length)return '<div class="vpCoachEmpty">当前没有到期的重点任务。先正常上课；到时间后才会再安排，不为凑题重复出现。</div>';
-    return '<div class="vpCoachList">'+rows.map(x=>'<div class="vpCoachRow"><div><b>'+esc(x.word)+' · '+esc(x.cn)+'</b> '+diagTag(x.word)+'<small>'+esc(x.note)+' · '+esc(modeNames[x.mode]||'针对训练')+'</small></div><button type="button" data-coach-start="'+esc(x.word)+'" data-coach-mode="'+esc(x.mode)+'">练这个</button></div>').join('')+'</div>';
-  }
   function openCoachTask(word,mode){
     const api=localCoach(),item=api&&(mode?api.status(mode,word):api.detail(word));
     if(!item||!item.ready)return;
@@ -36,11 +30,11 @@
     });
   }
   function todayHTML(){
-    const api=localCoach(),{rows,progress}=api&&api.planSummary?api.planSummary():{rows:api?api.plan():[],progress:api?api.dailyProgress():{total:0,done:0,waiting:0}};
+    const api=localCoach();
     const cov=api&&api.newWordCoverage?api.newWordCoverage():null;
     const covLine=cov&&cov.total?'<p class="vpCoverageNote" data-new-word-coverage>最近 7 天新学 '+cov.total+' 个词，已做过“看中文说” '+cov.auto+' 个、快速练习 '+cov.quick+' 个（本机记录）。新词会按上限优先进入训练：快速练习每轮最多 4 个、自动训练最多 3 个。</p>':'';
     const due='<div class="vpMiniStats vpDue">'+[['quick','看词认意思'],['listen','听音认意思'],['auto','看中文说']].map(([mode,label])=>{const s=api?api.statistics(mode):null;return '<div><b>'+esc(s?s.due:'—')+'</b><span>'+esc(label)+' · 该复习</span><small style="display:block;color:#667085">'+esc(s?'今日已练 '+s.today:'尚无记录')+'</small></div>'}).join('')+'</div>';
-    return '<div class="vpSection"><h3>三项练习各有多少词该复习</h3>'+due+'<p class="vpCoverageNote">仅基于本机的逐词专项记录；三项各自安排复习时间，互不影响。</p></div><div class="vpSection"><h3>今日针对性建议 · 已作答 '+progress.done+'/'+progress.total+'</h3><p class="vpCoverageNote">这里只推荐优先任务；三项练习各自安排复习时间，同一个词可接受不同能力的交叉验证。作答完成不等于已经掌握。'+(progress.waiting?'另有 '+progress.waiting+' 个词正在等待约定的验证时间。':'')+'</p>'+covLine+taskListHTML(rows)+'</div>';
+    return '<div class="vpSection"><h3>三项练习各有多少词该复习</h3>'+due+'<p class="vpCoverageNote">仅基于本机的逐词专项记录；三项各自安排复习时间，互不影响。</p>'+covLine+'</div>';
   }
   function wordCandidates(){
     const api=localCoach();return new Map((api?api.words():[]).map(x=>[normWord(x.word),x]));

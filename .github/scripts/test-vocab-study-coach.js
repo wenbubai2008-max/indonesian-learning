@@ -37,7 +37,7 @@ assert.ok(c.candidates('quick',start).some(r=>r.word==='tunda'));
 assert.ok(c.candidates('listen',start).some(r=>r.word==='tunda'));
 assert.ok(c.candidates('auto',start).some(r=>r.word==='tunda'),'One word can appear in all three capability queues');
 assert.equal(c.statistics('quick',start).unverified,3);
-c.dailyProgress(start);
+assert(!x.store.has('indo_vocab_coach_daily_session_v1'),'no daily recommendation is generated');
 const first=[...c.round('quick',start,false,2)].map(r=>r.word);
 assert.deepEqual([...c.round('quick',start,false,2)].map(r=>r.word),first,'Refresh preserves unanswered round');
 x.quick(first[0],true,start);
@@ -49,7 +49,7 @@ assert.deepEqual(Array.from(c.round('quick',start,false,2).map(r=>r.word)),[firs
 x.quick(first[1],true,start);
 assert.equal(c.round('quick',start,false,2).length,0,'Completed round waits for explicit next batch');
 assert.equal(c.round('quick',start,true,2).length,1,'Next batch pulls another eligible due word');
-assert.equal(c.dailyProgress(start).done,2,'Each actual priority answer counts per mode and word, not mastery');
+assert(!x.store.has('indo_vocab_coach_daily_session_v1'),'actual training does not write retired daily plan');
 const word=first[0];
 assert.equal(c.status('quick',word,start).level,1);
 assert.equal(c.status('quick',word,start+2*D-1000).ready,false);
@@ -134,11 +134,6 @@ console.log('Study coach tests passed: independent abilities and due dates, 2/7/
   assert.ok(a8r.includes('baru1c')&&!a8r.includes('baru1a'),'Recall fail is picked first and fast drops behind other recent words');
   assert.ok(a8r.includes('baru5b'),'Slow backlog word outranks unrecalled backlog');
   assert.equal(L.coach.status('listen','baru1c',now).recall,'','Recall never alters listening');
-  // Daily plan: <= 2 lane words of 8, never both on the same word, plan frozen for the day.
-  const plan=L.coach.dailySession?L.coach.dailySession(now):L.coach.plan(now);
-  const items=(plan.items||plan).map(x=>x.word);
-  assert.ok(items.filter(isNew).length<=2&&items.filter(isNew).length>=1,'Daily plan uses at most 2 recent-new slots');
-  assert.equal(new Set(items.filter(isNew)).size,items.filter(isNew).length,'Lane word is not repeated across skills in the plan');
   const cov=L.coach.newWordCoverage(now);
   assert.equal(cov.total,6,'Coverage counts words first taught 1-7 days ago');assert.equal(cov.auto,0);
   // Compat: with no first_seen anywhere the order equals the pre-lane order (covered by the tests above) and no lane exists.
@@ -186,20 +181,15 @@ console.log('New-word lane tests passed: first_seen age, 4/3 caps, single weakne
 }
 console.log('Stale-word quick practice tests passed: 4 stalest words reserved, wrong words keep the rest, auto unchanged.');
 
-// Homepage performance: the plan and its progress share one ready-plan snapshot.
+// The retired plan is never read or overwritten, even with legacy local data.
 {
   const S=app(['satu','dua','tiga','empat']);
+  const key='indo_vocab_coach_daily_session_v1',old={version:2,day:'2026-09-28',items:[{word:'satu',mode:'quick'}],done:{}};
+  S.write(key,old);
   let reads=0;S.root.WeaknessPool.all=()=>{reads++;return []};
-  S.coach.plan(start); // freeze the same daily selection before counting reads
-  const expected=S.coach.plan(start),progress=S.coach.dailyProgress(start);
-  reads=0;const summary=S.coach.planSummary(start);
-  assert.equal(reads,1,'combined homepage summary reads the weakness pool once');
-  assert.deepEqual(summary.rows,expected);
-  assert.deepEqual(summary.progress,progress);
-  assert.equal(summary.progress.remaining,summary.rows.length);
-  S.quick('satu',false,start+1000);
-  const after=S.coach.planSummary(start+1000);
-  assert.deepEqual(after.rows,S.coach.plan(start+1000));
-  assert.deepEqual(after.progress,S.coach.dailyProgress(start+1000));
+  S.coach.statistics('quick',start);assert.equal(reads,1);
+  S.coach.round('quick',start,false,2);S.quick('satu',false,start+1000);
+  assert.deepEqual(S.read(key),old,'legacy plan data remains untouched');
+  assert.equal(S.coach.plan,undefined);assert.equal(S.coach.dailyProgress,undefined);
 }
-console.log('Homepage shared-plan snapshot tests passed.');
+console.log('Retired daily plan no longer participates in training or writes.');
