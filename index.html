@@ -25,26 +25,18 @@ body>.app>.top #todayLabel{font-size:13px;letter-spacing:.02em}
 #home .slot p{font-size:13px;line-height:1.5;margin:9px 0 12px;opacity:.96}
 #home .slot button{padding:8px 12px;font-size:13px;transition:transform .15s ease,box-shadow .15s ease}
 #home .slot button:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(21,48,145,.15)}
-#home .vocabProfile{margin:0 0 14px;border-radius:20px;padding:17px 19px;box-shadow:0 3px 13px rgba(23,32,51,.025)}
-#home .vpHead h3{font-size:20px}
-#home .vpHead .muted{font-size:12px;line-height:1.5}
-#home .vpGrid{margin:12px 0;gap:10px}
-#home .vpMetric{padding:11px 12px}
-#home .vpMetric b{font-size:23px;line-height:1.3}
-#home .vpMetric:nth-child(2){background:#edf3ff}
-#home .vpMetric:nth-child(2) b{color:#3157d5}
-#home .vpFocus{margin-top:10px;line-height:1.7}
-#home .vpPending{font-size:13px;color:var(--muted);padding:9px 0}
 #home .homeTrainingTitle{display:flex;align-items:center;gap:12px;margin:17px 0 10px}
 #home .homeTrainingTitle h2{margin:0;font-size:19px;letter-spacing:.01em}
 #home .homeTrainingTitle:after{content:'';flex:1;height:1px;background:#e2e8f3}
 #home #listenQuickCard{margin-bottom:12px;border-color:#d8e4ff;background:#f8faff}
 #home #listenQuickCard:hover{border-color:#b4c8fa;background:#f3f7ff}
-/* First-paint dashboard: compact profile and three training shortcuts. */
-#home .homeLearningGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0 0 12px;align-items:stretch}
-#home .homeLearningGrid > #vocabProfile{min-width:0;min-height:112px;height:100%;margin:0;padding:16px 18px;border-radius:18px;display:flex;flex-direction:column;justify-content:center;gap:8px}
-/* Static home entries: no delayed statistics or height changes. */
-#home #vocabProfile{background:#fff;border:1px solid #e5e9f1}#home #vocabProfile h3{margin:0 0 4px;font-size:19px}#home #vocabProfile .muted{font-size:12px}#home #vocabProfile .vpOpen{align-self:flex-start;margin:0}#home #vocabProfile .vpOpen{width:auto;border:0;background:var(--blue);color:#fff;padding:10px 14px;font-size:inherit}
+/* Static training heading and lazy profile entry; no homepage statistics. */
+#home .homePracticeHeader{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+#home .homePracticeHeader h2{font-size:19px;letter-spacing:.01em;margin:0;white-space:nowrap}
+#home .homePracticeHeader #vocabProfile{flex:0 0 auto;min-width:0}
+#home .homePracticeHeader #openVocabProfile{display:inline-flex;align-items:center;gap:6px;width:auto;min-height:36px;margin:0;padding:7px 12px;border:1px solid #d5def5;border-radius:10px;background:#fff;color:var(--blue);font-size:13px;font-weight:750;line-height:1.4;white-space:nowrap;cursor:pointer}
+#home .homePracticeHeader #openVocabProfile:hover{border-color:#9cb4e8;background:#f3f7ff}
+#home .homePracticeHeader #openVocabProfile:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 #home .homeShortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
 #home .homeShortcuts>.homeShortcut{min-width:0;width:100%;min-height:82px;margin:0;border:1px solid #dce5f4;border-radius:15px;background:#fff;display:flex;align-items:center;text-align:left;gap:10px;padding:12px;cursor:pointer;color:#172033;box-shadow:0 2px 8px rgba(23,32,51,.025)}
 #home .homeShortcuts>.homeShortcut:hover{border-color:#9cb4e8;background:#f8faff}
@@ -64,8 +56,6 @@ body>.app>.top #todayLabel{font-size:13px;letter-spacing:.02em}
 #home #homeModules>.module[data-home-module="quick"],#home #homeModules>.module[data-home-module="automation"]{display:none!important}
 #home .homeTrainingTitle{margin:12px 0 9px}
 @media(max-width:760px){
- #home .homeLearningGrid{grid-template-columns:1fr}
- #home .homeLearningGrid > #vocabProfile{min-height:100px}
  #home .homeShortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
  #home .homeShortcuts>.homeShortcut{padding:10px 7px;gap:5px;min-height:78px}
  #home .homeShortcutIcon,#home .homeShortcuts .listenQuickIcon{width:29px;height:29px;flex-basis:29px;font-size:16px}
@@ -89,33 +79,24 @@ body>.app>.top #todayLabel{font-size:13px;letter-spacing:.02em}
   #home .slots{margin-top:11px;gap:9px}
   #home .slot{padding:12px 13px}
   #home .slot p{margin:7px 0 10px}
-  #home .vocabProfile{padding:15px 13px}
-  #home .vpGrid{gap:8px}
-  #home .vpMetric{padding:10px}
-  #home .vpMetric b{font-size:21px}
 }
 
 
 /* 2026-12-07 (user decision, REGRESSION-GUARD §65): compact PHONE home only (<=760px); desktop and tablet layouts unchanged.
-   Order: today's lessons -> three practice buttons in one row -> one-line 词汇画像 -> six small tool tiles.
+   2026-12-11: today's lessons -> training header with profile link -> three practice buttons in one row -> six small tool tiles.
    Pure first-paint CSS (no DOM moves). The earlier per-width rules above stay; these later rules take over on phones. */
 @media(max-width:760px){
  #home.active{display:flex;flex-direction:column}
  #home>*{order:9}
  #home>.hero{order:1}
- #home .homeLearningGrid{display:contents}
+ #home .homePracticeHeader{order:2;margin:0 0 8px;gap:6px}
+ #home .homePracticeHeader h2{font-size:17px}
+ #home .homePracticeHeader #openVocabProfile{min-height:36px;padding:7px 9px;font-size:12px}
  #home .homeShortcuts{order:3;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px;margin:0 0 10px}
  #home .homeShortcuts>.homeShortcut{flex-direction:column;justify-content:center;text-align:center;gap:4px;min-height:0!important;padding:10px 4px!important}
  #home .homeShortcutIcon,#home .homeShortcuts .listenQuickIcon{width:30px;height:30px;flex:0 0 30px;font-size:17px}
  #home .homeShortcutText b,#home .homeShortcuts .listenQuickTitle{font-size:14px}
  #home .homeShortcutText small,#home .homeShortcuts .listenQuickSub,#home .homeShortcuts .listenQuickRight,#home .homeShortcutArrow,#home .homeShortcuts .listenQuickArrow{display:none!important}
- #home .homeLearningGrid > #vocabProfile{order:4;min-height:66px!important;height:auto;margin:0 0 4px;padding:11px 13px!important;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
- #home #vocabProfile>:not(.vpHead):not(.vpOpen):not(.vpPending){display:none!important}
- #home #vocabProfile .vpHead{flex:1;min-width:0;margin:0!important}
- #home #vocabProfile .vpHead .pill{display:none!important}
- #home #vocabProfile .vpHead h3{font-size:16px!important;margin:0!important}
- #home #vocabProfile .vpHead .muted{font-size:12px!important}
- #home #vocabProfile .vpOpen{flex:0 0 auto;width:auto!important;margin:0!important;padding:7px 10px!important;font-size:12px!important}
  #home .homeTrainingTitle{order:5;margin:12px 0 8px}
  #home #homeModules{order:6;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
  #home .modules>.module{min-height:72px!important;padding:10px 6px!important;align-items:center!important;justify-content:center!important;text-align:center!important}
@@ -123,7 +104,6 @@ body>.app>.top #todayLabel{font-size:13px;letter-spacing:.02em}
  #home .modules>.module>div:first-child{margin:0!important}
  #home .modules>.module h3{font-size:14px!important;margin:5px 0 0!important}
 }
-@media(max-width:380px){#home .homeLearningGrid > #vocabProfile{min-height:84px!important}}
 </style>
 <style>.slot .statusRetry{width:auto;padding:3px 7px;margin:0;font-size:12px;background:#fff;color:#3157d5;border:1px solid #dce5f4}.slot .statusRetry[hidden]{display:none!important}</style>
 </head>
@@ -148,10 +128,9 @@ body>.app>.top #todayLabel{font-size:13px;letter-spacing:.02em}
       </div>
     </div>
   </div>
-  <div class="homeLearningGrid" aria-label="个人词汇画像">
-    <section id="vocabProfile" class="vocabProfile" aria-label="个人词汇画像">
-      <div class="vpHead"><div><h3>个人词汇画像</h3><div class="muted">学习进度与能力诊断</div></div></div><button class="vpOpen primary" type="button" id="openVocabProfile" onclick="openVocabProfileDetail('week')">查看画像 →</button>
-    </section>
+  <div class="homePracticeHeader">
+    <h2>专项训练</h2>
+    <div id="vocabProfile"><button class="vpOpen" type="button" id="openVocabProfile" onclick="openVocabProfileDetail('week')">个人词汇画像 <span aria-hidden="true">→</span></button></div>
   </div>
   <div class="homeShortcuts" aria-label="专项训练快捷入口">
     <button id="listenQuickCard" class="homeShortcut homeShortcutListen" type="button" onclick="openListeningWords()"><span class="listenQuickIcon">🔊</span><span class="listenQuickText"><span class="listenQuickTitle">听词训练</span><span class="listenQuickSub">只听声音判断词义</span></span><span class="listenQuickRight"><span id="listenQuickRate" class="listenQuickRate">听音识别</span><span id="listenQuickProgress" class="listenQuickProgress">今日0题</span><span class="listenQuickArrow">→</span></span></button>
