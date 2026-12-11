@@ -86,6 +86,70 @@
   function openWeakness(){
     return enterWithBanks('weakness','weaknessBody',()=>root.WeaknessPage.open(),'弱项强化',()=>Promise.all([ensureTrainingBanks(),ensureWeaknessModule()]));
   }
+  function ensureQuickModule(){const ready=()=>typeof root.QuickPracticePage?.open==='function';return ready()?Promise.resolve():script(trainingSource('home-learning-upgrade-v2.js'),ready,true);}
+  function openQuick(word){return enterWithBanks('quickPractice','quickPracticeBody',()=>root.QuickPracticePage.open(word),'快速练习',()=>Promise.all([ensureTrainingBanks(),ensureAutomationModule(),ensureQuickModule()]));}
+  root.openQuickPracticeV2=()=>openQuick();
+  root.openQuickPracticeWordV2=word=>openQuick(word);
+  function moduleUrl(id,file){
+    const tags=doc.getElementById(id)?.content?.querySelectorAll('script[src]');
+    const src=Array.from(tags||[],tag=>tag.getAttribute('src')).find(url=>url?.split('?')[0]==='data/'+file);
+    if(!src)throw Error('模块清单不完整：'+file);return src;
+  }
+  const lessonScript=(file,ready)=>script(moduleUrl('lessonModuleScripts',file),ready,true);
+  let lessonTask=null,lessonEntrySeq=0;
+  function ensureLesson(){
+    if(lessonTask)return lessonTask;
+    lessonTask=Promise.resolve().then(async()=>{
+      await lessonScript('history-layout.js',()=>typeof root.__legacyDailyRenderer==='function');
+      await lessonScript('history-v2.js',()=>typeof root.__dailyRender==='function'&&typeof root.__dailyCompare==='function');
+      await lessonScript('daily-light-test.js',()=>typeof root.dailyLightChoice==='function');
+      await lessonScript('daily-ui-polish.js',()=>root.__dailyLessonCache instanceof Map);
+      await lessonScript('daily-density-fix.js');
+      await lessonScript('lesson-answer-signal.js',()=>!!root.LessonAnswerSignal);
+      await lessonScript('lesson-recall-ui.js',()=>!!root.LessonRecallUI);
+    }).catch(e=>{lessonTask=null;throw e;});return lessonTask;
+  }
+  async function openLesson(session,date,compare=false){
+    if(!compare&&!['am','pm'].includes(session))return;
+    const page=doc.getElementById('daily'),body=doc.getElementById('dailyBody');if(!page||!body)return;
+    const want=/^\d{4}-\d{2}-\d{2}$/.test(date||'')?date:compare?'2026-10-02':TODAY;
+    if(!page.classList.contains('active'))root.go('daily');
+    const ticket=++lessonEntrySeq,valid=()=>ticket===lessonEntrySeq&&page.classList.contains('active');
+    if(history.state?.__indoSite&&history.state.page==='daily')history.replaceState({...history.state,lesson:{session:compare?'am':session,date:want,compare}},'');
+    doc.getElementById('dailyTitle').textContent=compare?'08:00 早课｜同日加课':session==='am'?'08:00 早课':pmTimeForDate(want)+' 晚课';
+    doc.getElementById('dailyMeta').textContent=want;
+    if(!root.__dailyRender){
+      body.innerHTML='<div class="loading">正在准备课程…</div>';
+      if(!compare&&want===TODAY)void fetchText('data/daily/'+want+'-'+session+'.json').catch(()=>{});
+    }
+    try{await ensureLesson();if(!valid())return;
+      const result=compare?await root.__dailyCompare():await root.__dailyRender(session,want);
+      if(valid())root.LessonRecallUI.schedule();return valid()?result:undefined;
+    }catch(e){if(valid()){body.innerHTML='<div class="error">课程模块加载失败。<button class="secondary" type="button">重新读取</button></div>';body.querySelector('button').onclick=()=>openLesson(session,date,compare);}console.warn(e);}
+  }
+  root.openDaily=(session,date)=>openLesson(session,date);
+  root.openDailyCompare=()=>openLesson('am','2026-10-02',true);
+  root.openCalendarModule=async()=>{try{await lessonScript('history-layout.js',()=>typeof root.__legacyDailyRenderer==='function');if(doc.getElementById('calendar')?.classList.contains('active'))root.renderCalendar();}catch(e){const cal=doc.getElementById('cal');if(cal){cal.innerHTML='<button class="secondary" type="button">日历加载失败，重试</button>';cal.querySelector('button').onclick=root.openCalendarModule;}}};
+  const LOOKUP_SCOPE='.rl-text,.dailyFixReading,#daily .reading,#daily .dfSentId';
+  let lookupTicket=0,lastSelection='',lastSelectionAt=0;
+  function hideLookup(){lookupTicket++;root.ReadingLookupPage?.hide();}
+  async function handleSelection(){
+    const sel=root.getSelection&&root.getSelection();if(!sel||sel.rangeCount===0||sel.isCollapsed)return;
+    const txt=sel.toString().trim();if(!txt||txt.length>40||/\s/.test(txt))return;
+    const range=sel.getRangeAt(0),node=range.commonAncestorContainer.nodeType===1?range.commonAncestorContainer:range.commonAncestorContainer.parentElement;
+    if(!node?.closest||!node.closest(LOOKUP_SCOPE)||!node.closest('.page.active'))return;
+    const rect=range.getBoundingClientRect();if(!rect||(!rect.width&&!rect.height))return;
+    const sig=root.ReadingLookupMaintenance.norm(txt)+'|'+Math.round(rect.left)+'|'+Math.round(rect.top),now=Date.now();if(sig===lastSelection&&now-lastSelectionAt<350)return;lastSelection=sig;lastSelectionAt=now;
+    const ticket=++lookupTicket,ready=()=>typeof root.ReadingLookupPage?.show==='function';
+    try{if(!ready())await script(moduleUrl('lookupModuleScripts','reading-word-lookup.js'),ready,true);
+      if(ticket===lookupTicket&&node.isConnected&&node.closest('.page.active'))root.ReadingLookupPage.show(txt,rect,node);
+    }catch(e){if(ticket===lookupTicket&&node.isConnected&&node.closest('.page.active')){const note=doc.createElement('div');note.className='rw-popup';note.textContent='查词模块加载失败，请重新划词重试';note.style.cssText='position:fixed;z-index:99999;background:#172033;color:white;padding:10px;border-radius:10px;left:'+Math.max(8,rect.left)+'px;top:'+Math.max(8,rect.bottom+8)+'px';doc.body.appendChild(note);setTimeout(()=>note.remove(),2500);}console.warn(e);}
+  }
+  if(typeof doc.addEventListener==='function'){
+    if(root.PointerEvent)doc.addEventListener('pointerup',()=>setTimeout(handleSelection,20));
+    else{doc.addEventListener('mouseup',()=>setTimeout(handleSelection,0));doc.addEventListener('touchend',()=>setTimeout(handleSelection,80));}
+    doc.addEventListener('mousedown',e=>{if(!e.target.closest('.rw-popup'))hideLookup();});doc.addEventListener('scroll',hideLookup,true);
+  }
   root.SiteResources=Object.freeze({script,ensureDailyVocab,ensureMasterVocab,ensureTrainingBanks,banksReady,enterWithBanks,ensureAutomationModule});
   root.openAutomationTraining=()=>openAutomation();
   root.openAutomationTrainingWord=word=>openAutomation(word);

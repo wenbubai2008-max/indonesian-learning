@@ -81,6 +81,8 @@ async function connect(url){
  assert.equal(requests.filter(isBank).length,0,'cold homepage must make zero requests for both complete banks');
  assert(!requests.some(p=>/\/master-vocab-data(?:-2|-3)?\.js$/.test(p)),'cold homepage does not fetch 977 master bank either');
  assert(!requests.some(p=>/\/(automation-training|weakness-paging-roots)\.js$/.test(p)),'no automatic/weakness UI on the cold homepage');
+ const deferredUI=p=>/\/(history-layout|history-v2|daily-light-test|daily-ui-polish|daily-density-fix|lesson-answer-signal|lesson-recall-ui|home-learning-upgrade-v2|reading-word-lookup)\.js$/.test(p);
+ assert(!requests.some(deferredUI),'cold homepage does not request course, quick or lookup presentation');
  console.log('BROWSER PASS: cold homepage makes zero full or master vocabulary bank requests and no automatic/weakness UI requests');
  assert(await visibleCards(),'all six tool cards visible before script chain finishes');
  assert(await trainingLayout(),'desktop profile link is compact, three shortcuts share a row and keep hero width');
@@ -90,6 +92,8 @@ async function connect(url){
  await click('#pmEntry');
  await wait(()=>requests.includes(prefix+'data/daily/'+today+'-pm.json'),'early click requests actual PM while banks/index blocked');
  await wait(()=>lessonVisible('pm'),'actual PM body rendered before index or either bank returns');
+ assert(requests.some(p=>p.endsWith('/history-v2.js')),'lesson renderer requested on real course entry');
+ assert(!requests.some(p=>p.endsWith('/home-learning-upgrade-v2.js')||p.endsWith('/reading-word-lookup.js')),'course entry does not request quick or lookup UI');
  assert(holdBank,'lesson opens while both full bank responses are still blocked');
  assert(!requests.includes(prefix+'data/vocab-data.js'),'ordinary course never requests the old base bank');
  await wait(()=>evalJS("!!document.querySelector('#dailyBody .dailyFixChoice[data-correct=\"1\"]')"),'actual lesson test available while banks held');
@@ -121,6 +125,7 @@ async function connect(url){
  assert(!requests.some(p=>/\/(automation-training|weakness-paging-roots)\.js$/.test(p)),'courses do not load training presentation');
  await click('.homeShortcutQuick');
  await wait(()=>evalJS("!!document.querySelector('#quickPracticeBody .v2-opts button')"),'first actual quick practice fetches missing bank');
+ assert(requests.filter(p=>p.endsWith('/home-learning-upgrade-v2.js')).length===1,'quick UI requested only on first quick entry');
  assert(requests.filter(p=>p.endsWith('/automation-training.js')).length===1,'quick practice loads its shared distractor provider once');
  assert(!requests.some(p=>p.endsWith('/weakness-paging-roots.js')),'quick practice does not load weakness UI');
  assert.equal(requests.filter(p=>p===prefix+'data/vocab-data.js').length,1,'quick practice fetches old bank once');
@@ -171,7 +176,11 @@ async function connect(url){
  assert(requests.some(p=>p.endsWith('/extensive-reading-history-ui.js'))&&!requests.some(p=>p.endsWith('/reading-sync.js')),'only the chosen reading UI requested');
  await click('#extensive .erParaActions button[onclick*="toggleExtensiveParagraphCn"]');
  await wait(()=>evalJS("!!document.querySelector('#extensiveBody .erParaCn.show')"),'actual paragraph translation toggle');
- console.log('BROWSER PASS: on-demand extensive reading and paragraph translation');
+ assert(!requests.some(p=>p.endsWith('/reading-word-lookup.js')),'reading does not request popup until word selection');
+ await evalJS("(()=>{const e=document.querySelector('#extensiveBody .erParaText');const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const m=n.textContent.match(/[A-Za-z]{3,}/);if(m){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);getSelection().removeAllRanges();getSelection().addRange(r);document.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}));return true}}return false})()");
+ await wait(()=>evalJS("!!document.querySelector('.rw-popup .rw-word')"),'actual selection opens lazy lookup');
+ assert(requests.filter(p=>p.endsWith('/reading-word-lookup.js')).length===1,'lookup UI requested only on selection');
+ console.log('BROWSER PASS: on-demand extensive reading and paragraph translation; real selection opens lazy lookup');
  await c('Page.navigate',{url:origin+prefix+'index.html?archive=1#readingPage'});
  await wait(()=>evalJS("document.getElementById('readingPage')?.classList.contains('active')&&!!document.querySelector('#readingBody .rl-text')?.textContent.trim()"),'direct historical reading route restores and renders',20000);
  assert(requests.some(p=>p.endsWith('/reading-sync.js')),'legacy archive UI requested only on entry');

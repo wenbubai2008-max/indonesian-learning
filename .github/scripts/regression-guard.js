@@ -920,7 +920,7 @@ try {
   // 2026-11-19 (REGRESSION-GUARD §58): select-to-translate + 加入陌生词 on AM 高频句子 and PM 情景对话 lines.
   {
     const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
-    const lk=read('data/reading-word-lookup.js'),hv=read('data/history-v2.js');
+    const lk=read('data/reading-word-lookup.js')+read('data/site-resource-loader.js'),hv=read('data/history-v2.js');
     okNew(lk.includes("const LOOKUP_SCOPE='.rl-text,.dailyFixReading,#daily .reading,#daily .dfSentId'")&&(lk.match(/node\.closest\(LOOKUP_SCOPE\)/g)||[]).length===2&&lk.includes("replace(/🔊/g,' ')"),'lookup: one scope list (reading + .dfSentId) for the gate and the example sentence; 🔊 kept out of the example');
     okNew((hv.match(/class="dailyFixId dfSentId"/g)||[]).length===2&&/data\/reading-word-lookup\.js\?v=[^"']+/.test(indexHtml),'page: 高频句子 and 情景对话 lines carry .dfSentId; lookup script cache-busted');
   }
@@ -928,7 +928,7 @@ try {
   // 2026-11-19 (REGRESSION-GUARD §59): 加入陌生词 records with a machine meaning take the curated lesson/master meaning.
   {
     const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
-    const lk=read('data/reading-word-lookup.js');
+    const lk=read(fs.existsSync(rel('data/reading-lookup-maintenance.js'))?'data/reading-lookup-maintenance.js':'data/reading-word-lookup.js');
     okNew(lk.includes('function repairMachineMeanings()')&&lk.includes("includes('manual_unknown')")&&/function curatedMeanings\(targetKeys\)[\s\S]{0,200}DAILY_VOCAB_DB[\s\S]{0,120}MASTER_VOCAB_OBJECTS/.test(lk)&&!/function curatedMeanings\(targetKeys\)[\s\S]{0,300}UNFAMILIAR_VOCAB_DB/.test(lk)&&lk.includes('setTimeout(repairMachineMeanings,1500)')&&lk.includes('meanings.get(k)'),'lookup: curated meanings (lesson + master only) replace machine meanings on 加入陌生词 records at boot');
   }
 
@@ -1155,13 +1155,13 @@ try {
     okNew(idx.includes('<div id="dailyBody"><div class="loading">加载中…</div></div>')&&idx.includes('<div id="readingBody"><div class="loading">读取中…</div></div>')&&!idx.includes('id="dailyBody" class="loading"'),
       'lesson containers do not keep the .loading padding after content loads');
     okNew(/@media \(max-width:520px\)\{\s*#extensive>\.card\{padding:14px 10px!important\}/.test(css),'extensive reading uses narrower padding on phones');
-    okNew(quick.includes('window.cnPromptWithoutWord=cnPromptWithoutWord;')&&quick.includes('esc(cnPromptWithoutWord(x.cn,x.word))')&&auto.includes('function promptCn(item,word)')&&!auto.includes("esc(item.cn||'')"),
+    okNew(read(fs.existsSync(rel('data/training-maintenance.js'))?'data/training-maintenance.js':'data/home-learning-upgrade-v2.js').includes('window.cnPromptWithoutWord=cnPromptWithoutWord;')&&quick.includes('esc(cnPromptWithoutWord(x.cn,x.word))')&&auto.includes('function promptCn(item,word)')&&!auto.includes("esc(item.cn||'')"),
       'Chinese prompts in quick practice and automation training hide the answer word');
     if(process.env.GUARD_BASELINE_TREE!=='1'){
       try{
         const vm=require('vm');const ctx={window:{}};vm.createContext(ctx);
-        const start=quick.indexOf('function cnPromptWithoutWord('),end=quick.indexOf('window.cnPromptWithoutWord=cnPromptWithoutWord;');
-        vm.runInContext(quick.slice(start,end)+';window.f=cnPromptWithoutWord;',ctx);
+        const shared=read('data/training-maintenance.js'),start=shared.indexOf('function cnPromptWithoutWord('),end=shared.indexOf('window.cnPromptWithoutWord=cnPromptWithoutWord;');
+        vm.runInContext(shared.slice(start,end)+';window.f=cnPromptWithoutWord;',ctx);
         const f=ctx.window.f;
         ok(f('奉献；服务；尽心履责，常见于 kerja bakti','bakti')==='奉献；服务；尽心履责'&&f('国家医保（BPJS Kesehatan）','BPJS')==='国家医保'&&f('以及；（baik…maupun…）……和……都','maupun')==='以及；……和……都'&&f('打扰','ganggu')==='打扰'&&f('robot 机器人','bot')==='robot 机器人',
           'cnPromptWithoutWord removes only the clause or bracket that contains the answer');
@@ -1240,6 +1240,7 @@ try {
     ok(listeningTemplate?.[1].includes('data/listening-word-training.js?v=')&&!eager.includes('<script src="data/listening-word-training.js?')&&read('data/site-resource-loader.js').includes('root.refreshListeningHomeCard=refreshListeningHomeCard'),'listening UI is inert; homepage badge reads the local counter independently');
     const trainingTemplate=indexHtml.match(/<template id="trainingModuleScripts">([\s\S]*?)<\/template>/);
     ok(['automation-training.js','weakness-paging-roots.js'].every(f=>trainingTemplate?.[1].includes('data/'+f+'?')&&!eager.includes('<script src="data/'+f+'?'))&&eager.includes('data/training-maintenance.js?v='),'automatic and weakness presentation are inert; data maintenance remains eager');
+    ok(['history-layout.js','history-v2.js','daily-light-test.js','daily-ui-polish.js','daily-density-fix.js','lesson-answer-signal.js','lesson-recall-ui.js','home-learning-upgrade-v2.js','reading-word-lookup.js'].every(f=>!eager.includes('<script src="data/'+f+'?')&&indexHtml.includes('data/'+f+'?')),'course, quick and lookup UI all absent from home execution; retained in manifests');
     const runtimeLoader=read('data/vocab-memory-feedback.js');
     ok(runtimeLoader.includes('window.ensureVocabCore=ensureVocabCore')&&runtimeLoader.includes('window.prepareVocabPage=prepareVocabPage')&&layout.includes("actual==='vocab'&&typeof window.prepareVocabPage"),'only vocabulary route starts presentation, and other consumers can request the shared core');
     ok(runtimeLoader.includes('window.ensureVocabRuntime=ensureVocabRuntime')&&!runtimeLoader.includes("await load('data/weakness-sync-client.js"),'vocabulary runtime and weakness synchronization have separate startup paths');

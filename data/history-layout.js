@@ -58,7 +58,7 @@
   }
 
   const originalOpen=window.openDaily;
-  window.openDaily=async function(s,d){
+  window.__legacyDailyRenderer=async function(s,d){
     if(!d || !hasExact(d,s))d=latestDate(s);
     if(!hasExact(d,s)){
       go('daily');$('dailyTitle').textContent=s==='am'?'08:00 早间学习':'19:00 晚间学习';$('dailyMeta').textContent='暂无课程';$('dailyBody').innerHTML='<div class="empty">目前还没有这个时段的课程记录。</div>';return;

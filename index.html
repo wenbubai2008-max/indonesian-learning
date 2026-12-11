@@ -247,21 +247,21 @@ loadArchive();
 </script>
 <template id="vocabBankScripts"><script src="data/vocab-data.js?v=715"></script><script src="data/daily-vocab-data.js?v=1"></script><script src="data/daily-vocab-examples.js?v=20261210-bank1"></script></template>
 <script src="data/unfamiliar-vocab-data.js?v=20260901-1"></script>
-<script src="data/history-layout.js?v=2"></script><script src="data/history-v2.js?v=b29c33620b01"></script>
-<script src="data/daily-light-test.js?v=109bea765eff"></script><script src="data/pronunciation-fix.js?v=20261004-indo-voice1"></script>
+
+<script src="data/pronunciation-fix.js?v=20261004-indo-voice1"></script>
 <script src="data/vocab-review-ui.js?v=20260917-retired2"></script>
 <script src="data/weakness-pool.js?v=20261024-perf2"></script>
-<script src="data/reading-word-lookup.js?v=20261211-lazybanks1"></script>
-<script src="data/daily-ui-polish.js?v=4dec77f8c63b"></script>
-<script src="data/daily-density-fix.js?v=20260901-1"></script>
+<script src="data/reading-lookup-maintenance.js?v=20261211-lazyroute1"></script>
+
+
 <script src="data/unfamiliar-daily-review.js?v=20260915-audit1"></script>
 <script src="data/vocab-profile-evidence.js?v=20260928-coach-v3a"></script>
 <script src="data/vocab-study-coach.js?v=20261210-no-plan1"></script>
-<script src="data/home-learning-upgrade-v2.js?v=20261211-lazyui1"></script>
-<script src="data/training-maintenance.js?v=20261211-lazyui1"></script>
-<template id="trainingModuleScripts"><script src="data/automation-training.js?v=20261211-lazyui1"></script><script src="data/weakness-paging-roots.js?v=20261211-lazyui1"></script></template>
+
+<script src="data/training-maintenance.js?v=20261211-lazyroute2"></script>
+<template id="trainingModuleScripts"><script src="data/home-learning-upgrade-v2.js?v=20261211-lazyroute1"></script><script src="data/automation-training.js?v=20261211-lazyui1"></script><script src="data/weakness-paging-roots.js?v=20261211-lazyui1"></script></template>
 <script src="data/vocab-dom-compat.js?v=20260916-source1"></script>
-<script src="data/home-modules-layout.js?v=20261211-lazybanks1"></script>
+<script src="data/home-modules-layout.js?v=20261211-lazyroute1"></script>
 <!-- Inert script manifest: the normal profile-version injector still updates the exact tag inside the template. -->
 <template id="profileModuleScripts">
 <script src="data/weekly-memory-report.js?v=20261116-review1"></script>
@@ -274,12 +274,14 @@ loadArchive();
 <script src="data/reading-sync.js?v=20261210-entry1"></script>
 <script src="data/extensive-reading-history-ui.js?v=20261210-entry1"></script>
 </template>
+<template id="lessonModuleScripts"><script src="data/history-layout.js?v=20261211-lazyroute1"></script><script src="data/history-v2.js?v=33b868ecf4db"></script><script src="data/daily-light-test.js?v=f44f9e97b64b"></script><script src="data/daily-ui-polish.js?v=4dec77f8c63b"></script><script src="data/daily-density-fix.js?v=20260901-1"></script><script src="data/lesson-answer-signal.js?v=20261014-2"></script><script src="data/lesson-recall-ui.js?v=20261211-lazyroute1"></script></template>
+<template id="lookupModuleScripts"><script src="data/reading-word-lookup.js?v=20261211-lazyroute1"></script></template>
 <template id="listeningModuleScripts"><script src="data/listening-word-training.js?v=20261210-entry1"></script></template>
-<script src="data/site-resource-loader.js?v=20261211-lazyui1"></script>
+<script src="data/site-resource-loader.js?v=20261211-lazyroute1"></script>
 <script src="data/sync-device-setup.js?v=20261014-1"></script>
-<script src="data/lesson-end-recall.js?v=20261211-lazybanks1"></script>
+<script src="data/lesson-end-recall.js?v=20261211-lazyroute1"></script>
 <script src="data/training-sync-client.js?v=20261207-done1"></script>
-<script src="data/lesson-answer-signal.js?v=20261014-2"></script>
+
 <script src="data/vocab-memory-feedback.js?v=d82ff88bd598"></script>
 <script>
 /* Lazy lesson extras: old guided mode is paused; only historical teaching content and the one dated mastery test need these scripts. */

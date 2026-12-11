@@ -41,8 +41,6 @@
   const PM_SWITCH_DATE='2026-09-16';
   function pmTimeForDate(d){return String(d||'')>=PM_SWITCH_DATE?'18:00':'19:00';}
 
-  const baseGo=window.go;
-  window.go=function(id){const app=document.querySelector('.app');if(app)app.classList.toggle('learningMode',id==='daily');return baseGo(id)};
 
   function esc2(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot',"'":'&#39;'}[m]))}
   function rows(){return (archive.dates||[]).map(x=>typeof x==='string'?{date:x}:x)}
@@ -321,7 +319,7 @@
       <button type="button" class="${extra?'primary':'secondary'}" onclick="openDailyCompare()">同日加课</button>
     </div>`;
   }
-  window.openDailyCompare=async function(){
+  window.__dailyCompare=async function(){
     const ticket=++dailyLoadSequence;
     go('daily');rememberDaily('am',COMPARE_DATE,true);
     const isCurrent=()=>ticket===dailyLoadSequence&&$('daily').classList.contains('active');
@@ -361,7 +359,7 @@
     const verified=await loadArchive();
     return {date:exists(want,s)?want:(verified?latest(s):want),verified};
   }
-  window.openDaily=async function(s,d){
+  window.__dailyRender=async function(s,d){
     if(!['am','pm'].includes(s))return;
     const want=/^\d{4}-\d{2}-\d{2}$/.test(d||'')?d:TODAY;
     const ticket=++dailyLoadSequence,app=document.querySelector('.app');if(app)app.classList.add('learningMode');
