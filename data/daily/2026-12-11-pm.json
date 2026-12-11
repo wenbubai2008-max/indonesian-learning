@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-11",
+  "session": "pm",
+  "time": "18:00",
+  "day": 112,
+  "title": "18:00 晚课｜Listrik Padam di Klinik Gigi · 牙科诊所停电了",
+  "write_status": "lesson_complete",
+  "phase": {
+    "theme_id": "health",
+    "day_role": "variation"
+  },
+  "new_words": [],
+  "vocab": [
+    {
+      "word": "melayani",
+      "display": "melayani",
+      "audio_text": "melayani",
+      "cn": "接待；提供服务",
+      "en": "to serve; to attend to",
+      "root": "layan",
+      "root_cn": "服务；接待",
+      "formation": "meN- + layan + -i → melayani。常用：melayani pasien（接诊）、melayani pelanggan（服务顾客）。",
+      "example": "Klinik ini juga melayani pengajar dari sekolah dekat sini.",
+      "example_cn": "这家诊所也接诊附近学校的教师。",
+      "synonym_note": "melayani 强调提供服务；menemani 强调陪伴。口语常用 layani。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false,
+      "usage_note": "问今天是否接诊，可说 Masih melayani pasien hari ini?"
+    },
+    {
+      "word": "lembut",
+      "display": "lembut",
+      "audio_text": "lembut",
+      "cn": "柔软的；轻柔的",
+      "en": "soft; gentle",
+      "root": "lembut",
+      "root_cn": "柔软；轻柔",
+      "formation": "基础词。常用：bulu sikat yang lembut（柔软的刷毛）、suara lembut（轻柔的声音）。",
+      "example": "Ia bicara dengan suara lembut sampai anak yang malu-malu itu berani menjawab.",
+      "example_cn": "她轻声说话，那个有点害羞的孩子这才敢回答。",
+      "synonym_note": "lembut 可说触感或语气；lunak 常说质地容易压软。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false,
+      "usage_note": "形容刷毛常说 bulunya lembut。"
+    },
+    {
+      "word": "listrik",
+      "display": "listrik",
+      "audio_text": "listrik",
+      "cn": "电；电力",
+      "en": "electricity",
+      "root": "listrik",
+      "root_cn": "电",
+      "formation": "基础词。常用：listrik padam（停电）、tagihan listrik（电费账单）。",
+      "example": "Listrik padam ketika saya sedang mengangkat jemuran.",
+      "example_cn": "我正在收晾晒的衣服时，停电了。",
+      "synonym_note": "listrik padam 说供电中断；lampu mati 只表明灯灭了。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false,
+      "usage_note": "跟熟人说停电也常用 mati listrik。"
+    },
+    {
+      "word": "mager",
+      "display": "mager",
+      "audio_text": "mager",
+      "cn": "懒得动；不想出门",
+      "en": "too lazy to move",
+      "root": "malas + gerak",
+      "root_cn": "懒＋动",
+      "formation": "口语缩合：malas gerak → mager。常说：lagi mager（正懒得动）、mager keluar（懒得出门）。",
+      "example": "Aku lagi mager, jadi aku cuma menoleh waktu adikku manggil dari pintu.",
+      "example_cn": "我正懒得动，所以弟弟在门口喊我时，我只转头看了一下。",
+      "synonym_note": "口语说 mager。普通说法是 malas bergerak；正式场合可具体说明不便出门的原因。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false,
+      "usage_note": "mager 常用来解释自己为什么不想再跑一趟。"
+    },
+    {
+      "word": "manja",
+      "display": "manja",
+      "audio_text": "manja",
+      "cn": "爱撒娇的；爱依赖照顾的",
+      "en": "pampered; clingy",
+      "root": "manja",
+      "root_cn": "爱撒娇；爱依赖",
+      "formation": "基础词。常用：anak manja（爱撒娇或依赖照顾的孩子）、nada manja（撒娇的语气）。",
+      "example": "Anak itu bicara dengan nada manja sambil meminta kerupuk yang renyah.",
+      "example_cn": "那个孩子用撒娇的语气要脆脆的虾片。",
+      "synonym_note": "manja 描述撒娇或依赖；dimanja 指受到宠爱或溺爱。熟人打趣可用，对陌生人容易显得在批评。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false,
+      "usage_note": "跟熟人说 Manja amat 是打趣，语气要看关系。"
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Anda datang ke klinik gigi untuk membersihkan karang gigi. Nisa, teman Anda yang bekerja di meja depan, sedang menaruh buku tamu di laci ketika Anda masuk. Lampu ruang tunggu sudah mati.",
+    "cn": "你来到牙科诊所洗牙。你进门时，在前台工作的朋友妮萨正把访客登记本放进抽屉。候诊室的灯已经灭了。"
+  },
+  "dialogue": {
+    "twist": 2,
+    "lines": [
+      {
+        "speaker": "Anda",
+        "id": "Nis, aku udah datang. Masih bisa bersihin karang gigi sore ini?",
+        "cn": "妮萨，我到了。今天下午还能洗牙吗？（udah = sudah，bersihin = membersihkan）"
+      },
+      {
+        "speaker": "Nisa",
+        "id": "Aku cek dulu, ya. Kamu bisa menaruh tas di kursi sebelah sini.",
+        "cn": "我先查一下。你可以把包放在这边的椅子上。"
+      },
+      {
+        "speaker": "Nisa",
+        "id": "Maaf, listrik lagi padam. Dokter belum bisa melayani pasien untuk bersihin karang gigi.",
+        "cn": "不好意思，停电了。医生暂时还不能给病人洗牙。（lagi = sedang）"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Waduh, aku udah telanjur ke sini. Apa boleh aku tunggu di sini sampai listriknya nyala lagi?",
+        "cn": "哎呀，我都已经过来了。可以在这里等到恢复供电吗？（nyala = menyala）"
+      },
+      {
+        "speaker": "Nisa",
+        "id": "Boleh, tapi belum tahu kapan nyala. Mau coba cabang satu lagi?",
+        "cn": "可以，不过还不知道什么时候来电。要不要试试另一家分店？"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Aku lagi mager kalau harus pindah. Ada jam kosong besok?",
+        "cn": "我现在有点懒得再跑一趟。明天有空档吗？"
+      },
+      {
+        "speaker": "Nisa",
+        "id": "Besok jam sembilan ada. Kamu mau aku temenin juga? Manja amat, sih!",
+        "cn": "明天九点有。还要我陪你吗？这么爱撒娇呀！（temenin = menemani，amat = sekali）"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Jangan ngeledek. Gigiku ngilu pas makan kerupuk renyah. Aku juga mau tanya soal sikat berbulu lembut.",
+        "cn": "别取笑我。吃脆虾片时我牙发酸，也想问问软毛牙刷的事。（ngeledek = meledek）"
+      },
+      {
+        "speaker": "Nisa",
+        "id": "Oke, aku catat jam sembilan. Besok tanya dokternya langsung, ya.",
+        "cn": "好，我记下九点。明天直接问医生吧。"
+      }
+    ],
+    "practice": {
+      "role": "Anda",
+      "lines": [
+        {
+          "speaker": "Anda",
+          "id": "Nis, masih bisa bersihin karang gigi hari ini?",
+          "cn": "妮萨，今天还能洗牙吗？"
+        },
+        {
+          "speaker": "Nisa",
+          "id": "Listrik padam. Dokter belum bisa melayani pasien untuk bersihin karang gigi.",
+          "cn": "停电了，医生暂时还不能给病人洗牙。"
+        },
+        {
+          "speaker": "Anda",
+          "id": "Apa boleh aku nunggu sampai listriknya nyala?",
+          "cn": "我能等到来电吗？"
+        },
+        {
+          "speaker": "Nisa",
+          "id": "Boleh. Tapi belum jelas kapan nyala. Mau pindah cabang?",
+          "cn": "可以。但还不清楚什么时候来电。要换家分店吗？"
+        },
+        {
+          "speaker": "Anda",
+          "id": "Aku lagi mager pindah. Besok masih ada jam kosong?",
+          "cn": "我懒得再跑一趟。明天还有空档吗？"
+        },
+        {
+          "speaker": "Nisa",
+          "id": "Ada, jam sembilan. Aku masukin ke jadwal, ya.",
+          "cn": "有，九点。我帮你排进去。"
+        }
+      ]
+    },
+    "title": "Di Klinik Gigi · 在牙科诊所"
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "假设你明早有事，今天必须洗牙。问另一家分店今天能否接诊，说清你愿意过去的条件，再请朋友发地址。",
+      "frame": "Apa boleh aku minta dicekin apakah ……? Kalau ……, aku akan ke sana. Tolong kirim …… .",
+      "reference_answer": "Apa boleh aku minta dicekin apakah cabang satunya masih melayani pasien untuk bersihin karang gigi sore ini? Kalau cabang satunya masih buka, aku akan ke sana. Tolong kirim alamatnya.",
+      "reference_cn": "可以帮我查一下另一家分店今天下午还能不能洗牙吗？如果那家分店还开着，我就过去。请把地址发给我。"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Kamu sudah di klinik, tetapi listrik padam. Apa yang kamu katakan kalau mau tetap di ruang tunggu?",
+        "options": [
+          "Apa boleh aku tunggu sampai listriknya nyala?",
+          "Apa boleh aku pulang sebelum listriknya nyala?",
+          "Apa boleh aku pindah ke cabang lain sekarang?",
+          "Apa boleh aku ganti jadwal ke besok pagi?"
+        ],
+        "answer_index": 0,
+        "answer": "Apa boleh aku tunggu sampai listriknya nyala?",
+        "explain": "要留在候诊室等来电，用 tunggu。其余分别问能否回家、换分店或改到明早。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Nisa menerima pasien sejak pagi. Hari ini ia sudah ___ lima orang.",
+        "options": [
+          "layanan",
+          "pelayanan",
+          "melayani",
+          "pelayan"
+        ],
+        "answer_index": 2,
+        "answer": "melayani",
+        "explain": "sudah 后需要表示接待的动词 melayani。layanan 和 pelayanan 指服务，pelayan 指服务人员。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Aku lagi ___, jadi aku mau duduk di sini sebentar.（懒得动）",
+        "answer": "mager",
+        "explain": "mager 是 malas gerak 的口语缩合，常用来表示懒得动或懒得出门。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列印尼语：如果另一家分店还开着，我就过去。",
+        "tokens": [
+          "Kalau",
+          "cabang satunya",
+          "masih buka,",
+          "aku akan",
+          "ke sana."
+        ],
+        "answer": "Kalau cabang satunya masih buka, aku akan ke sana.",
+        "answer_cn": "如果另一家分店还开着，我就过去。",
+        "explain": "Kalau 引出条件，aku akan ke sana 说明满足条件后要做的事。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "melayani",
+      "listrik",
+      "mager"
+    ],
+    "patterns": [
+      {
+        "pattern": "Apa boleh …?",
+        "cn": "可以……吗？",
+        "function": "ask-advice",
+        "example": "Apa boleh aku tunggu di sini sampai listriknya nyala lagi?",
+        "example_cn": "可以在这里等到恢复供电吗？"
+      },
+      {
+        "pattern": "Masih bisa …?",
+        "cn": "还可以……吗？",
+        "example": "Masih bisa bersihin karang gigi sore ini?",
+        "example_cn": "今天下午还能洗牙吗？"
+      }
+    ]
+  }
+}
