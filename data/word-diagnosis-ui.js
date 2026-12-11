@@ -9,9 +9,9 @@
 })(typeof window!=='undefined'?window:globalThis,function(root){
   'use strict';
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const LAYERS=[{key:'recognition',type:'meaning',name:'认得',how:'快速练习：看印尼语选中文'},{key:'listening',type:'listening',name:'听得懂',how:'听词：只听声音判断词义'},{key:'production',type:'production',name:'说得出来',how:'自动训练：看中文想出印尼语'}];
+  const LAYERS=[{key:'recognition',type:'meaning',name:'认得',how:'快速练习：看中文选印尼语'},{key:'listening',type:'listening',name:'听得懂',how:'听词：只听声音判断词义'},{key:'production',type:'production',name:'说得出来',how:'自动训练：看中文想出印尼语'}];
   const GROUPS=[
-    {type:'meaning',name:'意思记不住',hint:'先回看词义和例句，再做快速练习（看印尼语选中文）。'},
+    {type:'meaning',name:'意思记不住',hint:'先回看词义和例句，再做快速练习（看中文选印尼语）。'},
     {type:'listening',name:'听不出来',hint:'用听词训练：只听声音判断词义。'},
     {type:'production',name:'说不出来',hint:'用自动训练：看中文想出印尼语，限时作答。'},
     {type:'forgetting',name:'掌握后又答错',hint:'之前掌握过又答错了：按跨日间隔复测（快速练习 + 自动训练）。'},
@@ -21,20 +21,20 @@
   const LOW_COVERAGE=.5,MAX_PER_GROUP=15;
 
   function pct(n,d){return Math.max(0,Math.min(100,d>0?n/d*100:0))}
-  function den(m){return Math.max(1,(Number(m.taught)||0)-(Number(m.excluded)||0))}
+  function den(m){return Math.max(0,(Number(m.taught)||0)-(Number(m.excluded)||0))}
   // The note is shown only while listening / production were tested on fewer than half of the trainable words.
   function coverageNote(m){
     const d=den(m),t=m.summary.tested,low=[];
-    if(t.listening/d<LOW_COVERAGE)low.push(['听',t.listening]);
-    if(t.production/d<LOW_COVERAGE)low.push(['说',t.production]);
+    if(d&&t.listening/d<LOW_COVERAGE)low.push(['听',t.listening]);
+    if(d&&t.production/d<LOW_COVERAGE)low.push(['说',t.production]);
     if(!low.length)return '';
-    return low.length===2?'听和说的证据很少：只测过 '+t.listening+'、'+t.production+' 个词。其余词只证明“认得”。':(low[0][0]==='听'?'听得懂':'说得出来')+'的证据很少：只测过 '+low[0][1]+' 个词。其余词在这一层没有证据。';
+    return low.length===2?'听和说的证据很少：只测过 '+t.listening+'、'+t.production+' 个词。未测过的词不能判断这一层能力。':(low[0][0]==='听'?'听得懂':'说得出来')+'的证据很少：只测过 '+low[0][1]+' 个词。其余词在这一层没有证据。';
   }
   function rowsHTML(m){
     const d=den(m),s=m.summary;
     return LAYERS.map(L=>{
       const tested=s.tested[L.key],problems=s.types[L.type]||0;
-      const meta='<b>'+tested+'</b> / '+d+(tested?(problems?'<em>'+problems+' 有问题</em>':'<span class="vdOk">没发现问题</span>'):'<span class="vdNone">还没测</span>');
+      const meta='<b>'+tested+'</b> / '+d+(tested?(problems?'<em>'+problems+' 个主要问题</em>':'<span class="vdOk">暂无该类主要问题</span>'):'<span class="vdNone">还没测</span>');
       return '<div class="vdRow"><span class="vdName">'+L.name+'</span><div class="vdBar" title="'+esc(L.how)+'"><i style="width:'+pct(tested,d).toFixed(1)+'%"></i></div><span class="vdMeta">'+meta+'</span></div>';
     }).join('');
   }
@@ -50,7 +50,7 @@
 
   function itemHTML(r,cnOf){
     const cn=cnOf(r.word),also=(r.secondary||[]).map(t=>({forgetting:'也有：掌握后又答错',listening:'也有：听不出来',production:'也有：说不出来'}[t])).filter(Boolean);
-    return '<div class="vdItem"><div class="vdWord"><b>'+esc(r.word)+'</b>'+(cn?'<span class="vdCn">'+esc(cn)+'</span>':'')+(r.confidence?'<span class="vdConf">把握：'+CONF[r.confidence]+'</span>':'')+'</div><div class="vdEv">'+r.evidence.map(esc).join('；')+(also.length?'；'+esc(also.join('；')):'')+'</div></div>';
+    return '<div class="vdItem"><div class="vdWord"><button type="button" class="vdWordLink" data-coach-select="'+esc(r.word)+'">'+esc(r.word)+' →</button>'+(cn?'<span class="vdCn">'+esc(cn)+'</span>':'')+(r.confidence?'<span class="vdConf">把握：'+CONF[r.confidence]+'</span>':'')+'</div><div class="vdEv">'+r.evidence.map(esc).join('；')+(also.length?'；'+esc(also.join('；')):'')+'</div></div>';
   }
   // Detail section for the 本周 tab: coverage table, "practice worked" count, problem words grouped by type, remaining counts.
   function detailHTML(m){
@@ -60,7 +60,7 @@
     const groups=GROUPS.map(g=>{
       const list=items.filter(x=>x.type===g.type);if(!list.length)return '';
       const shown=list.slice(0,MAX_PER_GROUP).map(r=>itemHTML(r,m.cnOf)).join('');
-      return '<details class="vdGroup"'+(g.type==='unclear'?'':' open')+'><summary>'+g.name+' <b>'+list.length+'</b> 个</summary><div class="vdHint">怎么练：'+g.hint+'</div>'+shown+(list.length>MAX_PER_GROUP?'<div class="vdMore">还有 '+(list.length-MAX_PER_GROUP)+' 个</div>':'')+'</details>';
+      return '<details class="vdGroup"><summary>'+g.name+' <b>'+list.length+'</b> 个</summary><div class="vdHint">怎么练：'+g.hint+'</div>'+shown+(list.length>MAX_PER_GROUP?'<div class="vdMore">还有 '+(list.length-MAX_PER_GROUP)+' 个</div>':'')+'</details>';
     }).join('');
     const t=s.types,rest=[];
     if(t.recognized)rest.push('认得没问题、但听词或自动训练还没测：'+t.recognized+' 个');
@@ -69,7 +69,7 @@
     if(s.excluded)rest.push('已选择不再训练：'+s.excluded+' 个');
     const note=coverageNote(m);
     return '<div class="vpSection" data-word-diagnosis><h3>能力诊断（按每个词的训练记录）</h3>'+
-      '<p class="vpCoverageNote" style="margin-top:0">只统计这台设备上的训练记录；“有问题”要有反复出错的证据才会判断，证据不够的词不会硬分类。每一层的分母是 '+d+' 个可训练的词。</p>'+
+      '<p class="vpCoverageNote" style="margin-top:0">只统计这台设备上的训练记录；“有问题”要有反复出错的证据才会判断，证据不够的词不会硬分类。每一层的分母是 '+d+' 个可训练的词。问题数量按主要问题分类，不等于该项错误总数。</p>'+
       '<div class="vdLadder">'+rowsHTML(m)+'</div>'+(note?'<div class="vdNote">'+esc(note)+'</div>':'')+
       '<div class="vdWin">近 30 天：之前答错过、现在已掌握 <b>'+s.recovered_30d+'</b> 个</div>'+
       (groups||'<div class="vpEmpty">目前没有发现需要单独处理的词。</div>')+
@@ -102,7 +102,7 @@
 .vdRow{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 0}
 .vdName{font-size:14px;font-weight:700;color:#172033}
 .vdBar{height:8px;border-radius:99px;background:#eef1f7;overflow:hidden}
-.vdBar i{display:block;height:100%;border-radius:99px;background:#5b7be0;min-width:2px}
+.vdBar i{display:block;height:100%;border-radius:99px;background:#5b7be0;min-width:0}
 .vdMeta{font-size:12px;color:#5b667a;white-space:nowrap;text-align:right}
 .vdMeta b{color:#172033}
 .vdMeta em{font-style:normal;color:#a45a12;font-weight:700;margin-left:6px}
@@ -116,7 +116,7 @@
 .vdHint{margin:6px 0;font-size:12px;color:#667085}
 .vdItem{padding:7px 0;border-top:1px solid #f0f2f7}
 .vdWord{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
-.vdWord b{font-size:15px}
+.vdWord b{font-size:15px}.vdWordLink{border:0;background:transparent;color:#3157d5;font-size:15px;font-weight:750;cursor:pointer;padding:3px 0;text-align:left}
 .vdCn{font-size:13px;color:#5b667a}
 .vdConf{font-size:11px;color:#6b7280;border:1px solid #e1e5ee;border-radius:99px;padding:0 7px}
 .vdEv{margin-top:2px;font-size:12px;line-height:1.5;color:#667085}

@@ -3,7 +3,7 @@
 // selection, and no scheduler / lesson script may read its results.
 // Rules run bottom-up, because production is naturally harder than recognition: a higher layer is only judged once the
 // layer below it is reliable.
-//   meaning     quick practice (Indonesian → choose Chinese) mostly wrong
+//   meaning     quick practice (Chinese → choose Indonesian) mostly wrong
 //   listening   recognition is reliable, but listening is repeatedly wrong or slow
 //   production  recognition is reliable, but automatic training fails repeatedly (hinted passes are by design, not failures)
 //               or the lesson-end self-report says 想不起来 on most recent days (labelled as self-report)
@@ -21,7 +21,7 @@
   const CFG={min_records:3,recog_min_right:2,recog_fail_wrong:2,recog_fail_ratio:.5,listen_fail_streak:2,listen_fail_rate:.5,auto_fail_streak:2,auto_fail_total:3,recall_window:3,recall_fail_min:2};
   const LABEL={excluded:'已退出训练',meaning:'意思记不住',listening:'听不出来',production:'说不出来',forgetting:'掌握后又答错',unclear:'原因待确认',insufficient:'待验证',recognized:'认得没问题',ok:'各层都验证过，暂无问题'};
   const NEXT={
-    meaning:{train:'quick',text:'快速练习（看印尼语选中文），并回看词义和例句'},
+    meaning:{train:'quick',text:'快速练习（看中文选印尼语），并回看词义和例句'},
     listening:{train:'listen',text:'听词训练（只听声音判断词义）'},
     production:{train:'auto',text:'自动训练（中文 → 想出印尼语，限时）'},
     forgetting:{train:'quick',text:'间隔复测：快速练习 + 自动训练，按跨日间隔再验证'},
@@ -48,7 +48,7 @@
       else if(right>=CFG.recog_min_right&&!lastWrong&&wrong/n<CFG.recog_fail_ratio)state='reliable';
       else state='unsure';
     }
-    const ev=n?'快速练习（看印尼语选中文）：答对 '+right+' 次、答错 '+wrong+' 次'+(lastWrong?'，最近一次答错':''):(flagged?'弱项记录里有快速练习答错的标记，但没有本机逐次记录':'');
+    const ev=n?'快速练习（看中文选印尼语）：答对 '+right+' 次、答错 '+wrong+' 次'+(lastWrong?'，最近一次答错':''):(flagged?'弱项记录里有快速练习答错的标记，但没有本机逐次记录':'');
     return {state,n,ev,days:[ts(q.last_right),ts(q.last_wrong),q.review_first_day?Date.parse(q.review_first_day+'T00:00:00Z'):0],due:ts(q.review_due)};
   }
   function listenLayer(l){

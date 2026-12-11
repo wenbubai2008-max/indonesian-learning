@@ -1,15 +1,15 @@
 (function(){
   'use strict';
-  let PROFILE=null,profileRequest=null,detailLoadPromise=null,activeTab='today',historyState='idle',selectedWord='',wordQuery='',wordFilter='weak';
+  let PROFILE=null,profileRequest=null,detailLoadPromise=null,activeTab='week',historyState='idle',selectedWord='';
   // 2026-10-16: seven tabs merged into three (今天 / 本周 / 查词). Old tab names still open the tab that now holds them.
-  const TAB_ALIAS={today:'today',overview:'week',trend:'week',weekly:'week',advice:'week',week:'week',words:'words',weak:'words'};
+  const TAB_ALIAS={today:'today',overview:'week',trend:'week',weekly:'week',advice:'week',week:'week',ability:'ability',words:'ability',weak:'ability'};
   const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[m]));
   const signalLabel={automation_fail:'自动训练失败',quick_wrong:'快速练习答错',lesson_wrong:'课程中答错或卡住',dont:'明确不会',fuzzy:'标记模糊',unknown:'陌生词',manual_unknown:'陌生词'};
   function evidenceData(){
     return window.VocabProfileEvidence?window.VocabProfileEvidence.summarize():{attempts:0,observed:0,active:0,passive:0,forgotten:0,relearned:0};
   }
   const localCoach=()=>window.VocabStudyCoach||null;
-  const modeNames={auto:'看中文说',quick:'看词认意思',listen:'听音认意思'};
+  const modeNames={auto:'看中文说',quick:'看中文选词',listen:'听音认意思'};
   const normWord=s=>String(s||'').trim().toLowerCase();
   function jakartaTime(ms){
     if(!ms||!Number.isFinite(Number(ms)))return '尚未安排';
@@ -33,40 +33,15 @@
     const api=localCoach();
     const cov=api&&api.newWordCoverage?api.newWordCoverage():null;
     const covLine=cov&&cov.total?'<p class="vpCoverageNote" data-new-word-coverage>最近 7 天新学 '+cov.total+' 个词，已做过“看中文说” '+cov.auto+' 个、快速练习 '+cov.quick+' 个（本机记录）。新词会按上限优先进入训练：快速练习每轮最多 4 个、自动训练最多 3 个。</p>':'';
-    const due='<div class="vpMiniStats vpDue">'+[['quick','看词认意思'],['listen','听音认意思'],['auto','看中文说']].map(([mode,label])=>{const s=api?api.statistics(mode):null;return '<div><b>'+esc(s?s.due:'—')+'</b><span>'+esc(label)+' · 该复习</span><small style="display:block;color:#667085">'+esc(s?'今日已练 '+s.today:'尚无记录')+'</small></div>'}).join('')+'</div>';
-    return '<div class="vpSection"><h3>三项练习各有多少词该复习</h3>'+due+'<p class="vpCoverageNote">仅基于本机的逐词专项记录；三项各自安排复习时间，互不影响。</p>'+covLine+'</div>';
-  }
-  function wordCandidates(){
-    const api=localCoach();return new Map((api?api.words():[]).map(x=>[normWord(x.word),x]));
-  }
-  // Default list by filter: 弱词 (snapshot focus words + words forgotten on >= 2 days), 到期 (due in any skill), 最近练过.
-  function filterWords(filter){
-    const api=localCoach(),out=[],seen=new Set(),add=(w,tag)=>{const k=normWord(w);if(!k||seen.has(k))return;seen.add(k);out.push({k,tag})};
-    if(filter==='weak'){
-      let wk=null;try{wk=window.WeeklyMemoryReport&&window.WeeklyMemoryReport.compute()}catch(e){}
-      (wk&&wk.forgotten||[]).forEach(x=>add(x.word,x.days+' 天出错'));
-      ((PROFILE&&PROFILE.focus_words)||[]).forEach(w=>add(w.word,((w.signals||[]).map(s=>signalLabel[s]||s)[0])||'重点弱词'));
-    }else if(filter==='due'){
-      if(api)['auto','quick','listen'].forEach(m=>api.candidates(m).filter(x=>x.ready).slice(0,15).forEach(x=>add(x.word,modeNames[m]+'到期')));
-    }else if(window.VocabProfileEvidence){
-      const names={auto:'自动训练',quick:'快速练习',listen:'听词训练'};
-      window.VocabProfileEvidence.records().slice(-80).reverse().forEach(x=>add(x.word,names[x.source]||''));
-    }
-    return out.slice(0,30);
-  }
-  function wordSearchHTML(q){
-    const items=wordCandidates(),needle=normWord(q);
-    const rows=needle?[...items.values()].filter(x=>normWord(x.word).includes(needle)||String(x.cn).includes(q)).slice(0,30).map(x=>({x,tag:''}))
-      :filterWords(wordFilter).map(r=>({x:items.get(r.k),tag:r.tag})).filter(r=>r.x);
-    const empty=needle?'没有匹配的正式已学词。可输入印尼语或中文搜索。':wordFilter==='weak'?'目前没有重点弱词。':wordFilter==='due'?'现在没有到期的词。':'本机还没有训练记录。';
-    return rows.length?rows.map(({x,tag})=>'<button type="button" data-coach-select="'+esc(x.word)+'"'+(normWord(x.word)===normWord(selectedWord)?' class="active"':'')+'><b>'+esc(x.word)+'</b><small>'+esc(x.cn)+(tag?' · '+esc(tag):'')+'</small></button>').join(''):'<div class="vpEmpty">'+empty+'</div>';
+    const due='<div class="vpTodayGrid">'+[['listen','听词训练','听声音判断词义'],['quick','快速练习','看中文选印尼语'],['auto','自动训练','看中文回忆印尼语']].map(([mode,label,desc])=>{const s=api?api.statistics(mode):null;return '<div class="vpTodayCard"><h4>'+esc(label)+'</h4><p>'+esc(desc)+'</p><div class="vpTodayNums"><div><b>'+esc(s?s.due:'—')+'</b><small>该复习</small></div><div><b>'+esc(s?s.today:'—')+'</b><small>今日已练</small></div></div><button type="button" class="vpActionPrimary" data-vp-train="'+mode+'">开始训练 →</button></div>'}).join('')+'</div>';
+    return '<div class="vpSection"><h3>三项练习各有多少词该复习</h3>'+due+'<p class="vpCoverageNote">本机练习记录 · 三项各自安排复习时间，互不影响。不另外生成统一加练计划。</p>'+covLine+'</div>';
   }
   function wordProfileHTML(word){
     const api=localCoach(),detail=api&&api.detail(word);
     if(!detail)return '<div class="vpEmpty">选择一个正式学过的词，查看下一步训练和实际记录。</div>';
     const ev=detail.events.slice(-12).reverse(),ability=detail.ability||{};
     const status=ability.forgotten?'曾通过验证，后来又遗忘':ability.active?'本机主动验证通过':ability.passive?'本机稳定识别':detail.requested?'已预约跨日确认':'继续积累证据';
-    const skillModes=[['quick','看词认意思'],['listen','听音认意思'],['auto','看中文说']];
+    const skillModes=[['quick','看中文选词'],['listen','听音认意思'],['auto','看中文说']];
     const skillInfo='<div class="vpMiniStats vpSkillStats">'+skillModes.map(([m,label])=>{
       const x=api&&api.status(m,word);if(!x)return '';
       const state=x.last_today?'今日已作答':x.stable?'专项稳定／低频抽查':x.ready?'现在到期':x.kind==='new'?'等待首次验证':'尚未到期';
@@ -78,15 +53,18 @@
     const weakLine=fw?weakDetailHTML(fw):'';
     return '<div class="vpSection"><h3>'+esc(detail.word)+' · '+esc(detail.cn)+'</h3><span class="vpSignal">复习进度：'+esc(status)+'</span>'+(window.WordDiagnosisUI?window.WordDiagnosisUI.word(detail.word):'')+weakLine+'<div class="vpCoverageNote">下一次建议：'+esc(Number.isFinite(detail.due_at)?jakartaTime(detail.due_at):'常规训练暂停或尚未安排')+'（雅加达） · '+esc(detail.note)+'</div><div class="vpCoachButtons"><button type="button" data-coach-start="'+esc(detail.word)+'" data-coach-mode="'+esc(detail.mode)+'" '+(!detail.ready?'disabled':'')+'>到期后练这个 · '+esc(modeNames[detail.mode])+'</button><button type="button" class="secondary" data-coach-known="'+esc(detail.word)+'">我会了 · 明天验证</button></div>'+skillInfo+'<h3 style="margin-top:15px">真实学习轨迹</h3>'+(ev.length?'<div class="vpWordTrail">'+ev.map(e=>'<div><b>'+esc(e.at.slice(0,16).replace('T',' '))+' UTC</b> · '+esc(names[e.source]||e.source)+' · '+esc(resultNames[e.result]||e.result)+'</div>').join('')+'</div>':'<div class="vpEmpty">还没有本机答题事件。正式学过不等于已经掌握，也不补造旧记录。</div>')+'</div>';
   }
-  function wordsHTML(){
-    const chips=[['weak','弱词'],['due','到期'],['recent','最近练过']].map(f=>'<button type="button" class="vpFilter'+(wordFilter===f[0]?' active':'')+'" data-vp-filter="'+f[0]+'">'+f[1]+'</button>').join('');
-    return '<div class="vpSection"><h3>逐词能力档案</h3><p class="vpCoverageNote">输入印尼语或中文，或按下面的分类看词；点开可看识别、听音、“看中文说”三项各练到哪一步、下次什么时候练。</p><input class="vpWordSearch" id="vpWordSearch" type="search" placeholder="搜索已学印尼语 / 中文" value="'+esc(wordQuery)+'"><div class="vpFilters">'+chips+'</div><div class="vpWordRows" id="vpSearchResults">'+wordSearchHTML(wordQuery)+'</div></div><div id="vpSelectedWord">'+wordProfileHTML(selectedWord)+'</div>';
-  }
   function wireWordSearch(body){
-    body.querySelectorAll('[data-coach-select]').forEach(b=>b.onclick=()=>{selectedWord=b.dataset.coachSelect;activeTab='words';renderDetail();const el=document.getElementById('vpSelectedWord');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})});
-    body.querySelectorAll('[data-vp-filter]').forEach(b=>b.onclick=()=>{wordFilter=b.dataset.vpFilter;wordQuery='';renderDetail()});
-    const search=body.querySelector('#vpWordSearch');
-    if(search)search.oninput=()=>{wordQuery=search.value;const list=body.querySelector('#vpSearchResults');if(list){list.innerHTML=wordSearchHTML(wordQuery);list.querySelectorAll('[data-coach-select]').forEach(b=>b.onclick=()=>{selectedWord=b.dataset.coachSelect;activeTab='words';renderDetail()})}};
+    body.querySelectorAll('[data-coach-select]').forEach(b=>b.onclick=()=>{
+      selectedWord=b.dataset.coachSelect;
+      const el=body.querySelector('#vpSelectedWord');if(!el)return;
+      el.hidden=false;el.innerHTML='<div class="vpWordClose"><button type="button" data-vp-close-word>关闭词汇详情 ×</button></div>'+wordProfileHTML(selectedWord);
+      bindCoachActions(el);bindWordActions(el);
+      el.querySelector('[data-vp-close-word]').onclick=()=>{selectedWord='';el.hidden=true;el.innerHTML='';b.focus()};
+      if(el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  }
+  function bindWordActions(root){
+    root.querySelectorAll('[data-vp-action]').forEach(btn=>btn.onclick=()=>{const word=btn.dataset.vpWord;if(btn.dataset.vpAction==='automation'&&typeof window.openAutomationTrainingWord==='function')window.openAutomationTrainingWord(word);else if(btn.dataset.vpAction==='quick'&&typeof window.openQuickPracticeWordV2==='function')window.openQuickPracticeWordV2(word)});
   }
   function ensureStyle(){
     if(document.getElementById('vocabProfileStyle'))return;
@@ -129,6 +107,16 @@
       .vpFold{border:1px solid #e6eaf1;border-radius:16px;background:#fff;margin-top:12px;overflow:hidden}.vpFold>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none;padding:15px 18px;font-size:15px;font-weight:750;color:#243150}.vpFold>summary::-webkit-details-marker{display:none}.vpFold>summary:after{content:'⌄';color:#7a88a1;margin-left:auto;order:1}.vpFold[open]>summary:after{transform:rotate(180deg)}.vpFold>summary span{font-weight:400;font-size:12px;color:#667085;text-align:right}.vpFold[open]>summary{border-bottom:1px solid #edf0f5}.vpFold>.vpSection{border:0;margin:0;border-radius:0}.vpFoldBody{padding:14px 18px}.vpFoldBody h4{font-size:14px;margin:0 0 5px}.vpFoldBody h4:not(:first-child){margin-top:18px}.vpFoldBody p{font-size:13px;color:#667085;line-height:1.65;margin:0}.vpPracticeStrip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px;align-items:end;height:56px;margin:12px 0 4px}.vpPracticeStrip>div{border-radius:3px}.vpStripAxis{display:flex;justify-content:space-between;font-size:12px;color:#667085}.vpSourceNote{font-size:12px;line-height:1.6;color:#667085;margin:12px 2px 2px}
       @media(max-width:650px){.vpReviewOverview{padding:14px}.vpReviewTitle{align-items:center}.vpReviewTitle p{font-size:12px}.vpReviewMetric{padding:12px 10px}.vpReviewMetric strong{font-size:23px}.vpFold>summary{padding:14px}}
       @media(max-width:800px){.vpReviewGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.vpReviewSmall{grid-template-columns:1fr;gap:7px}.vpReviewSmall>div{justify-content:space-between}}
+      .vpDetailCard #vpDetailBody .vpSection{padding:16px 0;border:0;border-top:1px solid #e6eaf1;border-radius:0;margin-top:12px}
+      .vpDetailCard #vpDetailBody .vpTabs{margin:16px 0 8px}
+      .vpDashboardGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+      .vpDashboardGrid>div{min-width:0;padding:12px 10px;background:#f6f8fb;border-radius:10px}
+      .vpDashboardGrid strong{display:block;font-size:25px;font-variant-numeric:tabular-nums;line-height:1.3}.vpDashboardGrid b{display:block;font-size:13px;margin-top:3px}.vpDashboardGrid small{display:block;font-size:11px;color:#667085;line-height:1.5;margin-top:3px}
+      .vpMasterTrack{display:flex;height:11px;overflow:hidden;background:#e6ebf3;border-radius:20px;margin:9px 0}.vpMasterTrack i{display:block;height:100%}
+      .vpRecentDelta{display:flex;gap:8px 20px;flex-wrap:wrap;color:#667085;font-size:13px;margin:10px 0}.vpRecentDelta b{color:#172033}
+      .vpTodayGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.vpTodayCard{background:#f7f9fc;border:1px solid #e6eaf1;border-radius:12px;padding:14px}.vpTodayCard h4{margin:0}.vpTodayCard p{font-size:12px;color:#667085;margin:5px 0 12px}.vpTodayNums{display:flex;gap:20px;margin:10px 0}.vpTodayNums b{display:block;font-size:25px}.vpTodayNums small{color:#667085;font-size:12px}.vpTodayCard button,.vpWordClose button{border:0;border-radius:8px;padding:9px 12px;font-size:13px;font-weight:700;cursor:pointer}.vpWordClose{text-align:right;margin-top:12px}.vpWordClose button{background:#eef3ff;color:#3157d5}
+      .vpWeakList.vpCompactWords{display:block}.vpCompactWords .vpWeakItem{display:flex;width:100%;justify-content:space-between;gap:12px;align-items:center;border:0;border-bottom:1px solid #e6eaf1;border-radius:0;padding:10px 4px}.vpCompactWords .vpWeakItem>div{min-width:0}.vpCompactWords .vpWeakItem>small{white-space:nowrap;color:#a15c00;font-size:12px}.vpCompactWords .vpWeakItem b{overflow-wrap:anywhere}.vpMoreWords{margin:10px 0}.vpMoreWords summary{cursor:pointer;color:#3157d5;font-size:13px;font-weight:700}
+      @media(max-width:650px){.vpDashboardGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.vpTodayGrid{grid-template-columns:1fr}.vpTodayCard{padding:12px}.vpDashboardGrid strong{font-size:23px}.vpDetailCard #vpDetailBody .vpSection{padding:12px 0}.vpDetailCard #vpDetailBody .vpTab{padding:8px 10px}}
       @media(max-width:650px){.vpGrid,.vpMiniStats{grid-template-columns:repeat(2,1fr)}.vpFoot{flex-direction:column;gap:3px}.vpCoverageSummary{align-items:flex-start;flex-direction:column;gap:4px}.vpCoverageSummary span:last-child{white-space:normal}.vpAbility,.vpWeakList,.vpAdviceGrid,.vpWordRows{grid-template-columns:1fr}.vpCoachTop{flex-direction:column}.vpCoachRow{align-items:flex-start}.vpDetailHero{flex-direction:column;gap:8px}}
     `;
     document.head.appendChild(s);
@@ -244,94 +232,85 @@
   function reviewWeeklyHTML(r){
     const v=r.reviewed,s=v.recall.split,forgotten=r.forgotten||[];
     const pct=(a,b)=>b?Math.round(a*100/b)+'%':'—';
-    const list=forgotten.length?'<div class="vpWeakList">'+forgotten.slice(0,6).map(x=>'<button type="button" class="vpWeakItem" data-coach-select="'+esc(x.word)+'"><b>'+esc(x.word)+'</b><span>'+esc(x.cn)+' · '+x.days+' 天出错</span></button>').join('')+'</div>':'<div class="vpEmpty">近 14 天没有在两个不同日期出错的词。</div>';
+    const row=x=>'<button type="button" class="vpWeakItem" data-coach-select="'+esc(x.word)+'"><div><b>'+esc(x.word)+'</b><span>'+esc(x.cn)+'</span></div><small>'+x.days+' 天出错 →</small></button>';
+    const list=forgotten.length?'<div class="vpWeakList vpCompactWords">'+forgotten.slice(0,6).map(row).join('')+'</div>':'<div class="vpEmpty">近 14 天没有在两个不同日期出现失败的词。</div>';
+    const more=forgotten.length>6?'<details class="vpMoreWords"><summary>查看全部 '+forgotten.length+' 个词</summary><div class="vpWeakList vpCompactWords">'+forgotten.slice(6).map(row).join('')+'</div></details>':'';
     const max=Math.max(1,...r.days.map(x=>x.formal));
     const strip='<div class="vpPracticeStrip">'+r.days.map(x=>'<div title="'+esc(x.day+' 正式作答 '+x.formal+' 次，课末回想 '+x.recall+' 个')+'" style="background:'+(x.formal?'#6d5bd0':'#e6e8ef')+';height:'+(x.formal?Math.max(12,Math.round(x.formal*100/max)):8)+'%"></div>').join('')+'</div><div class="vpStripAxis"><span>'+esc(r.days[0].day.slice(5))+'</span><span>今天</span></div>';
-    return '<div class="vpSection vpReviewWeak"><div class="vpSectionHeading"><h3>优先复习 · 反复遗忘</h3><span class="vpCountLabel">近 14 天 '+forgotten.length+' 个</span></div><p class="vpCoverageNote">至少在两个不同日期出错的词，点选可查看原因和训练入口。</p>'+list+(forgotten.length>6?'<p class="vpCoverageNote">这里只列出前 6 个，更多词可以在「查词」中查看。</p>':'')+'</div>'+
+    return '<div class="vpSection vpReviewWeak"><div class="vpSectionHeading"><h3>反复遗忘的词</h3><span class="vpCountLabel">近 14 天 '+forgotten.length+' 个</span></div><p class="vpCoverageNote">至少在两个不同日期答错或课末回想失败。点击词汇查看原因和可用训练。</p>'+list+more+'</div>'+
       '<details class="vpFold"><summary>课末回想与近 14 天练习 <span>本机记录</span></summary><div class="vpFoldBody">'+
-      '<h4>课末回想（自评）</h4><p>本周课程复习到 '+v.words+' 个词，课末回想过 '+v.recall.covered+' 个（'+pct(v.recall.covered,v.words)+'）。首次回想：马上想到 '+s.fast+' · 想得慢 '+s.slow+' · 没想起来 '+s.fail+'。自评不计入掌握或正式测试正确率。</p>'+
-      '<h4>近 14 天练习</h4><p>练了 '+r.activeDays+' 天，正式作答 '+r.formalTotal+' 次（快速练习、听词、自动训练）。</p>'+strip+'</div></details>'+
-      '<p class="vpSourceNote">课程复习词数来自已发布的早晚课，其余周报数据只来自本机。未测过的词不会被算作掌握或遗忘。</p>';
+      '<h4>课末回想（自评）</h4><p>近 7 天课程复习到 '+v.words+' 个词，课末回想过 '+v.recall.covered+' 个（'+pct(v.recall.covered,v.words)+'）。首次回想：马上想到 '+s.fast+' · 想得慢 '+s.slow+' · 没想起来 '+s.fail+'。自评不计入掌握或正式测试正确率。</p>'+
+      '<h4>近 14 天练习</h4><p>练了 '+r.activeDays+' 天，正式作答 '+r.formalTotal+' 次（快速练习、听词、自动训练）。</p>'+strip+'</div></details>';
   }
-  // Review dashboard: only existing website snapshot and local weekly-report values.
   function reviewOverviewHTML(data,r){
     const confirmed=Math.max(0,Number(data.confirmed_mastered)||0),needs=Math.max(0,Number(data.needs_reinforcement)||0);
     const unverified=Math.max(0,Number(data.unverified)||0),excluded=Math.max(0,Number(data.excluded_from_training)||0);
-    const eligible=confirmed+needs+unverified,percent=eligible?Math.round(confirmed/eligible*1000)/10:0;
-    const weekly=r&&r.reviewed?r.reviewed:null,ret=weekly&&weekly.retention;
+    const eligible=confirmed+needs+unverified,percent=eligible?Math.round(confirmed/eligible*1000)/10:null;
+    const metric=(n,label,note='',color='')=>'<div><strong'+(color?' style="color:'+color+'"':'')+'>'+esc(n)+'</strong><b>'+esc(label)+'</b>'+(note?'<small>'+esc(note)+'</small>':'')+'</div>';
+    const cards=metric(data.taught_total,'正式学习')+metric(confirmed,'确认掌握','','#25865b')+metric(needs,'待强化','','#a15c00')+metric(unverified,'尚待验证');
+    const progress=eligible?'<div class="vpMasterTrack" role="img" aria-label="确认掌握 '+confirmed+'，待强化 '+needs+'，尚待验证 '+unverified+'">'+[[confirmed,'#42a578'],[needs,'#e5b36b'],[unverified,'#d8dee8']].map(([n,c])=>'<i style="width:'+n/eligible*100+'%;background:'+c+'"></i>').join('')+'</div>':'';
+    const weekly=r&&r.reviewed,ret=weekly&&weekly.retention;
     const accuracy=ret?(ret.enough?ret.rate+'%':'样本不足'):'—';
-    const accuracyNote=ret?(ret.enough?ret.right+'/'+ret.n+' 次正式作答答对':'只有 '+ret.n+' 次有效作答'):'本机报告尚不可用';
-    const cards=[
-      [confirmed,'确认掌握','网站状态 · 已学词'],
-      [needs,'待强化','网站状态 · 已学未掌握'],
-      [weekly?weekly.words:'—','本周课程复习到的词','早晚课去重'+(weekly?' · 出现 '+weekly.times+' 次':'')],
-      [accuracy,'学过 7 天以上 · 正确率',accuracyNote]
-    ];
+    const note=ret?(ret.enough?ret.right+'/'+ret.n+' 次正式作答答对':'只有 '+ret.n+' 次有效作答'):'本机报告尚不可用';
     const sign=n=>(n>0?'+':'')+n;
-    const small=[
-      [r&&Number.isFinite(r.mastered)?r.mastered:'—','本周新增确认掌握'],
-      [weekDelta?sign(weekDelta.needs):'—','近 '+(weekDelta?weekDelta.days:7)+' 天待强化变化'],
-      [r&&Array.isArray(r.forgotten)?r.forgotten.length:'—','近 14 天反复遗忘']
-    ];
-    return '<section class="vpSection vpReviewOverview" aria-label="复习总览">'+
-      '<div class="vpReviewTitle"><div><h3>复习总览</h3><p>先看掌握情况，再看本周效果和需要复习的词。</p></div><span class="vpReviewStage">复习阶段</span></div>'+
-      '<div class="vpReviewGrid">'+cards.map(x=>'<div class="vpReviewMetric"><strong>'+esc(x[0])+'</strong><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></div>').join('')+'</div>'+
-      '<div class="vpReviewProgress"><div class="vpReviewProgressHead"><b>参与复习词的确认掌握比例</b><strong>'+percent.toFixed(1)+'%</strong></div><div class="vpReviewTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+percent+'"><i style="width:'+percent+'%"></i></div><p>已记录 '+eligible+' 个可训练的已学词'+(excluded?' · 另有 '+excluded+' 个已退出训练':'')+(unverified?' · 其中 '+unverified+' 个尚待验证':'')+'。确认掌握由学习状态判定，不代表三项能力都已测过。</p></div>'+
-      '<div class="vpReviewSmall">'+small.map(x=>'<div><strong>'+esc(x[0])+'</strong><span>'+esc(x[1])+'</span></div>').join('')+'</div>'+
-      '</section>';
+    const delta=weekDelta?'<div class="vpRecentDelta"><span>正式学习净变化 <b>'+esc(sign(weekDelta.taught))+'</b></span><span>待强化净变化 <b>'+esc(sign(weekDelta.needs))+'</b></span></div>':'<p class="vpCoverageNote">网站历史变化暂未取得。</p>';
+    return '<section class="vpSection" aria-label="累计词汇掌握情况"><div class="vpSectionHeading"><h3>累计词汇掌握情况</h3><span class="vpCountLabel">网站学习记录</span></div><div class="vpDashboardGrid">'+cards+'</div>'+
+      '<div class="vpReviewProgressHead"><b>可训练词汇的确认掌握比例</b><strong>'+(percent===null?'—':percent.toFixed(1)+'%')+'</strong></div>'+progress+'<p class="vpCoverageNote">可训练 '+eligible+' 个 · 已退出训练 '+excluded+' 个。确认掌握是网站学习状态，不代表三项能力都已测过。</p></section>'+
+      '<section class="vpSection" aria-label="最近7天学习表现"><div class="vpSectionHeading"><h3>最近7天学习表现</h3><span class="vpCountLabel">'+(r?esc(r.weekStart+' 至 '+r.today):'本机报告暂不可用')+'</span></div><div class="vpDashboardGrid">'+
+      metric(weekly?weekly.words:'—','课程复习词数',weekly?'共复现 '+weekly.times+' 次':'课程记录')+
+      metric(accuracy,'学过7天以上 · 正确率',note)+
+      metric(weekDelta?sign(weekDelta.mastered):'—','网站掌握数净变化',weekDelta?'最近 '+weekDelta.days+' 天':'历史记录尚未取得')+
+      metric(r&&Number.isFinite(r.mastered)?r.mastered:'—','本机新增确认掌握','按掌握记录日期')+'</div>'+delta+'<p class="vpCoverageNote">正确率仅来自本机有效作答；网站净变化与本机新增掌握不是同一统计口径。'+(weekDelta&&weekDelta.days!==7?'网站变化实际跨 '+weekDelta.days+' 天。':'')+'</p></section>';
   }
-  // 本周: one-sentence conclusion, the long-term numbers (old 能力总览), this week's report, then the snapshot trend.
-  function weekHTML(data){
+  function foldSection(label,key,sub=''){
+    return '<details class="vpFold" data-vp-lazy="'+key+'"><summary>'+esc(label)+(sub?' <span>'+esc(sub)+'</span>':'')+'</summary><div class="vpFoldBody"></div></details>';
+  }
+  function longStatsHTML(data){
     const ev=evidenceData(),active=ev.attempts?String(ev.active):'待积累',passive=ev.attempts?String(ev.passive):'待积累',pending=pendingPoolStat(data);
+    return '<div class="vpMiniStats"><div><b>'+active+'</b><span>本机验证的主动词汇</span></div><div><b>'+passive+'</b><span>本机稳定识别词汇</span></div><div><b>'+pending.count+'</b><span>'+pending.label+'</span></div><div><b>'+(ev.relearned||0)+'/'+(ev.forgotten||0)+'</b><span>再次通过 / 验证后又忘</span></div></div><p class="vpCoverageNote">主动词汇：无提示提取、语境补词、自我表达都完成，并在两个不同日期通过隔天再测。稳定识别：最近一次错误后至少三次正确、覆盖两个日期。两者不重复统计，也不把原有 mastered 自动算入。</p>';
+  }
+  function weekHTML(data){
     let r=null;try{r=window.WeeklyMemoryReport&&window.WeeklyMemoryReport.compute()}catch(e){}
-    const review=reviewOn(data)&&r&&r.reviewed;
-    const parts=[];
-    if(!review&&r){
-      parts.push('本周新学 '+r.newThisWeek+' 个词');
-      if(r.recentTotal)parts.push('近 7 天新词已正式验证 '+r.verified+'/'+r.recentTotal);
-      parts.push(r.retention.enough?'学后 7–30 天正确率 '+r.retention.rate+'%':'正确率样本不足');
-      if(r.forgotten.length)parts.push('反复遗忘 '+r.forgotten.length+' 个');
-    }
-    if(weekDelta&&!review)parts.push('确认掌握近 '+weekDelta.days+' 天 '+(weekDelta.mastered>0?'+':'')+weekDelta.mastered);
-    const adv=suggestions(data)[0];
-    const conclusion='<div class="vpConclusion"><b>本周结论：</b>'+esc(parts.join('，'))+'。'+(adv&&adv[0]!=='继续观察'?'<br><b>'+esc(adv[0])+'：</b>'+esc(adv[1]):'')+'</div>';
-    const totals='<div class="vpSection"><h3>总体情况</h3><div class="vpMiniStats"><div><b>'+data.taught_total+'</b><span>正式学习</span></div><div><b>'+data.confirmed_mastered+'</b><span>确认掌握</span></div><div><b>'+data.needs_reinforcement+'</b><span>待强化</span></div><div><b>'+data.unverified+'</b><span>尚待验证</span></div></div><div class="vpMiniStats"><div><b>'+active+'</b><span>本机验证的主动词汇</span></div><div><b>'+passive+'</b><span>本机稳定识别词汇</span></div><div><b>'+pending.count+'</b><span>'+pending.label+'</span></div><div><b>'+(ev.relearned||0)+'/'+(ev.forgotten||0)+'</b><span>再次通过 / 验证后又忘</span></div></div><p class="vpCoverageNote">主动词汇：无提示提取、语境补词、自我表达都完成，并在两个不同日期通过隔天再测。稳定识别：最近一次错误后至少三次正确、覆盖两个日期。两者不重复统计，也不把原有 mastered 自动算入。</p></div>';
-    // Preserve complete evidence and three-layer diagnosis; fold secondary information in review phase.
-    const obsRaw=window.AbilityObservation?window.AbilityObservation.html(Date.now(),data):'';
-    const obs=obsRaw?'<details class="vpObsFold"><summary>'+(reviewOn(data)?'能力指标与复习目标':'观察数据（两周观察期，不影响学习）')+'</summary>'+obsRaw+'</details>':'';
-    const diagnosis=window.WordDiagnosisUI?window.WordDiagnosisUI.detail(data):'';
-    if(reviewOn(data)){
-      return reviewOverviewHTML(data,r)+
-        (review?weeklyHTML(data):'<div class="vpSection"><h3>本周复习</h3><div class="vpEmpty">本机复习报告暂时不可用，网站掌握状态仍可正常查看。</div></div>')+
-        (diagnosis?'<details class="vpFold"><summary>三层能力诊断 <span>认得 · 听得懂 · 说得出来</span></summary>'+diagnosis+'</details>':'')+
-        '<details class="vpFold"><summary>历史趋势 <span>最近 30 天</span></summary><div class="vpFoldBody">'+trendHTML(data)+'</div></details>'+
-        '<details class="vpFold"><summary>全部长期统计 <span>完整数字与统计口径</span></summary>'+totals+'</details>'+obs;
-    }
-    return conclusion+diagnosis+totals+weeklyHTML(data)+obs+'<div class="vpSection"><h3>掌握数趋势</h3>'+trendHTML(data)+'</div>';
+    const overview=reviewOverviewHTML(data,r);
+    return overview+(r?(reviewOn(data)&&r.reviewed?reviewWeeklyHTML(r):weeklyHTML(data)):'<div class="vpSection"><div class="vpEmpty">本机复习报告暂不可用。</div></div>')+
+      foldSection('最近30天学习趋势','trend')+foldSection('详细学习统计与数据口径','stats');
+  }
+  function abilityHTML(data){
+    const diagnosis=window.WordDiagnosisUI?window.WordDiagnosisUI.detail(data):'<div class="vpEmpty">能力诊断暂不可用。</div>';
+    return '<p class="vpCoverageNote">覆盖进度表示测过多少词，不是正确率。没有测试过不等于不会，主动回忆不等于真实口语能力。</p>'+diagnosis+foldSection('能力指标与复习目标','observation');
+  }
+  function wireLazyFolds(body,data,openKeys){
+    body.querySelectorAll('[data-vp-lazy]').forEach(el=>{
+      const show=()=>{
+        if(!el.open||el.dataset.rendered)return;
+        el.dataset.rendered='1';const target=el.querySelector('.vpFoldBody'),key=el.dataset.vpLazy;
+        target.innerHTML=key==='trend'?trendHTML(data):key==='stats'?longStatsHTML(data):window.AbilityObservation?window.AbilityObservation.html(Date.now(),data):'<div class="vpEmpty">暂不可用</div>';
+        if(key==='observation'&&window.AbilityObservation)window.AbilityObservation.refreshGoals();
+      };
+      el.addEventListener('toggle',show);if(openKeys.has(el.dataset.vpLazy)){el.open=true;show()}
+    });
   }
   function renderDetail(){
     const data=PROFILE,body=document.getElementById('vpDetailBody');if(!body||!data)return;
-    activeTab=TAB_ALIAS[activeTab]||'today';
-    body.innerHTML='<div class="vpDetailHero"><div><h2>个人词汇画像</h2><p>'+(reviewOn(data)?'复习进度、遗忘词与下一步练习，一眼看清。':'把学习结果、训练错误和后续验证汇总成一个持续更新的词汇能力档案。')+'</p></div><span class="pill">网站记录＋本机练习</span></div>'+
-      '<div class="vpTabs">'+[['today','今天'],['week','本周'],['words','查词']].map(x=>'<button class="vpTab '+(activeTab===x[0]?'active':'')+'" data-vp-tab="'+x[0]+'" type="button">'+x[1]+'</button>').join('')+'</div>'+
-      '<section class="vpPanel '+(activeTab==='today'?'active':'')+'" data-vp-panel="today">'+(activeTab==='today'?todayHTML():'')+'</section>'+
-      '<section class="vpPanel '+(activeTab==='week'?'active':'')+'" data-vp-panel="week">'+(activeTab==='week'?(weekDelta?'<div class="vpWeekDelta">'+weekDeltaHTML(weekDelta)+'</div>':'')+weekHTML(data):'')+'</section>'+
-      '<section class="vpPanel '+(activeTab==='words'?'active':'')+'" data-vp-panel="words">'+(activeTab==='words'?wordsHTML():'')+'</section>';
-    body.querySelectorAll('[data-vp-tab]').forEach(btn=>btn.onclick=()=>{activeTab=btn.dataset.vpTab;renderDetail()});
-    bindCoachActions(body);wireWordSearch(body);
-    if(activeTab==='week'&&window.AbilityObservation)window.AbilityObservation.refreshGoals();
-    body.querySelectorAll('[data-vp-action]').forEach(btn=>btn.onclick=()=>{const word=btn.dataset.vpWord;if(btn.dataset.vpAction==='automation'&&typeof window.openAutomationTrainingWord==='function')window.openAutomationTrainingWord(word);else if(btn.dataset.vpAction==='quick'&&typeof window.openQuickPracticeWordV2==='function')window.openQuickPracticeWordV2(word)});
+    activeTab=TAB_ALIAS[activeTab]||'week';
+    const openKeys=new Set(Array.from(body.querySelectorAll('[data-vp-lazy][open]'),x=>x.dataset.vpLazy));
+    body.innerHTML='<div class="vpDetailHero"><div><h2>个人词汇画像</h2><p>学习进度、复习效果与能力诊断</p></div></div>'+
+      '<div class="vpTabs">'+[['week','学习总览'],['today','今日复习'],['ability','能力诊断']].map(x=>'<button class="vpTab '+(activeTab===x[0]?'active':'')+'" data-vp-tab="'+x[0]+'" type="button">'+x[1]+'</button>').join('')+'</div>'+
+      '<section class="vpPanel active" data-vp-panel="'+activeTab+'">'+(activeTab==='today'?todayHTML():activeTab==='ability'?abilityHTML(data):weekHTML(data))+'</section>'+
+      '<div id="vpSelectedWord" hidden></div>';
+    body.querySelectorAll('[data-vp-tab]').forEach(btn=>btn.onclick=()=>{selectedWord='';activeTab=btn.dataset.vpTab;renderDetail()});
+    body.querySelectorAll('[data-vp-train]').forEach(btn=>btn.onclick=()=>{const mode=btn.dataset.vpTrain;if(mode==='listen')window.openListeningWords();else if(mode==='quick')window.openQuickPracticeV2();else window.openAutomationTraining()});
+    bindCoachActions(body);wireWordSearch(body);bindWordActions(body);wireLazyFolds(body,data,openKeys);
+    if(selectedWord&&activeTab!=='today'){
+      const btn=Array.from(body.querySelectorAll('[data-coach-select]')).find(b=>b.dataset.coachSelect===selectedWord);
+      if(btn)btn.click();
+    }
   }
   // 2026-10-14: a one-line 7-day change on the home card, so a stalled mastery count is visible without opening the trend tab.
   let weekDelta=null,weekDeltaLoading=false,profileHistoryRequest=null;
   function readProfileHistory(){
     if(!profileHistoryRequest)profileHistoryRequest=fetch('data/vocab-profile-history.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).catch(e=>{profileHistoryRequest=null;throw e});
     return profileHistoryRequest;
-  }
-  function weekDeltaHTML(x){
-    if(!x)return '';
-    const sign=n=>(n>0?'+':'')+n,warn=x.taught>0&&x.mastered<=0;
-    return '<span>近 '+x.days+' 天</span><b>正式学习 '+sign(x.taught)+'</b><b class="'+(warn?'vpWarn':'')+'">确认掌握 '+sign(x.mastered)+'</b><b>待强化 '+sign(x.needs)+'</b>';
   }
   async function renderWeekDelta(){
     if(weekDelta)return;
@@ -391,7 +370,7 @@
     loadHistory();
     renderWeekDelta();
   }
-  function selectDetailTab(tab){if(typeof tab==='string'&&TAB_ALIAS[tab])activeTab=TAB_ALIAS[tab];}
+  function selectDetailTab(tab){if(typeof tab==='string'&&TAB_ALIAS[tab]){activeTab=TAB_ALIAS[tab];selectedWord='';}}
   function openDetail(tab){
     selectDetailTab(tab);
     ensureDetailPage();

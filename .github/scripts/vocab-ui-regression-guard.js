@@ -94,7 +94,7 @@ try{
   ok(quick.includes("coach.round('quick'")&&quick.includes('继续下一组')&&quick.includes("coach.markAnswer('quick'"),'quick can continue ten-word rounds and records independent visual results');
   ok(automation.includes('old.words.length&&(!force||old.words.some')&&automation.includes('今天已记录')&&automation.includes("coach.eligible(word,Date.now(),'auto')"),'automation persists unanswered cards and honors active-only cooldown');
   ok(listenUi.includes('state.queue=coach.round')&&listenUi.includes('查看今日剩余听词')&&listenUi.includes("VocabStudyCoach.markAnswer('listen'"),'listening uses stable per-mode batches and records first-hear quality');
-  ok(!index.includes('id="vocabCoachHome"')&&profileUi.includes('逐词能力档案')&&profileUi.includes('data-coach-start')&&(profileUi.includes('网站记录＋本机练习')||profileUi.includes('网站快照＋本机训练')),'profile must distinguish remote mastery from local skill progress');
+  ok(!index.includes('id="vocabCoachHome"')&&profileUi.includes('wordProfileHTML(selectedWord)')&&profileUi.includes('data-coach-start')&&profileUi.includes('网站学习记录')&&profileUi.includes('本机练习记录'),'profile must distinguish remote mastery from local skill progress');
   ok(!index.includes("openVocabProfileDetail('today')")&&index.includes("openVocabProfileDetail('week')")&&profileUi.includes('function loadDetail()')&&!profileUi.includes('function renderHomeCoach(')&&!profileUi.includes('function renderHomeCard('),'home profile is a static entry without extra plan; detailed statistics load on entry only');
   ok(automation.includes('openAutomationTrainingWord')&&automation.includes('function buildSentence(item)')&&automation.includes('data-retry'),'automation must directly train selected words, grade stage-three sentence building and keep end-of-round retries practice-only');
 
@@ -140,10 +140,10 @@ try{
     'built profile must copy active pool and both complete eligible new-word counts directly from runtime');
   ok(profile.review_phase&&typeof profile.review_phase.active==='boolean'&&(!profile.review_phase.active||(profile.review_phase.goals&&profile.review_phase.goals.use+profile.review_phase.goals.recognize+profile.review_phase.goals.none===profile.needs_reinforcement)),
     'built profile review_phase goals split exactly the words needing reinforcement');
-  // 2026-10-16 (user decision): seven tabs merged into 今天 / 本周 / 查词; the old names still open the tab that holds their content.
-  ok(profileUi.includes("page.id='vocabProfileDetail'")&&profileUi.includes("[['today','今天'],['week','本周'],['words','查词']]")&&/TAB_ALIAS=\{today:'today',overview:'week',trend:'week',weekly:'week',advice:'week',week:'week',words:'words',weak:'words'\}/.test(profileUi),'profile detail page has the three tabs and maps old tab names');
-  ok(profileUi.includes('function weekHTML(')&&profileUi.includes('本机验证的主动词汇')&&profileUi.includes('本机稳定识别词汇')&&profileUi.includes('trendHTML(data)')&&profileUi.includes('weeklyHTML(data)'),'本周 keeps the long-term ability numbers, weekly report and trend');
-  ok(profileUi.includes("[['weak','弱词'],['due','到期'],['recent','最近练过']]"),'查词 offers weak / due / recent filters');
+  // 2026-12-11: overview, today, diagnosis; individual word detail opens from the problem list.
+  ok(profileUi.includes("page.id='vocabProfileDetail'")&&profileUi.includes("[['week','学习总览'],['today','今日复习'],['ability','能力诊断']]")&&profileUi.includes("words:'ability',weak:'ability'"),'profile has three visible tabs and compatibility aliases');
+  ok(profileUi.includes('function weekHTML(')&&profileUi.includes('本机验证的主动词汇')&&profileUi.includes('本机稳定识别词汇')&&profileUi.includes('trendHTML(data)')&&profileUi.includes('weeklyHTML(data)'),'overview preserves long-term statistics, weekly report and trend');
+  ok(profileUi.includes('data-coach-select')&&profileUi.includes('data-vp-close-word')&&profileUi.includes('查看全部')&&profileUi.includes('data-vp-lazy'),'problem words open contextual detail; history and statistics render on expansion');
   ok(profileUi.includes('data-vp-action="automation"')&&profileUi.includes('data-vp-action="quick"'),'weak-word detail keeps direct training actions');
   ok(!externalScripts.some(x=>x.includes('library-switcher.js')),'legacy library-switcher must not be loaded by index.html');
   ok(!index.includes('sessionCount'),'retired 今日完成 vocab stat must not exist in index.html');
