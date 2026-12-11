@@ -48,11 +48,11 @@ try{
   const heroPos=index.indexOf('<div class="hero">'),profilePos=index.indexOf('id="vocabProfile"'),listenPos=index.indexOf('id="listenQuickCard"'),modsPos=index.indexOf('id="homeModules"');
   const coachHomePos=index.indexOf('id="vocabCoachHome"');
   ok(heroPos>=0&&coachHomePos===-1&&heroPos<profilePos&&profilePos<listenPos&&listenPos<modsPos,'homepage order: lessons, compact profile, training, other tools; no extra plan');
-  ok(index.includes('#home .homeLearningGrid > #vocabProfile{min-width:0;min-height:112px')&&!index.includes('查看加练'),'profile has bounded first-paint layout without extra plan');
+  ok(index.includes('#home .homePracticeHeader #openVocabProfile{display:inline-flex')&&index.includes('min-height:36px;margin:0;padding:7px 12px')&&!index.includes('查看加练')&&!index.includes('class="homeLearningGrid"'),'profile link has compact first-paint layout without extra plan');
   ok((index.match(/id="vocabProfile"/g)||[]).length===1,'homepage profile must have exactly one mount container');
-  const gridPos=index.indexOf('class="homeLearningGrid"'),shortcutPos=index.indexOf('class="homeShortcuts"'),otherTitlePos=index.indexOf('其他学习工具');
-  ok(heroPos<gridPos&&gridPos<profilePos&&profilePos<shortcutPos&&shortcutPos<listenPos&&listenPos<otherTitlePos&&otherTitlePos<modsPos,'homepage shows profile, three shortcuts, then remaining tools');
-  ok(index.includes('#home .homeLearningGrid{display:grid;grid-template-columns:minmax(0,1fr)')&&index.includes('#home .homeShortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))'),'single profile entry and three shortcuts must exist in first-paint CSS');
+  const gridPos=index.indexOf('class="homePracticeHeader"'),shortcutPos=index.indexOf('class="homeShortcuts"'),otherTitlePos=index.indexOf('其他学习工具');
+  ok(heroPos<gridPos&&gridPos<profilePos&&profilePos<shortcutPos&&shortcutPos<listenPos&&listenPos<otherTitlePos&&otherTitlePos<modsPos,'homepage shows training header with profile, three shortcuts, then remaining tools');
+  ok(index.includes('#home .homePracticeHeader{display:flex;align-items:center;justify-content:space-between')&&index.includes('#home .homeShortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))'),'single profile entry and three shortcuts must exist in first-paint CSS');
   ok(index.includes('onclick="openListeningWords()"')&&index.includes('onclick="openQuickPracticeV2()"')&&index.includes('onclick="openAutomationTraining()"'),'all three shortcut cards must open the existing training modules');
   ok(index.includes('#home #homeModules>.module[data-home-module="quick"],#home #homeModules>.module[data-home-module="automation"]{display:none!important}'),'old duplicate quick/automation tool cards must stay hidden at first paint');
   ok((index.match(/id="listenQuickCard"/g)||[]).length===1,'listening shortcut must have one live-card container');
