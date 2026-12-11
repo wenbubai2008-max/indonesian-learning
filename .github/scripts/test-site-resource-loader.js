@@ -5,7 +5,7 @@ const urls=[...index.match(/<template id="profileModuleScripts">([\s\S]*?)<\/tem
 const tick=async()=>{for(let i=0;i<30;i++)await Promise.resolve()};
 function harness(startActive=false,inertBanks=false){
   let active=startActive,selected='today',renders=0;
-  const pending=new Map(),requests=[],retry={},body={innerHTML:'',querySelector:()=>retry};
+  const pending=new Map(),requests=[],preloads=[],retry={},body={innerHTML:'',querySelector:()=>retry};
   const root={DAILY_VOCAB_DB:[{word:'satu',cn:'一'}],EMBEDDED_DB:[{word:'dua',cn:'二'}],applyDailyVocabExamples(){},console:{warn(){}},go(id){active=id==='vocabProfileDetail';if(active)root.loadVocabProfileDetail();}};
   const banks=['daily-vocab-data.js','vocab-data.js','daily-vocab-examples.js'].map(file=>index.match(new RegExp('<script src="(data/'+file.replace('.','\\.')+'\\?[^"]+)"'))[1]);
   function bankTag(q){const file=banks.find(x=>q.includes(x.split('?')[0]+'?'));return file?{getAttribute:()=>file}:null}
@@ -15,7 +15,7 @@ function harness(startActive=false,inertBanks=false){
     if(id==='vpDetailBody')return body;
     if(id==='profileModuleScripts')return {content:{querySelectorAll:()=>urls.map(url=>({getAttribute:()=>url}))}};
     return null;
-  },createElement(){return {remove(){this.removed=true}}},head:{appendChild(s){requests.push(s.src);pending.set(s.src,s)}}};
+  },createElement(){return {remove(){this.removed=true}}},head:{appendChild(s){if(s.rel==='preload'){preloads.push(s);return;}requests.push(s.src);pending.set(s.src,s)}}};
   root.document=doc;
   vm.runInNewContext(source,{window:root,console:root.console,Promise,Map,Object,Array});
   function finish(i,ok=true){
@@ -32,7 +32,7 @@ function harness(startActive=false,inertBanks=false){
     }
     s.onload();
   }
-  return {root,requests,pending,body,retry,finish,banks,selected:()=>selected,renders:()=>renders,active:()=>active,setActive:v=>active=v};
+  return {root,requests,preloads,pending,body,retry,finish,banks,selected:()=>selected,renders:()=>renders,active:()=>active,setActive:v=>active=v};
 }
 (async()=>{
   const a=harness();
@@ -50,6 +50,7 @@ function harness(startActive=false,inertBanks=false){
   const c=harness();const fail=c.root.openVocabProfileDetail('week');await tick();c.finish(0,false);for(let i=1;i<4;i++)c.finish(i);await fail;
   assert(c.body.innerHTML.includes('重试'));assert.equal(c.requests.length,4,'UI is not loaded with missing dependencies');
   const retry=c.retry.onclick();await tick();assert.equal(c.requests.length,5,'only failed script retried');assert.equal(c.requests[4],urls[0]);c.finish(0);await tick();c.finish(4);await retry;assert.equal(c.renders(),1);
+  const pre=harness();pre.root.SiteResources.preloadScripts(['a.js','b.js','a.js']);assert.deepStrictEqual(pre.preloads.map(x=>x.href),['a.js','b.js']);assert.equal(pre.requests.length,0,'preload does not execute');pre.preloads[1].onerror();pre.root.SiteResources.preloadScripts(['b.js']);assert.equal(pre.preloads.length,3,'failed preload can retry');const ordered=pre.root.SiteResources.script('a.js');pre.pending.get('a.js').onload();await ordered;assert(pre.preloads[0].removed);pre.root.SiteResources.preloadScripts(['a.js']);assert.equal(pre.preloads.length,3,'executed script is not preloaded again');
   const d=harness();const generic=d.root.SiteResources.script('data/example.js',()=>false);assert.strictEqual(generic,d.root.SiteResources.script('data/example.js'));d.pending.get('data/example.js').onload();
   await assert.rejects(generic,/模块加载失败/);const again=d.root.SiteResources.script('data/example.js',()=>true);assert.equal(d.requests.length,2);d.pending.get('data/example.js').onload();await again;
   const e=harness(),api=e.root.SiteResources,daily=e.root.DAILY_VOCAB_DB,master=e.root.EMBEDDED_DB;

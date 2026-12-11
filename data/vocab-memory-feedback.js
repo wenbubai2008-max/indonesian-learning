@@ -7,6 +7,7 @@
        * A1/A2/B1/B2 各自独立压缩；进入 B2 只请求和解压 B2，不加载其他三个级别。
        * 第二主词库已经固化到 GitHub，不在页面刷新时重新扫描或生成。
        */
+      window.SiteResources.preloadScripts(["data/bipa-json-loader-20260917.js?v=20260917-level1","data/vocab-controller-20260917.js?v=7732a234e143"]);
       await load('data/bipa-json-loader-20260917.js?v=20260917-level1');
       await load('data/vocab-controller-20260917.js?v=7732a234e143');
       if(!window.VocabController||typeof window.VocabController.init!=='function')throw Error('词汇控制器未就绪');
@@ -17,6 +18,7 @@
     return coreTask;
   }
   async function boot(){
+      window.SiteResources.preloadScripts(["data/bipa-json-loader-20260917.js?v=20260917-level1","data/vocab-controller-20260917.js?v=7732a234e143","data/vocab-unified-renderer-20260917.js?v=20261210-entry1","data/vocab-bipa-toolbar-compact-20260917.js?v=20261014-mobile","data/vocab-unified-ui-guard-20260917.js?v=20260917-level1","data/vocab-flip-content-fix-20260917.js?v=20260917-level1"]);
       await ensureVocabCore();
       await load('data/vocab-unified-renderer-20260917.js?v=20261210-entry1');
       await load('data/vocab-bipa-toolbar-compact-20260917.js?v=20261014-mobile');
