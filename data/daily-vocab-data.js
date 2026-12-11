@@ -2430,22 +2430,24 @@ window.DAILY_VOCAB_DB = [
       "原始课程",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-08-30 08:00",
-    "last_seen": "2026-10-13 18:00",
+    "last_seen": "2026-12-11 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-08-30",
-      "2026-10-13"
+      "2026-10-13",
+      "2026-12-11"
     ],
-    "example": "Hari Minggu hujan begini, aku mager keluar rumah.",
-    "example_cn": "周日下这种雨，我懒得出门。",
+    "example": "Aku lagi mager, jadi aku cuma menoleh waktu adikku manggil dari pintu.",
+    "example_cn": "我正懒得动，所以弟弟在门口喊我时，我只转头看了一下。",
     "lesson_occurrences": [
       "2026-08-30 08:00",
-      "2026-10-13 18:00"
+      "2026-10-13 18:00",
+      "2026-12-11 18:00"
     ],
     "root_cn": "懒＋动"
   },
@@ -15762,25 +15764,29 @@ window.DAILY_VOCAB_DB = [
     "en": "serve; attend to",
     "root": "layan",
     "root_cn": "服务；接待",
-    "example": "Kami ingin melayani pelanggan dengan lebih cepat.",
-    "example_cn": "我们希望更快地服务顾客。",
+    "example": "Klinik ini juga melayani pengajar dari sekolah dekat sini.",
+    "example_cn": "这家诊所也接诊附近学校的教师。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-27 08:00",
-    "last_seen": "2026-10-24 08:00",
+    "last_seen": "2026-12-11 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
       "2026-09-27",
-      "2026-10-24"
+      "2026-10-24",
+      "2026-12-11"
     ],
     "lesson_occurrences": [
       "2026-09-27 08:00",
-      "2026-10-24 08:00"
+      "2026-10-24 08:00",
+      "2026-12-11 18:00"
     ]
   },
   {
@@ -21724,23 +21730,25 @@ window.DAILY_VOCAB_DB = [
     "en": "soft; gentle",
     "root": "lembut",
     "root_cn": "轻柔、温和",
-    "example": "Gerakan yang lembut cocok untuk pemula.",
-    "example_cn": "轻柔的动作适合新手。",
+    "example": "Ia bicara dengan suara lembut sampai anak yang malu-malu itu berani menjawab.",
+    "example_cn": "她轻声说话，那个有点害羞的孩子这才敢回答。",
     "categories": [
       "每日学习",
       "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-12 18:00",
-    "last_seen": "2026-10-12 18:00",
+    "last_seen": "2026-12-11 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
-      "2026-10-12"
+      "2026-10-12",
+      "2026-12-11"
     ],
     "lesson_occurrences": [
-      "2026-10-12 18:00"
+      "2026-10-12 18:00",
+      "2026-12-11 18:00"
     ]
   },
   {
@@ -23070,23 +23078,27 @@ window.DAILY_VOCAB_DB = [
     "en": "spoiled; clingy; affectionate",
     "root": "manja",
     "root_cn": "娇惯",
-    "example": "Kucingku manja banget. Kalau aku kerja, dia suka tidur di atas laptop, jadi kerjaku keganggu terus.",
-    "example_cn": "我的猫特别黏人。我一工作，它就爱睡在笔记本电脑上，害我老是被打扰。",
+    "example": "Anak itu bicara dengan nada manja sambil meminta kerupuk yang renyah.",
+    "example_cn": "那个孩子用撒娇的语气要脆脆的虾片。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-16 08:00",
-    "last_seen": "2026-10-16 08:00",
+    "last_seen": "2026-12-11 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-16"
+      "2026-10-16",
+      "2026-12-11"
     ],
     "lesson_occurrences": [
-      "2026-10-16 08:00"
+      "2026-10-16 08:00",
+      "2026-12-11 18:00"
     ]
   },
   {
@@ -25724,23 +25736,25 @@ window.DAILY_VOCAB_DB = [
     "en": "electricity",
     "root": "listrik",
     "root_cn": "电（来自荷兰语 elektrisch）",
-    "example": "Aliran listrik di kompleks kami padam dua jam karena ada kabel yang rusak.",
-    "example_cn": "我们小区因为有一根电线坏了，停电了两个小时。",
+    "example": "Listrik padam ketika saya sedang mengangkat jemuran.",
+    "example_cn": "我正在收晾晒的衣服时，停电了。",
     "categories": [
       "每日学习",
       "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-23 18:00",
-    "last_seen": "2026-10-23 18:00",
+    "last_seen": "2026-12-11 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
-      "2026-10-23"
+      "2026-10-23",
+      "2026-12-11"
     ],
     "lesson_occurrences": [
-      "2026-10-23 18:00"
+      "2026-10-23 18:00",
+      "2026-12-11 18:00"
     ]
   },
   {

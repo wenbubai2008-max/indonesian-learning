@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-11",
-    "session": "pm",
-    "time": "18:00",
-    "day": 112
+    "date": "2026-12-12",
+    "session": "am",
+    "time": "08:00",
+    "day": 113
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-11T09:43:15.202Z",
-    "lesson_watermark": "2026-12-11 08:00",
+    "runtime_generated_at": "2026-12-11T10:35:44.473Z",
+    "lesson_watermark": "2026-12-11 18:00",
     "index_updated": "2026-12-11",
-    "runtime_hash": "43d4c769aaa2ff882482f002e0b180c51bd6dc835ff5077a6ef1e9be140b3e05",
-    "index_hash": "ff32cbf75b7ceb45c89d64e9012a7f0f6b86116680b1068d01822b1103f20fc2",
+    "runtime_hash": "136dc86da3a29cedf9481fe6dccfa5b75c30eb9bab64c7c80ec999079cb756f5",
+    "index_hash": "670c1ee7716fddff1bb6c17e1e739b06b3a240e76fc5a6bac9451e856795f12c",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -1462,16 +1462,6 @@
         "凉爽"
       ],
       [
-        "lembut",
-        3,
-        0,
-        "",
-        "2026-11-29T03:39:09.241Z",
-        "轻柔的；柔软的；温和的",
-        "lembut",
-        "轻柔、温和"
-      ],
-      [
         "menghitung",
         3,
         0,
@@ -1510,16 +1500,6 @@
         "对面；彼岸",
         "seberang",
         "对面；另一边"
-      ],
-      [
-        "mager",
-        3,
-        0,
-        "",
-        "2026-11-15T03:32:42.478Z",
-        "懒得动、不想动",
-        "malas gerak",
-        "懒＋动"
       ],
       [
         "mengingat",
@@ -1620,16 +1600,6 @@
         "画；画作",
         "lukis",
         "绘画"
-      ],
-      [
-        "manja",
-        2,
-        0,
-        "",
-        "2026-11-29T01:37:41.491Z",
-        "娇气；爱撒娇；（宠物）黏人",
-        "manja",
-        "娇惯"
       ],
       [
         "meja rias",
@@ -2212,16 +2182,6 @@
         "年纪（旧词，现在多见于固定说法）"
       ],
       [
-        "listrik",
-        3,
-        0,
-        "",
-        "2026-12-02T08:53:48.991Z",
-        "电；电力",
-        "listrik",
-        "电（来自荷兰语 elektrisch）"
-      ],
-      [
         "menutupi",
         3,
         0,
@@ -2232,16 +2192,6 @@
         "关；盖"
       ],
       [
-        "melayani",
-        1,
-        1,
-        "2026-10-24T02:12:39.635Z",
-        "2026-11-15T03:35:59.043Z",
-        "服务；接待",
-        "layan",
-        "服务；接待"
-      ],
-      [
         "lesung pipit",
         2,
         0,
@@ -2250,6 +2200,56 @@
         "酒窝",
         "lesung",
         "石臼（舂米用）"
+      ],
+      [
+        "nikmat",
+        2,
+        1,
+        "2026-10-23T23:33:12.269Z",
+        "2026-12-03T13:55:07.949Z",
+        "美味的；享受的感觉",
+        "nikmat",
+        "享受；美味"
+      ],
+      [
+        "pelayanan",
+        2,
+        0,
+        "",
+        "2026-11-23T04:37:58.795Z",
+        "服务；服务质量",
+        "layan",
+        "服务；招待"
+      ],
+      [
+        "perang",
+        2,
+        0,
+        "",
+        "2026-12-02T08:54:31.801Z",
+        "战争；打仗",
+        "perang",
+        "战争"
+      ],
+      [
+        "sawo matang",
+        2,
+        0,
+        "",
+        "2026-12-02T08:54:34.126Z",
+        "（肤色）小麦色、浅棕色",
+        "sawo",
+        "人心果（一种热带水果）"
+      ],
+      [
+        "sok",
+        2,
+        1,
+        "2026-10-23T23:37:22.849Z",
+        "2026-12-03T13:55:32.152Z",
+        "装作；自以为；故意摆出某种样子",
+        "sok",
+        "装作；自以为"
       ],
       [
         "resi",
@@ -2610,46 +2610,6 @@
         "转诊；转诊单",
         "rujuk",
         "转介；参照"
-      ],
-      [
-        "luar biasa",
-        2,
-        0,
-        "",
-        "2026-11-23T04:52:45.337Z",
-        "非凡的；了不起；（程度）极大",
-        "biasa",
-        "平常的；普通的"
-      ],
-      [
-        "rapat",
-        3,
-        0,
-        "",
-        "2026-11-23T04:42:36.434Z",
-        "会议；紧密",
-        "rapat",
-        "会议；紧密"
-      ],
-      [
-        "wilayah",
-        2,
-        0,
-        "",
-        "2026-11-15T03:33:57.367Z",
-        "地区；区域",
-        "wilayah",
-        "地区；区域"
-      ],
-      [
-        "omzet",
-        2,
-        0,
-        "",
-        "2026-11-23T04:37:38.520Z",
-        "营业额",
-        "omzet",
-        "营业额"
       ]
     ],
     "focus": [
@@ -2928,30 +2888,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-12-04",
-      "session": "am",
-      "review_core": [
-        "tantangan",
-        "rupanya",
-        "nyasar",
-        "berisi",
-        "melelahkan"
-      ],
-      "new_words": []
-    },
-    {
-      "date": "2026-12-04",
-      "session": "pm",
-      "review_core": [
-        "nentuin",
-        "tertentu",
-        "nyindir",
-        "menakjubkan",
-        "jarak tempuh"
-      ],
-      "new_words": []
-    },
-    {
       "date": "2026-12-05",
       "session": "am",
       "review_core": [
@@ -3127,74 +3063,32 @@
         "lapangan"
       ],
       "new_words": []
+    },
+    {
+      "date": "2026-12-11",
+      "session": "pm",
+      "review_core": [
+        "melayani",
+        "lembut",
+        "listrik",
+        "mager",
+        "manja"
+      ],
+      "new_words": []
     }
   ],
   "previous_pm": {
-    "date": "2026-12-10",
-    "new_words": [
-      "surat sakit"
-    ],
-    "review_core": [
-      "kuno",
-      "lampiran",
-      "pengantar",
-      "dinas"
-    ]
-  },
-  "same_day_am": {
     "date": "2026-12-11",
-    "vocab": [
-      [
-        "rangkap",
-        "（文件）份；一式几份",
-        "copy; duplicate",
-        "rangkap",
-        "成叠；重复"
-      ],
-      [
-        "nyindir",
-        "拿话影射；挖苦",
-        "to make a snide remark",
-        "sindir",
-        "影射；讽刺"
-      ],
-      [
-        "luar biasa",
-        "非同寻常；太棒了",
-        "extraordinary; amazing",
-        "luar + biasa",
-        "外面＋寻常"
-      ],
-      [
-        "rapat",
-        "会议；开会",
-        "meeting; to meet",
-        "rapat",
-        "会议；紧密"
-      ],
-      [
-        "wilayah",
-        "地区；范围",
-        "region; area",
-        "wilayah",
-        "区域；范围"
-      ],
-      [
-        "omzet",
-        "营业额",
-        "turnover; gross sales",
-        "omzet",
-        "营业额"
-      ]
-    ],
-    "review_vocab": [
-      "maupun",
-      "asuransi",
-      "kelewatan",
-      "langkah",
-      "lapangan"
+    "new_words": [],
+    "review_core": [
+      "melayani",
+      "lembut",
+      "listrik",
+      "mager",
+      "manja"
     ]
   },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
