@@ -3,19 +3,19 @@
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
     "date": "2026-12-11",
-    "session": "am",
-    "time": "08:00",
+    "session": "pm",
+    "time": "18:00",
     "day": 112
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-10T23:41:11.689Z",
-    "lesson_watermark": "2026-12-10 18:00",
-    "index_updated": "2026-12-10",
-    "runtime_hash": "2ab13c811a606310caa57446a217aa20bac045ee5ea21b9f5663e6e5e939f3c5",
-    "index_hash": "fdea549ebc757d0940144e3d63fe6c16432a1c8ed7197d1e837478217c70d6e8",
+    "runtime_generated_at": "2026-12-11T00:32:40.443Z",
+    "lesson_watermark": "2026-12-11 08:00",
+    "index_updated": "2026-12-11",
+    "runtime_hash": "9d9fee8dfce8466f2b0254f1d7d1d74a3bd5dcff13bf52970725dbe3395d2952",
+    "index_hash": "ff32cbf75b7ceb45c89d64e9012a7f0f6b86116680b1068d01822b1103f20fc2",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -682,36 +682,6 @@
         "数量；总数"
       ],
       [
-        "wilayah",
-        2,
-        0,
-        "",
-        "2026-11-15T03:33:57.367Z",
-        "地区；区域",
-        "wilayah",
-        "地区；区域"
-      ],
-      [
-        "rapat",
-        3,
-        0,
-        "",
-        "2026-11-23T04:42:36.434Z",
-        "会议；紧密",
-        "rapat",
-        "会议；紧密"
-      ],
-      [
-        "omzet",
-        2,
-        0,
-        "",
-        "2026-11-23T04:37:38.520Z",
-        "营业额",
-        "omzet",
-        "营业额"
-      ],
-      [
         "pelanggan",
         2,
         0,
@@ -1152,16 +1122,6 @@
         "强；有力"
       ],
       [
-        "langkah",
-        2,
-        0,
-        "",
-        "2026-11-22T01:47:57.334Z",
-        "步骤；脚步；措施",
-        "langkah",
-        "步；步子"
-      ],
-      [
         "parah",
         2,
         0,
@@ -1390,26 +1350,6 @@
         "垃圾",
         "sampah",
         "垃圾"
-      ],
-      [
-        "lapangan",
-        2,
-        0,
-        "",
-        "2026-11-23T04:52:40.430Z",
-        "场地；空地；广场",
-        "lapang",
-        "宽敞的；空旷的"
-      ],
-      [
-        "luar biasa",
-        2,
-        0,
-        "",
-        "2026-11-23T04:52:45.337Z",
-        "非凡的；了不起；（程度）极大",
-        "biasa",
-        "平常的；普通的"
       ],
       [
         "penelitian",
@@ -2242,14 +2182,74 @@
         ""
       ],
       [
-        "kelewatan",
+        "berjemur",
+        2,
+        0,
+        "",
+        "2026-12-02T08:53:37.630Z",
+        "晒太阳（晒自己）",
+        "jemur",
+        "晒"
+      ],
+      [
+        "lincah",
+        2,
+        0,
+        "",
+        "2026-12-02T08:53:46.529Z",
+        "灵活；活泼好动",
+        "lincah",
+        "灵活"
+      ],
+      [
+        "separuh baya",
+        2,
+        0,
+        "",
+        "2026-12-02T08:54:11.573Z",
+        "中年（的）",
+        "baya",
+        "年纪（旧词，现在多见于固定说法）"
+      ],
+      [
+        "listrik",
         3,
         0,
         "",
-        "2026-11-15T03:30:59.330Z",
-        "错过；坐过站；超过头；过分（口语）",
-        "lewat",
-        "经过；超过"
+        "2026-12-02T08:53:48.991Z",
+        "电；电力",
+        "listrik",
+        "电（来自荷兰语 elektrisch）"
+      ],
+      [
+        "menutupi",
+        3,
+        0,
+        "",
+        "2026-12-02T08:53:56.521Z",
+        "盖住；遮住；掩盖",
+        "tutup",
+        "关；盖"
+      ],
+      [
+        "melayani",
+        1,
+        1,
+        "2026-10-24T02:12:39.635Z",
+        "2026-11-15T03:35:59.043Z",
+        "服务；接待",
+        "layan",
+        "服务；接待"
+      ],
+      [
+        "lesung pipit",
+        2,
+        0,
+        "",
+        "2026-12-02T08:52:46.232Z",
+        "酒窝",
+        "lesung",
+        "石臼（舂米用）"
       ],
       [
         "resi",
@@ -2610,6 +2610,46 @@
         "转诊；转诊单",
         "rujuk",
         "转介；参照"
+      ],
+      [
+        "luar biasa",
+        2,
+        0,
+        "",
+        "2026-11-23T04:52:45.337Z",
+        "非凡的；了不起；（程度）极大",
+        "biasa",
+        "平常的；普通的"
+      ],
+      [
+        "rapat",
+        3,
+        0,
+        "",
+        "2026-11-23T04:42:36.434Z",
+        "会议；紧密",
+        "rapat",
+        "会议；紧密"
+      ],
+      [
+        "wilayah",
+        2,
+        0,
+        "",
+        "2026-11-15T03:33:57.367Z",
+        "地区；区域",
+        "wilayah",
+        "地区；区域"
+      ],
+      [
+        "omzet",
+        2,
+        0,
+        "",
+        "2026-11-23T04:37:38.520Z",
+        "营业额",
+        "omzet",
+        "营业额"
       ]
     ],
     "focus": [
@@ -3075,6 +3115,18 @@
       "new_words": [
         "surat sakit"
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "session": "am",
+      "review_core": [
+        "maupun",
+        "asuransi",
+        "kelewatan",
+        "langkah",
+        "lapangan"
+      ],
+      "new_words": []
     }
   ],
   "previous_pm": {
@@ -3089,7 +3141,60 @@
       "dinas"
     ]
   },
-  "same_day_am": null,
+  "same_day_am": {
+    "date": "2026-12-11",
+    "vocab": [
+      [
+        "rangkap",
+        "（文件）份；一式几份",
+        "copy; duplicate",
+        "rangkap",
+        "成叠；重复"
+      ],
+      [
+        "nyindir",
+        "拿话影射；挖苦",
+        "to make a snide remark",
+        "sindir",
+        "影射；讽刺"
+      ],
+      [
+        "luar biasa",
+        "非同寻常；太棒了",
+        "extraordinary; amazing",
+        "luar + biasa",
+        "外面＋寻常"
+      ],
+      [
+        "rapat",
+        "会议；开会",
+        "meeting; to meet",
+        "rapat",
+        "会议；紧密"
+      ],
+      [
+        "wilayah",
+        "地区；范围",
+        "region; area",
+        "wilayah",
+        "区域；范围"
+      ],
+      [
+        "omzet",
+        "营业额",
+        "turnover; gross sales",
+        "omzet",
+        "营业额"
+      ]
+    ],
+    "review_vocab": [
+      "maupun",
+      "asuransi",
+      "kelewatan",
+      "langkah",
+      "lapangan"
+    ]
+  },
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"

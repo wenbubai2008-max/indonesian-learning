@@ -6478,20 +6478,22 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-04 08:00",
-    "last_seen": "2026-10-23 08:00",
+    "last_seen": "2026-12-11 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-09-04",
-      "2026-10-23"
+      "2026-10-23",
+      "2026-12-11"
     ],
     "root_cn": "经过；超过",
     "lesson_occurrences": [
       "2026-09-04 08:00",
-      "2026-10-23 08:00"
+      "2026-10-23 08:00",
+      "2026-12-11 08:00"
     ]
   },
   {
@@ -9685,17 +9687,17 @@ window.DAILY_VOCAB_DB = [
     "en": "make an indirect jab; speak sarcastically",
     "root": "sindir",
     "root_cn": "讽刺；暗指",
-    "example": "Postingannya soal budaya kerja itu sebenarnya nyindir bosnya.",
-    "example_cn": "他那条讲职场文化的帖子，其实是在暗讽他老板。",
+    "example": "Dia suka nyindir teman yang datang terlambat, tetapi hari ini dia sendiri yang telat.",
+    "example_cn": "他爱挖苦迟到的朋友，可今天迟到的倒是他自己。",
     "categories": [
       "每日学习",
       "08:00",
       "19:00",
       "18:00"
     ],
-    "times_seen": 4,
+    "times_seen": 5,
     "first_seen": "2026-09-12 08:00",
-    "last_seen": "2026-12-04 18:00",
+    "last_seen": "2026-12-11 08:00",
     "sessions": [
       "08:00",
       "19:00",
@@ -9704,13 +9706,15 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-09-12",
       "2026-10-17",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-11"
     ],
     "lesson_occurrences": [
       "2026-09-12 08:00",
       "2026-09-12 19:00",
       "2026-10-17 08:00",
-      "2026-12-04 18:00"
+      "2026-12-04 18:00",
+      "2026-12-11 08:00"
     ]
   },
   {
@@ -14835,23 +14839,25 @@ window.DAILY_VOCAB_DB = [
     "en": "region; area; territory",
     "root": "wilayah",
     "root_cn": "地区；区域",
-    "example": "Perusahaan itu ingin memperluas layanan ke wilayah lain.",
-    "example_cn": "那家公司想把服务扩大到其他地区。",
+    "example": "Toko itu mengirim barang ke beberapa wilayah di bagian tenggara negara ini.",
+    "example_cn": "那家店向这个国家东南部的几个地区发货。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-25 08:00",
-    "last_seen": "2026-09-25 08:00",
+    "last_seen": "2026-12-11 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-25"
+      "2026-09-25",
+      "2026-12-11"
     ],
     "lesson_occurrences": [
-      "2026-09-25 08:00"
+      "2026-09-25 08:00",
+      "2026-12-11 08:00"
     ]
   },
   {
@@ -15032,24 +15038,28 @@ window.DAILY_VOCAB_DB = [
     "en": "meeting; tight/close",
     "root": "rapat",
     "root_cn": "会议；紧密",
-    "example": "Besok pagi kami ada rapat dengan tim penjualan.",
-    "example_cn": "明早我们和销售团队有会议。",
+    "example": "Sebelum masuk ruang rapat, Dina melepas jasnya karena gerah.",
+    "example_cn": "进去开会前，迪娜觉得闷热，脱下了西装外套。",
     "categories": [
       "每日学习",
       "18:00",
-      "口语"
+      "口语",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-25 18:00",
-    "last_seen": "2026-09-25 18:00",
+    "last_seen": "2026-12-11 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-09-25"
+      "2026-09-25",
+      "2026-12-11"
     ],
     "lesson_occurrences": [
-      "2026-09-25 18:00"
+      "2026-09-25 18:00",
+      "2026-12-11 08:00"
     ]
   },
   {
@@ -15349,23 +15359,25 @@ window.DAILY_VOCAB_DB = [
     "en": "turnover; revenue from sales",
     "root": "omzet",
     "root_cn": "营业额",
-    "example": "Omzet toko meningkat setelah promosi baru dimulai.",
-    "example_cn": "新的促销开始后，店铺营业额提高了。",
+    "example": "Omzet toko kebaya naik menjelang Lebaran, tetapi biaya kain juga naik.",
+    "example_cn": "开斋节前，可巴雅服装店的营业额涨了，布料成本也涨了。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-26 08:00",
-    "last_seen": "2026-09-26 08:00",
+    "last_seen": "2026-12-11 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-26"
+      "2026-09-26",
+      "2026-12-11"
     ],
     "lesson_occurrences": [
-      "2026-09-26 08:00"
+      "2026-09-26 08:00",
+      "2026-12-11 08:00"
     ]
   },
   {
@@ -18526,17 +18538,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-04 08:00",
-    "last_seen": "2026-10-04 08:00",
+    "last_seen": "2026-12-11 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-04"
+      "2026-10-04",
+      "2026-12-11"
     ],
     "lesson_occurrences": [
-      "2026-10-04 08:00"
+      "2026-10-04 08:00",
+      "2026-12-11 08:00"
     ]
   },
   {
@@ -20670,17 +20684,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-10 08:00",
-    "last_seen": "2026-10-10 08:00",
+    "last_seen": "2026-12-11 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-10"
+      "2026-10-10",
+      "2026-12-11"
     ],
     "lesson_occurrences": [
-      "2026-10-10 08:00"
+      "2026-10-10 08:00",
+      "2026-12-11 08:00"
     ]
   },
   {
@@ -20915,23 +20931,25 @@ window.DAILY_VOCAB_DB = [
     "en": "extraordinary; amazing",
     "root": "biasa",
     "root_cn": "平常的；普通的",
-    "example": "Pemandangan dari atas bukit itu luar biasa.",
-    "example_cn": "从山丘上看到的景色太美了。",
+    "example": "Pemandangannya luar biasa indah saat kami mendaki pagi-pagi.",
+    "example_cn": "我们一早登山时，景色美极了。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-10 08:00",
-    "last_seen": "2026-10-10 08:00",
+    "last_seen": "2026-12-11 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-10"
+      "2026-10-10",
+      "2026-12-11"
     ],
     "lesson_occurrences": [
-      "2026-10-10 08:00"
+      "2026-10-10 08:00",
+      "2026-12-11 08:00"
     ]
   },
   {
@@ -28770,17 +28788,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-01 08:00",
-    "last_seen": "2026-11-01 08:00",
+    "last_seen": "2026-12-11 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-11-01"
+      "2026-11-01",
+      "2026-12-11"
     ],
     "lesson_occurrences": [
-      "2026-11-01 08:00"
+      "2026-11-01 08:00",
+      "2026-12-11 08:00"
     ]
   },
   {
@@ -34911,25 +34931,27 @@ window.DAILY_VOCAB_DB = [
     "en": "(in) copies — in duplicate/triplicate; double",
     "root": "rangkap",
     "root_cn": "成双；重叠",
-    "example": "Formulirnya diisi rangkap dua: satu untuk kelurahan, satu lagi kamu simpan.",
-    "example_cn": "表格要填一式两份：一份交区公所，另一份你自己留着。",
+    "example": "Panitia meminta formulir yang mencantumkan tempat lahir itu dibuat rangkap dua.",
+    "example_cn": "主办方要求那份填有出生地的表格一式两份。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-11-30 08:00",
-    "last_seen": "2026-12-10 08:00",
+    "last_seen": "2026-12-11 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-11-30",
-      "2026-12-10"
+      "2026-12-10",
+      "2026-12-11"
     ],
     "lesson_occurrences": [
       "2026-11-30 08:00",
-      "2026-12-10 08:00"
+      "2026-12-10 08:00",
+      "2026-12-11 08:00"
     ]
   },
   {
@@ -35824,17 +35846,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-12-09 08:00",
-    "last_seen": "2026-12-09 08:00",
+    "last_seen": "2026-12-11 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-12-09"
+      "2026-12-09",
+      "2026-12-11"
     ],
     "lesson_occurrences": [
-      "2026-12-09 08:00"
+      "2026-12-09 08:00",
+      "2026-12-11 08:00"
     ]
   },
   {
