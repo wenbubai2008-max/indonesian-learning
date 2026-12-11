@@ -79,7 +79,8 @@ async function connect(url){
  await delay(2200);
  assert.equal(requests.filter(isBank).length,0,'cold homepage must make zero requests for both complete banks');
  assert(!requests.some(p=>/\/master-vocab-data(?:-2|-3)?\.js$/.test(p)),'cold homepage does not fetch 977 master bank either');
- console.log('BROWSER PASS: cold homepage makes zero full or master vocabulary bank requests');
+ assert(!requests.some(p=>/\/(automation-training|weakness-paging-roots)\.js$/.test(p)),'no automatic/weakness UI on the cold homepage');
+ console.log('BROWSER PASS: cold homepage makes zero full or master vocabulary bank requests and no automatic/weakness UI requests');
  assert(await visibleCards(),'all six tool cards visible before script chain finishes');
  assert(await evalJS("!document.getElementById('vocabCoachHome')"),'retired daily plan card absent from first paint');
  assert(await status('pm','正在检查'),'pending index is checking, not missing');
@@ -113,8 +114,11 @@ async function connect(url){
  console.log('BROWSER PASS: mobile 390px, completion record, real AM/PM clicks');
  await navHome();
  assert(!requests.includes(prefix+'data/vocab-data.js'),'old base bank absent until a real consumer requests it');
+ assert(!requests.some(p=>/\/(automation-training|weakness-paging-roots)\.js$/.test(p)),'courses do not load training presentation');
  await click('.homeShortcutQuick');
  await wait(()=>evalJS("!!document.querySelector('#quickPracticeBody .v2-opts button')"),'first actual quick practice fetches missing bank');
+ assert(requests.filter(p=>p.endsWith('/automation-training.js')).length===1,'quick practice loads its shared distractor provider once');
+ assert(!requests.some(p=>p.endsWith('/weakness-paging-roots.js')),'quick practice does not load weakness UI');
  assert.equal(requests.filter(p=>p===prefix+'data/vocab-data.js').length,1,'quick practice fetches old bank once');
  await click('#quickPractice .navHome');
  const before=requests.filter(isBank).length;
@@ -177,7 +181,9 @@ async function connect(url){
  await click('#automationTraining .navHome');
  await click('[data-home-module="weak"]');
  await wait(()=>evalJS("document.getElementById('weakness')?.classList.contains('active')&&!!document.querySelector('#weaknessBody .weakRestoreBtn')"),'actual weakness entry');
- console.log('BROWSER PASS: quick practice, automatic training and weakness entry');
+ assert(requests.filter(p=>p.endsWith('/automation-training.js')).length===1,'automatic entry reuses the already loaded shared module');
+ assert(requests.filter(p=>p.endsWith('/weakness-paging-roots.js')).length===1,'weakness UI is requested only on entry');
+ console.log('BROWSER PASS: quick practice, automatic training and weakness entry; lazy modules each requested once');
 
 })().catch(e=>{console.error(e.stack||e);console.error(chromeLog);process.exitCode=1}).finally(async()=>{
  try{ws?.close()}catch(e){}

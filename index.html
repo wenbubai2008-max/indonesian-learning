@@ -175,6 +175,7 @@ body>.app>.top #todayLabel{font-size:13px;letter-spacing:.02em}
 <section id="readingPage" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><h2>阅读短文</h2><span id="readingMeta" class="pill"></span></div><div class="toolbar"><button class="secondary" onclick="loadReading('am')">08:00短文</button><button class="secondary" onclick="loadReading('pm')">18:00短文</button></div><div id="readingBody"><div class="loading">读取中…</div></div></div></section>
 <section id="review" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><h2>错词复习</h2><span id="reviewMeta" class="pill"></span></div><div id="reviewBody"></div></div></section>
 <section id="quickPractice" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><h2>快速练习</h2><span class="pill" id="quickPracticeMeta"></span></div><div id="quickPracticeBody"></div></div></section>
+<section id="automationTraining" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><div><h2>自动训练</h2><div class="muted">把“看着眼熟”练成“需要时能主动说出来”。</div></div><span class="pill" id="automationTrainingMeta"></span></div><div id="automationTrainingBody"></div></div></section>
 <section id="weakness" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><h2>弱项强化</h2><span class="pill" id="weaknessMeta"></span></div><div id="weaknessBody"></div></div></section>
 <section id="extensive" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><h2>泛读</h2><span class="pill" id="extensiveMeta"></span></div><div id="extensiveBody"></div></div></section>
 <section id="calendar" class="page"><button class="back" onclick="go('home')">← 返回首页</button><div class="card"><div class="sectionHead"><h2>学习日历</h2><span class="pill">AM / PM</span></div><div class="calendarNav"><button class="secondary" onclick="moveMonth(-1)">←</button><b id="monthLabel"></b><button class="secondary" onclick="moveMonth(1)">→</button></div><div id="cal" class="cal"></div></div></section>
@@ -277,9 +278,9 @@ loadArchive();
 <script src="data/unfamiliar-daily-review.js?v=20260915-audit1"></script>
 <script src="data/vocab-profile-evidence.js?v=20260928-coach-v3a"></script>
 <script src="data/vocab-study-coach.js?v=20261210-no-plan1"></script>
-<script src="data/home-learning-upgrade-v2.js?v=20261211-lazybanks1"></script>
-<script src="data/automation-training.js?v=20261211-lazybanks1"></script>
-<script src="data/weakness-paging-roots.js?v=20261211-lazybanks1"></script>
+<script src="data/home-learning-upgrade-v2.js?v=20261211-lazyui1"></script>
+<script src="data/training-maintenance.js?v=20261211-lazyui1"></script>
+<template id="trainingModuleScripts"><script src="data/automation-training.js?v=20261211-lazyui1"></script><script src="data/weakness-paging-roots.js?v=20261211-lazyui1"></script></template>
 <script src="data/vocab-dom-compat.js?v=20260916-source1"></script>
 <script src="data/home-modules-layout.js?v=20261211-lazybanks1"></script>
 <!-- Inert script manifest: the normal profile-version injector still updates the exact tag inside the template. -->
@@ -295,7 +296,7 @@ loadArchive();
 <script src="data/extensive-reading-history-ui.js?v=20261210-entry1"></script>
 </template>
 <template id="listeningModuleScripts"><script src="data/listening-word-training.js?v=20261210-entry1"></script></template>
-<script src="data/site-resource-loader.js?v=20261211-lazybanks1"></script>
+<script src="data/site-resource-loader.js?v=20261211-lazyui1"></script>
 <script src="data/sync-device-setup.js?v=20261014-1"></script>
 <script src="data/lesson-end-recall.js?v=20261211-lazybanks1"></script>
 <script src="data/training-sync-client.js?v=20261207-done1"></script>

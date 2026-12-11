@@ -67,7 +67,29 @@
       console.warn('bank entry failed',e);
     });
   }
-  root.SiteResources=Object.freeze({script,ensureDailyVocab,ensureMasterVocab,ensureTrainingBanks,banksReady,enterWithBanks});
+  function trainingSource(file){
+    const tags=doc.getElementById('trainingModuleScripts')?.content?.querySelectorAll('script[src]');
+    const src=Array.from(tags||[],tag=>tag.getAttribute('src')).find(url=>url?.split('?')[0]==='data/'+file);
+    if(!src)throw Error('训练模块清单不完整：'+file);return src;
+  }
+  function ensureAutomationModule(){
+    const ready=()=>typeof root.AutomationTrainingPage?.open==='function'&&typeof root.AutomationTraining?.pickDistractors==='function';
+    return ready()?Promise.resolve():script(trainingSource('automation-training.js'),ready,true);
+  }
+  function ensureWeaknessModule(){
+    const ready=()=>typeof root.WeaknessPage?.open==='function';
+    return ready()?Promise.resolve():script(trainingSource('weakness-paging-roots.js'),ready,true);
+  }
+  function openAutomation(word){
+    return enterWithBanks('automationTraining','automationTrainingBody',()=>word===undefined?root.AutomationTrainingPage.open():root.AutomationTrainingPage.openWord(word),'自动训练',()=>Promise.all([ensureTrainingBanks(),ensureAutomationModule()]));
+  }
+  function openWeakness(){
+    return enterWithBanks('weakness','weaknessBody',()=>root.WeaknessPage.open(),'弱项强化',()=>Promise.all([ensureTrainingBanks(),ensureWeaknessModule()]));
+  }
+  root.SiteResources=Object.freeze({script,ensureDailyVocab,ensureMasterVocab,ensureTrainingBanks,banksReady,enterWithBanks,ensureAutomationModule});
+  root.openAutomationTraining=()=>openAutomation();
+  root.openAutomationTrainingWord=word=>openAutomation(word);
+  root.openWeaknessV2=openWeakness;
   // The first four read-only builders do not compute at script evaluation.
   // Evidence collection, scheduling and synchronization remain eager.
   const modules=[

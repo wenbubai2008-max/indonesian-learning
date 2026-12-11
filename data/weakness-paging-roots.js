@@ -10,7 +10,6 @@
   let sourceCache=null;
   let sourceCacheSig='';
   let sessionWords=[];
-  let didInitialQuickSync=false,quickMetadataPending=false;
 
   const ROOT_CN_FALLBACK={
     berat:'重；沉重；严重',tagih:'催；索取应付款项',tangan:'手',gantung:'挂；悬挂',bawa:'带；拿；携带',
@@ -31,7 +30,6 @@
   function norm(s){return String(s||'').trim().toLowerCase();}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot',"'":'&#39;'}[m];});}
   function pool(){return window.WeaknessPool||null;}
-  function practiceState(){try{return JSON.parse(localStorage.getItem('indo_quick_practice_state')||'{}')||{};}catch(e){return {};}}
   function paused(){try{return JSON.parse(localStorage.getItem(PAUSE_KEY)||'{}')||{};}catch(e){return {};}}
   function taughtSet(){return new Set((window.DAILY_VOCAB_DB||[]).map(x=>norm(x&&x.word)).filter(Boolean));}
 
@@ -42,18 +40,7 @@
   function sourceMap(targetKeys=null){
     const sig=mapSignature();
     if(!targetKeys&&sourceCache&&sig===sourceCacheSig)return sourceCache;
-    const out={};
-    [].concat(window.DAILY_VOCAB_DB||[],window.EMBEDDED_DB||[],window.UNFAMILIAR_VOCAB_DB||[],window.MASTER_VOCAB_OBJECTS||[]).forEach(function(x){
-      if(!x||!x.word)return;
-      const k=norm(x.word);if(targetKeys&&!targetKeys.has(k))return;
-      const old=out[k]||{};
-      out[k]=Object.assign({},old,x);
-      if(!out[k].cn&&old.cn)out[k].cn=old.cn;
-      if(!out[k].root&&old.root)out[k].root=old.root;
-      if(!out[k].root_cn&&old.root_cn)out[k].root_cn=old.root_cn;
-      if(!out[k].example)out[k].example=x.example||((x.contexts||[]).slice(-1)[0])||old.example||'';
-      if(!out[k].example_cn)out[k].example_cn=x.example_cn||old.example_cn||'';
-    });
+    const out=window.TrainingMaintenance.buildSourceMap(targetKeys);
     if(!targetKeys){sourceCache=out;sourceCacheSig=sig}return out;
   }
 
@@ -204,40 +191,18 @@
     document.head.appendChild(s);
   }
 
-  function initialQuickSync(){
-    if(didInitialQuickSync)return;didInitialQuickSync=true;
-    const wp=pool();if(!wp||typeof wp.syncSignals!=='function')return;
-    try{
-      const ps=practiceState(),targets=new Set(Object.entries(ps).filter(([k,p])=>norm(k)&&p&&p.wrong>0&&Number(p.streak||0)<3).map(([k])=>norm(k)));
-      // Use the exact syncSignals predicate. No eligible history means no bank read;
-      // otherwise copy only matching word metadata, with the original merge precedence.
-      const pending=targets.size&&window.SiteResources&&(!window.SiteResources.banksReady()||!window.MASTER_VOCAB_OBJECTS?.length);
-      quickMetadataPending=!!pending;
-      wp.syncSignals(targets.size&&!pending?sourceMap(targets):{}, {}, ps);
-    }catch(e){}
-  }
-
-  function enrichQuickHistory(){
-    if(!quickMetadataPending||!window.SiteResources?.banksReady()||!window.MASTER_VOCAB_OBJECTS?.length)return;
-    const wp=pool();if(!wp||typeof wp.enrich!=='function')return;
-    const ps=practiceState(),targets=new Set(Object.entries(ps).filter(([k,p])=>norm(k)&&p&&p.wrong>0&&Number(p.streak||0)<3).map(([k])=>norm(k)));
-    const map=sourceMap(targets);
-    for(const k of targets)if(map[k]&&wp.get(k))wp.enrich(k,map[k]);
-    quickMetadataPending=false;
-  }
-  function openWeak(){if(window.SiteResources)return window.SiteResources.enterWithBanks('weakness','weaknessBody',()=>{enrichQuickHistory();makeSession();render();},'弱项强化');if(typeof window.go==='function')window.go('weakness');makeSession();render();}
+  function openWeak(){window.TrainingMaintenance.enrichQuickHistory();makeSession();render();}
 
   function takeOver(){
-    window.openWeaknessV2=openWeak;
+    window.WeaknessPage=Object.freeze({open:openWeak});
     window.weaknessPageMove=function(delta){const active=activeMapSnapshot(),totalPages=activePageCount(active);currentPage=Math.max(0,Math.min(totalPages-1,currentPage+Number(delta||0)));render();window.scrollTo({top:0,behavior:'smooth'});};
     window.dismissWeaknessWord=dismiss;window.renderWeaknessPagedRoots=render;
   }
 
   function install(){
     if(!pool()){setTimeout(install,80);return;}
-    installStyle();initialQuickSync();takeOver();
+    installStyle();takeOver();
     document.addEventListener('click',function(e){
-      const openBtn=e.target&&e.target.closest?e.target.closest('button[onclick*="openWeaknessV2"]'):null;if(openBtn){e.preventDefault();e.stopImmediatePropagation();openWeak();return;}
       const done=e.target&&e.target.closest?e.target.closest('#weaknessBody [data-done-word]'):null;if(done){e.preventDefault();dismiss(done.getAttribute('data-done-word')||'');return;}
       const pause=e.target&&e.target.closest?e.target.closest('#weaknessBody [data-pause-word]'):null;if(pause){e.preventDefault();pauseWord(pause.getAttribute('data-pause-word')||'');return;}
       const restore=e.target&&e.target.closest?e.target.closest('#weaknessBody .weakRestoreBtn'):null;if(restore){e.preventDefault();restoreAll();return;}
@@ -246,8 +211,7 @@
     window.addEventListener('weak-pool-changed',function(){if(document.getElementById('weakness')?.classList.contains('active'))scheduleDecorate();});
     window.addEventListener('master-vocab-ready',function(){invalidateSourceMap();scheduleDecorate();});
     window.addEventListener('vocab-library-ready',function(){invalidateSourceMap();scheduleDecorate();});
-    ['vocab-bank-ready','vocab-controller-ready'].forEach(ev=>window.addEventListener(ev,function(){invalidateSourceMap();enrichQuickHistory();scheduleDecorate();}));
-    if(document.getElementById('weakness')?.classList.contains('active')){if(window.SiteResources)openWeak();else{makeSession();scheduleRender(0);}}
+    ['vocab-bank-ready','vocab-controller-ready'].forEach(ev=>window.addEventListener(ev,function(){invalidateSourceMap();scheduleDecorate();}));
   }
 
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();

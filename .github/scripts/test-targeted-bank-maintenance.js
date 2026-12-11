@@ -8,7 +8,7 @@ function harness(quick={},records=[],banks={}){
  for(const key of ['DAILY_VOCAB_DB','EMBEDDED_DB','UNFAMILIAR_VOCAB_DB','MASTER_VOCAB_OBJECTS'])Object.defineProperty(window,key,{get(){reads++;return banks[key]||[]}});
  const document={readyState:'loading',getElementById:()=>null,createElement:()=>({}),head:{appendChild(){}},addEventListener:(ev,fn)=>{(handlers[ev]||=[]).push(fn)}};
  const ctx=vm.createContext({window,document,localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},setTimeout(){},clearTimeout(){},CustomEvent:function(type){this.type=type},console});
- for(const file of ['data/weakness-paging-roots.js','data/reading-word-lookup.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),ctx,{filename:file});
+ for(const file of ['data/training-maintenance.js','data/reading-word-lookup.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),ctx,{filename:file});
  return {window,sync,repairs,events,store,reads:()=>reads,bootWeak:()=>handlers.DOMContentLoaded[0]()};
 }
 const empty=harness({stable:{wrong:3,streak:3},clean:{wrong:0,streak:0}},[{word:'stable',reasons:['quick_wrong']}]);
