@@ -69,6 +69,7 @@ async function connect(url){
    await c('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,x:pt.x,y:pt.y});
  };
  const visibleCards=()=>evalJS("Array.from(document.querySelectorAll('#homeModules [data-home-module]')).filter(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0).length===6");
+ const trainingLayout=()=>evalJS("(()=>{const h=document.querySelector('.homePracticeHeader'),p=document.querySelector('#openVocabProfile'),g=document.querySelector('.homeShortcuts'),hero=document.querySelector('#home>.hero');if(!h||!p||!g||!hero||g.children.length!==3)return false;const r=h.getBoundingClientRect(),b=p.getBoundingClientRect(),t=g.getBoundingClientRect(),a=hero.getBoundingClientRect(),cards=Array.from(g.children,e=>e.getBoundingClientRect());return h.contains(p)&&r.height<=48&&b.width>0&&b.right<=r.right+1&&a.bottom<=r.top+1&&r.bottom<=t.top+1&&Math.abs(a.width-t.width)<=1&&cards.every(c=>c.width>0&&Math.abs(c.top-cards[0].top)<=1)})()");
  const status=(s,t)=>evalJS("document.getElementById("+JSON.stringify(s+'Status')+")?.textContent==="+JSON.stringify(t));
  const lessonVisible=s=>evalJS("document.getElementById('daily')?.classList.contains('active')&&document.getElementById('dailyTitle')?.textContent==="+JSON.stringify(lessons[s].title)+"&&document.querySelectorAll('#dailyBody .dailyFixSec').length>0");
  const navHome=()=>click('#daily .navHome');
@@ -81,6 +82,8 @@ async function connect(url){
  assert(!requests.some(p=>/\/master-vocab-data(?:-2|-3)?\.js$/.test(p)),'cold homepage does not fetch 977 master bank either');
  console.log('BROWSER PASS: cold homepage makes zero full or master vocabulary bank requests');
  assert(await visibleCards(),'all six tool cards visible before script chain finishes');
+ assert(await trainingLayout(),'desktop profile link is compact, three shortcuts share a row and keep hero width');
+ assert(!requests.some(p=>p.endsWith('/vocab-profile-ui.js')),'profile UI is not requested by the homepage');
  assert(await evalJS("!document.getElementById('vocabCoachHome')"),'retired daily plan card absent from first paint');
  assert(await status('pm','正在检查'),'pending index is checking, not missing');
  await click('#pmEntry');
@@ -107,6 +110,7 @@ async function connect(url){
  await c('Page.navigate',{url:origin+prefix+'index.html?mobile=1'});
  await wait(()=>evalJS("document.readyState==='complete'&&typeof openHomeLesson==='function'"),'mobile load');
  await wait(visibleCards,'six mobile cards');
+ assert(await trainingLayout(),'390px profile header and all three compact shortcuts remain in one row');
  assert(await status('am','已完成'),'local completed record survives reload');
  await click('#pmEntry');await wait(()=>lessonVisible('pm'),'mobile PM entry');
  await navHome();await click('#amEntry');await wait(()=>lessonVisible('am'),'mobile AM entry');
@@ -123,6 +127,10 @@ async function connect(url){
  await click('#openVocabProfile');
  await wait(()=>evalJS("document.getElementById('vocabProfileDetail')?.classList.contains('active')&&typeof window.WordDiagnosisUI==='object'&&document.querySelector('#vpDetailBody')?.innerText.includes('本周')"),'profile opens through the shared daily bank');
  console.log('BROWSER PASS: original bank arrays reused and actual profile click');
+ await click('#vocabProfileDetail .navHome');
+ assert(await trainingLayout(),'profile lazy CSS does not change home layout after returning');
+ await click('#openVocabProfile');
+ await wait(()=>evalJS("document.getElementById('vocabProfileDetail')?.classList.contains('active')&&document.querySelector('#vpDetailBody')?.innerText.includes('本周')"),'profile reopens normally');
  assert(await evalJS("localStorage.getItem('indo_vocab_coach_daily_session_v1')===null"),'home and profile never generate a daily plan');
  await click('#vocabProfileDetail [data-vp-tab="today"]');
  await wait(()=>evalJS("document.getElementById('vpDetailBody')?.innerText.includes('三项练习各有多少词该复习')&&!document.getElementById('vpDetailBody').innerText.includes('今日针对性建议')"),'today review statistics retained without unified plan');
