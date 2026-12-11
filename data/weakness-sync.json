@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-10T16:30:35.072Z",
+  "updated_at": "2026-12-11T03:12:56.733Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-10T16:30:24.215Z",
+      "updated_at": "2026-12-11T03:12:27.460Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -1235,9 +1235,9 @@
     "maupun": {
       "word": "maupun",
       "status": "active",
-      "updated_at": "2026-12-10T15:44:47.116Z",
+      "updated_at": "2026-12-11T02:19:58.411Z",
       "display": "maupun",
-      "cn": "以及；（baik…maupun…）……和……都",
+      "cn": "以及/或者",
       "root": "maupun",
       "root_cn": "以及",
       "last_wrong": "2026-12-10T15:44:47.092Z",
@@ -1909,9 +1909,9 @@
     "selera": {
       "word": "selera",
       "status": "mastered",
-      "updated_at": "2026-11-13T02:59:17.165Z",
+      "updated_at": "2026-12-11T01:56:11.945Z",
       "display": "selera",
-      "cn": "胃口；口味；喜好",
+      "cn": "胃口",
       "root": "selera",
       "root_cn": "胃口；喜好",
       "last_wrong": "2026-11-03T13:33:47.250Z",
@@ -2128,9 +2128,9 @@
     "heran": {
       "word": "heran",
       "status": "mastered",
-      "updated_at": "2026-10-16T09:42:19.338Z",
+      "updated_at": "2026-12-11T01:56:11.569Z",
       "display": "heran",
-      "cn": "纳闷、觉得奇怪",
+      "cn": "惊讶",
       "root": "heran",
       "root_cn": "纳闷；觉得奇怪（词根即本词）",
       "last_wrong": "2026-10-06T09:51:52.938Z",
@@ -2476,9 +2476,9 @@
     "menatap": {
       "word": "menatap",
       "status": "mastered",
-      "updated_at": "2026-10-16T09:42:24.908Z",
+      "updated_at": "2026-12-11T01:56:11.800Z",
       "display": "menatap",
-      "cn": "凝视；注视",
+      "cn": "凝视",
       "root": "tatap",
       "root_cn": "凝视",
       "last_wrong": "2026-10-09T07:52:12.821Z",
@@ -3031,9 +3031,9 @@
     "semacam": {
       "word": "semacam",
       "status": "mastered",
-      "updated_at": "2026-10-16T09:42:27.624Z",
+      "updated_at": "2026-12-11T01:56:11.976Z",
       "display": "semacam",
-      "cn": "类似于；某种",
+      "cn": "“类似于”",
       "root": "macam",
       "root_cn": "种类；类型",
       "last_wrong": "2026-10-09T15:18:46.438Z",
@@ -3290,9 +3290,9 @@
     "menjelang": {
       "word": "menjelang",
       "status": "active",
-      "updated_at": "2026-12-09T03:13:34.407Z",
+      "updated_at": "2026-12-11T02:19:58.374Z",
       "display": "menjelang",
-      "cn": "临近；快到……的时候",
+      "cn": "临近",
       "root": "jelang",
       "root_cn": "临近",
       "last_wrong": "2026-12-07T15:29:16.215Z",
@@ -3817,9 +3817,9 @@
     "ceria": {
       "word": "ceria",
       "status": "mastered",
-      "updated_at": "2026-10-15T04:15:03.395Z",
+      "updated_at": "2026-12-11T01:56:11.609Z",
       "display": "ceria",
-      "cn": "开朗的；愉快的；欢快的",
+      "cn": "欢快的",
       "root": "ceria",
       "root_cn": "开朗；愉快",
       "last_wrong": "2026-10-08T09:11:35.126Z",
@@ -3832,9 +3832,9 @@
     "cuek": {
       "word": "cuek",
       "status": "mastered",
-      "updated_at": "2026-10-16T09:42:36.512Z",
+      "updated_at": "2026-12-11T01:56:11.653Z",
       "display": "cuek",
-      "cn": "不在意；冷淡；不理会（口语）",
+      "cn": "“冷淡、不鸟人”",
       "root": "cuek",
       "root_cn": "不在意；冷淡",
       "last_wrong": "2026-10-08T09:28:24.573Z",
@@ -4227,9 +4227,9 @@
     "maksa": {
       "word": "maksa",
       "status": "mastered",
-      "updated_at": "2026-10-15T04:17:11.130Z",
+      "updated_at": "2026-12-11T01:56:11.694Z",
       "display": "maksa",
-      "cn": "硬逼；强求（口语）",
+      "cn": "“硬来、强迫”",
       "root": "paksa",
       "root_cn": "强迫",
       "last_wrong": "2026-10-15T03:28:40.827Z",
@@ -4318,9 +4318,9 @@
     "melempar": {
       "word": "melempar",
       "status": "mastered",
-      "updated_at": "2026-10-15T04:15:08.703Z",
+      "updated_at": "2026-12-11T01:56:11.727Z",
       "display": "melempar",
-      "cn": "扔；投；丢",
+      "cn": "扔 / 投掷",
       "root": "lempar",
       "root_cn": "扔；投",
       "last_wrong": "2026-10-15T03:29:01.909Z",
@@ -5291,9 +5291,9 @@
     "menyembuhkan": {
       "word": "menyembuhkan",
       "status": "mastered",
-      "updated_at": "2026-10-15T04:15:53.552Z",
+      "updated_at": "2026-12-11T01:56:11.837Z",
       "display": "menyembuhkan",
-      "cn": "治愈；使恢复",
+      "cn": "治愈",
       "root": "sembuh",
       "root_cn": "痊愈；恢复",
       "last_wrong": "2026-10-09T07:56:09.232Z",
@@ -6627,9 +6627,9 @@
     "menanggung": {
       "word": "menanggung",
       "status": "mastered",
-      "updated_at": "2026-10-16T09:42:55.546Z",
+      "updated_at": "2026-12-11T01:56:11.761Z",
       "display": "menanggung",
-      "cn": "承担；承受（责任、费用、风险）",
+      "cn": "忍受 / 承担",
       "root": "tanggung",
       "root_cn": "承担；负责",
       "last_wrong": "2026-10-09T07:52:03.289Z",
@@ -6692,9 +6692,9 @@
     "mengenali": {
       "word": "mengenali",
       "status": "active",
-      "updated_at": "2026-12-10T05:54:16.139Z",
+      "updated_at": "2026-12-11T02:19:58.344Z",
       "display": "mengenali",
-      "cn": "认出；辨认出（凭特征认出来）",
+      "cn": "辨认、识别",
       "root": "kenal",
       "root_cn": "认识；熟悉",
       "last_wrong": "2026-12-09T03:13:16.751Z",
@@ -7222,9 +7222,9 @@
     "pernyataan": {
       "word": "pernyataan",
       "status": "mastered",
-      "updated_at": "2026-10-16T09:42:58.274Z",
+      "updated_at": "2026-12-11T01:56:11.912Z",
       "display": "pernyataan",
-      "cn": "声明；陈述",
+      "cn": "声明",
       "root": "nyata",
       "root_cn": "真实；明确",
       "last_wrong": "2026-10-09T15:16:24.430Z",
@@ -7874,9 +7874,9 @@
     "kekerasan": {
       "word": "kekerasan",
       "status": "active",
-      "updated_at": "2026-12-09T03:13:30.883Z",
+      "updated_at": "2026-12-11T02:19:58.308Z",
       "display": "kekerasan",
-      "cn": "暴力；强硬手段",
+      "cn": "暴力",
       "root": "keras",
       "root_cn": "硬的；强烈的",
       "last_wrong": "2026-12-07T15:28:46.264Z",
@@ -8010,9 +8010,9 @@
     "peduli": {
       "word": "peduli",
       "status": "mastered",
-      "updated_at": "2026-10-16T09:43:00.781Z",
+      "updated_at": "2026-12-11T01:56:11.880Z",
       "display": "peduli",
-      "cn": "在意；关心；在乎",
+      "cn": "在意",
       "root": "peduli",
       "root_cn": "在乎",
       "last_wrong": "2026-10-09T15:15:26.912Z",
@@ -8745,9 +8745,9 @@
     "keberadaan": {
       "word": "keberadaan",
       "status": "active",
-      "updated_at": "2026-12-10T02:42:53.100Z",
+      "updated_at": "2026-12-11T02:19:58.277Z",
       "display": "keberadaan",
-      "cn": "存在；所在（的状态）",
+      "cn": "存在",
       "root": "ada",
       "root_cn": "有；在",
       "last_wrong": "2026-12-08T15:26:49.718Z",
@@ -8832,9 +8832,9 @@
     "perintah": {
       "word": "perintah",
       "status": "active",
-      "updated_at": "2026-12-10T15:45:00.881Z",
+      "updated_at": "2026-12-11T02:19:58.446Z",
       "display": "perintah",
-      "cn": "命令；指令",
+      "cn": "命令、指令",
       "root": "perintah",
       "root_cn": "命令",
       "last_wrong": "2026-12-10T15:45:00.857Z",
@@ -14983,9 +14983,9 @@
     "sudut": {
       "word": "sudut",
       "status": "mastered",
-      "updated_at": "2026-10-16T09:43:08.494Z",
+      "updated_at": "2026-12-11T01:56:12.010Z",
       "display": "sudut",
-      "cn": "角落；角度",
+      "cn": "角度、角落",
       "root": "sudut",
       "root_cn": "角落；角度",
       "last_wrong": "2026-10-09T15:20:37.956Z",
@@ -21913,8 +21913,10 @@
     "ingin": {
       "word": "ingin",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:01:10.082Z",
+      "updated_at": "2026-12-11T01:28:04.149Z",
       "display": "ingin",
+      "cn": "想要",
+      "root": "ingin",
       "last_review": "2026-09-12T16:58:35.591Z",
       "last_mastered": "2026-09-12T16:58:35.591Z",
       "reasons": [],
@@ -31077,19 +31079,18 @@
     "meningkatkan": {
       "word": "meningkatkan",
       "status": "active",
-      "updated_at": "2026-12-04T02:52:00.329Z",
+      "updated_at": "2026-12-11T03:12:46.418Z",
       "display": "meningkatkan",
       "cn": "提高某事物",
       "root": "tingkat",
       "root_cn": "层；级别",
       "last_wrong": "2026-11-30T14:03:48.357Z",
-      "last_review": "2026-12-04T02:52:00.251Z",
+      "last_review": "2026-12-11T03:12:46.362Z",
       "reasons": [
-        "memory_fuzzy",
-        "quick_wrong"
+        "memory_fuzzy"
       ],
       "wrong_count": 2,
-      "right_streak": 2
+      "right_streak": 3
     },
     "peningkatan": {
       "word": "peningkatan",
@@ -33618,18 +33619,18 @@
     "lemas": {
       "word": "lemas",
       "status": "active",
-      "updated_at": "2026-12-10T02:43:04.306Z",
+      "updated_at": "2026-12-11T03:12:34.149Z",
       "display": "lemas",
       "cn": "浑身无力；没劲",
       "root": "lemas",
       "root_cn": "无力",
       "last_wrong": "2026-12-10T02:43:04.249Z",
-      "last_review": "2026-12-10T02:43:04.249Z",
+      "last_review": "2026-12-11T03:12:34.099Z",
       "reasons": [
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "surat sakit": {
       "word": "surat sakit",
