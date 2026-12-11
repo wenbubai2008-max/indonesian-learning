@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-11T03:12:56.733Z",
+  "updated_at": "2026-12-11T03:49:47.390Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -3290,13 +3290,13 @@
     "menjelang": {
       "word": "menjelang",
       "status": "active",
-      "updated_at": "2026-12-11T02:19:58.374Z",
+      "updated_at": "2026-12-11T03:49:33.709Z",
       "display": "menjelang",
       "cn": "临近",
       "root": "jelang",
       "root_cn": "临近",
       "last_wrong": "2026-12-07T15:29:16.215Z",
-      "last_review": "2026-12-09T03:13:34.262Z",
+      "last_review": "2026-12-11T03:49:33.684Z",
       "source": "课程小测",
       "source_date": "2026-10-29",
       "session": "08:00",
@@ -3306,7 +3306,7 @@
         "quick_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 1
+      "right_streak": 2
     },
     "antar": {
       "word": "antar",
@@ -7874,19 +7874,19 @@
     "kekerasan": {
       "word": "kekerasan",
       "status": "active",
-      "updated_at": "2026-12-11T02:19:58.308Z",
+      "updated_at": "2026-12-11T03:49:30.526Z",
       "display": "kekerasan",
       "cn": "暴力",
       "root": "keras",
       "root_cn": "硬的；强烈的",
       "last_wrong": "2026-12-07T15:28:46.264Z",
-      "last_review": "2026-12-09T03:13:30.797Z",
+      "last_review": "2026-12-11T03:49:30.490Z",
       "reasons": [
         "memory_dont",
         "quick_wrong"
       ],
       "wrong_count": 3,
-      "right_streak": 1
+      "right_streak": 2
     },
     "usia": {
       "word": "usia",
@@ -33581,13 +33581,13 @@
     "asuransi": {
       "word": "asuransi",
       "status": "active",
-      "updated_at": "2026-12-09T03:15:03.023Z",
+      "updated_at": "2026-12-11T03:49:36.512Z",
       "display": "asuransi",
       "cn": "保险",
       "root": "asuransi",
       "root_cn": "保险",
       "last_wrong": "2026-12-09T03:07:44.946Z",
-      "last_review": "2026-12-09T03:15:02.936Z",
+      "last_review": "2026-12-11T03:49:36.489Z",
       "source": "每日学习对话",
       "source_date": "2026-11-26",
       "session": "19:00",
@@ -33596,7 +33596,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 1
+      "right_streak": 2
     },
     "menebak": {
       "word": "menebak",
