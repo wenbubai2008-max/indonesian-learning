@@ -928,7 +928,7 @@ try {
   // 2026-11-19 (REGRESSION-GUARD §59): 加入陌生词 records with a machine meaning take the curated lesson/master meaning.
   {
     const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
-    const lk=read('data/reading-lookup-maintenance.js');
+    const lk=read(fs.existsSync(rel('data/reading-lookup-maintenance.js'))?'data/reading-lookup-maintenance.js':'data/reading-word-lookup.js');
     okNew(lk.includes('function repairMachineMeanings()')&&lk.includes("includes('manual_unknown')")&&/function curatedMeanings\(targetKeys\)[\s\S]{0,200}DAILY_VOCAB_DB[\s\S]{0,120}MASTER_VOCAB_OBJECTS/.test(lk)&&!/function curatedMeanings\(targetKeys\)[\s\S]{0,300}UNFAMILIAR_VOCAB_DB/.test(lk)&&lk.includes('setTimeout(repairMachineMeanings,1500)')&&lk.includes('meanings.get(k)'),'lookup: curated meanings (lesson + master only) replace machine meanings on 加入陌生词 records at boot');
   }
 
@@ -1155,7 +1155,7 @@ try {
     okNew(idx.includes('<div id="dailyBody"><div class="loading">加载中…</div></div>')&&idx.includes('<div id="readingBody"><div class="loading">读取中…</div></div>')&&!idx.includes('id="dailyBody" class="loading"'),
       'lesson containers do not keep the .loading padding after content loads');
     okNew(/@media \(max-width:520px\)\{\s*#extensive>\.card\{padding:14px 10px!important\}/.test(css),'extensive reading uses narrower padding on phones');
-    okNew(read('data/training-maintenance.js').includes('window.cnPromptWithoutWord=cnPromptWithoutWord;')&&quick.includes('esc(cnPromptWithoutWord(x.cn,x.word))')&&auto.includes('function promptCn(item,word)')&&!auto.includes("esc(item.cn||'')"),
+    okNew(read(fs.existsSync(rel('data/training-maintenance.js'))?'data/training-maintenance.js':'data/home-learning-upgrade-v2.js').includes('window.cnPromptWithoutWord=cnPromptWithoutWord;')&&quick.includes('esc(cnPromptWithoutWord(x.cn,x.word))')&&auto.includes('function promptCn(item,word)')&&!auto.includes("esc(item.cn||'')"),
       'Chinese prompts in quick practice and automation training hide the answer word');
     if(process.env.GUARD_BASELINE_TREE!=='1'){
       try{
