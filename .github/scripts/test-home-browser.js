@@ -173,6 +173,8 @@ async function connect(url){
  console.log('BROWSER PASS: lazy listening entry and real exercise options');
  // Before moving either vocabulary bank off the homepage, cover the remaining consumers.
  await click('#listeningWords .navHome');
+ const autoRequestsBefore=requests.filter(p=>p.endsWith('/automation-training.js')).length;
+ assert.equal(await evalJS("typeof window.AutomationTrainingPage"),'undefined','fresh document has not requested automatic UI');
  await click('.homeShortcutQuick');
  await wait(()=>evalJS("document.getElementById('quickPractice')?.classList.contains('active')&&!!document.querySelector('#quickPracticeBody .v2-q .v2-opts button')?.textContent.trim()"),'actual quick practice answer options');
  await click('#quickPractice .navHome');
@@ -181,7 +183,7 @@ async function connect(url){
  await click('#automationTraining .navHome');
  await click('[data-home-module="weak"]');
  await wait(()=>evalJS("document.getElementById('weakness')?.classList.contains('active')&&!!document.querySelector('#weaknessBody .weakRestoreBtn')"),'actual weakness entry');
- assert(requests.filter(p=>p.endsWith('/automation-training.js')).length===1,'automatic entry reuses the already loaded shared module');
+ assert.equal(requests.filter(p=>p.endsWith('/automation-training.js')).length,autoRequestsBefore+1,'automatic entry reuses the shared module in the same document');
  assert(requests.filter(p=>p.endsWith('/weakness-paging-roots.js')).length===1,'weakness UI is requested only on entry');
  console.log('BROWSER PASS: quick practice, automatic training and weakness entry; lazy modules each requested once');
 
