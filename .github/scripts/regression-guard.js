@@ -790,7 +790,7 @@ try {
   }
   // 2026-12-10: static profile and extra-practice entries supersede script-filled dashboard heights.
   if(process.env.GUARD_BASELINE_TREE!=='1'){
-    ok(/#home \.homeLearningGrid > #vocabProfile\{[^}]*min-height:112px/.test(index)&&!index.includes('id="vocabCoachHome"'),'static profile entry has bounded first-paint height; daily plan removed');
+    ok(/#home \.homePracticeHeader #openVocabProfile\{[^}]*min-height:36px/.test(index)&&!index.includes('id="vocabCoachHome"')&&!index.includes('class="homeLearningGrid"'),'static compact profile entry has bounded first-paint height; daily plan removed');
     ok(!index.includes("openVocabProfileDetail('today')")&&index.includes("openVocabProfileDetail('week')")&&!index.includes('正在核对可选的加练')&&!index.includes('个人词汇画像加载中'),'home entries have real links and no async-stat placeholders');
   }
   ok(index.includes("loadReading('pm')\">18:00短文"), 'index source PM reading button first paint is 18:00');
@@ -1192,16 +1192,15 @@ try {
   }
 
 
-  // 2026-12-07 (REGRESSION-GUARD §65): compact phone home (<=760px) only; desktop rules untouched.
+  // 2026-12-11: compact profile link in the training header, preserving the phone tile layout.
   {
     const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;const idx=read('index.html');
     const m=idx.indexOf('compact PHONE home only (<=760px)'),blk=m>0?idx.slice(m,idx.indexOf('</style>',m)):'';
-    okNew(m>0&&blk.includes('#home.active{display:flex;flex-direction:column}')&&blk.includes('#home .homeLearningGrid{display:contents}')&&/#home \.homeShortcuts\{order:3/.test(blk)&&/#vocabProfile\{order:4/.test(blk)&&/#home #homeModules\{order:6;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(blk),
-      'phone home order: lessons, three practice buttons, one-line profile, 3-column tool tiles');
-    okNew(blk.startsWith('compact PHONE home only (<=760px)')&&/@media\(max-width:760px\)\{/.test(blk)&&!/@media\(min-width/.test(blk.split('@media(max-width:380px)')[0]),'compact home rules are phone-only (max-width:760px)');
-    okNew(/#vocabProfile\{order:4;min-height:66px!important/.test(blk)&&blk.includes('@media(max-width:380px){#home .homeLearningGrid > #vocabProfile{min-height:84px!important}}'),
-      'phone home preserves the compact static profile');
-    okNew(blk.includes('#home #vocabProfile>:not(.vpHead):not(.vpOpen):not(.vpPending){display:none!important}'),'phone profile keeps its title line and open button');
+    okNew(m>0&&blk.includes('#home.active{display:flex;flex-direction:column}')&&blk.includes('#home .homePracticeHeader{order:2')&&blk.includes('#home .homeShortcuts{order:3;grid-template-columns:repeat(3,minmax(0,1fr))')&&blk.includes('#home #homeModules{order:6;grid-template-columns:repeat(3,minmax(0,1fr))'),
+      'phone home order: lessons, training header with profile, three practice buttons, 3-column tool tiles');
+    okNew(blk.startsWith('compact PHONE home only (<=760px)')&&blk.includes('@media(max-width:760px){')&&!blk.includes('@media(min-width:'),'compact home rules are phone-only (max-width:760px)');
+    okNew(blk.includes('#home .homePracticeHeader #openVocabProfile{min-height:36px')&&idx.includes('id="openVocabProfile" onclick="openVocabProfileDetail(\'week\')"'),'phone profile entry stays compact and opens the existing detail route');
+    okNew(blk.includes('#home .homeShortcuts .listenQuickRight')&&blk.includes('#home .modules>.module p,#home .modules>.module .tag{display:none!important}'),'phone training and tool cards retain their compact presentation');
   }
 
 
