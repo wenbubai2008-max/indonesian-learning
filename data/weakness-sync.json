@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-11T03:49:47.390Z",
+  "updated_at": "2026-12-11T07:40:54.719Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-11T03:12:27.460Z",
+      "updated_at": "2026-12-11T07:40:34.485Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -33353,13 +33353,13 @@
     "pengantar": {
       "word": "pengantar",
       "status": "active",
-      "updated_at": "2026-12-10T05:55:20.938Z",
+      "updated_at": "2026-12-11T07:40:44.288Z",
       "display": "pengantar",
       "cn": "介绍信（surat pengantar）；引言、前言（kata pengantar）；递送的人",
       "root": "antar",
       "root_cn": "送；陪同前往",
       "last_wrong": "2026-12-10T05:55:20.866Z",
-      "last_review": "2026-12-10T05:55:20.866Z",
+      "last_review": "2026-12-11T07:40:44.244Z",
       "source": "每日学习阅读",
       "source_date": "2026-11-30",
       "session": "08:00",
@@ -33369,7 +33369,7 @@
         "quick_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 0
+      "right_streak": 1
     },
     "ijazah": {
       "word": "ijazah",
@@ -33414,13 +33414,13 @@
     "dinas": {
       "word": "dinas",
       "status": "active",
-      "updated_at": "2026-12-10T05:55:02.878Z",
+      "updated_at": "2026-12-11T07:40:38.990Z",
       "display": "dinas",
       "cn": "（政府的）厅、局、部门；公务（lagi dinas = 出差）",
       "root": "dinas",
       "root_cn": "公务；职能部门（外来词，来自荷兰语 dienst）",
       "last_wrong": "2026-12-10T05:55:02.807Z",
-      "last_review": "2026-12-10T05:55:02.807Z",
+      "last_review": "2026-12-11T07:40:38.961Z",
       "source": "每日学习对话",
       "source_date": "2026-11-30",
       "session": "19:00",
@@ -33430,7 +33430,7 @@
         "quick_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 0
+      "right_streak": 1
     },
     "rangkap": {
       "word": "rangkap",
