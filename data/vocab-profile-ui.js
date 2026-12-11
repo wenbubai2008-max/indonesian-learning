@@ -1,6 +1,6 @@
 (function(){
   'use strict';
-  let PROFILE=null,profileRequest=null,detailLoadPromise=null,activeTab='week',historyState='idle',selectedWord='',wordQuery='',wordFilter='weak';
+  let PROFILE=null,profileRequest=null,detailLoadPromise=null,activeTab='week',historyState='idle',selectedWord='';
   // 2026-10-16: seven tabs merged into three (今天 / 本周 / 查词). Old tab names still open the tab that now holds them.
   const TAB_ALIAS={today:'today',overview:'week',trend:'week',weekly:'week',advice:'week',week:'week',ability:'ability',words:'ability',weak:'ability'};
   const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[m]));
@@ -36,31 +36,6 @@
     const due='<div class="vpTodayGrid">'+[['listen','听词训练','听声音判断词义'],['quick','快速练习','看中文选印尼语'],['auto','自动训练','看中文回忆印尼语']].map(([mode,label,desc])=>{const s=api?api.statistics(mode):null;return '<div class="vpTodayCard"><h4>'+esc(label)+'</h4><p>'+esc(desc)+'</p><div class="vpTodayNums"><div><b>'+esc(s?s.due:'—')+'</b><small>该复习</small></div><div><b>'+esc(s?s.today:'—')+'</b><small>今日已练</small></div></div><button type="button" class="vpActionPrimary" data-vp-train="'+mode+'">开始训练 →</button></div>'}).join('')+'</div>';
     return '<div class="vpSection"><h3>三项练习各有多少词该复习</h3>'+due+'<p class="vpCoverageNote">本机练习记录 · 三项各自安排复习时间，互不影响。不另外生成统一加练计划。</p>'+covLine+'</div>';
   }
-  function wordCandidates(){
-    const api=localCoach();return new Map((api?api.words():[]).map(x=>[normWord(x.word),x]));
-  }
-  // Default list by filter: 弱词 (snapshot focus words + words forgotten on >= 2 days), 到期 (due in any skill), 最近练过.
-  function filterWords(filter){
-    const api=localCoach(),out=[],seen=new Set(),add=(w,tag)=>{const k=normWord(w);if(!k||seen.has(k))return;seen.add(k);out.push({k,tag})};
-    if(filter==='weak'){
-      let wk=null;try{wk=window.WeeklyMemoryReport&&window.WeeklyMemoryReport.compute()}catch(e){}
-      (wk&&wk.forgotten||[]).forEach(x=>add(x.word,x.days+' 天出错'));
-      ((PROFILE&&PROFILE.focus_words)||[]).forEach(w=>add(w.word,((w.signals||[]).map(s=>signalLabel[s]||s)[0])||'重点弱词'));
-    }else if(filter==='due'){
-      if(api)['auto','quick','listen'].forEach(m=>api.candidates(m).filter(x=>x.ready).slice(0,15).forEach(x=>add(x.word,modeNames[m]+'到期')));
-    }else if(window.VocabProfileEvidence){
-      const names={auto:'自动训练',quick:'快速练习',listen:'听词训练'};
-      window.VocabProfileEvidence.records().slice(-80).reverse().forEach(x=>add(x.word,names[x.source]||''));
-    }
-    return out.slice(0,30);
-  }
-  function wordSearchHTML(q){
-    const items=wordCandidates(),needle=normWord(q);
-    const rows=needle?[...items.values()].filter(x=>normWord(x.word).includes(needle)||String(x.cn).includes(q)).slice(0,30).map(x=>({x,tag:''}))
-      :filterWords(wordFilter).map(r=>({x:items.get(r.k),tag:r.tag})).filter(r=>r.x);
-    const empty=needle?'没有匹配的正式已学词。可输入印尼语或中文搜索。':wordFilter==='weak'?'目前没有重点弱词。':wordFilter==='due'?'现在没有到期的词。':'本机还没有训练记录。';
-    return rows.length?rows.map(({x,tag})=>'<button type="button" data-coach-select="'+esc(x.word)+'"'+(normWord(x.word)===normWord(selectedWord)?' class="active"':'')+'><b>'+esc(x.word)+'</b><small>'+esc(x.cn)+(tag?' · '+esc(tag):'')+'</small></button>').join(''):'<div class="vpEmpty">'+empty+'</div>';
-  }
   function wordProfileHTML(word){
     const api=localCoach(),detail=api&&api.detail(word);
     if(!detail)return '<div class="vpEmpty">选择一个正式学过的词，查看下一步训练和实际记录。</div>';
@@ -77,10 +52,6 @@
     const fw=((PROFILE&&PROFILE.focus_words)||[]).find(w=>normWord(w.word)===normWord(detail.word));
     const weakLine=fw?weakDetailHTML(fw):'';
     return '<div class="vpSection"><h3>'+esc(detail.word)+' · '+esc(detail.cn)+'</h3><span class="vpSignal">复习进度：'+esc(status)+'</span>'+(window.WordDiagnosisUI?window.WordDiagnosisUI.word(detail.word):'')+weakLine+'<div class="vpCoverageNote">下一次建议：'+esc(Number.isFinite(detail.due_at)?jakartaTime(detail.due_at):'常规训练暂停或尚未安排')+'（雅加达） · '+esc(detail.note)+'</div><div class="vpCoachButtons"><button type="button" data-coach-start="'+esc(detail.word)+'" data-coach-mode="'+esc(detail.mode)+'" '+(!detail.ready?'disabled':'')+'>到期后练这个 · '+esc(modeNames[detail.mode])+'</button><button type="button" class="secondary" data-coach-known="'+esc(detail.word)+'">我会了 · 明天验证</button></div>'+skillInfo+'<h3 style="margin-top:15px">真实学习轨迹</h3>'+(ev.length?'<div class="vpWordTrail">'+ev.map(e=>'<div><b>'+esc(e.at.slice(0,16).replace('T',' '))+' UTC</b> · '+esc(names[e.source]||e.source)+' · '+esc(resultNames[e.result]||e.result)+'</div>').join('')+'</div>':'<div class="vpEmpty">还没有本机答题事件。正式学过不等于已经掌握，也不补造旧记录。</div>')+'</div>';
-  }
-  function wordsHTML(){
-    const chips=[['weak','弱词'],['due','到期'],['recent','最近练过']].map(f=>'<button type="button" class="vpFilter'+(wordFilter===f[0]?' active':'')+'" data-vp-filter="'+f[0]+'">'+f[1]+'</button>').join('');
-    return '<div class="vpSection"><h3>逐词能力档案</h3><p class="vpCoverageNote">输入印尼语或中文，或按下面的分类看词；点开可看识别、听音、“看中文说”三项各练到哪一步、下次什么时候练。</p><input class="vpWordSearch" id="vpWordSearch" type="search" placeholder="搜索已学印尼语 / 中文" value="'+esc(wordQuery)+'"><div class="vpFilters">'+chips+'</div><div class="vpWordRows" id="vpSearchResults">'+wordSearchHTML(wordQuery)+'</div></div><div id="vpSelectedWord">'+wordProfileHTML(selectedWord)+'</div>';
   }
   function wireWordSearch(body){
     body.querySelectorAll('[data-coach-select]').forEach(b=>b.onclick=()=>{
@@ -340,11 +311,6 @@
   function readProfileHistory(){
     if(!profileHistoryRequest)profileHistoryRequest=fetch('data/vocab-profile-history.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).catch(e=>{profileHistoryRequest=null;throw e});
     return profileHistoryRequest;
-  }
-  function weekDeltaHTML(x){
-    if(!x)return '';
-    const sign=n=>(n>0?'+':'')+n,warn=x.taught>0&&x.mastered<=0;
-    return '<span>近 '+x.days+' 天</span><b>正式学习 '+sign(x.taught)+'</b><b class="'+(warn?'vpWarn':'')+'">确认掌握 '+sign(x.mastered)+'</b><b>待强化 '+sign(x.needs)+'</b>';
   }
   async function renderWeekDelta(){
     if(weekDelta)return;
