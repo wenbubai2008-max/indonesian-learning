@@ -1238,6 +1238,8 @@ try {
     ok(JSON.stringify(readingScripts)===JSON.stringify(['data/reading-sync.js','data/extensive-reading-history-ui.js'])&&readingScripts.every(f=>!eager.includes('<script src="'+f+'?')),'both reading UI scripts are inert until a reading route is opened');
     const listeningTemplate=indexHtml.match(/<template id="listeningModuleScripts">([\s\S]*?)<\/template>/);
     ok(listeningTemplate?.[1].includes('data/listening-word-training.js?v=')&&!eager.includes('<script src="data/listening-word-training.js?')&&read('data/site-resource-loader.js').includes('root.refreshListeningHomeCard=refreshListeningHomeCard'),'listening UI is inert; homepage badge reads the local counter independently');
+    const trainingTemplate=indexHtml.match(/<template id="trainingModuleScripts">([\s\S]*?)<\/template>/);
+    ok(['automation-training.js','weakness-paging-roots.js'].every(f=>trainingTemplate?.[1].includes('data/'+f+'?')&&!eager.includes('<script src="data/'+f+'?'))&&eager.includes('data/training-maintenance.js?v='),'automatic and weakness presentation are inert; data maintenance remains eager');
     const runtimeLoader=read('data/vocab-memory-feedback.js');
     ok(runtimeLoader.includes('window.ensureVocabCore=ensureVocabCore')&&runtimeLoader.includes('window.prepareVocabPage=prepareVocabPage')&&layout.includes("actual==='vocab'&&typeof window.prepareVocabPage"),'only vocabulary route starts presentation, and other consumers can request the shared core');
     ok(runtimeLoader.includes('window.ensureVocabRuntime=ensureVocabRuntime')&&!runtimeLoader.includes("await load('data/weakness-sync-client.js"),'vocabulary runtime and weakness synchronization have separate startup paths');

@@ -60,6 +60,9 @@ assert.equal(contrast(['mendukung','menunduk']),null,'A word already in the queu
 const automation=read('automation-training.js'),a=automation.indexOf('  function record(word,stage,result,item){'),b=automation.indexOf('  function markPlanDone(word,result){',a);
 assert.ok(a>0&&b>a,'Automatic recorder boundaries must remain identifiable');
 const states={},recordSrc=automation.slice(a,b);
+const maintenance=read('training-maintenance.js'),startCert=maintenance.indexOf('  const STABLE_CLEARS='),endCert=maintenance.indexOf('  function backfillStable()',startCert);
+assert(startCert>=0&&endCert>startCert);
+const certifyStable=vm.runInNewContext(maintenance.slice(startCert,endCert)+';certifyStable;');
 const recorded=vm.runInNewContext(recordSrc+"\nrecord('tunda',3,{ok:true,kind:'self_checked'},{word:'tunda'})",{
  stateMap:()=>states,saveState:s=>Object.assign(states,s),norm:s=>String(s||'').toLowerCase(),Date,
  HOUR:3600000,DAY:86400000,window:{dispatchEvent(){return true},WeaknessPool:null},CustomEvent,Number,Object
@@ -72,7 +75,7 @@ assert.equal(recorded.stage,4,'Self-checked practice advances to delayed verific
 wp.markWeak('lain',{word:'lain',cn:'别的'},'memory_fuzzy');
 wp.markWeak('baru',{word:'baru',cn:'新'},'memory_dont');wp.markWeak('baru',{word:'baru',cn:'新'},'listening_wrong');
 const stableCtx=()=>({stateMap:()=>states,saveState:s=>Object.assign(states,s),norm:s=>String(s||'').toLowerCase(),Date,
- HOUR:3600000,DAY:86400000,window:{dispatchEvent(){return true},WeaknessPool:wp},CustomEvent,Number,Object});
+ HOUR:3600000,DAY:86400000,window:{dispatchEvent(){return true},WeaknessPool:wp,TrainingMaintenance:{certifyStable}},CustomEvent,Number,Object});
 states.lain={word:'lain',stage:4,status:'active',verify_streak:2};states.baru={word:'baru',stage:4,status:'active',verify_streak:2};
 assert.equal(vm.runInNewContext(recordSrc+"\nrecord('lain',4,{ok:true},{word:'lain'})",stableCtx()).status,'stable');
 assert.equal(wp.get('lain').status,'mastered','Three delayed active verifications must clear memory_fuzzy and master the word');
