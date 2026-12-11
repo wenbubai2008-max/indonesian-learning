@@ -10,7 +10,7 @@
   let sourceCache=null;
   let sourceCacheSig='';
   let sessionWords=[];
-  let didInitialQuickSync=false;
+  let didInitialQuickSync=false,quickMetadataPending=false;
 
   const ROOT_CN_FALLBACK={
     berat:'重；沉重；严重',tagih:'催；索取应付款项',tangan:'手',gantung:'挂；悬挂',bawa:'带；拿；携带',
@@ -171,7 +171,7 @@
 
   function render(){
     const body=document.getElementById('weaknessBody'),page=document.getElementById('weakness');
-    if(!body||!page||!page.classList.contains('active'))return;
+    if(!body||!page||!page.classList.contains('active')||(window.SiteResources&&!window.SiteResources.banksReady()))return;
     if(!sessionWords.length)makeSession();
     const active=activeMapSnapshot(),total=remainingTotal(active),totalPages=activePageCount(active);
     if(currentPage>=totalPages)currentPage=totalPages-1;if(currentPage<0)currentPage=0;
@@ -211,11 +211,21 @@
       const ps=practiceState(),targets=new Set(Object.entries(ps).filter(([k,p])=>norm(k)&&p&&p.wrong>0&&Number(p.streak||0)<3).map(([k])=>norm(k)));
       // Use the exact syncSignals predicate. No eligible history means no bank read;
       // otherwise copy only matching word metadata, with the original merge precedence.
-      wp.syncSignals(targets.size?sourceMap(targets):{}, {}, ps);
+      const pending=targets.size&&window.SiteResources&&(!window.SiteResources.banksReady()||!window.MASTER_VOCAB_OBJECTS?.length);
+      quickMetadataPending=!!pending;
+      wp.syncSignals(targets.size&&!pending?sourceMap(targets):{}, {}, ps);
     }catch(e){}
   }
 
-  function openWeak(){if(typeof window.go==='function')window.go('weakness');makeSession();render();}
+  function enrichQuickHistory(){
+    if(!quickMetadataPending||!window.SiteResources?.banksReady()||!window.MASTER_VOCAB_OBJECTS?.length)return;
+    const wp=pool();if(!wp||typeof wp.enrich!=='function')return;
+    const ps=practiceState(),targets=new Set(Object.entries(ps).filter(([k,p])=>norm(k)&&p&&p.wrong>0&&Number(p.streak||0)<3).map(([k])=>norm(k)));
+    const map=sourceMap(targets);
+    for(const k of targets)if(map[k]&&wp.get(k))wp.enrich(k,map[k]);
+    quickMetadataPending=false;
+  }
+  function openWeak(){if(window.SiteResources)return window.SiteResources.enterWithBanks('weakness','weaknessBody',()=>{enrichQuickHistory();makeSession();render();},'弱项强化');if(typeof window.go==='function')window.go('weakness');makeSession();render();}
 
   function takeOver(){
     window.openWeaknessV2=openWeak;
@@ -236,7 +246,8 @@
     window.addEventListener('weak-pool-changed',function(){if(document.getElementById('weakness')?.classList.contains('active'))scheduleDecorate();});
     window.addEventListener('master-vocab-ready',function(){invalidateSourceMap();scheduleDecorate();});
     window.addEventListener('vocab-library-ready',function(){invalidateSourceMap();scheduleDecorate();});
-    if(document.getElementById('weakness')?.classList.contains('active')){makeSession();scheduleRender(0);}
+    ['vocab-bank-ready','vocab-controller-ready'].forEach(ev=>window.addEventListener(ev,function(){invalidateSourceMap();enrichQuickHistory();scheduleDecorate();}));
+    if(document.getElementById('weakness')?.classList.contains('active')){if(window.SiteResources)openWeak();else{makeSession();scheduleRender(0);}}
   }
 
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();

@@ -154,9 +154,9 @@
   function sourceFor(key=activeKey){
     if(isPendingKey(key))return pendingRows(key);
     if(key==='master'){if(sourceCache.has('master'))return sourceCache.get('master');const out=uniqueByWord(window.MASTER_VOCAB_OBJECTS||masterObjects());sourceCache.set('master',out);return out}
-    if(key==='daily'){if(sourceCache.has('daily'))return sourceCache.get('daily');const out=uniqueByWord(window.DAILY_VOCAB_DB||[]);sourceCache.set('daily',out);return out}
+    if(key==='daily'){if(!Array.isArray(window.DAILY_VOCAB_DB))return [];if(sourceCache.has('daily'))return sourceCache.get('daily');const out=uniqueByWord(window.DAILY_VOCAB_DB||[]);sourceCache.set('daily',out);return out}
     if(key==='unknown')return uniqueByWord(unknownWords());
-    if(key==='top1000'){if(sourceCache.has('top1000'))return sourceCache.get('top1000');const out=uniqueByWord(window.EMBEDDED_DB||[]);sourceCache.set('top1000',out);return out}
+    if(key==='top1000'){if(!Array.isArray(window.EMBEDDED_DB))return [];if(sourceCache.has('top1000'))return sourceCache.get('top1000');const out=uniqueByWord(window.EMBEDDED_DB||[]);sourceCache.set('top1000',out);return out}
     const lv=bipaLevelForKey(key);if(lv)return bipaObjects(lv);
     return [];
   }
@@ -192,7 +192,7 @@
     cat.innerHTML='<option value="">'+(isBipaKey()?'全部主题':'全部分类')+'</option>'+values.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
     if(values.includes(cur))cat.value=cur;
   }
-  function libraryCount(key){if(isPendingKey(key)&&!pendingCatalog)return pendingError?'暂不可用':'读取中';const lv=bipaLevelForKey(key);if(lv&&!bipaReady(lv))return EXPECTED_BIPA_COUNTS[lv]||0;return sourceFor(key).length}
+  function libraryCount(key){if(key==='daily'&&!Array.isArray(window.DAILY_VOCAB_DB))return '按需加载';if(isPendingKey(key)&&!pendingCatalog)return pendingError?'暂不可用':'读取中';const lv=bipaLevelForKey(key);if(lv&&!bipaReady(lv))return EXPECTED_BIPA_COUNTS[lv]||0;return sourceFor(key).length}
   function populateLibraryOptions(){
     const select=$('librarySelect');if(!select)return;
     const cur=canonicalKey(select.value||localStorage.getItem('selected_vocab_library')||activeKey);
@@ -287,6 +287,15 @@
   }
   async function setLibrary(key,opts={}){
     key=canonicalKey(key);const mySeq=++switchSeq,lv=bipaLevelForKey(key);
+    if(key==='daily'&&window.SiteResources){
+      if($('dbStatus'))$('dbStatus').textContent=labelFor(key)+' · 正在加载…';
+      try{await window.SiteResources.ensureDailyVocab()}catch(e){
+        if(mySeq===switchSeq){if($('dbStatus'))$('dbStatus').textContent='每日词库加载失败，请重新选择重试';const select=$('librarySelect');if(select)select.value=activeKey;}
+        return [];
+      }
+      if(mySeq!==switchSeq)return [];
+      sourceCache.delete('daily');populateLibraryOptions();
+    }
     if(isPendingKey(key)){
       if($('dbStatus'))$('dbStatus').textContent=labelFor(key)+' · 正在更新完整待学习清单…';
       try{await ensurePendingData(true)}catch(e){
@@ -462,6 +471,7 @@
       try{await ensurePendingData()}catch(e){console.warn('[pending vocab]',e)}
       populateLibraryOptions();bindControls();installOwnership();
       const stored=canonicalKey(localStorage.getItem('selected_vocab_library')||$('librarySelect')?.value||'master');prepareHiddenLibrary(stored);
+      window.addEventListener('vocab-bank-ready',()=>{sourceCache.delete('daily');sourceCache.delete('top1000');populateLibraryOptions();if(!$('vocab')?.classList.contains('active')&&$('vocabTag'))$('vocabTag').textContent=labelFor(activeKey)+' '+libraryCount(activeKey)+' 词';});
       window.addEventListener('unknown-vocab-changed',()=>{sourceCache.delete('unknown');populateLibraryOptions();if(activeKey==='unknown'&&$('librarySelect')?.value==='unknown'&&$('vocab')?.classList.contains('active'))void setLibrary('unknown')});
       window.addEventListener('master-core-locked',()=>{sourceCache.delete('master');populateLibraryOptions();if(activeKey==='master'&&$('librarySelect')?.value==='master'&&$('vocab')?.classList.contains('active'))void setLibrary('master')});
       // Batched, local-only refresh: no polling or whole-page MutationObserver.

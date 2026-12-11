@@ -18,9 +18,9 @@ function harness(){
 }
 (async()=>{
  const a=harness();assert.equal(a.calls.length,0);a.startup();
- assert.equal(a.calls.length,2);assert(a.calls[0].includes('weakness-sync-client'));assert(a.calls[1].includes('bipa-json-loader'));
+ assert.equal(a.calls.length,1);assert(a.calls[0].includes('weakness-sync-client'));
  const core=a.window.ensureVocabCore();assert.strictEqual(core,a.window.ensureVocabCore());a.finish('bipa-json-loader',false);
- a.finish('weakness-sync-client');await assert.rejects(core,/network/);assert.equal(a.inits(),0);assert.match(a.status.textContent,/加载失败/);
+ a.finish('weakness-sync-client');await assert.rejects(core,/network/);assert.equal(a.inits(),0);assert.equal(a.status.textContent,undefined);
  const retry=a.window.ensureVocabCore();
  for(const f of ['bipa-json-loader','vocab-controller']){a.finish(f);await tick()}
  await retry;assert.equal(a.inits(),1);assert.equal(a.calls.filter(x=>x.includes('weakness-sync-client')).length,1);
@@ -34,5 +34,5 @@ function harness(){
  for(const f of ['bipa-json-loader','vocab-controller']){b.finish(f);await tick()}
  await task;assert.equal(b.inits(),1,'sync failure cannot block vocabulary core');
  b.setActive(true);const runtime=b.window.prepareVocabPage();await tick();for(const f of ui){b.finish(f);await tick()}await runtime;
- console.log('Independent sync, eager vocabulary core and lazy presentation tests passed');
+ console.log('Independent sync, lazy vocabulary core and lazy presentation tests passed');
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -169,8 +169,9 @@
   var readingIndex=0;
   function renderExtensive(){var body=document.getElementById('extensiveBody');if(!body)return;var db=window.EXTENSIVE_READING_DB||[],meta=document.getElementById('extensiveMeta');if(!db.length){body.innerHTML='<div class="empty">今日泛读正在加载。</div>';return;}readingIndex=Math.min(Math.max(readingIndex,0),db.length-1);var x=db[readingIndex];if(meta)meta.textContent=(x.date||'今日')+' · '+x.level;body.innerHTML='<div class="v2-rhead"><span class="tag">'+esc(x.category)+'</span><span class="tag">约 '+esc(x.minutes)+' 分钟</span><h3 class="rl-text v2-title">'+esc(x.title)+'</h3><div class="v2-title-cn">'+esc(x.title_cn)+'</div></div><div class="v2-note">每天只显示 1 篇今日泛读。优先选真实新闻或生活热点，再按你的 A2+→B1 水平改写；旧文章进入历史，不占当前页。</div><div class="rl-text v2-reading">'+esc(x.text).replace(/\n/g,'<br>')+'</div><div class="v2-actions"><button class="secondary" onclick=\'speak('+JSON.stringify(x.text)+')\'>🔊 朗读全文</button><button class="secondary" onclick="toggleExtensiveCnV2()">显示 / 隐藏中文</button></div><div class="v2-cn" id="extensiveCnV2">'+esc(x.cn).replace(/\n/g,'<br>')+'</div>'+(x.source_name?'<div class="muted" style="margin-top:12px">改写来源：'+esc(x.source_name)+(x.source_date?' · '+esc(x.source_date):'')+'</div>':'');}
   window.refreshQuickPracticeV2=function(){renderQuick();window.scrollTo({top:0,behavior:'smooth'});};
-  window.openQuickPracticeV2=function(){setupPages();go('quickPractice');renderQuick();};
-  window.openQuickPracticeWordV2=function(word){setupPages();go('quickPractice');renderQuick(word);};
+  function openQuick(word){setupPages();if(window.SiteResources)return window.SiteResources.enterWithBanks('quickPractice','quickPracticeBody',()=>renderQuick(word),'快速练习');go('quickPractice');return renderQuick(word);}
+  window.openQuickPracticeV2=function(){return openQuick();};
+  window.openQuickPracticeWordV2=function(word){return openQuick(word);};
   window.openWeaknessV2=function(){setupPages();go('weakness');var body=document.getElementById('weaknessBody');if(body)body.innerHTML='<div class="loading">弱项模块加载中…</div>';};
   window.openExtensiveV2=function(){setupPages();go('extensive');renderExtensive();};
   window.toggleExtensiveCnV2=function(){var x=document.getElementById('extensiveCnV2');if(x)x.classList.toggle('show');};

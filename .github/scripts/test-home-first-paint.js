@@ -2,7 +2,7 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');
 const html=fs.readFileSync(path.resolve(__dirname,'../../index.html'),'utf8');
 const start=html.indexOf('const BASE='),end=html.indexOf('</script>',start),code=html.slice(start,end);
-assert(start>=0&&end>start&&end<html.indexOf('<script src="data/vocab-data.js'));
+assert(start>=0&&end>start&&end<html.indexOf('<template id="vocabBankScripts">'));
 const tick=()=>new Promise(r=>setImmediate(r));
 function harness(done=false){
  const els=new Map(),events=new Map(),requests=[],pending=[],opens=[],timers=[];

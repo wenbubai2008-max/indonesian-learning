@@ -14,8 +14,7 @@
     requests.set(src,p);return p;
   }
   // Each bank has its own readiness contract. No data call starts the vocabulary UI.
-  // In this migration batch the original eager script tags stay in place. A failed
-  // original request can be retried using the same versioned source from HTML.
+  // Inert manifests preserve the generated version URL; bank requests are independent.
   const bankDefs={
     daily:{global:'DAILY_VOCAB_DB',file:'daily-vocab-data.js'},
     master:{global:'EMBEDDED_DB',file:'vocab-data.js'}
@@ -42,15 +41,33 @@
       root.applyDailyVocabExamples();
     };
     const p=Promise.resolve().then(async()=>{
-      if(!ready())await script(bankSource(def.file),ready);
+      const wasReady=ready();
+      if(!wasReady)await script(bankSource(def.file),ready,true);
       await examples();
+      if(!wasReady&&typeof root.dispatchEvent==='function')root.dispatchEvent(new CustomEvent('vocab-bank-ready',{detail:{key}}));
       return root[def.global];
     }).finally(()=>{bankRequests.delete(key)});
     bankRequests.set(key,p);return p;
   }
   function ensureDailyVocab(){return ensureBank('daily')}
   function ensureMasterVocab(){return ensureBank('master')}
-  root.SiteResources=Object.freeze({script,ensureDailyVocab,ensureMasterVocab});
+  function banksReady(){return validBank('daily')&&validBank('master')}
+  function ensureTrainingBanks(){return Promise.all([ensureDailyVocab(),ensureMasterVocab(),typeof root.ensureVocabCore==='function'?root.ensureVocabCore():Promise.resolve()])}
+  const routeTickets=new Map();
+  function enterWithBanks(page,bodyId,run,label,ready=ensureTrainingBanks){
+    const el=doc.getElementById(page),body=doc.getElementById(bodyId);
+    if(!el||!body)return Promise.resolve(false);
+    if(!el.classList.contains('active')&&typeof root.go==='function')root.go(page);
+    const ticket=(routeTickets.get(page)||0)+1;routeTickets.set(page,ticket);
+    const current=()=>el.classList.contains('active')&&routeTickets.get(page)===ticket;
+    body.innerHTML='<div class="loading">正在准备'+label+'…</div>';
+    return Promise.resolve().then(ready).then(()=>{if(current())return run()}).catch(e=>{
+      if(current()){body.innerHTML='<div class="empty">'+label+'加载失败。<button type="button" class="primary">重试</button></div>';
+        body.querySelector('button').onclick=()=>enterWithBanks(page,bodyId,run,label,ready);}
+      console.warn('bank entry failed',e);
+    });
+  }
+  root.SiteResources=Object.freeze({script,ensureDailyVocab,ensureMasterVocab,ensureTrainingBanks,banksReady,enterWithBanks});
   // The first four read-only builders do not compute at script evaluation.
   // Evidence collection, scheduling and synchronization remain eager.
   const modules=[

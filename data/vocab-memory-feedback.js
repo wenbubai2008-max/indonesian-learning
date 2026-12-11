@@ -8,7 +8,7 @@
        * 第二主词库已经固化到 GitHub，不在页面刷新时重新扫描或生成。
        */
       await load('data/bipa-json-loader-20260917.js?v=20260917-level1');
-      await load('data/vocab-controller-20260917.js?v=8d10c708fe4b');
+      await load('data/vocab-controller-20260917.js?v=7732a234e143');
       if(!window.VocabController||typeof window.VocabController.init!=='function')throw Error('词汇控制器未就绪');
       await window.VocabController.init();
   }
@@ -47,11 +47,11 @@
   }
   window.prepareVocabPage=prepareVocabPage;
   // Weakness synchronization has no dependency on the vocabulary renderer.
-  // Core master data is still initialized at the original startup event for lookup and repair.
+  // The 977-word core also loads only when vocabulary/metadata consumers ask for it.
   // The presentation is not loaded until the vocabulary route is entered.
   function start(){
     window.SiteResources.script('data/weakness-sync-client.js?v=20261014-batch1',()=>typeof window.WeaknessSync?.pull==='function',true).catch(e=>console.warn('[weakness sync boot]',e));
-    ensureVocabCore().catch(e=>{console.error('[vocab controller boot]',e);var st=document.getElementById('dbStatus');if(st)st.textContent='词汇页面加载失败，请刷新页面重试';});
+    // No vocabulary controller or bank requests on the homepage.
   }
   if(document.readyState==='complete')setTimeout(start,40);else window.addEventListener('load',function(){setTimeout(start,40)},{once:true});
 })();
