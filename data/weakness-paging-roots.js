@@ -39,13 +39,14 @@
     return [(window.DAILY_VOCAB_DB||[]).length,(window.EMBEDDED_DB||[]).length,(window.UNFAMILIAR_VOCAB_DB||[]).length,(window.MASTER_VOCAB_OBJECTS||[]).length].join('|');
   }
 
-  function sourceMap(){
+  function sourceMap(targetKeys=null){
     const sig=mapSignature();
-    if(sourceCache&&sig===sourceCacheSig)return sourceCache;
+    if(!targetKeys&&sourceCache&&sig===sourceCacheSig)return sourceCache;
     const out={};
     [].concat(window.DAILY_VOCAB_DB||[],window.EMBEDDED_DB||[],window.UNFAMILIAR_VOCAB_DB||[],window.MASTER_VOCAB_OBJECTS||[]).forEach(function(x){
       if(!x||!x.word)return;
-      const k=norm(x.word),old=out[k]||{};
+      const k=norm(x.word);if(targetKeys&&!targetKeys.has(k))return;
+      const old=out[k]||{};
       out[k]=Object.assign({},old,x);
       if(!out[k].cn&&old.cn)out[k].cn=old.cn;
       if(!out[k].root&&old.root)out[k].root=old.root;
@@ -53,7 +54,7 @@
       if(!out[k].example)out[k].example=x.example||((x.contexts||[]).slice(-1)[0])||old.example||'';
       if(!out[k].example_cn)out[k].example_cn=x.example_cn||old.example_cn||'';
     });
-    sourceCache=out;sourceCacheSig=sig;return out;
+    if(!targetKeys){sourceCache=out;sourceCacheSig=sig}return out;
   }
 
   function invalidateSourceMap(){sourceCache=null;sourceCacheSig='';}
@@ -206,7 +207,12 @@
   function initialQuickSync(){
     if(didInitialQuickSync)return;didInitialQuickSync=true;
     const wp=pool();if(!wp||typeof wp.syncSignals!=='function')return;
-    try{wp.syncSignals(sourceMap(),{},practiceState());}catch(e){}
+    try{
+      const ps=practiceState(),targets=new Set(Object.entries(ps).filter(([k,p])=>norm(k)&&p&&p.wrong>0&&Number(p.streak||0)<3).map(([k])=>norm(k)));
+      // Use the exact syncSignals predicate. No eligible history means no bank read;
+      // otherwise copy only matching word metadata, with the original merge precedence.
+      wp.syncSignals(targets.size?sourceMap(targets):{}, {}, ps);
+    }catch(e){}
   }
 
   function openWeak(){if(typeof window.go==='function')window.go('weakness');makeSession();render();}

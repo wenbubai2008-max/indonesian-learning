@@ -52,7 +52,7 @@ try{
   ok((index.match(/id="vocabProfile"/g)||[]).length===1,'homepage profile must have exactly one mount container');
   const gridPos=index.indexOf('class="homeLearningGrid"'),shortcutPos=index.indexOf('class="homeShortcuts"'),otherTitlePos=index.indexOf('其他学习工具');
   ok(heroPos<gridPos&&gridPos<profilePos&&profilePos<shortcutPos&&shortcutPos<listenPos&&listenPos<otherTitlePos&&otherTitlePos<modsPos,'homepage shows profile, three shortcuts, then remaining tools');
-  ok(index.includes('grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr)')&&index.includes('#home .homeShortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))'),'two-column dashboard and three shortcuts must exist in first-paint CSS');
+  ok(index.includes('#home .homeLearningGrid{display:grid;grid-template-columns:minmax(0,1fr)')&&index.includes('#home .homeShortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))'),'single profile entry and three shortcuts must exist in first-paint CSS');
   ok(index.includes('onclick="openListeningWords()"')&&index.includes('onclick="openQuickPracticeV2()"')&&index.includes('onclick="openAutomationTraining()"'),'all three shortcut cards must open the existing training modules');
   ok(index.includes('#home #homeModules>.module[data-home-module="quick"],#home #homeModules>.module[data-home-module="automation"]{display:none!important}'),'old duplicate quick/automation tool cards must stay hidden at first paint');
   ok((index.match(/id="listenQuickCard"/g)||[]).length===1,'listening shortcut must have one live-card container');
@@ -94,7 +94,7 @@ try{
   ok(automation.includes('old.words.length&&(!force||old.words.some')&&automation.includes('今天已记录')&&automation.includes("coach.eligible(word,Date.now(),'auto')"),'automation persists unanswered cards and honors active-only cooldown');
   ok(listenUi.includes('state.queue=coach.round')&&listenUi.includes('查看今日剩余听词')&&listenUi.includes("VocabStudyCoach.markAnswer('listen'"),'listening uses stable per-mode batches and records first-hear quality');
   ok(!index.includes('id="vocabCoachHome"')&&profileUi.includes('逐词能力档案')&&profileUi.includes('data-coach-start')&&(profileUi.includes('网站记录＋本机练习')||profileUi.includes('网站快照＋本机训练')),'profile must distinguish remote mastery from local skill progress');
-  ok(index.includes("openVocabProfileDetail('today')")&&index.includes("openVocabProfileDetail('week')")&&profileUi.includes('function loadDetail()')&&!profileUi.includes('function renderHomeCoach(')&&!profileUi.includes('function renderHomeCard('),'home profile and extra practice are static entries; detailed statistics load on entry only');
+  ok(!index.includes("openVocabProfileDetail('today')")&&index.includes("openVocabProfileDetail('week')")&&profileUi.includes('function loadDetail()')&&!profileUi.includes('function renderHomeCoach(')&&!profileUi.includes('function renderHomeCard('),'home profile is a static entry without extra plan; detailed statistics load on entry only');
   ok(automation.includes('openAutomationTrainingWord')&&automation.includes('function buildSentence(item)')&&automation.includes('data-retry'),'automation must directly train selected words, grade stage-three sentence building and keep end-of-round retries practice-only');
 
   ok(studyCoach.includes('overdue')&&studyCoach.includes('category(a)')&&studyCoach.includes('statistics(mode'),'due backlog, unverified and low-frequency review must be globally visible');
