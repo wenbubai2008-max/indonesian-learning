@@ -47,11 +47,11 @@ try{
   // Homepage is one entry point: index owns the structural slots, each module only fills its own container.
   const heroPos=index.indexOf('<div class="hero">'),profilePos=index.indexOf('id="vocabProfile"'),listenPos=index.indexOf('id="listenQuickCard"'),modsPos=index.indexOf('id="homeModules"');
   const coachHomePos=index.indexOf('id="vocabCoachHome"');
-  ok(heroPos>=0&&heroPos<coachHomePos&&coachHomePos<profilePos&&profilePos<listenPos&&listenPos<modsPos,'homepage order must be daily > daily coach > compact profile > listening > other modules');
-  ok(coachHomePos>heroPos&&coachHomePos<profilePos&&index.includes('#home #vocabCoachHome{min-height:'),'coach task card must reserve first-paint layout before compact profile');
+  ok(heroPos>=0&&coachHomePos===-1&&heroPos<profilePos&&profilePos<listenPos&&listenPos<modsPos,'homepage order: lessons, compact profile, training, other tools; no extra plan');
+  ok(index.includes('#home .homeLearningGrid > #vocabProfile{min-width:0;min-height:112px')&&!index.includes('查看加练'),'profile has bounded first-paint layout without extra plan');
   ok((index.match(/id="vocabProfile"/g)||[]).length===1,'homepage profile must have exactly one mount container');
   const gridPos=index.indexOf('class="homeLearningGrid"'),shortcutPos=index.indexOf('class="homeShortcuts"'),otherTitlePos=index.indexOf('其他学习工具');
-  ok(heroPos<gridPos&&gridPos<coachHomePos&&coachHomePos<profilePos&&profilePos<shortcutPos&&shortcutPos<listenPos&&listenPos<otherTitlePos&&otherTitlePos<modsPos,'homepage shows paired coach/profile, then three shortcuts, then remaining tools');
+  ok(heroPos<gridPos&&gridPos<profilePos&&profilePos<shortcutPos&&shortcutPos<listenPos&&listenPos<otherTitlePos&&otherTitlePos<modsPos,'homepage shows profile, three shortcuts, then remaining tools');
   ok(index.includes('grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr)')&&index.includes('#home .homeShortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))'),'two-column dashboard and three shortcuts must exist in first-paint CSS');
   ok(index.includes('onclick="openListeningWords()"')&&index.includes('onclick="openQuickPracticeV2()"')&&index.includes('onclick="openAutomationTraining()"'),'all three shortcut cards must open the existing training modules');
   ok(index.includes('#home #homeModules>.module[data-home-module="quick"],#home #homeModules>.module[data-home-module="automation"]{display:none!important}'),'old duplicate quick/automation tool cards must stay hidden at first paint');
@@ -87,13 +87,13 @@ try{
   ok(studyCoach.includes('indo_vocab_skill_rounds_v1')&&studyCoach.includes('round(mode,')&&studyCoach.includes('markAnswer(mode,'),'three modes must share a small stable round mechanism');
   ok(studyCoach.includes("status(mode,word")&&studyCoach.includes("mode==='quick'")&&studyCoach.includes("mode==='listen'")&&studyCoach.includes("mode==='auto'"),'skill states must have independent eligibility and due dates');
   ok(studyCoach.includes('review_level')&&studyCoach.includes('review_due')&&studyCoach.includes('review_last_counted_day'),'quick and listening ladders must use real cross-day events and distinct dates');
-  ok(studyCoach.includes('dailySession')&&studyCoach.includes("mode+'|'"),'priority recommendation completion must use mode+word identity');
+  ok(!studyCoach.includes('dailySession')&&!studyCoach.includes('indo_vocab_coach_daily_session_v1')&&studyCoach.includes('const ROUND_KEY='),'retired daily plan is absent; per-mode rounds remain');
   ok(profileEvidence.includes('indo_vocab_profile_longterm_v1')&&profileEvidence.includes('compactSummary(longterm())'),'long-term ability must not depend on 1500 most recent events');
   ok(automation.includes("VocabStudyCoach.candidates('auto')")&&quick.includes("window.VocabStudyCoach.candidates('quick')")&&listenUi.includes("coach.round('listen'"),'all three entrypoints must use their own due queues without taking other module words');
   ok(quick.includes("coach.round('quick'")&&quick.includes('继续下一组')&&quick.includes("coach.markAnswer('quick'"),'quick can continue ten-word rounds and records independent visual results');
   ok(automation.includes('old.words.length&&(!force||old.words.some')&&automation.includes('今天已记录')&&automation.includes("coach.eligible(word,Date.now(),'auto')"),'automation persists unanswered cards and honors active-only cooldown');
   ok(listenUi.includes('state.queue=coach.round')&&listenUi.includes('查看今日剩余听词')&&listenUi.includes("VocabStudyCoach.markAnswer('listen'"),'listening uses stable per-mode batches and records first-hear quality');
-  ok(index.includes('可选加练')&&index.includes('必做是早晚课')&&profileUi.includes('逐词能力档案')&&profileUi.includes('data-coach-start')&&(profileUi.includes('网站记录＋本机练习')||profileUi.includes('网站快照＋本机训练')),'profile must distinguish remote mastery from local skill progress');
+  ok(!index.includes('id="vocabCoachHome"')&&profileUi.includes('逐词能力档案')&&profileUi.includes('data-coach-start')&&(profileUi.includes('网站记录＋本机练习')||profileUi.includes('网站快照＋本机训练')),'profile must distinguish remote mastery from local skill progress');
   ok(index.includes("openVocabProfileDetail('today')")&&index.includes("openVocabProfileDetail('week')")&&profileUi.includes('function loadDetail()')&&!profileUi.includes('function renderHomeCoach(')&&!profileUi.includes('function renderHomeCard('),'home profile and extra practice are static entries; detailed statistics load on entry only');
   ok(automation.includes('openAutomationTrainingWord')&&automation.includes('function buildSentence(item)')&&automation.includes('data-retry'),'automation must directly train selected words, grade stage-three sentence building and keep end-of-round retries practice-only');
 
