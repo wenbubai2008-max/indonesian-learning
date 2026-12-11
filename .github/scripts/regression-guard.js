@@ -937,6 +937,12 @@ try {
     catch(e){ok(false,'targeted bank maintenance: '+String(e.stderr||e.message))}
   }
 
+  // Keep the PR guard and the post-merge runtime build aligned for frontend changes.
+  if(process.env.GUARD_BASELINE_TREE!=='1'){
+    try{require('child_process').execFileSync(process.execPath,[rel('.github/scripts/vocab-ui-regression-guard.js')],{stdio:'pipe'});ok(true,'dedicated vocabulary UI guard also passes before merge')}
+    catch(e){ok(false,'dedicated vocabulary UI guard: '+String(e.stderr||e.message).slice(-4000))}
+  }
+
   // 2026-10-18 (REGRESSION-GUARD §33): 带学模式 — a view over the lesson's own content; own progress key only.
   {
     const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
