@@ -111,14 +111,14 @@
     if(!el)return;
     document.querySelectorAll('.page').forEach(function(x){x.classList.remove('active');});
     el.classList.add('active');
-    const actual=el.id;
+    const actual=el.id;const app=document.querySelector('.app');if(app)app.classList.toggle('learningMode',actual==='daily');
     const sb=document.getElementById('statsBar');
     if(sb)sb.style.display=actual==='home'?'none':'grid';
     if(actual==='vocab'&&typeof window.prepareVocabPage==='function')void window.prepareVocabPage();
     if(actual==='difficulty')showDifficultyList();
     if(actual==='vocabProfileDetail'&&typeof window.loadVocabProfileDetail==='function')void window.loadVocabProfileDetail();
     window.scrollTo(0,0);
-    if(actual==='calendar'&&typeof window.renderCalendar==='function')window.renderCalendar();
+    if(actual==='calendar'&&typeof window.openCalendarModule==='function')void window.openCalendarModule();
     if(actual==='review'&&typeof window.renderReview==='function')window.renderReview();
   }
 

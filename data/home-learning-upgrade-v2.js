@@ -1,21 +1,5 @@
 (function(){
-  // 2026-12-07 (user-approved): "看中文选印尼语" prompts must not contain the answer word itself
-  // (e.g. bakti = "奉献；服务；尽心履责，常见于 kerja bakti"). Drops the bracket / clause that holds the word; display only.
-  function cnPromptWithoutWord(cn,word){
-    cn=String(cn==null?'':cn);const w=String(word==null?'':word).trim();if(!cn||!w)return cn;
-    const L='A-Za-z\\u00C0-\\u024F';
-    const re=new RegExp('(^|[^'+L+'])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=$|[^'+L+'])','i');
-    if(!re.test(cn))return cn;
-    let out=cn.replace(/[（(][^（）()]*[）)]/g,function(g){return re.test(g)?'':g;});
-    out=out.split(/([；;])/).map(function(seg){
-      if(/^[；;]$/.test(seg)||!re.test(seg))return seg;
-      return seg.split(/([，,、])/).filter(function(p,i,a){return !re.test(p);}).join('').replace(/^[，,、\s]+|[，,、\s]+$/g,'');
-    }).join('');
-    out=out.replace(/([；;]\s*){2,}/g,'；').replace(/^[；;，,、\s]+|[；;，,、\s（(]+$/g,'').trim();
-    if(!out||re.test(out))out=cn.replace(new RegExp(re.source,'gi'),'$1…');
-    return out;
-  }
-  window.cnPromptWithoutWord=cnPromptWithoutWord;
+  const cnPromptWithoutWord=window.cnPromptWithoutWord;
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
   function norm(s){return String(s||'').trim().toLowerCase();}
   function shuffle(a){return a.slice().sort(function(){return Math.random()-0.5;});}
@@ -169,13 +153,6 @@
   var readingIndex=0;
   function renderExtensive(){var body=document.getElementById('extensiveBody');if(!body)return;var db=window.EXTENSIVE_READING_DB||[],meta=document.getElementById('extensiveMeta');if(!db.length){body.innerHTML='<div class="empty">今日泛读正在加载。</div>';return;}readingIndex=Math.min(Math.max(readingIndex,0),db.length-1);var x=db[readingIndex];if(meta)meta.textContent=(x.date||'今日')+' · '+x.level;body.innerHTML='<div class="v2-rhead"><span class="tag">'+esc(x.category)+'</span><span class="tag">约 '+esc(x.minutes)+' 分钟</span><h3 class="rl-text v2-title">'+esc(x.title)+'</h3><div class="v2-title-cn">'+esc(x.title_cn)+'</div></div><div class="v2-note">每天只显示 1 篇今日泛读。优先选真实新闻或生活热点，再按你的 A2+→B1 水平改写；旧文章进入历史，不占当前页。</div><div class="rl-text v2-reading">'+esc(x.text).replace(/\n/g,'<br>')+'</div><div class="v2-actions"><button class="secondary" onclick=\'speak('+JSON.stringify(x.text)+')\'>🔊 朗读全文</button><button class="secondary" onclick="toggleExtensiveCnV2()">显示 / 隐藏中文</button></div><div class="v2-cn" id="extensiveCnV2">'+esc(x.cn).replace(/\n/g,'<br>')+'</div>'+(x.source_name?'<div class="muted" style="margin-top:12px">改写来源：'+esc(x.source_name)+(x.source_date?' · '+esc(x.source_date):'')+'</div>':'');}
   window.refreshQuickPracticeV2=function(){renderQuick();window.scrollTo({top:0,behavior:'smooth'});};
-  function openQuick(word){setupPages();if(window.SiteResources)return window.SiteResources.enterWithBanks('quickPractice','quickPracticeBody',()=>renderQuick(word),'快速练习',()=>Promise.all([window.SiteResources.ensureTrainingBanks(),window.SiteResources.ensureAutomationModule()]));go('quickPractice');return renderQuick(word);}
-  window.openQuickPracticeV2=function(){return openQuick();};
-  window.openQuickPracticeWordV2=function(word){return openQuick(word);};
-  window.openWeaknessV2=function(){setupPages();go('weakness');var body=document.getElementById('weaknessBody');if(body)body.innerHTML='<div class="loading">弱项模块加载中…</div>';};
-  window.openExtensiveV2=function(){setupPages();go('extensive');renderExtensive();};
-  window.toggleExtensiveCnV2=function(){var x=document.getElementById('extensiveCnV2');if(x)x.classList.toggle('show');};
-  function style(){if(document.getElementById('homeUpgradeV2Style'))return;var s=document.createElement('style');s.id='homeUpgradeV2Style';s.textContent='#home .v2-wide{grid-column:1/-1}.v2-refresh{display:flex;justify-content:flex-end;margin-bottom:10px}.v2-note{background:#f8faff;border-radius:12px;padding:12px 14px;color:#4b5a70;line-height:1.65}.v2-q{border:1px solid var(--line);border-radius:13px;padding:13px;margin-top:10px}.v2-opts{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.v2-opts button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px}.v2-opts .v2-ok{background:#edf9f0;border-color:#74be86;color:#17652d}.v2-opts .v2-bad{background:#fff0ef;border-color:#dd8a83;color:#9d2f28}.v2-result{font-size:13px;color:#607087;margin-top:7px}.v2-weak{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.v2-card{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fbfcff}.v2-card>div{display:flex;justify-content:space-between;gap:8px}.v2-card b{font-size:19px}.v2-card span{font-size:12px;color:var(--blue);background:#eef3ff;border-radius:999px;padding:4px 7px}.v2-card strong{display:block;margin-top:7px}.v2-ex{color:#58677d;line-height:1.6;margin:10px 0 3px}.v2-excn{color:#826a57;line-height:1.5;margin:0 0 9px}.v2-rhead h3{font-size:25px;margin:12px 0 4px}.v2-title{cursor:text}.v2-title-cn{color:#667085;font-size:16px;margin-top:4px}.v2-reading{font-size:20px;line-height:2;background:#f8faff;border-left:4px solid #91ace8;border-radius:14px;padding:20px;margin-top:14px;text-align:left}.v2-actions{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}.v2-cn{display:none;background:#fffaf4;color:#705a47;border-radius:12px;padding:15px;line-height:1.8;margin-top:10px}.v2-cn.show{display:block}@media(max-width:700px){#home .v2-wide{grid-column:auto}.v2-weak{grid-template-columns:1fr}.v2-reading{font-size:18px;padding:15px}}';document.head.appendChild(s);}
-  style();
-  if('requestIdleCallback' in window)requestIdleCallback(setupHome,{timeout:500});else setTimeout(setupHome,0);
+  window.QuickPracticePage=Object.freeze({open:renderQuick});
+
 })();

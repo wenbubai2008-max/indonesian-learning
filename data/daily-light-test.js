@@ -1,5 +1,5 @@
 (function(){
-  const base=window.openDaily;if(typeof base!=='function')return;
+  const base=window.__dailyRender;if(typeof base!=='function')return;
   const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
   const norm=s=>String(s||'').toLowerCase().trim().replace(/[.,!?;:，。！？；：]/g,'').replace(/\s+/g,' ');
   const correctSelector='[data-correct="1"]';
@@ -149,7 +149,7 @@
   window.dailyLightOrderCheck=function(btn,answer,cn){const box=btn.closest('.dailyLightOrder'),arr=JSON.parse(box.dataset.order||'[]'),fb=box.querySelector('.dailyFixFeedback'),ok=norm(arr.join(' '))===norm(answer);fb.innerHTML=ok?'顺序正确。':`参考答案：<b>${esc(answer)}</b>${cn?`<div class="dailyFixCnLine">${esc(cn)}</div>`:''}`;fb.classList.add('show')};
   window.dailyLightSelf=function(btn,key,val){try{localStorage.setItem('daily_light_self_'+key,val)}catch(e){}btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('correct'));btn.classList.add('correct')};
 
-  window.openDaily=async function(s,d){
+  window.__dailyRender=async function(s,d){
     const result=await base(s,d);
     if(!result||!result.isCurrent())return;
     const {date,lesson:x,isCurrent}=result;
