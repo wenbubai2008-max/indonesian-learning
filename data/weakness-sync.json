@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-12T06:58:51.934Z",
+  "updated_at": "2026-12-12T12:52:59.624Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-12T06:58:41.284Z",
+      "updated_at": "2026-12-12T12:39:04.796Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -6697,13 +6697,13 @@
     "mengenali": {
       "word": "mengenali",
       "status": "active",
-      "updated_at": "2026-12-11T02:19:58.344Z",
+      "updated_at": "2026-12-12T12:52:37.159Z",
       "display": "mengenali",
       "cn": "辨认、识别",
       "root": "kenal",
       "root_cn": "认识；熟悉",
       "last_wrong": "2026-12-09T03:13:16.751Z",
-      "last_review": "2026-12-10T05:54:16.067Z",
+      "last_review": "2026-12-12T12:52:37.132Z",
       "source": "课程自检",
       "source_date": "2026-10-16",
       "session": "18:00",
@@ -6713,7 +6713,7 @@
         "quick_wrong"
       ],
       "wrong_count": 5,
-      "right_streak": 1
+      "right_streak": 2
     },
     "majalah": {
       "word": "majalah",
@@ -8851,18 +8851,22 @@
     "perintah": {
       "word": "perintah",
       "status": "active",
-      "updated_at": "2026-12-12T06:58:39.398Z",
+      "updated_at": "2026-12-12T12:39:03.097Z",
       "display": "perintah",
       "cn": "命令、指令",
       "root": "perintah",
       "root_cn": "命令",
-      "last_wrong": "2026-12-12T02:53:06.133Z",
-      "last_review": "2026-12-12T02:53:06.133Z",
+      "last_wrong": "2026-12-12T12:35:24.652Z",
+      "last_review": "2026-12-12T12:35:24.652Z",
+      "source": "课程回想",
+      "source_date": "2026-12-12",
+      "session": "18:00",
       "reasons": [
         "memory_fuzzy",
-        "quick_wrong"
+        "quick_wrong",
+        "lesson_wrong"
       ],
-      "wrong_count": 2,
+      "wrong_count": 3,
       "right_streak": 0
     },
     "hutang": {
@@ -24012,19 +24016,19 @@
     "kurangi": {
       "word": "kurangi",
       "status": "active",
-      "updated_at": "2026-12-10T08:44:28.158Z",
+      "updated_at": "2026-12-12T12:52:49.144Z",
       "display": "kurangi",
-      "cn": "减少",
+      "cn": "（把……）减少；少放",
       "root": "kurang",
       "root_cn": "少；不够",
-      "last_wrong": "2026-12-09T08:23:30.305Z",
-      "last_review": "2026-12-10T08:44:28.096Z",
+      "last_wrong": "2026-12-12T12:52:49.118Z",
+      "last_review": "2026-12-12T12:52:49.118Z",
       "reasons": [
         "memory_fuzzy",
         "quick_wrong"
       ],
-      "wrong_count": 1,
-      "right_streak": 1
+      "wrong_count": 2,
+      "right_streak": 0
     },
     "ubah": {
       "word": "ubah",
@@ -33454,13 +33458,13 @@
     "rangkap": {
       "word": "rangkap",
       "status": "active",
-      "updated_at": "2026-12-10T05:54:19.823Z",
+      "updated_at": "2026-12-12T12:52:43.557Z",
       "display": "rangkap",
       "cn": "（文件、复印件）份；一式几份；双重的",
       "root": "rangkap",
       "root_cn": "成双；重叠",
       "last_wrong": "2026-12-10T02:32:59.809Z",
-      "last_review": "2026-12-10T05:54:19.751Z",
+      "last_review": "2026-12-12T12:52:43.537Z",
       "source": "课程小测",
       "source_date": "2026-12-10",
       "session": "08:00",
@@ -33470,7 +33474,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 1
+      "right_streak": 2
     },
     "mengangguk": {
       "word": "mengangguk",
@@ -33584,18 +33588,18 @@
     "patokan": {
       "word": "patokan",
       "status": "active",
-      "updated_at": "2026-12-10T05:54:10.337Z",
+      "updated_at": "2026-12-12T12:52:23.779Z",
       "display": "patokan",
       "cn": "参照物；地标（报地址、认路用）；（另义）标准、参考",
       "root": "patok",
       "root_cn": "桩子；标桩",
       "last_wrong": "2026-12-09T03:12:57.216Z",
-      "last_review": "2026-12-10T05:54:10.262Z",
+      "last_review": "2026-12-12T12:52:23.753Z",
       "reasons": [
         "quick_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 1
+      "right_streak": 2
     },
     "asuransi": {
       "word": "asuransi",
@@ -33703,6 +33707,21 @@
       ],
       "wrong_count": 0,
       "right_streak": 1
+    },
+    "suruh": {
+      "word": "suruh",
+      "status": "active",
+      "updated_at": "2026-12-12T12:43:41.251Z",
+      "display": "suruh",
+      "cn": "告诉我",
+      "source": "每日学习对话",
+      "source_date": "2026-12-12",
+      "session": "19:00",
+      "reasons": [
+        "manual_unknown"
+      ],
+      "wrong_count": 0,
+      "right_streak": 0
     }
   }
 }
