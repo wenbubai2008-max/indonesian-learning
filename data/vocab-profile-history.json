@@ -661,10 +661,10 @@
     },
     {
       "date": "2026-12-12",
-      "generated_at": "2026-12-11T23:41:08.511Z",
-      "taught_total": 1300,
+      "generated_at": "2026-12-12T00:23:16.122Z",
+      "taught_total": 1301,
       "confirmed_mastered": 313,
-      "needs_reinforcement": 849,
+      "needs_reinforcement": 850,
       "unverified": 36,
       "excluded_from_training": 102
     }

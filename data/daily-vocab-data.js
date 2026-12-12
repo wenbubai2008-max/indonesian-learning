@@ -4065,9 +4065,9 @@ window.DAILY_VOCAB_DB = [
       "18:00",
       "08:00"
     ],
-    "times_seen": 7,
+    "times_seen": 8,
     "first_seen": "2026-08-29 19:00",
-    "last_seen": "2026-12-05 18:00",
+    "last_seen": "2026-12-12 08:00",
     "sessions": [
       "19:00",
       "18:00",
@@ -4080,10 +4080,11 @@ window.DAILY_VOCAB_DB = [
       "2026-10-07",
       "2026-11-23",
       "2026-11-24",
-      "2026-12-05"
+      "2026-12-05",
+      "2026-12-12"
     ],
-    "example": "Tadi pagi aku nyaris telat, untung ojeknya ngebut.",
-    "example_cn": "今天早上我差点迟到，幸好摩的开得飞快。（ngebut = 开快车）",
+    "example": "Ujung pensil yang tumpul itu nyaris patah saat ditekan.",
+    "example_cn": "那支笔尖已经钝了的铅笔被用力一按，差点折断。",
     "lesson_occurrences": [
       "2026-08-29 19:00",
       "2026-09-18 18:00",
@@ -4091,7 +4092,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-07 08:00",
       "2026-11-23 08:00",
       "2026-11-24 08:00",
-      "2026-12-05 18:00"
+      "2026-12-05 18:00",
+      "2026-12-12 08:00"
     ],
     "root_cn": "差点"
   },
@@ -5393,22 +5395,24 @@ window.DAILY_VOCAB_DB = [
       "19:00",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-01 19:00",
-    "last_seen": "2026-10-18 08:00",
+    "last_seen": "2026-12-12 08:00",
     "sessions": [
       "19:00",
       "08:00"
     ],
     "dates": [
       "2026-09-01",
-      "2026-10-18"
+      "2026-10-18",
+      "2026-12-12"
     ],
     "example": "Aku memahami maksud kamu, kok.",
     "example_cn": "我明白你的意思啊。",
     "lesson_occurrences": [
       "2026-09-01 19:00",
-      "2026-10-18 08:00"
+      "2026-10-18 08:00",
+      "2026-12-12 08:00"
     ]
   },
   {
@@ -9131,9 +9135,9 @@ window.DAILY_VOCAB_DB = [
       "18:00",
       "08:00"
     ],
-    "times_seen": 9,
+    "times_seen": 10,
     "first_seen": "2026-09-10 19:00",
-    "last_seen": "2026-12-05 18:00",
+    "last_seen": "2026-12-12 08:00",
     "sessions": [
       "19:00",
       "18:00",
@@ -9148,7 +9152,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-08",
       "2026-11-19",
       "2026-11-20",
-      "2026-12-05"
+      "2026-12-05",
+      "2026-12-12"
     ],
     "example": "Hari terakhir daftar lowongan itu, aku kelabakan nyari ijazah.",
     "example_cn": "那个职位报名的最后一天，我手忙脚乱地找毕业证。（nyari = mencari）",
@@ -9161,7 +9166,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-08 18:00",
       "2026-11-19 18:00",
       "2026-11-20 08:00",
-      "2026-12-05 18:00"
+      "2026-12-05 18:00",
+      "2026-12-12 08:00"
     ]
   },
   {
@@ -14496,20 +14502,22 @@ window.DAILY_VOCAB_DB = [
       "18:00",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-22 18:00",
-    "last_seen": "2026-10-24 08:00",
+    "last_seen": "2026-12-12 08:00",
     "sessions": [
       "18:00",
       "08:00"
     ],
     "dates": [
       "2026-09-22",
-      "2026-10-24"
+      "2026-10-24",
+      "2026-12-12"
     ],
     "lesson_occurrences": [
       "2026-09-22 18:00",
-      "2026-10-24 08:00"
+      "2026-10-24 08:00",
+      "2026-12-12 08:00"
     ]
   },
   {
@@ -15161,24 +15169,26 @@ window.DAILY_VOCAB_DB = [
     "en": "customer; client",
     "root": "langgan",
     "root_cn": "经常购买；订购",
-    "example": "Pelanggan itu meminta penjelasan yang lebih jelas.",
-    "example_cn": "那位客户要求更清楚的说明。",
+    "example": "Pelanggan tetap itu minta rambut ikalnya dipotong sedikit saja.",
+    "example_cn": "那位熟客请理发师把他的卷发稍微剪短一点。",
     "categories": [
       "每日学习",
       "08:00",
       "口语"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-26 08:00",
-    "last_seen": "2026-09-26 08:00",
+    "last_seen": "2026-12-12 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-26"
+      "2026-09-26",
+      "2026-12-12"
     ],
     "lesson_occurrences": [
-      "2026-09-26 08:00"
+      "2026-09-26 08:00",
+      "2026-12-12 08:00"
     ]
   },
   {
@@ -15419,24 +15429,28 @@ window.DAILY_VOCAB_DB = [
     "en": "check; inspect",
     "root": "periksa",
     "root_cn": "检查",
-    "example": "Tolong periksa pesanan ini sebelum dikirim.",
-    "example_cn": "请在发货前核对这笔订单。",
+    "example": "Sebelum memasang sanggul, periksa dulu apakah jepit rambutnya sudah kuat.",
+    "example_cn": "盘发髻前，先确认发夹夹牢了没有。",
     "categories": [
       "每日学习",
       "18:00",
-      "口语"
+      "口语",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-26 18:00",
-    "last_seen": "2026-09-26 18:00",
+    "last_seen": "2026-12-12 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-09-26"
+      "2026-09-26",
+      "2026-12-12"
     ],
     "lesson_occurrences": [
-      "2026-09-26 18:00"
+      "2026-09-26 18:00",
+      "2026-12-12 08:00"
     ]
   },
   {
@@ -16413,19 +16427,21 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-29 08:00",
-    "last_seen": "2026-10-24 08:00",
+    "last_seen": "2026-12-12 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-09-29",
-      "2026-10-24"
+      "2026-10-24",
+      "2026-12-12"
     ],
     "lesson_occurrences": [
       "2026-09-29 08:00",
-      "2026-10-24 08:00"
+      "2026-10-24 08:00",
+      "2026-12-12 08:00"
     ]
   },
   {
@@ -17253,23 +17269,25 @@ window.DAILY_VOCAB_DB = [
     "en": "hug; embrace",
     "root": "peluk",
     "root_cn": "抱；拥抱",
-    "example": "Anak itu memeluk ibunya sebelum berangkat sekolah.",
-    "example_cn": "那个孩子上学前抱了抱妈妈。",
+    "example": "Anak itu memeluk ibunya begitu kegiatan sekolah selesai.",
+    "example_cn": "学校活动一结束，那个孩子就抱住了妈妈。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-01 08:00",
-    "last_seen": "2026-10-01 08:00",
+    "last_seen": "2026-12-12 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-01"
+      "2026-10-01",
+      "2026-12-12"
     ],
     "lesson_occurrences": [
-      "2026-10-01 08:00"
+      "2026-10-01 08:00",
+      "2026-12-12 08:00"
     ]
   },
   {
@@ -25000,23 +25018,27 @@ window.DAILY_VOCAB_DB = [
     "en": "to force; to insist on",
     "root": "paksa",
     "root_cn": "强迫；强制",
-    "example": "Panitia menyampaikan aturan baru dan meminta penonton tidak memaksa masuk dari gerbang selatan karena gerbang itu hanya untuk keluar.",
-    "example_cn": "主办方传达了新规定，请观众不要硬从南门进去，因为南门只供出场使用。",
+    "example": "Ibu tidak memaksa anaknya memakai gaun untuk pesta itu.",
+    "example_cn": "妈妈没有强迫孩子穿连衣裙去参加那个聚会。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-21 18:00",
-    "last_seen": "2026-10-21 18:00",
+    "last_seen": "2026-12-12 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-21"
+      "2026-10-21",
+      "2026-12-12"
     ],
     "lesson_occurrences": [
-      "2026-10-21 18:00"
+      "2026-10-21 18:00",
+      "2026-12-12 08:00"
     ]
   },
   {
@@ -28489,20 +28511,22 @@ window.DAILY_VOCAB_DB = [
       "18:00",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-31 18:00",
-    "last_seen": "2026-11-02 08:00",
+    "last_seen": "2026-12-12 08:00",
     "sessions": [
       "18:00",
       "08:00"
     ],
     "dates": [
       "2026-10-31",
-      "2026-11-02"
+      "2026-11-02",
+      "2026-12-12"
     ],
     "lesson_occurrences": [
       "2026-10-31 18:00",
-      "2026-11-02 08:00"
+      "2026-11-02 08:00",
+      "2026-12-12 08:00"
     ]
   },
   {
@@ -36048,6 +36072,31 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-10 18:00"
+    ]
+  },
+  {
+    "word": "ngeledek",
+    "cn": "取笑；拿人开玩笑",
+    "en": "to tease; to mock",
+    "root": "ledek",
+    "root_cn": "取笑",
+    "example": "Jangan ngeledek orang yang masih belajar baca.",
+    "example_cn": "别取笑还在学认字的人。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-12 08:00",
+    "last_seen": "2026-12-12 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-12"
+    ],
+    "lesson_occurrences": [
+      "2026-12-12 08:00"
     ]
   }
 ];
