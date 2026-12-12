@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-12-12T09:40:52.207Z",
-  "source_updated_at": "2026-12-12T06:58:51.934Z",
+  "generated_at": "2026-12-12T14:00:58.112Z",
+  "source_updated_at": "2026-12-12T12:52:59.624Z",
   "taught_total": 1301,
   "confirmed_mastered": 313,
   "needs_reinforcement": 850,
@@ -14,7 +14,7 @@
   "primary_coverage_percent": 66.2,
   "primary_eligible_new_total": 0,
   "secondary_eligible_new_total": 0,
-  "active_master_pool": "exhausted",
+  "active_master_pool": "secondary_bipa",
   "review_phase": {
     "active": true,
     "activated_at": "2026-11-16",
@@ -64,7 +64,7 @@
       ],
       "wrong_count": 2,
       "last_wrong": "2026-12-10T02:32:59.809Z",
-      "last_review": "2026-12-10T05:54:19.751Z",
+      "last_review": "2026-12-12T12:52:43.537Z",
       "cn": "（文件、复印件）份；一式几份；双重的"
     },
     {
