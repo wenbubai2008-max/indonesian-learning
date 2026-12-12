@@ -1,0 +1,260 @@
+{
+  "date": "2026-12-12",
+  "session": "am",
+  "time": "08:00",
+  "day": 113,
+  "title": "08:00 早课｜Tulisan yang Terlalu Kecil · 字印得太小",
+  "phase": {
+    "theme_id": "health",
+    "day_role": "transfer"
+  },
+  "story": {
+    "series": "Klinik Dekat Rumah · 家门口的诊所",
+    "episode": 6,
+    "previously_cn": "上集：哈伦先生自己打电话把复诊改到下午四点，迪娜下班后陪他一起去。"
+  },
+  "vocab": [
+    {
+      "word": "ngeledek",
+      "display": "ngeledek",
+      "audio_text": "ngeledek",
+      "cn": "取笑；拿人开玩笑",
+      "en": "to tease; to mock",
+      "root": "ledek",
+      "root_cn": "取笑",
+      "formation": "ledek → meledek；ngeledek 是常见口语形式。搭配：cuma ngeledek（只是开玩笑）、jangan ngeledek（别取笑）。",
+      "example": "Jangan ngeledek orang yang masih belajar baca.",
+      "example_cn": "别取笑还在学认字的人。",
+      "synonym_note": "口语说 ngeledek，较正式用 meledek。ngeledek 可以是熟人打趣，也可能冒犯人。",
+      "is_oral_new": false
+    },
+    {
+      "word": "nyaris",
+      "display": "nyaris",
+      "audio_text": "nyaris",
+      "cn": "差一点；险些",
+      "en": "almost; nearly",
+      "root": "nyaris",
+      "root_cn": "差一点",
+      "formation": "基础词。搭配：nyaris jatuh（险些摔倒）、nyaris lupa（差点忘了）。",
+      "example": "Ujung pensil yang tumpul itu nyaris patah saat ditekan.",
+      "example_cn": "那支笔尖已经钝了的铅笔被用力一按，差点折断。",
+      "synonym_note": "nyaris 和 hampir 都表示差一点，nyaris 常让人感觉离结果非常近。",
+      "is_oral_new": false
+    },
+    {
+      "word": "memaksa",
+      "display": "memaksa",
+      "audio_text": "memaksa",
+      "cn": "强迫；硬要",
+      "en": "to force; to insist",
+      "root": "paksa",
+      "root_cn": "强迫",
+      "formation": "meN- + paksa → memaksa（p 脱落）。搭配：memaksa diri（勉强自己）、memaksa orang lain（强迫别人）。",
+      "example": "Ibu tidak memaksa anaknya memakai gaun untuk pesta itu.",
+      "example_cn": "妈妈没有强迫孩子穿连衣裙去参加那个聚会。",
+      "synonym_note": "memaksa 强调施压；meminta 只是提出请求。",
+      "is_oral_new": false
+    },
+    {
+      "word": "memeluk",
+      "display": "memeluk",
+      "audio_text": "memeluk",
+      "cn": "拥抱；搂住",
+      "en": "to hug",
+      "root": "peluk",
+      "root_cn": "拥抱",
+      "formation": "meN- + peluk → memeluk（p 脱落）。搭配：memeluk anak（拥抱孩子）、memeluk erat（紧紧抱住）。",
+      "example": "Anak itu memeluk ibunya begitu kegiatan sekolah selesai.",
+      "example_cn": "学校活动一结束，那个孩子就抱住了妈妈。",
+      "synonym_note": "口语常说 meluk；书面多用 memeluk。",
+      "is_oral_new": false
+    },
+    {
+      "word": "pelanggan",
+      "display": "pelanggan",
+      "audio_text": "pelanggan",
+      "cn": "顾客；客户",
+      "en": "customer",
+      "root": "langgan",
+      "root_cn": "经常向同一处购买或使用服务",
+      "formation": "langgan → pelanggan。搭配：pelanggan tetap（熟客）、melayani pelanggan（接待顾客）。",
+      "example": "Pelanggan tetap itu minta rambut ikalnya dipotong sedikit saja.",
+      "example_cn": "那位熟客请理发师把他的卷发稍微剪短一点。",
+      "synonym_note": "pelanggan 指商家的客户，常说有往来的人，也可泛指客户；pembeli 强调这次买东西。",
+      "is_oral_new": false
+    },
+    {
+      "word": "periksa",
+      "display": "periksa",
+      "audio_text": "periksa",
+      "cn": "检查；查看",
+      "en": "to check; to examine",
+      "root": "periksa",
+      "root_cn": "检查",
+      "formation": "基础词。搭配：periksa mata（查视力、检查眼睛）、periksa kembali（重新检查）。",
+      "example": "Sebelum memasang sanggul, periksa dulu apakah jepit rambutnya sudah kuat.",
+      "example_cn": "盘发髻前，先确认发夹夹牢了没有。",
+      "synonym_note": "periksa 可作指示或口语简式；memeriksa 用作句中完整动词。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "nyaris",
+    "memaksa",
+    "memeluk",
+    "pelanggan",
+    "periksa"
+  ],
+  "review_vocab": [
+    "tampak",
+    "kelabakan",
+    "nikmat",
+    "sok",
+    "memahami"
+  ],
+  "sentences": [
+    {
+      "text": "Tulisan di botol itu tampak kecil meski Dina sudah mendekatkannya ke lampu.",
+      "cn": "即使迪娜已经把瓶子拿到灯下，上面的字看起来还是很小。"
+    },
+    {
+      "text": "Dina nyaris kelabakan mencari catatan sebelum sadar bahwa fotonya ada di ponsel.",
+      "cn": "迪娜找笔记找得差点手忙脚乱，后来才想起照片存在手机里。"
+    },
+    {
+      "text": "Teh hangat terasa nikmat setelah mereka pulang dari apotek.",
+      "cn": "他们从药店回来后，觉得热茶喝起来很舒服。"
+    },
+    {
+      "text": "Aku cuma ngeledek, Yah. Nggak usah sok kuat, besok aku siapin kacamatanya.",
+      "cn": "爸，我只是开个玩笑。别逞强了，明天我帮你把眼镜准备好。（ngeledek = meledek，nggak = tidak，siapin = menyiapkan）"
+    },
+    {
+      "text": "Setelah membaca ulang salinannya, Pak Harun akhirnya memahami isi catatan itu.",
+      "cn": "重新读了一遍抄好的说明后，哈伦先生终于看懂了内容。"
+    }
+  ],
+  "reading": {
+    "title": "Tulisan yang Terlalu Kecil · 字印得太小",
+    "text": "Sabtu pagi, Pak Harun dan Dina mampir ke apotek dekat rumah. Seorang pelanggan baru saja keluar, jadi mereka langsung bisa bertanya kepada petugas. Pak Harun membawa botol obat dari rumah karena tulisan pada labelnya tampak terlalu kecil.\n\n“Ayah nyaris salah baca semalam,” katanya. Dina mengambil ponselnya untuk memotret label itu, tetapi hasilnya masih buram. “Apa boleh tulisannya dibuat lebih besar?” tanya Pak Harun kepada petugas. Ia tidak mau memaksa diri membaca tulisan sekecil itu lagi.\n\nPetugas memeriksa label botol dan menyalin keterangannya dengan huruf yang lebih besar. “Ayah periksa dulu, ya,” kata Pak Harun sambil membaca salinan itu pelan-pelan. Kali ini ia bisa memahami isinya dan mengulangnya dengan kata-katanya sendiri.\n\nDi luar apotek, Dina memeluk ayahnya sebentar. “Kalau Ayah lupa bawa kacamata lagi, aku nggak akan ngeledek, kok,” katanya. Pak Harun tertawa. “Boleh. Tapi besok jangan lupa ingatkan Ayah buat bawa kacamatanya.”",
+    "cn": "周六早上，哈伦先生和迪娜顺路去了家附近的药店。刚好有一位顾客离开，他们马上就能向工作人员询问。哈伦先生从家里带来了药瓶，因为标签上的字看起来太小了。\n\n“爸爸昨晚差点看错。”他说。迪娜拿出手机拍下标签，可拍出来还是模糊。“可以把字写大一点吗？”哈伦先生问工作人员。他不想再勉强自己看那么小的字。\n\n工作人员查看了瓶身标签，用较大的字把上面的说明抄了一遍。“爸爸先检查一下啊。”哈伦先生一边说，一边慢慢读着抄好的说明。这次他看懂了，还能用自己的话复述。\n\n走出药店后，迪娜轻轻抱了一下爸爸。“爸，下次你忘带眼镜，我也不会笑话你的。”她说。哈伦先生笑了。“行。不过明天记得提醒爸爸带眼镜。”"
+  },
+  "quiz": [
+    {
+      "question": "Apa yang akhirnya membantu Pak Harun memahami tulisan pada botol?",
+      "options": [
+        "Dina memperbesar hasil foto di ponselnya.",
+        "Ia memakai kacamata yang dibawa Dina.",
+        "Petugas menulis ulang informasi dengan huruf besar.",
+        "Seorang pelanggan membacakan label sebelum pergi."
+      ],
+      "answer_index": 2,
+      "answer": "Petugas menulis ulang informasi dengan huruf besar.",
+      "explain": "C对，工作人员把说明用较大的字重新写了一遍。A的照片仍模糊，B和D都没有发生。"
+    },
+    {
+      "question": "她差点在前台忙得手忙脚乱。",
+      "options": [
+        "Dia nyaris kelabakan di meja depan.",
+        "Dia sudah kelabakan di meja depan.",
+        "Dia sempat kelabakan di meja depan.",
+        "Dia nyaris kelabakan di ruang tunggu."
+      ],
+      "answer_index": 0,
+      "answer": "Dia nyaris kelabakan di meja depan.",
+      "explain": "A是差点忙乱。B表示已经忙乱，C表示一度忙乱，D把前台换成候诊室。口语也常用 hampir。",
+      "kind": "zh2id",
+      "target": "kelabakan",
+      "point": "险些发生与已经发生"
+    },
+    {
+      "question": "我只是开个玩笑，别当真。",
+      "options": [
+        "Aku sering ngeledek, jangan dianggap serius.",
+        "Aku cuma ngeledek, anggap aja serius.",
+        "Aku cuma ngeledek, jangan dianggap serius.",
+        "Aku lagi ngeledek, jangan dianggap serius."
+      ],
+      "answer_index": 2,
+      "answer": "Aku cuma ngeledek, jangan dianggap serius.",
+      "explain": "C用 cuma 表示只是开玩笑。A变成经常，B叫对方当真，D强调正在取笑。cuma 的较正式说法是 hanya。",
+      "kind": "zh2id",
+      "target": "ngeledek",
+      "point": "cuma 的限定含义"
+    }
+  ],
+  "output": {
+    "task": "你在药店看到另一张说明也印得太小。告诉店员你刚才险些看错，请对方用大字写一遍，再说明仍看不清时你会怎么做。",
+    "frame": "Saya nyaris …… . Apa boleh …… ? Kalau masih belum jelas, saya akan minta bantuan.",
+    "reference_answer": "Saya nyaris salah baca tulisan di kertas ini. Apa boleh tulisannya dibuat lebih besar? Kalau masih belum jelas, saya akan minta bantuan.",
+    "reference_cn": "我差点看错这张纸上的字。可以把字写大一些吗？如果还是看不清，我会请人帮忙。"
+  },
+  "review": [
+    "用三秒回想：差点、强迫自己、抱住、顾客、检查、取笑。",
+    "分清 kelabakan 和 sekadar sibuk。kelabakan 强调忙到有些应付不过来，sibuk 只表示很忙。",
+    "合上课文，试说一句请求对方把说明写清楚的话。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "id": "tampak",
+        "cn": "看起来"
+      },
+      {
+        "id": "kelabakan",
+        "cn": "手忙脚乱；招架不住"
+      },
+      {
+        "id": "nikmat",
+        "cn": "舒服；可口"
+      },
+      {
+        "id": "sok",
+        "cn": "装作；自以为"
+      },
+      {
+        "id": "memahami",
+        "cn": "理解；弄懂"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "nyaris",
+            "cn": "差一点"
+          },
+          {
+            "id": "hampir",
+            "cn": "差一点；接近"
+          }
+        ],
+        "note": "nyaris lupa 和 hampir lupa 都能说差点忘记。hampir 还常用于接近数量，例如 hampir dua jam。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "ngeledek",
+      "nyaris",
+      "periksa"
+    ],
+    "patterns": [
+      {
+        "pattern": "Apa boleh …?",
+        "cn": "可以……吗？",
+        "function": "ask-advice",
+        "example": "Apa boleh tulisannya dibuat lebih besar?",
+        "example_cn": "可以把字写大一些吗？"
+      },
+      {
+        "pattern": "Kalau …, saya akan …",
+        "cn": "如果……，我会……",
+        "function": "ask-leave",
+        "example": "Kalau masih belum jelas, saya akan minta bantuan.",
+        "example_cn": "如果还是看不清，我会请人帮忙。"
+      }
+    ]
+  }
+}
