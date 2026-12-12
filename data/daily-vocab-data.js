@@ -8011,27 +8011,29 @@ window.DAILY_VOCAB_DB = [
     "en": "be beaten to it; someone gets there first",
     "root": "dulu",
     "root_cn": "先；以前",
-    "example": "Aku mau beli kursi bekas itu, tapi keduluan orang lain. Cuma telat lima menit!",
-    "example_cn": "我想买那把二手椅子，可是被别人抢先了。就晚了五分钟！",
+    "example": "Aku mau duduk di dekat jendela, tapi keduluan orang lain.",
+    "example_cn": "我想坐窗边，可别人先占了。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-08 08:00",
-    "last_seen": "2026-10-24 18:00",
+    "last_seen": "2026-12-12 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-09-08",
-      "2026-10-24"
+      "2026-10-24",
+      "2026-12-12"
     ],
     "lesson_occurrences": [
       "2026-09-08 08:00",
-      "2026-10-24 18:00"
+      "2026-10-24 18:00",
+      "2026-12-12 18:00"
     ]
   },
   {
@@ -26015,24 +26017,28 @@ window.DAILY_VOCAB_DB = [
     "en": "to fight (physically)",
     "root": "kelahi",
     "root_cn": "打架；争斗",
-    "example": "Waktu kecil, aku dan kakakku sering berkelahi gara-gara rebutan remote TV, sampai Ibu harus memisahkan kami.",
-    "example_cn": "小时候我和哥哥常常因为抢电视遥控器打架，打到妈妈得把我们拉开。",
+    "example": "Kedua karakter itu hampir berkelahi sebelum teman mereka datang.",
+    "example_cn": "他们的朋友赶到前，那两个角色险些打起来。",
     "categories": [
       "每日学习",
       "08:00",
-      "口语"
+      "口语",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-24 08:00",
-    "last_seen": "2026-10-24 08:00",
+    "last_seen": "2026-12-12 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-24"
+      "2026-10-24",
+      "2026-12-12"
     ],
     "lesson_occurrences": [
-      "2026-10-24 08:00"
+      "2026-10-24 08:00",
+      "2026-12-12 18:00"
     ]
   },
   {
@@ -26041,26 +26047,28 @@ window.DAILY_VOCAB_DB = [
     "en": "to be born",
     "root": "lahir",
     "root_cn": "出生",
-    "example": "Pemain itu lahir di Bandung, tetapi ia mendapat gelar sarjananya di Yogyakarta.",
-    "example_cn": "那个运动员出生在万隆，但他是在日惹拿到学士学位的。",
+    "example": "Di silsilah keluarga ini tercatat kapan nenek lahir.",
+    "example_cn": "这份家谱记录了奶奶何时出生。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-24 08:00",
-    "last_seen": "2026-10-24 18:00",
+    "last_seen": "2026-12-12 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-24"
+      "2026-10-24",
+      "2026-12-12"
     ],
     "lesson_occurrences": [
       "2026-10-24 08:00",
-      "2026-10-24 18:00"
+      "2026-10-24 18:00",
+      "2026-12-12 18:00"
     ]
   },
   {
@@ -28745,23 +28753,27 @@ window.DAILY_VOCAB_DB = [
     "en": "command; order",
     "root": "perintah",
     "root_cn": "命令",
-    "example": "Semua murid menunggu perintah pelatih sebelum masuk ke kolam.",
-    "example_cn": "所有学员下水前都在等教练的指令。",
+    "example": "Tim itu menerima perintah untuk kembali sebelum gelombang meninggi.",
+    "example_cn": "队伍接到指令，要在浪变大前返回。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-01 08:00",
-    "last_seen": "2026-11-01 08:00",
+    "last_seen": "2026-12-12 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-11-01"
+      "2026-11-01",
+      "2026-12-12"
     ],
     "lesson_occurrences": [
-      "2026-11-01 08:00"
+      "2026-11-01 08:00",
+      "2026-12-12 18:00"
     ]
   },
   {
@@ -28820,25 +28832,29 @@ window.DAILY_VOCAB_DB = [
     "en": "both … and …; as well as",
     "root": "maupun",
     "root_cn": "以及",
-    "example": "Baik pelatih maupun murid wajib memakai topi renang di kolam ini.",
-    "example_cn": "在这个泳池，教练和学员都必须戴泳帽。",
+    "example": "Baik pengunjung maupun resepsionis hotel bisa memakai pintu samping.",
+    "example_cn": "访客和酒店前台人员都可以走侧门。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-11-01 08:00",
-    "last_seen": "2026-12-11 08:00",
+    "last_seen": "2026-12-12 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
       "2026-11-01",
-      "2026-12-11"
+      "2026-12-11",
+      "2026-12-12"
     ],
     "lesson_occurrences": [
       "2026-11-01 08:00",
-      "2026-12-11 08:00"
+      "2026-12-11 08:00",
+      "2026-12-12 18:00"
     ]
   },
   {

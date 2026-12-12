@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-12",
-    "session": "pm",
-    "time": "18:00",
-    "day": 113
+    "date": "2026-12-13",
+    "session": "am",
+    "time": "08:00",
+    "day": 114
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-12T09:40:52.049Z",
-    "lesson_watermark": "2026-12-12 08:00",
+    "runtime_generated_at": "2026-12-12T10:35:46.590Z",
+    "lesson_watermark": "2026-12-12 18:00",
     "index_updated": "2026-12-12",
-    "runtime_hash": "d75b7c20d06befbcb86adb82cf710abad8b7b1f68db25bea9333b9103214cc85",
-    "index_hash": "12ec955c453aea257d03d61b7e381bd523c1d7c5b4851eaa12645011359405d0",
+    "runtime_hash": "fa336bf409ea2412ec486e17f5b4d2b5a2b6fd9b1503061d75fd8a7671258120",
+    "index_hash": "e215fe066ba60a90a091746136388c9e4946c08483f2bdfb5da4fa53de29f6eb",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -2202,26 +2202,6 @@
         "散开；分开"
       ],
       [
-        "berkelahi",
-        3,
-        0,
-        "",
-        "2026-12-02T08:52:17.285Z",
-        "打架",
-        "kelahi",
-        "打架；争斗"
-      ],
-      [
-        "keduluan",
-        3,
-        0,
-        "",
-        "2026-11-15T03:33:26.767Z",
-        "被别人抢先；还没来得及就被先做了（口语）",
-        "dulu",
-        "先；以前"
-      ],
-      [
         "kotak",
         3,
         0,
@@ -2232,16 +2212,6 @@
         "盒子、方形"
       ],
       [
-        "lahir",
-        3,
-        0,
-        "",
-        "2026-12-02T08:54:28.850Z",
-        "出生；诞生",
-        "lahir",
-        "出生"
-      ],
-      [
         "mendorong",
         3,
         0,
@@ -2250,6 +2220,36 @@
         "推；推动；鼓励",
         "dorong",
         "推"
+      ],
+      [
+        "mengukur",
+        3,
+        0,
+        "",
+        "2026-12-03T13:56:39.445Z",
+        "测量；量（尺寸、长度、体温等）",
+        "ukur",
+        "量、测量"
+      ],
+      [
+        "ngeduluin",
+        3,
+        0,
+        "",
+        "2026-11-15T03:33:16.560Z",
+        "优先先做；把某事放前面（口语）",
+        "dulu",
+        "先；以前"
+      ],
+      [
+        "sempit",
+        3,
+        0,
+        "",
+        "2026-12-03T13:56:42.230Z",
+        "窄；狭小；（时间）紧",
+        "sempit",
+        "窄"
       ],
       [
         "resi",
@@ -2610,56 +2610,6 @@
         "转诊；转诊单",
         "rujuk",
         "转介；参照"
-      ],
-      [
-        "ngeledek",
-        1,
-        0,
-        "",
-        "2026-12-12T02:53:57.220Z",
-        "取笑；拿人开玩笑",
-        "ledek",
-        "取笑"
-      ],
-      [
-        "memaksa",
-        2,
-        0,
-        "",
-        "2026-11-30T03:49:44.606Z",
-        "强迫；逼迫；硬要",
-        "paksa",
-        "强迫；强制"
-      ],
-      [
-        "memeluk",
-        2,
-        0,
-        "",
-        "2026-11-22T01:48:59.342Z",
-        "拥抱",
-        "peluk",
-        "抱；拥抱"
-      ],
-      [
-        "pelanggan",
-        2,
-        0,
-        "",
-        "2026-11-23T04:37:56.592Z",
-        "顾客；客户",
-        "langgan",
-        "经常购买；订购"
-      ],
-      [
-        "periksa",
-        3,
-        0,
-        "",
-        "2026-11-23T04:42:26.417Z",
-        "检查；核对",
-        "periksa",
-        "检查"
       ]
     ],
     "focus": [
@@ -2938,30 +2888,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-12-05",
-      "session": "am",
-      "review_core": [
-        "penyayang",
-        "tuntas",
-        "kinerja",
-        "ngerembet",
-        "berkeliling"
-      ],
-      "new_words": []
-    },
-    {
-      "date": "2026-12-05",
-      "session": "pm",
-      "review_core": [
-        "kepikiran",
-        "sial",
-        "kawasan",
-        "kelabakan",
-        "nyaris"
-      ],
-      "new_words": []
-    },
-    {
       "date": "2026-12-06",
       "session": "am",
       "review_core": [
@@ -3139,73 +3065,32 @@
       "new_words": [
         "ngeledek"
       ]
+    },
+    {
+      "date": "2026-12-12",
+      "session": "pm",
+      "review_core": [
+        "maupun",
+        "perintah",
+        "berkelahi",
+        "keduluan",
+        "lahir"
+      ],
+      "new_words": []
     }
   ],
   "previous_pm": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "new_words": [],
     "review_core": [
-      "melayani",
-      "lembut",
-      "listrik",
-      "mager",
-      "manja"
+      "maupun",
+      "perintah",
+      "berkelahi",
+      "keduluan",
+      "lahir"
     ]
   },
-  "same_day_am": {
-    "date": "2026-12-12",
-    "vocab": [
-      [
-        "ngeledek",
-        "取笑；拿人开玩笑",
-        "to tease; to mock",
-        "ledek",
-        "取笑"
-      ],
-      [
-        "nyaris",
-        "差一点；险些",
-        "almost; nearly",
-        "nyaris",
-        "差一点"
-      ],
-      [
-        "memaksa",
-        "强迫；硬要",
-        "to force; to insist",
-        "paksa",
-        "强迫"
-      ],
-      [
-        "memeluk",
-        "拥抱；搂住",
-        "to hug",
-        "peluk",
-        "拥抱"
-      ],
-      [
-        "pelanggan",
-        "顾客；客户",
-        "customer",
-        "langgan",
-        "经常向同一处购买或使用服务"
-      ],
-      [
-        "periksa",
-        "检查；查看",
-        "to check; to examine",
-        "periksa",
-        "检查"
-      ]
-    ],
-    "review_vocab": [
-      "tampak",
-      "kelabakan",
-      "nikmat",
-      "sok",
-      "memahami"
-    ]
-  },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
