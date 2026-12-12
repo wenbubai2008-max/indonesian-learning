@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-12T02:54:08.472Z",
+  "updated_at": "2026-12-12T06:58:51.934Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-12T02:39:17.510Z",
+      "updated_at": "2026-12-12T06:58:41.284Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -1235,9 +1235,9 @@
     "maupun": {
       "word": "maupun",
       "status": "active",
-      "updated_at": "2026-12-12T02:52:51.301Z",
+      "updated_at": "2026-12-12T06:58:39.357Z",
       "display": "maupun",
-      "cn": "以及；（baik…maupun…）……和……都",
+      "cn": "以及/或者",
       "root": "maupun",
       "root_cn": "以及",
       "last_wrong": "2026-12-12T02:52:51.276Z",
@@ -2003,17 +2003,17 @@
     "rabu": {
       "word": "rabu",
       "status": "active",
-      "updated_at": "2026-11-16T13:24:46.700Z",
+      "updated_at": "2026-12-12T04:45:33.496Z",
       "display": "rabu",
       "cn": "星期三",
       "root": "rabu",
       "root_cn": "星期三",
-      "last_review": "2026-11-12T04:06:49.503Z",
+      "last_review": "2026-12-12T04:45:33.472Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "akibat": {
       "word": "akibat",
@@ -6511,17 +6511,17 @@
     "datar": {
       "word": "datar",
       "status": "active",
-      "updated_at": "2026-11-12T04:06:46.253Z",
+      "updated_at": "2026-12-12T04:45:28.088Z",
       "display": "datar",
       "cn": "平坦的；平平的",
       "root": "datar",
       "root_cn": "平坦",
-      "last_review": "2026-11-12T04:06:46.183Z",
+      "last_review": "2026-12-12T04:45:28.064Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "sial": {
       "word": "sial",
@@ -7481,16 +7481,16 @@
     "modal": {
       "word": "modal",
       "status": "active",
-      "updated_at": "2026-11-12T04:07:19.206Z",
+      "updated_at": "2026-12-12T04:46:03.935Z",
       "display": "modal",
       "cn": "资本；本金",
       "root": "modal",
-      "last_review": "2026-11-12T04:07:19.140Z",
+      "last_review": "2026-12-12T04:46:03.908Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "tertentu": {
       "word": "tertentu",
@@ -7538,14 +7538,14 @@
     "artikel": {
       "word": "artikel",
       "status": "active",
-      "updated_at": "2026-11-12T04:07:17.157Z",
+      "updated_at": "2026-12-12T04:46:01.456Z",
       "display": "artikel",
-      "last_review": "2026-11-12T04:07:17.074Z",
+      "last_review": "2026-12-12T04:46:01.431Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "tegas": {
       "word": "tegas",
@@ -7789,14 +7789,14 @@
     "periode": {
       "word": "periode",
       "status": "active",
-      "updated_at": "2026-11-12T04:07:27.410Z",
+      "updated_at": "2026-12-12T04:46:12.973Z",
       "display": "periode",
-      "last_review": "2026-11-12T04:07:27.348Z",
+      "last_review": "2026-12-12T04:46:12.947Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "santai": {
       "word": "santai",
@@ -8192,14 +8192,19 @@
     "penggunaan": {
       "word": "penggunaan",
       "status": "active",
-      "updated_at": "2026-11-12T04:05:55.826Z",
+      "updated_at": "2026-12-12T06:58:39.475Z",
       "display": "penggunaan",
-      "last_review": "2026-11-12T04:05:55.753Z",
+      "cn": "使用",
+      "root": "guna",
+      "root_cn": "用处；使用",
+      "last_wrong": "2026-12-12T04:45:12.452Z",
+      "last_review": "2026-12-12T04:45:12.452Z",
       "reasons": [
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "quick_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 3
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "butir": {
       "word": "butir",
@@ -8611,29 +8616,34 @@
     "nasib": {
       "word": "nasib",
       "status": "active",
-      "updated_at": "2026-11-23T12:39:32.362Z",
+      "updated_at": "2026-12-12T04:46:06.159Z",
       "display": "nasib",
       "cn": "命运；处境；运气",
       "root": "nasib",
       "root_cn": "命运；处境",
-      "last_review": "2026-11-12T04:07:22.095Z",
+      "last_review": "2026-12-12T04:46:06.142Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "akal": {
       "word": "akal",
       "status": "active",
-      "updated_at": "2026-11-12T04:06:57.266Z",
+      "updated_at": "2026-12-12T06:58:39.439Z",
       "display": "akal",
-      "last_review": "2026-11-12T04:06:57.206Z",
+      "cn": "智慧",
+      "root": "akal",
+      "root_cn": "智慧；头脑",
+      "last_wrong": "2026-12-12T04:45:44.840Z",
+      "last_review": "2026-12-12T04:45:44.840Z",
       "reasons": [
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "quick_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 3
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "kolam": {
       "word": "kolam",
@@ -8841,9 +8851,9 @@
     "perintah": {
       "word": "perintah",
       "status": "active",
-      "updated_at": "2026-12-12T02:53:06.159Z",
+      "updated_at": "2026-12-12T06:58:39.398Z",
       "display": "perintah",
-      "cn": "命令；指令",
+      "cn": "命令、指令",
       "root": "perintah",
       "root_cn": "命令",
       "last_wrong": "2026-12-12T02:53:06.133Z",
@@ -24273,17 +24283,17 @@
     "ucap": {
       "word": "ucap",
       "status": "active",
-      "updated_at": "2026-11-22T12:53:37.939Z",
+      "updated_at": "2026-12-12T04:45:36.910Z",
       "display": "ucap",
       "cn": "说；表达（常用于引语）",
       "root": "ucap",
       "root_cn": "说；表达",
-      "last_review": "2026-11-12T04:06:53.331Z",
+      "last_review": "2026-12-12T04:45:36.884Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "sebut": {
       "word": "sebut",
@@ -24302,16 +24312,16 @@
     "sebutan": {
       "word": "sebutan",
       "status": "active",
-      "updated_at": "2026-11-12T04:07:05.924Z",
+      "updated_at": "2026-12-12T04:45:54.460Z",
       "display": "sebutan",
       "cn": "称呼；叫法",
       "root": "sebut",
-      "last_review": "2026-11-12T04:07:05.863Z",
+      "last_review": "2026-12-12T04:45:54.437Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "nama": {
       "word": "nama",
@@ -24371,16 +24381,16 @@
     "negara": {
       "word": "negara",
       "status": "active",
-      "updated_at": "2026-11-12T04:07:24.575Z",
+      "updated_at": "2026-12-12T04:46:11.165Z",
       "display": "negara",
       "cn": "国家",
       "root": "negara",
-      "last_review": "2026-11-12T04:07:24.514Z",
+      "last_review": "2026-12-12T04:46:11.138Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "daerah": {
       "word": "daerah",
@@ -25394,16 +25404,16 @@
     "tangkap": {
       "word": "tangkap",
       "status": "active",
-      "updated_at": "2026-11-12T04:07:08.910Z",
+      "updated_at": "2026-12-12T04:45:58.000Z",
       "display": "tangkap",
       "cn": "抓住；逮捕",
       "root": "tangkap",
-      "last_review": "2026-11-12T04:07:08.847Z",
+      "last_review": "2026-12-12T04:45:57.972Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "dilarang": {
       "word": "dilarang",
