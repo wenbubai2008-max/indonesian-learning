@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-11T14:40:09.607Z",
+  "updated_at": "2026-12-12T02:54:08.472Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-11T07:40:34.485Z",
+      "updated_at": "2026-12-12T02:39:17.510Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -1235,19 +1235,19 @@
     "maupun": {
       "word": "maupun",
       "status": "active",
-      "updated_at": "2026-12-11T02:19:58.411Z",
+      "updated_at": "2026-12-12T02:52:51.301Z",
       "display": "maupun",
-      "cn": "以及/或者",
+      "cn": "以及；（baik…maupun…）……和……都",
       "root": "maupun",
       "root_cn": "以及",
-      "last_wrong": "2026-12-10T15:44:47.092Z",
-      "last_review": "2026-12-10T15:44:47.092Z",
+      "last_wrong": "2026-12-12T02:52:51.276Z",
+      "last_review": "2026-12-12T02:52:51.276Z",
       "reasons": [
         "memory_fuzzy",
         "automation_fail",
         "quick_wrong"
       ],
-      "wrong_count": 1,
+      "wrong_count": 2,
       "right_streak": 0
     },
     "pusat": {
@@ -2742,9 +2742,9 @@
     "titik": {
       "word": "titik",
       "status": "active",
-      "updated_at": "2026-12-11T14:24:45.357Z",
+      "updated_at": "2026-12-12T02:39:15.734Z",
       "display": "titik",
-      "cn": "点；句号；（集合）点",
+      "cn": "点、滴",
       "root": "titik",
       "root_cn": "点",
       "last_wrong": "2026-12-11T14:24:45.330Z",
@@ -6933,9 +6933,9 @@
     "tampak": {
       "word": "tampak",
       "status": "active",
-      "updated_at": "2026-12-11T14:23:29.238Z",
+      "updated_at": "2026-12-12T02:39:15.678Z",
       "display": "tampak",
-      "cn": "看起来；显得；看得见",
+      "cn": "看起来",
       "root": "tampak",
       "root_cn": "显现；看得见",
       "last_wrong": "2026-12-11T14:23:29.213Z",
@@ -8754,19 +8754,19 @@
     "keberadaan": {
       "word": "keberadaan",
       "status": "active",
-      "updated_at": "2026-12-11T02:19:58.277Z",
+      "updated_at": "2026-12-12T02:53:21.757Z",
       "display": "keberadaan",
       "cn": "存在",
       "root": "ada",
       "root_cn": "有；在",
       "last_wrong": "2026-12-08T15:26:49.718Z",
-      "last_review": "2026-12-10T02:42:53.039Z",
+      "last_review": "2026-12-12T02:53:21.727Z",
       "reasons": [
         "memory_dont",
         "quick_wrong"
       ],
       "wrong_count": 3,
-      "right_streak": 1
+      "right_streak": 2
     },
     "karakter": {
       "word": "karakter",
@@ -8841,18 +8841,18 @@
     "perintah": {
       "word": "perintah",
       "status": "active",
-      "updated_at": "2026-12-11T02:19:58.446Z",
+      "updated_at": "2026-12-12T02:53:06.159Z",
       "display": "perintah",
-      "cn": "命令、指令",
+      "cn": "命令；指令",
       "root": "perintah",
       "root_cn": "命令",
-      "last_wrong": "2026-12-10T15:45:00.857Z",
-      "last_review": "2026-12-10T15:45:00.857Z",
+      "last_wrong": "2026-12-12T02:53:06.133Z",
+      "last_review": "2026-12-12T02:53:06.133Z",
       "reasons": [
         "memory_fuzzy",
         "quick_wrong"
       ],
-      "wrong_count": 1,
+      "wrong_count": 2,
       "right_streak": 0
     },
     "hutang": {
@@ -18247,12 +18247,12 @@
     "petunjuk": {
       "word": "petunjuk",
       "status": "active",
-      "updated_at": "2026-12-10T02:44:13.790Z",
+      "updated_at": "2026-12-12T02:53:25.713Z",
       "display": "Petunjuk",
       "cn": "指示；说明；操作指引",
       "root": "tunjuk",
       "root_cn": "指；指出",
-      "last_review": "2026-12-10T02:44:13.731Z",
+      "last_review": "2026-12-12T02:53:25.689Z",
       "source": "每日学习对话",
       "source_date": "2026-12-09",
       "session": "19:00",
@@ -18261,7 +18261,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 1
+      "right_streak": 2
     },
     "kebingungan": {
       "word": "kebingungan",
@@ -33610,12 +33610,12 @@
     "menebak": {
       "word": "menebak",
       "status": "active",
-      "updated_at": "2026-12-10T02:44:06.776Z",
+      "updated_at": "2026-12-12T02:53:37.777Z",
       "display": "menebak",
       "cn": "猜；猜测",
       "root": "tebak",
       "root_cn": "猜",
-      "last_review": "2026-12-10T02:44:06.716Z",
+      "last_review": "2026-12-12T02:53:37.753Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-09",
       "session": "08:00",
@@ -33623,7 +33623,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 1
+      "right_streak": 2
     },
     "lemas": {
       "word": "lemas",
@@ -33663,25 +33663,28 @@
     "kambuh": {
       "word": "kambuh",
       "status": "active",
-      "updated_at": "2026-12-10T14:27:11.582Z",
+      "updated_at": "2026-12-12T02:52:46.389Z",
       "display": "kambuh",
       "cn": "（老毛病）又犯了；复发",
       "root": "kambuh",
       "root_cn": "复发；又犯了",
       "last_wrong": "2026-12-10T14:27:11.505Z",
-      "last_review": "2026-12-10T14:27:11.505Z",
+      "last_review": "2026-12-12T02:52:46.363Z",
       "reasons": [
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "ngeledek": {
       "word": "ngeledek",
       "status": "active",
-      "updated_at": "2026-12-11T14:18:42.786Z",
+      "updated_at": "2026-12-12T02:53:57.247Z",
       "display": "ngeledek",
-      "cn": "逗",
+      "cn": "取笑；拿人开玩笑",
+      "root": "ledek",
+      "root_cn": "取笑",
+      "last_review": "2026-12-12T02:53:57.220Z",
       "source": "每日学习对话",
       "source_date": "2026-12-11",
       "session": "19:00",
@@ -33689,7 +33692,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 0
+      "right_streak": 1
     }
   }
 }
