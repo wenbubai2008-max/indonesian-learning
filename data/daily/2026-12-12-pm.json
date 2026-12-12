@@ -1,0 +1,274 @@
+{
+  "date": "2026-12-12",
+  "session": "pm",
+  "time": "18:00",
+  "day": 113,
+  "title": "18:00 晚课｜Bantu Teman Daftar ke Klinik · 帮同事到诊所挂号",
+  "write_status": "lesson_complete",
+  "phase": {
+    "theme_id": "health",
+    "day_role": "transfer"
+  },
+  "new_words": [],
+  "vocab": [
+    {
+      "word": "maupun",
+      "display": "maupun",
+      "audio_text": "maupun",
+      "cn": "以及；两者都",
+      "en": "as well as; both",
+      "root": "maupun",
+      "root_cn": "以及；或",
+      "formation": "连词。搭配：baik A maupun B（A 和 B 都）、di rumah maupun di kantor（在家和在办公室都）。",
+      "example": "Baik pengunjung maupun resepsionis hotel bisa memakai pintu samping.",
+      "example_cn": "访客和酒店前台人员都可以走侧门。",
+      "synonym_note": "maupun 常连接并列两项。atau 往往表示选项或可能性。",
+      "usage_note": "明确说两边都适用，用 baik … maupun …。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "perintah",
+      "display": "perintah",
+      "audio_text": "perintah",
+      "cn": "命令；指令",
+      "en": "order; command",
+      "root": "perintah",
+      "root_cn": "命令",
+      "formation": "基础词。搭配：menerima perintah（接到指令）、menunggu perintah（等候指令）。",
+      "example": "Tim itu menerima perintah untuk kembali sebelum gelombang meninggi.",
+      "example_cn": "队伍接到指令，要在浪变大前返回。",
+      "synonym_note": "perintah 有指令或命令的意味；saran 是建议。",
+      "usage_note": "面对朋友说 perintah 容易显得过于正式，也可以用来打趣。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "berkelahi",
+      "display": "berkelahi",
+      "audio_text": "berkelahi",
+      "cn": "打架；动手争斗",
+      "en": "to fight",
+      "root": "kelahi",
+      "root_cn": "争斗；打架",
+      "formation": "ber- + kelahi → berkelahi。搭配：berkelahi dengan teman（和朋友打架）、hampir berkelahi（险些打起来）。",
+      "example": "Kedua karakter itu hampir berkelahi sebelum teman mereka datang.",
+      "example_cn": "他们的朋友赶到前，那两个角色险些打起来。",
+      "synonym_note": "berdebat 是争论；在人物冲突里，berkelahi 通常指动手。",
+      "usage_note": "只说双方动了手时可用 Mereka berkelahi，不必交代谁先动手。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "keduluan",
+      "display": "keduluan",
+      "audio_text": "keduluan",
+      "cn": "被人抢先；让别人赶在前面",
+      "en": "to be beaten to it",
+      "root": "dulu",
+      "root_cn": "先；较早",
+      "formation": "口语形式 ke- + dulu + -an → keduluan。搭配：keburu keduluan（赶不及被抢先）、takut keduluan（怕别人抢先）。",
+      "example": "Aku mau duduk di dekat jendela, tapi keduluan orang lain.",
+      "example_cn": "我想坐窗边，可别人先占了。",
+      "synonym_note": "keduluan 从被抢先的人出发；mendahului 从先行动的人出发。",
+      "usage_note": "正式或中性的说法可用 sudah didahului orang lain。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "lahir",
+      "display": "lahir",
+      "audio_text": "lahir",
+      "cn": "出生",
+      "en": "to be born",
+      "root": "lahir",
+      "root_cn": "出生",
+      "formation": "基础词。搭配：lahir di Bandung（出生在万隆）、tanggal lahir（出生日期）。",
+      "example": "Di silsilah keluarga ini tercatat kapan nenek lahir.",
+      "example_cn": "这份家谱记录了奶奶何时出生。",
+      "synonym_note": "lahir 指出生；melahirkan 指生下孩子。",
+      "usage_note": "口头核对身份常说 Tanggal lahirnya kapan?。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Anda dan Bayu bertanggung jawab menutup kios tempat kerja sore ini. Saat hendak pulang, Bayu mengeluh pergelangan tangannya sakit, jadi Anda menemani dia ke klinik dan bertemu Rafi, teman yang sedang bertugas di meja depan.",
+    "cn": "今天傍晚，你和巴尤负责关店。正要回家时，巴尤说手腕疼，你便陪他去诊所，遇到了正在前台值班的朋友拉菲。"
+  },
+  "dialogue": {
+    "title": "Di Meja Pendaftaran · 挂号窗口",
+    "twist": 3,
+    "lines": [
+      {
+        "speaker": "Rafi",
+        "id": "Kok tangannya dipegang terus? Bayu habis berkelahi, ya?",
+        "cn": "怎么老捂着手？巴尤刚打过架吗？"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Dia misahin dua orang yang berkelahi. Tangannya kebentur meja pas mundur.",
+        "cn": "他拉开两个正在打架的人，后退时手撞到了桌子。（misahin = memisahkan，kebentur = terbentur，pas = ketika）"
+      },
+      {
+        "speaker": "Rafi",
+        "id": "Oh, jadi peran Bayu cuma misahin mereka. Buat daftar, aku perlu nama lengkap sama tanggal lahir.",
+        "cn": "哦，巴尤只是把两个人拉开。挂号需要全名和出生日期。（sama = dan）"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Aku bawa ponsel doang. Apa boleh foto KTP-nya aku kirim ke kamu?",
+        "cn": "我只带了手机。可以把身份证的照片发给你吗？（doang = saja）"
+      },
+      {
+        "speaker": "Rafi",
+        "id": "Boleh lewat nomor klinik. Data nama maupun tanggal lahir harus kelihatan jelas.",
+        "cn": "可以发到诊所号码。姓名和出生日期都得看得清。（kelihatan = terlihat）"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Aku suruh Bayu cek dulu, ya. Takut keduluan pasien lain kalau fotonya buram.",
+        "cn": "我先叫巴尤看一眼。我怕照片模糊，耽误了让别的病人先挂上号。"
+      },
+      {
+        "speaker": "Rafi",
+        "id": "Itu saran atau perintah? Biar Bayu aja yang kirim dari ponselnya.",
+        "cn": "这是建议还是命令啊？让巴尤用自己的手机发就行。（biar = supaya，aja = saja）"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Saran aja. Biar dia tetap pegang datanya dan bertanggung jawab atas yang dikirim.",
+        "cn": "建议而已。这样他能自己保管资料，也能对发出去的内容负责。"
+      },
+      {
+        "speaker": "Rafi",
+        "id": "Nah, udah masuk. Nama dan tanggal lahirnya jelas. Bayu bisa tunggu di sini.",
+        "cn": "好了，收到了。姓名和出生日期看得清。巴尤可以在这儿等。（udah = sudah）"
+      }
+    ],
+    "practice": {
+      "role": "Anda",
+      "lines": [
+        {
+          "speaker": "Anda",
+          "id": "Bayu misahin orang yang berkelahi. Tangannya kena meja.",
+          "cn": "巴尤拉开打架的人时，手撞到了桌子。"
+        },
+        {
+          "speaker": "Rafi",
+          "id": "Bisa daftar. Aku butuh nama lengkap dan tanggal lahir.",
+          "cn": "可以挂号。我需要全名和出生日期。"
+        },
+        {
+          "speaker": "Anda",
+          "id": "Apa boleh aku kirim foto KTP-nya?",
+          "cn": "我可以发他的身份证照片吗？"
+        },
+        {
+          "speaker": "Rafi",
+          "id": "Boleh, kirim ke nomor klinik. Pastikan tulisannya jelas.",
+          "cn": "可以，发诊所号码。确认字看得清。"
+        },
+        {
+          "speaker": "Anda",
+          "id": "Bayu kirim sendiri, ya. Jangan sampai keduluan.",
+          "cn": "让巴尤自己发吧。别让人抢先了。"
+        },
+        {
+          "speaker": "Rafi",
+          "id": "Udah masuk. Bayu bisa duduk dulu.",
+          "cn": "收到了。巴尤可以先坐会儿。"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "假设诊所临时只收身份证原件。问能否先登记姓名和出生日期，说明由谁带来原件，再问等候地点。",
+      "frame": "Apa boleh saya ……? Kalau kartu aslinya diperlukan, saya akan …… . Kami boleh ……?",
+      "reference_answer": "Apa boleh saya daftar dulu pakai nama lengkap dan tanggal lahir Bayu? Kalau kartu aslinya diperlukan, saya akan minta Bayu membawanya. Kami boleh menunggu di mana?",
+      "reference_cn": "可以先登记巴尤的姓名和出生日期吗？如果需要身份证原件，我会请巴尤带来。我们可以在哪里等？"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Rafi perlu membaca dua data pada foto KTP. Kalimat mana yang menyampaikan bahwa dua-duanya harus jelas?",
+        "options": [
+          "Baik nama maupun tanggal lahir harus terlihat jelas.",
+          "Nama harus terlihat jelas kalau tanggal lahirnya buram.",
+          "Nama harus terlihat jelas, tetapi tanggal lahir boleh buram.",
+          "Tanggal lahir harus terlihat jelas meski nama tidak terbaca."
+        ],
+        "answer_index": 0,
+        "answer": "Baik nama maupun tanggal lahir harus terlihat jelas.",
+        "explain": "baik … maupun … 同时涵盖姓名和出生日期。其他选项都允许其中一项不清楚。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Kamu mau ambil nomor berikutnya, tapi orang di belakang sudah mengambilnya lebih dulu. Apa yang bisa kamu katakan?",
+        "options": [
+          "Aku mendahului orang di belakang.",
+          "Aku keduluan orang di belakang.",
+          "Aku meminta orang itu mendahuluiku.",
+          "Aku mengambil nomor lebih dulu."
+        ],
+        "answer_index": 1,
+        "answer": "Aku keduluan orang di belakang.",
+        "explain": "keduluan 表示自己被抢先。A、D 说自己先了；C 说自己主动请对方先。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Petugas mengecek tanggal ___ Bayu sebelum mengisi formulir.（出生）",
+        "answer": "lahir",
+        "explain": "tanggal lahir 是出生日期。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列印尼语：如果需要身份证原件，我会请巴尤带来。",
+        "tokens": [
+          "Kalau",
+          "kartu aslinya",
+          "diperlukan,",
+          "saya akan",
+          "minta Bayu",
+          "membawanya."
+        ],
+        "answer": "Kalau kartu aslinya diperlukan, saya akan minta Bayu membawanya.",
+        "answer_cn": "如果需要身份证原件，我会请巴尤带来。",
+        "explain": "Kalau 引出条件，saya akan 后面说自己下一步要做什么。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "maupun",
+      "perintah",
+      "keduluan"
+    ],
+    "patterns": [
+      {
+        "pattern": "Apa boleh …?",
+        "cn": "可以……吗？",
+        "function": "ask-advice",
+        "example": "Apa boleh foto KTP-nya aku kirim ke kamu?",
+        "example_cn": "可以把身份证的照片发给你吗？"
+      },
+      {
+        "pattern": "Kalau …, saya akan …",
+        "cn": "如果……，我会……",
+        "function": "ask-leave",
+        "example": "Kalau kartu aslinya diperlukan, saya akan minta Bayu membawanya.",
+        "example_cn": "如果需要身份证原件，我会请巴尤带来。"
+      }
+    ]
+  }
+}
