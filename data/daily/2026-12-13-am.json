@@ -1,0 +1,260 @@
+{
+  "date": "2026-12-13",
+  "session": "am",
+  "time": "08:00",
+  "day": 114,
+  "title": "08:00 早课｜Kursi di Dekat Pintu · 门边的椅子",
+  "phase": {
+    "theme_id": "health",
+    "day_role": "weekly_test"
+  },
+  "story": {
+    "series": "Klinik Dekat Rumah · 家门口的诊所",
+    "episode": 7,
+    "previously_cn": "上集：哈伦先生和迪娜去药店请店员把药瓶说明抄成大字，爸爸终于能自己看懂。"
+  },
+  "vocab": [
+    {
+      "word": "suruh",
+      "display": "suruh",
+      "audio_text": "suruh",
+      "cn": "叫某人做；吩咐",
+      "en": "to tell someone to do something",
+      "root": "suruh",
+      "root_cn": "吩咐",
+      "formation": "基本形式 suruh；标准派生式 menyuruh。常用：suruh tunggu（叫人等一下）、suruh masuk（叫人进来）。",
+      "example": "Jangan suruh Rini menyusul kalau dia masih bekerja.",
+      "example_cn": "莉妮还在工作的话，就别叫她随后赶过来了。",
+      "synonym_note": "日常常用 suruh；正式叙述常用 menyuruh。minta 带请求的意味，suruh 更像直接交代。",
+      "is_oral_new": false
+    },
+    {
+      "word": "mencapai",
+      "display": "mencapai",
+      "audio_text": "mencapai",
+      "cn": "达到；抵达",
+      "en": "to reach",
+      "root": "capai",
+      "root_cn": "达到",
+      "formation": "meN- + capai → mencapai（c 保留）。常用：mencapai target（达到目标）、mencapai suhu tertentu（达到某个温度）。",
+      "example": "Suhu di ruangan itu mencapai tiga puluh derajat menjelang siang.",
+      "example_cn": "临近中午，屋里的温度达到了三十度。",
+      "synonym_note": "mencapai 指到达地点、数值或目标；mendekati 只表示接近。",
+      "is_oral_new": false
+    },
+    {
+      "word": "mencegah",
+      "display": "mencegah",
+      "audio_text": "mencegah",
+      "cn": "防止；预防",
+      "en": "to prevent",
+      "root": "cegah",
+      "root_cn": "防止",
+      "formation": "meN- + cegah → mencegah（c 保留）。常用：mencegah kecelakaan（防止事故）、mencegah masalah（防止出问题）。",
+      "example": "Papan pembatas itu dipasang untuk mencegah rusa masuk ke kebun.",
+      "example_cn": "装上那块挡板是为了防止鹿进菜园。",
+      "synonym_note": "mencegah 侧重事情发生前采取行动。",
+      "is_oral_new": false
+    },
+    {
+      "word": "mengajak",
+      "display": "mengajak",
+      "audio_text": "mengajak",
+      "cn": "邀请；叫人一起做",
+      "en": "to invite",
+      "root": "ajak",
+      "root_cn": "邀请",
+      "formation": "meN- + ajak → mengajak。常用：mengajak teman（叫上朋友）、mengajak bicara（主动找人聊）。",
+      "example": "Sari mengajak anaknya melihat unta di kebun binatang.",
+      "example_cn": "萨丽邀孩子一起去动物园看骆驼。",
+      "synonym_note": "mengajak 通常带一起做的意思；suruh 是交代别人去做。口语常用 ajak。",
+      "is_oral_new": false
+    },
+    {
+      "word": "pesanan",
+      "display": "pesanan",
+      "audio_text": "pesanan",
+      "cn": "订的东西；订单",
+      "en": "order",
+      "root": "pesan",
+      "root_cn": "订购；留言",
+      "formation": "pesan + -an → pesanan。常用：pesanan masuk（收到订单）、mengambil pesanan（取订的东西）。",
+      "example": "Pembeli itu datang mengambil pesanan kue berbentuk lonjong.",
+      "example_cn": "那位买家来取订好的长圆形糕点。",
+      "synonym_note": "pesanan 多指订单或订好的东西；pesan 也可指留言。",
+      "is_oral_new": false
+    },
+    {
+      "word": "suasana",
+      "display": "suasana",
+      "audio_text": "suasana",
+      "cn": "气氛；环境给人的感受",
+      "en": "atmosphere",
+      "root": "suasana",
+      "root_cn": "气氛",
+      "formation": "基本形式。常用：suasana tenang（气氛安静）、suasana ramai（气氛热闹）。",
+      "example": "Bagi Dodi, suasana rumah kosong itu terasa angker setelah gelap.",
+      "example_cn": "对多迪来说，天黑后那栋空屋给人一种阴森的感觉。",
+      "synonym_note": "suasana 指周围的气氛；perasaan 指个人内心的感受。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "mencapai",
+    "mencegah",
+    "mengajak",
+    "pesanan",
+    "suasana"
+  ],
+  "review_vocab": [
+    "kurangi",
+    "mengetahui",
+    "memindahkan",
+    "meminjam",
+    "memperhatikan"
+  ],
+  "sentences": [
+    {
+      "text": "Kalau pintu dibuka lebar, kurangi jumlah kursi di dekat pintu.",
+      "cn": "如果要把门开大，就减少门边的椅子。"
+    },
+    {
+      "text": "Dina baru mengetahui alasan kursi itu harus dipindahkan setelah Rini menunjuk pintunya.",
+      "cn": "莉妮指了指门之后，迪娜才知道那把椅子为什么得挪开。"
+    },
+    {
+      "text": "Tolong bantu memindahkan dua kursi itu ke dekat jendela.",
+      "cn": "请帮忙把那两把椅子挪到窗边。"
+    },
+    {
+      "text": "Aku mau minjem kursi, tapi Rini udah minjem dua dari warung.",
+      "cn": "我想借椅子，但莉妮已经先从小店那儿借了两把。（minjem = meminjam，udah = sudah）"
+    },
+    {
+      "text": "Pak Harun memperhatikan letak kursi sebelum membawa teh masuk.",
+      "cn": "哈伦先生拿着茶进来前，先留意了椅子摆在哪里。"
+    }
+  ],
+  "reading": {
+    "title": "Kursi di Dekat Pintu · 门边的椅子",
+    "text": "Minggu pagi, Pak Harun dan Dina lewat di depan klinik. Di warung sebelah, pesanan teh Pak Harun belum siap. Saat menunggu, ia melihat Mbak Rini memindahkan kursi. Sebelum mencapai pintu klinik, seorang pasien harus berjalan menyamping karena ada kursi di jalannya.\n\n“Rini nggak perlu suruh kita dulu, Yah. Ayo bantu,” kata Dina. Ia mengajak ayahnya menghampiri Rini. “Apa boleh kursinya kami pindahkan ke dekat jendela?” Rini mengangguk. Ia memang ingin memberi jalan yang lebih lebar untuk mencegah orang tersandung.\n\nPak Harun menggeser dua kursi, sementara Dina merapikan sisanya. Suasana di depan pintu pun lebih tenang karena orang bisa masuk dan keluar tanpa saling menunggu. Ketika teh dari warung sudah siap, Pak Harun mengambilnya dan duduk bersama Dina di bangku luar. “Nanti Ayah taruh kacamata di dekat kunci, ya. Biar ingat waktu mau keluar,” kata Dina.",
+    "cn": "星期日早上，哈伦先生和迪娜从诊所前经过。哈伦先生在隔壁小店点的茶还没做好。等茶时，他看见莉妮在挪椅子。有位病人还没走到诊所门口，就得侧着身走，因为路上挡着一把椅子。\n\n“爸，不用等莉妮开口叫咱们。去搭把手吧。”迪娜说着，邀爸爸一起走到莉妮跟前。“可以把椅子挪到窗边吗？”莉妮点点头。她本来就想把过道留宽一些，免得有人绊倒。\n\n哈伦先生挪了两把椅子，迪娜把剩下的摆整齐。门口安静了些，人们进出时也不用互相等着让路了。隔壁小店的茶做好后，哈伦先生取来，和迪娜一起坐在外面的长椅上。“爸，回头把眼镜放在钥匙旁边吧，出门时就想得起来了。”迪娜说。"
+  },
+  "quiz": [
+    {
+      "question": "Mengapa Rini menyetujui usul Dina?",
+      "options": [
+        "Ia ingin menyediakan tempat untuk minum teh.",
+        "Ia ingin orang lebih mudah lewat tanpa tersandung.",
+        "Ia ingin memindahkan antrean ke luar klinik.",
+        "Ia ingin menyisakan kursi untuk Pak Harun."
+      ],
+      "answer_index": 1,
+      "answer": "Ia ingin orang lebih mudah lewat tanpa tersandung.",
+      "explain": "B对。挪椅子是为了让通道更宽，避免绊倒。A、C、D 都不是莉妮挪椅子的原因。"
+    },
+    {
+      "question": "请把靠门的椅子减少两把。",
+      "options": [
+        "Tolong kurangi kursi di dekat pintu sebanyak satu buah.",
+        "Tolong tambah kursi di dekat pintu sebanyak dua buah.",
+        "Tolong kurangi kursi di dekat jendela sebanyak dua buah.",
+        "Tolong kurangi kursi di dekat pintu sebanyak dua buah."
+      ],
+      "answer_index": 3,
+      "answer": "Tolong kurangi kursi di dekat pintu sebanyak dua buah.",
+      "explain": "D对。A只减一把，B是增加，C换成了窗边。口语也可用 dua kursi 直接说两把椅子。",
+      "kind": "zh2id",
+      "target": "kurangi",
+      "point": "减少的数量、位置与动作"
+    },
+    {
+      "question": "莉妮没有叫我在外面等。",
+      "options": [
+        "Rini nggak suruh aku tunggu di luar.",
+        "Rini belum suruh aku tunggu di luar.",
+        "Rini nggak suruh aku tunggu di dalam.",
+        "Rini malah suruh aku tunggu di luar."
+      ],
+      "answer_index": 0,
+      "answer": "Rini nggak suruh aku tunggu di luar.",
+      "explain": "A对。B是还没叫，C把外面换成了里面，D是反倒叫了。正式一些可说 Rini tidak menyuruh saya menunggu di luar.",
+      "kind": "zh2id",
+      "target": "suruh",
+      "point": "否定、未发生与地点"
+    }
+  ],
+  "output": {
+    "task": "假设门口已经畅通，但候诊室突然来了更多人。请诊所工作人员同意你搬椅子，再说明怎么腾出通道，以及椅子不够时的办法。",
+    "frame": "Apa boleh ……? Untuk mencegah orang tersandung, saya akan …… . Kalau kursinya masih kurang, saya akan meminjam dua lagi.",
+    "reference_answer": "Apa boleh saya memindahkan kursi kosong dari teras? Untuk mencegah orang tersandung, saya akan menyusunnya di dekat dinding. Kalau kursinya masih kurang, saya akan meminjam dua lagi.",
+    "reference_cn": "可以把露台上的空椅子挪进来吗？为了防止有人绊倒，我会把椅子靠墙摆。如果椅子还是不够，我再借两把。"
+  },
+  "review": [
+    "三秒回想：叫人等一下、达到目标、预防事故、叫朋友一起去、取订的东西、气氛安静。",
+    "对比 mengajak dan suruh。Ajak Dina ikut 表示请迪娜一起去，Suruh Dina tunggu 表示叫迪娜等一下。",
+    "合上课文，用一句话说明怎么挪椅子才能留出过道。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "id": "kurangi",
+        "cn": "减少"
+      },
+      {
+        "id": "mengetahui",
+        "cn": "知道；得知"
+      },
+      {
+        "id": "memindahkan",
+        "cn": "搬动；挪走"
+      },
+      {
+        "id": "meminjam",
+        "cn": "借入"
+      },
+      {
+        "id": "memperhatikan",
+        "cn": "留意；注意"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "mengajak",
+            "cn": "邀请一起做"
+          },
+          {
+            "id": "suruh",
+            "cn": "吩咐别人做"
+          }
+        ],
+        "note": "mengajak 常表示邀请对方一起做。suruh 则交代对方去做，说话人未必参与。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "suruh",
+      "mencegah",
+      "mengajak"
+    ],
+    "patterns": [
+      {
+        "pattern": "Apa boleh …?",
+        "cn": "可以……吗？",
+        "function": "ask-advice",
+        "example": "Apa boleh kursinya kami pindahkan ke dekat jendela?",
+        "example_cn": "可以把椅子挪到窗边吗？"
+      },
+      {
+        "pattern": "Kalau …, saya akan …",
+        "cn": "如果……，我会……",
+        "function": "ask-leave",
+        "example": "Kalau kursinya masih kurang, saya akan meminjam dua lagi.",
+        "example_cn": "如果椅子还是不够，我再借两把。"
+      }
+    ]
+  }
+}
