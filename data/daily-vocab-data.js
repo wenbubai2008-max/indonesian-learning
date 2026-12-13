@@ -487,28 +487,33 @@ window.DAILY_VOCAB_DB = [
   {
     "word": "mencapai",
     "cn": "达到；实现",
-    "en": "",
-    "root": "",
+    "en": "to reach",
+    "root": "capai",
     "categories": [
       "每日学习",
       "08:00",
       "原始课程",
       "历史记录不完整"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-08-25 08:00",
-    "last_seen": "2026-10-11 08:00",
+    "last_seen": "2026-12-13 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-08-25",
-      "2026-10-11"
+      "2026-10-11",
+      "2026-12-13"
     ],
     "lesson_occurrences": [
       "2026-08-25 08:00",
-      "2026-10-11 08:00"
-    ]
+      "2026-10-11 08:00",
+      "2026-12-13 08:00"
+    ],
+    "root_cn": "达到",
+    "example": "Suhu di ruangan itu mencapai tiga puluh derajat menjelang siang.",
+    "example_cn": "临近中午，屋里的温度达到了三十度。"
   },
   {
     "word": "mendukung",
@@ -15461,23 +15466,27 @@ window.DAILY_VOCAB_DB = [
     "en": "atmosphere; mood",
     "root": "suasana",
     "root_cn": "气氛；环境",
-    "example": "Suasana rapat hari ini cukup tenang.",
-    "example_cn": "今天会议的气氛挺平和。",
+    "example": "Bagi Dodi, suasana rumah kosong itu terasa angker setelah gelap.",
+    "example_cn": "对多迪来说，天黑后那栋空屋给人一种阴森的感觉。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-26 18:00",
-    "last_seen": "2026-09-26 18:00",
+    "last_seen": "2026-12-13 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-09-26"
+      "2026-09-26",
+      "2026-12-13"
     ],
     "lesson_occurrences": [
-      "2026-09-26 18:00"
+      "2026-09-26 18:00",
+      "2026-12-13 08:00"
     ]
   },
   {
@@ -15517,24 +15526,28 @@ window.DAILY_VOCAB_DB = [
     "en": "order",
     "root": "pesan",
     "root_cn": "订购；传话",
-    "example": "Ada dua pesanan yang harus diperiksa hari ini.",
-    "example_cn": "今天有两笔订单需要核对。",
+    "example": "Pembeli itu datang mengambil pesanan kue berbentuk lonjong.",
+    "example_cn": "那位买家来取订好的长圆形糕点。",
     "categories": [
       "每日学习",
       "18:00",
-      "口语"
+      "口语",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-26 18:00",
-    "last_seen": "2026-09-26 18:00",
+    "last_seen": "2026-12-13 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-09-26"
+      "2026-09-26",
+      "2026-12-13"
     ],
     "lesson_occurrences": [
-      "2026-09-26 18:00"
+      "2026-09-26 18:00",
+      "2026-12-13 08:00"
     ]
   },
   {
@@ -18839,23 +18852,27 @@ window.DAILY_VOCAB_DB = [
     "en": "to invite; to ask someone along",
     "root": "ajak",
     "root_cn": "邀请；招呼",
-    "example": "Dia mengajak saya makan malam di rumahnya.",
-    "example_cn": "他邀请我去他家吃晚饭。",
+    "example": "Sari mengajak anaknya melihat unta di kebun binatang.",
+    "example_cn": "萨丽邀孩子一起去动物园看骆驼。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-04 18:00",
-    "last_seen": "2026-10-04 18:00",
+    "last_seen": "2026-12-13 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-04"
+      "2026-10-04",
+      "2026-12-13"
     ],
     "lesson_occurrences": [
-      "2026-10-04 18:00"
+      "2026-10-04 18:00",
+      "2026-12-13 08:00"
     ]
   },
   {
@@ -19746,17 +19763,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-07 08:00",
-    "last_seen": "2026-10-07 08:00",
+    "last_seen": "2026-12-13 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-07"
+      "2026-10-07",
+      "2026-12-13"
     ],
     "lesson_occurrences": [
-      "2026-10-07 08:00"
+      "2026-10-07 08:00",
+      "2026-12-13 08:00"
     ]
   },
   {
@@ -19878,19 +19897,23 @@ window.DAILY_VOCAB_DB = [
     "categories": [
       "每日学习",
       "18:00",
-      "口语"
+      "口语",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-07 18:00",
-    "last_seen": "2026-10-07 18:00",
+    "last_seen": "2026-12-13 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-07"
+      "2026-10-07",
+      "2026-12-13"
     ],
     "lesson_occurrences": [
-      "2026-10-07 18:00"
+      "2026-10-07 18:00",
+      "2026-12-13 08:00"
     ]
   },
   {
@@ -21643,23 +21666,25 @@ window.DAILY_VOCAB_DB = [
     "en": "to prevent",
     "root": "cegah",
     "root_cn": "预防、阻止",
-    "example": "Cuci tangan sebelum makan bisa mencegah penyakit perut.",
-    "example_cn": "饭前洗手可以预防肠胃病。",
+    "example": "Papan pembatas itu dipasang untuk mencegah rusa masuk ke kebun.",
+    "example_cn": "装上那块挡板是为了防止鹿进菜园。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-12 08:00",
-    "last_seen": "2026-10-12 08:00",
+    "last_seen": "2026-12-13 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-12"
+      "2026-10-12",
+      "2026-12-13"
     ],
     "lesson_occurrences": [
-      "2026-10-12 08:00"
+      "2026-10-12 08:00",
+      "2026-12-13 08:00"
     ]
   },
   {
@@ -23949,19 +23974,23 @@ window.DAILY_VOCAB_DB = [
     "categories": [
       "每日学习",
       "18:00",
-      "口语"
+      "口语",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-18 18:00",
-    "last_seen": "2026-10-18 18:00",
+    "last_seen": "2026-12-13 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-18"
+      "2026-10-18",
+      "2026-12-13"
     ],
     "lesson_occurrences": [
-      "2026-10-18 18:00"
+      "2026-10-18 18:00",
+      "2026-12-13 08:00"
     ]
   },
   {
@@ -25081,21 +25110,25 @@ window.DAILY_VOCAB_DB = [
     "categories": [
       "每日学习",
       "18:00",
-      "口语"
+      "口语",
+      "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-21 18:00",
-    "last_seen": "2026-12-07 18:00",
+    "last_seen": "2026-12-13 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
       "2026-10-21",
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-13"
     ],
     "lesson_occurrences": [
       "2026-10-21 18:00",
-      "2026-12-07 18:00"
+      "2026-12-07 18:00",
+      "2026-12-13 08:00"
     ]
   },
   {
@@ -28077,19 +28110,21 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-30 08:00",
-    "last_seen": "2026-10-30 18:00",
+    "last_seen": "2026-12-13 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-30"
+      "2026-10-30",
+      "2026-12-13"
     ],
     "lesson_occurrences": [
       "2026-10-30 08:00",
-      "2026-10-30 18:00"
+      "2026-10-30 18:00",
+      "2026-12-13 08:00"
     ]
   },
   {
@@ -36113,6 +36148,31 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-12 08:00"
+    ]
+  },
+  {
+    "word": "suruh",
+    "cn": "叫某人做；吩咐",
+    "en": "to tell someone to do something",
+    "root": "suruh",
+    "root_cn": "吩咐",
+    "example": "Jangan suruh Rini menyusul kalau dia masih bekerja.",
+    "example_cn": "莉妮还在工作的话，就别叫她随后赶过来了。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-13 08:00",
+    "last_seen": "2026-12-13 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-13"
+    ],
+    "lesson_occurrences": [
+      "2026-12-13 08:00"
     ]
   }
 ];
