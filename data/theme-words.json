@@ -76,6 +76,28 @@
         {"word": "rujukan", "cn": "转诊单；转诊", "formal": "surat rujukan", "note": "Minta rujukan dari puskesmas ke rumah sakit. 让卫生所开转诊单去医院"},
         {"word": "surat sakit", "cn": "病假条", "formal": "surat keterangan sakit", "note": "Dok, boleh minta surat sakit untuk kantor? 医生，能开张病假条给公司吗？"}
       ]
+    },
+    {
+      "theme_id": "housing",
+      "start_date": "2026-12-14",
+      "approved": true,
+      "approved_note": "2026-12-13 起草，用户可在周一早课前划掉",
+      "words": [
+        {"word": "kontrakan", "cn": "出租房", "formal": "", "note": "Saya lagi cari kontrakan dekat kantor. 我在找离办公室近的出租房。"},
+        {"word": "kamar mandi dalam", "cn": "独立卫浴", "formal": "", "note": "Ada kamar mandi dalam, Pak? 请问带独立卫浴吗？"},
+        {"word": "sewa bulanan", "cn": "月租", "formal": "", "note": "Sewa bulanannya berapa, Pak? 请问月租多少钱？"},
+        {"word": "token listrik", "cn": "预付费电充值码", "formal": "", "note": "Token listriknya beli sendiri, ya, Pak? 电费充值码要自己买吗？"},
+        {"word": "deposit", "cn": "押金", "formal": "uang jaminan", "note": "Depositnya berapa, Pak? 请问押金多少？"},
+        {"word": "perjanjian sewa", "cn": "租赁合同", "formal": "", "note": "Boleh saya baca perjanjian sewanya dulu? 我能先看一下租赁合同吗？"},
+        {"word": "saluran mampet", "cn": "下水堵塞", "formal": "saluran tersumbat", "note": "Saluran di kamar mandi mampet dari kemarin, Pak. 卫生间的下水从昨天起就堵了。"},
+        {"word": "keran", "cn": "水龙头", "formal": "", "note": "Kerannya nggak bisa ditutup rapat. 水龙头拧不紧。"},
+        {"word": "rembes", "cn": "渗水", "formal": "merembes", "note": "Airnya rembes lewat tembok, Pak. 水从墙里渗出来了。"},
+        {"word": "teknisi", "cn": "维修人员", "formal": "", "note": "Kapan teknisinya bisa datang, Pak? 师傅什么时候能来？"},
+        {"word": "tetangga sebelah", "cn": "隔壁邻居", "formal": "", "note": "Saya sudah bilang ke tetangga sebelah. 我已经跟隔壁邻居说了。"},
+        {"word": "perpanjang sewa", "cn": "续租", "formal": "memperpanjang masa sewa", "note": "Kalau mau perpanjang sewa, saya harus kabarin kapan, Pak? 如果想续租，我得什么时候跟您说？"},
+        {"word": "serah terima kunci", "cn": "交接钥匙", "formal": "penyerahan kunci", "note": "Kita serah terima kuncinya hari Sabtu, ya, Pak? 那我们星期六交接钥匙，对吧？"},
+        {"word": "pengembalian deposit", "cn": "退押金", "formal": "pengembalian uang jaminan", "note": "Untuk pengembalian deposit, biasanya berapa hari, Pak? 退押金一般要几天？"}
+      ]
     }
   ]
 }
