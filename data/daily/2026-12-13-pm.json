@@ -1,0 +1,351 @@
+{
+  "date": "2026-12-13",
+  "session": "pm",
+  "time": "18:00",
+  "day": 114,
+  "title": "18:00 晚课｜Dompet Tertinggal Saat Menemani Teman · 陪朋友就诊时忘带钱包",
+  "write_status": "lesson_complete",
+  "phase": {
+    "theme_id": "health",
+    "day_role": "weekly_test"
+  },
+  "new_words": [],
+  "vocab": [
+    {
+      "word": "nyelip",
+      "display": "nyelip",
+      "audio_text": "nyelip",
+      "cn": "夹在里面；塞进缝里",
+      "en": "to be tucked away",
+      "root": "selip",
+      "root_cn": "夹入；插入",
+      "formation": "selip → nyelip，常见口语。搭配：nyelip di tas（夹在包里）、nyelip di antara buku（夹在书之间）。",
+      "example": "Kunciku nyelip di laci meja rias.",
+      "example_cn": "我的钥匙夹在梳妆台的抽屉里了。",
+      "synonym_note": "说物件在哪用 nyelip；说人把物件塞进去可用 nyelipin。",
+      "usage_note": "书面描述物件被夹住可用 terselip。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "nyelipin",
+      "display": "nyelipin",
+      "audio_text": "nyelipin",
+      "cn": "把东西塞在某处",
+      "en": "to tuck something in",
+      "root": "selip",
+      "root_cn": "夹入；插入",
+      "formation": "selip → nyelipin，末尾 -in 是口语形式。搭配：nyelipin kartu di dompet、nyelipin uang di saku。",
+      "example": "Aku nyelipin catatan di bawah papan catur.",
+      "example_cn": "我把便条塞在棋盘底下了。",
+      "synonym_note": "nyelipin 有主动放进去的人和被放的东西；nyelip 在本课说东西夹在哪里。",
+      "usage_note": "正式说法是 menyelipkan。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "bentrok",
+      "display": "bentrok",
+      "audio_text": "bentrok",
+      "cn": "撞时间；发生冲突",
+      "en": "to clash",
+      "root": "bentrok",
+      "root_cn": "冲突",
+      "formation": "基本形式。搭配：jadwal bentrok（时间冲突）、bentrok dengan rapat（与开会撞时间）。",
+      "example": "Jadwal latihan bentrok dengan acara Natal di kantor.",
+      "example_cn": "训练时间和公司的圣诞活动撞了。",
+      "synonym_note": "bentrok 可指时间冲突，也可指人与人发生冲突；bertabrakan 还能指实际相撞。",
+      "usage_note": "口语谈行程常说 Jadwalnya bentrok.",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "pingsan",
+      "display": "pingsan",
+      "audio_text": "pingsan",
+      "cn": "昏倒；失去知觉",
+      "en": "to faint",
+      "root": "pingsan",
+      "root_cn": "昏倒",
+      "formation": "基本形式。搭配：hampir pingsan（差点昏倒）、sempat pingsan（一度昏倒）。",
+      "example": "Dalam kejadian itu, seorang penonton sempat pingsan.",
+      "example_cn": "那件事发生时，有个观众一度晕倒。",
+      "synonym_note": "pusing 说头晕或头痛；pingsan 指失去知觉。",
+      "usage_note": "如果人一直清醒，可以说 hampir pingsan 来描述差点晕倒。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "dompet",
+      "display": "dompet",
+      "audio_text": "dompet",
+      "cn": "钱包",
+      "en": "wallet",
+      "root": "dompet",
+      "root_cn": "钱包",
+      "formation": "基本形式。搭配：dompet kulit（皮钱包）、dompet tertinggal（钱包落下了）。",
+      "example": "Dompet kulit ini dibeli dengan uang yang kutabung selama beberapa bulan.",
+      "example_cn": "这个皮钱包是我攒了几个月的钱买的。",
+      "synonym_note": "dompet 指钱包；tas 指包，钱包可以放在包里。",
+      "usage_note": "找不到钱包时可以说 Dompetku di mana, ya?",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Dimas datang ke klinik bersama Anda setelah merasa lemas di kantor. Seusai diperiksa, ia duduk di ruang tunggu sementara Anda berjalan ke kasir. Mira, teman Anda yang bekerja di sana, sedang menunggu untuk menerima pembayaran.",
+    "cn": "迪马斯在办公室觉得无力，你陪他去了诊所。检查完，他坐在候诊室，你走向收银台。在这里工作的朋友米拉正等着收款。"
+  },
+  "dialogue": {
+    "title": "Bayar di Kasir Klinik · 在诊所收银台付款",
+    "twist": 4,
+    "lines": [
+      {
+        "speaker": "Mira",
+        "id": "Dimas tadi sempat pingsan di kantor? Aku dengar kamu datang buru-buru.",
+        "cn": "迪马斯刚才在办公室晕倒过吗？我听说你急匆匆就来了。"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Nggak, dia tetap sadar. Pokoknya tadi badannya lemas dan dia minta ditemenin.",
+        "cn": "没有，他一直清醒。当时他就是没力气，想让我陪他。（nggak = tidak，pokoknya = intinya，ditemenin = ditemani）"
+      },
+      {
+        "speaker": "Mira",
+        "id": "Oke. Jadwal kerjamu nggak bentrok kalau kamu tunggu dia sampai selesai?",
+        "cn": "好。你等他办完，跟你的工作时间冲突吗？"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Nggak, aku udah izin. Eh, kok dompetku nggak ada di tas, ya?",
+        "cn": "没冲突，我已经请过假了。咦，我的钱包怎么不在包里？（udah = sudah）"
+      },
+      {
+        "speaker": "Mira",
+        "id": "Coba cek saku jaket. Jangan-jangan kartunya nyelip di situ.",
+        "cn": "看看外套口袋。说不定卡夹在那儿。"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Oh, tadi aku nyelipin kartu ke dompet, terus dompetnya kutaruh di meja kantor.",
+        "cn": "哦，我刚才把卡塞进钱包，然后把钱包放在办公室的桌上了。"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Apa boleh aku bayar pakai QR?",
+        "cn": "我可以扫二维码付款吗？"
+      },
+      {
+        "speaker": "Mira",
+        "id": "Boleh. Cek dulu jumlahnya, ya. Kalau salah, aku benerin.",
+        "cn": "可以。先核对金额，有错我来改。（benerin = membetulkan）"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Udah aku bayar. Bukti bayarnya boleh aku kirim ke Dimas?",
+        "cn": "我已经付了。付款凭证可以发给迪马斯吗？"
+      },
+      {
+        "speaker": "Mira",
+        "id": "Boleh. Aku juga bisa kasih struk cetak kalau dia perlu buat urus penggantian biaya.",
+        "cn": "可以。他要报销的话，我也可以给一张纸质收据。（kasih = memberi，buat = untuk）"
+      }
+    ],
+    "practice": {
+      "role": "Anda",
+      "lines": [
+        {
+          "speaker": "Mira",
+          "id": "Dimas tadi pingsan di kantor?",
+          "cn": "迪马斯刚才在办公室晕倒了吗？"
+        },
+        {
+          "speaker": "Anda",
+          "id": "Nggak, dia sadar terus. Tadi cuma lemas.",
+          "cn": "没有，他一直清醒，刚才只是没力气。"
+        },
+        {
+          "speaker": "Mira",
+          "id": "Coba lihat, ada kartu yang nyelip di saku?",
+          "cn": "看看有没有卡夹在口袋里。"
+        },
+        {
+          "speaker": "Anda",
+          "id": "Kartunya aku nyelipin ke dompet. Dompetnya ketinggalan di kantor.",
+          "cn": "我把卡塞进钱包了，钱包落在办公室了。"
+        },
+        {
+          "speaker": "Anda",
+          "id": "Apa boleh bayar pakai QR aja?",
+          "cn": "可以直接扫码付吗？"
+        },
+        {
+          "speaker": "Mira",
+          "id": "Bisa, cek dulu nama klinik dan jumlahnya.",
+          "cn": "可以，先核对诊所名称和金额。"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "假设忘带钱包，扫码付款也失败了。向收银员解释情况，说出你准备怎么求助，再问能否在柜台旁等。",
+      "frame": "Dompet saya …… . Kalau pembayaran lewat QR tidak bisa, saya akan …… . Apa boleh saya ……?",
+      "reference_answer": "Dompet saya tertinggal di kantor. Kalau pembayaran lewat QR tidak bisa, saya akan meminta bantuan keluarga. Apa boleh saya menunggu di dekat kasir?",
+      "reference_cn": "我的钱包落在办公室了。如果扫不了码，我会请家人帮忙。我可以在收银台旁等吗？"
+    },
+    {
+      "kind": "challenge",
+      "mode": "retell",
+      "words": [
+        "kontrol",
+        "nyaris",
+        "mencegah",
+        "mengajak"
+      ],
+      "task": "按线索复述本周连载：爸爸自己改复诊时间 → 险些看错小字 → 请店员写大字 → 父女帮忙搬椅子。",
+      "reference_answer": "Pak Harun menelepon klinik sendiri dan mendapat jadwal kontrol pukul empat. Setelah itu, ia nyaris salah membaca tulisan kecil pada botol obat di rumah. Esok paginya, Dina menemani ayahnya ke apotek untuk meminta tulisan yang lebih besar. Pada hari Minggu, Dina mengajak ayahnya membantu Rini memindahkan kursi di depan klinik untuk mencegah orang tersandung.",
+      "reference_cn": "哈伦先生自己打给诊所，约到下午四点复诊。后来，他在家里差点看错药瓶上的小字。第二天早上，迪娜陪爸爸去药店，请店员把字写大。周日，迪娜叫上爸爸一起帮莉妮挪走诊所门前的椅子，免得有人绊倒。"
+    }
+  ],
+  "daily_test": {
+    "week_words": [
+      "lemas",
+      "meminjam",
+      "kontrol",
+      "ngeledek",
+      "suruh",
+      "rujukan"
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Kartunya ditemukan di antara dua buku. Kalimat mana yang menjelaskan posisi kartu itu?",
+        "options": [
+          "Kartunya nyelip di antara dua buku.",
+          "Dia nyelipin kartunya di antara dua buku.",
+          "Dia mengambil kartu dari antara dua buku.",
+          "Kartunya ada di atas dua buku."
+        ],
+        "answer_index": 0,
+        "answer": "Kartunya nyelip di antara dua buku.",
+        "explain": "nyelip 在这里说明卡夹在哪。B描述放卡的人和动作，C是取卡，D说卡在上面。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Kamu sengaja menaruh tiket di antara halaman buku. Apa yang kamu lakukan?",
+        "options": [
+          "Aku menaruh tiket di atas buku.",
+          "Aku nyelipin tiket di antara halaman buku.",
+          "Aku mengambil tiket dari antara halaman buku.",
+          "Aku menjatuhkan buku yang berisi tiket."
+        ],
+        "answer_index": 1,
+        "answer": "Aku nyelipin tiket di antara halaman buku.",
+        "explain": "nyelipin 用于主动把东西塞进去。其余说放在书上、取出或弄掉。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Rapat dan jadwal ke klinik sama-sama pukul tiga. Kamu mau menjelaskan masalahnya ke teman. Apa yang paling tepat?",
+        "options": [
+          "Rapatnya selesai sebelum aku ke klinik.",
+          "Jadwal klinik sudah aku ganti.",
+          "Jadwal ke klinik bentrok sama rapat, jadi aku perlu izin.",
+          "Aku bisa ikut rapat setelah dari klinik."
+        ],
+        "answer_index": 2,
+        "answer": "Jadwal ke klinik bentrok sama rapat, jadi aku perlu izin.",
+        "explain": "同一时间有两件事，用 bentrok。其他选项增加了改约或一前一后的信息。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Dimas tetap sadar, tetapi badannya lemas. Kalimat mana yang sesuai?",
+        "options": [
+          "Dimas pingsan saat sampai di klinik.",
+          "Dimas pingsan sebentar, lalu sadar.",
+          "Dimas sudah sadar lagi setelah pingsan.",
+          "Dimas lemas, tapi nggak pingsan."
+        ],
+        "answer_index": 3,
+        "answer": "Dimas lemas, tapi nggak pingsan.",
+        "explain": "D说明身体无力但意识一直清醒。A、B、C都说他曾昏倒。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Aku mau bayar tunai, tapi ___-ku tertinggal di kantor.（钱包）",
+        "answer": "dompet",
+        "explain": "dompet 是装钱或卡的钱包。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Pak Harun menelepon klinik untuk menanyakan jadwal ___.（复诊）",
+        "answer": "kontrol",
+        "explain": "jadwal kontrol 指复诊安排。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Jangan ___ teman yang salah baca. Nanti dia malu.（取笑，口语）",
+        "answer": "ngeledek",
+        "explain": "ngeledek 是 meledek 的口语形式。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列：莉妮叫我从小店借两把椅子。",
+        "tokens": [
+          "Rini",
+          "suruh aku",
+          "meminjam",
+          "dua kursi",
+          "dari warung."
+        ],
+        "answer": "Rini suruh aku meminjam dua kursi dari warung.",
+        "answer_cn": "莉妮叫我从小店借两把椅子。",
+        "explain": "suruh aku 后接要我做的动作。meminjam 表示借入。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列：请把转诊单交给工作人员。",
+        "tokens": [
+          "Tolong",
+          "serahkan",
+          "surat rujukan",
+          "kepada",
+          "petugas."
+        ],
+        "answer": "Tolong serahkan surat rujukan kepada petugas.",
+        "answer_cn": "请把转诊单交给工作人员。",
+        "explain": "serahkan 是交给，surat rujukan 是转诊单。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "nyelip",
+      "nyelipin",
+      "bentrok"
+    ],
+    "patterns": [
+      {
+        "pattern": "Apa boleh …?",
+        "cn": "可以……吗？",
+        "function": "ask-advice",
+        "example": "Apa boleh aku bayar pakai QR?",
+        "example_cn": "我可以扫二维码付款吗？"
+      },
+      {
+        "pattern": "Kalau …, saya akan …",
+        "cn": "如果……，我会……",
+        "function": "ask-leave",
+        "example": "Kalau pembayaran lewat QR tidak bisa, saya akan meminta bantuan keluarga.",
+        "example_cn": "如果扫不了码，我会请家人帮忙。"
+      }
+    ]
+  }
+}
