@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T10:37:48.983Z",
+  "generated_at": "2026-12-13T13:33:18.608Z",
   "lesson_watermark": "2026-12-13 18:00",
   "master_unique": 977,
   "primary_new_pool_total": 0,
@@ -20,8 +20,8 @@
   "daily_taught_unique": 1302,
   "primary_taught_unique": 647,
   "primary_unlearned_total": 330,
-  "new_pool_total": 0,
-  "new_pool_dont_total": 0,
+  "new_pool_total": 2,
+  "new_pool_dont_total": 2,
   "new_pool_fuzzy_total": 0,
   "new_pool_unclassified_total": 0,
   "review_pool_total": 852,

@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-13T10:37:48.983Z",
+    "runtime_generated_at": "2026-12-13T13:33:18.608Z",
     "lesson_watermark": "2026-12-13 18:00",
     "index_updated": "2026-12-13",
-    "runtime_hash": "259adbedff8e3a752672646ba80ae6782e2aaa032ecd25a21240317d0bbc1dc1",
+    "runtime_hash": "6980b98f51e82d43be7dc627cc0469f81b7ff73bfc6884ff4850834e0b4272b2",
     "index_hash": "57c87fc67e07d1d67091d67759c8084b0e9c4401af6611edb15dbb49d21953d6",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
@@ -48,7 +48,16 @@
     ]
   },
   "candidates": {
-    "new_dont": [],
+    "new_dont": [
+      [
+        "kontrakan",
+        "出租房"
+      ],
+      [
+        "kamar mandi dalam",
+        "独立卫浴"
+      ]
+    ],
     "new_fuzzy": [],
     "review": [
       [
