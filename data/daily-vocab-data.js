@@ -8146,25 +8146,29 @@ window.DAILY_VOCAB_DB = [
     "en": "slip in; squeeze in between",
     "root": "selip",
     "root_cn": "夹入；插入",
-    "example": "Kalau ada waktu kosong setengah jam, aku mau nyelip satu tugas kecil.",
-    "example_cn": "如果有半小时空档，我想顺便插进一个小任务做掉。",
+    "example": "Kunciku nyelip di laci meja rias.",
+    "example_cn": "我的钥匙夹在梳妆台的抽屉里了。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-08 08:00",
-    "last_seen": "2026-10-25 08:00",
+    "last_seen": "2026-12-13 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
       "2026-09-08",
-      "2026-10-25"
+      "2026-10-25",
+      "2026-12-13"
     ],
     "lesson_occurrences": [
       "2026-09-08 08:00",
-      "2026-10-25 08:00"
+      "2026-10-25 08:00",
+      "2026-12-13 18:00"
     ]
   },
   {
@@ -8911,28 +8915,32 @@ window.DAILY_VOCAB_DB = [
     "en": "clash; conflict in schedule",
     "root": "bentrok",
     "root_cn": "冲突；相撞",
-    "example": "Jam empat aku bentrok sama meeting lain, jadi harus geser sedikit.",
-    "example_cn": "四点我和另一个会议撞期了，所以得稍微挪一下。",
+    "example": "Jadwal latihan bentrok dengan acara Natal di kantor.",
+    "example_cn": "训练时间和公司的圣诞活动撞了。",
     "categories": [
       "每日学习",
       "08:00",
-      "19:00"
+      "19:00",
+      "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-10 08:00",
-    "last_seen": "2026-10-25 08:00",
+    "last_seen": "2026-12-13 18:00",
     "sessions": [
       "08:00",
-      "19:00"
+      "19:00",
+      "18:00"
     ],
     "dates": [
       "2026-09-10",
-      "2026-10-25"
+      "2026-10-25",
+      "2026-12-13"
     ],
     "lesson_occurrences": [
       "2026-09-10 08:00",
       "2026-09-10 19:00",
-      "2026-10-25 08:00"
+      "2026-10-25 08:00",
+      "2026-12-13 18:00"
     ]
   },
   {
@@ -9363,25 +9371,29 @@ window.DAILY_VOCAB_DB = [
     "en": "slip in; squeeze into a schedule",
     "root": "selip",
     "root_cn": "夹入；插入",
-    "example": "Aku coba nyelipin follow up ini sebelum meeting siang.",
-    "example_cn": "我试着在中午会议前插空跟进一下这件事。",
+    "example": "Aku nyelipin catatan di bawah papan catur.",
+    "example_cn": "我把便条塞在棋盘底下了。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-11 08:00",
-    "last_seen": "2026-10-25 08:00",
+    "last_seen": "2026-12-13 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
       "2026-09-11",
-      "2026-10-25"
+      "2026-10-25",
+      "2026-12-13"
     ],
     "lesson_occurrences": [
       "2026-09-11 08:00",
-      "2026-10-25 08:00"
+      "2026-10-25 08:00",
+      "2026-12-13 18:00"
     ]
   },
   {
@@ -16159,25 +16171,29 @@ window.DAILY_VOCAB_DB = [
     "en": "faint",
     "root": "pingsan",
     "root_cn": "昏厥",
-    "example": "Dia hampir pingsan karena terlalu lelah.",
-    "example_cn": "他因为太累差点晕倒。",
+    "example": "Dalam kejadian itu, seorang penonton sempat pingsan.",
+    "example_cn": "那件事发生时，有个观众一度晕倒。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-28 08:00",
-    "last_seen": "2026-10-25 08:00",
+    "last_seen": "2026-12-13 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
       "2026-09-28",
-      "2026-10-25"
+      "2026-10-25",
+      "2026-12-13"
     ],
     "lesson_occurrences": [
       "2026-09-28 08:00",
-      "2026-10-25 08:00"
+      "2026-10-25 08:00",
+      "2026-12-13 18:00"
     ]
   },
   {
@@ -26209,25 +26225,29 @@ window.DAILY_VOCAB_DB = [
     "word": "dompet",
     "cn": "钱包",
     "en": "wallet",
-    "root": "",
-    "root_cn": "",
-    "example": "Kalau naik kereta yang penuh, saya selalu menyembunyikan dompet di saku dalam jaket.",
-    "example_cn": "坐拥挤的电车时，我总是把钱包藏在夹克的内袋里。",
+    "root": "dompet",
+    "root_cn": "钱包",
+    "example": "Dompet kulit ini dibeli dengan uang yang kutabung selama beberapa bulan.",
+    "example_cn": "这个皮钱包是我攒了几个月的钱买的。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-25 08:00",
-    "last_seen": "2026-10-25 08:00",
+    "last_seen": "2026-12-13 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-25"
+      "2026-10-25",
+      "2026-12-13"
     ],
     "lesson_occurrences": [
-      "2026-10-25 08:00"
+      "2026-10-25 08:00",
+      "2026-12-13 18:00"
     ]
   },
   {

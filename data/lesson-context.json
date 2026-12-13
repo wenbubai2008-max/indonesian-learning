@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-13",
-    "session": "pm",
-    "time": "18:00",
-    "day": 114
+    "date": "2026-12-14",
+    "session": "am",
+    "time": "08:00",
+    "day": 115
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-13T03:40:59.139Z",
-    "lesson_watermark": "2026-12-13 08:00",
+    "runtime_generated_at": "2026-12-13T10:37:48.983Z",
+    "lesson_watermark": "2026-12-13 18:00",
     "index_updated": "2026-12-13",
-    "runtime_hash": "5a751ab3c63f0f40378227d78d5d101f408f904dff7b8da84ca692002c493c05",
-    "index_hash": "c1e82f81c28a072de635bbb39503eb20a78bc184aae6d60527e42d5626d420e6",
+    "runtime_hash": "259adbedff8e3a752672646ba80ae6782e2aaa032ecd25a21240317d0bbc1dc1",
+    "index_hash": "57c87fc67e07d1d67091d67759c8084b0e9c4401af6611edb15dbb49d21953d6",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -2172,36 +2172,6 @@
         "窄"
       ],
       [
-        "bentrok",
-        2,
-        1,
-        "2026-09-11T15:03:45.009Z",
-        "2026-11-29T03:46:22.436Z",
-        "时间冲突；撞期",
-        "bentrok",
-        "冲突；相撞"
-      ],
-      [
-        "pingsan",
-        2,
-        1,
-        "2026-10-23T23:34:32.541Z",
-        "2026-12-03T13:55:11.529Z",
-        "晕倒；昏厥",
-        "pingsan",
-        "昏厥"
-      ],
-      [
-        "dompet",
-        3,
-        0,
-        "",
-        "2026-12-03T13:56:46.216Z",
-        "钱包",
-        "dompet",
-        ""
-      ],
-      [
         "kejadian",
         3,
         0,
@@ -2232,24 +2202,54 @@
         "抓；捕"
       ],
       [
-        "nyelip",
+        "penumpang",
         3,
         0,
         "",
-        "2026-11-14T08:26:23.924Z",
-        "夹进去；塞在中间；顺便插进一件事（口语）",
-        "selip",
-        "夹入；插入"
+        "2026-12-03T13:56:16.194Z",
+        "乘客",
+        "tumpang",
+        "搭乘；借住"
       ],
       [
-        "nyelipin",
+        "petugas",
         3,
         0,
         "",
-        "2026-11-15T03:33:09.214Z",
-        "顺便插入；塞进安排里（口语）",
-        "selip",
-        "夹入；插入"
+        "2026-12-03T13:56:43.878Z",
+        "工作人员（执勤人员）",
+        "tugas",
+        "任务；职责"
+      ],
+      [
+        "ramah",
+        3,
+        0,
+        "",
+        "2026-12-03T13:56:22.298Z",
+        "友善；和气",
+        "ramah",
+        "友善"
+      ],
+      [
+        "terakhir",
+        3,
+        0,
+        "",
+        "2026-12-03T13:56:29.326Z",
+        "最后的；最近一次的",
+        "akhir",
+        "结束；末尾"
+      ],
+      [
+        "berhasil",
+        3,
+        0,
+        "",
+        "2026-12-03T13:54:51.571Z",
+        "成功（做成某事）",
+        "hasil",
+        "结果；收获"
       ],
       [
         "resi",
@@ -2600,66 +2600,6 @@
         "转诊；转诊单",
         "rujuk",
         "转介；参照"
-      ],
-      [
-        "suruh",
-        1,
-        0,
-        "",
-        "2026-12-13T03:20:20.878Z",
-        "叫某人做；吩咐",
-        "suruh",
-        "吩咐"
-      ],
-      [
-        "mencapai",
-        2,
-        0,
-        "",
-        "2026-11-18T07:06:52.994Z",
-        "达到；实现",
-        "capai",
-        "达到"
-      ],
-      [
-        "mencegah",
-        2,
-        0,
-        "",
-        "2026-11-29T03:38:42.724Z",
-        "预防；阻止（使不发生）",
-        "cegah",
-        "预防、阻止"
-      ],
-      [
-        "mengajak",
-        2,
-        0,
-        "",
-        "2026-11-23T04:22:49.649Z",
-        "邀请；约；招呼（一起做某事）",
-        "ajak",
-        "邀请；招呼"
-      ],
-      [
-        "pesanan",
-        2,
-        0,
-        "",
-        "2026-11-15T03:35:49.764Z",
-        "订单；订购的东西",
-        "pesan",
-        "订购；传话"
-      ],
-      [
-        "suasana",
-        3,
-        0,
-        "",
-        "2026-11-23T04:46:44.070Z",
-        "气氛；氛围",
-        "suasana",
-        "气氛；环境"
       ]
     ],
     "focus": [
@@ -2938,31 +2878,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-12-06",
-      "session": "am",
-      "review_core": [
-        "beresin",
-        "nimpalin",
-        "boros",
-        "gang",
-        "gejala"
-      ],
-      "new_words": []
-    },
-    {
-      "date": "2026-12-06",
-      "session": "pm",
-      "review_core": [
-        "mikir",
-        "pikiran",
-        "mepet"
-      ],
-      "new_words": [
-        "singkat",
-        "puskesmas"
-      ]
-    },
-    {
       "date": "2026-12-07",
       "session": "am",
       "review_core": [
@@ -3141,73 +3056,32 @@
       "new_words": [
         "suruh"
       ]
+    },
+    {
+      "date": "2026-12-13",
+      "session": "pm",
+      "review_core": [
+        "nyelip",
+        "nyelipin",
+        "bentrok",
+        "pingsan",
+        "dompet"
+      ],
+      "new_words": []
     }
   ],
   "previous_pm": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "new_words": [],
     "review_core": [
-      "maupun",
-      "perintah",
-      "berkelahi",
-      "keduluan",
-      "lahir"
+      "nyelip",
+      "nyelipin",
+      "bentrok",
+      "pingsan",
+      "dompet"
     ]
   },
-  "same_day_am": {
-    "date": "2026-12-13",
-    "vocab": [
-      [
-        "suruh",
-        "叫某人做；吩咐",
-        "to tell someone to do something",
-        "suruh",
-        "吩咐"
-      ],
-      [
-        "mencapai",
-        "达到；抵达",
-        "to reach",
-        "capai",
-        "达到"
-      ],
-      [
-        "mencegah",
-        "防止；预防",
-        "to prevent",
-        "cegah",
-        "防止"
-      ],
-      [
-        "mengajak",
-        "邀请；叫人一起做",
-        "to invite",
-        "ajak",
-        "邀请"
-      ],
-      [
-        "pesanan",
-        "订的东西；订单",
-        "order",
-        "pesan",
-        "订购；留言"
-      ],
-      [
-        "suasana",
-        "气氛；环境给人的感受",
-        "atmosphere",
-        "suasana",
-        "气氛"
-      ]
-    ],
-    "review_vocab": [
-      "kurangi",
-      "mengetahui",
-      "memindahkan",
-      "meminjam",
-      "memperhatikan"
-    ]
-  },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
