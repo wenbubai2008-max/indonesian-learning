@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-12T12:52:59.624Z",
+  "updated_at": "2026-12-13T03:20:32.551Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-12T12:39:04.796Z",
+      "updated_at": "2026-12-13T02:57:49.068Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -1235,20 +1235,20 @@
     "maupun": {
       "word": "maupun",
       "status": "active",
-      "updated_at": "2026-12-12T06:58:39.357Z",
+      "updated_at": "2026-12-13T03:18:53.125Z",
       "display": "maupun",
       "cn": "以及/或者",
       "root": "maupun",
       "root_cn": "以及",
       "last_wrong": "2026-12-12T02:52:51.276Z",
-      "last_review": "2026-12-12T02:52:51.276Z",
+      "last_review": "2026-12-13T03:18:53.101Z",
       "reasons": [
         "memory_fuzzy",
         "automation_fail",
         "quick_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 0
+      "right_streak": 1
     },
     "pusat": {
       "word": "pusat",
@@ -2742,19 +2742,19 @@
     "titik": {
       "word": "titik",
       "status": "active",
-      "updated_at": "2026-12-12T02:39:15.734Z",
+      "updated_at": "2026-12-13T03:18:44.834Z",
       "display": "titik",
       "cn": "点、滴",
       "root": "titik",
       "root_cn": "点",
       "last_wrong": "2026-12-11T14:24:45.330Z",
-      "last_review": "2026-12-11T14:24:45.330Z",
+      "last_review": "2026-12-13T03:18:44.813Z",
       "reasons": [
         "memory_fuzzy",
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "umumnya": {
       "word": "umumnya",
@@ -6933,19 +6933,19 @@
     "tampak": {
       "word": "tampak",
       "status": "active",
-      "updated_at": "2026-12-12T02:39:15.678Z",
+      "updated_at": "2026-12-13T03:18:40.358Z",
       "display": "tampak",
       "cn": "看起来",
       "root": "tampak",
       "root_cn": "显现；看得见",
       "last_wrong": "2026-12-11T14:23:29.213Z",
-      "last_review": "2026-12-11T14:23:29.213Z",
+      "last_review": "2026-12-13T03:18:40.330Z",
       "reasons": [
         "memory_fuzzy",
         "quick_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 0
+      "right_streak": 1
     },
     "berhenti": {
       "word": "berhenti",
@@ -8851,13 +8851,13 @@
     "perintah": {
       "word": "perintah",
       "status": "active",
-      "updated_at": "2026-12-12T12:39:03.097Z",
+      "updated_at": "2026-12-13T03:19:01.779Z",
       "display": "perintah",
       "cn": "命令、指令",
       "root": "perintah",
       "root_cn": "命令",
       "last_wrong": "2026-12-12T12:35:24.652Z",
-      "last_review": "2026-12-12T12:35:24.652Z",
+      "last_review": "2026-12-13T03:19:01.753Z",
       "source": "课程回想",
       "source_date": "2026-12-12",
       "session": "18:00",
@@ -8867,7 +8867,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 3,
-      "right_streak": 0
+      "right_streak": 1
     },
     "hutang": {
       "word": "hutang",
@@ -11048,8 +11048,9 @@
     "mengambil": {
       "word": "mengambil",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:00:51.518Z",
+      "updated_at": "2026-12-13T03:02:12.476Z",
       "display": "mengambil",
+      "cn": "拿 / 取 / 捡起",
       "last_review": "2026-09-12T14:13:52.101Z",
       "last_mastered": "2026-09-12T14:13:52.101Z",
       "reasons": [],
@@ -21120,8 +21121,10 @@
     "keluar": {
       "word": "keluar",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:01:08.155Z",
+      "updated_at": "2026-12-13T03:02:46.118Z",
       "display": "keluar",
+      "cn": "出去；退出；登出",
+      "root": "keluar",
       "last_review": "2026-09-12T16:55:20.647Z",
       "last_mastered": "2026-09-12T16:55:20.647Z",
       "reasons": [],
@@ -24016,18 +24019,22 @@
     "kurangi": {
       "word": "kurangi",
       "status": "active",
-      "updated_at": "2026-12-12T12:52:49.144Z",
+      "updated_at": "2026-12-13T03:14:15.104Z",
       "display": "kurangi",
-      "cn": "（把……）减少；少放",
+      "cn": "减少",
       "root": "kurang",
       "root_cn": "少；不够",
-      "last_wrong": "2026-12-12T12:52:49.118Z",
-      "last_review": "2026-12-12T12:52:49.118Z",
+      "last_wrong": "2026-12-13T03:14:15.081Z",
+      "last_review": "2026-12-13T03:14:15.081Z",
+      "source": "课程小测",
+      "source_date": "2026-12-13",
+      "session": "08:00",
       "reasons": [
         "memory_fuzzy",
-        "quick_wrong"
+        "quick_wrong",
+        "lesson_wrong"
       ],
-      "wrong_count": 2,
+      "wrong_count": 4,
       "right_streak": 0
     },
     "ubah": {
@@ -33360,18 +33367,16 @@
     "titip": {
       "word": "titip",
       "status": "active",
-      "updated_at": "2026-12-05T15:04:15.846Z",
+      "updated_at": "2026-12-13T03:19:07.862Z",
       "display": "titip",
       "cn": "寄放；托（人）代收、代办",
       "root": "titip",
       "root_cn": "寄放；托付",
       "last_wrong": "2026-12-02T03:00:04.698Z",
-      "last_review": "2026-12-05T15:04:15.764Z",
-      "reasons": [
-        "quick_wrong"
-      ],
+      "last_review": "2026-12-13T03:19:07.809Z",
+      "reasons": [],
       "wrong_count": 2,
-      "right_streak": 2
+      "right_streak": 3
     },
     "pengantar": {
       "word": "pengantar",
@@ -33479,12 +33484,12 @@
     "mengangguk": {
       "word": "mengangguk",
       "status": "active",
-      "updated_at": "2026-12-05T15:04:48.965Z",
+      "updated_at": "2026-12-13T03:19:20.355Z",
       "display": "mengangguk",
       "cn": "点头",
       "root": "angguk",
       "root_cn": "点头（的动作）",
-      "last_review": "2026-12-05T15:04:48.897Z",
+      "last_review": "2026-12-13T03:19:20.335Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-02",
       "session": "08:00",
@@ -33492,7 +33497,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 2
+      "right_streak": 3
     },
     "nomor antrean": {
       "word": "nomor antrean",
@@ -33642,29 +33647,29 @@
     "lemas": {
       "word": "lemas",
       "status": "active",
-      "updated_at": "2026-12-11T03:12:34.149Z",
+      "updated_at": "2026-12-13T03:19:05.151Z",
       "display": "lemas",
       "cn": "浑身无力；没劲",
       "root": "lemas",
       "root_cn": "无力",
       "last_wrong": "2026-12-10T02:43:04.249Z",
-      "last_review": "2026-12-11T03:12:34.099Z",
+      "last_review": "2026-12-13T03:19:05.125Z",
       "reasons": [
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 1
+      "right_streak": 2
     },
     "surat sakit": {
       "word": "surat sakit",
       "status": "active",
-      "updated_at": "2026-12-10T14:27:20.113Z",
+      "updated_at": "2026-12-13T03:20:11.184Z",
       "display": "surat sakit",
       "cn": "病假条；医生出具的患病证明",
       "root": "surat; sakit",
       "root_cn": "信；文件 / 生病；疼痛",
       "last_wrong": "2026-12-10T14:23:59.031Z",
-      "last_review": "2026-12-10T14:27:20.038Z",
+      "last_review": "2026-12-13T03:20:11.162Z",
       "source": "课程小测",
       "source_date": "2026-12-10",
       "session": "18:00",
@@ -33672,7 +33677,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 1
+      "right_streak": 2
     },
     "kambuh": {
       "word": "kambuh",
@@ -33711,9 +33716,12 @@
     "suruh": {
       "word": "suruh",
       "status": "active",
-      "updated_at": "2026-12-12T12:43:41.251Z",
+      "updated_at": "2026-12-13T03:20:20.904Z",
       "display": "suruh",
-      "cn": "告诉我",
+      "cn": "叫某人做；吩咐",
+      "root": "suruh",
+      "root_cn": "吩咐",
+      "last_review": "2026-12-13T03:20:20.878Z",
       "source": "每日学习对话",
       "source_date": "2026-12-12",
       "session": "19:00",
@@ -33721,6 +33729,22 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
+      "right_streak": 1
+    },
+    "surat kuasa": {
+      "word": "surat kuasa",
+      "status": "active",
+      "updated_at": "2026-12-13T03:19:49.563Z",
+      "display": "surat kuasa",
+      "cn": "委托书（授权别人替你办事的书面证明）",
+      "root": "kuasa",
+      "root_cn": "权力；授权",
+      "last_wrong": "2026-12-13T03:19:49.535Z",
+      "last_review": "2026-12-13T03:19:49.535Z",
+      "reasons": [
+        "quick_wrong"
+      ],
+      "wrong_count": 1,
       "right_streak": 0
     }
   }
