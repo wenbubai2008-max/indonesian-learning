@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-14",
+  "session": "am",
+  "time": "08:00",
+  "day": 115,
+  "title": "08:00 早课｜Lihat Rumah Kontrakan · 去看出租屋",
+  "phase": {
+    "theme_id": "housing",
+    "day_role": "core"
+  },
+  "story": {
+    "series": "Rumah di Ujung Gang · 巷子尽头的家",
+    "episode": 1,
+    "next_cn": "下一集：阿尤再来看房，发现下过雨之后，窗边和晴天时不一样。"
+  },
+  "vocab": [
+    {
+      "word": "kontrakan",
+      "display": "kontrakan",
+      "audio_text": "kontrakan",
+      "cn": "出租屋；租来的住处",
+      "en": "rental house; rented place",
+      "root": "kontrak",
+      "root_cn": "合同；租用",
+      "formation": "kontrak + -an → kontrakan。常用：cari kontrakan（找出租屋）、rumah kontrakan（出租的房子）。",
+      "example": "Pemilik menawarkan kontrakan itu dengan harga khusus untuk penghuni lama.",
+      "example_cn": "房东给老住户提供这套出租屋的优惠价。",
+      "synonym_note": "kontrakan 侧重租来的住处；kos 常指按房间出租的住宿。具体是否独立，先问房东。",
+      "is_oral_new": false
+    },
+    {
+      "word": "kamar mandi dalam",
+      "display": "kamar mandi dalam",
+      "audio_text": "kamar mandi dalam",
+      "cn": "房内独立卫浴",
+      "en": "private bathroom inside the room",
+      "root": "kamar mandi + dalam",
+      "root_cn": "卫浴间＋里面",
+      "formation": "kamar mandi（卫浴间）+ dalam（里面）。常用：ada kamar mandi dalam（有独立卫浴）、kamar dengan kamar mandi dalam（带独卫的房间）。",
+      "example": "Unit di tingkat dua itu punya kamar mandi dalam.",
+      "example_cn": "二楼那套房有房内独立卫浴。",
+      "synonym_note": "kamar mandi dalam 说明卫浴设在房间内；kamar mandi bersama 表示多人共用。",
+      "is_oral_new": false
+    },
+    {
+      "word": "kurangi",
+      "display": "kurangi",
+      "audio_text": "kurangi",
+      "cn": "减少；减掉",
+      "en": "reduce; cut down",
+      "root": "kurang",
+      "root_cn": "少；不足",
+      "formation": "kurang + -i → kurangi，常作指示。搭配：kurangi jumlah（减少数量）、kurangi biaya（降低费用）。",
+      "example": "Kalau mau hemat, kurangi pengeluaran yang tidak perlu selama masih membayar angsuran.",
+      "example_cn": "还在还分期时，想省钱就减少不必要的开销。",
+      "synonym_note": "kurangi 是叫人减少；kurang 也可表示本来就不够。",
+      "is_oral_new": false
+    },
+    {
+      "word": "mengarahkan",
+      "display": "mengarahkan",
+      "audio_text": "mengarahkan",
+      "cn": "指路；引导方向",
+      "en": "to direct; to guide",
+      "root": "arah",
+      "root_cn": "方向",
+      "formation": "meN- + arah + -kan → mengarahkan。搭配：mengarahkan tamu（给访客指路）、mengarahkan ke pintu masuk（引向入口）。",
+      "example": "Petugas mengarahkan sejumlah penumpang ke pintu lain.",
+      "example_cn": "工作人员把一些乘客引向另一扇门。",
+      "synonym_note": "menunjukkan arah 侧重指出方向；mengarahkan 可指引导人往某处走。",
+      "is_oral_new": false
+    },
+    {
+      "word": "ngambek",
+      "display": "ngambek",
+      "audio_text": "ngambek",
+      "cn": "闹别扭；赌气",
+      "en": "to sulk",
+      "root": "ambek",
+      "root_cn": "赌气",
+      "formation": "常用口语 ngambek。搭配：jangan ngambek（别赌气）、ngambek karena ditinggal（因为被落下而闹别扭）。",
+      "example": "Raka sempat ngambek, tapi kejadian itu tidak merusak persahabatan mereka.",
+      "example_cn": "拉卡闹了一会儿别扭，不过那件事没破坏他们的友谊。",
+      "synonym_note": "ngambek 常指生闷气或闹别扭；marah 泛指生气。",
+      "is_oral_new": false
+    },
+    {
+      "word": "rahasia",
+      "display": "rahasia",
+      "audio_text": "rahasia",
+      "cn": "秘密；不便公开的事",
+      "en": "secret",
+      "root": "rahasia",
+      "root_cn": "秘密",
+      "formation": "基本形式。搭配：menjaga rahasia（保守秘密）、rahasianya bocor（秘密泄露了）。",
+      "example": "Percuma meminta Raka menjaga rahasia kalau beritanya sudah tersebar.",
+      "example_cn": "消息都传开了，再让拉卡保守秘密也没用。",
+      "synonym_note": "rahasia 侧重不公开的信息；pribadi 强调属于个人。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "kurangi",
+    "mengarahkan",
+    "ngambek",
+    "rahasia"
+  ],
+  "review_vocab": [
+    "berhasil",
+    "menghasilkan",
+    "saking",
+    "penggunaan",
+    "kejadian"
+  ],
+  "sentences": [
+    {
+      "text": "Ayu berhasil menemukan kontrakan yang bisa ia kunjungi sebelum bekerja.",
+      "cn": "阿尤终于找到一处上班前能去看的出租屋。"
+    },
+    {
+      "text": "Kipas tua itu menghasilkan suara keras saat dinyalakan.",
+      "cn": "那台旧风扇一开就发出很大的声音。"
+    },
+    {
+      "text": "Saking senangnya lihat kamar mandi dalam, Ayu hampir lupa nanya soal harga.",
+      "cn": "看见房内有独立卫浴，阿尤高兴得差点忘了问房价。（lihat = melihat，nanya = bertanya）"
+    },
+    {
+      "text": "Ayu mencatat bahwa biaya air dihitung berdasarkan penggunaan tiap penghuni.",
+      "cn": "阿尤记下，水费按每位住户的用量计算。"
+    },
+    {
+      "text": "Setelah kejadian salah masuk gang tadi, Ayu menyimpan alamat lengkap rumah itu.",
+      "cn": "刚才走错巷子之后，阿尤存下了这套房的完整地址。"
+    }
+  ],
+  "reading": {
+    "title": "Lihat Rumah Kontrakan · 去看出租屋",
+    "text": "Senin pagi, Ayu berhasil menemukan sebuah kontrakan dekat tempat kerjanya. Bu Lilis, pemilik rumah, mengarahkan Ayu lewat telepon setelah ia salah masuk gang. Rumah itu kecil, tetapi kamar mandi dalam membuat Ayu tertarik. Ia tidak perlu berbagi kamar mandi dengan penghuni lain.\n\nBu Lilis menyalakan kipas di dinding. Kipas tua itu menghasilkan suara yang cukup keras. “Harganya sudah termasuk biaya air?” tanya Ayu. Bu Lilis menjelaskan bahwa air dibayar sesuai penggunaan. Ayu mencatat jawabannya, lalu bertanya lagi, “Kalau saya bayar untuk dua bulan sekaligus, bisa kurang?”\n\nBu Lilis belum bisa mengurangi harga. Ayu ingin melihat rumah itu sekali lagi sebelum menjawab. “Besok sore boleh datang lagi?” tanyanya. Bu Lilis setuju. Dalam perjalanan pulang, Ayu mengirim foto denah rumah kepada adiknya. Ia ingin membicarakan harga dengan keluarga sebelum mengambil keputusan.",
+    "cn": "星期一早上，阿尤终于在上班的地方附近找到了一处出租屋。她走错了巷子，房东莉莉丝女士打电话给她指路。房子很小，但房内独立卫浴让阿尤很感兴趣。她不用和其他住户共用卫浴。\n\n莉莉丝打开了墙上的风扇。那台旧风扇发出挺大的声音。“这个价格已经包水费了吗？”阿尤问。莉莉丝解释，水费按用量付。阿尤记下答复，又问：“如果我一次付两个月，能便宜点吗？”\n\n莉莉丝暂时还不能降价。阿尤还是想再看一次房，然后再答复。“明天下午可以再来吗？”她问。莉莉丝同意了。回家路上，阿尤把房屋平面图的照片发给弟弟。她想先和家里人聊聊价格，再做决定。"
+  },
+  "quiz": [
+    {
+      "question": "Mengapa Ayu belum memberi jawaban kepada Bu Lilis?",
+      "options": [
+        "Ia belum berhasil menemukan alamat rumah itu.",
+        "Ia ingin melihat rumah lagi dan membahas harganya.",
+        "Ia harus menunggu pemilik menghitung tagihan air.",
+        "Ia ingin mencari kamar mandi yang dipakai bersama."
+      ],
+      "answer_index": 1,
+      "answer": "Ia ingin melihat rumah lagi dan membahas harganya.",
+      "explain": "B对。她想再看一次房，还想和家人商量价格。A的地址已找到，C没有约定要等账单，D与她的喜好相反。"
+    },
+    {
+      "question": "这台旧风扇开着时会发出很大的声音。",
+      "options": [
+        "Kipas tua ini menghasilkan suara keras saat dimatikan.",
+        "Kipas tua itu menghasilkan suara keras saat dinyalakan.",
+        "Kipas tua ini menghasilkan suara keras saat dinyalakan.",
+        "Kipas tua ini menghasilkan suara pelan saat dinyalakan."
+      ],
+      "answer_index": 2,
+      "answer": "Kipas tua ini menghasilkan suara keras saat dinyalakan.",
+      "explain": "C对。A换成关掉时，B把这台换成那台，D换成声音小。口语也常说 Kipasnya berisik.",
+      "kind": "zh2id",
+      "target": "menghasilkan",
+      "point": "产生的声音、条件与指代"
+    },
+    {
+      "question": "这套出租屋有房内独立卫浴。",
+      "options": [
+        "Kontrakan ini punya kamar mandi dalam.",
+        "Kontrakan itu punya kamar mandi dalam.",
+        "Kontrakan ini belum punya kamar mandi dalam.",
+        "Kontrakan ini punya kamar mandi bersama."
+      ],
+      "answer_index": 0,
+      "answer": "Kontrakan ini punya kamar mandi dalam.",
+      "explain": "A对。B指那套，C说还没有，D说卫浴共用。口语也可说 Di kontrakan ini ada kamar mandi dalam.",
+      "kind": "zh2id",
+      "target": "kamar mandi dalam",
+      "point": "房内独卫、共用卫浴和指代"
+    }
+  ],
+  "output": {
+    "task": "你再去看房，房东改口说水费另算。确认卫浴是否独立，问价格包什么，再提出一次付两个月的条件。",
+    "frame": "Kontrakan ini punya ……? Harganya sudah termasuk ……? Kalau saya ……, bisa kurang?",
+    "reference_answer": "Kontrakan ini punya kamar mandi dalam? Harganya sudah termasuk biaya kebersihan? Kalau saya bayar untuk dua bulan sekaligus, bisa kurang?",
+    "reference_cn": "这套出租屋有房内独立卫浴吗？价格已经包含清洁费了吗？如果我一次付两个月，能便宜点吗？"
+  },
+  "review": [
+    "三秒回想：出租屋、房内独卫、减掉、引导、闹别扭、秘密。",
+    "berhasil 表示做成某事，menghasilkan 表示产生某物。成功找到屋子和风扇发出声音，用法不同。",
+    "试着问房东价格包含哪些费用，再说清楚你愿意一次付多久。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "id": "berhasil",
+        "cn": "成功做到"
+      },
+      {
+        "id": "menghasilkan",
+        "cn": "产生"
+      },
+      {
+        "id": "saking",
+        "cn": "因为太……"
+      },
+      {
+        "id": "penggunaan",
+        "cn": "使用量；使用"
+      },
+      {
+        "id": "kejadian",
+        "cn": "发生的事"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "berhasil",
+            "cn": "成功做到"
+          },
+          {
+            "id": "menghasilkan",
+            "cn": "产生某个结果或东西"
+          }
+        ],
+        "note": "hasil 是结果。berhasil 常接做到的事，如 berhasil menemukan rumah。menghasilkan 后面常接产生的东西，如 menghasilkan suara。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "kontrakan",
+      "kamar mandi dalam",
+      "kurangi"
+    ],
+    "patterns": [
+      {
+        "pattern": "Kalau …, bisa kurang?",
+        "cn": "如果……，能便宜点吗？",
+        "function": "negotiate",
+        "example": "Kalau saya bayar untuk dua bulan sekaligus, bisa kurang?",
+        "example_cn": "如果我一次付两个月，能便宜点吗？"
+      },
+      {
+        "pattern": "Harganya sudah termasuk …?",
+        "cn": "价格已经包括……了吗？",
+        "function": "negotiate",
+        "example": "Harganya sudah termasuk biaya air?",
+        "example_cn": "这个价格已经包水费了吗？"
+      }
+    ]
+  }
+}
