@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-14T03:40:29.689Z",
+  "updated_at": "2026-12-14T03:40:54.659Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -30603,20 +30603,22 @@
     "menyerahkan": {
       "word": "menyerahkan",
       "status": "active",
-      "updated_at": "2026-11-14T03:08:56.097Z",
+      "updated_at": "2026-12-14T03:40:44.193Z",
       "display": "menyerahkan",
       "cn": "交给；提交；移交",
       "root": "serah",
       "root_cn": "交；移交",
-      "last_review": "2026-11-14T03:08:56.028Z",
+      "last_wrong": "2026-12-14T03:40:44.170Z",
+      "last_review": "2026-12-14T03:40:44.170Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
         "bipa_secondary_fuzzy",
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "quick_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 3
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "strategis": {
       "word": "strategis",
