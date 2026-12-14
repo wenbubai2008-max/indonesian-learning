@@ -13665,27 +13665,29 @@ window.DAILY_VOCAB_DB = [
     "en": "direct; guide",
     "root": "arah",
     "root_cn": "方向",
-    "example": "Ketika beberapa penonton berjalan menuju gerbang selatan, panitia mengarahkan mereka ke gerbang utara.",
-    "example_cn": "几位观众走向南门时，主办人员把他们引导到了北门。",
+    "example": "Petugas mengarahkan sejumlah penumpang ke pintu lain.",
+    "example_cn": "工作人员把一些乘客引向另一扇门。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-23 08:00",
-    "last_seen": "2026-10-21 18:00",
+    "last_seen": "2026-12-14 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-09-23",
-      "2026-10-21"
+      "2026-10-21",
+      "2026-12-14"
     ],
     "lesson_occurrences": [
       "2026-09-23 08:00",
-      "2026-10-21 18:00"
+      "2026-10-21 18:00",
+      "2026-12-14 08:00"
     ]
   },
   {
@@ -15717,23 +15719,25 @@ window.DAILY_VOCAB_DB = [
     "en": "secret",
     "root": "rahasia",
     "root_cn": "秘密",
-    "example": "Jangan bagikan rahasia perusahaan kepada orang lain.",
-    "example_cn": "不要把公司的机密告诉别人。",
+    "example": "Percuma meminta Raka menjaga rahasia kalau beritanya sudah tersebar.",
+    "example_cn": "消息都传开了，再让拉卡保守秘密也没用。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-27 08:00",
-    "last_seen": "2026-09-27 08:00",
+    "last_seen": "2026-12-14 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-27"
+      "2026-09-27",
+      "2026-12-14"
     ],
     "lesson_occurrences": [
-      "2026-09-27 08:00"
+      "2026-09-27 08:00",
+      "2026-12-14 08:00"
     ]
   },
   {
@@ -15836,23 +15840,25 @@ window.DAILY_VOCAB_DB = [
     "en": "sulk",
     "root": "ngambek",
     "root_cn": "赌气；闹别扭",
-    "example": "Dia ngambek karena pesannya belum dibalas.",
-    "example_cn": "因为消息没被回复，她闹别扭了。",
+    "example": "Raka sempat ngambek, tapi kejadian itu tidak merusak persahabatan mereka.",
+    "example_cn": "拉卡闹了一会儿别扭，不过那件事没破坏他们的友谊。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-27 08:00",
-    "last_seen": "2026-09-27 08:00",
+    "last_seen": "2026-12-14 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-27"
+      "2026-09-27",
+      "2026-12-14"
     ],
     "lesson_occurrences": [
-      "2026-09-27 08:00"
+      "2026-09-27 08:00",
+      "2026-12-14 08:00"
     ]
   },
   {
@@ -18242,17 +18248,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-03 08:00",
-    "last_seen": "2026-10-03 08:00",
+    "last_seen": "2026-12-14 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-03"
+      "2026-10-03",
+      "2026-12-14"
     ],
     "lesson_occurrences": [
-      "2026-10-03 08:00"
+      "2026-10-03 08:00",
+      "2026-12-14 08:00"
     ]
   },
   {
@@ -26287,17 +26295,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-25 08:00",
-    "last_seen": "2026-10-25 08:00",
+    "last_seen": "2026-12-14 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-25"
+      "2026-10-25",
+      "2026-12-14"
     ],
     "lesson_occurrences": [
-      "2026-10-25 08:00"
+      "2026-10-25 08:00",
+      "2026-12-14 08:00"
     ]
   },
   {
@@ -26443,19 +26453,21 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-25 08:00",
-    "last_seen": "2026-10-25 18:00",
+    "last_seen": "2026-12-14 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-25"
+      "2026-10-25",
+      "2026-12-14"
     ],
     "lesson_occurrences": [
       "2026-10-25 08:00",
-      "2026-10-25 18:00"
+      "2026-10-25 18:00",
+      "2026-12-14 08:00"
     ]
   },
   {
@@ -28123,28 +28135,30 @@ window.DAILY_VOCAB_DB = [
     "en": "to reduce (imperative / base form)",
     "root": "kurang",
     "root_cn": "少；不够",
-    "example": "Kurangi main HP sebelum tidur; percuma pasang alarm kalau tidurnya jam dua pagi.",
-    "example_cn": "睡前少玩手机；凌晨两点才睡的话，定了闹钟也白搭。",
+    "example": "Kalau mau hemat, kurangi pengeluaran yang tidak perlu selama masih membayar angsuran.",
+    "example_cn": "还在还分期时，想省钱就减少不必要的开销。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-10-30 08:00",
-    "last_seen": "2026-12-13 08:00",
+    "last_seen": "2026-12-14 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-10-30",
-      "2026-12-13"
+      "2026-12-13",
+      "2026-12-14"
     ],
     "lesson_occurrences": [
       "2026-10-30 08:00",
       "2026-10-30 18:00",
-      "2026-12-13 08:00"
+      "2026-12-13 08:00",
+      "2026-12-14 08:00"
     ]
   },
   {
@@ -29355,17 +29369,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-03 08:00",
-    "last_seen": "2026-11-03 08:00",
+    "last_seen": "2026-12-14 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-11-03"
+      "2026-11-03",
+      "2026-12-14"
     ],
     "lesson_occurrences": [
-      "2026-11-03 08:00"
+      "2026-11-03 08:00",
+      "2026-12-14 08:00"
     ]
   },
   {
@@ -29847,19 +29863,21 @@ window.DAILY_VOCAB_DB = [
       "口语",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-11-04 08:00",
-    "last_seen": "2026-11-04 18:00",
+    "last_seen": "2026-12-14 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-11-04"
+      "2026-11-04",
+      "2026-12-14"
     ],
     "lesson_occurrences": [
       "2026-11-04 08:00",
-      "2026-11-04 18:00"
+      "2026-11-04 18:00",
+      "2026-12-14 08:00"
     ]
   },
   {
@@ -36193,6 +36211,56 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-13 08:00"
+    ]
+  },
+  {
+    "word": "kontrakan",
+    "cn": "出租屋；租来的住处",
+    "en": "rental house; rented place",
+    "root": "kontrak",
+    "root_cn": "合同；租用",
+    "example": "Pemilik menawarkan kontrakan itu dengan harga khusus untuk penghuni lama.",
+    "example_cn": "房东给老住户提供这套出租屋的优惠价。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-14 08:00",
+    "last_seen": "2026-12-14 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-14"
+    ],
+    "lesson_occurrences": [
+      "2026-12-14 08:00"
+    ]
+  },
+  {
+    "word": "kamar mandi dalam",
+    "cn": "房内独立卫浴",
+    "en": "private bathroom inside the room",
+    "root": "kamar mandi + dalam",
+    "root_cn": "卫浴间＋里面",
+    "example": "Unit di tingkat dua itu punya kamar mandi dalam.",
+    "example_cn": "二楼那套房有房内独立卫浴。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-14 08:00",
+    "last_seen": "2026-12-14 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-14"
+    ],
+    "lesson_occurrences": [
+      "2026-12-14 08:00"
     ]
   }
 ];
