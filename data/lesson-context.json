@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-14T00:26:06.034Z",
+    "runtime_generated_at": "2026-12-14T03:41:13.958Z",
     "lesson_watermark": "2026-12-14 08:00",
     "index_updated": "2026-12-14",
-    "runtime_hash": "d44bbe2809822a6e615a5b6bd5b768d9d4dbee11e28edb88292701d93e5577fe",
+    "runtime_hash": "eff93a5fe4d21d5540c3f3d236dbff8027525b41ecc59ac95b4bffbabce52386",
     "index_hash": "b1bf3e40dcd56f9c60a98bc9c03971e53cee9cfba8d51a50b4f75ce7dcc99fb7",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
@@ -56,6 +56,26 @@
       [
         "token listrik",
         "预付费电充值码"
+      ],
+      [
+        "membicarakan",
+        "讨论 / 谈论"
+      ],
+      [
+        "kipas",
+        "扇子"
+      ],
+      [
+        "sekaligus",
+        "一次"
+      ],
+      [
+        "denah",
+        "平面图"
+      ],
+      [
+        "penghuni",
+        "居民"
       ]
     ],
     "new_fuzzy": [],
@@ -2611,16 +2631,6 @@
         "转介；参照"
       ],
       [
-        "kamar mandi dalam",
-        2,
-        0,
-        "",
-        "",
-        "房内独立卫浴",
-        "kamar mandi + dalam",
-        "卫浴间＋里面"
-      ],
-      [
         "kontrakan",
         2,
         0,
@@ -2631,21 +2641,31 @@
         "合同；租用"
       ],
       [
+        "kamar mandi dalam",
+        1,
+        1,
+        "2026-12-14T03:01:08.534Z",
+        "2026-12-14T03:03:44.989Z",
+        "房内独立卫浴",
+        "kamar mandi + dalam",
+        "卫浴间＋里面"
+      ],
+      [
         "mengarahkan",
-        2,
-        0,
-        "",
-        "2026-11-23T04:23:09.872Z",
+        1,
+        1,
+        "2026-12-14T02:34:10.396Z",
+        "2026-12-14T02:34:10.396Z",
         "指导 / 导向",
         "arah",
         "方向"
       ],
       [
         "ngambek",
-        2,
-        0,
-        "",
-        "2026-11-23T04:37:25.969Z",
+        1,
+        1,
+        "2026-12-14T02:34:48.214Z",
+        "2026-12-14T02:34:48.214Z",
         "闹别扭；赌气",
         "ngambek",
         "赌气；闹别扭"
