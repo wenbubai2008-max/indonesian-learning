@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-14T06:08:00.237Z",
+  "updated_at": "2026-12-14T15:14:36.591Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,12 +72,12 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-14T06:07:48.589Z",
+      "updated_at": "2026-12-14T15:13:05.419Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
       "root_cn": "催；索取应付款项",
-      "last_review": "2026-11-14T08:06:37.530Z",
+      "last_review": "2026-12-14T15:13:05.393Z",
       "source": "每日学习阅读",
       "source_date": "2026-09-07",
       "session": "08:00",
@@ -86,24 +86,26 @@
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "dampak": {
       "word": "dampak",
       "status": "active",
-      "updated_at": "2026-11-14T08:07:10.817Z",
+      "updated_at": "2026-12-14T15:13:28.022Z",
       "display": "Dampak",
       "cn": "影响；产生的后果",
       "root": "dampak",
       "root_cn": "影响；后果",
-      "last_review": "2026-11-14T08:07:10.755Z",
+      "last_wrong": "2026-12-14T15:13:27.998Z",
+      "last_review": "2026-12-14T15:13:27.998Z",
       "source": "阅读短文",
       "reasons": [
         "manual_unknown",
-        "memory_dont"
+        "memory_dont",
+        "quick_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 3
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "padat": {
       "word": "padat",
@@ -5417,12 +5419,12 @@
     "merayu": {
       "word": "merayu",
       "status": "active",
-      "updated_at": "2026-11-14T08:07:29.701Z",
+      "updated_at": "2026-12-14T15:14:26.309Z",
       "display": "merayu",
       "cn": "哄劝；讨好地劝说；献殷勤",
       "root": "rayu",
       "root_cn": "哄劝；讨好地劝说",
-      "last_review": "2026-11-14T08:07:29.637Z",
+      "last_review": "2026-12-14T15:14:26.288Z",
       "source": "每日学习阅读",
       "source_date": "2026-10-18",
       "session": "19:00",
@@ -5431,7 +5433,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "merebus": {
       "word": "merebus",
@@ -8202,18 +8204,18 @@
     "penggunaan": {
       "word": "penggunaan",
       "status": "active",
-      "updated_at": "2026-12-14T02:28:36.334Z",
+      "updated_at": "2026-12-14T15:11:55.803Z",
       "display": "penggunaan",
-      "cn": "使用",
+      "cn": "使用；使用情况",
       "root": "guna",
       "root_cn": "用处；使用",
-      "last_wrong": "2026-12-13T13:24:34.142Z",
-      "last_review": "2026-12-13T13:24:34.142Z",
+      "last_wrong": "2026-12-14T15:11:55.778Z",
+      "last_review": "2026-12-14T15:11:55.778Z",
       "reasons": [
         "memory_fuzzy",
         "quick_wrong"
       ],
-      "wrong_count": 2,
+      "wrong_count": 3,
       "right_streak": 0
     },
     "butir": {
@@ -18671,12 +18673,12 @@
     "menaruh": {
       "word": "menaruh",
       "status": "active",
-      "updated_at": "2026-11-14T08:07:13.542Z",
+      "updated_at": "2026-12-14T15:13:43.997Z",
       "display": "menaruh",
       "cn": "放置；把……放到某处",
       "root": "taruh",
       "root_cn": "放",
-      "last_review": "2026-11-14T08:07:13.479Z",
+      "last_review": "2026-12-14T15:13:43.975Z",
       "source": "每日学习阅读",
       "source_date": "2026-10-09",
       "session": "08:00",
@@ -18685,7 +18687,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "pandai": {
       "word": "pandai",
@@ -28790,13 +28792,13 @@
     "menyebalkan": {
       "word": "menyebalkan",
       "status": "active",
-      "updated_at": "2026-12-13T13:26:15.922Z",
+      "updated_at": "2026-12-14T15:12:14.103Z",
       "display": "menyebalkan",
       "cn": "令人烦恼的；让人恼火的",
       "root": "sebal",
       "root_cn": "烦；恼火",
       "last_wrong": "2026-12-13T13:26:15.900Z",
-      "last_review": "2026-12-13T13:26:15.900Z",
+      "last_review": "2026-12-14T15:12:14.081Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -28805,7 +28807,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "mencegah": {
       "word": "mencegah",
@@ -30082,13 +30084,13 @@
     "saking": {
       "word": "saking",
       "status": "active",
-      "updated_at": "2026-12-13T13:25:46.518Z",
+      "updated_at": "2026-12-14T15:12:06.859Z",
       "display": "saking",
       "cn": "太……以至于；由于非常……",
       "root": "saking",
       "root_cn": "由于太……",
       "last_wrong": "2026-12-13T13:25:46.495Z",
-      "last_review": "2026-12-13T13:25:46.495Z",
+      "last_review": "2026-12-14T15:12:06.835Z",
       "source": "课程小测",
       "source_date": "2026-11-04",
       "session": "08:00",
@@ -30099,7 +30101,7 @@
         "quick_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 0
+      "right_streak": 1
     },
     "mengintai": {
       "word": "mengintai",
@@ -31582,21 +31584,23 @@
     "menghela": {
       "word": "menghela",
       "status": "active",
-      "updated_at": "2026-11-14T08:07:19.130Z",
+      "updated_at": "2026-12-14T15:13:58.434Z",
       "display": "menghela",
       "cn": "拉；吸（气）；常用于叹气",
       "root": "hela",
       "root_cn": "拉；牵引；吸气",
-      "last_review": "2026-11-14T08:07:19.068Z",
+      "last_wrong": "2026-12-14T15:13:58.409Z",
+      "last_review": "2026-12-14T15:13:58.409Z",
       "source": "每日学习阅读",
       "source_date": "2026-10-09",
       "session": "08:00",
       "reasons": [
         "manual_unknown",
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "quick_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 3
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "nanti dulu": {
       "word": "nanti dulu",
@@ -31643,12 +31647,12 @@
     "curiga": {
       "word": "curiga",
       "status": "active",
-      "updated_at": "2026-11-14T08:06:33.509Z",
+      "updated_at": "2026-12-14T15:12:54.852Z",
       "display": "curiga",
       "cn": "怀疑；觉得可疑",
       "root": "curiga",
       "root_cn": "怀疑",
-      "last_review": "2026-11-14T08:06:33.427Z",
+      "last_review": "2026-12-14T15:12:54.827Z",
       "source": "每日学习阅读",
       "source_date": "2026-10-11",
       "session": "08:00",
@@ -31657,7 +31661,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "nyenyak": {
       "word": "nyenyak",
@@ -33468,13 +33472,13 @@
     "dinas": {
       "word": "dinas",
       "status": "active",
-      "updated_at": "2026-12-13T13:25:10.139Z",
+      "updated_at": "2026-12-14T15:12:03.552Z",
       "display": "dinas",
       "cn": "（政府的）厅、局、部门；公务（lagi dinas = 出差）",
       "root": "dinas",
       "root_cn": "公务；职能部门（外来词，来自荷兰语 dienst）",
       "last_wrong": "2026-12-13T13:25:10.115Z",
-      "last_review": "2026-12-13T13:25:10.115Z",
+      "last_review": "2026-12-14T15:12:03.527Z",
       "source": "每日学习对话",
       "source_date": "2026-11-30",
       "session": "19:00",
@@ -33484,7 +33488,7 @@
         "quick_wrong"
       ],
       "wrong_count": 3,
-      "right_streak": 0
+      "right_streak": 1
     },
     "rangkap": {
       "word": "rangkap",
@@ -33774,9 +33778,12 @@
     "kipas": {
       "word": "kipas",
       "status": "active",
-      "updated_at": "2026-12-14T02:29:26.724Z",
+      "updated_at": "2026-12-14T15:12:17.659Z",
       "display": "kipas",
-      "cn": "扇子",
+      "cn": "扇子；风扇",
+      "root": "kipas",
+      "root_cn": "扇子；风扇",
+      "last_review": "2026-12-14T15:12:17.635Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-14",
       "session": "08:00",
@@ -33784,7 +33791,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 0
+      "right_streak": 1
     },
     "sekaligus": {
       "word": "sekaligus",
