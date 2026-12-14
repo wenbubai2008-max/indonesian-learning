@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-14",
+  "session": "pm",
+  "time": "18:00",
+  "day": 115,
+  "title": "18:00 晚课｜Cek Biaya Sebelum Pindah · 搬家前问清费用",
+  "write_status": "lesson_complete",
+  "phase": {
+    "theme_id": "housing",
+    "day_role": "core"
+  },
+  "new_words": [
+    "sewa bulanan",
+    "token listrik",
+    "kipas"
+  ],
+  "vocab": [
+    {
+      "word": "sewa bulanan",
+      "display": "sewa bulanan",
+      "audio_text": "sewa bulanan",
+      "cn": "月租；按月租",
+      "en": "monthly rent",
+      "root": "sewa + bulan",
+      "root_cn": "租用＋月",
+      "formation": "bulan + -an → bulanan（按月的）。搭配：bayar sewa bulanan（月付租金）、biaya sewa bulanan（月租费用）。",
+      "example": "Untuk kamar ini, sewa bulanan bisa dibayar lewat transfer.",
+      "example_cn": "这间房的月租可以转账支付。",
+      "synonym_note": "sewa bulanan 指月租；angsuran 指分期款。",
+      "usage_note": "问多少钱可说 Berapa sewa bulanannya?",
+      "is_new": true,
+      "is_oral_new": false,
+      "source_group": "new"
+    },
+    {
+      "word": "token listrik",
+      "display": "token listrik",
+      "audio_text": "token listrik",
+      "cn": "预付电费充值码",
+      "en": "prepaid electricity token",
+      "root": "token + listrik",
+      "root_cn": "充值码＋电",
+      "formation": "token ＋ listrik 构成固定搭配。常用：beli token listrik（买电费充值码）、isi token listrik（给电表充值）。",
+      "example": "Aku minta adikku bawain struk pembelian token listrik supaya bisa kupakai sebagai bukti kalau ada kerugian akibat transaksi gagal.",
+      "example_cn": "我请弟弟帮我带来买电费充值码的收据，万一交易失败造成损失，可以用来当凭证。",
+      "synonym_note": "token listrik 指预付电费的充值码；tagihan listrik 指电费账单。",
+      "usage_note": "日常说 isi token，语境明确时可省略 listrik。",
+      "is_new": true,
+      "is_oral_new": false,
+      "source_group": "new"
+    },
+    {
+      "word": "kipas",
+      "display": "kipas",
+      "audio_text": "kipas",
+      "cn": "扇子；风扇",
+      "en": "fan",
+      "root": "kipas",
+      "root_cn": "扇子；风扇",
+      "formation": "基本词。搭配：kipas angin（电风扇）、nyalakan kipas（打开风扇）。",
+      "example": "Atur arah kipas supaya anginnya tidak langsung mengenai meja kerja.",
+      "example_cn": "调整风扇方向，免得风直吹工作台。",
+      "synonym_note": "kipas 可以指扇子，也可以指用电的风扇；需要明确时说 kipas angin。",
+      "usage_note": "日常也说 nyalain kipas，标准形是 menyalakan kipas。",
+      "is_new": true,
+      "is_oral_new": false,
+      "source_group": "new"
+    },
+    {
+      "word": "ketutup",
+      "display": "ketutup",
+      "audio_text": "ketutup",
+      "cn": "被遮住；被盖住",
+      "en": "to be covered",
+      "root": "tutup",
+      "root_cn": "盖住",
+      "formation": "ke- + tutup → ketutup，是口语形。常用：ketutup tirai（被窗帘遮住）、ketutup tulisan（被文字盖住）。",
+      "example": "Nomor rumah ketutup daun pakis yang tumbuh di dekat pagar.",
+      "example_cn": "门牌号被栅栏旁的蕨叶挡住了。",
+      "synonym_note": "ketutup 说某物被盖住；menutupi 说什么东西挡住了它。",
+      "usage_note": "口语用 ketutup，书面可用 tertutup。",
+      "is_new": false,
+      "is_oral_new": false,
+      "source_group": "review"
+    },
+    {
+      "word": "menutupi",
+      "display": "menutupi",
+      "audio_text": "menutupi",
+      "cn": "遮挡；盖住",
+      "en": "to cover; to obscure",
+      "root": "tutup",
+      "root_cn": "盖住",
+      "formation": "meN- + tutup + -i → menutupi，t 脱落。常用：menutupi wajah（遮住脸）、menutupi layar（挡住屏幕）。",
+      "example": "Lengan bajunya menutupi gelang di pergelangan tangan.",
+      "example_cn": "他的袖子遮住了手腕上的手环。",
+      "synonym_note": "menutupi 后可接被遮挡的物件；ketutup 则从被挡住的物件出发。",
+      "usage_note": "说原因可用 Tirainya menutupi jendela. 说结果可用 Jendelanya ketutup. ",
+      "is_new": false,
+      "is_oral_new": false,
+      "source_group": "review"
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Anda akan pindah lebih dekat ke kantor. Sebelum download (mengunduh) foto kamar dari pesan Tari, Anda meneleponnya untuk menanyakan biaya. Tari mengelola kamar itu dan bersedia menunjukkan meteran lewat panggilan video.",
+    "cn": "你打算搬到离公司更近的地方。在下载塔莉发来的房间照片前，你给她打电话问费用。塔莉负责管理这间房，愿意通过视频通话给你看电表。"
+  },
+  "dialogue": {
+    "title": "Telepon Pengelola Kamar · 给房间管理员打电话",
+    "twist": 3,
+    "lines": [
+      {
+        "speaker": "Anda",
+        "id": "Mbak Tari, sewa bulanan kamar ini berapa? Aku mau atur pengeluaran dulu.",
+        "cn": "塔莉，这间房月租多少？我想先安排一下开支。"
+      },
+      {
+        "speaker": "Tari",
+        "id": "Satu juta per bulan. Kipas di kamar juga boleh kamu pakai.",
+        "cn": "每月一百万印尼盾。房间的风扇你也可以用。"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Harganya sudah termasuk token listrik?",
+        "cn": "这个价格已经含电费充值吗？"
+      },
+      {
+        "speaker": "Tari",
+        "id": "Belum. Kamu isi sendiri. Aku tunjukin meterannya lewat video, ya.",
+        "cn": "不含，你自己充。我开视频给你看电表。（tunjukin = tunjukkan）"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Angkanya ketutup, Mbak. Kayaknya ada kertas yang menutupi layar.",
+        "cn": "塔莉，数字被挡住了。好像有张纸遮着屏幕。（kayaknya = sepertinya）"
+      },
+      {
+        "speaker": "Tari",
+        "id": "Oh iya. Aku geser kertasnya. Sekarang kamu bisa lihat angkanya?",
+        "cn": "哦对。我挪一下纸。现在你能看见数字了吗？"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Udah kelihatan. Kalau saya bayar tiga bulan di muka, bisa kurang?",
+        "cn": "已经看得见了。如果我先付三个月，能便宜点吗？（udah = sudah，kelihatan = terlihat）"
+      },
+      {
+        "speaker": "Tari",
+        "id": "Untuk tiga bulan harganya masih sama. Itu kebijakan pemiliknya.",
+        "cn": "一次付三个月还是这个价。这是房东定的规矩。"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Oke. Aku catat dulu biaya kamar dan listriknya. Besok aku kabarin, ya.",
+        "cn": "好。我先记下房费和电费。明天给你消息。（kabarin = kabari）"
+      }
+    ],
+    "practice": {
+      "role": "Anda",
+      "lines": [
+        {
+          "speaker": "Anda",
+          "id": "Mbak, berapa sewa bulanannya?",
+          "cn": "请问月租是多少？"
+        },
+        {
+          "speaker": "Tari",
+          "id": "Satu juta. Kamu juga boleh pakai kipasnya.",
+          "cn": "一百万印尼盾。你也可以用风扇。"
+        },
+        {
+          "speaker": "Anda",
+          "id": "Harganya sudah termasuk token listrik?",
+          "cn": "这个价格已经含电费充值吗？"
+        },
+        {
+          "speaker": "Tari",
+          "id": "Belum. Aku tunjukin meterannya lewat video.",
+          "cn": "还没包含。我开视频给你看电表。"
+        },
+        {
+          "speaker": "Anda",
+          "id": "Layarnya ketutup kertas. Bisa digeser sedikit?",
+          "cn": "屏幕被纸挡住了。能挪开一点吗？"
+        },
+        {
+          "speaker": "Tari",
+          "id": "Udah aku geser. Kelihatan sekarang?",
+          "cn": "我挪开了。现在看得见吗？"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "假设管理员今天无法开视频。请她晚点发清晰的电表照片，确认费用，再问改为先付六个月能否便宜。",
+      "frame": "Bisa kirim …… nanti? Harganya sudah termasuk ……? Kalau saya ……, bisa kurang?",
+      "reference_answer": "Bisa kirim foto meteran yang angkanya tidak ketutup nanti? Harganya sudah termasuk biaya pemakaian kipas? Kalau saya bayar enam bulan di muka, bisa kurang?",
+      "reference_cn": "晚点可以发一张数字没被挡住的电表照片吗？房价已经包含风扇使用费了吗？如果我先付六个月，能便宜点吗？"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Kamu sudah bisa melihat angka setelah Tari menggeser kertas. Apa penyebab angka tadi tidak terlihat?",
+        "options": [
+          "Kertas menutupi layar meteran.",
+          "Angkanya terlalu kecil untuk dibaca.",
+          "Tari menggeser meteran ke bawah.",
+          "Video berhenti sebelum layar terlihat."
+        ],
+        "answer_index": 0,
+        "answer": "Kertas menutupi layar meteran.",
+        "explain": "纸遮住屏幕，用 menutupi。其余三个原因都没有发生。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Ada kertas di depan meteran. Layarnya ___, jadi saya belum bisa baca angkanya.",
+        "options": [
+          "menutupi",
+          "menutup",
+          "ketutup",
+          "tutup"
+        ],
+        "answer_index": 2,
+        "answer": "ketutup",
+        "explain": "layarnya 是被挡住的东西，所以选口语 ketutup。menutupi 用来说什么东西遮住了它。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Kalau meteran prabayar hampir habis, aku harus beli ___.（预付电费充值码）",
+        "answer": "token listrik",
+        "explain": "beli token listrik 表示购买预付电费充值码。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列：如果我先付三个月，能便宜点吗？",
+        "tokens": [
+          "Kalau",
+          "saya bayar",
+          "tiga bulan",
+          "di muka,",
+          "bisa kurang?"
+        ],
+        "answer": "Kalau saya bayar tiga bulan di muka, bisa kurang?",
+        "answer_cn": "如果我先付三个月，能便宜点吗？",
+        "explain": "Kalau 引出付款条件，bisa kurang? 用来询问能否降价。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "sewa bulanan",
+      "token listrik",
+      "ketutup"
+    ],
+    "patterns": [
+      {
+        "pattern": "Harganya sudah termasuk …?",
+        "cn": "价格已经包括……了吗？",
+        "function": "negotiate",
+        "example": "Harganya sudah termasuk token listrik?",
+        "example_cn": "这个价格已经含电费充值吗？"
+      },
+      {
+        "pattern": "Kalau …, bisa kurang?",
+        "cn": "如果……，能便宜点吗？",
+        "function": "negotiate",
+        "example": "Kalau saya bayar tiga bulan di muka, bisa kurang?",
+        "example_cn": "如果我先付三个月，能便宜点吗？"
+      }
+    ]
+  }
+}
