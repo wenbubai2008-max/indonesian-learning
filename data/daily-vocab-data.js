@@ -8304,22 +8304,24 @@ window.DAILY_VOCAB_DB = [
       "19:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-08 19:00",
-    "last_seen": "2026-10-25 18:00",
+    "last_seen": "2026-12-14 18:00",
     "sessions": [
       "19:00",
       "18:00"
     ],
     "dates": [
       "2026-09-08",
-      "2026-10-25"
+      "2026-10-25",
+      "2026-12-14"
     ],
-    "example": "Mataharinya ketutup awan, jadi siang ini nggak terlalu panas.",
-    "example_cn": "太阳被云遮住了，所以今天中午不太热。",
+    "example": "Nomor rumah ketutup daun pakis yang tumbuh di dekat pagar.",
+    "example_cn": "门牌号被栅栏旁的蕨叶挡住了。",
     "lesson_occurrences": [
       "2026-09-08 19:00",
-      "2026-10-25 18:00"
+      "2026-10-25 18:00",
+      "2026-12-14 18:00"
     ]
   },
   {
@@ -25844,24 +25846,26 @@ window.DAILY_VOCAB_DB = [
     "en": "to cover; to cover up",
     "root": "tutup",
     "root_cn": "关；盖",
-    "example": "Dia tertawa untuk menutupi rasa kecewanya, padahal sebenarnya sedih.",
-    "example_cn": "他笑着掩饰自己的失望，其实心里很难过。",
+    "example": "Lengan bajunya menutupi gelang di pergelangan tangan.",
+    "example_cn": "他的袖子遮住了手腕上的手环。",
     "categories": [
       "每日学习",
       "18:00",
       "口语"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-23 18:00",
-    "last_seen": "2026-10-23 18:00",
+    "last_seen": "2026-12-14 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
-      "2026-10-23"
+      "2026-10-23",
+      "2026-12-14"
     ],
     "lesson_occurrences": [
-      "2026-10-23 18:00"
+      "2026-10-23 18:00",
+      "2026-12-14 18:00"
     ]
   },
   {
@@ -36261,6 +36265,81 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-14 08:00"
+    ]
+  },
+  {
+    "word": "sewa bulanan",
+    "cn": "月租；按月租",
+    "en": "monthly rent",
+    "root": "sewa + bulan",
+    "root_cn": "租用＋月",
+    "example": "Untuk kamar ini, sewa bulanan bisa dibayar lewat transfer.",
+    "example_cn": "这间房的月租可以转账支付。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-14 18:00",
+    "last_seen": "2026-12-14 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-14"
+    ],
+    "lesson_occurrences": [
+      "2026-12-14 18:00"
+    ]
+  },
+  {
+    "word": "token listrik",
+    "cn": "预付电费充值码",
+    "en": "prepaid electricity token",
+    "root": "token + listrik",
+    "root_cn": "充值码＋电",
+    "example": "Aku minta adikku bawain struk pembelian token listrik supaya bisa kupakai sebagai bukti kalau ada kerugian akibat transaksi gagal.",
+    "example_cn": "我请弟弟帮我带来买电费充值码的收据，万一交易失败造成损失，可以用来当凭证。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-14 18:00",
+    "last_seen": "2026-12-14 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-14"
+    ],
+    "lesson_occurrences": [
+      "2026-12-14 18:00"
+    ]
+  },
+  {
+    "word": "kipas",
+    "cn": "扇子；风扇",
+    "en": "fan",
+    "root": "kipas",
+    "root_cn": "扇子；风扇",
+    "example": "Atur arah kipas supaya anginnya tidak langsung mengenai meja kerja.",
+    "example_cn": "调整风扇方向，免得风直吹工作台。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-14 18:00",
+    "last_seen": "2026-12-14 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-14"
+    ],
+    "lesson_occurrences": [
+      "2026-12-14 18:00"
     ]
   }
 ];

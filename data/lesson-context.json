@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-14",
-    "session": "pm",
-    "time": "18:00",
-    "day": 115
+    "date": "2026-12-15",
+    "session": "am",
+    "time": "08:00",
+    "day": 116
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-14T09:41:18.265Z",
-    "lesson_watermark": "2026-12-14 08:00",
+    "runtime_generated_at": "2026-12-14T10:35:53.634Z",
+    "lesson_watermark": "2026-12-14 18:00",
     "index_updated": "2026-12-14",
-    "runtime_hash": "b55fa822b7ec2a53d5911024fc30e1d705ab6d95473954e012c6095e05482bf8",
-    "index_hash": "b1bf3e40dcd56f9c60a98bc9c03971e53cee9cfba8d51a50b4f75ce7dcc99fb7",
+    "runtime_hash": "756991d5b4deed627a38e50170d351b9357f1707dee63d502072353745a0006d",
+    "index_hash": "9d4a73863af0dcd6b5e6d88a9408d2ced4f52dfa337455d56ccc5a59508c5aea",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -50,20 +50,16 @@
   "candidates": {
     "new_dont": [
       [
-        "sewa bulanan",
-        "月租"
+        "deposit",
+        "押金"
       ],
       [
-        "token listrik",
-        "预付费电充值码"
+        "perjanjian sewa",
+        "租赁合同"
       ],
       [
         "membicarakan",
         "讨论 / 谈论"
-      ],
-      [
-        "kipas",
-        "扇子"
       ],
       [
         "sekaligus",
@@ -2041,16 +2037,6 @@
         "年纪（旧词，现在多见于固定说法）"
       ],
       [
-        "menutupi",
-        3,
-        0,
-        "",
-        "2026-12-02T08:53:56.521Z",
-        "盖住；遮住；掩盖",
-        "tutup",
-        "关；盖"
-      ],
-      [
         "lesung pipit",
         2,
         0,
@@ -2221,16 +2207,6 @@
         "结束；末尾"
       ],
       [
-        "ketutup",
-        3,
-        0,
-        "",
-        "2026-11-14T08:26:26.920Z",
-        "被盖住；被其他事情淹没而没注意到（口语）",
-        "tutup",
-        "关闭；盖住"
-      ],
-      [
         "malahan",
         3,
         0,
@@ -2278,6 +2254,26 @@
         "2026-12-05T15:06:07.363Z",
         "湿；湿的",
         "basah",
+        ""
+      ],
+      [
+        "berawan",
+        3,
+        0,
+        "",
+        "2026-12-05T15:06:10.853Z",
+        "多云的",
+        "awan",
+        "云"
+      ],
+      [
+        "cerah",
+        3,
+        0,
+        "",
+        "2026-12-05T15:06:12.696Z",
+        "晴朗；明亮；（颜色）鲜亮",
+        "cerah",
         ""
       ],
       [
@@ -2641,44 +2637,24 @@
         "合同；租用"
       ],
       [
-        "kamar mandi dalam",
-        1,
-        1,
-        "2026-12-14T03:01:08.534Z",
-        "2026-12-14T03:03:44.989Z",
-        "房内独立卫浴",
-        "kamar mandi + dalam",
-        "卫浴间＋里面"
-      ],
-      [
-        "mengarahkan",
-        1,
-        1,
-        "2026-12-14T02:34:10.396Z",
-        "2026-12-14T02:34:10.396Z",
-        "指导 / 导向",
-        "arah",
-        "方向"
-      ],
-      [
-        "ngambek",
-        1,
-        1,
-        "2026-12-14T02:34:48.214Z",
-        "2026-12-14T02:34:48.214Z",
-        "闹别扭；赌气",
-        "ngambek",
-        "赌气；闹别扭"
-      ],
-      [
-        "rahasia",
+        "sewa bulanan",
         2,
         0,
         "",
-        "2026-11-23T04:42:34.002Z",
-        "秘密；机密",
-        "rahasia",
-        "秘密"
+        "",
+        "月租；按月租",
+        "sewa + bulan",
+        "租用＋月"
+      ],
+      [
+        "token listrik",
+        2,
+        0,
+        "",
+        "",
+        "预付电费充值码",
+        "token + listrik",
+        "充值码＋电"
       ]
     ],
     "focus": [
@@ -2957,34 +2933,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-12-07",
-      "session": "am",
-      "review_core": [
-        "singkat",
-        "nentuin",
-        "ngepasin",
-        "darurat",
-        "membutuhkan"
-      ],
-      "new_words": [
-        "bpjs",
-        "poli"
-      ]
-    },
-    {
-      "date": "2026-12-07",
-      "session": "pm",
-      "review_core": [
-        "menempel",
-        "mengetahui"
-      ],
-      "new_words": [
-        "tensi",
-        "meriang",
-        "sesak"
-      ]
-    },
-    {
       "date": "2026-12-08",
       "session": "am",
       "review_core": [
@@ -3162,73 +3110,34 @@
         "kontrakan",
         "kamar mandi dalam"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "session": "pm",
+      "review_core": [
+        "ketutup",
+        "menutupi"
+      ],
+      "new_words": [
+        "sewa bulanan",
+        "token listrik",
+        "kipas"
+      ]
     }
   ],
   "previous_pm": {
-    "date": "2026-12-13",
-    "new_words": [],
-    "review_core": [
-      "nyelip",
-      "nyelipin",
-      "bentrok",
-      "pingsan",
-      "dompet"
-    ]
-  },
-  "same_day_am": {
     "date": "2026-12-14",
-    "vocab": [
-      [
-        "kontrakan",
-        "出租屋；租来的住处",
-        "rental house; rented place",
-        "kontrak",
-        "合同；租用"
-      ],
-      [
-        "kamar mandi dalam",
-        "房内独立卫浴",
-        "private bathroom inside the room",
-        "kamar mandi + dalam",
-        "卫浴间＋里面"
-      ],
-      [
-        "kurangi",
-        "减少；减掉",
-        "reduce; cut down",
-        "kurang",
-        "少；不足"
-      ],
-      [
-        "mengarahkan",
-        "指路；引导方向",
-        "to direct; to guide",
-        "arah",
-        "方向"
-      ],
-      [
-        "ngambek",
-        "闹别扭；赌气",
-        "to sulk",
-        "ambek",
-        "赌气"
-      ],
-      [
-        "rahasia",
-        "秘密；不便公开的事",
-        "secret",
-        "rahasia",
-        "秘密"
-      ]
+    "new_words": [
+      "sewa bulanan",
+      "token listrik",
+      "kipas"
     ],
-    "review_vocab": [
-      "berhasil",
-      "menghasilkan",
-      "saking",
-      "penggunaan",
-      "kejadian"
+    "review_core": [
+      "ketutup",
+      "menutupi"
     ]
   },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
