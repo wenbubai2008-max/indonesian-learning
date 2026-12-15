@@ -858,6 +858,27 @@ try {
     okNew(hv.includes("RC_STORE='indo_recall_first_v1'")&&!/RC_STORE='indo_lesson_recall_v1'/.test(hv)&&hv.includes('vcRecall')&&hv.includes('data-rc-rate')&&hv.includes('wp.recordLessonWrong(w,item)')&&hv.includes("if(!x||!x.phase||!Array.isArray(x.vocab))return [];")&&peekBranch.includes('st.p.push(k)')&&!/rcSignal\s*\(|recordLessonWrong\s*\(/.test(peekBranch)&&rateBranch.includes("if(r==='bad')rcSignal("),'review lessons: peeking only stores local observation, explicit 忘了 alone records lesson error');
   }
 
+  // Reading recall is independent of the presence of old vocabulary cards.
+  if(process.env.GUARD_BASELINE_TREE!=='1'){
+    const hv=read('data/history-v2.js'),vm=require('vm');
+    const ctx={lfNorm:w=>String(w).toLowerCase(),rcKeyOf:x=>x.date+'-'+x.session,rcGet:()=>({r:{},p:[],sig:[]}),rcMeaning:(_,w)=>w==='basah'?'湿的':'',esc2:s=>String(s),attr:s=>String(s),displayText:s=>s,lfMarkText:s=>s};
+    try{
+      const cut=(a,b)=>{const start=hv.indexOf(a),end=hv.indexOf(b,start+1);if(start<0||end<0)throw new Error('missing renderer '+a);return hv.slice(start,end)};
+      vm.createContext(ctx);
+      vm.runInContext(cut('function rcOldWords(x)','function rcMeaning(x,w)')+cut('function rcSetup(x)','function vcRcCls(w)')+cut('function rcReading(html,R)','if(!window.__rcRecallBound)')+cut('function readingBody(x,f)','// 2026-11-16 (user decision, REVIEW-PHASE.md 2.1)')+';this.setup=rcSetup;this.render=readingBody;',ctx);
+      const base={date:'2026-12-15',session:'am',phase:{theme_id:'housing'},vocab:[{word:'deposit'}],cycle_vocab:[],review_vocab:['basah'],reading:{text:'Dinding masih basah.',cn:'墙还湿着。'}};
+      const a=ctx.setup(base),html=ctx.render(base,null);
+      ok(a&&a.cards.size===0&&a.peek.has('basah')&&html.includes('data-rc-cn-toggle')&&html.includes('dailyFixTranslation rcFold')&&html.includes('data-rc-peek="basah"'),'review reading: zero old cards still folds Chinese and enables review-word lookup');
+      const mixed={...base,cycle_vocab:['deposit']},m=ctx.setup(mixed);
+      ok(m&&m.cards.has('deposit')&&m.peek.has('basah')&&ctx.render(mixed,null).includes('data-rc-cn-toggle'),'review reading: mixed old/new cards retain existing recall');
+      const empty={...base,review_vocab:[]};
+      ok(ctx.render(empty,null).includes('data-rc-cn-toggle')&&ctx.setup(empty).cards.size===0,'review reading: no old/review words still folds Chinese');
+      const historic={...base,phase:undefined};
+      ok(ctx.setup(historic)===null&&!ctx.render(historic,null).includes('data-rc-cn-toggle'),'historical reading without phase retains original display');
+      ok(hv.includes('VC_RECALL&&VC_RECALL.cards.size?'),'all-new vocabulary cards do not show old-card recall hint');
+    }catch(e){ok(false,'review reading renderer regression: '+e.message)}
+  }
+
   // 2026-11-16 (REGRESSION-GUARD §52): slim review-phase PM back half + dialogue "藏台词" practice.
   {
     const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
