@@ -85,7 +85,7 @@ const repo=path.resolve(__dirname,'..','..');
   // GitHub writes only in the pre-generator windows (Jakarta 06:40-07:15, 10:40-11:15, 16:40-17:20, 21:00-21:10).
   {
     const calls=[],realFetch=globalThis.fetch;
-    globalThis.fetch=async(u,o)=>{calls.push((o&&o.method||'GET')+' '+u);return (o&&o.method==='PUT')?new Response('{}',{status:200}):new Response('{}',{status:404});};
+    globalThis.fetch=async(u,o)=>{calls.push((o&&o.method||'GET')+' '+u);return (o&&o.method==='PUT')?new Response('{}',{status:200}):new Response(JSON.stringify({sha:'test-backup',encoding:'base64',content:Buffer.from(JSON.stringify({version:1,words:{}})).toString('base64')}),{status:200});};
     const genv=Object.assign({},env,{GITHUB_TOKEN:'t'});
     const tick=async(utcH,utcM)=>{const jobs=[];kv.set('weakness-state-v1',JSON.stringify({version:1,updated_at:'2026-10-14T05:00:00.000Z',dirty:true,words:{x:{word:'x'}}}));calls.length=0;
       await worker.scheduled({scheduledTime:Date.UTC(2026,9,14,utcH,utcM)},genv,{waitUntil:p=>jobs.push(p)});await Promise.all(jobs);return calls.some(c=>c.startsWith('PUT'));};
@@ -139,6 +139,45 @@ const repo=path.resolve(__dirname,'..','..');
     rejectPost=false;await b.win.WeaknessSync.syncNow();
     assert.equal(JSON.parse(store.get('indo_weak_sync_pending_v1')),false,'successful normal upload acknowledges queue');
     assert.equal(Object.keys(JSON.parse(store.get('indo_weak_sync_dirty_v1'))).length,0);
+  }
+  // Test the production Worker with a fresh synthetic KV; no real account writes.
+  {
+    const realFetch=globalThis.fetch,kv2=new Map(),writes=[],calls=[];
+    const env2={...env,GITHUB_TOKEN:'test',WEAK_SYNC_KV:{get:async(k)=>{await new Promise(r=>setImmediate(r));return kv2.has(k)?JSON.parse(kv2.get(k)):null},put:async(k,v)=>{await new Promise(r=>setImmediate(r));writes.push(k);kv2.set(k,v)}}};
+    const backup={version:1,updated_at:'2026-12-01T00:00:00.000Z',words:{old:{word:'old',updated_at:'2026-12-01T00:00:00.000Z'}}};
+    let remote=backup,broken=false,rawMode=false;
+    globalThis.fetch=async(u,o={})=>{
+      calls.push([u,o.method||'GET']);
+      if(o.method==='PUT')return new Response('{}',{status:200});
+      if(broken)return new Response('broken',{status:503});
+      if(u.includes('/git/blobs/'))return new Response(JSON.stringify(remote));
+      return new Response(JSON.stringify(rawMode?{sha:'test-sha',encoding:'none',content:''}:{sha:'test-sha',encoding:'base64',content:Buffer.from(JSON.stringify(remote)).toString('base64')}));
+    };
+    const request=(url,body)=>worker.fetch(new Request('https://w.example'+url,{method:body===undefined?'GET':'POST',headers:{'x-sync-key':'k','content-type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)}),env2);
+    const word=k=>({word:k,updated_at:'2026-12-14T00:00:00.000Z'});
+    try{
+      broken=true;assert.equal((await request('/sync',{words:{a:word('a')}})).status,500);assert.equal(writes.length,0,'unavailable backup cannot create a partial KV state');
+      broken=false;rawMode=true;
+      const batch=Object.fromEntries(Array.from({length:3001},(_,i)=>['w'+i,word('w'+i)]));
+      assert.equal((await request('/sync',{words:batch})).status,200);
+      let data=await (await request('/state')).json();assert.equal(Object.keys(data.words).length,3002);assert.ok(data.words.old&&data.words.w3000,'first POST restores old records and accepts all 3001 new ones');
+      assert.ok(calls.some(([u])=>u.endsWith('/git/blobs/test-sha')),'large backup uses exact raw blob SHA');
+      const n=writes.length;await request('/sync',{words:batch});assert.equal(writes.length,n,'identical upload does not rewrite KV');
+      await Promise.all([request('/sync',{words:{a:word('a')}}),request('/sync',{words:{b:word('b')}})]);
+      data=await (await request('/state')).json();assert.ok(data.words.a&&data.words.b,'same-isolate concurrent uploads retain both records');
+      const large=Object.fromEntries(Array.from({length:10001},(_,i)=>['x'+i,word('x'+i)]));
+      const before=writes.length;assert.equal((await request('/sync',{words:large})).status,413);assert.equal(writes.length,before,'oversize request is rejected atomically');
+      const trains=Object.fromEntries(Array.from({length:5001},(_,i)=>['t'+i,{last:i+1}]));
+      assert.equal((await request('/training',{modes:{quick:trains}})).status,200);
+      assert.equal(Object.keys((await (await request('/training')).json()).modes.quick).length,5001);
+      await Promise.all([request('/training',{modes:{listen:{a:{last_at:1}}}}),request('/training',{modes:{listen:{b:{last_at:2}}}})]);
+      const t=await (await request('/training')).json();assert.ok(t.modes.listen.a&&t.modes.listen.b);
+      assert.equal((await request('/training',{modes:{quick:{bad:{last:1,extra:'x'.repeat(4001)}}}})).status,413);
+      remote={...backup,words:{...backup.words,unseen:word('unseen')}};
+      const puts=calls.filter(x=>x[1]==='PUT').length;assert.equal((await request('/flush',{})).status,500);assert.equal(calls.filter(x=>x[1]==='PUT').length,puts,'partial state must not overwrite a more complete backup');
+      remote=backup;assert.equal((await request('/flush',{})).status,200);
+      kv2.set('weakness-state-v1',JSON.stringify({invalid:true}));assert.equal((await request('/sync',{words:{z:word('z')}})).status,500,'malformed KV is never overwritten');
+    }finally{globalThis.fetch=realFetch;}
   }
   // Unauthorized requests are rejected by the Worker.
   const res=await worker.fetch(new Request('https://w.example/training',{headers:{'x-sync-key':'bad'}}),env);
