@@ -1268,7 +1268,7 @@ try {
       'lesson completion syncs through /training only after the Worker announces modes.done');
     okNew(read('cloudflare/WEAKNESS_SYNC_SETUP.md').includes('2026-12-07 更新：“我学完了”跨设备同步'),'Worker setup notes say a redeploy is needed for completion sync');
     if(process.env.GUARD_BASELINE_TREE!=='1'){
-      try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-training-sync.js')],{stdio:'pipe'});ok(true,'training sync tests incl. lesson completion')}
+      try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-training-sync.js')],{stdio:'pipe'});ok(true,'training sync tests: lesson completion, full change detection and bounded durable pagehide retries')}
       catch(e){ok(false,'training sync tests: '+String(e.stderr||e.message).slice(0,300))}
     }
   }

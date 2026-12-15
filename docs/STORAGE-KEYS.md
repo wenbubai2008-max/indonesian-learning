@@ -19,6 +19,8 @@
 | `indo_weak_pool_v1` | **弱项池（主数据）**：每个词的状态（active / mastered）、原因（reasons）、答错次数、最近复习时间等。与仓库 `data/weakness-sync.json` 的 `words` 同构 | 对象：小写单词 → 记录（`word`、`status`、`reasons[]`、`wrong_count`、`right_streak`、`last_wrong`、`last_review`、`last_mastered`、`updated_at`…） | `weakness-pool.js`（`save()`；批量导入用 `importRecords`） | 几乎所有模块通过 `window.WeaknessPool` 读取 |
 | `indo_weak_sync_shadow_v1` | 云同步的"上次同步时的快照"，用来判断本机有哪些词变了 | 对象：小写单词 → 该词记录的签名字符串 | `weakness-sync-client.js` | 同左；丢失后会由 `refreshShadow()` 重新生成 |
 | `indo_weak_sync_meta_v1` | 每个词的最后修改时间，用于云端/本机冲突时"新的覆盖旧的" | 对象：小写单词 → `{updated_at: ISO 时间}` | `weakness-sync-client.js` | 同左 |
+| `indo_weak_sync_dirty_v1` | 未确认上传的本机变更词，关页时仅尝试发送不超过 48 KiB 的子集 | 对象：小写单词 → 变更后的签名；普通上传确认后按已发送签名清除 | `weakness-sync-client.js` | 同左 |
+| `indo_weak_sync_pending_v1` | 是否仍需补传弱项；关页的部分上传不清除标记，重开页面后补传 | 布尔值；普通上传确认且无更新才清除 | `weakness-sync-client.js` | 同左 |
 | `indo_weak_sync_config_v1` | 同步服务地址和密钥（**机密**） | 对象：`{endpoint, key}` | `weakness-sync-client.js`（`configure`）、`sync-device-setup.js`（扫码设置） | `weakness-sync-client.js`、`training-sync-client.js`、`sync-device-setup.js`（生成二维码） |
 | `indo_weak_sync_device_v1` | 本设备编号 | 字符串 | `weakness-sync-client.js` | `weakness-sync-client.js`、`training-sync-client.js` |
 | `indo_training_sync_meta_v1` | 三个训练进度的同步进度（已推送到哪个时间、服务端是否支持） | 对象：`{pushed: {quick, listen, auto, recall: 毫秒时间戳}, last_push, last_pull（2026-10-25：最近一次成功拉取，词汇画像观察面板据此判断数据是否完整）, unsupported_until, recall_supported: 服务端 GET /training 是否返回 modes.recall}` | `training-sync-client.js`（`sync-device-setup.js` 也会引用） | 同左 |

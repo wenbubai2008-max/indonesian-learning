@@ -91,16 +91,17 @@
     if(res&&res.ok){const m2=meta();if(doneNew.length)m2.done_pushed=[...new Set([...(Array.isArray(m2.done_pushed)?m2.done_pushed:[]),...doneNew])].sort().slice(-1000);m2.pushed=Object.assign({},m2.pushed||{},next);m2.last_push=new Date().toISOString();writeObj(META_KEY,m2);}
     return n;
   }
-  function signature(){return Object.keys(MODES).map(m=>MODES[m].key).concat(RECALL_KEY).map(k=>{const s=localStorage.getItem(k)||'';return s.length+':'+s.slice(-64);}).join('|')+'|done:'+doneKeys().length;}
+  function signature(){return JSON.stringify([Object.keys(MODES).map(m=>MODES[m].key).concat(RECALL_KEY).map(k=>localStorage.getItem(k)||''),doneKeys()]);}
   function recallStatus(){const c=cfg();return c.endpoint&&c.key&&meta().recall_supported?'synced':'local';}
   async function run(){
     const c=cfg();if(busy||!c.endpoint||!c.key||!supported())return;
     busy=true;
-    try{await pull();await push();lastSig=signature();}catch(e){}finally{busy=false;}
+    try{await pull();const sentSig=signature();await push();if(supported())lastSig=sentSig;}catch(e){}finally{busy=false;}
   }
   function schedule(){clearTimeout(timer);timer=setTimeout(run,DEBOUNCE_MS);}
-  Object.keys(MODES).map(m=>MODES[m].event).concat('lesson-recall-updated').forEach(ev=>window.addEventListener(ev,e=>{if(!(e&&e.detail&&e.detail.source==='training-sync'))schedule();}));
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&signature()!==lastSig)run();});
+  Object.keys(MODES).map(m=>MODES[m].event).concat('lesson-recall-updated','listening-answer-recorded').forEach(ev=>window.addEventListener(ev,e=>{if(!(e&&e.detail&&e.detail.source==='training-sync'))schedule();}));
+  window.addEventListener('online',()=>schedule());
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')schedule();else if(signature()!==lastSig)run();});
   setInterval(()=>{if(signature()!==lastSig)schedule();},60000);
   window.TrainingSync={run,pull,push,mergeMode,mergeRecallWords,recallStatus};
   if(document.readyState==='complete')setTimeout(run,2000);else window.addEventListener('load',()=>setTimeout(run,2000),{once:true});
