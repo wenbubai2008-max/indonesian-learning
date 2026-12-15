@@ -75,6 +75,35 @@ async function connect(url){
  const status=(s,t)=>evalJS("document.getElementById("+JSON.stringify(s+'Status')+")?.textContent==="+JSON.stringify(t));
  const lessonVisible=s=>evalJS("document.getElementById('daily')?.classList.contains('active')&&document.getElementById('dailyTitle')?.textContent==="+JSON.stringify(lessons[s].title)+"&&document.querySelectorAll('#dailyBody .dailyFixSec').length>0");
  const navHome=()=>click('#daily .navHome');
+ const testOrder=async()=>{
+   const q='#dailyBody .dailyLightOrder',top=q+' .dailyLightTokenWrap',bottom=q+' .dailyLightOrderOut';
+   await wait(()=>evalJS("!!document.querySelector('#dailyBody .dailyLightOrder .dailyLightTokenWrap button')"),'sentence order exercise rendered');
+   const tokens=await evalJS("Array.from(document.querySelectorAll("+JSON.stringify(top+' button')+"),b=>b.dataset.token)");
+   assert(tokens.length>=2,'order exercise has multiple tokens');
+   await click(top+' button');
+   assert.equal(await evalJS("document.querySelectorAll("+JSON.stringify(top+' button')+").length"),tokens.length-1,'selected token disappears from source');
+   assert.equal(await evalJS("document.querySelector("+JSON.stringify(bottom+' button')+").dataset.token"),tokens[0],'selected token is clickable in answer area');
+   await click(top+' button');
+   assert.deepEqual(await evalJS("JSON.parse(document.querySelector("+JSON.stringify(q)+").dataset.order)"),tokens.slice(0,2),'selected words retain click order');
+   await click(bottom+' button');
+   assert.deepEqual(await evalJS("JSON.parse(document.querySelector("+JSON.stringify(q)+").dataset.order)"),[tokens[1]],'clicking answer token returns it to source');
+   assert.equal(await evalJS("document.querySelectorAll("+JSON.stringify(top+' button')+").length"),tokens.length-1,'one returned token visible above');
+   await click(q+' button[onclick*="dailyLightOrderReset"]');
+   assert.equal(await evalJS("document.querySelectorAll("+JSON.stringify(bottom+' button')+").length"),0,'reset clears selected tokens');
+   assert.deepEqual((await evalJS("Array.from(document.querySelectorAll("+JSON.stringify(top+' button')+"),b=>b.dataset.token)")).sort(),tokens.slice().sort(),'reset restores all token instances including duplicates');
+   // Use the original question's canonical token list to verify grading without changing the answer rule.
+   const expected=await evalJS("JSON.parse(document.querySelector("+JSON.stringify(top)+").dataset.tokens)");
+   for(const token of expected){
+     const pos=await evalJS("Array.from(document.querySelectorAll("+JSON.stringify(top+' button')+")).findIndex(b=>b.dataset.token==="+JSON.stringify(token)+")");
+     assert(pos>=0,'every canonical token available');await click(top+' button:nth-child('+(pos+1)+')');
+   }
+   await click(q+' button[onclick*="dailyLightOrderCheck"]');
+   assert(await evalJS("document.querySelector("+JSON.stringify(q+' .dailyFixFeedback')+").textContent.startsWith('顺序正确')"),'original correct order is accepted');
+   await click(bottom+' button');
+   assert.equal(await evalJS("document.querySelector("+JSON.stringify(q+' .dailyFixFeedback')+").textContent"),'','editing clears outdated feedback');
+   console.log('BROWSER PASS: sentence order move, return, reset, original grading');
+ };
+
  await c('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
  await c('Page.navigate',{url:origin+prefix+'index.html'});
  await wait(()=>evalJS("typeof openHomeLesson==='function'&&document.readyState==='complete'"),'homepage ready while bank responses would be blocked');
@@ -101,6 +130,7 @@ async function connect(url){
  assert(requests.some(p=>p.endsWith('/history-v2.js')),'lesson renderer requested on real course entry');
  assert(!requests.some(p=>p.endsWith('/home-learning-upgrade-v2.js')||p.endsWith('/reading-word-lookup.js')),'course entry does not request quick or lookup UI');
  assert(holdBank,'lesson opens while both full bank responses are still blocked');
+ await testOrder();
  assert(!requests.includes(prefix+'data/vocab-data.js'),'ordinary course never requests the old base bank');
  await wait(()=>evalJS("!!document.querySelector('#dailyBody .dailyFixChoice[data-correct=\"1\"]')"),'actual lesson test available while banks held');
  await click('#dailyBody .dailyFixChoice[data-correct="1"]');
@@ -124,6 +154,7 @@ async function connect(url){
  assert(await trainingLayout(),'390px profile header and all three compact shortcuts remain in one row');
  assert(await status('am','已完成'),'local completed record survives reload');
  await click('#pmEntry');await wait(()=>lessonVisible('pm'),'mobile PM entry');
+ await testOrder();
  await navHome();await click('#amEntry');await wait(()=>lessonVisible('am'),'mobile AM entry');
  console.log('BROWSER PASS: mobile 390px, completion record, real AM/PM clicks');
  await navHome();
