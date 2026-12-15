@@ -25,7 +25,7 @@
   // is shared too, once the Worker answers GET /training with modes.done (Worker redeployed). Completion is only ever added.
   const DONE_RE=/^done_(\d{4}-\d{2}-\d{2}_(?:am|pm))$/;
   function doneKeys(){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),m=DONE_RE.exec(k||'');if(m&&localStorage.getItem(k)==='1')out.push(m[1]);}}catch(e){}return out.sort();}
-  let timer=null,busy=false,lastSig='';
+  let timer=null,busy=false,lastSig='',remoteModes=null;
   function norm(s){return String(s||'').trim().toLowerCase();}
   function ts(v){if(!v)return 0;if(typeof v==='number')return v;const n=Date.parse(String(v).replace(' ','T'));return Number.isFinite(n)?n:0;}
   function readObj(k){try{const x=JSON.parse(localStorage.getItem(k)||'{}');return x&&typeof x==='object'&&!Array.isArray(x)?x:{};}catch(e){return {};}}
@@ -43,7 +43,20 @@
     });
     return {merged:out,changed};
   }
-  function delta(local,field,since){const out={};Object.keys(local).forEach(k=>{const r=local[k];if(r&&typeof r==='object'&&ts(r[field])>since)out[k]=r;});return out;}
+  function indexed(rows){const out=Object.create(null);Object.keys(rows||{}).forEach(k=>{out[norm(k)]=rows[k]});return out;}
+  function delta(local,field,remote){const out={},index=indexed(remote);Object.keys(local).forEach(k=>{const r=local[k],old=index[norm(k)];if(r&&typeof r==='object'&&(!old||ts(r[field])>ts(old[field])))out[k]=r;});return out;}
+  function recallDelta(local,remote){
+    const out={},index=indexed(remote),merge=window.LessonRecall?.mergeRecord;
+    Object.keys(local).forEach(k=>{
+      const r=local[k],old=index[norm(k)];
+      if(!r)return;
+      if(!old){out[k]=r;return;}
+      if(typeof merge==='function'){
+        const merged=merge(old,r),canonical=merge(null,old);
+        if(JSON.stringify(merged)!==JSON.stringify(canonical))out[k]=r;
+      }else if(recallTs(r)>recallTs(old))out[k]=r;
+    });return out;
+  }
   async function call(method,body){
     const c=cfg();if(!c.endpoint||!c.key)return null;
     const res=await fetch(c.endpoint+'/training',{method,headers:{'content-type':'application/json','x-sync-key':c.key},body:body?JSON.stringify(body):undefined,cache:'no-store'});
@@ -53,7 +66,9 @@
   }
   function supported(){const m=meta();return !(m.unsupported_until&&Date.now()<m.unsupported_until);}
   async function pull(){
-    const data=await call('GET');if(!data||!data.modes)return 0;
+    remoteModes=null;const data=await call('GET');if(!data)return 0;
+    if(!data.modes||typeof data.modes!=='object'||Array.isArray(data.modes))throw Error('training sync invalid response');
+    remoteModes=data.modes;
     // 2026-10-25: remember the last successful pull so the ability panel can say whether its numbers are complete.
     {const m=meta();m.last_pull=new Date().toISOString();writeObj(META_KEY,m);}
     let total=0;
@@ -73,22 +88,30 @@
     return total;
   }
   async function push(){
+    if(!remoteModes)await pull();if(!remoteModes)return 0;
+    const remote=remoteModes;remoteModes=null;
     const m=meta(),since=m.pushed||{},modes={},next={};let n=0;
     Object.keys(MODES).forEach(mode=>{
-      const def=MODES[mode],d=delta(readObj(def.key),def.field,Number(since[mode]||0));
+      const def=MODES[mode],d=delta(readObj(def.key),def.field,remote[mode]);
       const keys=Object.keys(d);if(!keys.length)return;modes[mode]=d;n+=keys.length;
       next[mode]=Math.max(Number(since[mode]||0),...keys.map(k=>ts(d[k][def.field])));
     });
     if(m.recall_supported){
-      const words=readObj(RECALL_KEY).words||{},since0=Number(since.recall||0),d={};
-      Object.keys(words).forEach(k=>{if(recallTs(words[k])>since0)d[k]=words[k];});
+      const words=readObj(RECALL_KEY).words||{},since0=Number(since.recall||0),d=recallDelta(words,remote.recall);
       const keys=Object.keys(d);if(keys.length){modes.recall=d;n+=keys.length;next.recall=Math.max(since0,...keys.map(k=>recallTs(d[k])));}
     }
     let doneNew=[];
-    if(m.done_supported){const sent=new Set(Array.isArray(m.done_pushed)?m.done_pushed:[]);doneNew=doneKeys().filter(k=>!sent.has(k));if(doneNew.length){const at=Date.now();modes.done=Object.fromEntries(doneNew.map(k=>[k,{at}]));n+=doneNew.length;}}
+    if(m.done_supported){doneNew=doneKeys().filter(k=>!Object.prototype.hasOwnProperty.call(remote.done||{},k));if(doneNew.length){const at=Date.now();modes.done=Object.fromEntries(doneNew.map(k=>[k,{at}]));n+=doneNew.length;}}
     if(!n)return 0;
-    const res=await call('POST',{modes,device_id:localStorage.getItem(DEVICE_KEY)||''});
-    if(res&&res.ok){const m2=meta();if(doneNew.length)m2.done_pushed=[...new Set([...(Array.isArray(m2.done_pushed)?m2.done_pushed:[]),...doneNew])].sort().slice(-1000);m2.pushed=Object.assign({},m2.pushed||{},next);m2.last_push=new Date().toISOString();writeObj(META_KEY,m2);}
+    const entries=Object.entries(modes).map(([mode,rows])=>[mode,Object.entries(rows)]);
+    const count=Math.max(...entries.map(([,rows])=>Math.ceil(rows.length/5000)));
+    for(let i=0;i<count;i++){
+      if(i)await new Promise(resolve=>setTimeout(resolve,1200));
+      const part=Object.fromEntries(entries.filter(([,rows])=>rows.length>i*5000).map(([mode,rows])=>[mode,Object.fromEntries(rows.slice(i*5000,(i+1)*5000))]));
+      const res=await call('POST',{modes:part,device_id:localStorage.getItem(DEVICE_KEY)||''});
+      if(!res||!res.ok)throw Error('training sync not acknowledged');
+    }
+    {const m2=meta();if(doneNew.length)m2.done_pushed=[...new Set([...(Array.isArray(m2.done_pushed)?m2.done_pushed:[]),...doneNew])].sort().slice(-1000);m2.pushed=Object.assign({},m2.pushed||{},next);m2.last_push=new Date().toISOString();writeObj(META_KEY,m2);}
     return n;
   }
   function signature(){return JSON.stringify([Object.keys(MODES).map(m=>MODES[m].key).concat(RECALL_KEY).map(k=>localStorage.getItem(k)||''),doneKeys()]);}
@@ -96,7 +119,7 @@
   async function run(){
     const c=cfg();if(busy||!c.endpoint||!c.key||!supported())return;
     busy=true;
-    try{await pull();const sentSig=signature();await push();if(supported())lastSig=sentSig;}catch(e){}finally{busy=false;}
+    try{await pull();if(!remoteModes)return;const sentSig=signature();await push();if(supported())lastSig=sentSig;}catch(e){}finally{busy=false;}
   }
   function schedule(){clearTimeout(timer);timer=setTimeout(run,DEBOUNCE_MS);}
   Object.keys(MODES).map(m=>MODES[m].event).concat('lesson-recall-updated','listening-answer-recorded').forEach(ev=>window.addEventListener(ev,e=>{if(!(e&&e.detail&&e.detail.source==='training-sync'))schedule();}));

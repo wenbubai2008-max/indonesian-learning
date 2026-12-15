@@ -109,6 +109,7 @@
   function renderPage(id){
     const el=document.getElementById(id)||document.getElementById('home');
     if(!el)return;
+    const from=currentPage();if(from!==el.id&&(from==='extensive'||from==='listeningWords')){if(typeof window.stopIndonesianSpeech==='function')window.stopIndonesianSpeech();else try{window.speechSynthesis.cancel();}catch(e){}}
     document.querySelectorAll('.page').forEach(function(x){x.classList.remove('active');});
     el.classList.add('active');
     const actual=el.id;const app=document.querySelector('.app');if(app)app.classList.toggle('learningMode',actual==='daily');
