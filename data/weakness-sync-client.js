@@ -6,8 +6,8 @@
   const META_KEY='indo_weak_sync_meta_v1';
   const SHADOW_KEY='indo_weak_sync_shadow_v1';
   const DEVICE_KEY='indo_weak_sync_device_v1';
-  const DEBOUNCE_MS=10000;
-  let timer=null,applyingRemote=false,readingPool=false,pending=false,lastMessage='';
+  const DEBOUNCE_MS=10000,DIRTY_KEY='indo_weak_sync_dirty_v1',PENDING_KEY='indo_weak_sync_pending_v1',HIDE_BUDGET=48*1024;
+  let timer=null,applyingRemote=false,readingPool=false,pending=false,lastMessage='',revision=0,pushTask=null;
 
   function parse(key,fallback){try{return JSON.parse(localStorage.getItem(key)||'')||fallback;}catch(e){return fallback;}}
   function save(key,val){localStorage.setItem(key,JSON.stringify(val));}
@@ -58,8 +58,9 @@
   function detectLocalChanges(){
     if(applyingRemote||readingPool)return false;
     const p=pool();if(!p)return false;
-    const old=parse(SHADOW_KEY,{}),x=currentMaps(),meta=x.meta,now=new Date().toISOString();let changed=false;
-    Object.keys(x.shadow).forEach(function(k){if(old[k]!==x.shadow[k]){meta[k]={updated_at:now};changed=true;}});
+    const old=parse(SHADOW_KEY,{}),x=currentMaps(),meta=x.meta,now=new Date().toISOString(),dirty=parse(DIRTY_KEY,{});let changed=false;
+    Object.keys(x.shadow).forEach(function(k){if(old[k]!==x.shadow[k]){meta[k]={updated_at:now};dirty[k]=x.shadow[k];changed=true;}});
+    if(changed)save(DIRTY_KEY,dirty);
     save(META_KEY,meta);save(SHADOW_KEY,x.shadow);return changed;
   }
 
@@ -143,12 +144,39 @@
     const x=currentMaps();
     return {version:1,device_id:deviceId(),client_time:new Date().toISOString(),words:x.words};
   }
+  // A pagehide request must fit the browser's shared keepalive budget. It is
+  // best effort only; retain the durable queue until a normal upload succeeds.
+  function hidePayload(full,dirty){
+    const part=Object.assign({},full,{words:{}}),enc=new TextEncoder();
+    let size=enc.encode(JSON.stringify(part)).length;
+    for(const k of Object.keys(dirty)){
+      if(!full.words[k])continue;
+      const extra=enc.encode(JSON.stringify(k)+':'+JSON.stringify(full.words[k])).length+1;
+      if(size+extra>HIDE_BUDGET)continue;
+      part.words[k]=full.words[k];size+=extra;
+    }
+    return Object.keys(part.words).length?JSON.stringify(part):'';
+  }
   async function pushState(keepalive){
     if(!configured())return false;
-    if(!navigator.onLine){pending=true;setStatus('离线 · 已保存在本机，联网后补同步');return false;}
-    const body=JSON.stringify(payload());
-    await request('/sync',{method:'POST',headers:{'content-type':'application/json'},body:body,keepalive:!!keepalive});
-    pending=false;setStatus('已发送 · 5分钟内写入 GitHub');return true;
+    if(!navigator.onLine){pending=true;save(PENDING_KEY,true);setStatus('离线 · 已保存在本机，联网后补同步');return false;}
+    if(pushTask)return keepalive?false:pushTask;
+    const full=payload(),dirty=parse(DIRTY_KEY,{});
+    if(keepalive){
+      const body=hidePayload(full,dirty);if(!body)return false;
+      await request('/sync',{method:'POST',headers:{'content-type':'application/json'},body,keepalive:true});
+      return true;
+    }
+    const sentRevision=revision;pending=true;save(PENDING_KEY,true);
+    pushTask=(async()=>{
+      await request('/sync',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(full),keepalive:false});
+      const remaining=parse(DIRTY_KEY,{});
+      Object.keys(dirty).forEach(k=>{if(remaining[k]===dirty[k])delete remaining[k]});
+      save(DIRTY_KEY,remaining);
+      pending=sentRevision!==revision||Object.keys(remaining).length>0;
+      save(PENDING_KEY,pending);setStatus(pending?'还有新变化 · 将继续同步':'已发送 · 5分钟内写入 GitHub');return true;
+    })();
+    try{return await pushTask;}finally{pushTask=null;if(pending&&sentRevision!==revision&&!timer)scheduleSync();}
   }
   async function flush(){await request('/flush',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});setStatus('已立即写入 GitHub');}
   async function syncNow(doFlush){
@@ -159,7 +187,7 @@
     finally{setBusy(false);}
   }
   function scheduleSync(delay){
-    if(!configured())return;pending=true;clearTimeout(timer);
+    if(!configured())return;pending=true;revision++;save(PENDING_KEY,true);clearTimeout(timer);
     timer=setTimeout(async function(){timer=null;setStatus('后台同步中…');try{await pushState(false);}catch(e){setStatus('同步失败 · 将在下次操作或联网后重试');}},delay==null?DEBOUNCE_MS:delay);
   }
   async function initialMerge(){
@@ -179,7 +207,8 @@
   function boot(){
     if(!pool()){setTimeout(boot,80);return;}
     refreshShadow();injectUI();
-    if(configured())pullRemote().then(function(r){setStatus(r.changed?'已合并云端状态':'已连接 · 有变化时后台同步');}).catch(function(){setStatus('同步服务暂时不可用 · 本机学习不受影响');});
+    if(configured()){pending=!!parse(PENDING_KEY,false)||Object.keys(parse(DIRTY_KEY,{})).length>0;
+      pullRemote().then(function(r){setStatus(r.changed?'已合并云端状态':'已连接 · 有变化时后台同步');}).catch(function(){setStatus('同步服务暂时不可用 · 本机学习不受影响');}).finally(function(){if(pending&&!timer)scheduleSync();});}
   }
   window.WeaknessSync={configure:configure,syncNow:function(){return syncNow(true)},pull:pullRemote,getConfig:cfg,clearConfig:function(){localStorage.removeItem(CFG_KEY);setStatus('未配置 · 本机状态正常保存');}};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
