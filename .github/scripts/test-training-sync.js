@@ -51,6 +51,12 @@ const repo=path.resolve(__dirname,'..','..');
   assert.ok(phone.events.includes('lesson-done-synced'),'the page is told to refresh completion marks');
   assert.ok(Object.keys(JSON.parse(kv.get('training-state-v1')).modes.done).length===2,'the Worker keeps completion in KV');
   {const before=phone.events.length;await phone.api.run();assert.equal(JSON.parse(phone.store.get('indo_training_sync_meta_v1')).done_pushed.length>=1,true,'pushed completion keys are remembered, not re-sent');}
+  // An older newly restored record must not be skipped by a global high-water mark.
+  laptop.write('indo_quick_practice_state',Object.assign(laptop.read('indo_quick_practice_state'),{restored:{last:5,review_level:1}}));
+  await laptop.api.run();assert.equal(JSON.parse(kv.get('training-state-v1')).modes.quick.restored.last,5);
+  // Recover a previously acknowledged record missing from the server.
+  {const cloud=JSON.parse(kv.get('training-state-v1'));delete cloud.modes.quick.restored;kv.set('training-state-v1',JSON.stringify(cloud));}
+  await laptop.api.run();assert.equal(JSON.parse(kv.get('training-state-v1')).modes.quick.restored.last,5);
   // A Worker without /training (not yet redeployed): the client does nothing and backs off.
   const old=device('old',{supported:false});old.write('indo_quick_practice_state',{x:{last:1}});
   await old.api.run();assert.ok(JSON.parse(old.store.get('indo_training_sync_meta_v1')).unsupported_until>Date.now(),'404 is remembered, no retries every minute');
@@ -178,6 +184,15 @@ const repo=path.resolve(__dirname,'..','..');
       remote=backup;assert.equal((await request('/flush',{})).status,200);
       kv2.set('weakness-state-v1',JSON.stringify({invalid:true}));assert.equal((await request('/sync',{words:{z:word('z')}})).status,500,'malformed KV is never overwritten');
     }finally{globalThis.fetch=realFetch;}
+  }
+  // Exercise the exact batching helper against the existing legacy limit.
+  {
+    const src=fs.readFileSync(path.join(repo,'data','weakness-sync-client.js'),'utf8');
+    const begin=src.indexOf('  function batches(full)'),end=src.indexOf('  async function pushState',begin);
+    const ctx={LEGACY_BATCH:3000};vm.runInNewContext(src.slice(begin,end)+';this.split=batches;',ctx);
+    const words=Object.fromEntries(Array.from({length:3001},(_,i)=>['w'+i,{word:'w'+i}]));
+    const parts=ctx.split({version:1,words});
+    assert.deepEqual(Array.from(parts,p=>Object.keys(p.words).length),[3000,1]);assert.ok(parts[1].words.w3000);
   }
   // Unauthorized requests are rejected by the Worker.
   const res=await worker.fetch(new Request('https://w.example/training',{headers:{'x-sync-key':'bad'}}),env);
