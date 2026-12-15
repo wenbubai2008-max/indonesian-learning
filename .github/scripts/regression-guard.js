@@ -879,6 +879,32 @@ try {
     }catch(e){ok(false,'review reading renderer regression: '+e.message)}
   }
 
+  // Explicit AM targets have one writer; meanings come from lesson data, never from a question.
+  if(process.env.GUARD_BASELINE_TREE!=='1'){
+    const hv=read('data/history-v2.js'),sig=read('data/lesson-answer-signal.js'),vm=require('vm');
+    try{
+      const cut=(a,b)=>{const start=hv.indexOf(a),end=hv.indexOf(b,start+1);if(start<0||end<0)throw Error('missing '+a);return hv.slice(start,end)};
+      const lesson={date:'2026-12-15',session:'am',time:'08:00',vocab:[{word:'perjanjian sewa',cn:'租赁协议'}],review_vocab:['basah'],review_cards:{recall:[{id:'basah',cn:'湿的'}]}};
+      const calls=[],state={r:{},p:[],sig:[]};
+      const box={dataset:{zqKey:'2026-12-15-am',zqTarget:'basah',zqCn:'湿的',zqDate:lesson.date,zqSession:lesson.time},querySelector:s=>({textContent:s==='b'?'窗户下面的墙还湿着。':'C. Dinding di bawah jendela masih basah.'})};
+      const btn={closest:()=>box};
+      const root={WeaknessPool:{get:()=>({cn:'旧的错误释义'}),recordLessonWrong:(w,item)=>calls.push({w,item})},dailyFixGrade:()=>{box.dataset.done='1'},dispatchEvent(){},__dailyLessonCache:new Map([['2026-12-15-am',lesson]])};
+      const ctx={window:root,document:{querySelector:()=>({getAttribute:()=>"completeSession('2026-12-15','am')"})},CustomEvent:function(){},lfNorm:w=>String(w||'').toLowerCase(),rcGet:()=>state,rcPut:()=>{},attr:s=>String(s||''),esc2:s=>String(s||''),displayText:s=>s,sentSay:()=>''};
+      vm.createContext(ctx);
+      vm.runInContext(cut('function rcLessonMeaning(x,w)','function rcSetup(x)')+cut('function rcSignal(key,w,item)','function rcReading(html,R)')+cut('let QZ_CTX=null;','function quizHtml(q,i,list)')+';this.meaning=rcMeaning;this.lessonMeaning=rcLessonMeaning;this.renderQuiz=(q,x)=>{QZ_CTX={lesson:x,key:"2026-12-15-am"};return zhQuizHtml(q,0,x.vocab)};',ctx);
+      ok(ctx.meaning(lesson,'basah')==='湿的'&&ctx.lessonMeaning(lesson,'perjanjian sewa')==='租赁协议'&&ctx.lessonMeaning(lesson,'missing')==='','review meanings are available without loading vocabulary banks, and unknown meanings are not invented');
+      const q={question:'窗户下面的墙还湿着。',target:'basah',target_cn:'窗户下面的墙还湿着。',options:['Dinding masih basah.','Dinding sudah kering.'],answer_index:0};
+      const html=ctx.renderQuiz(q,lesson);
+      ok(html.includes('data-zq-cn="湿的"')&&!html.includes('data-zq-cn="窗户下面的墙还湿着。"'),'explicit quiz target uses canonical lesson meaning rather than arbitrary target_cn');
+      vm.runInContext(sig,ctx);
+      root.dailyFixGrade(btn,false,'');root.zqAfter(btn,false);root.zqAfter(btn,false);
+      ok(calls.length===1&&calls[0].w==='basah'&&calls[0].item.cn==='湿的','explicit wrong choice and repeat callback record one correct target only');
+      delete box.dataset.done;delete box.dataset.zqKey;delete box.dataset.zqTarget;
+      root.dailyFixGrade(btn,false,'');
+      ok(calls.length===2&&calls[1].w==='basah','ordinary choice retains the generic wrong-answer recorder');
+    }catch(e){ok(false,'lesson signal/meaning regression: '+e.message)}
+  }
+
   // 2026-11-16 (REGRESSION-GUARD §52): slim review-phase PM back half + dialogue "藏台词" practice.
   {
     const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
