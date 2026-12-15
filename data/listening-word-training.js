@@ -145,12 +145,14 @@
   async function speakWord(manual){
     if(!state.current||state.answered||!$('listeningWords')?.classList.contains('active'))return;
     const ticket=++audioSequence,item=state.current,body=$('listeningWordBody');
+    if(state.startedAt&&!state.replayWaitAt)state.replayWaitAt=Date.now();
     const hint=body?.querySelector('.listenHint'),options=body?.querySelectorAll('.listenOption')||[];
     options.forEach(b=>b.disabled=true);
     if(hint)hint.textContent='正在准备发音…';
     let ok=false;
     try{if(typeof window.speakIndonesianTracked==='function')ok=await window.speakIndonesianTracked(item.word);}catch(e){}
     if(ticket!==audioSequence||state.current!==item||state.answered||!$('listeningWords')?.classList.contains('active'))return;
+    if(state.replayWaitAt){state.startedAt+=Math.max(0,Date.now()-state.replayWaitAt);state.replayWaitAt=0;}
     if(ok){if(!state.startedAt)state.startedAt=Date.now();else if(manual)state.replays++;}
     if(hint)hint.textContent=ok?'听声音，选择中文意思':'发音失败，请点击再听一次';
     options.forEach(b=>b.disabled=!state.startedAt);
@@ -161,7 +163,7 @@
     body.classList.remove('listenAnswered');
     if(state.pos>=state.queue.length){renderSummary();return;}
     state.current=state.queue[state.pos];
-    state.replays=0;state.answered=false;state.startedAt=0;const questionTicket=++audioSequence;
+    state.replays=0;state.answered=false;state.startedAt=0;state.replayWaitAt=0;const questionTicket=++audioSequence;
     const choices=choicesFor(state.current);
     body.innerHTML=
       '<div class="listenProgress"><span>第 '+(state.pos+1)+' / '+state.queue.length+' 题</span><span>答题前不会显示拼写</span></div>'+
