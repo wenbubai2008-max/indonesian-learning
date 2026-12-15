@@ -1,4 +1,5 @@
 window.EXTENSIVE_READING_HISTORY_INDEX=[
+{"id":"er-20261213-orang-utan-sampit","date":"2026-12-13","title":"Dua Orang Utan Diselamatkan dari Kebun Karet","title_cn":"橡胶园里的两只红毛猩猩获救了","path":"data/extensive-reading-history/2026-12-13.js"},
 {"id":"er-20261211-pulang-kampung","date":"2026-12-11","title":"Pulang Kampung: Satu Juta Penonton dalam Dua Minggu","title_cn":"《回乡》：两周吸引百万观众","path":"data/extensive-reading-history/2026-12-11.js"},
 {"id":"er-20261209-gema-imam-belajar-mandiri","date":"2026-12-09","title":"Gema Imam: Teknologi yang Membantu Murid Lebih Mandiri","title_cn":"Gema Imam：让学生更独立的辅助技术","path":"data/extensive-reading-history/2026-12-09.js"},
 {"id":"er-20261207-dmasiv-dari-gang-ke-panggung","date":"2026-12-07","title":"D'MASIV: Dari Gang Kecil ke Panggung Besar","title_cn":"D’MASIV：从小巷走到演唱会舞台","path":"data/extensive-reading-history/2026-12-07.js"},
