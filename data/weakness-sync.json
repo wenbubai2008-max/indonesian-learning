@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T08:24:06.088Z",
+  "updated_at": "2026-12-15T16:48:22.791Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-15T07:32:53.434Z",
+      "updated_at": "2026-12-15T16:47:50.499Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -91,13 +91,13 @@
     "dampak": {
       "word": "dampak",
       "status": "active",
-      "updated_at": "2026-12-14T15:13:28.022Z",
+      "updated_at": "2026-12-15T16:48:07.615Z",
       "display": "Dampak",
       "cn": "影响；产生的后果",
       "root": "dampak",
       "root_cn": "影响；后果",
       "last_wrong": "2026-12-14T15:13:27.998Z",
-      "last_review": "2026-12-14T15:13:27.998Z",
+      "last_review": "2026-12-15T16:48:07.589Z",
       "source": "阅读短文",
       "reasons": [
         "manual_unknown",
@@ -105,7 +105,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "padat": {
       "word": "padat",
@@ -6463,18 +6463,22 @@
     "menderita": {
       "word": "menderita",
       "status": "active",
-      "updated_at": "2026-12-15T07:34:45.418Z",
+      "updated_at": "2026-12-15T14:47:06.566Z",
       "display": "menderita",
-      "cn": "患有；遭受痛苦",
+      "cn": "遭受(痛苦)",
       "root": "derita",
       "root_cn": "痛苦；苦难",
-      "last_wrong": "2026-12-15T07:34:45.397Z",
-      "last_review": "2026-12-15T07:34:45.397Z",
+      "last_wrong": "2026-12-15T14:45:38.134Z",
+      "last_review": "2026-12-15T14:45:38.134Z",
+      "source": "课程回想",
+      "source_date": "2026-12-15",
+      "session": "18:00",
       "reasons": [
         "memory_fuzzy",
-        "quick_wrong"
+        "quick_wrong",
+        "lesson_wrong"
       ],
-      "wrong_count": 2,
+      "wrong_count": 3,
       "right_streak": 0
     },
     "menempel": {
@@ -8205,19 +8209,19 @@
     "penggunaan": {
       "word": "penggunaan",
       "status": "active",
-      "updated_at": "2026-12-15T02:36:45.582Z",
+      "updated_at": "2026-12-15T16:48:01.030Z",
       "display": "penggunaan",
       "cn": "使用",
       "root": "guna",
       "root_cn": "用处；使用",
       "last_wrong": "2026-12-14T15:11:55.778Z",
-      "last_review": "2026-12-14T15:11:55.778Z",
+      "last_review": "2026-12-15T16:48:01.004Z",
       "reasons": [
         "memory_fuzzy",
         "quick_wrong"
       ],
       "wrong_count": 3,
-      "right_streak": 0
+      "right_streak": 1
     },
     "butir": {
       "word": "butir",
@@ -8644,19 +8648,19 @@
     "akal": {
       "word": "akal",
       "status": "active",
-      "updated_at": "2026-12-13T13:24:49.169Z",
+      "updated_at": "2026-12-15T16:47:48.709Z",
       "display": "akal",
       "cn": "智慧",
       "root": "akal",
       "root_cn": "智慧；头脑",
-      "last_wrong": "2026-12-12T04:45:44.840Z",
-      "last_review": "2026-12-13T13:24:49.146Z",
+      "last_wrong": "2026-12-15T14:56:30.703Z",
+      "last_review": "2026-12-15T14:56:30.703Z",
       "reasons": [
         "memory_fuzzy",
         "quick_wrong"
       ],
-      "wrong_count": 1,
-      "right_streak": 1
+      "wrong_count": 2,
+      "right_streak": 0
     },
     "kolam": {
       "word": "kolam",
@@ -24040,13 +24044,13 @@
     "kurangi": {
       "word": "kurangi",
       "status": "active",
-      "updated_at": "2026-12-13T13:24:57.714Z",
+      "updated_at": "2026-12-15T14:56:37.053Z",
       "display": "kurangi",
       "cn": "减少",
       "root": "kurang",
       "root_cn": "少；不够",
       "last_wrong": "2026-12-13T03:14:15.081Z",
-      "last_review": "2026-12-13T13:24:57.688Z",
+      "last_review": "2026-12-15T14:56:37.029Z",
       "source": "课程小测",
       "source_date": "2026-12-13",
       "session": "08:00",
@@ -24056,7 +24060,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 4,
-      "right_streak": 1
+      "right_streak": 2
     },
     "ubah": {
       "word": "ubah",
@@ -31591,13 +31595,13 @@
     "menghela": {
       "word": "menghela",
       "status": "active",
-      "updated_at": "2026-12-14T15:13:58.434Z",
+      "updated_at": "2026-12-15T16:48:12.514Z",
       "display": "menghela",
       "cn": "拉；吸（气）；常用于叹气",
       "root": "hela",
       "root_cn": "拉；牵引；吸气",
       "last_wrong": "2026-12-14T15:13:58.409Z",
-      "last_review": "2026-12-14T15:13:58.409Z",
+      "last_review": "2026-12-15T16:48:12.488Z",
       "source": "每日学习阅读",
       "source_date": "2026-10-09",
       "session": "08:00",
@@ -31607,7 +31611,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "nanti dulu": {
       "word": "nanti dulu",
