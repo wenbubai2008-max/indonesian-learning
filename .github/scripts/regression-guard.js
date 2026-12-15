@@ -1293,7 +1293,7 @@ try {
     ok(runtimeLoader.includes('window.ensureVocabCore=ensureVocabCore')&&runtimeLoader.includes('window.prepareVocabPage=prepareVocabPage')&&layout.includes("actual==='vocab'&&typeof window.prepareVocabPage"),'only vocabulary route starts presentation, and other consumers can request the shared core');
     ok(runtimeLoader.includes('window.ensureVocabRuntime=ensureVocabRuntime')&&!runtimeLoader.includes("await load('data/weakness-sync-client.js"),'vocabulary runtime and weakness synchronization have separate startup paths');
     try{require('child_process').execFileSync(process.execPath,[rel('.github/scripts/test-vocab-runtime-loading.js')],{stdio:'pipe'});ok(true,'vocabulary runtime coalescing, retry and independent sync failure tests pass')}catch(e){ok(false,'vocabulary runtime loading: '+String(e.stderr||e.message))}
-    try{require('child_process').execFileSync(process.execPath,[rel('.github/scripts/test-site-resource-loader.js')],{stdio:'pipe'});ok(true,'lazy profile route, shared request, failure/retry and version injection tests pass')}
+    try{require('child_process').execFileSync(process.execPath,[rel('.github/scripts/test-site-resource-loader.js')],{stdio:'pipe'});ok(true,'lazy profile and reading routes, optional bank failure, quick distractor filter and version injection tests pass')}
     catch(e){ok(false,'site resource loader tests: '+String(e.stderr||e.message).slice(0,600))}
   }
 
