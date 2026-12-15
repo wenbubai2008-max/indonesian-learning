@@ -5,7 +5,7 @@
   const DAILY_KEY='indo_listen_daily_v1';
   const SESSION_SIZE=10;
   const FAST_MS=3000;
-  let state={pool:[],queue:[],pos:0,correct:0,fast:0,replays:0,startedAt:0,answered:false,current:null,focus:new Set()},sessionSequence=0;
+  let state={pool:[],queue:[],pos:0,correct:0,fast:0,replays:0,startedAt:0,answered:false,current:null,focus:new Set()},sessionSequence=0,audioSequence=0;
 
   const $=id=>document.getElementById(id);
   const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -142,12 +142,18 @@
     return shuffle([item,...picked]);
   }
 
-  function speakWord(manual){
-    if(!state.current)return;
-    if(manual)state.replays++;
-    const btn=$('listenSpeaker');
-    if(typeof window.speakIdText==='function')window.speakIdText(state.current.word,btn);
-    else if(typeof window.speak==='function')window.speak(state.current.word);
+  async function speakWord(manual){
+    if(!state.current||state.answered||!$('listeningWords')?.classList.contains('active'))return;
+    const ticket=++audioSequence,item=state.current,body=$('listeningWordBody');
+    const hint=body?.querySelector('.listenHint'),options=body?.querySelectorAll('.listenOption')||[];
+    options.forEach(b=>b.disabled=true);
+    if(hint)hint.textContent='正在准备发音…';
+    let ok=false;
+    try{if(typeof window.speakIndonesianTracked==='function')ok=await window.speakIndonesianTracked(item.word);}catch(e){}
+    if(ticket!==audioSequence||state.current!==item||state.answered||!$('listeningWords')?.classList.contains('active'))return;
+    if(ok){if(!state.startedAt)state.startedAt=Date.now();else if(manual)state.replays++;}
+    if(hint)hint.textContent=ok?'听声音，选择中文意思':'发音失败，请点击再听一次';
+    options.forEach(b=>b.disabled=!state.startedAt);
   }
 
   function renderQuestion(){
@@ -155,7 +161,7 @@
     body.classList.remove('listenAnswered');
     if(state.pos>=state.queue.length){renderSummary();return;}
     state.current=state.queue[state.pos];
-    state.replays=0;state.answered=false;state.startedAt=Date.now();
+    state.replays=0;state.answered=false;state.startedAt=0;const questionTicket=++audioSequence;
     const choices=choicesFor(state.current);
     body.innerHTML=
       '<div class="listenProgress"><span>第 '+(state.pos+1)+' / '+state.queue.length+' 题</span><span>答题前不会显示拼写</span></div>'+
@@ -165,12 +171,12 @@
         '<button id="listenReplay" class="listenReplay" type="button">↻ 再听一次</button>'+
       '</div>'+
       '<div id="listenFeedback"></div>'+
-      '<div class="listenOptions">'+choices.map((x,i)=>'<button class="listenOption" type="button" data-word="'+esc(x.word)+'" data-i="'+i+'">'+esc(x.cn)+'</button>').join('')+'</div>';
+      '<div class="listenOptions">'+choices.map((x,i)=>'<button class="listenOption" type="button" disabled data-word="'+esc(x.word)+'" data-i="'+i+'">'+esc(x.cn)+'</button>').join('')+'</div>';
     $('listenSpeaker').addEventListener('click',()=>speakWord(true));
     $('listenReplay').addEventListener('click',()=>speakWord(true));
     body.querySelectorAll('.listenOption').forEach(btn=>btn.addEventListener('click',()=>answer(btn)));
     updateMeta();
-    setTimeout(()=>speakWord(false),180);
+    setTimeout(()=>{if(questionTicket===audioSequence&&$('listeningWords')?.classList.contains('active'))speakWord(false);},180);
   }
 
   function record(item,ok,elapsed,replays){
@@ -224,7 +230,7 @@
   }
 
   function answer(btn){
-    if(state.answered)return;
+    if(state.answered||!state.startedAt)return;
     state.answered=true;
     const item=state.current;
     const elapsed=Math.max(0,Date.now()-state.startedAt);
@@ -337,7 +343,7 @@
     await loadFocus();if(ticket!==sessionSequence||!$('listeningWords')?.classList.contains('active'))return;state.pool=taughtPool();state.queue=[found];state.pos=0;state.correct=0;state.fast=0;renderQuestion();return true;
   }
   function openListeningWords(){
-    ++sessionSequence;
+    ++sessionSequence;++audioSequence;
     if(typeof window.go==='function')window.go('listeningWords');
     renderStart();
   }
