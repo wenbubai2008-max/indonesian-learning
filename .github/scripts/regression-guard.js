@@ -657,6 +657,8 @@ try {
           ok(bookPage.includes("function trackReadingScroll()") && bookPage.includes("function initReadingPositionTracking()") && bookPage.includes("readingScrollArmed=false"), 'book only saves reading position after deliberate scrolling, not first paint or route reset');
           ok(bookPage.includes("className='tiny bookmarkAction'") && bookPage.includes("section.scrollIntoView({behavior:'auto',block:'start'})"), 'book can mark an exact paragraph and return directly to it');
           ok(!bookPage.includes('MutationObserver') && bookPage.includes('selection-translate.js?v=20261119-select4'), 'book bookmark implementation preserves existing reader and selection script');
+          try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-book-storage.js')],{stdio:'pipe'});ok(true,'book edits and reading position are acknowledged only after storage, transient unlock errors retain keys, locking cancels pending unlock');}
+          catch(e){ok(false,'book storage tests: '+String(e.stderr||e.message).slice(-2000));}
 
         }
       }

@@ -183,7 +183,7 @@ const allKey='indo-books-private-fullbook-v1';
 const passKey='indo-books-seporsi-claude-key-v1',editKey='indo-books-seporsi-claude-edits-v1';
 const lastReadKey='indo-books-seporsi-last-read-v1',bookmarkKey='indo-books-seporsi-bookmark-v1';
 const doneKey='indo-books-chapter-done-v2',oldDoneKey='indo-books-chapter-done-v1',favKey='indo-books-fav-v1',fontKey='indo-books-reader-font-v1',warmKey='indo-books-reader-warm-v1';
-let mode='both',active=1,whole=null,done={},fav=false,fontSize=19,warm=false,opening=false;
+let mode='both',active=1,whole=null,done={},fav=false,fontSize=19,warm=false,opening=false,unlockSequence=0;
 let lastRead=null,manualBookmark=null,pendingJump=null,readingScrollArmed=false,readingScrollTimer=null,bookmarkHighlightTimer=null;
 const $=id=>document.getElementById(id);
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){msg('浏览器无法保存本机修改。',true);return false}}
@@ -209,13 +209,14 @@ function positionAt(chapter,index){
 function saveReadingPosition(pos){
  const valid=validPosition(pos);
  if(!valid||positionEquals(valid,lastRead))return;
- lastRead=valid;store(lastReadKey,valid);renderBookmarkBar();
+ if(!store(lastReadKey,valid))return;
+ lastRead=valid;renderBookmarkBar();
 }
 function markManualBookmark(chapter,index){
  const next=positionAt(chapter,index);
  if(!next)return;
- if(positionEquals(manualBookmark,next)){manualBookmark=null;try{localStorage.removeItem(bookmarkKey)}catch(e){}}
- else{manualBookmark=next;store(bookmarkKey,next);saveReadingPosition(next)}
+ if(positionEquals(manualBookmark,next)){try{localStorage.removeItem(bookmarkKey)}catch(e){msg('浏览器无法清除本机书签。',true);return}manualBookmark=null}
+ else{if(!store(bookmarkKey,next))return;manualBookmark=next;saveReadingPosition(next)}
  renderBookmarkButtons();renderBookmarkBar();
 }
 function renderBookmarkButtons(){
@@ -347,7 +348,7 @@ function speakText(text){
  if(!('speechSynthesis' in window)){msg('当前浏览器不支持朗读。',true);return}
  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='id-ID';u.rate=.88;const v=(speechSynthesis.getVoices()||[]).find(v=>/^id([-_]|$)/i.test(v.lang||''));if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){msg('朗读失败，请检查语音设置。',true)}
 }
-function saveEdits(){const edits=read(editKey)||{};const data=dataFor(active);if(!data)return;for(const p of data.paragraphs){if(p._edited){edits[p.ref]=p.zh;delete p._edited}}store(editKey,edits)}
+function saveEdits(p,value){if(!p||!p.ref)return false;const edits=read(editKey)||{};edits[p.ref]=value;if(!store(editKey,edits))return false;p.zh=value;return true}
 function applyEdits(){const edits=read(editKey)||{};if(!whole)return;for(const c of whole.chapters){for(const p of c.paragraphs){if(Object.prototype.hasOwnProperty.call(edits,p.ref)&&typeof edits[p.ref]==='string')p.zh=edits[p.ref]}}}
 function renderParagraphs(){
  readingScrollArmed=false;
@@ -381,8 +382,8 @@ function renderParagraphs(){
     const save=document.createElement('button');save.className='btn primary';save.type='button';save.textContent='保存修改';
     const cancel=document.createElement('button');cancel.className='btn';cancel.type='button';cancel.textContent='取消';
     buttons.append(save,cancel);section.append(editor,buttons);editor.focus();
-    save.addEventListener('click',()=>{p.zh=editor.value.trim();p._edited=true;saveEdits();renderParagraphs();renderChapters();msg('译文修改已保存到当前浏览器，可导出 JSON 备份。')});
-    cancel.addEventListener('click',()=>{editor.remove();buttons.remove();edit.disabled=false;zh.hidden=mode!=='both'});
+    save.addEventListener('click',()=>{if(!saveEdits(p,editor.value.trim()))return;renderParagraphs();renderChapters();msg('译文修改已保存到当前浏览器，可导出 JSON 备份。')});
+    cancel.addEventListener('click',()=>{editor.remove();buttons.remove();edit.disabled=false;zh.hidden=mode!=='both'||!p.zh});
    });
   }
   section.append(id,zh,actions);
@@ -447,22 +448,24 @@ async function decryptPrivate(password){
  return doc;
 }
 async function unlock(password,remember){
- if(opening)return;opening=true;
+ if(opening)return;opening=true;const ticket=++unlockSequence;
  $('unlockButton').disabled=true;unlockMsg('正在本浏览器解锁12章，请稍候…');
  try{
   const book=await decryptPrivate(password);
+  if(ticket!==unlockSequence)return;
   whole=book;applyEdits();
-  if(remember){try{localStorage.setItem(passKey,password)}catch(e){}}
-  else {try{localStorage.removeItem(passKey)}catch(e){}}
+  let rememberFailed=false;
+  try{if(remember)localStorage.setItem(passKey,password);else localStorage.removeItem(passKey)}catch(e){rememberFailed=true}
   $('privatePassword').value='';
   unlockMsg('');
-  msg('12章已解锁，校对稿及校注已加载。');
+  msg(rememberFailed?'12章已解锁，但浏览器未能更新记住密钥的设置。':'12章已解锁，校对稿及校注已加载。',rememberFailed);
   shelf();route();
  }catch(e){
+  if(ticket!==unlockSequence)return;
   whole=null;
-  try{if(localStorage.getItem(passKey)===password)localStorage.removeItem(passKey)}catch(e){}
-  unlockMsg('解锁失败：'+e.message+'。请检查密钥，或刷新后重试。',true);
- }finally{opening=false;$('unlockButton').disabled=false}
+  // Network/format/browser failures do not invalidate a previously saved key.
+  unlockMsg('解锁失败：'+e.message+'。请检查网络和密钥，或重试。已记住的密钥未被自动清除。',true);
+ }finally{if(ticket===unlockSequence){opening=false;$('unlockButton').disabled=false}}
 }
 function exportBook(){
  if(!whole){msg('先用私人密钥解锁全书。',true);return}
@@ -478,8 +481,9 @@ function init(){
  $('unlockForm').addEventListener('submit',e=>{e.preventDefault();const key=$('privatePassword').value.trim();if(key)unlock(key,$('rememberKey').checked)});
  $('exportBook').addEventListener('click',exportBook);
  $('clearKey').addEventListener('click',()=>{
-  try{localStorage.removeItem(passKey)}catch(e){}
-  whole=null;window.speechSynthesis&&speechSynthesis.cancel();msg('已锁定，已清除本机记住的密钥。');
+  ++unlockSequence;opening=false;$('unlockButton').disabled=false;$('privatePassword').value='';unlockMsg('');
+  let cleared=true;try{localStorage.removeItem(passKey)}catch(e){cleared=false}
+  whole=null;pendingJump=null;window.speechSynthesis&&speechSynthesis.cancel();msg(cleared?'已锁定，已清除本机记住的密钥。':'已锁定，但浏览器未能清除记住的密钥。',!cleared);
   shelf();route();
  });
  $('chapterSelect').addEventListener('change',e=>{location.hash='chapter-'+e.target.value});
