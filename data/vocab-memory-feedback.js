@@ -52,7 +52,7 @@
   // The 977-word core also loads only when vocabulary/metadata consumers ask for it.
   // The presentation is not loaded until the vocabulary route is entered.
   function start(){
-    window.SiteResources.script('data/weakness-sync-client.js?v=20261014-batch1',()=>typeof window.WeaknessSync?.pull==='function',true).catch(e=>console.warn('[weakness sync boot]',e));
+    window.SiteResources.script('data/weakness-sync-client.js?v=20261215-retry1',()=>typeof window.WeaknessSync?.pull==='function',true).catch(e=>console.warn('[weakness sync boot]',e));
     // No vocabulary controller or bank requests on the homepage.
   }
   if(document.readyState==='complete')setTimeout(start,40);else window.addEventListener('load',function(){setTimeout(start,40)},{once:true});
