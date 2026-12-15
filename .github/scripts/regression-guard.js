@@ -753,6 +753,10 @@ try {
 
   const pronunciation = read('data/pronunciation-fix.js');
   ok(/u\.lang='id-ID'/.test(pronunciation), 'main speaker TTS locale is Indonesian id-ID');
+  if(process.env.GUARD_BASELINE_TREE!=='1'){
+    try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-listening-playback.js')],{stdio:'pipe'});ok(true,'listening playback starts the clock only after audio, cancelled requests cannot restart old speech');}
+    catch(e){ok(false,'listening playback tests: '+String(e.stderr||e.message).slice(-2000));}
+  }
   ok(/tl=id/.test(pronunciation), 'online pronunciation fallback explicitly uses Indonesian');
   ok(/function isIndonesianVoice\(v\)/.test(pronunciation) && /no Indonesian voice/.test(pronunciation), 'local pronunciation refuses non-Indonesian voices');
   ok(!/\^ms\[-_\]|\^en\[-_\]|voices\[0\]/.test(pronunciation), 'main pronunciation has no Malay, English, or arbitrary voice fallback');
@@ -1264,7 +1268,7 @@ try {
       'lesson completion syncs through /training only after the Worker announces modes.done');
     okNew(read('cloudflare/WEAKNESS_SYNC_SETUP.md').includes('2026-12-07 更新：“我学完了”跨设备同步'),'Worker setup notes say a redeploy is needed for completion sync');
     if(process.env.GUARD_BASELINE_TREE!=='1'){
-      try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-training-sync.js')],{stdio:'pipe'});ok(true,'training sync tests incl. lesson completion')}
+      try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-training-sync.js')],{stdio:'pipe'});ok(true,'training sync tests: lesson completion, full change detection and bounded durable pagehide retries')}
       catch(e){ok(false,'training sync tests: '+String(e.stderr||e.message).slice(0,300))}
     }
   }

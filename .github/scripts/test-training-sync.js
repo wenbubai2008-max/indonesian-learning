@@ -8,7 +8,7 @@ const repo=path.resolve(__dirname,'..','..');
     WEAK_SYNC_KV:{get:async(k,t)=>kv.has(k)?(t==='json'?JSON.parse(kv.get(k)):kv.get(k)):null,put:async(k,v)=>{kv.set(k,v)}}};
   const src=fs.readFileSync(path.join(repo,'data','training-sync-client.js'),'utf8');
   function device(name,{supported=true}={}){
-    const store=new Map(),events=[];
+    const store=new Map(),events=[],listeners={},intervals=[],timeouts=[];
     store.set('indo_weak_sync_config_v1',JSON.stringify({endpoint:'https://w.example',key:'k'}));
     const localStorage={getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k),get length(){return store.size},key:i=>[...store.keys()][i]??null};
     const fetch=async(url,opt)=>{
@@ -16,12 +16,12 @@ const repo=path.resolve(__dirname,'..','..');
       const req=new Request(url,{method:opt.method,headers:Object.assign({origin:'https://wenbubai2008-max.github.io'},opt.headers),body:opt.body});
       const res=await worker.fetch(req,env);return {status:res.status,ok:res.ok,json:()=>res.json()};
     };
-    const win={addEventListener(){},dispatchEvent(e){events.push(e.type);return true}};
+    const win={addEventListener(n,f){(listeners[n]||(listeners[n]=[])).push(f)},dispatchEvent(e){events.push(e.type);return true}};
     const ctx={window:win,document:{readyState:'loading',addEventListener(){},visibilityState:'visible'},localStorage,fetch,CustomEvent:function(t,o){this.type=t;this.detail=o&&o.detail},
-      setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,Date,JSON,Object,Number,String,Math,Array};
+      setTimeout:f=>{timeouts.push(f);return timeouts.length},clearTimeout(){},setInterval:f=>{intervals.push(f);return intervals.length},Date,JSON,Object,Number,String,Math,Array};
     vm.runInNewContext(src,ctx,{filename:name+'-training-sync-client.js'});
     const read=k=>JSON.parse(store.get(k)||'{}'),write=(k,v)=>store.set(k,JSON.stringify(v));
-    return {api:win.TrainingSync,store,read,write,events};
+    return {api:win.TrainingSync,store,read,write,events,listeners,intervals,timeouts};
   }
   const phone=device('phone'),laptop=device('laptop');
   phone.write('indo_quick_practice_state',{tunda:{last:1000,review_level:2,review_due:5000}});
@@ -98,6 +98,47 @@ const repo=path.resolve(__dirname,'..','..');
       const res=await worker.fetch(new Request('https://w.example/flush',{method:'POST',headers:{'x-sync-key':'k'},body:'{}'}),(kv.set('weakness-state-v1',JSON.stringify({version:1,updated_at:'y',dirty:true,words:{}})),genv));
       assert.equal(res.status,200);assert.ok(calls.some(c=>c.startsWith('PUT')),'立即同步 (/flush) still writes at once');
     }finally{globalThis.fetch=realFetch;}
+  }
+  // Equal-size edits away from the final 64 characters must schedule another sync.
+  {
+    const d=device('signature');
+    d.write('indo_quick_practice_state',{head:{last:100,review_level:1},tail:{last:200,example:'x'.repeat(100)}});
+    await d.api.run();d.timeouts.length=0;
+    const before=d.store.get('indo_quick_practice_state');
+    d.write('indo_quick_practice_state',Object.assign(d.read('indo_quick_practice_state'),{head:{last:300,review_level:2}}));
+    const after=d.store.get('indo_quick_practice_state');
+    assert.equal(before.length,after.length);assert.equal(before.slice(-64),after.slice(-64));
+    d.intervals[0]();assert.equal(d.timeouts.length,1,'middle-only change triggers sync');
+    assert.ok(d.listeners['listening-answer-recorded']?.length,'every listening answer schedules sync');
+  }
+  // Pagehide uses a bounded dirty subset; failed/partial uploads remain queued
+  // and the next page load retries through the unchanged full-sync endpoint.
+  {
+    const src=fs.readFileSync(path.join(repo,'data','weakness-sync-client.js'),'utf8'),store=new Map(),events={},requests=[],timers=[];
+    const rows=Array.from({length:300},(_,i)=>({word:'word'+i,cn:'中文'.repeat(60),status:'active',wrong_count:0}));
+    store.set('indo_weak_sync_config_v1',JSON.stringify({endpoint:'https://w.example',key:'k'}));
+    const ls={getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)};
+    let rejectPost=false;
+    function page(){
+      const handlers={};let boot;
+      const win={WeaknessPool:{all:()=>rows,importRecords(){}},addEventListener:(k,f)=>handlers[k]=f};
+      vm.runInNewContext(src,{window:win,document:{readyState:'loading',addEventListener:(_,f)=>boot=f,getElementById:()=>null},localStorage:ls,navigator:{onLine:true},crypto:{randomUUID:()=>'test'},TextEncoder,Date,setTimeout:f=>{timers.push(f);return timers.length},clearTimeout(){},fetch:async(u,o)=>{requests.push({u,o});if(rejectPost&&o.method==='POST')throw Error('offline');return {ok:true,status:200,json:async()=>u.endsWith('/state')?{words:{}}:{ok:true}}}});
+      boot();return {win,handlers};
+    }
+    const a=page();await new Promise(r=>setImmediate(r));
+    rows.forEach(x=>x.wrong_count++);a.handlers['weak-pool-changed']();
+    assert.equal(JSON.parse(store.get('indo_weak_sync_pending_v1')),true);
+    a.handlers.pagehide();await new Promise(r=>setImmediate(r));
+    const req=requests.find(x=>x.o.keepalive);
+    assert.ok(req&&Buffer.byteLength(req.o.body)<=48*1024,'keepalive payload fits budget');
+    assert.ok(Object.keys(JSON.parse(req.o.body).words).length<rows.length,'pagehide does not upload whole vocabulary');
+    assert.equal(JSON.parse(store.get('indo_weak_sync_pending_v1')),true,'partial upload never clears durable pending flag');
+    timers.length=0;const b=page();await new Promise(r=>setImmediate(r));
+    assert.ok(timers.length,'reload schedules pending upload');
+    rejectPost=true;await timers[timers.length-1]();assert.equal(JSON.parse(store.get('indo_weak_sync_pending_v1')),true,'failed normal upload remains pending');
+    rejectPost=false;await b.win.WeaknessSync.syncNow();
+    assert.equal(JSON.parse(store.get('indo_weak_sync_pending_v1')),false,'successful normal upload acknowledges queue');
+    assert.equal(Object.keys(JSON.parse(store.get('indo_weak_sync_dirty_v1'))).length,0);
   }
   // Unauthorized requests are rejected by the Worker.
   const res=await worker.fetch(new Request('https://w.example/training',{headers:{'x-sync-key':'bad'}}),env);
