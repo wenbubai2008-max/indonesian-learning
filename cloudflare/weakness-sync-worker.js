@@ -1,4 +1,24 @@
 const KV_KEY='weakness-state-v1';
+const MAX_RECORDS_PER_REQUEST=10000;
+const isMap=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+class BadRequest extends Error{constructor(message,status=400){super(message);this.status=status;}}
+function checkedMap(x,label){
+  if(!isMap(x))throw new BadRequest(label+' must be an object');
+  if(Object.keys(x).length>MAX_RECORDS_PER_REQUEST)throw new BadRequest(label+' exceeds '+MAX_RECORDS_PER_REQUEST+' records; split the request',413);
+  return x;
+}
+// This queue only serializes requests sharing one Worker isolate. It is not
+// a distributed lock; a Durable Object is needed for cross-location atomicity.
+const queues=new WeakMap();
+function serial(env,job){
+  const key=env.WEAK_SYNC_KV;
+  const previous=queues.get(key)||Promise.resolve();
+  const next=previous.catch(()=>{}).then(job);
+  queues.set(key,next);
+  return next.finally(()=>{if(queues.get(key)===next)queues.delete(key)});
+}
+function nextStamp(previous){return new Date(Math.max(Date.now(),(Date.parse(previous||'')||0)+1)).toISOString();}
+
 
 function cors(env,origin){
   const allowed=String(env.ALLOWED_ORIGIN||'https://wenbubai2008-max.github.io').split(',').map(s=>s.trim()).filter(Boolean);
@@ -21,12 +41,14 @@ function cleanRecord(r,key){
 async function loadState(env){
   if(!env.WEAK_SYNC_KV)throw new Error('Missing WEAK_SYNC_KV binding');
   const x=await env.WEAK_SYNC_KV.get(KV_KEY,'json');
-  return x&&x.words?x:{version:1,updated_at:null,dirty:false,words:{}};
+  if(x==null)return {version:1,updated_at:null,dirty:false,words:{}};
+  if(!isMap(x)||!isMap(x.words))throw Error('Invalid weakness KV snapshot; restore from backup before writing');
+  return x;
 }
 async function saveState(env,state){await env.WEAK_SYNC_KV.put(KV_KEY,JSON.stringify(state));}
 function mergeWords(base,incoming){
-  const out=Object.assign({},base||{});
-  Object.keys(incoming||{}).slice(0,3000).forEach(k0=>{
+  const out=Object.assign(Object.create(null),base||{});
+  Object.keys(incoming||{}).forEach(k0=>{
     const raw=incoming[k0]||{},k=norm(raw.word||k0);if(!k)return;
     const r=cleanRecord(raw,k),old=out[k];
     const rt=Date.parse(r.updated_at||0)||0,ot=Date.parse(old&&old.updated_at||0)||0;
@@ -41,14 +63,35 @@ async function ghFetch(env,url,opt){
 }
 async function readGitHub(env){
   const g=ghBase(env),u=`https://api.github.com/repos/${g.owner}/${g.repo}/contents/${g.path}?ref=${encodeURIComponent(g.branch)}`;
-  const r=await ghFetch(env,u);if(r.status===404)return {sha:null,data:{version:1,updated_at:null,words:{}}};if(!r.ok)throw new Error('GitHub read '+r.status);
-  const j=await r.json(),bytes=Uint8Array.from(atob(String(j.content||'').replace(/\n/g,'')),c=>c.charCodeAt(0));
-  const text=new TextDecoder().decode(bytes);let data={version:1,updated_at:null,words:{}};try{data=JSON.parse(text)}catch(e){}return {sha:j.sha,data:data&&data.words?data:{version:1,updated_at:null,words:{}}};
+  const r=await ghFetch(env,u,{headers:{accept:'application/vnd.github.object+json'}});
+  if(!r.ok)throw Error('GitHub backup read '+r.status+'; refusing empty-state recovery');
+  const j=await r.json();if(!j.sha)throw Error('GitHub backup metadata has no SHA');
+  let text;
+  if(j.encoding==='base64'&&j.content){
+    const bytes=Uint8Array.from(atob(String(j.content).replace(/\n/g,'')),c=>c.charCodeAt(0));
+    text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+  }else{
+    // Contents API omits base64 for files over 1 MB. Read the raw blob
+    // at the exact SHA, not a moving branch URL.
+    const raw=await ghFetch(env,`https://api.github.com/repos/${g.owner}/${g.repo}/git/blobs/${j.sha}`,{headers:{accept:'application/vnd.github.raw+json'}});
+    if(!raw.ok)throw Error('GitHub raw backup read '+raw.status);
+    text=await raw.text();
+  }
+  const data=JSON.parse(text);
+  if(!isMap(data)||!isMap(data.words))throw Error('Invalid GitHub backup; refusing empty-state recovery');
+  return {sha:j.sha,data};
 }
 function b64(s){const bytes=new TextEncoder().encode(s);let bin='';for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(bin);}
 async function writeGitHub(env,snapshot){
   if(!env.GITHUB_TOKEN)throw new Error('Missing GITHUB_TOKEN');
-  const g=ghBase(env),old=await readGitHub(env),published={version:1,updated_at:snapshot.updated_at||new Date().toISOString(),words:snapshot.words||{}};
+  const g=ghBase(env),old=await readGitHub(env);
+  // A stale/partial KV snapshot must never erase a word already backed up.
+  // Stop and reconcile rather than silently claiming a successful flush.
+  for(const [k,r] of Object.entries(old.data.words)){
+    const local=snapshot.words&&Object.prototype.hasOwnProperty.call(snapshot.words,k)&&snapshot.words[k];
+    if(!local||(Date.parse(r.updated_at||'')||0)>(Date.parse(local.updated_at||'')||0))throw Error('GitHub backup contains missing or newer records; reconcile before flush');
+  }
+  const published={version:1,updated_at:snapshot.updated_at||new Date().toISOString(),words:snapshot.words||{}};
   const body={message:'chore: sync learning weakness state',content:b64(JSON.stringify(published,null,2)),branch:g.branch};if(old.sha)body.sha=old.sha;
   const u=`https://api.github.com/repos/${g.owner}/${g.repo}/contents/${g.path}`;
   const r=await ghFetch(env,u,{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(body)});if(!r.ok){const t=await r.text();throw new Error('GitHub write '+r.status+' '+t.slice(0,160));}return true;
@@ -70,12 +113,12 @@ function mergeRecall(a,b){
 }
 function mergeTraining(base,incoming){
   const out={};
-  const rc=Object.assign({},base&&base.recall||{}),ri=incoming&&incoming.recall||{};
-  Object.keys(ri).slice(0,5000).forEach(k0=>{const k=norm(k0);if(!k||JSON.stringify(ri[k0]||null).length>4000)return;const m=mergeRecall(rc[k],ri[k0]);if(m)rc[k]=m;});
+  const rc=Object.assign(Object.create(null),base&&base.recall||{}),ri=incoming&&incoming.recall||{};
+  Object.keys(ri).forEach(k0=>{const k=norm(k0);if(!k||JSON.stringify(ri[k0]||null).length>4000)return;const m=mergeRecall(rc[k],ri[k0]);if(m)rc[k]=m;});
   out.recall=rc;
   Object.keys(TRAIN_FIELDS).forEach(mode=>{
-    const field=TRAIN_FIELDS[mode],cur=Object.assign({},base&&base[mode]||{}),inc=incoming&&incoming[mode]||{};
-    Object.keys(inc).slice(0,5000).forEach(k0=>{
+    const field=TRAIN_FIELDS[mode],cur=Object.assign(Object.create(null),base&&base[mode]||{}),inc=incoming&&incoming[mode]||{};
+    Object.keys(inc).forEach(k0=>{
       const r=inc[k0],k=norm(k0);if(!k||!r||typeof r!=='object'||Array.isArray(r))return;
       if(JSON.stringify(r).length>4000)return;
       if(!cur[k]||tsAny(r[field])>tsAny(cur[k][field]))cur[k]=r;
@@ -87,7 +130,9 @@ function mergeTraining(base,incoming){
 async function loadTraining(env){
   if(!env.WEAK_SYNC_KV)throw new Error('Missing WEAK_SYNC_KV binding');
   const x=await env.WEAK_SYNC_KV.get(TRAIN_KEY,'json');
-  const t=x&&x.modes?x:{version:1,updated_at:null,modes:{quick:{},listen:{},auto:{}}};
+  if(x!=null&&(!isMap(x)||!isMap(x.modes)))throw Error('Invalid training KV snapshot; restore before writing');
+  const t=x||{version:1,updated_at:null,modes:{quick:{},listen:{},auto:{}}};
+  for(const mode of [...Object.keys(TRAIN_FIELDS),'recall'])if(t.modes[mode]!=null&&!isMap(t.modes[mode]))throw Error('Invalid training mode '+mode);
   if(!t.modes.recall)t.modes.recall={}; // presence of modes.recall tells the page this Worker can sync lesson-end recall
   if(!t.modes.done)t.modes.done={}; // 2026-12-07: presence of modes.done tells the page this Worker can sync lesson completion
   return t;
@@ -100,6 +145,14 @@ async function loadTraining(env){
 // "立即同步" (POST /flush) still writes at once.
 const FLUSH_WINDOWS_WIB=[[6*60+40,7*60+15],[10*60+40,11*60+15],[16*60+40,17*60+20],[21*60,21*60+10]];
 function inFlushWindow(ms){const d=new Date(Number(ms)+7*3600000),m=d.getUTCHours()*60+d.getUTCMinutes();return FLUSH_WINDOWS_WIB.some(w=>m>=w[0]&&m<w[1]);}
+async function ensureState(env){
+  const state=await loadState(env);
+  if(state.updated_at||Object.keys(state.words).length)return state;
+  // Both GET and first POST must hydrate the existing backup. Do not create
+  // an empty KV record if GitHub is unavailable or returns malformed data.
+  const gh=await readGitHub(env);
+  return {version:1,updated_at:gh.data.updated_at||nextStamp(null),dirty:false,words:gh.data.words};
+}
 async function flush(env){
   const state=await loadState(env);if(!state.dirty)return {flushed:false};
   const stamp=state.updated_at||new Date().toISOString(),snapshot={version:1,updated_at:stamp,words:state.words||{}};
@@ -115,28 +168,43 @@ export default {
     const url=new URL(request.url);
     try{
       if(request.method==='GET'&&url.pathname==='/state'){
-        let state=await loadState(env);
-        if(!state.updated_at&&Object.keys(state.words||{}).length===0){
-          try{const gh=await readGitHub(env);state={version:1,updated_at:gh.data.updated_at||null,dirty:false,words:gh.data.words||{}};await saveState(env,state);}catch(e){}
-        }
+        const state=await serial(env,()=>ensureState(env));
         return json({version:1,updated_at:state.updated_at||null,words:state.words||{}},200,env,origin);
       }
       if(request.method==='POST'&&url.pathname==='/sync'){
-        const body=await request.json();const state=await loadState(env);state.words=mergeWords(state.words,body&&body.words||{});state.updated_at=new Date().toISOString();state.dirty=true;state.last_device=String(body&&body.device_id||'').slice(0,120);await saveState(env,state);
-        return json({ok:true,queued:true,updated_at:state.updated_at,count:Object.keys(state.words).length},200,env,origin);
+        const body=await request.json(),incoming=checkedMap(body&&body.words,'words');
+        return await serial(env,async()=>{
+          const state=await ensureState(env),words=mergeWords(state.words,incoming);
+          if(JSON.stringify(words)!==JSON.stringify(state.words)){
+            state.words=words;state.updated_at=nextStamp(state.updated_at);state.dirty=true;state.last_device=String(body.device_id||'').slice(0,120);await saveState(env,state);
+          }
+          return json({ok:true,queued:!!state.dirty,updated_at:state.updated_at,count:Object.keys(state.words).length},200,env,origin);
+        });
       }
       if(request.method==='GET'&&url.pathname==='/training'){
-        const t=await loadTraining(env);return json({version:1,updated_at:t.updated_at||null,modes:t.modes},200,env,origin);
+        const t=await serial(env,()=>loadTraining(env));return json({version:1,updated_at:t.updated_at||null,modes:t.modes},200,env,origin);
       }
       if(request.method==='POST'&&url.pathname==='/training'){
-        const body=await request.json(),t=await loadTraining(env);
-        t.modes=mergeTraining(t.modes,body&&body.modes||{});t.updated_at=new Date().toISOString();t.last_device=String(body&&body.device_id||'').slice(0,120);
-        await env.WEAK_SYNC_KV.put(TRAIN_KEY,JSON.stringify(t));
-        return json({ok:true,updated_at:t.updated_at,counts:Object.fromEntries(Object.keys(t.modes).map(m=>[m,Object.keys(t.modes[m]).length]))},200,env,origin);
+        const body=await request.json(),modes=checkedMap(body&&body.modes,'modes');
+        for(const [mode,records] of Object.entries(modes)){
+          if(!Object.prototype.hasOwnProperty.call(TRAIN_FIELDS,mode)&&mode!=='recall')throw new BadRequest('Unknown training mode '+mode);
+          for(const r of Object.values(checkedMap(records,mode))){
+            if(!isMap(r))throw new BadRequest('Invalid training record in '+mode);
+            if(JSON.stringify(r).length>4000)throw new BadRequest('Training record exceeds size limit',413);
+          }
+        }
+        return await serial(env,async()=>{
+          const t=await loadTraining(env),merged=mergeTraining(t.modes,modes);
+          if(JSON.stringify(merged)!==JSON.stringify(t.modes)){
+            t.modes=merged;t.updated_at=nextStamp(t.updated_at);t.last_device=String(body.device_id||'').slice(0,120);
+            await env.WEAK_SYNC_KV.put(TRAIN_KEY,JSON.stringify(t));
+          }
+          return json({ok:true,updated_at:t.updated_at||null,counts:Object.fromEntries(Object.keys(t.modes).map(m=>[m,Object.keys(t.modes[m]).length]))},200,env,origin);
+        });
       }
-      if(request.method==='POST'&&url.pathname==='/flush')return json(Object.assign({ok:true},await flush(env)),200,env,origin);
+      if(request.method==='POST'&&url.pathname==='/flush')return json(Object.assign({ok:true},await serial(env,()=>flush(env))),200,env,origin);
       return json({error:'not_found'},404,env,origin);
-    }catch(e){return json({error:String(e&&e.message||e)},500,env,origin);}
+    }catch(e){return json({error:String(e&&e.message||e)},e instanceof BadRequest?e.status:500,env,origin);}
   },
-  async scheduled(event,env,ctx){if(!inFlushWindow(event&&event.scheduledTime||Date.now()))return;ctx.waitUntil(flush(env));}
+  async scheduled(event,env,ctx){if(!inFlushWindow(event&&event.scheduledTime||Date.now()))return;ctx.waitUntil(serial(env,()=>flush(env)));}
 };
