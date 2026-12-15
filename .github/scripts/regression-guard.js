@@ -753,6 +753,10 @@ try {
 
   const pronunciation = read('data/pronunciation-fix.js');
   ok(/u\.lang='id-ID'/.test(pronunciation), 'main speaker TTS locale is Indonesian id-ID');
+  if(process.env.GUARD_BASELINE_TREE!=='1'){
+    try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-listening-playback.js')],{stdio:'pipe'});ok(true,'listening playback starts the clock only after audio, cancelled requests cannot restart old speech');}
+    catch(e){ok(false,'listening playback tests: '+String(e.stderr||e.message).slice(-2000));}
+  }
   ok(/tl=id/.test(pronunciation), 'online pronunciation fallback explicitly uses Indonesian');
   ok(/function isIndonesianVoice\(v\)/.test(pronunciation) && /no Indonesian voice/.test(pronunciation), 'local pronunciation refuses non-Indonesian voices');
   ok(!/\^ms\[-_\]|\^en\[-_\]|voices\[0\]/.test(pronunciation), 'main pronunciation has no Malay, English, or arbitrary voice fallback');
