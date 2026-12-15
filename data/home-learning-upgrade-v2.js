@@ -82,6 +82,23 @@
     }).filter(function(a){return a.due<=now&&(!eligible||eligible.has(norm(a.x.word)));});
   }
   function sampleWeighted(items,n){var src=items.slice(),out=[];while(src.length&&out.length<n){var total=src.reduce(function(s,a){return s+a.w;},0),r=Math.random()*total,idx=0;for(;idx<src.length;idx++){r-=src[idx].w;if(r<=0)break;}out.push(src[Math.min(idx,src.length-1)].x);src.splice(Math.min(idx,src.length-1),1);}return out;}
+  // Apply the same ambiguity check to both the smart picker and the random fallback.
+  function pickQuickDistractors(x,all,smart){
+    const cnUsed=new Set([String(x.cn).trim()]),wrong=[];
+    const cc=t=>new Set(String(t||'').replace(/[（(][^）)]*[）)]/g,'').split('').filter(c=>/[\u4e00-\u9fff]/.test(c)&&'的了地得是在把被一个和或等让使有某事物'.indexOf(c)<0));
+    const tc=cc(x.cn),rt=norm(x.root);
+    function add(y){
+      if(!y||!y.word||!y.cn||wrong.length>=3||norm(y.word)===norm(x.word)||wrong.some(w=>norm(w)===norm(y.word)))return;
+      const v=String(y.cn).trim();if(!v||cnUsed.has(v))return;
+      let sh=0;cc(v).forEach(c=>{if(tc.has(c))sh++});
+      const sameRoot=rt.length>=3&&(norm(y.root)===rt||norm(y.word).indexOf(rt)>=0);
+      if(sh>=2||(sameRoot&&sh>=1))return;
+      cnUsed.add(v);wrong.push(y.word);
+    }
+    try{if(typeof smart==='function')(smart(x.word,x,8)||[]).forEach(add)}catch(e){}
+    if(wrong.length<3)shuffle(all.slice()).forEach(add);
+    return wrong;
+  }
   function renderQuick(focusWord,nextBatch){
     var body=document.getElementById('quickPracticeBody');if(!body)return;
     var pool=weightedPool(),coach=window.VocabStudyCoach,meta=document.getElementById('quickPracticeMeta');
@@ -101,12 +118,7 @@
     const all=Array.from(new Map((window.DAILY_VOCAB_DB||[]).filter(x=>x&&x.word&&x.cn).map(x=>[norm(x.word),x])).values());
     let html='<div class="v2-refresh"><button class="secondary" type="button" onclick="refreshQuickPracticeV2()">↻ 重看未完成题</button></div><div class="v2-note">每轮最多10题，可继续下一组。隔天再答对，下次复习就往后推：2、7、30、90、180 天；已经稳定的词只偶尔抽查。同一种练习一天只算一次，其他练习分开算。</div><div id="quickBatchResult"></div>';
     picks.forEach(function(x,i){
-      var cnUsed=new Set([String(x.cn).trim()]),wrong=[];
-      // 2026-12-07 (user-approved, REGRESSION-GUARD §64): use the automation-training picker (same root, look-alike, close meaning)
-      // instead of random words that can be ruled out at a glance; fall back to the old random fill if it finds fewer than 3.
-      // Skip a candidate whose meaning overlaps the target's (2+ shared content characters, or same root plus 1, e.g. cobain 试试 vs mencoba 尝试): it could also be right.
-      try{var smart=window.AutomationTraining&&window.AutomationTraining.pickDistractors,cc=function(t){return new Set(String(t||'').replace(/[（(][^）)]*[）)]/g,'').split('').filter(function(c){return /[\u4e00-\u9fff]/.test(c)&&'的了地得是在把被一个和或等让使有某事物'.indexOf(c)<0}))},tc=cc(x.cn);if(typeof smart==='function')smart(x.word,x,8).forEach(function(y){const v=String(y.cn||'').trim();if(!y||!y.word||cnUsed.has(v)||wrong.length>=3||norm(y.word)===norm(x.word))return;let sh=0;cc(y.cn).forEach(function(c){if(tc.has(c))sh++});const rt=norm(x.root),sameRoot=rt.length>=3&&norm(y.word).indexOf(rt)>=0;if(sh>=2||(sameRoot&&sh>=1))return;cnUsed.add(v);wrong.push(y.word)})}catch(e){}
-      shuffle(all.filter(y=>norm(y.word)!==norm(x.word)&&wrong.every(w=>norm(w)!==norm(y.word)))).forEach(y=>{const v=String(y.cn).trim();if(!cnUsed.has(v)&&wrong.length<3){cnUsed.add(v);wrong.push(y.word)}});
+      const wrong=pickQuickDistractors(x,all,window.AutomationTraining&&window.AutomationTraining.pickDistractors);
       var opts=shuffle([x.word].concat(wrong));
       html+='<div class="v2-q" data-answer="'+esc(x.word)+'"><b>'+(i+1)+'. '+esc(cnPromptWithoutWord(x.cn,x.word))+'</b><div class="v2-opts">';
       opts.forEach(function(o){html+='<button type="button" data-v="'+esc(o)+'">'+esc(o)+'</button>';});
