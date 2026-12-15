@@ -54,7 +54,12 @@
     wrapped.__lessonSignal=true;window[name]=wrapped;
   }
   // 08:00 quiz (history-v2.js) and 18:00 choice (daily-light-test.js): the correct option is marked .correct.
-  const choice=function(box,btn,args){if(args[1])return;record(box,optionText(box.querySelector('.dailyFixChoice.correct')));};
+  const choice=function(box,btn,args){
+    // Explicit zh2id targets are recorded once by history-v2's zqAfter/rcSignal.
+    // Keep inference for legacy questions and PM; never infer a second target.
+    if(args[1]||(box.dataset.zqKey&&box.dataset.zqTarget))return;
+    record(box,optionText(box.querySelector('.dailyFixChoice.correct')));
+  };
   wrap('dailyFixGrade',choice);
   wrap('dailyLightChoice',choice);
   // 18:00 fill: graded by the original; a wrong answer shows "参考答案".
