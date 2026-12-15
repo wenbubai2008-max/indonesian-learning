@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-15",
+  "session": "pm",
+  "time": "18:00",
+  "day": 116,
+  "title": "18:00 晚课｜Air Tidak Turun di Bak Cuci · 水槽不下水",
+  "write_status": "lesson_complete",
+  "phase": {
+    "theme_id": "housing",
+    "day_role": "core"
+  },
+  "new_words": [
+    "saluran mampet",
+    "keran"
+  ],
+  "vocab": [
+    {
+      "word": "saluran mampet",
+      "display": "saluran mampet",
+      "audio_text": "saluran mampet",
+      "cn": "排水管道堵塞",
+      "en": "clogged drain",
+      "root": "saluran + mampet",
+      "root_cn": "管道＋堵住",
+      "formation": "salur + -an → saluran。mampet 是堵住。常说：saluran mampet dari kemarin、benerin saluran mampet。",
+      "example": "Kalau saluran mampet, air di bak cuci tidak bisa mengalir.",
+      "example_cn": "管道堵住时，水槽里的水流不下去。",
+      "synonym_note": "mampet 常用于排水管，也可说鼻子堵。书面可用 tersumbat。",
+      "usage_note": "报修时可说 Saluran di bak cuci mampet.。",
+      "is_new": true,
+      "is_oral_new": false,
+      "source_group": "new"
+    },
+    {
+      "word": "keran",
+      "display": "keran",
+      "audio_text": "keran",
+      "cn": "水龙头",
+      "en": "faucet; tap",
+      "root": "keran",
+      "root_cn": "水龙头",
+      "formation": "基础词。常用：buka keran（开水龙头）、tutup keran（关水龙头）。",
+      "example": "Setelah mencuci rambut keriting anaknya, ia menutup keran.",
+      "example_cn": "给孩子洗完卷发后，她关上了水龙头。",
+      "synonym_note": "keran 控制水流出来；saluran pembuangan 让水排走。",
+      "usage_note": "水龙头滴水可说 Airnya menetes dari keran.。",
+      "is_new": true,
+      "is_oral_new": false,
+      "source_group": "new"
+    },
+    {
+      "word": "menyerahkan",
+      "display": "menyerahkan",
+      "audio_text": "menyerahkan",
+      "cn": "交给；移交",
+      "en": "to hand over",
+      "root": "serah",
+      "root_cn": "交付",
+      "formation": "meN- + serah + -kan → menyerahkan（s 脱落）。常用：menyerahkan kunci、menyerahkan dokumen。",
+      "example": "Petugas menyerahkan surat itu setelah mencatat nama penduduk yang datang.",
+      "example_cn": "工作人员记下来访居民的名字后，把那封信交给他。",
+      "synonym_note": "menyerahkan 常指交到对方手上或移交；mengirim 强调发出去。",
+      "usage_note": "聊天里也可用 kasih 或 serahin。",
+      "is_new": false,
+      "is_oral_new": false,
+      "source_group": "review"
+    },
+    {
+      "word": "menderita",
+      "display": "menderita",
+      "audio_text": "menderita",
+      "cn": "患有；遭受",
+      "en": "to suffer",
+      "root": "derita",
+      "root_cn": "痛苦",
+      "formation": "meN- + derita → menderita（d 保留）。常用：menderita asma（患哮喘）、menderita sakit gigi（遭受牙痛）。",
+      "example": "Ia menderita sakit gigi selama menyelesaikan skripsi.",
+      "example_cn": "写毕业论文那段时间，他一直牙疼。",
+      "synonym_note": "menderita 多用于明显的痛苦或长期疾患。轻微不适直接用 sakit 更自然。",
+      "usage_note": "说明长期健康问题可说 menderita asma。",
+      "is_new": false,
+      "is_oral_new": false,
+      "source_group": "review"
+    },
+    {
+      "word": "berawan",
+      "display": "berawan",
+      "audio_text": "berawan",
+      "cn": "多云的",
+      "en": "cloudy",
+      "root": "awan",
+      "root_cn": "云",
+      "formation": "ber- + awan → berawan。常用：cuaca berawan（天气多云）、langit berawan（天空多云）。",
+      "example": "Langit berawan, jadi ia memindahkan jemuran.",
+      "example_cn": "天空多云，于是她把晾晒的东西挪了个地方。",
+      "synonym_note": "berawan 只说明有云；mendung 常给人天色阴沉、可能下雨的感觉。",
+      "usage_note": "聊天也常说 banyak awan。",
+      "is_new": false,
+      "is_oral_new": false,
+      "source_group": "review"
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Anda tinggal di kamar sewaan dan kesulitan memakai bak cuci di dapur. Karena air sudah menggenang sejak kemarin, Anda menelepon Pak Arif, pemilik rumah, untuk melaporkan masalah dan mengatur waktu pemeriksaan.",
+    "cn": "你住在出租房里，厨房的水槽不好用了。水从昨天起就积着，你打电话给房东阿里夫，报告问题并约个时间检查。"
+  },
+  "dialogue": {
+    "title": "Laporkan Masalah di Dapur · 报修厨房水槽",
+    "twist": 5,
+    "lines": [
+      {
+        "speaker": "Anda",
+        "id": "Pak, Saluran mampet dari kemarin sore. Air di bak cuci nggak turun.",
+        "cn": "先生，排水管昨天下午就堵了。水槽里的水下不去。（nggak = tidak）"
+      },
+      {
+        "speaker": "Pak Arif",
+        "id": "Keran masih bisa dipakai? Aku perlu tahu airnya masih mengalir atau nggak.",
+        "cn": "水龙头还能用吗？我得知道还有没有水流出来。"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Masih, Pak. Aku udah tutup kerannya. Aku mulai keteteran karena piring kotor numpuk.",
+        "cn": "还能用。我已经关上水龙头。脏盘子越堆越多，我都有点忙不过来了。（udah = sudah，numpuk = menumpuk）"
+      },
+      {
+        "speaker": "Pak Arif",
+        "id": "Bisa kirim video singkat? Nggak perlu upload (mengunggah) ke grup. Chat aku aja.",
+        "cn": "能发一小段视频吗？不用上传到群里，私聊发我就行。（aja = saja）"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Bisa. Aku juga bisa menyerahkan kunci cadangan ke Bapak kalau harus keluar.",
+        "cn": "可以。如果我得出门，也可以把备用钥匙交给您。"
+      },
+      {
+        "speaker": "Pak Arif",
+        "id": "Aku baru bisa datang besok pagi. Ibuku lagi menderita sakit gigi, jadi aku antar dia dulu.",
+        "cn": "我明早才能来。我妈牙疼，我得先送她去看牙。（lagi = sedang）"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Oke, Pak. Ramalannya besok cuma berawan. Aku tunggu di depan, ya.",
+        "cn": "好，预报说明天只是多云。我在门口等您。"
+      },
+      {
+        "speaker": "Anda",
+        "id": "Jadi kita sepakat untuk cek salurannya besok pagi, ya?",
+        "cn": "那我们说好明早检查排水管，对吧？"
+      },
+      {
+        "speaker": "Pak Arif",
+        "id": "Iya, jam sembilan. Kalau hujan, kita ketemu di teras aja.",
+        "cn": "对，九点。要是下雨，我们就在门廊碰面。"
+      }
+    ],
+    "practice": {
+      "role": "Anda",
+      "lines": [
+        {
+          "speaker": "Anda",
+          "id": "Pak, air di bak cuci nggak turun dari kemarin.",
+          "cn": "先生，水槽从昨天就不下水了。"
+        },
+        {
+          "speaker": "Pak Arif",
+          "id": "Air dari keran masih keluar?",
+          "cn": "水龙头还能出水吗？"
+        },
+        {
+          "speaker": "Anda",
+          "id": "Masih. Aku udah tutup kerannya.",
+          "cn": "还能。我已经关上了。"
+        },
+        {
+          "speaker": "Pak Arif",
+          "id": "Kirim videonya ke aku aja, ya.",
+          "cn": "视频私发给我就行。"
+        },
+        {
+          "speaker": "Anda",
+          "id": "Jadi kita sepakat cek besok pagi, ya?",
+          "cn": "那我们说好明早来查，对吧？"
+        },
+        {
+          "speaker": "Pak Arif",
+          "id": "Iya, aku datang jam sembilan.",
+          "cn": "对，我九点到。"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "假设明早你临时要上班。说明故障还在，询问能否下午再查，并确认见面时间。",
+      "frame": "Saluran mampet masih bikin …… . Bisa cek ……? Jadi kita sepakat untuk …… pukul empat, ya?",
+      "reference_answer": "Saluran mampet masih bikin air yang tadi keluar dari keran menggenang di bak cuci. Bisa cek sore saja? Jadi kita sepakat untuk bertemu pukul empat, ya?",
+      "reference_cn": "排水管还是堵着，刚才从水龙头流出来的水还积在水槽里。可以下午再查吗？那我们说好四点见，对吧？"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Air keluar dari keran, tetapi tidak turun dari bak cuci. Apa masalahnya?",
+        "options": [
+          "Keran tidak bisa dibuka.",
+          "Saluran mampet.",
+          "Air di rumah mati.",
+          "Keran terus menetes."
+        ],
+        "answer_index": 1,
+        "answer": "Saluran mampet.",
+        "explain": "出水正常，水却排不下去，符合 saluran mampet。其余选项说的是供水或水龙头问题。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Kamu mau memberikan kunci cadangan langsung kepada Pak Arif. Kalimat mana yang tepat?",
+        "options": [
+          "Aku mau menyimpan kuncinya sendiri.",
+          "Aku mau meminjam kunci Bapak.",
+          "Aku mau menyerahkan kunci cadangan ke Bapak.",
+          "Aku mau menerima kunci dari Bapak."
+        ],
+        "answer_index": 2,
+        "answer": "Aku mau menyerahkan kunci cadangan ke Bapak.",
+        "explain": "menyerahkan 表示交给对方。其他选项依次表示自己保管、借入或接收。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Tolong tutup ___ sebelum keluar dari dapur.（水龙头）",
+        "answer": "keran",
+        "explain": "tutup keran 表示关上水龙头。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列：那我们说好明早检查排水管，对吧？",
+        "tokens": [
+          "Jadi",
+          "kita sepakat",
+          "untuk cek",
+          "salurannya",
+          "besok pagi,",
+          "ya?"
+        ],
+        "answer": "Jadi kita sepakat untuk cek salurannya besok pagi, ya?",
+        "answer_cn": "那我们说好明早检查排水管，对吧？",
+        "explain": "Jadi kita sepakat …, ya? 用来确认约定。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "saluran mampet",
+      "keran",
+      "menyerahkan"
+    ],
+    "patterns": [
+      {
+        "pattern": "Jadi kita sepakat …, ya?",
+        "cn": "那我们说好……，对吧？",
+        "function": "settle-agreement",
+        "example": "Jadi kita sepakat untuk cek salurannya besok pagi, ya?",
+        "example_cn": "那我们说好明早检查排水管，对吧？"
+      },
+      {
+        "pattern": "… dari kemarin …",
+        "cn": "……从昨天起就……",
+        "function": "report-problem",
+        "example": "Saluran mampet dari kemarin sore.",
+        "example_cn": "排水管昨天下午就堵了。"
+      }
+    ]
+  }
+}
