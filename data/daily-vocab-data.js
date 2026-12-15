@@ -26629,23 +26629,27 @@ window.DAILY_VOCAB_DB = [
     "en": "cloudy",
     "root": "awan",
     "root_cn": "云",
-    "example": "Menurut ramalan cuaca, Jakarta hari ini cerah berawan dan tidak akan hujan.",
-    "example_cn": "根据天气预报，雅加达今天晴间多云，不会下雨。",
+    "example": "Langit berawan, jadi ia memindahkan jemuran.",
+    "example_cn": "天空多云，于是她把晾晒的东西挪了个地方。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-26 08:00",
-    "last_seen": "2026-10-26 08:00",
+    "last_seen": "2026-12-15 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-26"
+      "2026-10-26",
+      "2026-12-15"
     ],
     "lesson_occurrences": [
-      "2026-10-26 08:00"
+      "2026-10-26 08:00",
+      "2026-12-15 18:00"
     ]
   },
   {
@@ -29454,27 +29458,29 @@ window.DAILY_VOCAB_DB = [
     "en": "suffer from",
     "root": "derita",
     "root_cn": "痛苦；苦难",
-    "example": "Tokoh separuh baya dalam kisah itu menderita kerugian setelah tokonya rusak. Ia lalu mencari bantuan untuk membukanya kembali.",
-    "example_cn": "故事里那位中年人物在店铺受损后遭受损失，随后找人帮忙重新开店。",
+    "example": "Ia menderita sakit gigi selama menyelesaikan skripsi.",
+    "example_cn": "写毕业论文那段时间，他一直牙疼。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-11-03 08:00",
-    "last_seen": "2026-11-05 18:00",
+    "last_seen": "2026-12-15 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-11-03",
-      "2026-11-05"
+      "2026-11-05",
+      "2026-12-15"
     ],
     "lesson_occurrences": [
       "2026-11-03 08:00",
-      "2026-11-05 18:00"
+      "2026-11-05 18:00",
+      "2026-12-15 18:00"
     ]
   },
   {
@@ -30029,23 +30035,25 @@ window.DAILY_VOCAB_DB = [
     "en": "hand over; submit",
     "root": "serah",
     "root_cn": "交；移交",
-    "example": "Saya menyerahkan laporan kepada ketua seraya menjelaskan kendala yang muncul.",
-    "example_cn": "我把报告交给主席，同时说明出现的困难。",
+    "example": "Petugas menyerahkan surat itu setelah mencatat nama penduduk yang datang.",
+    "example_cn": "工作人员记下来访居民的名字后，把那封信交给他。",
     "categories": [
       "每日学习",
       "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-04 18:00",
-    "last_seen": "2026-11-04 18:00",
+    "last_seen": "2026-12-15 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
-      "2026-11-04"
+      "2026-11-04",
+      "2026-12-15"
     ],
     "lesson_occurrences": [
-      "2026-11-04 18:00"
+      "2026-11-04 18:00",
+      "2026-12-15 18:00"
     ]
   },
   {
@@ -36502,6 +36510,56 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-15 08:00"
+    ]
+  },
+  {
+    "word": "saluran mampet",
+    "cn": "排水管道堵塞",
+    "en": "clogged drain",
+    "root": "saluran + mampet",
+    "root_cn": "管道＋堵住",
+    "example": "Kalau saluran mampet, air di bak cuci tidak bisa mengalir.",
+    "example_cn": "管道堵住时，水槽里的水流不下去。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-15 18:00",
+    "last_seen": "2026-12-15 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-15"
+    ],
+    "lesson_occurrences": [
+      "2026-12-15 18:00"
+    ]
+  },
+  {
+    "word": "keran",
+    "cn": "水龙头",
+    "en": "faucet; tap",
+    "root": "keran",
+    "root_cn": "水龙头",
+    "example": "Setelah mencuci rambut keriting anaknya, ia menutup keran.",
+    "example_cn": "给孩子洗完卷发后，她关上了水龙头。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-15 18:00",
+    "last_seen": "2026-12-15 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-15"
+    ],
+    "lesson_occurrences": [
+      "2026-12-15 18:00"
     ]
   }
 ];

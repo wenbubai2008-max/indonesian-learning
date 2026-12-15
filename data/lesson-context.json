@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-15",
-    "session": "pm",
-    "time": "18:00",
-    "day": 116
+    "date": "2026-12-16",
+    "session": "am",
+    "time": "08:00",
+    "day": 117
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-15T09:40:30.066Z",
-    "lesson_watermark": "2026-12-15 08:00",
+    "runtime_generated_at": "2026-12-15T10:31:47.346Z",
+    "lesson_watermark": "2026-12-15 18:00",
     "index_updated": "2026-12-15",
-    "runtime_hash": "19b90fbf25988d8f67b7984e5cbf3d23e9ffea6dd0ca8806a563a40b58769b1a",
-    "index_hash": "5f97dd57be8be6f54286d5987ef909615e44d6fbe06d4214bdee8726e5a3aa3b",
+    "runtime_hash": "ea37dd1ff5e3b19e23e82616490893c3daa3a43ab1645d8d7306854ea53d42ca",
+    "index_hash": "5381887f04b7d584220318aa0577e993ead26af816402182f7c413a53aeabf0f",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -50,12 +50,12 @@
   "candidates": {
     "new_dont": [
       [
-        "saluran mampet",
-        "下水堵塞"
+        "rembes",
+        "渗水"
       ],
       [
-        "keran",
-        "水龙头"
+        "teknisi",
+        "维修人员"
       ]
     ],
     "new_fuzzy": [],
@@ -2211,16 +2211,6 @@
         "也；又"
       ],
       [
-        "berawan",
-        3,
-        0,
-        "",
-        "2026-12-05T15:06:10.853Z",
-        "多云的",
-        "awan",
-        "云"
-      ],
-      [
         "cerah",
         3,
         0,
@@ -2259,6 +2249,16 @@
         "好转；变好",
         "baik",
         "好"
+      ],
+      [
+        "muntah",
+        3,
+        0,
+        "",
+        "2026-12-05T15:06:22.649Z",
+        "呕吐；吐",
+        "muntah",
+        ""
       ],
       [
         "resi",
@@ -2631,54 +2631,24 @@
         "押金"
       ],
       [
-        "perjanjian sewa",
-        1,
-        1,
-        "2026-12-15T07:34:33.211Z",
-        "2026-12-15T07:34:33.211Z",
-        "租赁协议",
-        "janji + sewa",
-        "约定＋租赁"
-      ],
-      [
-        "membicarakan",
-        1,
+        "keran",
+        2,
         0,
         "",
-        "2026-12-15T07:34:15.545Z",
-        "谈论；商量",
-        "bicara",
-        "说话"
+        "",
+        "水龙头",
+        "keran",
+        "水龙头"
       ],
       [
-        "sekaligus",
-        1,
+        "saluran mampet",
+        2,
         0,
         "",
-        "2026-12-15T07:34:24.972Z",
-        "一次完成；同时也",
-        "sekali + gus",
-        "一次；一并"
-      ],
-      [
-        "denah",
-        1,
-        0,
         "",
-        "2026-12-15T07:34:07.568Z",
-        "平面图；示意图",
-        "denah",
-        "平面图"
-      ],
-      [
-        "penghuni",
-        1,
-        0,
-        "",
-        "2026-12-15T07:34:18.158Z",
-        "住户；居住者",
-        "huni",
-        "居住"
+        "排水管道堵塞",
+        "saluran + mampet",
+        "管道＋堵住"
       ]
     ],
     "focus": [
@@ -2957,35 +2927,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-12-08",
-      "session": "am",
-      "review_core": [
-        "kelepasan",
-        "lepas",
-        "menjelang",
-        "mengenali",
-        "sedangkan"
-      ],
-      "new_words": [
-        "masuk angin",
-        "lemas",
-        "keringat"
-      ]
-    },
-    {
-      "date": "2026-12-08",
-      "session": "pm",
-      "review_core": [
-        "sebaiknya",
-        "perbaiki",
-        "kebutuhan"
-      ],
-      "new_words": [
-        "pegal",
-        "kambuh"
-      ]
-    },
-    {
       "date": "2026-12-09",
       "session": "am",
       "review_core": [
@@ -3166,74 +3107,34 @@
         "denah",
         "penghuni"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "session": "pm",
+      "review_core": [
+        "menyerahkan",
+        "menderita",
+        "berawan"
+      ],
+      "new_words": [
+        "saluran mampet",
+        "keran"
+      ]
     }
   ],
   "previous_pm": {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "new_words": [
-      "sewa bulanan",
-      "token listrik",
-      "kipas"
+      "saluran mampet",
+      "keran"
     ],
     "review_core": [
-      "ketutup",
-      "menutupi"
+      "menyerahkan",
+      "menderita",
+      "berawan"
     ]
   },
-  "same_day_am": {
-    "date": "2026-12-15",
-    "vocab": [
-      [
-        "deposit",
-        "押金",
-        "security deposit",
-        "deposit",
-        "押金"
-      ],
-      [
-        "perjanjian sewa",
-        "租赁协议",
-        "rental agreement",
-        "janji + sewa",
-        "约定＋租赁"
-      ],
-      [
-        "membicarakan",
-        "谈论；商量",
-        "to discuss",
-        "bicara",
-        "说话"
-      ],
-      [
-        "sekaligus",
-        "一次完成；同时也",
-        "at once; at the same time",
-        "sekali + gus",
-        "一次；一并"
-      ],
-      [
-        "denah",
-        "平面图；示意图",
-        "floor plan; layout map",
-        "denah",
-        "平面图"
-      ],
-      [
-        "penghuni",
-        "住户；居住者",
-        "occupant; resident",
-        "huni",
-        "居住"
-      ]
-    ],
-    "review_vocab": [
-      "dampak",
-      "kebutuhan",
-      "masuk akal",
-      "alergi",
-      "basah"
-    ]
-  },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
