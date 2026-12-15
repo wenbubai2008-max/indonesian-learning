@@ -1,0 +1,254 @@
+{
+  "date": "2026-12-15",
+  "session": "am",
+  "time": "08:00",
+  "day": 116,
+  "title": "08:00 早课｜Jendela Setelah Hujan · 雨后的窗边",
+  "phase": {
+    "theme_id": "housing",
+    "day_role": "core"
+  },
+  "story": {
+    "series": "Rumah di Ujung Gang · 巷子尽头的家",
+    "episode": 2,
+    "previously_cn": "上集：阿尤看中一套带独卫的出租屋，但房东暂时不能降价。她约好第二天下午再去看看。"
+  },
+  "vocab": [
+    {
+      "word": "deposit",
+      "display": "deposit",
+      "audio_text": "deposit",
+      "is_oral_new": false,
+      "cn": "押金",
+      "en": "security deposit",
+      "root": "deposit",
+      "root_cn": "押金",
+      "formation": "借词。常用：bayar deposit（付押金）、jumlah deposit（押金金额）。",
+      "example": "Dengan pena ini, saya mencatat jumlah deposit yang diminta pemilik kamar.",
+      "example_cn": "我用这支笔记下房东要求的押金金额。",
+      "synonym_note": "deposit 是用于担保的一笔款，退还条件要看双方约定。"
+    },
+    {
+      "word": "perjanjian sewa",
+      "display": "perjanjian sewa",
+      "audio_text": "perjanjian sewa",
+      "is_oral_new": false,
+      "cn": "租赁协议",
+      "en": "rental agreement",
+      "root": "janji + sewa",
+      "root_cn": "约定＋租赁",
+      "formation": "per- + janji + -an → perjanjian（协议）。常用：baca perjanjian sewa、tanda tangani perjanjian sewa。",
+      "example": "Perjanjian sewa itu menjelaskan siapa yang punya tanggung jawab untuk memperbaiki jendela.",
+      "example_cn": "租赁协议写明了谁负责修窗户。",
+      "synonym_note": "口语常说 kontrak sewa。"
+    },
+    {
+      "word": "membicarakan",
+      "display": "membicarakan",
+      "audio_text": "membicarakan",
+      "is_oral_new": false,
+      "cn": "谈论；商量",
+      "en": "to discuss",
+      "root": "bicara",
+      "root_cn": "说话",
+      "formation": "meN- + bicara + -kan → membicarakan。常用：membicarakan harga、membicarakan rencana。",
+      "example": "Kami membicarakan pengaturan tempat duduk sebelum rapat.",
+      "example_cn": "开会前，我们讨论了座位安排。",
+      "synonym_note": "bicara dengan 指和谁说话；membicarakan 后接谈论的事情。"
+    },
+    {
+      "word": "sekaligus",
+      "display": "sekaligus",
+      "audio_text": "sekaligus",
+      "is_oral_new": false,
+      "cn": "一次完成；同时也",
+      "en": "at once; at the same time",
+      "root": "sekali + gus",
+      "root_cn": "一次；一并",
+      "formation": "固定形式。常用：bayar dua bulan sekaligus、beli dua sekaligus。",
+      "example": "Rani mau download (unduh) dua foto sekaligus.",
+      "example_cn": "拉妮想一次下载两张照片。",
+      "synonym_note": "sekaligus 可强调一次完成，也可表示一件事兼有两种作用。"
+    },
+    {
+      "word": "denah",
+      "display": "denah",
+      "audio_text": "denah",
+      "is_oral_new": false,
+      "cn": "平面图；示意图",
+      "en": "floor plan; layout map",
+      "root": "denah",
+      "root_cn": "平面图",
+      "formation": "基础词。常用：denah rumah（房屋平面图）、lihat denah（查看示意图）。",
+      "example": "Saya yakin letak pintunya terlihat jelas di denah.",
+      "example_cn": "我相信门的位置在平面图上能看得很清楚。",
+      "synonym_note": "denah 常画建筑或小范围的布局；peta 可画更大的区域。"
+    },
+    {
+      "word": "penghuni",
+      "display": "penghuni",
+      "audio_text": "penghuni",
+      "is_oral_new": false,
+      "cn": "住户；居住者",
+      "en": "occupant; resident",
+      "root": "huni",
+      "root_cn": "居住",
+      "formation": "peN- + huni → penghuni（h 保留）。常用：penghuni baru（新住户）、penghuni rumah（房屋住户）。",
+      "example": "Penghuni kamar depan mau rapihin raknya sebelum pindah.",
+      "example_cn": "前面房间的住户想在搬走前收拾一下架子。",
+      "synonym_note": "penghuni 指住在那里的人；penyewa 是承租人，未必是实际住户。"
+    }
+  ],
+  "cycle_vocab": [],
+  "review_vocab": [
+    "dampak",
+    "kebutuhan",
+    "masuk akal",
+    "alergi",
+    "basah"
+  ],
+  "sentences": [
+    {
+      "text": "Ayu ingin membicarakan dampak hujan pada bagian rumah dekat jendela.",
+      "cn": "阿尤想谈谈下雨对房子窗边那一块的影响。"
+    },
+    {
+      "text": "Ayu mengecek apakah denah rumah itu sesuai dengan kebutuhannya.",
+      "cn": "阿尤查看房屋布局是否符合自己的需要。"
+    },
+    {
+      "text": "Menurut Ayu, masuk akal untuk menunggu sampai bagian dekat jendela diperiksa.",
+      "cn": "阿尤觉得等窗边检查过再决定是合理的。"
+    },
+    {
+      "text": "Adiknya punya alergi terhadap debu, jadi Ayu nggak mau mengajaknya ke rumah yang masih kotor.",
+      "cn": "弟弟对灰尘过敏，所以阿尤不想带他去还没打扫干净的房子。（nggak = tidak）"
+    },
+    {
+      "text": "Bagian dinding yang basah itu tampak lebih gelap.",
+      "cn": "墙上湿掉的那一块颜色看起来更深。"
+    }
+  ],
+  "reading": {
+    "title": "Jendela Setelah Hujan · 雨后的窗边",
+    "text": "Selasa sore, Ayu kembali ke rumah Bu Lilis. Hujan baru saja reda. Kali ini ia melihat bagian dinding di bawah jendela masih basah. Pada denah yang ia kirim kepada adiknya kemarin, tempat itu terlihat cocok untuk meja kerja. Ia membayangkan bisa bekerja di sana setiap pagi.\n\nBu Lilis mengajak Ayu melihat jendelanya dari luar. Penghuni sebelumnya pernah menaruh meja di tempat yang sama. Bu Lilis belum tahu apakah air masuk dari sela jendela. Ayu ingin membicarakan masalah itu sebelum membayar deposit atau menandatangani perjanjian sewa. Bu Lilis bersedia meminta orang untuk memeriksa jendela.\n\nAyu lalu membaca daftar biaya di meja. “Harganya sudah termasuk biaya air?” tanyanya untuk memastikan isi daftar itu. Bu Lilis menunjuk baris paling bawah dan menjelaskan bahwa air dibayar terpisah. Ayu memotret daftar itu supaya bisa menghitung total biayanya di rumah. “Jadi kita sepakat untuk cek jendelanya lagi hari Jumat, ya?” Bu Lilis mengangguk.",
+    "cn": "星期二下午，阿尤又来到莉莉丝女士的房子。雨刚停，她发现窗下的墙还湿着。昨天发给弟弟的平面图上，那一块看起来适合放工作桌。她原本想象着每天早上在那里办公。\n\n莉莉丝带阿尤到外面看那扇窗。上一位住户曾把桌子摆在同一个地方。莉莉丝还不清楚水是不是从窗缝进来的。阿尤想先商量这个问题，再交押金或签租赁协议。莉莉丝答应找人检查窗户。\n\n接着，阿尤看了桌上的费用清单。“价格已经包水费了吗？”她问，想确认清单上的意思。莉莉丝指着最下面一行，解释说水费另付。阿尤拍下清单，打算回家算一下总费用。“那我们说好周五再来看窗户，对吧？”莉莉丝点点头。"
+  },
+  "quiz": [
+    {
+      "question": "Mengapa Ayu menunda pembayaran?",
+      "options": [
+        "Ia masih mencari alamat rumah Bu Lilis.",
+        "Ia ingin masalah di dekat jendela dibahas dulu.",
+        "Ia sudah memilih rumah lain bersama adiknya.",
+        "Ia ingin memindahkan meja penghuni sebelumnya."
+      ],
+      "answer_index": 1,
+      "answer": "Ia ingin masalah di dekat jendela dibahas dulu.",
+      "explain": "B对。墙还湿着，她希望先谈清楚。其他选项所说的情况没有发生。"
+    },
+    {
+      "question": "窗户下面的墙还湿着。",
+      "options": [
+        "Dinding di bawah jendela belum basah.",
+        "Dinding di atas jendela masih basah.",
+        "Dinding di bawah jendela masih basah.",
+        "Dinding di bawah jendela sudah kering."
+      ],
+      "answer_index": 2,
+      "answer": "Dinding di bawah jendela masih basah.",
+      "explain": "C对。A是还没湿，B换成窗户上方，D是已经干了。口语里也可以说 Dindingnya masih basah.",
+      "kind": "zh2id",
+      "target": "basah",
+      "point": "持续状态和位置"
+    },
+    {
+      "question": "我想先读租赁协议。",
+      "options": [
+        "Saya mau membaca perjanjian sewa dulu.",
+        "Saya mau menandatangani perjanjian sewa dulu.",
+        "Saya tidak mau membaca perjanjian sewa dulu.",
+        "Saya sudah membaca perjanjian sewa tadi."
+      ],
+      "answer_index": 0,
+      "answer": "Saya mau membaca perjanjian sewa dulu.",
+      "explain": "A对。B变成先签，C说现在不想先读，D说刚才已经读过。口语常把 membaca 简化成 baca。",
+      "kind": "zh2id",
+      "target": "perjanjian sewa",
+      "point": "先读、签署与动作是否完成"
+    }
+  ],
+  "output": {
+    "task": "如果房东发来租赁协议，但你还没决定租。说你想先看协议，再问押金金额，并确认周五是否还按原计划看窗。",
+    "frame": "Saya mau membaca …… dulu. Berapa ……? Jadi kita sepakat untuk …… hari Jumat, ya?",
+    "reference_answer": "Saya mau membaca perjanjian sewa dulu. Berapa depositnya? Jadi kita sepakat untuk cek jendelanya lagi hari Jumat, ya?",
+    "reference_cn": "我想先读租赁协议。押金是多少？那我们说好周五再检查窗户，对吧？"
+  },
+  "review": [
+    "用三秒回想：押金、租赁协议、谈论价格、一次付清、平面图、上一位住户。",
+    "deposit 是担保的一笔款，perjanjian sewa 是约定租住条件的协议。",
+    "用三句话确认协议、押金和下次看房时间。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "id": "dampak",
+        "cn": "影响"
+      },
+      {
+        "id": "kebutuhan",
+        "cn": "需要"
+      },
+      {
+        "id": "masuk akal",
+        "cn": "合理"
+      },
+      {
+        "id": "alergi",
+        "cn": "过敏"
+      },
+      {
+        "id": "basah",
+        "cn": "湿的"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "penghuni",
+            "cn": "住户"
+          },
+          {
+            "id": "penyewa",
+            "cn": "承租人"
+          }
+        ],
+        "note": "penghuni 强调实际居住。penyewa 强调租赁关系。代表家人签约的人是承租人，住进去的家人也是住户。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "deposit",
+      "perjanjian sewa",
+      "denah"
+    ],
+    "patterns": [
+      {
+        "pattern": "Jadi kita sepakat …, ya?",
+        "cn": "那我们说好……，对吧？",
+        "function": "settle-agreement",
+        "example": "Jadi kita sepakat untuk cek jendelanya lagi hari Jumat, ya?",
+        "example_cn": "那我们说好周五再检查窗户，对吧？"
+      },
+      {
+        "pattern": "Harganya sudah termasuk …?",
+        "cn": "价格已经包括……了吗？",
+        "function": "negotiate",
+        "example": "Harganya sudah termasuk biaya air?",
+        "example_cn": "价格已经包水费了吗？"
+      }
+    ]
+  }
+}
