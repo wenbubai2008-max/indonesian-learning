@@ -75,6 +75,33 @@ function harness(startActive=false,inertBanks=false){
   const recover=f.root.SiteResources.ensureDailyVocab();await tick();f.root.DAILY_VOCAB_DB=daily;f.pending.get(f.banks[0]).onload();await tick();assert.deepStrictEqual(f.requests,[f.banks[0],f.banks[2]]);
   let applied=0;f.root.applyDailyVocabExamples=()=>applied++;f.pending.get(f.banks[2]).onload();assert.strictEqual(await recover,daily);assert.equal(applied,1);
   const independent=e.root.SiteResources.script('data/independent.js',()=>true,true);assert.equal(e.pending.get('data/independent.js').async,true);e.pending.get('data/independent.js').onload();await independent;
+  // The actual extensive route must render even if optional vocabulary requests stall or fail.
+  {
+    const begin=source.indexOf('  const readingDefs='),end=source.indexOf('  // The homepage badge',begin);
+    const requests=[],body={innerHTML:'',querySelector:()=>({})},page={classList:{contains:()=>true}};
+    let opened=0,hints=0,failDaily,finishMaster;
+    const root={ExtensiveReadingPage:{open:async()=>{opened++;body.innerHTML='article'},refreshHints:()=>hints++}};
+    const ctx={root,doc:{getElementById:k=>k==='extensive'?page:body},console:{warn(){}},ensureDailyVocab:()=>new Promise((_,r)=>{requests.push('daily');failDaily=r}),ensureMasterVocab:()=>new Promise(r=>{requests.push('master');finishMaster=r})};
+    vm.runInNewContext(source.slice(begin,end),ctx);
+    await root.openExtensiveV2();
+    assert.equal(opened,1);assert.equal(body.innerHTML,'article');assert.deepStrictEqual(requests,['daily','master']);
+    failDaily(Error('offline'));finishMaster([]);await tick();
+    assert.equal(body.innerHTML,'article','bank failure never replaces the article');assert.equal(hints,1);
+  }
+  // The quick-practice fallback must reject the same ambiguous candidates as the smart picker.
+  {
+    const q=read('data/home-learning-upgrade-v2.js'),start=q.indexOf('  function pickQuickDistractors('),end=q.indexOf('  function renderQuick(',start);
+    assert(start>=0&&end>start);
+    const ctx={norm:s=>String(s||'').trim().toLowerCase(),shuffle:a=>a};
+    vm.runInNewContext(q.slice(start,end)+';this.pick=pickQuickDistractors;',ctx);
+    const item={word:'mencoba',root:'coba',cn:'尝试'},near={word:'cobain',root:'coba',cn:'试试'},same={word:'uji',cn:'尝试'},safe=[{word:'lari',cn:'跑步'},{word:'tidur',cn:'睡觉'},{word:'makan',cn:'吃饭'}];
+    const got=ctx.pick(item,[near,same,...safe],()=>[near,same]);assert.deepStrictEqual(Array.from(got),safe.map(x=>x.word));
+    const fallback=ctx.pick(item,[near,same,...safe],null);assert.deepStrictEqual(Array.from(fallback),safe.map(x=>x.word));
+  }
+  {
+    const er=read('data/extensive-reading-history-ui.js');
+    assert(er.includes('navHtml(arr)+\'<div class="error">泛读加载失败')&&er.includes('onclick="ExtensiveReadingPage.retry()"'),'history error preserves navigation and retry');
+  }
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'indo-profile-version-'));
   try{
     fs.mkdirSync(path.join(tmp,'data'));fs.writeFileSync(path.join(tmp,'index.html'),index);fs.writeFileSync(path.join(tmp,'data/vocab-profile-ui.js'),read('data/vocab-profile-ui.js'));

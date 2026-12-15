@@ -242,11 +242,14 @@
     body.innerHTML='<div class="loading">正在准备'+def.label+'…</div>';
     try{
       const ready=()=>typeof root[def.api]?.open==='function';
-      await Promise.all([
-        ready()?Promise.resolve():script(readingSource(def.file),ready,true),
-        def.banks?Promise.all([ensureDailyVocab(),ensureMasterVocab()]):Promise.resolve()
-      ]);
-      if(valid())return await root[def.api].open();
+      await (ready()?Promise.resolve():script(readingSource(def.file),ready,true));
+      if(!valid())return;
+      const article=root[def.api].open();
+      // Vocabulary hints are optional: never block the article on either bank.
+      if(def.banks)Promise.allSettled([ensureDailyVocab(),ensureMasterVocab()]).then(()=>{
+        if(valid())root[def.api].refreshHints?.();
+      }).catch(e=>console.warn('optional reading hints unavailable',e));
+      return await article;
     }catch(e){
       if(valid()){
         body.innerHTML='<div class="error">'+def.label+'暂时无法加载。<button class="secondary" type="button">重试</button></div>';
