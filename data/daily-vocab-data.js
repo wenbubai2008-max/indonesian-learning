@@ -6279,19 +6279,22 @@ window.DAILY_VOCAB_DB = [
     "categories": [
       "每日学习",
       "19:00",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-03 19:00",
-    "last_seen": "2026-10-25 18:00",
+    "last_seen": "2026-12-15 08:00",
     "sessions": [
       "19:00",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
       "2026-09-03",
       "2026-09-05",
-      "2026-10-25"
+      "2026-10-25",
+      "2026-12-15"
     ],
     "example": "Rumah itu memang kuno, tapi harga sewanya masih masuk akal untuk daerah sini.",
     "example_cn": "那栋房子确实很老旧，但在这一带，房租还算合理。",
@@ -6299,7 +6302,8 @@ window.DAILY_VOCAB_DB = [
     "lesson_occurrences": [
       "2026-09-03 19:00",
       "2026-09-05 19:00",
-      "2026-10-25 18:00"
+      "2026-10-25 18:00",
+      "2026-12-15 08:00"
     ]
   },
   {
@@ -20594,9 +20598,9 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 4,
+    "times_seen": 5,
     "first_seen": "2026-10-09 08:00",
-    "last_seen": "2026-12-08 18:00",
+    "last_seen": "2026-12-15 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -20604,13 +20608,15 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-10-09",
       "2026-10-22",
-      "2026-12-08"
+      "2026-12-08",
+      "2026-12-15"
     ],
     "lesson_occurrences": [
       "2026-10-09 08:00",
       "2026-10-09 18:00",
       "2026-10-22 08:00",
-      "2026-12-08 18:00"
+      "2026-12-08 18:00",
+      "2026-12-15 08:00"
     ]
   },
   {
@@ -26704,17 +26710,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-26 08:00",
-    "last_seen": "2026-10-26 08:00",
+    "last_seen": "2026-12-15 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-26"
+      "2026-10-26",
+      "2026-12-15"
     ],
     "lesson_occurrences": [
-      "2026-10-26 08:00"
+      "2026-10-26 08:00",
+      "2026-12-15 08:00"
     ]
   },
   {
@@ -26805,17 +26813,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-26 08:00",
-    "last_seen": "2026-10-26 08:00",
+    "last_seen": "2026-12-15 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-26"
+      "2026-10-26",
+      "2026-12-15"
     ],
     "lesson_occurrences": [
-      "2026-10-26 08:00"
+      "2026-10-26 08:00",
+      "2026-12-15 08:00"
     ]
   },
   {
@@ -30127,17 +30137,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-05 08:00",
-    "last_seen": "2026-11-05 08:00",
+    "last_seen": "2026-12-15 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-11-05"
+      "2026-11-05",
+      "2026-12-15"
     ],
     "lesson_occurrences": [
-      "2026-11-05 08:00"
+      "2026-11-05 08:00",
+      "2026-12-15 08:00"
     ]
   },
   {
@@ -36340,6 +36352,156 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-14 18:00"
+    ]
+  },
+  {
+    "word": "deposit",
+    "cn": "押金",
+    "en": "security deposit",
+    "root": "deposit",
+    "root_cn": "押金",
+    "example": "Dengan pena ini, saya mencatat jumlah deposit yang diminta pemilik kamar.",
+    "example_cn": "我用这支笔记下房东要求的押金金额。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-15 08:00",
+    "last_seen": "2026-12-15 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-15"
+    ],
+    "lesson_occurrences": [
+      "2026-12-15 08:00"
+    ]
+  },
+  {
+    "word": "perjanjian sewa",
+    "cn": "租赁协议",
+    "en": "rental agreement",
+    "root": "janji + sewa",
+    "root_cn": "约定＋租赁",
+    "example": "Perjanjian sewa itu menjelaskan siapa yang punya tanggung jawab untuk memperbaiki jendela.",
+    "example_cn": "租赁协议写明了谁负责修窗户。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-15 08:00",
+    "last_seen": "2026-12-15 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-15"
+    ],
+    "lesson_occurrences": [
+      "2026-12-15 08:00"
+    ]
+  },
+  {
+    "word": "membicarakan",
+    "cn": "谈论；商量",
+    "en": "to discuss",
+    "root": "bicara",
+    "root_cn": "说话",
+    "example": "Kami membicarakan pengaturan tempat duduk sebelum rapat.",
+    "example_cn": "开会前，我们讨论了座位安排。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-15 08:00",
+    "last_seen": "2026-12-15 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-15"
+    ],
+    "lesson_occurrences": [
+      "2026-12-15 08:00"
+    ]
+  },
+  {
+    "word": "sekaligus",
+    "cn": "一次完成；同时也",
+    "en": "at once; at the same time",
+    "root": "sekali + gus",
+    "root_cn": "一次；一并",
+    "example": "Rani mau download (unduh) dua foto sekaligus.",
+    "example_cn": "拉妮想一次下载两张照片。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-15 08:00",
+    "last_seen": "2026-12-15 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-15"
+    ],
+    "lesson_occurrences": [
+      "2026-12-15 08:00"
+    ]
+  },
+  {
+    "word": "denah",
+    "cn": "平面图；示意图",
+    "en": "floor plan; layout map",
+    "root": "denah",
+    "root_cn": "平面图",
+    "example": "Saya yakin letak pintunya terlihat jelas di denah.",
+    "example_cn": "我相信门的位置在平面图上能看得很清楚。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-15 08:00",
+    "last_seen": "2026-12-15 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-15"
+    ],
+    "lesson_occurrences": [
+      "2026-12-15 08:00"
+    ]
+  },
+  {
+    "word": "penghuni",
+    "cn": "住户；居住者",
+    "en": "occupant; resident",
+    "root": "huni",
+    "root_cn": "居住",
+    "example": "Penghuni kamar depan mau rapihin raknya sebelum pindah.",
+    "example_cn": "前面房间的住户想在搬走前收拾一下架子。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-15 08:00",
+    "last_seen": "2026-12-15 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-15"
+    ],
+    "lesson_occurrences": [
+      "2026-12-15 08:00"
     ]
   }
 ];

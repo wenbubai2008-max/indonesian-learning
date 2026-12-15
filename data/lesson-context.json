@@ -3,19 +3,19 @@
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
     "date": "2026-12-15",
-    "session": "am",
-    "time": "08:00",
+    "session": "pm",
+    "time": "18:00",
     "day": 116
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-14T23:41:06.985Z",
-    "lesson_watermark": "2026-12-14 18:00",
-    "index_updated": "2026-12-14",
-    "runtime_hash": "20f0098e0bf3e62bdbe2f8fb37f09b31ca0e31f3e338318ceec5da446730134b",
-    "index_hash": "9d4a73863af0dcd6b5e6d88a9408d2ced4f52dfa337455d56ccc5a59508c5aea",
+    "runtime_generated_at": "2026-12-15T00:51:12.613Z",
+    "lesson_watermark": "2026-12-15 08:00",
+    "index_updated": "2026-12-15",
+    "runtime_hash": "344757a8a9f6d56cf228a5830b205c42c83881ada27f8733e757c7456a679012",
+    "index_hash": "5f97dd57be8be6f54286d5987ef909615e44d6fbe06d4214bdee8726e5a3aa3b",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -50,28 +50,12 @@
   "candidates": {
     "new_dont": [
       [
-        "deposit",
-        "押金"
+        "saluran mampet",
+        "下水堵塞"
       ],
       [
-        "perjanjian sewa",
-        "租赁合同"
-      ],
-      [
-        "membicarakan",
-        "讨论 / 谈论"
-      ],
-      [
-        "sekaligus",
-        "一次"
-      ],
-      [
-        "denah",
-        "平面图"
-      ],
-      [
-        "penghuni",
-        "居民"
+        "keran",
+        "水龙头"
       ]
     ],
     "new_fuzzy": [],
@@ -2217,16 +2201,6 @@
         "反而"
       ],
       [
-        "masuk akal",
-        3,
-        0,
-        "",
-        "2026-11-14T08:24:21.889Z",
-        "说得通；合理",
-        "akal",
-        "理智；思考能力"
-      ],
-      [
         "pula",
         2,
         2,
@@ -2235,26 +2209,6 @@
         "也；又；再",
         "pula",
         "也；又"
-      ],
-      [
-        "alergi",
-        3,
-        0,
-        "",
-        "2026-12-05T15:06:05.212Z",
-        "过敏",
-        "alergi",
-        ""
-      ],
-      [
-        "basah",
-        3,
-        0,
-        "",
-        "2026-12-05T15:06:07.363Z",
-        "湿；湿的",
-        "basah",
-        ""
       ],
       [
         "berawan",
@@ -2275,6 +2229,36 @@
         "晴朗；明亮；（颜色）鲜亮",
         "cerah",
         ""
+      ],
+      [
+        "keganggu",
+        3,
+        0,
+        "",
+        "2026-11-15T03:33:13.818Z",
+        "被打扰；受到影响（口语）",
+        "ganggu",
+        "打扰；干扰"
+      ],
+      [
+        "melompat",
+        3,
+        0,
+        "",
+        "2026-12-05T15:06:17.260Z",
+        "跳；跳跃",
+        "lompat",
+        "跳"
+      ],
+      [
+        "membaik",
+        3,
+        0,
+        "",
+        "2026-12-05T15:05:50.310Z",
+        "好转；变好",
+        "baik",
+        "好"
       ],
       [
         "resi",
@@ -2655,6 +2639,66 @@
         "预付电费充值码",
         "token + listrik",
         "充值码＋电"
+      ],
+      [
+        "deposit",
+        2,
+        0,
+        "",
+        "",
+        "押金",
+        "deposit",
+        "押金"
+      ],
+      [
+        "perjanjian sewa",
+        2,
+        0,
+        "",
+        "",
+        "租赁协议",
+        "janji + sewa",
+        "约定＋租赁"
+      ],
+      [
+        "membicarakan",
+        1,
+        0,
+        "",
+        "",
+        "谈论；商量",
+        "bicara",
+        "说话"
+      ],
+      [
+        "sekaligus",
+        1,
+        0,
+        "",
+        "",
+        "一次完成；同时也",
+        "sekali + gus",
+        "一次；一并"
+      ],
+      [
+        "denah",
+        1,
+        0,
+        "",
+        "",
+        "平面图；示意图",
+        "denah",
+        "平面图"
+      ],
+      [
+        "penghuni",
+        1,
+        0,
+        "",
+        "",
+        "住户；居住者",
+        "huni",
+        "居住"
       ]
     ],
     "focus": [
@@ -3123,6 +3167,25 @@
         "token listrik",
         "kipas"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "session": "am",
+      "review_core": [
+        "dampak",
+        "kebutuhan",
+        "masuk akal",
+        "alergi",
+        "basah"
+      ],
+      "new_words": [
+        "deposit",
+        "perjanjian sewa",
+        "membicarakan",
+        "sekaligus",
+        "denah",
+        "penghuni"
+      ]
     }
   ],
   "previous_pm": {
@@ -3137,7 +3200,60 @@
       "menutupi"
     ]
   },
-  "same_day_am": null,
+  "same_day_am": {
+    "date": "2026-12-15",
+    "vocab": [
+      [
+        "deposit",
+        "押金",
+        "security deposit",
+        "deposit",
+        "押金"
+      ],
+      [
+        "perjanjian sewa",
+        "租赁协议",
+        "rental agreement",
+        "janji + sewa",
+        "约定＋租赁"
+      ],
+      [
+        "membicarakan",
+        "谈论；商量",
+        "to discuss",
+        "bicara",
+        "说话"
+      ],
+      [
+        "sekaligus",
+        "一次完成；同时也",
+        "at once; at the same time",
+        "sekali + gus",
+        "一次；一并"
+      ],
+      [
+        "denah",
+        "平面图；示意图",
+        "floor plan; layout map",
+        "denah",
+        "平面图"
+      ],
+      [
+        "penghuni",
+        "住户；居住者",
+        "occupant; resident",
+        "huni",
+        "居住"
+      ]
+    ],
+    "review_vocab": [
+      "dampak",
+      "kebutuhan",
+      "masuk akal",
+      "alergi",
+      "basah"
+    ]
+  },
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
