@@ -49,7 +49,7 @@ h1{font-size:29px;margin:13px 0 3px;letter-spacing:-.02em}.sub{margin:0;color:va
 </section>
 <p class="footnote">资料依据上传的 Claude 100 组词根整理，已有少量口语和构词标注修订；例句来自原始编写资料或少量调整，不代表已核验的母语者原始语料。收藏仅保存在当前浏览器，不跨设备同步，亦不会修改 977 主词库或早晚课。</p>
 </main>
-<script src="../data/pronunciation-fix.js?v=20261004-indo-voice1"></script>
+<script src="../data/pronunciation-fix.js?v=20261215-tracked1"></script>
 <script>
 (function(){
 'use strict';
@@ -58,7 +58,7 @@ var $=function(id){return document.getElementById(id)};
 var REC=new Set(['urus','pikir','rasa','atur','lihat','dengar','hubung','ingat','cari','temu','pakai','kerja']);
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]})};
 try{var a=JSON.parse(localStorage.getItem('indo_root_favorites_v1')||'[]');if(Array.isArray(a))favorites=new Set(a.filter(function(x){return typeof x==='string'}))}catch(e){}
-function saveFavorites(){try{localStorage.setItem('indo_root_favorites_v1',JSON.stringify(Array.from(favorites)))}catch(e){}}
+function toggleFavorite(id){var next=new Set(favorites);if(next.has(id))next.delete(id);else next.add(id);try{localStorage.setItem('indo_root_favorites_v1',JSON.stringify(Array.from(next)))}catch(e){alert('收藏未能保存，请检查浏览器存储设置后重试。');return false}favorites=next;return true}
 function speak(t){var text=String(t||'').trim();if(!text)return;if(typeof window.speak==='function')return window.speak(text);alert('印尼语朗读模块未能载入；为避免错误语言的语音，已停止播放。')}
 function selected(){
  var q=query.trim().toLocaleLowerCase();var list=families.filter(function(f){return mode!=='saved'||favorites.has(f.id)});
@@ -86,14 +86,15 @@ function openRoot(id){
  $('exampleId').textContent=f.example;$('exampleCn').textContent=f.example_cn;$('examplePanel').open=false;$('promptCN').textContent=f.example_cn;$('answer').textContent=f.example;$('answer').hidden=true;$('reveal').textContent='查看参考答案';
  $('save').textContent=favorites.has(f.id)?'★ 已收藏':'☆ 收藏';window.scrollTo(0,0);
 }
-function showRoute(){var key=decodeURIComponent(location.hash.slice(1));if(key&&byId.has(key))openRoot(key);else{$('detail').hidden=true;$('catalog').hidden=false;current=null;render()}}
+function routeKey(hash){try{return decodeURIComponent(String(hash||'').slice(1))}catch(e){return ''}}
+function showRoute(){var key=routeKey(location.hash);if(key&&byId.has(key))openRoot(key);else{$('detail').hidden=true;$('catalog').hidden=false;current=null;render()}}
 function closeDetail(){if(location.hash)location.hash='';showRoute();window.scrollTo(0,0)}
 $('q').addEventListener('input',function(){query=this.value;shown=20;render()});
 document.querySelectorAll('[data-mode]').forEach(function(el){el.addEventListener('click',function(){switchMode(this.dataset.mode)})});
 $('cards').addEventListener('click',function(e){var b=e.target.closest('[data-id]');if(b){location.hash=encodeURIComponent(b.dataset.id);showRoute()}});
 $('more').addEventListener('click',function(){shown+=20;render()});
 $('toCatalog').addEventListener('click',closeDetail);
-$('save').addEventListener('click',function(){if(!current)return;if(favorites.has(current.id))favorites.delete(current.id);else favorites.add(current.id);saveFavorites();this.textContent=favorites.has(current.id)?'★ 已收藏':'☆ 收藏'});
+$('save').addEventListener('click',function(){if(!current||!toggleFavorite(current.id))return;this.textContent=favorites.has(current.id)?'★ 已收藏':'☆ 收藏'});
 $('hideCn').setAttribute('title','遮住中文词义和例句译文；主动回忆中的中文提示始终保留。');
 $('hideCn').addEventListener('click',function(){hiddenCN=!hiddenCN;$('detail').classList.toggle('hiddenMeaning',hiddenCN);this.setAttribute('aria-pressed',String(hiddenCN));this.textContent=hiddenCN?'显示中文':'遮住中文'});
 $('forms').addEventListener('click',function(e){var b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});
