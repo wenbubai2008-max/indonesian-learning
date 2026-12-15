@@ -105,7 +105,7 @@ const repo=path.resolve(__dirname,'..','..');
     d.write('indo_quick_practice_state',{head:{last:100,review_level:1},tail:{last:200,example:'x'.repeat(100)}});
     await d.api.run();d.timeouts.length=0;
     const before=d.store.get('indo_quick_practice_state');
-    d.write('indo_quick_practice_state',{head:{last:300,review_level:2},tail:{last:200,example:'x'.repeat(100)}});
+    d.write('indo_quick_practice_state',Object.assign(d.read('indo_quick_practice_state'),{head:{last:300,review_level:2}}));
     const after=d.store.get('indo_quick_practice_state');
     assert.equal(before.length,after.length);assert.equal(before.slice(-64),after.slice(-64));
     d.intervals[0]();assert.equal(d.timeouts.length,1,'middle-only change triggers sync');
