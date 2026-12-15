@@ -74,8 +74,9 @@
     return out;
   }
 
-  function localTTS(text,waitEnd){
+  function localTTS(text,waitEnd,token=playToken){
     return new Promise((resolve,reject)=>{
+      if(token!==playToken)return reject(new Error('cancelled'));
       if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return reject(new Error('no speech synthesis'));
       try{
         const voice=(preferredVoice&&isIndonesianVoice(preferredVoice))?preferredVoice:refreshVoices();
@@ -86,18 +87,18 @@
         let settled=false,started=false;
         const startLimit=String(text||'').length<=40?1800:2800;
         const finish=function(ok,err){if(settled)return;settled=true;clearTimeout(startTimer);clearTimeout(endTimer);if(activeUtterance===u)activeUtterance=null;ok?resolve(true):reject(err||new Error('local error'));};
-        const startTimer=setTimeout(()=>{if(!started){try{speechSynthesis.cancel()}catch(e){};finish(false,new Error('local start timeout'));}},startLimit);
-        const endTimer=setTimeout(()=>{if(waitEnd){try{speechSynthesis.cancel()}catch(e){};finish(false,new Error('local end timeout'));}},22000);
-        u.onstart=()=>{started=true;clearTimeout(startTimer);if(!waitEnd)finish(true);};
-        u.onend=()=>finish(true);
+        const startTimer=setTimeout(()=>{if(!started){if(token===playToken)try{speechSynthesis.cancel()}catch(e){};finish(false,new Error('local start timeout'));}},startLimit);
+        const endTimer=setTimeout(()=>{if(waitEnd){if(token===playToken)try{speechSynthesis.cancel()}catch(e){};finish(false,new Error('local end timeout'));}},22000);
+        u.onstart=()=>{if(token!==playToken){finish(false,new Error('cancelled'));return;}started=true;clearTimeout(startTimer);if(!waitEnd)finish(true);};
+        u.onend=()=>finish(started&&token===playToken);
         u.onerror=()=>finish(false,new Error('local error'));
         try{speechSynthesis.resume();}catch(e){}
-        setTimeout(()=>{try{speechSynthesis.speak(u);}catch(e){finish(false,e);}},0);
+        setTimeout(()=>{if(token!==playToken){finish(false,new Error('cancelled'));return;}try{speechSynthesis.speak(u);}catch(e){finish(false,e);}},0);
       }catch(e){reject(e);}
     });
   }
 
-  function onlineTTS(text,waitEnd){
+  function onlineTTS(text,waitEnd,token=playToken){
     return new Promise((resolve,reject)=>{
       try{
         const candidates=[
@@ -105,19 +106,22 @@
           'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=id&q='+encodeURIComponent(text),
           'https://translate.googleusercontent.com/translate_tts?ie=UTF-8&client=tw-ob&tl=id&q='+encodeURIComponent(text)
         ];
-        let i=0,settled=false,startTimer=null,endTimer=null;
+        let i=0,settled=false,startTimer=null,endTimer=null,attempt=null;
         const clearTimers=()=>{clearTimeout(startTimer);clearTimeout(endTimer);};
         const done=function(ok,err){if(settled)return;settled=true;clearTimers();ok?resolve(true):reject(err||new Error('online failed'));};
         const tryNext=()=>{
-          if(settled)return;clearTimeout(startTimer);
+          if(settled)return;if(token!==playToken)return done(false,new Error('cancelled'));clearTimers();
+          if(attempt){attempt.onplaying=attempt.onended=attempt.onerror=null;try{attempt.pause();attempt.src='';}catch(e){}}
           if(i>=candidates.length)return done(false,new Error('online failed'));
-          const a=new Audio();activeAudio=a;a.preload='auto';a.src=candidates[i++];
+          const a=new Audio();attempt=activeAudio=a;a.preload='auto';a.src=candidates[i++];
           let started=false;
-          startTimer=setTimeout(()=>{if(!started){try{a.pause();}catch(e){}tryNext();}},3500);
-          a.onplaying=()=>{started=true;clearTimeout(startTimer);if(!waitEnd)done(true);else endTimer=setTimeout(()=>done(false,new Error('online end timeout')),26000);};
-          a.onended=()=>done(true);
-          a.onerror=()=>{if(!started)tryNext();else done(false,new Error('online interrupted'));};
-          const p=a.play();if(p&&p.catch)p.catch(()=>{if(!started)tryNext();else done(false,new Error('play blocked'));});
+          const valid=()=>!settled&&attempt===a;
+          const retry=()=>{if(valid())tryNext();};
+          startTimer=setTimeout(()=>{if(!started)retry();},3500);
+          a.onplaying=()=>{if(!valid())return;if(token!==playToken){try{a.pause();}catch(e){}done(false,new Error('cancelled'));return;}started=true;clearTimeout(startTimer);if(!waitEnd)done(true);else endTimer=setTimeout(()=>done(false,new Error('online end timeout')),26000);};
+          a.onended=()=>{if(valid())done(started&&token===playToken);};
+          a.onerror=()=>{if(!valid())return;if(!started)retry();else done(false,new Error('online interrupted'));};
+          const p=a.play();if(p&&p.catch)p.catch(()=>{if(!valid())return;if(!started)retry();else done(false,new Error('play blocked'));});
         };
         tryNext();
       }catch(e){reject(e);}
@@ -129,20 +133,26 @@
     stopAll();const token=playToken;status('🔊 开始朗读全文 · '+chunks.length+' 段');
     for(let i=0;i<chunks.length;i++){
       if(token!==playToken)return;
-      let ok=false;try{await localTTS(chunks[i],true);ok=true;}catch(e){}
-      if(!ok){try{await onlineTTS(chunks[i],true);ok=true;}catch(e){}}
+      let ok=false;try{await localTTS(chunks[i],true,token);ok=true;}catch(e){}
+      if(token!==playToken)return;
+      if(!ok){try{await onlineTTS(chunks[i],true,token);ok=true;}catch(e){}}
+      if(token!==playToken)return;
       if(!ok){status('全文朗读中断：第 '+(i+1)+' 段播放失败',true);return;}
     }
     if(token===playToken)status('✓ 全文朗读完成');
   }
 
-  async function reliableSpeak(text){
-    text=String(text||'').trim();if(!text)return;
-    if(text.length>180)return speakLong(text);
-    stopAll();refreshVoices();status('准备发音：'+(text.length>50?text.slice(0,50)+'…':text));
-    try{await localTTS(text,false);return;}catch(e){}
-    try{await onlineTTS(text,false);return;}catch(e){}
-    status('发音失败：浏览器未提供可用语音，在线音频也被拦截',true);
+  async function reliableSpeak(text,quiet=false){
+    text=String(text||'').trim();if(!text)return false;
+    if(text.length>180&&!quiet)return speakLong(text);
+    stopAll();const token=playToken;refreshVoices();
+    if(!quiet)status('准备发音：'+(text.length>50?text.slice(0,50)+'…':text));
+    try{await localTTS(text,false,token);return token===playToken;}catch(e){}
+    if(token!==playToken)return false;
+    try{await onlineTTS(text,false,token);return token===playToken;}catch(e){}
+    if(token!==playToken)return false;
+    if(!quiet)status('发音失败：浏览器未提供可用语音，在线音频也被拦截',true);
+    return false;
   }
 
   function textFromButton(btn){
@@ -158,6 +168,8 @@
   }
 
   window.speak=reliableSpeak;
+  // Listening questions need an actual playback-start result without exposing the word in a toast.
+  window.speakIndonesianTracked=text=>reliableSpeak(text,true);
   window.speakLongIndonesian=speakLong;
   window.stopIndonesianSpeech=stopAll;
   window.prewarmIndonesianVoice=refreshVoices;
