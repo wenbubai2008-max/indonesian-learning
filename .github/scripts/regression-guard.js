@@ -688,6 +688,16 @@ try {
     }
   }
   ok(rootPage.includes("fetch('roots.json'") && rootPage.includes('id="cards"') && rootPage.includes('id="detail"'), 'root family library loads independent expandable JSON');
+  if(process.env.GUARD_BASELINE_TREE!=='1'){
+    try{
+      const vm=require('vm'),cut=(a,b)=>{const start=rootPage.indexOf(a),end=rootPage.indexOf(b,start+1);if(start<0||end<0)throw Error('missing '+a);return rootPage.slice(start,end)};
+      let fail=true,alerted=0;const ctx={favorites:new Set(['urus']),localStorage:{setItem(){if(fail)throw Error('quota')}},alert(){alerted++}};
+      vm.runInNewContext(cut('function toggleFavorite(id)','function speak(t)')+cut('function routeKey(hash)','function showRoute()')+';this.toggle=toggleFavorite;this.route=routeKey;',ctx);
+      ok(ctx.route('#%E0%A4%A')===''&&ctx.route('#urus')==='urus','root family malformed hash falls back safely');
+      ok(!ctx.toggle('pikir')&&!ctx.favorites.has('pikir')&&alerted===1,'failed favorite save leaves existing state unchanged');
+      fail=false;ok(ctx.toggle('pikir')&&ctx.favorites.has('pikir'),'successful favorite persists and updates state');
+    }catch(e){ok(false,'root-family route/storage regression: '+e.message)}
+  }
   ok(/data\/daily-width-fix\.css\?v=[^"]+"/.test(indexHtml) && /data\/home-modules-layout\.js\?v=[^"]+"/.test(indexHtml),'homepage css and module JS load with a cache key');
   // 2026-11-17: the old assertion pinned exact ?v= strings, so a correct bump failed and a forgotten bump passed.
   // Now: every homepage JS/CSS file that changed since the base commit must carry a different ?v= than the base.
