@@ -6,7 +6,7 @@
   const META_KEY='indo_weak_sync_meta_v1';
   const SHADOW_KEY='indo_weak_sync_shadow_v1';
   const DEVICE_KEY='indo_weak_sync_device_v1';
-  const DEBOUNCE_MS=10000,DIRTY_KEY='indo_weak_sync_dirty_v1',PENDING_KEY='indo_weak_sync_pending_v1',HIDE_BUDGET=48*1024;
+  const DEBOUNCE_MS=10000,DIRTY_KEY='indo_weak_sync_dirty_v1',PENDING_KEY='indo_weak_sync_pending_v1',HIDE_BUDGET=48*1024,LEGACY_BATCH=3000;
   let timer=null,applyingRemote=false,readingPool=false,pending=false,lastMessage='',revision=0,pushTask=null;
 
   function parse(key,fallback){try{return JSON.parse(localStorage.getItem(key)||'')||fallback;}catch(e){return fallback;}}
@@ -124,15 +124,17 @@
 
   async function pullRemote(){
     if(!configured()||!navigator.onLine)return {changed:0};
-    const data=await request('/state');const remote=data&&data.words||{},local=currentMaps(),meta=local.meta;
-    let changed=0,localNewer=0;const batch=[];applyingRemote=true;
+    const data=await request('/state');if(!data||!data.words||typeof data.words!=='object'||Array.isArray(data.words))throw Error('云端状态格式异常');
+    detectLocalChanges();const remote=data.words,local=currentMaps(),meta=local.meta;
+    let changed=0,localNewer=0;const batch=[],remoteKeys=new Set();applyingRemote=true;
     try{
       Object.keys(remote).forEach(function(k0){
-        const r=remote[k0]||{},k=norm(r.word||k0);if(!k)return;
+        const r=remote[k0]||{},k=norm(r.word||k0);if(!k)return;remoteKeys.add(k);
         const rt=Date.parse(r.updated_at||0)||0,lt=Date.parse((meta[k]||{}).updated_at||0)||0;
-        if(rt>lt){batch.push(Object.assign({},r,{word:r.word||k}));meta[k]={updated_at:new Date(rt).toISOString()};changed++;}
+        if(!Object.prototype.hasOwnProperty.call(local.words,k)||rt>lt){batch.push(Object.assign({},r,{word:r.word||k}));meta[k]={updated_at:new Date(rt).toISOString()};changed++;}
         else if(lt>rt)localNewer++;
       });
+      Object.keys(local.words).forEach(k=>{if(!remoteKeys.has(k))localNewer++;});
       applyRemoteRecords(batch); // one pool read/write for the whole pull (was one per record)
     }finally{applyingRemote=false;}
     save(META_KEY,meta);refreshShadow();
@@ -157,6 +159,16 @@
     }
     return Object.keys(part.words).length?JSON.stringify(part):'';
   }
+  // The deployed legacy Worker silently accepts only the first 3000 keys.
+  // Pace consecutive writes to the same KV key, and acknowledge only the
+  // entire batch sequence. On failure the existing durable pending flag stays.
+  function batches(full){
+    const keys=Object.keys(full.words),out=[];
+    for(let i=0;i<keys.length;i+=LEGACY_BATCH){
+      out.push(Object.assign({},full,{words:Object.fromEntries(keys.slice(i,i+LEGACY_BATCH).map(k=>[k,full.words[k]]))}));
+    }
+    return out;
+  }
   async function pushState(keepalive){
     if(!configured())return false;
     if(!navigator.onLine){pending=true;save(PENDING_KEY,true);setStatus('离线 · 已保存在本机，联网后补同步');return false;}
@@ -169,12 +181,17 @@
     }
     const sentRevision=revision;pending=true;save(PENDING_KEY,true);
     pushTask=(async()=>{
-      await request('/sync',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(full),keepalive:false});
+      const parts=batches(full);
+      for(let i=0;i<parts.length;i++){
+        if(i)await new Promise(resolve=>setTimeout(resolve,1200));
+        const ack=await request('/sync',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(parts[i]),keepalive:false});
+        if(!ack||ack.ok!==true)throw Error('云端未确认上传');
+      }
       const remaining=parse(DIRTY_KEY,{});
       Object.keys(dirty).forEach(k=>{if(remaining[k]===dirty[k])delete remaining[k]});
       save(DIRTY_KEY,remaining);
       pending=sentRevision!==revision||Object.keys(remaining).length>0;
-      save(PENDING_KEY,pending);setStatus(pending?'还有新变化 · 将继续同步':'已发送 · 5分钟内写入 GitHub');return true;
+      save(PENDING_KEY,pending);setStatus(pending?'还有新变化 · 将继续同步':'已发送 · 按计划写入 GitHub');return true;
     })();
     try{return await pushTask;}finally{pushTask=null;if(pending&&sentRevision!==revision&&!timer)scheduleSync();}
   }
@@ -182,7 +199,7 @@
   async function syncNow(doFlush){
     if(!configured()){configure();return;}
     clearTimeout(timer);timer=null;setBusy(true);setStatus('正在同步…');
-    try{await pullRemote();await pushState(false);if(doFlush)await flush();}
+    try{await pullRemote();if(await pushState(false)&&doFlush)await flush();}
     catch(e){setStatus('同步失败 · '+e.message);}
     finally{setBusy(false);}
   }
@@ -193,7 +210,7 @@
   async function initialMerge(){
     if(!configured())return;
     setBusy(true);
-    try{await pullRemote();await pushState(false);await flush();setStatus('首次同步完成');}
+    try{await pullRemote();if(await pushState(false)){await flush();setStatus('首次同步完成');}}
     catch(e){setStatus('配置已保存，但同步失败 · '+e.message);}
     finally{setBusy(false);}
   }
@@ -206,7 +223,8 @@
 
   function boot(){
     if(!pool()){setTimeout(boot,80);return;}
-    refreshShadow();injectUI();
+    if(localStorage.getItem(SHADOW_KEY))detectLocalChanges();else refreshShadow();
+    injectUI();
     if(configured()){pending=!!parse(PENDING_KEY,false)||Object.keys(parse(DIRTY_KEY,{})).length>0;
       pullRemote().then(function(r){setStatus(r.changed?'已合并云端状态':'已连接 · 有变化时后台同步');}).catch(function(){setStatus('同步服务暂时不可用 · 本机学习不受影响');}).finally(function(){if(pending&&!timer)scheduleSync();});}
   }
