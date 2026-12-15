@@ -144,7 +144,7 @@ async function loadTraining(env){
 // several 5-minute ticks, so a failed write is retried, and a clean state (dirty=false) never writes.
 // "立即同步" (POST /flush) still writes at once.
 const FLUSH_WINDOWS_WIB=[[6*60+40,7*60+15],[10*60+40,11*60+15],[16*60+40,17*60+20],[21*60,21*60+10]];
-function inFlushWindow(ms){const d=new Date(Number(ms)+7*3600000),m=d.getUTCHours()*60+d.getUTCMinutes();return FLUSH_WINDOWS_WIB.some(w=>m>=w[0]&&m<w[1]);}
+export function inFlushWindow(ms){const d=new Date(Number(ms)+7*3600000),m=d.getUTCHours()*60+d.getUTCMinutes();return FLUSH_WINDOWS_WIB.some(w=>m>=w[0]&&m<w[1]);}
 async function ensureState(env){
   const state=await loadState(env);
   if(state.updated_at||Object.keys(state.words).length)return state;
