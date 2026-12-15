@@ -889,7 +889,7 @@ try {
       const box={dataset:{zqKey:'2026-12-15-am',zqTarget:'basah',zqCn:'湿的',zqDate:lesson.date,zqSession:lesson.time},querySelector:s=>({textContent:s==='b'?'窗户下面的墙还湿着。':'C. Dinding di bawah jendela masih basah.'})};
       const btn={closest:()=>box};
       const root={WeaknessPool:{get:()=>({cn:'旧的错误释义'}),recordLessonWrong:(w,item)=>calls.push({w,item})},dailyFixGrade:()=>{box.dataset.done='1'},dispatchEvent(){},__dailyLessonCache:new Map([['2026-12-15-am',lesson]])};
-      const ctx={window:root,document:{querySelector:()=>({getAttribute:()=>"completeSession('2026-12-15','am')"})},CustomEvent:function(){},lfNorm:w=>String(w||'').toLowerCase(),rcGet:()=>state,rcPut:()=>{},attr:s=>String(s||''),esc2:s=>String(s||''),displayText:s=>s,sentSay:()=>''};
+      const ctx={window:root,document:{querySelector:()=>({getAttribute:()=>"completeSession('2026-12-15','am')"})},Map,CustomEvent:function(){},lfNorm:w=>String(w||'').toLowerCase(),rcGet:()=>state,rcPut:()=>{},attr:s=>String(s||''),esc2:s=>String(s||''),displayText:s=>s,sentSay:()=>''};
       vm.createContext(ctx);
       vm.runInContext(cut('function rcLessonMeaning(x,w)','function rcSetup(x)')+cut('function rcSignal(key,w,item)','function rcReading(html,R)')+cut('let QZ_CTX=null;','function quizHtml(q,i,list)')+';this.meaning=rcMeaning;this.lessonMeaning=rcLessonMeaning;this.renderQuiz=(q,x)=>{QZ_CTX={lesson:x,key:"2026-12-15-am"};return zhQuizHtml(q,0,x.vocab)};',ctx);
       ok(ctx.meaning(lesson,'basah')==='湿的'&&ctx.lessonMeaning(lesson,'perjanjian sewa')==='租赁协议'&&ctx.lessonMeaning(lesson,'missing')==='','review meanings are available without loading vocabulary banks, and unknown meanings are not invented');
