@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T00:27:30.421Z",
+  "generated_at": "2026-12-16T09:40:51.798Z",
   "lesson_watermark": "2026-12-16 08:00",
   "master_unique": 977,
   "primary_new_pool_total": 0,
@@ -15,7 +15,7 @@
     "secondary_available": 0,
     "switched_at": "2026-11-04T00:30:01.637Z"
   },
-  "weak_active_total": 1325,
+  "weak_active_total": 1326,
   "weak_mastered_total": 1069,
   "daily_taught_unique": 1317,
   "primary_taught_unique": 647,
@@ -24,8 +24,8 @@
   "new_pool_dont_total": 2,
   "new_pool_fuzzy_total": 0,
   "new_pool_unclassified_total": 0,
-  "review_pool_total": 861,
-  "focus_pool_total": 852,
+  "review_pool_total": 862,
+  "focus_pool_total": 853,
   "listening_focus_pool_total": 2,
   "oral_new_pool_total": 0,
   "rules": {

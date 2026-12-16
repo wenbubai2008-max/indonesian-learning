@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-16T00:27:30.421Z",
+    "runtime_generated_at": "2026-12-16T09:40:51.798Z",
     "lesson_watermark": "2026-12-16 08:00",
     "index_updated": "2026-12-16",
-    "runtime_hash": "492d946cf585a80f5e4f86507de34b0f0798e5835a04576f590d190cd3f0fecd",
+    "runtime_hash": "6cb14c1dc9777d55c58971da80eb7e731cc60db898e5f8204f67e8fd13ee1d89",
     "index_hash": "fb9d2972e78cad6e72773655a17d2b1b8d0bcb06f14c867def4f4fffe01f3b2f",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
@@ -211,6 +211,16 @@
         "认识；熟悉"
       ],
       [
+        "penggunaan",
+        1,
+        4,
+        "2026-12-16T05:22:59.268Z",
+        "2026-12-16T05:22:59.268Z",
+        "使用；使用情况",
+        "guna",
+        "用处；使用"
+      ],
+      [
         "kurangi",
         1,
         4,
@@ -351,16 +361,6 @@
         "手"
       ],
       [
-        "nentuin",
-        1,
-        3,
-        "2026-12-04T14:12:12.817Z",
-        "2026-12-04T14:12:12.817Z",
-        "决定；确定具体安排（口语）",
-        "tentu",
-        "确定；一定"
-      ],
-      [
         "berteriak",
         1,
         5,
@@ -379,16 +379,6 @@
         "原来（才发现）；看来",
         "rupa",
         "样子；外貌"
-      ],
-      [
-        "penggunaan",
-        1,
-        3,
-        "2026-12-14T15:11:55.778Z",
-        "2026-12-15T16:48:01.004Z",
-        "使用；使用情况",
-        "guna",
-        "用处；使用"
       ],
       [
         "keberadaan",
@@ -419,6 +409,16 @@
         "差点、几乎",
         "nyaris",
         "差点"
+      ],
+      [
+        "nentuin",
+        1,
+        3,
+        "2026-12-04T14:12:12.817Z",
+        "2026-12-04T14:12:12.817Z",
+        "决定；确定具体安排（口语）",
+        "tentu",
+        "确定；一定"
       ],
       [
         "melelahkan",
@@ -2651,11 +2651,21 @@
         "管道＋堵住"
       ],
       [
-        "rembes",
+        "teknisi",
         2,
         0,
         "",
         "",
+        "技术人员；维修师傅",
+        "teknisi",
+        "技术人员"
+      ],
+      [
+        "rembes",
+        1,
+        1,
+        "2026-12-16T05:33:30.370Z",
+        "2026-12-16T05:33:30.370Z",
         "渗出；渗水（较正式：merembes）",
         "rembes",
         "渗"
@@ -2829,6 +2839,15 @@
         ]
       ],
       [
+        "penggunaan",
+        100,
+        [
+          "quick_wrong",
+          "lesson_wrong",
+          "fuzzy"
+        ]
+      ],
+      [
         "kurangi",
         100,
         [
@@ -2952,14 +2971,6 @@
           "lesson_wrong",
           "dont",
           "fuzzy"
-        ]
-      ],
-      [
-        "nentuin",
-        92,
-        [
-          "automation_fail",
-          "lesson_wrong"
         ]
       ]
     ],
