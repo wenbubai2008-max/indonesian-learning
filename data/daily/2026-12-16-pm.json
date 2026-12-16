@@ -195,7 +195,7 @@
     "questions": [
       {
         "type": "choice",
-        "prompt": "看到天阴，比马先生为什么让你把纸箱搬进去？",
+        "prompt": "Kenapa Pak Bima meminta kamu membawa kardusnya masuk saat langit mendung?",
         "options": [
           "Supaya kardusnya tidak kena hujan.",
           "Supaya pembelinya bisa menunggu di luar.",
@@ -208,7 +208,7 @@
       },
       {
         "type": "choice",
-        "prompt": "搬家日期已经定了。你想表达期待搬进去，选哪句？",
+        "prompt": "Tanggal pindah sudah ditentukan. Kalau kamu ingin menunjukkan bahwa kamu sangat menantikan kepindahan itu, kalimat mana yang tepat?",
         "options": [
           "Saya tidak jadi pindah ke kamar baru.",
           "Saya sudah tidak sabar mau pindah ke kamar baru.",
