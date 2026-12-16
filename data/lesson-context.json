@@ -3,19 +3,19 @@
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
     "date": "2026-12-16",
-    "session": "am",
-    "time": "08:00",
+    "session": "pm",
+    "time": "18:00",
     "day": 117
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-15T23:40:38.626Z",
-    "lesson_watermark": "2026-12-15 18:00",
-    "index_updated": "2026-12-15",
-    "runtime_hash": "e35d7f6025e2ada12ca08726069453065ee3e409052529927fe10456b89c5406",
-    "index_hash": "5381887f04b7d584220318aa0577e993ead26af816402182f7c413a53aeabf0f",
+    "runtime_generated_at": "2026-12-16T00:27:30.421Z",
+    "lesson_watermark": "2026-12-16 08:00",
+    "index_updated": "2026-12-16",
+    "runtime_hash": "492d946cf585a80f5e4f86507de34b0f0798e5835a04576f590d190cd3f0fecd",
+    "index_hash": "fb9d2972e78cad6e72773655a17d2b1b8d0bcb06f14c867def4f4fffe01f3b2f",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -50,12 +50,12 @@
   "candidates": {
     "new_dont": [
       [
-        "rembes",
-        "渗水"
+        "tetangga sebelah",
+        "隔壁邻居"
       ],
       [
-        "teknisi",
-        "维修人员"
+        "perpanjang sewa",
+        "续租"
       ]
     ],
     "new_fuzzy": [],
@@ -691,16 +691,6 @@
         "数量；总数"
       ],
       [
-        "sia-sia",
-        2,
-        0,
-        "",
-        "2026-11-23T04:45:52.900Z",
-        "白费；徒劳",
-        "sia",
-        "徒然（用于固定重叠词）"
-      ],
-      [
         "sombong",
         2,
         0,
@@ -719,16 +709,6 @@
         "香的；香味好闻",
         "wangi",
         "香"
-      ],
-      [
-        "rekan kerja",
-        3,
-        0,
-        "",
-        "2026-11-23T04:42:39.804Z",
-        "同事；工作伙伴",
-        "rekan",
-        "伙伴；同伴"
       ],
       [
         "terus-menerus",
@@ -1179,26 +1159,6 @@
         "监狱；牢房",
         "penjara",
         "监狱"
-      ],
-      [
-        "mengembangkan",
-        2,
-        0,
-        "",
-        "2026-11-23T04:23:17.575Z",
-        "发展；开发；扩大",
-        "kembang",
-        "花；绽放；发展"
-      ],
-      [
-        "mengganggu",
-        2,
-        0,
-        "",
-        "2026-11-15T03:30:12.304Z",
-        "打扰、干扰",
-        "ganggu",
-        ""
       ],
       [
         "terletak",
@@ -2211,26 +2171,6 @@
         "也；又"
       ],
       [
-        "cerah",
-        3,
-        0,
-        "",
-        "2026-12-05T15:06:12.696Z",
-        "晴朗；明亮；（颜色）鲜亮",
-        "cerah",
-        ""
-      ],
-      [
-        "keganggu",
-        3,
-        0,
-        "",
-        "2026-11-15T03:33:13.818Z",
-        "被打扰；受到影响（口语）",
-        "ganggu",
-        "打扰；干扰"
-      ],
-      [
         "melompat",
         3,
         0,
@@ -2259,6 +2199,66 @@
         "呕吐；吐",
         "muntah",
         ""
+      ],
+      [
+        "pilek",
+        3,
+        0,
+        "",
+        "2026-12-05T15:05:52.956Z",
+        "感冒流鼻涕；鼻塞",
+        "pilek",
+        ""
+      ],
+      [
+        "sabar",
+        3,
+        0,
+        "",
+        "2026-11-18T07:08:05.627Z",
+        "有耐心的",
+        "sabar",
+        "耐心"
+      ],
+      [
+        "tidak sabar",
+        3,
+        1,
+        "2026-10-24T02:33:10.221Z",
+        "2026-12-03T13:55:35.927Z",
+        "迫不及待；不耐烦",
+        "sabar",
+        "耐心"
+      ],
+      [
+        "mendung",
+        1,
+        1,
+        "2026-10-26T07:20:56.630Z",
+        "2026-12-05T15:06:19.908Z",
+        "阴天；（天）阴沉沉的",
+        "mendung",
+        "阴天"
+      ],
+      [
+        "mengesankan",
+        2,
+        1,
+        "2026-10-26T07:52:01.844Z",
+        "2026-12-06T04:09:39.578Z",
+        "令人印象深刻的",
+        "kesan",
+        "印象"
+      ],
+      [
+        "baterai",
+        3,
+        0,
+        "",
+        "2026-12-05T15:06:24.670Z",
+        "电池；（手机、电脑的）电量",
+        "baterai",
+        "电池（外来词）"
       ],
       [
         "resi",
@@ -2649,6 +2649,46 @@
         "排水管道堵塞",
         "saluran + mampet",
         "管道＋堵住"
+      ],
+      [
+        "rembes",
+        2,
+        0,
+        "",
+        "",
+        "渗出；渗水（较正式：merembes）",
+        "rembes",
+        "渗"
+      ],
+      [
+        "mengembangkan",
+        2,
+        0,
+        "",
+        "2026-11-23T04:23:17.575Z",
+        "发展；开发；扩大",
+        "kembang",
+        "花；绽放；发展"
+      ],
+      [
+        "rekan kerja",
+        3,
+        0,
+        "",
+        "2026-11-23T04:42:39.804Z",
+        "同事；工作伙伴",
+        "rekan",
+        "伙伴；同伴"
+      ],
+      [
+        "sia-sia",
+        2,
+        0,
+        "",
+        "2026-11-23T04:45:52.900Z",
+        "白费；徒劳",
+        "sia",
+        "徒然（用于固定重叠词）"
       ]
     ],
     "focus": [
@@ -3120,6 +3160,21 @@
         "saluran mampet",
         "keran"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "session": "am",
+      "review_core": [
+        "keganggu",
+        "mengganggu",
+        "akal",
+        "dinas",
+        "cerah"
+      ],
+      "new_words": [
+        "rembes",
+        "teknisi"
+      ]
     }
   ],
   "previous_pm": {
@@ -3134,7 +3189,60 @@
       "berawan"
     ]
   },
-  "same_day_am": null,
+  "same_day_am": {
+    "date": "2026-12-16",
+    "vocab": [
+      [
+        "rembes",
+        "渗出；渗水（较正式：merembes）",
+        "to seep",
+        "rembes",
+        "渗"
+      ],
+      [
+        "teknisi",
+        "技术人员；维修师傅",
+        "technician",
+        "teknisi",
+        "技术人员"
+      ],
+      [
+        "penggunaan",
+        "使用；用量",
+        "use; usage",
+        "guna",
+        "用途；用"
+      ],
+      [
+        "mengembangkan",
+        "发展；完善；开发",
+        "to develop",
+        "kembang",
+        "展开；发展"
+      ],
+      [
+        "rekan kerja",
+        "同事；工作伙伴",
+        "colleague",
+        "rekan + kerja",
+        "伙伴＋工作"
+      ],
+      [
+        "sia-sia",
+        "徒劳；白费",
+        "in vain",
+        "sia-sia",
+        "白费"
+      ]
+    ],
+    "review_vocab": [
+      "keganggu",
+      "mengganggu",
+      "akal",
+      "dinas",
+      "cerah"
+    ]
+  },
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"

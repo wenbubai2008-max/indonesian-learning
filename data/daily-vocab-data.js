@@ -154,21 +154,23 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "原始课程"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-08-22 08:00",
-    "last_seen": "2026-10-09 08:00",
+    "last_seen": "2026-12-16 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-08-22",
-      "2026-10-09"
+      "2026-10-09",
+      "2026-12-16"
     ],
     "example": "Suara itu mengganggu saya.",
     "example_cn": "那个声音打扰到我了。",
     "lesson_occurrences": [
       "2026-08-22 08:00",
-      "2026-10-09 08:00"
+      "2026-10-09 08:00",
+      "2026-12-16 08:00"
     ]
   },
   {
@@ -8711,22 +8713,24 @@ window.DAILY_VOCAB_DB = [
       "19:00",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-09 19:00",
-    "last_seen": "2026-10-26 08:00",
+    "last_seen": "2026-12-16 08:00",
     "sessions": [
       "19:00",
       "08:00"
     ],
     "dates": [
       "2026-09-09",
-      "2026-10-26"
+      "2026-10-26",
+      "2026-12-16"
     ],
     "example": "Fokusku tadi agak keganggu karena chat masuk terus.",
     "example_cn": "我刚才因为消息一直进来，专注度有点被影响。",
     "lesson_occurrences": [
       "2026-09-09 19:00",
-      "2026-10-26 08:00"
+      "2026-10-26 08:00",
+      "2026-12-16 08:00"
     ]
   },
   {
@@ -16081,23 +16085,25 @@ window.DAILY_VOCAB_DB = [
     "en": "in vain; useless",
     "root": "sia",
     "root_cn": "徒然（用于固定重叠词）",
-    "example": "Jangan buang waktu sia-sia.",
-    "example_cn": "别白白浪费时间。",
+    "example": "Kedatangan saya tidak sia-sia karena rumahnya ternyata masih bisa dilihat sore itu.",
+    "example_cn": "我没白跑一趟，那天下午原来还能看房。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-28 08:00",
-    "last_seen": "2026-09-28 08:00",
+    "last_seen": "2026-12-16 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-28"
+      "2026-09-28",
+      "2026-12-16"
     ],
     "lesson_occurrences": [
-      "2026-09-28 08:00"
+      "2026-09-28 08:00",
+      "2026-12-16 08:00"
     ]
   },
   {
@@ -16275,24 +16281,28 @@ window.DAILY_VOCAB_DB = [
     "en": "coworker; colleague",
     "root": "rekan",
     "root_cn": "伙伴；同伴",
-    "example": "Rekan kerja saya membantu saat sistem bermasalah.",
-    "example_cn": "系统出问题时，同事帮助了我。",
+    "example": "Seorang rekan kerja membantu saya menangkap maksud pesan dari pelanggan itu.",
+    "example_cn": "一位同事帮我弄懂了那位客户的消息是什么意思。",
     "categories": [
       "每日学习",
       "18:00",
-      "口语"
+      "口语",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-28 18:00",
-    "last_seen": "2026-09-28 18:00",
+    "last_seen": "2026-12-16 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-09-28"
+      "2026-09-28",
+      "2026-12-16"
     ],
     "lesson_occurrences": [
-      "2026-09-28 18:00"
+      "2026-09-28 18:00",
+      "2026-12-16 08:00"
     ]
   },
   {
@@ -20511,24 +20521,26 @@ window.DAILY_VOCAB_DB = [
     "en": "to develop; to expand",
     "root": "kembang",
     "root_cn": "花；绽放；发展",
-    "example": "Mereka ingin mengembangkan usaha kecil ini menjadi toko online.",
-    "example_cn": "他们想把这家小生意发展成网店。",
+    "example": "Dia mengembangkan resep kue baru sampai tekstur kuenya lebih lembut.",
+    "example_cn": "她不断完善新的蛋糕配方，让蛋糕的口感变得更松软。",
     "categories": [
       "每日学习",
       "08:00",
       "口语"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-09 08:00",
-    "last_seen": "2026-10-09 08:00",
+    "last_seen": "2026-12-16 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-09"
+      "2026-10-09",
+      "2026-12-16"
     ],
     "lesson_occurrences": [
-      "2026-10-09 08:00"
+      "2026-10-09 08:00",
+      "2026-12-16 08:00"
     ]
   },
   {
@@ -26664,17 +26676,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-26 08:00",
-    "last_seen": "2026-10-26 08:00",
+    "last_seen": "2026-12-16 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-26"
+      "2026-10-26",
+      "2026-12-16"
     ],
     "lesson_occurrences": [
-      "2026-10-26 08:00"
+      "2026-10-26 08:00",
+      "2026-12-16 08:00"
     ]
   },
   {
@@ -29310,19 +29324,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "他的理由说不通：他说迟到是因为要去追跑掉的猫。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-02 18:00",
-    "last_seen": "2026-11-02 18:00",
+    "last_seen": "2026-12-16 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-11-02"
+      "2026-11-02",
+      "2026-12-16"
     ],
     "lesson_occurrences": [
-      "2026-11-02 18:00"
+      "2026-11-02 18:00",
+      "2026-12-16 08:00"
     ]
   },
   {
@@ -29381,25 +29399,27 @@ window.DAILY_VOCAB_DB = [
     "en": "use; usage",
     "root": "guna",
     "root_cn": "用处；使用",
-    "example": "Penggunaan tas yang ringan membuat perjalanan lebih nyaman.",
-    "example_cn": "使用轻便的包能让旅途更舒服。",
+    "example": "Biaya air dihitung berdasarkan penggunaan air setiap bulan.",
+    "example_cn": "水费按每月用水量计算。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-11-03 08:00",
-    "last_seen": "2026-12-14 08:00",
+    "last_seen": "2026-12-16 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-11-03",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-16"
     ],
     "lesson_occurrences": [
       "2026-11-03 08:00",
-      "2026-12-14 08:00"
+      "2026-12-14 08:00",
+      "2026-12-16 08:00"
     ]
   },
   {
@@ -35330,9 +35350,9 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-12-01 08:00",
-    "last_seen": "2026-12-10 18:00",
+    "last_seen": "2026-12-16 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -35340,12 +35360,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-12-01",
       "2026-12-02",
-      "2026-12-10"
+      "2026-12-10",
+      "2026-12-16"
     ],
     "lesson_occurrences": [
       "2026-12-01 08:00",
       "2026-12-02 08:00",
-      "2026-12-10 18:00"
+      "2026-12-10 18:00",
+      "2026-12-16 08:00"
     ]
   },
   {
@@ -36560,6 +36582,56 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-15 18:00"
+    ]
+  },
+  {
+    "word": "rembes",
+    "cn": "渗出；渗水（较正式：merembes）",
+    "en": "to seep",
+    "root": "rembes",
+    "root_cn": "渗",
+    "example": "Kalau air rembes lewat dinding, catnya bisa semakin rusak.",
+    "example_cn": "如果水从墙里渗出来，油漆可能会坏得更厉害。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-16 08:00",
+    "last_seen": "2026-12-16 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-16"
+    ],
+    "lesson_occurrences": [
+      "2026-12-16 08:00"
+    ]
+  },
+  {
+    "word": "teknisi",
+    "cn": "技术人员；维修师傅",
+    "en": "technician",
+    "root": "teknisi",
+    "root_cn": "技术人员",
+    "example": "Saya sudah panggil teknisi karena AC di kamar tidak dingin.",
+    "example_cn": "房里的空调不制冷，我已经叫了维修师傅。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-16 08:00",
+    "last_seen": "2026-12-16 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-16"
+    ],
+    "lesson_occurrences": [
+      "2026-12-16 08:00"
     ]
   }
 ];
