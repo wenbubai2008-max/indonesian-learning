@@ -1,0 +1,271 @@
+{
+  "date": "2026-12-16",
+  "session": "pm",
+  "time": "18:00",
+  "day": 117,
+  "title": "18:00 晚课｜Jalur Masuk Harus Kosong · 门口通道要腾空",
+  "write_status": "lesson_complete",
+  "new_words": [
+    "tetangga sebelah",
+    "perpanjang sewa"
+  ],
+  "vocab": [
+    {
+      "word": "tetangga sebelah",
+      "display": "tetangga sebelah",
+      "audio_text": "tetangga sebelah",
+      "cn": "隔壁邻居",
+      "en": "next-door neighbor",
+      "root": "tetangga + belah",
+      "root_cn": "邻居＋侧",
+      "formation": "tetangga＋sebelah，指住在旁边的邻居。常用：kenal tetangga sebelah、ngobrol sama tetangga sebelah。",
+      "example": "Tetangga sebelah memakai kardus polos untuk membungkus barang.",
+      "example_cn": "隔壁邻居用没有图案的纸箱包装东西。",
+      "synonym_note": "tetangga 泛指邻居，加 sebelah 强调住在隔壁。",
+      "usage_note": "常说 ngobrol sama tetangga sebelah。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "perpanjang sewa",
+      "display": "perpanjang sewa",
+      "audio_text": "perpanjang sewa",
+      "cn": "续租（正式：memperpanjang masa sewa）",
+      "en": "to extend a rental",
+      "root": "panjang + sewa",
+      "root_cn": "长＋租赁",
+      "formation": "per-＋panjang；口语常省 mem-。常用：mau perpanjang sewa、bisa perpanjang sewa。",
+      "example": "Kalau syaratnya terlalu rumit, saya mungkin tidak jadi perpanjang sewa.",
+      "example_cn": "如果条件太复杂，我可能就不续租了。",
+      "synonym_note": "",
+      "usage_note": "问续租用 Masih bisa perpanjang sewa, Pak?",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "tidak sabar",
+      "display": "tidak sabar",
+      "audio_text": "tidak sabar",
+      "cn": "不耐烦；迫不及待",
+      "en": "impatient; eager",
+      "root": "sabar",
+      "root_cn": "耐心",
+      "formation": "tidak 否定 sabar。常用：tidak sabar menunggu、sudah tidak sabar mau pindah。",
+      "example": "Saya sudah tidak sabar mau lihat kamar yang baru dicat.",
+      "example_cn": "我已经迫不及待想看看刚刷过漆的房间。",
+      "synonym_note": "接想做的事也能表达正面的期待。口语说法：nggak sabar。",
+      "usage_note": "看后面在等什么，判断是着急还是期待。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "sabar",
+      "display": "sabar",
+      "audio_text": "sabar",
+      "cn": "耐心；沉住气",
+      "en": "patient",
+      "root": "sabar",
+      "root_cn": "耐心",
+      "formation": "基础词。常用：sabar dulu、tetap sabar。",
+      "example": "Tetap sabar kalau anak mulai berteriak.",
+      "example_cn": "孩子开始大喊时，还是要耐心。",
+      "synonym_note": "sabar dulu 是让人先别急；tidak sabar 可表示期待或不耐烦。",
+      "usage_note": "Sabar dulu. 可以用来安抚着急的人。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "mendung",
+      "display": "mendung",
+      "audio_text": "mendung",
+      "cn": "阴天；阴沉",
+      "en": "overcast",
+      "root": "mendung",
+      "root_cn": "阴天",
+      "formation": "基础词。常用：cuaca mendung、langit mendung。",
+      "example": "Langit sudah mendung sejak pagi, tetapi belum turun hujan.",
+      "example_cn": "从早上天空就阴沉沉的，可还没下雨。",
+      "synonym_note": "mendung 指天阴，hujan 指下雨。",
+      "usage_note": "Sudah mendung 提醒别人天已经阴了。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Kamu menyewa kamar di rumah Pak Bima dan berencana tinggal lebih lama. Sore ini kamu menemui Pak Bima di depan rumah untuk menanyakan kapan kamu harus memberi jawaban soal sewa.",
+    "cn": "你租住在比马先生家，打算多住一阵。今天傍晚，你在屋前见到比马先生，想问最迟什么时候要答复是否续租。"
+  },
+  "dialogue": {
+    "title": "Jalur Masuk Harus Kosong · 门口通道要腾空",
+    "lines": [
+      {
+        "speaker": "你",
+        "id": "Pak, kalau saya mau perpanjang sewa, boleh saya kasih kabar besok?",
+        "cn": "比马先生，如果我想续租，可以明天给您答复吗？（kasih kabar = memberi kabar）"
+      },
+      {
+        "speaker": "Pak Bima",
+        "id": "Boleh. Tapi tetangga sebelah bilang ada dua kardus di depan pintunya.",
+        "cn": "可以。不过隔壁邻居说，他门口有两个纸箱。"
+      },
+      {
+        "speaker": "你",
+        "id": "Oh, itu punya saya. Orang yang beli raknya belum datang.",
+        "cn": "哦，那是我的。买架子的人还没来。"
+      },
+      {
+        "speaker": "Pak Bima",
+        "id": "Jalur masuk seharusnya kosong, tapi dia sampai harus melangkah melewati kardus tadi.",
+        "cn": "入口本该空着，可他刚才还得跨过去。"
+      },
+      {
+        "speaker": "你",
+        "id": "Waduh, pantes dia sebel. Saya tadinya mau bongkar raknya di luar.",
+        "cn": "哎呀，难怪他不高兴。我原本想在外面拆架子。（pantes = pantas）"
+      },
+      {
+        "speaker": "Pak Bima",
+        "id": "Sabar dulu. Di luar juga sudah mendung. Nanti kardusnya basah.",
+        "cn": "先别急。外头也已经阴了，一会儿纸箱会湿。"
+      },
+      {
+        "speaker": "你",
+        "id": "Saya sudah tidak sabar mau beresin kamar, tapi kardusnya saya bawa masuk dulu.",
+        "cn": "我已经等不及想收拾房间了，不过我先把纸箱搬进去。（beresin = membereskan）"
+      },
+      {
+        "speaker": "Pak Bima",
+        "id": "Sip. Tulis nama di kardusnya biar nggak ketuker waktu pembeli datang.",
+        "cn": "好。在纸箱上写名字，免得买家来了拿错。（sip = baik，biar = supaya，nggak = tidak，ketuker = tertukar）"
+      },
+      {
+        "speaker": "你",
+        "id": "Oke, Pak. Habis itu saya juga mau minta maaf langsung ke dia.",
+        "cn": "好的。然后我也想亲自向他道个歉。（habis itu = setelah itu）"
+      }
+    ],
+    "twist": 3,
+    "practice": {
+      "role": "你",
+      "lines": [
+        {
+          "speaker": "你",
+          "id": "Pak, saya boleh jawab soal perpanjang sewa besok?",
+          "cn": "先生，我可以明天答复续租的事吗？"
+        },
+        {
+          "speaker": "Pak Bima",
+          "id": "Boleh, tapi kardusmu menghalangi pintu tetangga sebelah.",
+          "cn": "可以，不过你的纸箱挡住了隔壁邻居的门。"
+        },
+        {
+          "speaker": "你",
+          "id": "Maaf, saya kira pembelinya sudah mau sampai.",
+          "cn": "不好意思，我以为买家就快到了。"
+        },
+        {
+          "speaker": "Pak Bima",
+          "id": "Bawa masuk dulu, ya. Di luar sudah mendung.",
+          "cn": "先搬进去吧。外面已经阴了。"
+        },
+        {
+          "speaker": "你",
+          "id": "Siap, Pak. Nanti saya tulis nama di kardusnya.",
+          "cn": "好，我等会儿就在箱子上写名字。"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "邻居十分钟后要推车出门，买家还没到。你先说怎么腾出通道，再请房东让你晚一点答复续租。",
+      "frame": "Saya bawa …… dulu supaya jalannya kosong. Kalau …… malam ini, boleh saya …… besok pagi?",
+      "reference_answer": "Saya bawa kardusnya masuk dulu supaya jalannya kosong. Kalau belum bisa putuskan soal perpanjang sewa malam ini, boleh saya kasih jawaban besok pagi?",
+      "reference_cn": "我先把纸箱搬进去，把通道腾出来。如果今晚还没法决定是否续租，我可以明早答复吗？"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "看到天阴，比马先生为什么让你把纸箱搬进去？",
+        "options": [
+          "Supaya kardusnya tidak kena hujan.",
+          "Supaya pembelinya bisa menunggu di luar.",
+          "Supaya tetangga bisa memakai kardusnya.",
+          "Supaya raknya bisa dijemur di depan."
+        ],
+        "answer_index": 0,
+        "answer": "Supaya kardusnya tidak kena hujan.",
+        "explain": "他担心纸箱被雨淋湿。其余选项把人物目的换成了等人、借箱或晒架子。"
+      },
+      {
+        "type": "choice",
+        "prompt": "搬家日期已经定了。你想表达期待搬进去，选哪句？",
+        "options": [
+          "Saya tidak jadi pindah ke kamar baru.",
+          "Saya sudah tidak sabar mau pindah ke kamar baru.",
+          "Saya sudah sabar menunggu di kamar baru.",
+          "Saya masih ragu mau pindah ke kamar baru."
+        ],
+        "answer_index": 1,
+        "answer": "Saya sudah tidak sabar mau pindah ke kamar baru.",
+        "explain": "这里 tidak sabar 表示迫不及待。其他句分别表示取消搬家、已经在房里等和仍在犹豫。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Langit sudah ___ sejak pagi.（阴沉）",
+        "answer": "mendung",
+        "explain": "mendung 指云多、天阴，可以还没下雨。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列：我想明天再跟隔壁邻居聊聊。",
+        "tokens": [
+          "Saya",
+          "mau",
+          "ngobrol",
+          "sama",
+          "tetangga sebelah",
+          "besok"
+        ],
+        "answer": "Saya mau ngobrol sama tetangga sebelah besok",
+        "answer_cn": "我想明天再跟隔壁邻居聊聊。",
+        "explain": "ngobrol sama 后面接交谈对象；besok 放句末交代时间。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "tetangga sebelah",
+      "perpanjang sewa",
+      "tidak sabar"
+    ],
+    "patterns": [
+      {
+        "pattern": "… seharusnya …, tapi …",
+        "cn": "……本该……，可是……",
+        "example": "Jalur masuk seharusnya kosong, tapi dia sampai harus melangkah melewati kardus tadi.",
+        "example_cn": "入口本该空着，可他刚才还得跨过去。",
+        "function": "report-problem"
+      },
+      {
+        "pattern": "Kalau …, boleh …?",
+        "cn": "如果……，可以……吗？",
+        "example": "Pak, kalau saya mau perpanjang sewa, boleh saya kasih kabar besok?",
+        "example_cn": "如果我想续租，可以明天给您答复吗？"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "housing",
+    "day_role": "core"
+  }
+}
