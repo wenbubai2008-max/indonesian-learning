@@ -19,6 +19,17 @@ const runTests=function runTests(validate){
  }
  let count=0;const ok=(name,input)=>{const r=validate(input);if(!r.ok)throw Error(name+" valid failed "+JSON.stringify(r.errors));count++};const bad=(name,input,code)=>{const r=validate(input);if(r.ok||!r.errors.some(x=>x.code===code))throw Error(name+" expected "+code+" got "+JSON.stringify(r.errors));count++};
  ok("normal AM",AM());ok("normal PM",PM());
+ // Ordinary choice language: old lessons stay valid; the dated gate rejects Chinese and mixed prompts.
+ for(const session of ["am","pm"]){
+   const x=session==="am"?AM():PM(),key=session==="am"?"question":"prompt",qs=session==="am"?x.lesson.quiz:x.lesson.daily_test.questions.filter(q=>q.type==="choice");
+   x.choiceLanguageFrom=x.expectedDate;
+   bad(session+" Chinese choice prompt",x,"CHOICE_PROMPT_LANGUAGE");
+   qs.forEach(q=>q[key]="Kalimat mana yang tepat?");
+   ok(session+" Indonesian choices; Chinese explanations and PM fill/order unchanged",x);
+   qs[0][key]+="（请选择）";bad(session+" mixed-language choice prompt",x,"CHOICE_PROMPT_LANGUAGE");
+   qs[0][key]="123?";bad(session+" choice prompt must contain letters",x,"CHOICE_PROMPT_LANGUAGE");
+   qs[0][key]="请选择";x.choiceLanguageFrom="2026-12-17";ok(session+" historical language not retroactively rejected",x);
+ }
  // 2026-10-18: lesson_focus — required from FOCUS_REQUIRED_FROM (fixtures predate it unless focusRequiredFrom is set).
  {const fAM=x=>({words:x.lesson.vocab.slice(0,3).map(v=>v.word),patterns:[0,1].map(i=>({pattern:"Saya … hari ini",cn:"我……今天",example:x.lesson.sentences[i].text,example_cn:x.lesson.sentences[i].cn}))});
   const fPM=x=>({words:x.lesson.new_words.slice(0,3),patterns:[0,1].map(i=>({pattern:"…",cn:"对话",example:x.lesson.dialogue.lines[i].id,example_cn:x.lesson.dialogue.lines[i].cn||"中文"}))});
