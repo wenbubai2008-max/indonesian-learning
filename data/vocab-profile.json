@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generated_at": "2026-12-16T10:33:32.047Z",
-  "source_updated_at": "2026-12-16T05:33:40.878Z",
+  "generated_at": "2026-12-16T23:40:42.283Z",
+  "source_updated_at": "2026-12-16T14:47:19.370Z",
   "taught_total": 1319,
   "confirmed_mastered": 313,
-  "needs_reinforcement": 862,
+  "needs_reinforcement": 863,
   "excluded_from_training": 102,
-  "unverified": 42,
+  "unverified": 41,
   "mastery_percent": 23.7,
   "primary_master_total": 977,
   "primary_taught_unique": 647,
@@ -22,10 +22,10 @@
       "use": 706,
       "fast": 51,
       "recognize": 99,
-      "none": 57
+      "none": 58
     }
   },
-  "focus_total": 853,
+  "focus_total": 854,
   "focus_words": [
     {
       "word": "berlaku sampai",
@@ -53,6 +53,20 @@
       "last_wrong": "2026-11-13T02:22:53.157Z",
       "last_review": "2026-11-13T02:22:53.157Z",
       "cn": "指出"
+    },
+    {
+      "word": "minat",
+      "score": 126,
+      "signals": [
+        "quick_wrong",
+        "lesson_wrong",
+        "unknown",
+        "fuzzy"
+      ],
+      "wrong_count": 2,
+      "last_wrong": "2026-12-16T14:46:33.425Z",
+      "last_review": "2026-12-16T14:46:33.425Z",
+      "cn": "兴趣；对某事的意愿或关注"
     },
     {
       "word": "rangkap",
@@ -118,19 +132,6 @@
       "last_wrong": "2026-11-07T13:06:53.821Z",
       "last_review": "2026-11-12T04:09:19.861Z",
       "cn": "顾不过来；管不过来"
-    },
-    {
-      "word": "pembangunan",
-      "score": 118,
-      "signals": [
-        "automation_fail",
-        "lesson_wrong",
-        "dont"
-      ],
-      "wrong_count": 2,
-      "last_wrong": "2026-10-28T15:40:31.426Z",
-      "last_review": "2026-11-15T03:34:21.955Z",
-      "cn": "建设；发展；建造过程"
     }
   ],
   "definitions": {

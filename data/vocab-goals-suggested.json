@@ -4,13 +4,13 @@
  "note": "阶段一旁路观察：只做统计和建议，不被选词、复习排程、掌握判定或课程生成读取。",
  "counts": {
   "all": {
-   "use": 1171,
+   "use": 1173,
    "recognize": 114,
    "unsure": 32,
    "fast": 137
   },
   "active": {
-   "use": 734,
+   "use": 735,
    "recognize": 98,
    "unsure": 30,
    "fast": 51
@@ -12094,6 +12094,24 @@
    "fast": false,
    "by": "rule",
    "status": "other",
+   "why": [
+    "课程里出现的派生词或常用表达"
+   ]
+  },
+  "tetangga sebelah": {
+   "goal": "use",
+   "fast": false,
+   "by": "rule",
+   "status": "other",
+   "why": [
+    "课程里出现的派生词或常用表达"
+   ]
+  },
+  "perpanjang sewa": {
+   "goal": "use",
+   "fast": false,
+   "by": "rule",
+   "status": "active",
    "why": [
     "课程里出现的派生词或常用表达"
    ]
