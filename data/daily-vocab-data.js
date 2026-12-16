@@ -12613,25 +12613,29 @@ window.DAILY_VOCAB_DB = [
     "en": "patient",
     "root": "sabar",
     "root_cn": "耐心",
-    "example": "Kita harus sabar kalau prosesnya belum selesai.",
-    "example_cn": "如果流程还没结束，我们就得耐心一点。",
+    "example": "Tetap sabar kalau anak mulai berteriak.",
+    "example_cn": "孩子开始大喊时，还是要耐心。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-19 08:00",
-    "last_seen": "2026-10-26 08:00",
+    "last_seen": "2026-12-16 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
       "2026-09-19",
-      "2026-10-26"
+      "2026-10-26",
+      "2026-12-16"
     ],
     "lesson_occurrences": [
       "2026-09-19 08:00",
-      "2026-10-26 08:00"
+      "2026-10-26 08:00",
+      "2026-12-16 18:00"
     ]
   },
   {
@@ -20296,28 +20300,30 @@ window.DAILY_VOCAB_DB = [
     "en": "can't wait; impatient",
     "root": "sabar",
     "root_cn": "耐心",
-    "example": "Aku tidak sabar ingin tahu hasil wawancaranya.",
-    "example_cn": "我迫不及待想知道面试的结果。",
+    "example": "Saya sudah tidak sabar mau lihat kamar yang baru dicat.",
+    "example_cn": "我已经迫不及待想看看刚刷过漆的房间。",
     "categories": [
       "每日学习",
       "18:00",
       "口语",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-08 18:00",
-    "last_seen": "2026-10-26 08:00",
+    "last_seen": "2026-12-16 18:00",
     "sessions": [
       "18:00",
       "08:00"
     ],
     "dates": [
       "2026-10-08",
-      "2026-10-26"
+      "2026-10-26",
+      "2026-12-16"
     ],
     "lesson_occurrences": [
       "2026-10-08 18:00",
-      "2026-10-26 08:00"
+      "2026-10-26 08:00",
+      "2026-12-16 18:00"
     ]
   },
   {
@@ -26613,26 +26619,28 @@ window.DAILY_VOCAB_DB = [
     "en": "overcast; cloudy and dark",
     "root": "mendung",
     "root_cn": "阴天",
-    "example": "Pagi ini mendung, jadi kelas peregangan di atap kantor dipindah ke ruang rapat.",
-    "example_cn": "今天早上天阴，所以在公司天台上的拉伸课改到会议室上了。",
+    "example": "Langit sudah mendung sejak pagi, tetapi belum turun hujan.",
+    "example_cn": "从早上天空就阴沉沉的，可还没下雨。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-26 08:00",
-    "last_seen": "2026-10-26 18:00",
+    "last_seen": "2026-12-16 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-26"
+      "2026-10-26",
+      "2026-12-16"
     ],
     "lesson_occurrences": [
       "2026-10-26 08:00",
-      "2026-10-26 18:00"
+      "2026-10-26 18:00",
+      "2026-12-16 18:00"
     ]
   },
   {
@@ -36632,6 +36640,56 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-16 08:00"
+    ]
+  },
+  {
+    "word": "tetangga sebelah",
+    "cn": "隔壁邻居",
+    "en": "next-door neighbor",
+    "root": "tetangga + belah",
+    "root_cn": "邻居＋侧",
+    "example": "Tetangga sebelah memakai kardus polos untuk membungkus barang.",
+    "example_cn": "隔壁邻居用没有图案的纸箱包装东西。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-16 18:00",
+    "last_seen": "2026-12-16 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-16"
+    ],
+    "lesson_occurrences": [
+      "2026-12-16 18:00"
+    ]
+  },
+  {
+    "word": "perpanjang sewa",
+    "cn": "续租（正式：memperpanjang masa sewa）",
+    "en": "to extend a rental",
+    "root": "panjang + sewa",
+    "root_cn": "长＋租赁",
+    "example": "Kalau syaratnya terlalu rumit, saya mungkin tidak jadi perpanjang sewa.",
+    "example_cn": "如果条件太复杂，我可能就不续租了。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-16 18:00",
+    "last_seen": "2026-12-16 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-16"
+    ],
+    "lesson_occurrences": [
+      "2026-12-16 18:00"
     ]
   }
 ];

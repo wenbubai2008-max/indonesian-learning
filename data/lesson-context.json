@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-16",
-    "session": "pm",
-    "time": "18:00",
-    "day": 117
+    "date": "2026-12-17",
+    "session": "am",
+    "time": "08:00",
+    "day": 118
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-16T09:40:51.798Z",
-    "lesson_watermark": "2026-12-16 08:00",
+    "runtime_generated_at": "2026-12-16T10:33:28.389Z",
+    "lesson_watermark": "2026-12-16 18:00",
     "index_updated": "2026-12-16",
-    "runtime_hash": "6cb14c1dc9777d55c58971da80eb7e731cc60db898e5f8204f67e8fd13ee1d89",
-    "index_hash": "fb9d2972e78cad6e72773655a17d2b1b8d0bcb06f14c867def4f4fffe01f3b2f",
+    "runtime_hash": "674037033c04f357a018457f1c8e9d29048449e02a35d2343c0a4196ce963a54",
+    "index_hash": "f293a35a785654f974ca151e1b76a0d5f56475d96c111eebff464371f7ecb280",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -50,12 +50,12 @@
   "candidates": {
     "new_dont": [
       [
-        "tetangga sebelah",
-        "隔壁邻居"
+        "serah terima kunci",
+        "交接钥匙"
       ],
       [
-        "perpanjang sewa",
-        "续租"
+        "pengembalian deposit",
+        "退押金"
       ]
     ],
     "new_fuzzy": [],
@@ -2211,36 +2211,6 @@
         ""
       ],
       [
-        "sabar",
-        3,
-        0,
-        "",
-        "2026-11-18T07:08:05.627Z",
-        "有耐心的",
-        "sabar",
-        "耐心"
-      ],
-      [
-        "tidak sabar",
-        3,
-        1,
-        "2026-10-24T02:33:10.221Z",
-        "2026-12-03T13:55:35.927Z",
-        "迫不及待；不耐烦",
-        "sabar",
-        "耐心"
-      ],
-      [
-        "mendung",
-        1,
-        1,
-        "2026-10-26T07:20:56.630Z",
-        "2026-12-05T15:06:19.908Z",
-        "阴天；（天）阴沉沉的",
-        "mendung",
-        "阴天"
-      ],
-      [
         "mengesankan",
         2,
         1,
@@ -2259,6 +2229,36 @@
         "电池；（手机、电脑的）电量",
         "baterai",
         "电池（外来词）"
+      ],
+      [
+        "hadir",
+        3,
+        0,
+        "",
+        "2026-12-05T15:05:55.961Z",
+        "出席；到场；在场",
+        "hadir",
+        "出席；在场"
+      ],
+      [
+        "lusa",
+        3,
+        0,
+        "",
+        "2026-12-05T15:06:15.064Z",
+        "后天",
+        "lusa",
+        "后天"
+      ],
+      [
+        "menangani",
+        3,
+        1,
+        "",
+        "2026-11-29T01:38:24.981Z",
+        "处理；负责应对",
+        "tangan",
+        "手"
       ],
       [
         "resi",
@@ -2659,46 +2659,6 @@
         "技术人员；维修师傅",
         "teknisi",
         "技术人员"
-      ],
-      [
-        "rembes",
-        1,
-        1,
-        "2026-12-16T05:33:30.370Z",
-        "2026-12-16T05:33:30.370Z",
-        "渗出；渗水（较正式：merembes）",
-        "rembes",
-        "渗"
-      ],
-      [
-        "mengembangkan",
-        2,
-        0,
-        "",
-        "2026-11-23T04:23:17.575Z",
-        "发展；开发；扩大",
-        "kembang",
-        "花；绽放；发展"
-      ],
-      [
-        "rekan kerja",
-        3,
-        0,
-        "",
-        "2026-11-23T04:42:39.804Z",
-        "同事；工作伙伴",
-        "rekan",
-        "伙伴；同伴"
-      ],
-      [
-        "sia-sia",
-        2,
-        0,
-        "",
-        "2026-11-23T04:45:52.900Z",
-        "白费；徒劳",
-        "sia",
-        "徒然（用于固定重叠词）"
       ]
     ],
     "focus": [
@@ -2978,35 +2938,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-12-09",
-      "session": "am",
-      "review_core": [
-        "berjanji",
-        "hiburan",
-        "tidak adil",
-        "tepat",
-        "diam-diam"
-      ],
-      "new_words": [
-        "apotek",
-        "aturan pakai",
-        "asuransi"
-      ]
-    },
-    {
-      "date": "2026-12-09",
-      "session": "pm",
-      "review_core": [
-        "judul",
-        "melindungi",
-        "keadaan"
-      ],
-      "new_words": [
-        "antibiotik",
-        "salep"
-      ]
-    },
-    {
       "date": "2026-12-10",
       "session": "am",
       "review_core": [
@@ -3186,74 +3117,34 @@
         "rembes",
         "teknisi"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "session": "pm",
+      "review_core": [
+        "tidak sabar",
+        "sabar",
+        "mendung"
+      ],
+      "new_words": [
+        "tetangga sebelah",
+        "perpanjang sewa"
+      ]
     }
   ],
   "previous_pm": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "new_words": [
-      "saluran mampet",
-      "keran"
+      "tetangga sebelah",
+      "perpanjang sewa"
     ],
     "review_core": [
-      "menyerahkan",
-      "menderita",
-      "berawan"
+      "tidak sabar",
+      "sabar",
+      "mendung"
     ]
   },
-  "same_day_am": {
-    "date": "2026-12-16",
-    "vocab": [
-      [
-        "rembes",
-        "渗出；渗水（较正式：merembes）",
-        "to seep",
-        "rembes",
-        "渗"
-      ],
-      [
-        "teknisi",
-        "技术人员；维修师傅",
-        "technician",
-        "teknisi",
-        "技术人员"
-      ],
-      [
-        "penggunaan",
-        "使用；用量",
-        "use; usage",
-        "guna",
-        "用途；用"
-      ],
-      [
-        "mengembangkan",
-        "发展；完善；开发",
-        "to develop",
-        "kembang",
-        "展开；发展"
-      ],
-      [
-        "rekan kerja",
-        "同事；工作伙伴",
-        "colleague",
-        "rekan + kerja",
-        "伙伴＋工作"
-      ],
-      [
-        "sia-sia",
-        "徒劳；白费",
-        "in vain",
-        "sia-sia",
-        "白费"
-      ]
-    ],
-    "review_vocab": [
-      "keganggu",
-      "mengganggu",
-      "akal",
-      "dinas",
-      "cerah"
-    ]
-  },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
