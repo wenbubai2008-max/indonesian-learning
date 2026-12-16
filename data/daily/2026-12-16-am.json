@@ -1,0 +1,260 @@
+{
+  "date": "2026-12-16",
+  "session": "am",
+  "time": "08:00",
+  "day": 117,
+  "title": "08:00 早课｜Jam Berapa Teknisi Datang? · 维修师傅几点来？",
+  "vocab": [
+    {
+      "word": "rembes",
+      "display": "rembes",
+      "audio_text": "rembes",
+      "cn": "渗出；渗水（较正式：merembes）",
+      "en": "to seep",
+      "root": "rembes",
+      "root_cn": "渗",
+      "formation": "基础词 rembes，可加 meN- 成 merembes。常用：air rembes lewat tembok、air rembes dari sela jendela。",
+      "example": "Kalau air rembes lewat dinding, catnya bisa semakin rusak.",
+      "example_cn": "如果水从墙里渗出来，油漆可能会坏得更厉害。",
+      "synonym_note": "rembes 侧重液体慢慢渗过；bocor 侧重有漏处或失去密封。",
+      "is_oral_new": false
+    },
+    {
+      "word": "teknisi",
+      "display": "teknisi",
+      "audio_text": "teknisi",
+      "cn": "技术人员；维修师傅",
+      "en": "technician",
+      "root": "teknisi",
+      "root_cn": "技术人员",
+      "formation": "借词，和 teknik（技术）意义相关。常用：panggil teknisi、teknisi AC。",
+      "example": "Saya sudah panggil teknisi karena AC di kamar tidak dingin.",
+      "example_cn": "房里的空调不制冷，我已经叫了维修师傅。",
+      "synonym_note": "",
+      "is_oral_new": false
+    },
+    {
+      "word": "penggunaan",
+      "display": "penggunaan",
+      "audio_text": "penggunaan",
+      "cn": "使用；用量",
+      "en": "use; usage",
+      "root": "guna",
+      "root_cn": "用途；用",
+      "formation": "peN- + guna + -an → penggunaan。常用：penggunaan air、penggunaan listrik。",
+      "example": "Biaya air dihitung berdasarkan penggunaan air setiap bulan.",
+      "example_cn": "水费按每月用水量计算。",
+      "synonym_note": "penggunaan 说的是使用或用量；guna 可以单独指用途。",
+      "is_oral_new": false
+    },
+    {
+      "word": "mengembangkan",
+      "display": "mengembangkan",
+      "audio_text": "mengembangkan",
+      "cn": "发展；完善；开发",
+      "en": "to develop",
+      "root": "kembang",
+      "root_cn": "展开；发展",
+      "formation": "meN- + kembang + -kan → mengembangkan（k 脱落）。常用：mengembangkan usaha、mengembangkan ide。",
+      "example": "Dia mengembangkan resep kue baru sampai tekstur kuenya lebih lembut.",
+      "example_cn": "她不断完善新的蛋糕配方，让蛋糕的口感变得更松软。",
+      "synonym_note": "berkembang 是自身发展；mengembangkan 通常要说发展什么。",
+      "is_oral_new": false
+    },
+    {
+      "word": "rekan kerja",
+      "display": "rekan kerja",
+      "audio_text": "rekan kerja",
+      "cn": "同事；工作伙伴",
+      "en": "colleague",
+      "root": "rekan + kerja",
+      "root_cn": "伙伴＋工作",
+      "formation": "由 rekan 与 kerja 构成。常用：mantan rekan kerja、diskusi dengan rekan kerja。",
+      "example": "Seorang rekan kerja membantu saya menangkap maksud pesan dari pelanggan itu.",
+      "example_cn": "一位同事帮我弄懂了那位客户的消息是什么意思。",
+      "synonym_note": "日常也常说 teman kerja。",
+      "is_oral_new": false
+    },
+    {
+      "word": "sia-sia",
+      "display": "sia-sia",
+      "audio_text": "sia-sia",
+      "cn": "徒劳；白费",
+      "en": "in vain",
+      "root": "sia-sia",
+      "root_cn": "白费",
+      "formation": "固定重叠形式。常用：usaha sia-sia、tidak sia-sia。",
+      "example": "Kedatangan saya tidak sia-sia karena rumahnya ternyata masih bisa dilihat sore itu.",
+      "example_cn": "我没白跑一趟，那天下午原来还能看房。",
+      "synonym_note": "percuma 在聊天里也常表示白费。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "penggunaan",
+    "mengembangkan",
+    "rekan kerja",
+    "sia-sia"
+  ],
+  "review_vocab": [
+    "keganggu",
+    "mengganggu",
+    "akal",
+    "dinas",
+    "cerah"
+  ],
+  "sentences": [
+    {
+      "text": "Kalau hari Jumat cerah, kita tetap perlu cek dindingnya dari luar.",
+      "cn": "如果周五天气晴朗，我们还是得从外面看看那面墙。"
+    },
+    {
+      "text": "Kalau kamu mendorong meja sampai ke pintu, orang yang lewat bisa keganggu.",
+      "cn": "你要是把桌子推到门口，经过的人可能会受影响。（keganggu = terganggu）"
+    },
+    {
+      "text": "Kalau suara kipasnya semakin keras, apa itu akan mengganggu orang yang bekerja di kamar?",
+      "cn": "如果风扇声音越来越大，会影响在房间里工作的人吗？"
+    },
+    {
+      "text": "Jumat pagi Ayu ada tugas dinas di luar kota dan baru bisa datang sore.",
+      "cn": "周五上午阿尤要去外地出差，傍晚才能过来。"
+    },
+    {
+      "text": "Di rumah lama saya, dinding itu seharusnya sudah kering, tapi air masih rembes dari sela jendela.",
+      "cn": "在我以前住的房子，那面墙本该已经干了，可水还在从窗缝渗出来。"
+    }
+  ],
+  "reading": {
+    "title": "Jam Berapa Teknisi Datang? · 维修师傅几点来？",
+    "text": "Rabu pagi, Bu Lilis mengirim pesan kepada Ayu. “Jumat jam sembilan ada teknisi yang bisa datang. Apa kamu bisa ikut lihat?” Ayu membaca pesan itu sebelum berangkat kerja. Jumat pagi ia ada tugas dinas di luar kota dan baru bisa datang sore. Ia tidak ingin Bu Lilis menunda pemeriksaan hanya untuk menunggunya.\n\nBu Lilis lalu punya akal. Ia bisa menemani teknisi pada pagi hari dan mengirim foto kepada Ayu. “Jangan sekadar foto dindingnya ya, Bu. Kalau ada bagian yang harus diperbaiki, boleh minta teknisi tunjukkan dari mana air bisa rembes?” kata Ayu lewat telepon.\n\n“Bisa,” jawab Bu Lilis. “Kalau cuaca cerah, berarti kita juga bisa lihat bagian luar dengan jelas.” Ayu setuju. Mereka tetap akan bertemu sore itu untuk melihat hasil pemeriksaan bersama.",
+    "cn": "星期三早上，莉莉丝女士给阿尤发来消息：“周五九点有个维修师傅能过来。你能一起来看吗？”阿尤上班前读到了消息。周五上午她要去外地出差，傍晚才能来。她不希望莉莉丝为了等她而推迟检查。\n\n莉莉丝想到了一个办法。她可以上午陪师傅检查，再给阿尤发照片。“别只拍墙面哦。如果发现哪里需要修，能请师傅指出水可能是从哪儿渗进来的吗？”阿尤在电话里说。\n\n“可以，”莉莉丝回答，“如果天气晴朗，那我们也能看清外面的情况。”阿尤同意了。两人还是会在周五傍晚见面，一起看检查结果。"
+  },
+  "quiz": [
+    {
+      "question": "阿尤周五上午没空，两人最后怎么安排？",
+      "options": [
+        "Ayu meminta teknisi datang sore bersama Bu Lilis.",
+        "Bu Lilis menemani teknisi pagi, lalu bertemu Ayu sore.",
+        "Bu Lilis menunggu Ayu pulang sebelum meminta bantuan.",
+        "Ayu menemani teknisi pagi, lalu mengirim foto kepada Bu Lilis."
+      ],
+      "answer_index": 1,
+      "answer": "Bu Lilis menemani teknisi pagi, lalu bertemu Ayu sore.",
+      "explain": "A 把师傅改到了傍晚，C 推迟了找人检查，D 把上午到场和拍照的人换成了阿尤。B 保留上午检查和傍晚见面两个安排。"
+    },
+    {
+      "question": "我周五上午要去外地出差。",
+      "options": [
+        "Jumat pagi saya akan dinas di luar kota.",
+        "Jumat pagi saya sudah dinas di luar kota.",
+        "Jumat pagi saya batal dinas di luar kota.",
+        "Jumat sore saya akan dinas di luar kota."
+      ],
+      "answer_index": 0,
+      "answer": "Jumat pagi saya akan dinas di luar kota.",
+      "explain": "A 的 akan 表示将要。B 的 sudah 表示已经，C 的 batal 表示取消，D 把上午改成了傍晚。聊行程时也常说 Jumat pagi saya ada tugas di luar kota。",
+      "kind": "zh2id",
+      "target": "dinas",
+      "target_cn": "出公差",
+      "point": "出差的 dinas 与时间标记 akan"
+    },
+    {
+      "question": "下大雨时，水会从窗缝渗进来。",
+      "options": [
+        "Air bisa rembes dari sela jendela sebelum hujan deras.",
+        "Air bisa rembes dari sela pintu saat hujan deras.",
+        "Air tidak bisa rembes dari sela jendela saat hujan deras.",
+        "Air bisa rembes dari sela jendela saat hujan deras."
+      ],
+      "answer_index": 3,
+      "answer": "Air bisa rembes dari sela jendela saat hujan deras.",
+      "explain": "D 的 bisa rembes 表示可能渗水。A 改成暴雨前，B 改成门缝，C 加了 tidak 表示不会渗。书面描述也常用 merembes。",
+      "kind": "zh2id",
+      "target": "rembes",
+      "target_cn": "渗水",
+      "point": "rembes 的渗水路径与发生条件"
+    }
+  ],
+  "output": {
+    "task": "假设师傅周五上午临时来不了。你是阿尤，给房东发消息，问能否把检查改到傍晚，并提出下雨时自己可以先做什么。",
+    "frame": "Kalau …… tidak bisa datang pagi, boleh kita cek jendelanya sore? Kalau hujan, saya bisa …… dari luar. Dari situ kita bisa lihat apakah …… lewat sela jendela.",
+    "reference_answer": "Kalau teknisi tidak bisa datang pagi, boleh kita cek jendelanya sore? Kalau hujan, saya bisa merekam video dari luar. Dari situ kita bisa lihat apakah air rembes lewat sela jendela.",
+    "reference_cn": "如果师傅上午来不了，我们可以傍晚检查窗户吗？如果下雨，我可以先从外面录一段视频。这样我们可以看看水是不是从窗缝渗进来的。"
+  },
+  "review": [
+    "三秒回想：使用量、发展一项业务、同事、白费，各怎么说？再说出「用水量」和「发展小生意」。",
+    "对比 keganggu（受到打扰，口语）和 mengganggu（主动打扰）；出公差常说 dinas di luar kota，强调任务可说 tugas dinas。",
+    "先想一想：维修师傅来不了，你会怎么说明水是从哪里渗进来的，又会提出什么办法？"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "id": "keganggu",
+        "cn": "受到打扰（口语）"
+      },
+      {
+        "id": "mengganggu",
+        "cn": "打扰；妨碍"
+      },
+      {
+        "id": "akal",
+        "cn": "办法；头脑"
+      },
+      {
+        "id": "dinas",
+        "cn": "公差；公务"
+      },
+      {
+        "id": "cerah",
+        "cn": "晴朗的；明亮的"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "keganggu",
+            "cn": "受到打扰"
+          },
+          {
+            "id": "mengganggu",
+            "cn": "打扰"
+          }
+        ],
+        "note": "同根 ganggu。口语 keganggu 对应 terganggu，主语是受影响的人；mengganggu 的主语是造成干扰的人或事。"
+      }
+    ]
+  },
+  "story": {
+    "series": "Rumah di Ujung Gang · 巷子尽头的家",
+    "episode": 3,
+    "previously_cn": "阿尤雨后再看房，发现窗下的墙还湿着。她和莉莉丝约好周五再看那扇窗。"
+  },
+  "lesson_focus": {
+    "words": [
+      "rembes",
+      "teknisi",
+      "mengembangkan"
+    ],
+    "patterns": [
+      {
+        "pattern": "… seharusnya …, tapi …",
+        "cn": "……本该……，可是……",
+        "example": "Di rumah lama saya, dinding itu seharusnya sudah kering, tapi air masih rembes dari sela jendela.",
+        "example_cn": "在我以前住的房子，那面墙本该已经干了，可水还在从窗缝渗出来。",
+        "function": "report-problem"
+      },
+      {
+        "pattern": "Kalau …, boleh …?",
+        "cn": "如果……，可以……吗？",
+        "example": "Kalau teknisi tidak bisa datang pagi, boleh kita cek jendelanya sore?",
+        "example_cn": "如果师傅上午来不了，我们可以傍晚检查窗户吗？"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "housing",
+    "day_role": "core"
+  }
+}
