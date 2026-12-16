@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T16:48:22.791Z",
+  "updated_at": "2026-12-16T05:33:40.878Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-15T16:47:50.499Z",
+      "updated_at": "2026-12-16T05:18:57.577Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -8209,19 +8209,23 @@
     "penggunaan": {
       "word": "penggunaan",
       "status": "active",
-      "updated_at": "2026-12-15T16:48:01.030Z",
+      "updated_at": "2026-12-16T05:22:59.291Z",
       "display": "penggunaan",
-      "cn": "使用",
+      "cn": "使用；用量",
       "root": "guna",
       "root_cn": "用处；使用",
-      "last_wrong": "2026-12-14T15:11:55.778Z",
-      "last_review": "2026-12-15T16:48:01.004Z",
+      "last_wrong": "2026-12-16T05:22:59.268Z",
+      "last_review": "2026-12-16T05:22:59.268Z",
+      "source": "课程回想",
+      "source_date": "2026-12-16",
+      "session": "08:00",
       "reasons": [
         "memory_fuzzy",
-        "quick_wrong"
+        "quick_wrong",
+        "lesson_wrong"
       ],
-      "wrong_count": 3,
-      "right_streak": 1
+      "wrong_count": 4,
+      "right_streak": 0
     },
     "butir": {
       "word": "butir",
@@ -14504,8 +14508,10 @@
     "cuaca": {
       "word": "cuaca",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:00:56.748Z",
+      "updated_at": "2026-12-16T05:20:42.404Z",
       "display": "cuaca",
+      "cn": "天气",
+      "root": "cuaca",
       "last_review": "2026-09-12T14:13:57.309Z",
       "last_mastered": "2026-09-12T14:13:57.309Z",
       "reasons": [],
@@ -32078,8 +32084,10 @@
     "menunda": {
       "word": "menunda",
       "status": "mastered",
-      "updated_at": "2026-10-15T04:11:39.778Z",
+      "updated_at": "2026-12-16T05:18:56.026Z",
       "display": "menunda",
+      "cn": "推迟；延后",
+      "root": "tunda",
       "last_review": "2026-10-15T04:11:39.740Z",
       "last_mastered": "2026-10-15T04:11:39.740Z",
       "reasons": [],
@@ -33920,6 +33928,23 @@
         "automation_fail"
       ],
       "wrong_count": 0,
+      "right_streak": 0
+    },
+    "rembes": {
+      "word": "rembes",
+      "status": "active",
+      "updated_at": "2026-12-16T05:33:30.410Z",
+      "display": "rembes",
+      "cn": "渗出；渗水（较正式：merembes）",
+      "last_wrong": "2026-12-16T05:33:30.370Z",
+      "last_review": "2026-12-16T05:33:30.370Z",
+      "source": "课程小测",
+      "source_date": "2026-12-16",
+      "session": "08:00",
+      "reasons": [
+        "lesson_wrong"
+      ],
+      "wrong_count": 1,
       "right_streak": 0
     }
   }
