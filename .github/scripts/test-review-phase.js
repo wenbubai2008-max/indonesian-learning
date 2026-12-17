@@ -171,7 +171,7 @@ const ONA={...ON,am_slim:{from:'2026-10-13'}};
 function slimAm(){const L=phaseAm(),rv=(L.review_vocab||[]).slice(0,4);
   L.output={...L.output,frame:'Mohon maaf, Kak, …… . Paketnya …… , jadi …… .'};
   L.review_cards={recall:rv.map(x=>({cn:'提示',id:x})),contrasts:L.review_cards.contrasts.slice(0,1)};return L}
-const runA=(L,ph)=>codes(validate({lesson:L,index,runtime:rtAm,rules,expectedDate:'2026-10-14',expectedSession:'am',sameDayAm:null,previousPm:null,reviewHistory:[],reviewPhase:ph,themes}));
+const runA=(L,ph,extra={})=>codes(validate({lesson:L,index,runtime:rtAm,rules,expectedDate:'2026-10-14',expectedSession:'am',sameDayAm:null,previousPm:null,reviewHistory:[],reviewPhase:ph,themes,...extra}));
 const ASLIM=['PHASE_AM_SLIM_OUTPUT','PHASE_AM_SLIM_REVIEW_CARDS','AM_REVIEW_CARDS_INVALID','AM_REVIEW_CARDS_ANSWER','AM_OUTPUT_INVALID'];
 t('slim AM: framed output, recall only non-card review words, no frames/apply, 1-3 contrasts',()=>{
   const ok=runA(slimAm(),ONA);for(const k of ASLIM)assert.ok(!ok.has(k),k);
@@ -205,6 +205,12 @@ t('zh2id AM: 2 sentence items with near-miss options; a review_vocab target sati
   const e=zhAm();e.quiz[1].options[1]='我曾经在这里。';assert.ok(runA(e,ONZ).has('PHASE_AM_ZH2ID_INVALID'),'options are Indonesian');
   const f=zhAm();delete f.quiz[1].point;assert.ok(runA(f,ONZ).has('PHASE_AM_ZH2ID_INVALID'),'point required');
   const g=zhAm();g.quiz[2].target=g.quiz[1].target;g.quiz[2]=zq(g.quiz[1].target,'我还在这里。');assert.ok(runA(g,ONZ).has('PHASE_AM_ZH2ID_COUNT'),'different targets');
+});
+t('choice language gate: ordinary AM prompt in Indonesian, active zh2id stays Chinese',()=>{
+  const x=zhAm();x.quiz[0].question='Apa yang terjadi?';const extra={choiceLanguageFrom:'2026-10-14'};
+  assert.ok(!runA(x,ONZ,extra).has('CHOICE_PROMPT_LANGUAGE'));
+  x.quiz[0].question='发生了什么？';assert.ok(runA(x,ONZ,extra).has('CHOICE_PROMPT_LANGUAGE'));
+  x.quiz[0].question='Apa yang terjadi?';assert.ok(runA(x,ONA,extra).has('CHOICE_PROMPT_LANGUAGE'),'inactive zh2id tag cannot bypass language gate');
 });
 t('zh2id AM: off, or before am_zh2id.from, the old quiz contract still applies',()=>{
   for(const ph of [ONA,{...ONZ,am_zh2id:{from:'2026-10-15'}}]){const c=runA(slimAm(),ph);for(const k of ZH)assert.ok(!c.has(k),k);}

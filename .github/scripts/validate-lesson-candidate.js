@@ -36,9 +36,10 @@ const FOCUS_REQUIRED_FROM="2026-10-18 18:00"; // first required lesson (that mor
 // (the 10-21 PM showed "runtime.oral_new_pool", "（hard）", "application" in usage notes). Field values only; the
 // English gloss (en) and structural fields are not checked. Applies to lessons dated from JARGON_FROM.
 const JARGON_FROM="2026-10-23";
+const CHOICE_LANGUAGE_FROM="2026-12-17";
 const JARGON=/runtime|\b[a-z]+_pool\b|source_group|is_oral_new|\bis_new\b|exposure_ledger|natural_recurrence|review_cycle|cycle_vocab|review_vocab|lesson_focus|validator|（hard）|\(hard\)|hard\s*词|hard=|\bapplication\b/i;
 const JARGON_SKIP=new Set(["en","source_group","session","write_status","date","time","day","group"]);
-const validate=function validate({lesson,index,runtime,rules,expectedDate,expectedSession,sameDayAm,previousPm,reviewHistory,getEligibleReview,focusRequiredFrom,jargonFrom,reviewPhase,themes,weekAms,themeWords}) {
+const validate=function validate({lesson,index,runtime,rules,expectedDate,expectedSession,sameDayAm,previousPm,reviewHistory,getEligibleReview,focusRequiredFrom,jargonFrom,choiceLanguageFrom,reviewPhase,themes,weekAms,themeWords}) {
   const errors=[], add=(code,detail)=>errors.push({code,detail});
   const check=(c,code,detail)=>{if(!c)add(code,detail);return !!c};
   const has=(o,k)=>Object.prototype.hasOwnProperty.call(o||{},k);
@@ -112,6 +113,11 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
     const opts=Array.isArray(q?.options)?q.options:[],a=q?.answer_index;
     const valid=opts.length>=2&&opts.every(str)&&new Set(opts.map(norm)).size===opts.length&&Number.isInteger(a)&&a>=0&&a<opts.length;
     check(valid&&str(q?.[label])&&str(q?.explain),"QUESTION_INVALID","Question "+(i+1)+" schema");
+    // Only the ordinary AM quiz and PM choice enter this helper. The active AM translation contract is exempt.
+    if(date>=(choiceLanguageFrom??CHOICE_LANGUAGE_FROM)&&!(session==="am"&&AZ&&q?.kind==="zh2id")){
+      const prompt=q?.[label];
+      check(str(prompt)&&/[A-Za-z]/.test(prompt)&&!/\p{Script=Han}/u.test(prompt),"CHOICE_PROMPT_LANGUAGE","Question "+(i+1)+": ordinary choice prompt must be Indonesian, without Chinese; preserve AM zh2id and PM fill/order");
+    }
     if(valid&&has(q,"answer"))check(norm(q.answer)===norm(opts[a]),"ANSWER_MISMATCH","Question "+(i+1)+" answer vs index");
     return valid?norm(opts[a]):"";
   };
