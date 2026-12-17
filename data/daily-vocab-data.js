@@ -8681,9 +8681,9 @@ window.DAILY_VOCAB_DB = [
       "18:00",
       "08:00"
     ],
-    "times_seen": 4,
+    "times_seen": 5,
     "first_seen": "2026-09-09 19:00",
-    "last_seen": "2026-10-27 08:00",
+    "last_seen": "2026-12-17 18:00",
     "sessions": [
       "19:00",
       "18:00",
@@ -8693,15 +8693,17 @@ window.DAILY_VOCAB_DB = [
       "2026-09-09",
       "2026-09-15",
       "2026-09-19",
-      "2026-10-27"
+      "2026-10-27",
+      "2026-12-17"
     ],
-    "example": "Rencana ini kebentur waktu, jadi kita perlu cara yang lebih sederhana.",
-    "example_cn": "这个计划受时间限制，所以我们需要更简单的方法。",
+    "example": "Lutut saya kebentur meja waktu bangun dari kursi.",
+    "example_cn": "我从椅子上起来时膝盖碰到了桌子。",
     "lesson_occurrences": [
       "2026-09-09 19:00",
       "2026-09-15 19:00",
       "2026-09-19 18:00",
-      "2026-10-27 08:00"
+      "2026-10-27 08:00",
+      "2026-12-17 18:00"
     ]
   },
   {
@@ -11319,27 +11321,29 @@ window.DAILY_VOCAB_DB = [
     "en": "experience",
     "root": "alam",
     "root_cn": "经历；体验（词根用法）",
-    "example": "Pengalaman kerja dua tahun di bagian keuangan membuat Raka berani melamar jabatan yang lebih tinggi.",
-    "example_cn": "在财务部两年的工作经验，让 Raka 敢去申请更高的职位。",
+    "example": "Dari pengalaman saya, pindahan lebih lancar kalau barang sudah dikemas sehari sebelumnya.",
+    "example_cn": "照我的经验，如果前一天就把东西打包好，搬家会更顺利。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-16 08:00",
-    "last_seen": "2026-10-19 18:00",
+    "last_seen": "2026-12-17 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-09-16",
-      "2026-10-19"
+      "2026-10-19",
+      "2026-12-17"
     ],
     "lesson_occurrences": [
       "2026-09-16 08:00",
-      "2026-10-19 18:00"
+      "2026-10-19 18:00",
+      "2026-12-17 18:00"
     ]
   },
   {
@@ -19461,25 +19465,29 @@ window.DAILY_VOCAB_DB = [
     "en": "to hide (something); to conceal",
     "root": "sembunyi",
     "root_cn": "躲藏",
-    "example": "Dia menyembunyikan hadiah ulang tahun itu di dalam lemari.",
-    "example_cn": "他把生日礼物藏在了衣柜里。",
+    "example": "Dia menyembunyikan kunci cadangan di laci.",
+    "example_cn": "他把备用钥匙藏在抽屉里。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-06 08:00",
-    "last_seen": "2026-10-27 08:00",
+    "last_seen": "2026-12-17 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
       "2026-10-06",
-      "2026-10-27"
+      "2026-10-27",
+      "2026-12-17"
     ],
     "lesson_occurrences": [
       "2026-10-06 08:00",
-      "2026-10-27 08:00"
+      "2026-10-27 08:00",
+      "2026-12-17 18:00"
     ]
   },
   {
@@ -27083,23 +27091,27 @@ window.DAILY_VOCAB_DB = [
     "en": "natural",
     "root": "alam",
     "root_cn": "自然；大自然",
-    "example": "Sabun ini dibuat dari bahan alami, jadi aman untuk kulit bayi.",
-    "example_cn": "这块香皂是用天然原料做的，所以对婴儿皮肤是安全的。",
+    "example": "Itu yang saya alami saat mencari jalan pintas ke rumah baru.",
+    "example_cn": "那就是我找去新家近路时遇到的事。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-27 08:00",
-    "last_seen": "2026-10-27 08:00",
+    "last_seen": "2026-12-17 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-27"
+      "2026-10-27",
+      "2026-12-17"
     ],
     "lesson_occurrences": [
-      "2026-10-27 08:00"
+      "2026-10-27 08:00",
+      "2026-12-17 18:00"
     ]
   },
   {
@@ -30004,23 +30016,25 @@ window.DAILY_VOCAB_DB = [
     "en": "ask about; inquire",
     "root": "tanya",
     "root_cn": "问",
-    "example": "Saya menanyakan jadwal rapat untuk memperkirakan waktu yang tersedia. Kalau ada kendala, kami bisa membicarakannya lebih awal.",
-    "example_cn": "我询问会议时间，好估算可用的时间。若有困难，我们可以早点商量。",
+    "example": "Saya mau menanyakan kenapa harga sewanya dipatok segitu.",
+    "example_cn": "我想问为什么租金定在这个价位。",
     "categories": [
       "每日学习",
       "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-04 18:00",
-    "last_seen": "2026-11-04 18:00",
+    "last_seen": "2026-12-17 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
-      "2026-11-04"
+      "2026-11-04",
+      "2026-12-17"
     ],
     "lesson_occurrences": [
-      "2026-11-04 18:00"
+      "2026-11-04 18:00",
+      "2026-12-17 18:00"
     ]
   },
   {
