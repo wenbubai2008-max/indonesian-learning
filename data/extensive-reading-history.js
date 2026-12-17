@@ -1,4 +1,5 @@
 window.EXTENSIVE_READING_HISTORY_INDEX=[
+{"id":"er-20261215-flag-football-jakarta","date":"2026-12-15","title":"Dua Emas untuk Indonesia di Lapangan Flag Football","title_cn":"印尼在腰旗橄榄球赛上夺得两金","path":"data/extensive-reading-history/2026-12-15.js"},
 {"id":"er-20261213-orang-utan-sampit","date":"2026-12-13","title":"Dua Orang Utan Diselamatkan dari Kebun Karet","title_cn":"橡胶园里的两只红毛猩猩获救了","path":"data/extensive-reading-history/2026-12-13.js"},
 {"id":"er-20261211-pulang-kampung","date":"2026-12-11","title":"Pulang Kampung: Satu Juta Penonton dalam Dua Minggu","title_cn":"《回乡》：两周吸引百万观众","path":"data/extensive-reading-history/2026-12-11.js"},
 {"id":"er-20261209-gema-imam-belajar-mandiri","date":"2026-12-09","title":"Gema Imam: Teknologi yang Membantu Murid Lebih Mandiri","title_cn":"Gema Imam：让学生更独立的辅助技术","path":"data/extensive-reading-history/2026-12-09.js"},
