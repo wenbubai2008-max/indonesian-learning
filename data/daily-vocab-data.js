@@ -4185,9 +4185,9 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 5,
+    "times_seen": 6,
     "first_seen": "2026-08-30 19:00",
-    "last_seen": "2026-10-26 18:00",
+    "last_seen": "2026-12-17 08:00",
     "sessions": [
       "19:00",
       "08:00",
@@ -4198,7 +4198,8 @@ window.DAILY_VOCAB_DB = [
       "2026-09-04",
       "2026-09-12",
       "2026-09-15",
-      "2026-10-26"
+      "2026-10-26",
+      "2026-12-17"
     ],
     "example": "Dokter jaga yang menangani korban tabrak lari semalam belum tidur sama sekali.",
     "example_cn": "昨晚救治肇事逃逸受害者的值班医生到现在一点都没睡。",
@@ -4208,7 +4209,8 @@ window.DAILY_VOCAB_DB = [
       "2026-09-04 19:00",
       "2026-09-12 19:00",
       "2026-09-15 08:00",
-      "2026-10-26 18:00"
+      "2026-10-26 18:00",
+      "2026-12-17 08:00"
     ]
   },
   {
@@ -16143,23 +16145,25 @@ window.DAILY_VOCAB_DB = [
     "en": "arrogant",
     "root": "sombong",
     "root_cn": "傲慢",
-    "example": "Dia pintar, tapi tidak sombong.",
-    "example_cn": "他很聪明，但并不傲慢。",
+    "example": "Ucapannya terdengar sombong karena ia meremehkan kerja orang lain.",
+    "example_cn": "他的话听上去很傲慢，因为他看轻别人的工作。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-28 08:00",
-    "last_seen": "2026-09-28 08:00",
+    "last_seen": "2026-12-17 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-28"
+      "2026-09-28",
+      "2026-12-17"
     ],
     "lesson_occurrences": [
-      "2026-09-28 08:00"
+      "2026-09-28 08:00",
+      "2026-12-17 08:00"
     ]
   },
   {
@@ -16315,23 +16319,27 @@ window.DAILY_VOCAB_DB = [
     "en": "continuously; repeatedly",
     "root": "terus",
     "root_cn": "继续；一直",
-    "example": "Hujan turun terus-menerus sejak siang.",
-    "example_cn": "从中午开始雨一直下个不停。",
+    "example": "Bayi itu terus-menerus menangis sampai ibunya datang.",
+    "example_cn": "那个婴儿一直哭，直到妈妈过来。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-28 18:00",
-    "last_seen": "2026-09-28 18:00",
+    "last_seen": "2026-12-17 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-09-28"
+      "2026-09-28",
+      "2026-12-17"
     ],
     "lesson_occurrences": [
-      "2026-09-28 18:00"
+      "2026-09-28 18:00",
+      "2026-12-17 08:00"
     ]
   },
   {
@@ -20415,26 +20423,28 @@ window.DAILY_VOCAB_DB = [
     "en": "to rub; to scrub",
     "root": "gosok",
     "root_cn": "擦；搓",
-    "example": "Sari menggosok debu di rak tua itu dengan kain bersih.",
-    "example_cn": "Sari 用干净的布擦掉那个旧架子上的灰尘。",
+    "example": "Ia menggosok noda di lantai dengan sikat kecil.",
+    "example_cn": "他用小刷子刷掉地板上的污渍。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-09 08:00",
-    "last_seen": "2026-10-09 18:00",
+    "last_seen": "2026-12-17 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-09"
+      "2026-10-09",
+      "2026-12-17"
     ],
     "lesson_occurrences": [
       "2026-10-09 08:00",
-      "2026-10-09 18:00"
+      "2026-10-09 18:00",
+      "2026-12-17 08:00"
     ]
   },
   {
@@ -21694,20 +21704,22 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-12 08:00",
-    "last_seen": "2026-10-26 18:00",
+    "last_seen": "2026-12-17 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-10-12",
-      "2026-10-26"
+      "2026-10-26",
+      "2026-12-17"
     ],
     "lesson_occurrences": [
       "2026-10-12 08:00",
-      "2026-10-26 18:00"
+      "2026-10-26 18:00",
+      "2026-12-17 08:00"
     ]
   },
   {
@@ -22139,20 +22151,22 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-13 08:00",
-    "last_seen": "2026-12-10 18:00",
+    "last_seen": "2026-12-17 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-10-13",
-      "2026-12-10"
+      "2026-12-10",
+      "2026-12-17"
     ],
     "lesson_occurrences": [
       "2026-10-13 08:00",
-      "2026-12-10 18:00"
+      "2026-12-10 18:00",
+      "2026-12-17 08:00"
     ]
   },
   {
@@ -26867,19 +26881,21 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-26 08:00",
-    "last_seen": "2026-10-26 18:00",
+    "last_seen": "2026-12-17 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-26"
+      "2026-10-26",
+      "2026-12-17"
     ],
     "lesson_occurrences": [
       "2026-10-26 08:00",
-      "2026-10-26 18:00"
+      "2026-10-26 18:00",
+      "2026-12-17 08:00"
     ]
   },
   {
@@ -30809,23 +30825,27 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "我孩子对体操没什么兴趣，他更喜欢踢球。（sama = dengan / pada）",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-11-06 18:00",
-    "last_seen": "2026-11-26 18:00",
+    "last_seen": "2026-12-17 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
       "2026-11-06",
       "2026-11-07",
-      "2026-11-26"
+      "2026-11-26",
+      "2026-12-17"
     ],
     "lesson_occurrences": [
       "2026-11-06 18:00",
       "2026-11-07 18:00",
-      "2026-11-26 18:00"
+      "2026-11-26 18:00",
+      "2026-12-17 08:00"
     ]
   },
   {
@@ -36148,23 +36168,25 @@ window.DAILY_VOCAB_DB = [
     "en": "instructions; guidance",
     "root": "tunjuk",
     "root_cn": "指；指出",
-    "example": "Baca petunjuk penggunaan setrika sebelum memakainya.",
-    "example_cn": "使用熨斗前，先读使用说明。",
+    "example": "Ikuti petunjuknya supaya bentuk rak tetap sama setelah dipasang kembali.",
+    "example_cn": "照着说明做，这样架子重新装好后形状还是一样。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-12-10 08:00",
-    "last_seen": "2026-12-10 08:00",
+    "last_seen": "2026-12-17 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-12-10"
+      "2026-12-10",
+      "2026-12-17"
     ],
     "lesson_occurrences": [
-      "2026-12-10 08:00"
+      "2026-12-10 08:00",
+      "2026-12-17 08:00"
     ]
   },
   {
@@ -36690,6 +36712,56 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-16 18:00"
+    ]
+  },
+  {
+    "word": "serah terima kunci",
+    "cn": "交接钥匙（也可说 penyerahan kunci）",
+    "en": "key handover",
+    "root": "serah + terima + kunci",
+    "root_cn": "交付＋接收＋钥匙",
+    "example": "Saat serah terima kunci, coba buka pintunya satu kali.",
+    "example_cn": "交接钥匙时，试着开一次门。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-17 08:00",
+    "last_seen": "2026-12-17 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-17"
+    ],
+    "lesson_occurrences": [
+      "2026-12-17 08:00"
+    ]
+  },
+  {
+    "word": "pengembalian deposit",
+    "cn": "退还押金（也叫 pengembalian uang jaminan）",
+    "en": "security deposit refund",
+    "root": "kembali + deposit",
+    "root_cn": "返回＋押金",
+    "example": "Guna menghindari salah paham, saya menanyakan syarat pengembalian deposit sejak awal.",
+    "example_cn": "为了避免误会，我一开始就问清退押金的条件。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-17 08:00",
+    "last_seen": "2026-12-17 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-17"
+    ],
+    "lesson_occurrences": [
+      "2026-12-17 08:00"
     ]
   }
 ];

@@ -3,19 +3,19 @@
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
     "date": "2026-12-17",
-    "session": "am",
-    "time": "08:00",
+    "session": "pm",
+    "time": "18:00",
     "day": 118
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-16T23:40:42.153Z",
-    "lesson_watermark": "2026-12-16 18:00",
-    "index_updated": "2026-12-16",
-    "runtime_hash": "63497d95337195ad5023409361a360d5eee5177dafd91f46502a133dac6ee4b6",
-    "index_hash": "f293a35a785654f974ca151e1b76a0d5f56475d96c111eebff464371f7ecb280",
+    "runtime_generated_at": "2026-12-17T00:23:17.356Z",
+    "lesson_watermark": "2026-12-17 08:00",
+    "index_updated": "2026-12-17",
+    "runtime_hash": "a6dae1fcf9b579c7a954bf6b969b292eef988779e272e7e22f43f2ca59a55d87",
+    "index_hash": "82b2ba5bc09d9aa1df07f2c5f96f32ccb8dd01c164fb7d84f18f7a48676f37a2",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -48,16 +48,7 @@
     ]
   },
   "candidates": {
-    "new_dont": [
-      [
-        "serah terima kunci",
-        "交接钥匙"
-      ],
-      [
-        "pengembalian deposit",
-        "退押金"
-      ]
-    ],
+    "new_dont": [],
     "new_fuzzy": [],
     "review": [
       [
@@ -691,16 +682,6 @@
         "数量；总数"
       ],
       [
-        "sombong",
-        2,
-        0,
-        "",
-        "2026-11-23T04:46:12.145Z",
-        "傲慢的；自大的",
-        "sombong",
-        "傲慢"
-      ],
-      [
         "wangi",
         2,
         0,
@@ -709,16 +690,6 @@
         "香的；香味好闻",
         "wangi",
         "香"
-      ],
-      [
-        "terus-menerus",
-        3,
-        0,
-        "",
-        "2026-11-23T04:51:27.064Z",
-        "不断地；持续不停地",
-        "terus",
-        "继续；一直"
       ],
       [
         "namun",
@@ -1179,16 +1150,6 @@
         "决定",
         "putus",
         ""
-      ],
-      [
-        "menggosok",
-        2,
-        0,
-        "",
-        "2026-11-23T04:24:27.895Z",
-        "擦；擦洗；摩擦",
-        "gosok",
-        "擦；搓"
       ],
       [
         "rapi",
@@ -2211,16 +2172,6 @@
         ""
       ],
       [
-        "mengesankan",
-        2,
-        1,
-        "2026-10-26T07:52:01.844Z",
-        "2026-12-06T04:09:39.578Z",
-        "令人印象深刻的",
-        "kesan",
-        "印象"
-      ],
-      [
         "baterai",
         3,
         0,
@@ -2241,24 +2192,64 @@
         "出席；在场"
       ],
       [
-        "lusa",
-        3,
-        0,
-        "",
-        "2026-12-05T15:06:15.064Z",
-        "后天",
-        "lusa",
-        "后天"
-      ],
-      [
-        "menangani",
+        "molor",
         3,
         1,
         "",
-        "2026-11-29T01:38:24.981Z",
-        "处理；负责应对",
-        "tangan",
-        "手"
+        "2026-12-02T08:54:42.886Z",
+        "延期；拖长；时间超出原计划（口语）",
+        "molor",
+        "拖长；延后"
+      ],
+      [
+        "penerbangan",
+        3,
+        0,
+        "",
+        "2026-12-05T15:06:00.005Z",
+        "航班；（一次）飞行；航空",
+        "terbang",
+        "飞"
+      ],
+      [
+        "kebentur",
+        2,
+        2,
+        "2026-10-26T07:48:12.878Z",
+        "2026-12-06T04:09:17.379Z",
+        "碰上阻碍；卡在限制上（口语）",
+        "bentur",
+        "碰撞；撞上"
+      ],
+      [
+        "menyembunyikan",
+        2,
+        2,
+        "2026-10-25T01:51:02.853Z",
+        "2026-12-05T15:05:30.864Z",
+        "把……藏起来；隐瞒",
+        "sembunyi",
+        "躲藏"
+      ],
+      [
+        "alami",
+        3,
+        0,
+        "",
+        "2026-12-06T04:10:36.388Z",
+        "天然的；自然的",
+        "alam",
+        "自然；大自然"
+      ],
+      [
+        "antara",
+        3,
+        0,
+        "",
+        "2026-12-06T04:09:58.258Z",
+        "在……之间；……之间",
+        "",
+        ""
       ],
       [
         "resi",
@@ -2659,6 +2650,36 @@
         "技术人员；维修师傅",
         "teknisi",
         "技术人员"
+      ],
+      [
+        "menggosok",
+        2,
+        0,
+        "",
+        "2026-11-23T04:24:27.895Z",
+        "擦；擦洗；摩擦",
+        "gosok",
+        "擦；搓"
+      ],
+      [
+        "sombong",
+        2,
+        0,
+        "",
+        "2026-11-23T04:46:12.145Z",
+        "傲慢的；自大的",
+        "sombong",
+        "傲慢"
+      ],
+      [
+        "terus-menerus",
+        3,
+        0,
+        "",
+        "2026-11-23T04:51:27.064Z",
+        "不断地；持续不停地",
+        "terus",
+        "继续；一直"
       ]
     ],
     "focus": [
@@ -3131,6 +3152,21 @@
         "tetangga sebelah",
         "perpanjang sewa"
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "session": "am",
+      "review_core": [
+        "minat",
+        "lampiran",
+        "lusa",
+        "menangani",
+        "mengesankan"
+      ],
+      "new_words": [
+        "serah terima kunci",
+        "pengembalian deposit"
+      ]
     }
   ],
   "previous_pm": {
@@ -3145,7 +3181,60 @@
       "mendung"
     ]
   },
-  "same_day_am": null,
+  "same_day_am": {
+    "date": "2026-12-17",
+    "vocab": [
+      [
+        "serah terima kunci",
+        "交接钥匙（也可说 penyerahan kunci）",
+        "key handover",
+        "serah + terima + kunci",
+        "交付＋接收＋钥匙"
+      ],
+      [
+        "pengembalian deposit",
+        "退还押金（也叫 pengembalian uang jaminan）",
+        "security deposit refund",
+        "kembali + deposit",
+        "返回＋押金"
+      ],
+      [
+        "petunjuk",
+        "指示；说明；线索",
+        "instructions; clue",
+        "tunjuk",
+        "指示"
+      ],
+      [
+        "menggosok",
+        "摩擦；擦洗；刷",
+        "to rub; scrub; brush",
+        "gosok",
+        "擦"
+      ],
+      [
+        "sombong",
+        "傲慢；自高自大",
+        "arrogant",
+        "sombong",
+        "傲慢"
+      ],
+      [
+        "terus-menerus",
+        "持续不断地",
+        "continuously",
+        "terus",
+        "持续"
+      ]
+    ],
+    "review_vocab": [
+      "minat",
+      "lampiran",
+      "lusa",
+      "menangani",
+      "mengesankan"
+    ]
+  },
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
