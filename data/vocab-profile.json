@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-12-17T14:00:41.861Z",
-  "source_updated_at": "2026-12-17T10:44:39.098Z",
+  "generated_at": "2026-12-17T23:40:42.909Z",
+  "source_updated_at": "2026-12-17T15:44:33.178Z",
   "taught_total": 1321,
   "confirmed_mastered": 313,
   "needs_reinforcement": 864,
@@ -42,6 +42,20 @@
       "cn": "有效期至"
     },
     {
+      "word": "minat",
+      "score": 128,
+      "signals": [
+        "quick_wrong",
+        "lesson_wrong",
+        "unknown",
+        "fuzzy"
+      ],
+      "wrong_count": 3,
+      "last_wrong": "2026-12-17T15:43:58.388Z",
+      "last_review": "2026-12-17T15:43:58.388Z",
+      "cn": "兴趣；对某事的意愿或关注"
+    },
+    {
       "word": "menunjukkan",
       "score": 126,
       "signals": [
@@ -53,20 +67,6 @@
       "last_wrong": "2026-11-13T02:22:53.157Z",
       "last_review": "2026-11-13T02:22:53.157Z",
       "cn": "指出"
-    },
-    {
-      "word": "minat",
-      "score": 126,
-      "signals": [
-        "quick_wrong",
-        "lesson_wrong",
-        "unknown",
-        "fuzzy"
-      ],
-      "wrong_count": 2,
-      "last_wrong": "2026-12-16T14:46:33.425Z",
-      "last_review": "2026-12-16T14:46:33.425Z",
-      "cn": "兴趣；对某事的意愿或关注"
     },
     {
       "word": "rangkap",
