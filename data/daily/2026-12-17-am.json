@@ -1,0 +1,258 @@
+{
+  "date": "2026-12-17",
+  "session": "am",
+  "time": "08:00",
+  "day": 118,
+  "title": "08:00 早课｜Sebelum Menerima Kunci · 接钥匙之前",
+  "vocab": [
+    {
+      "word": "serah terima kunci",
+      "display": "serah terima kunci",
+      "audio_text": "serah terima kunci",
+      "cn": "交接钥匙（也可说 penyerahan kunci）",
+      "en": "key handover",
+      "root": "serah + terima + kunci",
+      "root_cn": "交付＋接收＋钥匙",
+      "formation": "serah terima 指双方交接。常用：jadwal serah terima kunci、saat serah terima kunci。",
+      "example": "Saat serah terima kunci, coba buka pintunya satu kali.",
+      "example_cn": "交接钥匙时，试着开一次门。",
+      "synonym_note": "penyerahan kunci 更侧重交出钥匙这个动作。",
+      "is_oral_new": false
+    },
+    {
+      "word": "pengembalian deposit",
+      "display": "pengembalian deposit",
+      "audio_text": "pengembalian deposit",
+      "cn": "退还押金（也叫 pengembalian uang jaminan）",
+      "en": "security deposit refund",
+      "root": "kembali + deposit",
+      "root_cn": "返回＋押金",
+      "formation": "peN-＋kembali＋-an → pengembalian。常用：syarat pengembalian deposit、jadwal pengembalian deposit。",
+      "example": "Guna menghindari salah paham, saya menanyakan syarat pengembalian deposit sejak awal.",
+      "example_cn": "为了避免误会，我一开始就问清退押金的条件。",
+      "synonym_note": "",
+      "is_oral_new": false
+    },
+    {
+      "word": "petunjuk",
+      "display": "petunjuk",
+      "audio_text": "petunjuk",
+      "cn": "指示；说明；线索",
+      "en": "instructions; clue",
+      "root": "tunjuk",
+      "root_cn": "指示",
+      "formation": "peN-＋tunjuk → petunjuk（t 脱落）。常用：baca petunjuk、ikuti petunjuk penggunaan。",
+      "example": "Ikuti petunjuknya supaya bentuk rak tetap sama setelah dipasang kembali.",
+      "example_cn": "照着说明做，这样架子重新装好后形状还是一样。",
+      "synonym_note": "petunjuk 可以是操作指引，也可以是帮助推断的线索。",
+      "is_oral_new": false
+    },
+    {
+      "word": "menggosok",
+      "display": "menggosok",
+      "audio_text": "menggosok",
+      "cn": "摩擦；擦洗；刷",
+      "en": "to rub; scrub; brush",
+      "root": "gosok",
+      "root_cn": "擦",
+      "formation": "meN-＋gosok → menggosok。常用：menggosok gigi、menggosok lantai。",
+      "example": "Ia menggosok noda di lantai dengan sikat kecil.",
+      "example_cn": "他用小刷子刷掉地板上的污渍。",
+      "synonym_note": "",
+      "is_oral_new": false
+    },
+    {
+      "word": "sombong",
+      "display": "sombong",
+      "audio_text": "sombong",
+      "cn": "傲慢；自高自大",
+      "en": "arrogant",
+      "root": "sombong",
+      "root_cn": "傲慢",
+      "formation": "基础词。常用：bersikap sombong、jangan sombong。",
+      "example": "Ucapannya terdengar sombong karena ia meremehkan kerja orang lain.",
+      "example_cn": "他的话听上去很傲慢，因为他看轻别人的工作。",
+      "synonym_note": "percaya diri 是有自信；sombong 带有认为自己高人一等的意味。",
+      "is_oral_new": false
+    },
+    {
+      "word": "terus-menerus",
+      "display": "terus-menerus",
+      "audio_text": "terus-menerus",
+      "cn": "持续不断地",
+      "en": "continuously",
+      "root": "terus",
+      "root_cn": "持续",
+      "formation": "固定重叠形式。常用：hujan terus-menerus、berbunyi terus-menerus。",
+      "example": "Bayi itu terus-menerus menangis sampai ibunya datang.",
+      "example_cn": "那个婴儿一直哭，直到妈妈过来。",
+      "synonym_note": "",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "petunjuk",
+    "menggosok",
+    "sombong",
+    "terus-menerus"
+  ],
+  "review_vocab": [
+    "minat",
+    "lampiran",
+    "lusa",
+    "menangani",
+    "mengesankan"
+  ],
+  "sentences": [
+    {
+      "text": "Aku masih minat, tapi kamu bantu baca lampiran ini dulu, ya?",
+      "cn": "我还是有兴趣，不过你先帮我看看这个附件，好吗？"
+    },
+    {
+      "text": "Nggak heran kamu salah tingkah waktu ditanya soal uang itu.",
+      "cn": "难怪问到那笔钱的时候，你有点不知所措。（nggak = tidak）"
+    },
+    {
+      "text": "Paling lambat lusa, saya akan memberi kabar setelah melihat hasil pemeriksaan.",
+      "cn": "我看完检查结果后，最晚后天给您答复。"
+    },
+    {
+      "text": "Bu Lilis akan menangani laporan tentang dinding yang basah.",
+      "cn": "莉莉丝女士会处理墙面潮湿的问题。"
+    },
+    {
+      "text": "Sikap Bu Lilis saat menjawab pertanyaan Ayu cukup mengesankan.",
+      "cn": "莉莉丝女士回答阿尤问题时的态度令人印象颇深。"
+    }
+  ],
+  "reading": {
+    "title": "Sebelum Menerima Kunci · 接钥匙之前",
+    "text": "Kamis sore, Ayu membuka lampiran yang dikirim Bu Lilis. Isinya contoh perjanjian sewa. Ayu masih punya minat untuk tinggal di rumah itu, tetapi ia belum tahu apa yang perlu diperiksa sebelum menerima kunci. Ia juga ingin tahu apa yang akan terjadi pada uangnya kalau nanti ia pindah.\n\nAyu menelepon Bu Lilis. “Waktu serah terima kunci, boleh saya cek semua pintunya dulu?” Bu Lilis bilang boleh. Ia juga memberi petunjuk untuk mencatat bagian rumah yang sudah rusak dari awal. Catatan itu akan dibaca bersama sebelum mereka menandatangani perjanjian.\n\n“Kalau soal pengembalian deposit, bagian mana yang perlu saya baca, Bu?” Bu Lilis menyebut halaman terakhir. Ayu membukanya sambil tetap menelepon. Ia menandai dua hal yang ingin ditanyakan lagi pada Jumat sore, setelah melihat hasil pemeriksaan jendela.",
+    "cn": "周四傍晚，阿尤打开莉莉丝发来的附件，里面是一份租赁协议样本。她仍然想租这套房，但还不知道收钥匙前要检查什么。她也想知道以后搬走时，自己交的钱会怎么处理。\n\n阿尤打电话问莉莉丝：“交接钥匙的时候，我可以先检查一下所有的门吗？”莉莉丝说可以，还告诉她把房子原本就坏了的地方记下来。签协议之前，两人会一起看这份记录。\n\n“那退押金的事，我该看哪一部分呢？”莉莉丝告诉她看最后一页。阿尤一边通话一边打开那一页，把两个还想问的问题标了出来，准备周五傍晚看完窗户的检查结果后再问。"
+  },
+  "quiz": [
+    {
+      "question": "通话结束前，阿尤给自己留了什么待办？",
+      "options": [
+        "Memotret semua pintu sebelum membaca perjanjian.",
+        "Menyiapkan uang sebelum menerima hasil pemeriksaan.",
+        "Mencatat pertanyaan untuk dibahas setelah melihat hasilnya.",
+        "Mengirim foto dinding sebelum menelepon Bu Lilis."
+      ],
+      "answer": "Mencatat pertanyaan untuk dibahas setelah melihat hasilnya.",
+      "answer_index": 2,
+      "explain": "C 对应她标记了要在看完检查结果后再问的问题。A、B、D 都换掉了她当时准备做的事。"
+    },
+    {
+      "question": "这份附件里有一份租赁协议样本。",
+      "options": [
+        "Lampiran ini berisi contoh perjanjian sewa.",
+        "Lampiran itu berisi contoh perjanjian sewa.",
+        "Lampiran ini berisi contoh perjanjian kerja.",
+        "Lampiran ini tidak berisi contoh perjanjian sewa."
+      ],
+      "answer": "Lampiran ini berisi contoh perjanjian sewa.",
+      "answer_index": 0,
+      "explain": "A 的 ini 指这份附件。B 换成那份，C 换成劳动协议，D 改成否定。聊天也可说 Di lampiran ini ada contoh perjanjian sewa。",
+      "kind": "zh2id",
+      "target": "lampiran",
+      "point": "近指 ini 和远指 itu"
+    },
+    {
+      "question": "我想问一下退还押金的条件。",
+      "options": [
+        "Saya mau tanya soal jadwal pengembalian deposit.",
+        "Saya mau tanya soal syarat pembayaran deposit.",
+        "Saya sudah tanya soal syarat pengembalian deposit.",
+        "Saya mau tanya soal syarat pengembalian deposit."
+      ],
+      "answer": "Saya mau tanya soal syarat pengembalian deposit.",
+      "answer_index": 3,
+      "explain": "D 的 syarat 是条件，mau 表示想问。A 换成时间安排，B 换成交押金，C 换成已经问过。聊天里也可说 Mau tanya, Bu, syarat pengembalian deposit apa saja?",
+      "kind": "zh2id",
+      "target": "pengembalian deposit",
+      "point": "退还押金的条件与时间安排"
+    }
+  ],
+  "output": {
+    "task": "假设房东只发了协议首页。你是阿尤，请她补发最后一页，再确认交接钥匙时能否先试门锁。",
+    "frame": "Bu, saya baru menerima …… dari perjanjian sewa. Boleh kirim halaman terakhir yang memuat ……? Saat ……, boleh saya coba buka pintunya dulu?",
+    "reference_answer": "Bu, saya baru menerima halaman pertama dari perjanjian sewa. Boleh kirim halaman terakhir yang memuat syarat pengembalian deposit? Saat serah terima kunci, boleh saya coba buka pintunya dulu?",
+    "reference_cn": "女士，我刚收到租赁协议的第一页。可以发一下写着退押金条件的最后一页吗？交接钥匙时，我可以先试一下能不能开门吗？"
+  },
+  "review": [
+    "三秒回想：说明、刷地板、傲慢、持续不断地下雨，用印尼语怎么说？",
+    "傲慢和自信怎么区分？说一个自己有自信、但没有看轻别人的例子。",
+    "想象你要退租，先问退押金的条件，再约时间交钥匙。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "id": "minat",
+        "cn": "兴趣；意向"
+      },
+      {
+        "id": "lampiran",
+        "cn": "附件"
+      },
+      {
+        "id": "lusa",
+        "cn": "后天"
+      },
+      {
+        "id": "menangani",
+        "cn": "处理"
+      },
+      {
+        "id": "mengesankan",
+        "cn": "令人印象深刻"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "lusa",
+            "cn": "后天"
+          },
+          {
+            "id": "besok",
+            "cn": "明天"
+          }
+        ],
+        "note": "以说话当天为起点。besok 是隔一天，lusa 是隔两天。周四说 lusa 指周六。"
+      }
+    ]
+  },
+  "story": {
+    "series": "Rumah di Ujung Gang · 巷子尽头的家",
+    "episode": 4,
+    "previously_cn": "阿尤周五上午来不了。莉莉丝会陪维修师傅看窗户，两人傍晚再一起看结果。"
+  },
+  "lesson_focus": {
+    "words": [
+      "serah terima kunci",
+      "pengembalian deposit",
+      "petunjuk"
+    ],
+    "patterns": [
+      {
+        "pattern": "Paling lambat …",
+        "cn": "最迟……",
+        "example": "Paling lambat lusa, saya akan memberi kabar setelah melihat hasil pemeriksaan.",
+        "example_cn": "我看完检查结果后，最晚后天给您答复。",
+        "function": "settle-agreement"
+      },
+      {
+        "pattern": "Saat …, boleh saya …?",
+        "cn": "……的时候，我可以……吗？",
+        "example": "Saat serah terima kunci, boleh saya coba buka pintunya dulu?",
+        "example_cn": "交接钥匙时，我可以先试一下能不能开门吗？"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "housing",
+    "day_role": "variation"
+  }
+}
