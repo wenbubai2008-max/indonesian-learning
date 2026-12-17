@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-17",
+  "session": "pm",
+  "time": "18:00",
+  "day": 118,
+  "title": "18:00 晚课｜Kepala Kebentur di Tangga · 在楼梯上碰了头",
+  "write_status": "lesson_complete",
+  "new_words": [],
+  "vocab": [
+    {
+      "word": "alami",
+      "display": "alami",
+      "audio_text": "alami",
+      "cn": "经历；遇到（常见于 yang saya alami）",
+      "en": "to experience",
+      "root": "alam",
+      "root_cn": "自然；体验",
+      "formation": "这里是 alami，见 mengalami（meN-＋alam＋-i）。常用：yang saya alami、masalah yang kami alami。",
+      "example": "Itu yang saya alami saat mencari jalan pintas ke rumah baru.",
+      "example_cn": "那就是我找去新家近路时遇到的事。",
+      "synonym_note": "作形容词时 alami 也可表示天然，如 bahan alami。",
+      "usage_note": "说自己经历的事情可用 kejadian yang saya alami。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "pengalaman",
+      "display": "pengalaman",
+      "audio_text": "pengalaman",
+      "cn": "经历；经验",
+      "en": "experience",
+      "root": "alam",
+      "root_cn": "自然；体验",
+      "formation": "peng-＋alam＋-an → pengalaman，对应 mengalami。常用：pengalaman kerja、berbagi pengalaman。",
+      "example": "Dari pengalaman saya, pindahan lebih lancar kalau barang sudah dikemas sehari sebelumnya.",
+      "example_cn": "照我的经验，如果前一天就把东西打包好，搬家会更顺利。",
+      "synonym_note": "pengalaman 是名词，mengalami 是动词。",
+      "usage_note": "Dari pengalaman saya 可以用来引出个人经验。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "menanyakan",
+      "display": "menanyakan",
+      "audio_text": "menanyakan",
+      "cn": "询问某件事",
+      "en": "to ask about",
+      "root": "tanya",
+      "root_cn": "问",
+      "formation": "meN-＋tanya＋-kan，t 脱落。常用：menanyakan harga、menanyakan jadwal。",
+      "example": "Saya mau menanyakan kenapa harga sewanya dipatok segitu.",
+      "example_cn": "我想问为什么租金定在这个价位。",
+      "synonym_note": "menanyakan 后面接所问的事；bertanya kepada 后面接询问对象。",
+      "usage_note": "向房东打听事项可以说 Saya mau menanyakan soal sewa。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "kebentur",
+      "display": "kebentur",
+      "audio_text": "kebentur",
+      "cn": "撞到；碰到（口语）",
+      "en": "to bump into",
+      "root": "bentur",
+      "root_cn": "碰撞",
+      "formation": "口语 ke-＋bentur，标准语 terbentur。常用：kepala kebentur、lutut kebentur meja。",
+      "example": "Lutut saya kebentur meja waktu bangun dari kursi.",
+      "example_cn": "我从椅子上起来时膝盖碰到了桌子。",
+      "synonym_note": "tabrak 常用于撞上人或物，kebentur 常描述身体意外碰到硬物。",
+      "usage_note": "说明碰到哪里可以说 Kepala saya kebentur balok。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "menyembunyikan",
+      "display": "menyembunyikan",
+      "audio_text": "menyembunyikan",
+      "cn": "藏起来；隐瞒",
+      "en": "to hide; conceal",
+      "root": "sembunyi",
+      "root_cn": "躲藏",
+      "formation": "meN-＋sembunyi＋-kan，s 脱落。常用：menyembunyikan barang、menyembunyikan masalah。",
+      "example": "Dia menyembunyikan kunci cadangan di laci.",
+      "example_cn": "他把备用钥匙藏在抽屉里。",
+      "synonym_note": "sembunyi 是自己躲起来，menyembunyikan 后接藏起来或隐瞒的对象。",
+      "usage_note": "谈房屋缺点可以用 menyembunyikan kerusakan。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Kamu baru menyewa kamar di lantai dua rumah Bu Nita, pemilik rumah yang ramah. Sore ini kamu datang untuk melihat apakah tangganya cukup lebar sebelum membawa barang pindahan.",
+    "cn": "你刚在房东妮塔女士家租了一间二楼的房，她待人很友善。今天傍晚你来看看楼梯够不够宽，好安排搬东西。"
+  },
+  "dialogue": {
+    "title": "Kepala Kebentur di Tangga · 在楼梯上碰了头",
+    "lines": [
+      {
+        "speaker": "你",
+        "id": "Bu, saya mau menanyakan soal balok rendah di tangga.",
+        "cn": "女士，我想问一下楼梯上那根低梁。"
+      },
+      {
+        "speaker": "Bu Nita",
+        "id": "Ada apa? Tadi saya lihat kamu berhenti di tengah tangga.",
+        "cn": "怎么了？刚才我看到你停在楼梯中间。"
+      },
+      {
+        "speaker": "你",
+        "id": "Kepala saya kebentur baloknya waktu naik. Untung saya lagi nggak bawa barang.",
+        "cn": "我上楼时头碰到梁了。幸好当时没拿东西。（kebentur = terbentur，lagi = sedang，nggak = tidak）"
+      },
+      {
+        "speaker": "Bu Nita",
+        "id": "Waduh, maaf. Itu juga yang saya alami waktu baru pindah ke sini.",
+        "cn": "哎呀，对不起。我刚搬来的时候也碰到过这种事。"
+      },
+      {
+        "speaker": "你",
+        "id": "Saya sempat serba salah, Bu. Mau bilang, tapi takut Ibu kira saya menyalahkan Ibu.",
+        "cn": "我刚才有点为难。想说，又怕您以为我在怪您。"
+      },
+      {
+        "speaker": "Bu Nita",
+        "id": "Nggak apa-apa. Saya juga nggak mau menyembunyikan masalah ini dari penghuni baru.",
+        "cn": "没事。我也不想对新住户隐瞒这个问题。"
+      },
+      {
+        "speaker": "你",
+        "id": "Pengalaman tadi bikin saya kepikiran. Gimana kalau kita pasang tanda di bawah balok?",
+        "cn": "刚才那一下让我想到个办法。我们在梁下面贴个标志怎么样？（bikin = membuat，gimana = bagaimana）"
+      },
+      {
+        "speaker": "Bu Nita",
+        "id": "Boleh. Paling lambat besok pagi, saya pasang tanda supaya orang ingat buat menunduk.",
+        "cn": "可以。我最迟明早贴个标志，提醒大家低头。（buat = untuk）"
+      },
+      {
+        "speaker": "你",
+        "id": "Makasih, Bu. Biarpun tandanya belum ada, nanti saya ingatkan teman yang bantu pindahan.",
+        "cn": "谢谢您。就算标志还没贴，我也会提醒来帮我搬家的朋友。（makasih = terima kasih）"
+      }
+    ],
+    "twist": 3,
+    "practice": {
+      "role": "你",
+      "lines": [
+        {
+          "speaker": "你",
+          "id": "Bu, saya mau menanyakan soal tangga.",
+          "cn": "女士，我想问一下楼梯的事。"
+        },
+        {
+          "speaker": "Bu Nita",
+          "id": "Kenapa? Kamu tadi berhenti di tengah tangga.",
+          "cn": "怎么了？你刚才停在楼梯中间。"
+        },
+        {
+          "speaker": "你",
+          "id": "Kepala saya kebentur balok pas naik, Bu.",
+          "cn": "女士，我上楼时头碰到梁了。"
+        },
+        {
+          "speaker": "Bu Nita",
+          "id": "Aduh, maaf. Besok pagi saya kasih tanda, ya.",
+          "cn": "哎呀，对不起。我明早贴个标志。"
+        },
+        {
+          "speaker": "你",
+          "id": "Terima kasih. Nanti teman saya juga saya ingatkan.",
+          "cn": "谢谢。我也会提醒我的朋友。"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "朋友改成今晚七点来帮你搬家，标志还没贴。先向房东说明刚才发生了什么，再请求今晚先做个临时提醒。",
+      "frame": "Bu, tadi kepala saya …… waktu naik. Teman saya datang …… buat bantu pindahan. Paling lambat jam tujuh, boleh kita ……?",
+      "reference_answer": "Bu, tadi kepala saya kebentur balok waktu naik. Teman saya datang malam ini buat bantu pindahan. Paling lambat jam tujuh, boleh kita pasang tanda sementara?",
+      "reference_cn": "女士，刚才我上楼时头碰到梁了。我朋友今晚来帮我搬家。最晚七点前，我们能先贴个临时标志吗？"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Kamu baru naik tangga dan kepalamu mengenai balok rendah. Kalimat mana yang paling pas untuk menceritakannya?",
+        "options": [
+          "Kepala saya kebentur balok tadi, Bu.",
+          "Saya menyembunyikan balok tadi, Bu.",
+          "Kepala saya hampir kebentur balok tadi, Bu.",
+          "Saya sengaja membenturkan kepala ke balok tadi, Bu."
+        ],
+        "answer_index": 0,
+        "answer": "Kepala saya kebentur balok tadi, Bu.",
+        "explain": "kebentur 表示意外碰到。hampir 表示差点，sengaja 表示故意，menyembunyikan 表示藏起来。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Kenapa penyewa mengusulkan tanda di bawah balok?",
+        "options": [
+          "Supaya orang bisa menemukan kamar kosong.",
+          "Supaya orang ingat untuk menunduk.",
+          "Supaya temannya datang lebih pagi.",
+          "Supaya Bu Nita menutup akses ke lantai dua."
+        ],
+        "answer_index": 1,
+        "answer": "Supaya orang ingat untuk menunduk.",
+        "explain": "贴标志是为了让经过低梁的人记得低头。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Dari ___ saya, pindahan lebih mudah kalau barang sudah dikemas.（经验）",
+        "answer": "pengalaman",
+        "explain": "pengalaman 是经验，Dari pengalaman saya 表示根据我的经验。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列：最迟明早，我会在楼梯上贴个标志。",
+        "tokens": [
+          "Paling lambat",
+          "besok pagi,",
+          "saya",
+          "akan",
+          "pasang tanda",
+          "di tangga."
+        ],
+        "answer": "Paling lambat besok pagi, saya akan pasang tanda di tangga.",
+        "answer_cn": "最迟明早，我会在楼梯上贴个标志。",
+        "explain": "Paling lambat 加时间表示最迟期限，后面说要做的事。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "menanyakan",
+      "kebentur",
+      "pengalaman"
+    ],
+    "patterns": [
+      {
+        "pattern": "Paling lambat …",
+        "cn": "最迟……",
+        "example": "Boleh. Paling lambat besok pagi, saya pasang tanda supaya orang ingat buat menunduk.",
+        "example_cn": "可以。我最迟明早贴个标志，提醒大家低头。（buat = untuk）",
+        "function": "settle-agreement"
+      },
+      {
+        "pattern": "Gimana kalau …?",
+        "cn": "……怎么样？",
+        "example": "Gimana kalau kita pasang tanda di bawah balok?",
+        "example_cn": "我们在梁下面贴个标志怎么样？"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "housing",
+    "day_role": "variation"
+  }
+}
