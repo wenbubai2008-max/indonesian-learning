@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T10:44:39.098Z",
+  "updated_at": "2026-12-17T15:44:33.178Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -20662,13 +20662,13 @@
     "sering": {
       "word": "sering",
       "status": "active",
-      "updated_at": "2026-12-17T07:37:58.547Z",
+      "updated_at": "2026-12-17T15:44:07.687Z",
       "display": "sering",
       "cn": "经常",
       "root": "sering",
       "root_cn": "经常",
       "last_wrong": "2026-12-16T14:47:08.304Z",
-      "last_review": "2026-12-16T14:47:08.304Z",
+      "last_review": "2026-12-17T15:44:07.662Z",
       "last_mastered": "2026-09-12T16:53:06.764Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
@@ -20677,7 +20677,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "kadang": {
       "word": "kadang",
@@ -33185,13 +33185,13 @@
     "minat": {
       "word": "minat",
       "status": "active",
-      "updated_at": "2026-12-16T14:46:33.449Z",
+      "updated_at": "2026-12-17T15:43:58.412Z",
       "display": "minat",
       "cn": "兴趣；对某事的意愿或关注",
       "root": "minat",
       "root_cn": "兴趣；意愿",
-      "last_wrong": "2026-12-16T14:46:33.425Z",
-      "last_review": "2026-12-16T14:46:33.425Z",
+      "last_wrong": "2026-12-17T15:43:58.388Z",
+      "last_review": "2026-12-17T15:43:58.388Z",
       "source": "泛读",
       "source_date": "2026-11-05",
       "reasons": [
@@ -33200,7 +33200,7 @@
         "memory_fuzzy",
         "quick_wrong"
       ],
-      "wrong_count": 2,
+      "wrong_count": 3,
       "right_streak": 0
     },
     "mahir": {
@@ -33910,16 +33910,17 @@
     "pegal": {
       "word": "pegal",
       "status": "active",
-      "updated_at": "2026-12-15T08:22:24.242Z",
+      "updated_at": "2026-12-17T15:44:11.982Z",
       "display": "pegal",
       "cn": "（肌肉）酸痛；酸胀",
       "root": "pegal",
       "root_cn": "酸痛；酸胀",
+      "last_review": "2026-12-17T15:44:11.965Z",
       "reasons": [
         "automation_fail"
       ],
       "wrong_count": 0,
-      "right_streak": 0
+      "right_streak": 1
     },
     "garansi": {
       "word": "garansi",
@@ -33955,32 +33956,33 @@
     "perpanjang sewa": {
       "word": "perpanjang sewa",
       "status": "active",
-      "updated_at": "2026-12-16T14:46:20.089Z",
+      "updated_at": "2026-12-17T15:43:56.301Z",
       "display": "perpanjang sewa",
       "cn": "续租（正式：memperpanjang masa sewa）",
       "root": "panjang + sewa",
       "root_cn": "长＋租赁",
       "last_wrong": "2026-12-16T14:46:20.067Z",
-      "last_review": "2026-12-16T14:46:20.067Z",
+      "last_review": "2026-12-17T15:43:56.260Z",
       "reasons": [
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "keran": {
       "word": "keran",
       "status": "active",
-      "updated_at": "2026-12-17T08:02:54.889Z",
+      "updated_at": "2026-12-17T15:44:20.166Z",
       "display": "keran",
       "cn": "水龙头",
       "root": "keran",
       "root_cn": "水龙头",
+      "last_review": "2026-12-17T15:44:20.140Z",
       "reasons": [
         "automation_fail"
       ],
       "wrong_count": 0,
-      "right_streak": 0
+      "right_streak": 1
     }
   }
 }
