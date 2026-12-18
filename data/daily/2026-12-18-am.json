@@ -1,0 +1,260 @@
+{
+  "date": "2026-12-18",
+  "session": "am",
+  "time": "08:00",
+  "day": 119,
+  "title": "08:00 早课｜Janji Sebelum Tanda Tangan · 签字前的约定",
+  "vocab": [
+    {
+      "word": "minat",
+      "display": "minat",
+      "audio_text": "minat",
+      "cn": "兴趣；意向",
+      "en": "interest",
+      "root": "minat",
+      "root_cn": "兴趣",
+      "formation": "基础词。常用：punya minat、menarik minat。",
+      "example": "Kegiatan di taman itu menarik minat banyak remaja.",
+      "example_cn": "公园里的那项活动吸引了不少青少年。",
+      "synonym_note": "minat 是名词；berminat 常用来表示对某事有兴趣。",
+      "is_oral_new": false
+    },
+    {
+      "word": "mengincar",
+      "display": "mengincar",
+      "audio_text": "mengincar",
+      "cn": "瞄准；相中并想得到",
+      "en": "to aim for; to have one's eye on",
+      "root": "incar",
+      "root_cn": "瞄准",
+      "formation": "meN-＋incar → mengincar。常用：mengincar posisi、mengincar barang diskon。",
+      "example": "Saya sudah lama mengincar kamar yang menghadap ke taman.",
+      "example_cn": "我早就相中了那间朝向花园的房间。",
+      "synonym_note": "minat 是兴趣或意向，mengincar 强调已经盯上某个具体目标。",
+      "is_oral_new": false
+    },
+    {
+      "word": "menyala",
+      "display": "menyala",
+      "audio_text": "menyala",
+      "cn": "亮着；燃烧着",
+      "en": "to be on; to burn",
+      "root": "nyala",
+      "root_cn": "光亮；火焰",
+      "formation": "meN-＋nyala → menyala。常用：lampu menyala、api menyala。",
+      "example": "Lampu di teras masih menyala saat saya pulang.",
+      "example_cn": "我到家时门廊的灯还亮着。",
+      "synonym_note": "menyala 描述东西亮着；menyalakan 描述把它打开或点燃。",
+      "is_oral_new": false
+    },
+    {
+      "word": "wangi",
+      "display": "wangi",
+      "audio_text": "wangi",
+      "cn": "芳香；好闻",
+      "en": "fragrant",
+      "root": "wangi",
+      "root_cn": "香",
+      "formation": "基础词。常用：bunga wangi、masih wangi。",
+      "example": "Tehnya wangi karena memakai perpaduan melati dan pandan.",
+      "example_cn": "这茶很香，因为里面搭配了茉莉和香兰。",
+      "synonym_note": "wangi 常说闻着好闻；harum 也可用于 nama harum，指好名声。",
+      "is_oral_new": false
+    },
+    {
+      "word": "namun",
+      "display": "namun",
+      "audio_text": "namun",
+      "cn": "然而；不过",
+      "en": "however",
+      "root": "namun",
+      "root_cn": "然而",
+      "formation": "连接词。常用：Namun, masih ada …、Namun, ia belum …。",
+      "example": "Rak itu terlihat rapi. Namun, ada satu paku yang belum menancap sepenuhnya.",
+      "example_cn": "架子看上去很整齐，不过有一颗钉子还没完全钉进去。",
+      "synonym_note": "namun 多用于书面句首；聊天里更常说 tapi。",
+      "is_oral_new": false
+    },
+    {
+      "word": "nempel",
+      "display": "nempel",
+      "audio_text": "nempel",
+      "cn": "贴着；粘着（口语）",
+      "en": "to stick",
+      "root": "tempel",
+      "root_cn": "贴",
+      "formation": "口语 nempel 对应标准语 menempel。常用：nempel di dinding、masih nempel。",
+      "example": "Label lama masih nempel di pintu kamar.",
+      "example_cn": "旧标签还贴在房门上。",
+      "synonym_note": "nempel 描述东西贴着，nempelin 是把某物贴上去。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "minat",
+    "mengincar",
+    "menyala",
+    "wangi",
+    "namun",
+    "nempel"
+  ],
+  "review_vocab": [
+    "ketuker",
+    "tukar",
+    "perintah",
+    "menderita",
+    "molor"
+  ],
+  "sentences": [
+    {
+      "text": "Kalau jadwalnya molor, kabarin aku, ya?",
+      "cn": "如果时间拖延了，跟我说一声好吗？（kabarin = beri kabar）"
+    },
+    {
+      "text": "Boleh kita tukar jadwal supaya bisa datang bersama?",
+      "cn": "我们可以换一下时间，好一起过来吗？"
+    },
+    {
+      "text": "Kedua kunci itu mirip, jadi gampang ketuker.",
+      "cn": "这两把钥匙很像，很容易拿错。（ketuker = tertukar）"
+    },
+    {
+      "text": "Salah satu aspek yang saya perhatikan adalah cahaya di kamar.",
+      "cn": "我留意的一个方面是房间里的光线。"
+    },
+    {
+      "text": "Alur air terlihat jelas saat teknisi menyiram sisi luar jendela.",
+      "cn": "维修师傅往窗外侧浇水时，可以看清水流经过哪里。"
+    }
+  ],
+  "reading": {
+    "title": "Janji Sebelum Tanda Tangan · 签字前的约定",
+    "text": "Jumat sore, Ayu datang ke rumah Bu Lilis. Lampu di teras sudah menyala. Bu Lilis menunjukkan dua foto dari teknisi. Pada foto pertama, air masuk dari sela jendela ketika bagian luarnya disiram. Pada foto kedua, bagian yang terbuka sudah ditutup. Namun, Ayu ingin melihat hasilnya setelah hujan sungguhan.\n\nAyu masih punya minat untuk tinggal di situ. Ia sudah lama mengincar rumah dekat tempat kerjanya. Bu Lilis mengerti mengapa Ayu belum mau membayar deposit. Mereka membaca halaman terakhir perjanjian dan mencatat satu hal, yaitu kapan deposit akan dikembalikan setelah penyewa pindah.\n\nSebelum pulang, Ayu menunjuk kertas kecil yang masih menempel di dekat jendela. Itu tanda yang dipasang teknisi supaya bagian yang baru ditutup tidak disentuh. “Jadi kita sepakat untuk cek lagi setelah hujan, ya?” kata Ayu. Bu Lilis setuju. Mereka akan menunggu sebelum menandatangani perjanjian.",
+    "cn": "周五傍晚，阿尤来到莉莉丝女士的房子。门廊的灯已经亮了。莉莉丝给她看了维修师傅拍的两张照片。第一张照片里，师傅往窗户外侧浇水，水从窗缝进来了。第二张照片里，开着的缝已经封上了。不过，阿尤想等真的下过雨再看效果。\n\n阿尤还是想住在那里。她早就想租一处离上班地点近的房子。莉莉丝明白阿尤为什么暂时不愿交押金。她们看了协议的最后一页，记下一件事，也就是租客搬走后什么时候能退押金。\n\n临走前，阿尤指了指窗边还贴着的一张小纸条。那是师傅贴的提醒，让人别碰刚封好的地方。“那我们说好下过雨再检查一次，对吧？”阿尤说。莉莉丝同意了。她们打算等检查完再签协议。"
+  },
+  "quiz": [
+    {
+      "question": "Mengapa Ayu dan Bu Lilis belum menandatangani perjanjian?",
+      "options": [
+        "Mereka ingin mencari teknisi yang berbeda.",
+        "Mereka ingin memeriksa hasil perbaikan setelah turun hujan.",
+        "Mereka belum menemukan foto dari teknisi.",
+        "Mereka masih belum tahu apa isi halaman terakhir."
+      ],
+      "answer": "Mereka ingin memeriksa hasil perbaikan setelah turun hujan.",
+      "answer_index": 1,
+      "explain": "B。照片显示窗缝已封，阿尤想等实际下雨再查。A 换了师傅，C 忽略了照片，D 忽略了两人已经看过末页。"
+    },
+    {
+      "question": "他仍然患有哮喘。",
+      "options": [
+        "Dia pernah menderita asma.",
+        "Dia tidak lagi menderita asma.",
+        "Dia masih menderita asma.",
+        "Dia masih menderita demam."
+      ],
+      "answer": "Dia masih menderita asma.",
+      "answer_index": 2,
+      "explain": "C 的 masih 表示仍然。A 指曾经，B 指不再，D 把哮喘换成发烧。聊天可以说 Dia masih punya asma。",
+      "kind": "zh2id",
+      "target": "menderita",
+      "point": "menderita 搭配疾病；masih 表示仍然"
+    },
+    {
+      "question": "员工们已经执行了主管的命令。",
+      "options": [
+        "Para pegawai sudah menjalankan perintah atasan.",
+        "Para pegawai belum menjalankan perintah atasan.",
+        "Para pegawai akan menjalankan perintah atasan.",
+        "Para pegawai sudah menunggu perintah atasan."
+      ],
+      "answer": "Para pegawai sudah menjalankan perintah atasan.",
+      "answer_index": 0,
+      "explain": "A 的 sudah menjalankan 表示已执行。B 是尚未，C 是将要，D 只是等命令。口语也可说 Mereka sudah melakukan apa yang diminta atasan。",
+      "kind": "zh2id",
+      "target": "perintah",
+      "point": "menjalankan perintah 表示执行命令"
+    }
+  ],
+  "output": {
+    "task": "假设再过两天一直没下雨。你是阿尤，给房东说明你仍有意租房，建议一起用水测试，并确认测试后再签字。",
+    "frame": "Bu, saya masih punya …… untuk tinggal di situ. Namun, kalau belum hujan, boleh kita …… bersama? Jadi kita sepakat untuk tanda tangan …… , ya?",
+    "reference_answer": "Bu, saya masih punya minat untuk tinggal di situ. Namun, kalau belum hujan, boleh kita siram bagian luar jendela bersama? Jadi kita sepakat untuk tanda tangan setelah mengecek apakah air masih masuk, ya?",
+    "reference_cn": "女士，我还是有意住在那里。不过，如果还没下雨，我们可以一起往窗的外侧浇水试试吗？那我们说好检查还有没有进水之后再签字，对吧？"
+  },
+  "review": [
+    "三秒回想：相中一套房、灯还亮着、茶很香、不过、标签还贴在门上，各怎么说？",
+    "ketuker 是无意弄错，tukar 可以是主动交换。执行命令用 menjalankan perintah，患有哮喘可说 menderita asma。",
+    "想象看房时间拖延了，你怎么跟房东提议换个时间？"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "id": "ketuker",
+        "cn": "无意弄错"
+      },
+      {
+        "id": "tukar",
+        "cn": "交换"
+      },
+      {
+        "id": "perintah",
+        "cn": "命令"
+      },
+      {
+        "id": "menderita",
+        "cn": "患有；受苦"
+      },
+      {
+        "id": "molor",
+        "cn": "拖延；超时"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "ketuker",
+            "cn": "无意拿错"
+          },
+          {
+            "id": "tukar",
+            "cn": "主动交换"
+          }
+        ],
+        "note": "同根 tukar。Kuncinya ketuker 是拿错钥匙；tukar kunci 是有意换钥匙。"
+      }
+    ]
+  },
+  "story": {
+    "series": "Rumah di Ujung Gang · 巷子尽头的家",
+    "episode": 5,
+    "previously_cn": "阿尤拿到协议样本，标出要向莉莉丝确认的问题。两人约在周五傍晚一起看窗户检查结果。"
+  },
+  "lesson_focus": {
+    "words": [
+      "minat",
+      "mengincar",
+      "menyala"
+    ],
+    "patterns": [
+      {
+        "pattern": "Jadi kita sepakat …, ya?",
+        "cn": "那我们说好……，对吧？",
+        "example": "Jadi kita sepakat untuk cek lagi setelah hujan, ya?",
+        "example_cn": "那我们说好下过雨再检查一次，对吧？",
+        "function": "settle-agreement"
+      },
+      {
+        "pattern": "Kalau …, boleh kita …?",
+        "cn": "如果……，我们可以……吗？",
+        "example": "Namun, kalau belum hujan, boleh kita siram bagian luar jendela bersama?",
+        "example_cn": "不过，如果还没下雨，我们可以一起往窗的外侧浇水试试吗？"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "housing",
+    "day_role": "variation"
+  }
+}
