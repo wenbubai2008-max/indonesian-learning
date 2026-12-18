@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-18",
+  "session": "pm",
+  "time": "18:00",
+  "day": 119,
+  "title": "18:00 晚课｜Cek AC Sebelum Pindahan · 搬家前试试空调",
+  "write_status": "lesson_complete",
+  "new_words": [],
+  "vocab": [
+    {
+      "word": "mundur",
+      "display": "mundur",
+      "audio_text": "mundur",
+      "cn": "后退；推迟",
+      "en": "to move back; be postponed",
+      "root": "mundur",
+      "root_cn": "向后退",
+      "formation": "基础词。常用：mundur satu langkah、jadwal mundur。",
+      "example": "Saat mundur, mobil itu hampir tabrak pagar.",
+      "example_cn": "那辆车倒车时差点撞上围栏。",
+      "synonym_note": "jadwal mundur 指时间推迟。mundurin jadwal 指把时间往后调。",
+      "usage_note": "Jadwalnya mundur satu jam 表示时间往后推了一小时。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "mundurin",
+      "display": "mundurin",
+      "audio_text": "mundurin",
+      "cn": "把……向后移；推迟（口语）",
+      "en": "to move something back; postpone",
+      "root": "mundur",
+      "root_cn": "向后退",
+      "formation": "mundur＋口语后缀 -in，对应 memundurkan。常用：mundurin mobil、mundurin jadwal。",
+      "example": "Bisa tolong mundurin mobilnya sedikit supaya pintu pagar bisa dibuka?",
+      "example_cn": "能把车往后挪一点，让大门能打开吗？",
+      "synonym_note": "mundur 多说人或事物自己往后移；mundurin 常带要移动或调整的对象。",
+      "usage_note": "要改到晚一点说 mundurin jadwal ke jam empat。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "terdapat",
+      "display": "terdapat",
+      "audio_text": "terdapat",
+      "cn": "有；存在",
+      "en": "there is; there are",
+      "root": "dapat",
+      "root_cn": "得到",
+      "formation": "ter-＋dapat。常用：terdapat catatan、terdapat perbedaan。",
+      "example": "Pada daftar itu terdapat catatan tentang barang yang belum ditemukan.",
+      "example_cn": "那份清单上有一条关于还没找到的物品的记录。",
+      "synonym_note": "正式说明常用 terdapat，随口说常用 ada。",
+      "usage_note": "读清单时常见 Pada daftar terdapat …。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "antara",
+      "display": "antara",
+      "audio_text": "antara",
+      "cn": "在……之间",
+      "en": "between; among",
+      "root": "antara",
+      "root_cn": "中间",
+      "formation": "基础词。常用：di antara dua lemari、antara jam tiga dan jam empat。",
+      "example": "Sakelar ada di antara pintu dan jendela.",
+      "example_cn": "开关在门和窗之间。",
+      "synonym_note": "位置常说 di antara；表示时间范围时也常直接说 antara。",
+      "usage_note": "约时间可以说 antara jam tiga dan jam empat。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "baterai",
+      "display": "baterai",
+      "audio_text": "baterai",
+      "cn": "电池",
+      "en": "battery",
+      "root": "baterai",
+      "root_cn": "电池",
+      "formation": "借词。常用：ganti baterai、baterai cadangan。",
+      "example": "Saya selalu bawa baterai cadangan untuk remote AC.",
+      "example_cn": "我总会给空调遥控器备电池。",
+      "synonym_note": "aki 通常指汽车等使用的蓄电池。",
+      "usage_note": "baterai habis 表示电池没电。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Kamu menyewa kamar di rumah Pak Rudi dan akan membawa barang ke sana hari ini. Sebelum pindah, kamu dan Pak Rudi bertemu di kamar untuk mencocokkan barang dengan daftar inventaris.",
+    "cn": "你在鲁迪先生家租了一间房，今天准备把东西搬过去。搬家前，你和鲁迪先生在房间里见面，要对照清单核对房里的物品。"
+  },
+  "dialogue": {
+    "title": "Cek AC Sebelum Pindahan · 搬家前试试空调",
+    "lines": [
+      {
+        "speaker": "你",
+        "id": "Pak, AC-nya belum bisa saya tes. Di remote ini nggak ada baterai.",
+        "cn": "先生，我还没法试空调，这个遥控器里没电池。（remote = alat kendali jarak jauh，nggak = tidak）"
+      },
+      {
+        "speaker": "Pak Rudi",
+        "id": "Coba lihat di laci antara lemari dan meja. Biasanya ada baterai cadangan di situ.",
+        "cn": "看看衣柜和桌子之间的抽屉。那儿平时有备用电池。"
+      },
+      {
+        "speaker": "你",
+        "id": "Yang ada cuma bungkus mi instan, Pak. Di daftar inventaris, terdapat catatan soal remote ini.",
+        "cn": "里面只有方便面包装。先生，物品清单上有一条关于这个遥控器的记录。（cuma = hanya）"
+      },
+      {
+        "speaker": "Pak Rudi",
+        "id": "Oh, iya. Saya biasa memisahkan baterai baru dari yang bekas. Mungkin yang baru masih di rumah saya.",
+        "cn": "哦，对。我习惯把新旧电池分开放。新的可能还在我家。"
+      },
+      {
+        "speaker": "你",
+        "id": "Sekalian, Pak, mobil pindahan saya mogok. Jadwal pindahan saya mundur sampai sore.",
+        "cn": "对了先生，帮我搬家的车抛锚了。我得推迟到傍晚才能搬。"
+      },
+      {
+        "speaker": "Pak Rudi",
+        "id": "Kalau begitu, bisa kita mundurin jadwal cek AC ke jam empat? Saya bawa baterai baru.",
+        "cn": "那我们可以把试空调的时间推迟到四点吗？我带新电池来。（mundurin = memundurkan）"
+      },
+      {
+        "speaker": "你",
+        "id": "Bisa, Pak. Demi menghindari salah paham, saya foto dulu kondisi remote-nya, ya.",
+        "cn": "可以。为了避免误会，我先拍一张遥控器现状的照片，好吗？"
+      },
+      {
+        "speaker": "Pak Rudi",
+        "id": "Boleh. Jadi kita sepakat untuk cek AC jam empat, ya?",
+        "cn": "行。那我们说好四点试空调，对吧？"
+      },
+      {
+        "speaker": "你",
+        "id": "Iya, Pak. Nanti saya kabarin kalau mobilnya udah bisa jalan.",
+        "cn": "对。车能开了我就告诉您。（kabarin = beri kabar，udah = sudah）"
+      }
+    ],
+    "twist": 4,
+    "practice": {
+      "role": "你",
+      "lines": [
+        {
+          "speaker": "你",
+          "id": "Pak, remote AC-nya nggak ada baterai.",
+          "cn": "先生，空调遥控器里没电池。"
+        },
+        {
+          "speaker": "Pak Rudi",
+          "id": "Coba cek laci di antara lemari dan meja.",
+          "cn": "看看衣柜和桌子之间的抽屉。"
+        },
+        {
+          "speaker": "你",
+          "id": "Nggak ada, Pak. Mobil pindahan saya juga mogok.",
+          "cn": "没有。先生，我搬家的车也抛锚了。"
+        },
+        {
+          "speaker": "Pak Rudi",
+          "id": "Kita cek AC jam empat aja, ya?",
+          "cn": "我们就四点试空调，好吗？"
+        },
+        {
+          "speaker": "你",
+          "id": "Siap, Pak. Nanti saya foto remote-nya dulu.",
+          "cn": "行。先生，我先拍一张遥控器的照片。"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "房东四点也来不了，但你能在房间里等到五点。问能不能改时间，说明缺什么，再和房东确认新时间。",
+      "frame": "Pak, kalau jam empat Bapak belum bisa datang, boleh kita ……? Remote AC-nya masih belum ada ……. Jadi kita sepakat untuk ……, ya?",
+      "reference_answer": "Pak, kalau jam empat Bapak belum bisa datang, boleh kita mundurin jadwal cek AC ke jam lima? Remote AC-nya masih belum ada baterai. Jadi kita sepakat untuk cek AC jam lima, ya?",
+      "reference_cn": "先生，如果您四点还来不了，我们可以把试空调推迟到五点吗？空调遥控器里还没电池。那我们说好五点试空调，对吧？"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Jadwal cek AC awalnya jam tiga. Pak Rudi ingin mengeceknya satu jam lebih lambat. Apa yang bisa dia bilang?",
+        "options": [
+          "Kita mundurin jadwal cek AC ke jam empat.",
+          "Kita majuin jadwal cek AC ke jam dua.",
+          "Kita batalin jadwal cek AC hari ini.",
+          "Kita tetap cek AC jam tiga."
+        ],
+        "answer_index": 0,
+        "answer": "Kita mundurin jadwal cek AC ke jam empat.",
+        "explain": "mundurin jadwal 是把时间往后推。其他选项分别是提前、取消和维持原时间。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Kamu tidak tahu letak laci yang dimaksud Pak Rudi. Apa yang perlu kamu cari?",
+        "options": [
+          "Laci di dalam lemari.",
+          "Laci di belakang meja.",
+          "Laci di antara lemari dan meja.",
+          "Laci di atas meja."
+        ],
+        "answer_index": 2,
+        "answer": "Laci di antara lemari dan meja.",
+        "explain": "di antara 指在两个参照物之间，这里是衣柜和桌子。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Remote ini belum bisa dipakai karena tidak ada ___.（电池）",
+        "answer": "baterai",
+        "explain": "baterai 是电池。遥控器没有装电池就无法使用。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列：那我们说好四点试空调，对吧？",
+        "tokens": [
+          "Jadi",
+          "kita sepakat",
+          "untuk cek",
+          "AC",
+          "jam empat,",
+          "ya?"
+        ],
+        "answer": "Jadi kita sepakat untuk cek AC jam empat, ya?",
+        "answer_cn": "那我们说好四点试空调，对吧？",
+        "explain": "Jadi kita sepakat …, ya? 用来向对方确认刚敲定的约定。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "mundur",
+      "mundurin",
+      "baterai"
+    ],
+    "patterns": [
+      {
+        "pattern": "Jadi kita sepakat …, ya?",
+        "cn": "那我们说好……，对吧？",
+        "example": "Boleh. Jadi kita sepakat untuk cek AC jam empat, ya?",
+        "example_cn": "行。那我们说好四点试空调，对吧？",
+        "function": "settle-agreement"
+      },
+      {
+        "pattern": "Kalau …, boleh kita …?",
+        "cn": "如果……，我们可以……吗？",
+        "example": "Pak, kalau jam empat Bapak belum bisa datang, boleh kita mundurin jadwal cek AC ke jam lima?",
+        "example_cn": "先生，如果您四点还来不了，我们可以把试空调推迟到五点吗？"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "housing",
+    "day_role": "variation"
+  }
+}
