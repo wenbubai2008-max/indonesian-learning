@@ -8967,28 +8967,32 @@ window.DAILY_VOCAB_DB = [
     "en": "move back; postpone",
     "root": "mundur",
     "root_cn": "后退；往后",
-    "example": "Kalau jam empat bentrok, kita mundurin meeting-nya ke setengah lima aja.",
-    "example_cn": "如果四点撞期，我们就把会议往后推到四点半吧。",
+    "example": "Bisa tolong mundurin mobilnya sedikit supaya pintu pagar bisa dibuka?",
+    "example_cn": "能把车往后挪一点，让大门能打开吗？",
     "categories": [
       "每日学习",
       "08:00",
-      "19:00"
+      "19:00",
+      "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-10 08:00",
-    "last_seen": "2026-10-27 08:00",
+    "last_seen": "2026-12-18 18:00",
     "sessions": [
       "08:00",
-      "19:00"
+      "19:00",
+      "18:00"
     ],
     "dates": [
       "2026-09-10",
-      "2026-10-27"
+      "2026-10-27",
+      "2026-12-18"
     ],
     "lesson_occurrences": [
       "2026-09-10 08:00",
       "2026-09-10 19:00",
-      "2026-10-27 08:00"
+      "2026-10-27 08:00",
+      "2026-12-18 18:00"
     ]
   },
   {
@@ -17210,23 +17214,27 @@ window.DAILY_VOCAB_DB = [
     "en": "move backward; retreat; fall behind",
     "root": "mundur",
     "root_cn": "后退；倒退",
-    "example": "Tolong mundur sedikit supaya pintunya bisa dibuka.",
-    "example_cn": "请往后退一点，好让门能打开。",
+    "example": "Saat mundur, mobil itu hampir tabrak pagar.",
+    "example_cn": "那辆车倒车时差点撞上围栏。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-01 08:00",
-    "last_seen": "2026-10-01 08:00",
+    "last_seen": "2026-12-18 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-01"
+      "2026-10-01",
+      "2026-12-18"
     ],
     "lesson_occurrences": [
-      "2026-10-01 08:00"
+      "2026-10-01 08:00",
+      "2026-12-18 18:00"
     ]
   },
   {
@@ -26955,23 +26963,25 @@ window.DAILY_VOCAB_DB = [
     "en": "battery",
     "root": "baterai",
     "root_cn": "电池（外来词）",
-    "example": "Daya tahan baterai HP baruku luar biasa; seharian dipakai, masih sisa lima puluh persen.",
-    "example_cn": "我新手机的电池续航太厉害了，用了一整天还剩百分之五十。",
+    "example": "Saya selalu bawa baterai cadangan untuk remote AC.",
+    "example_cn": "我总会给空调遥控器备电池。",
     "categories": [
       "每日学习",
       "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-26 18:00",
-    "last_seen": "2026-10-26 18:00",
+    "last_seen": "2026-12-18 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
-      "2026-10-26"
+      "2026-10-26",
+      "2026-12-18"
     ],
     "lesson_occurrences": [
-      "2026-10-26 18:00"
+      "2026-10-26 18:00",
+      "2026-12-18 18:00"
     ]
   },
   {
@@ -27161,25 +27171,29 @@ window.DAILY_VOCAB_DB = [
     "word": "antara",
     "cn": "在……之间；……之间",
     "en": "between; among",
-    "root": "",
-    "root_cn": "",
-    "example": "Kantor saya ada di antara bank dan apotek, jadi gampang dicari.",
-    "example_cn": "我的办公室在银行和药店中间，所以很好找。",
+    "root": "antara",
+    "root_cn": "中间",
+    "example": "Sakelar ada di antara pintu dan jendela.",
+    "example_cn": "开关在门和窗之间。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-27 08:00",
-    "last_seen": "2026-10-27 08:00",
+    "last_seen": "2026-12-18 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-27"
+      "2026-10-27",
+      "2026-12-18"
     ],
     "lesson_occurrences": [
-      "2026-10-27 08:00"
+      "2026-10-27 08:00",
+      "2026-12-18 18:00"
     ]
   },
   {
@@ -27266,26 +27280,28 @@ window.DAILY_VOCAB_DB = [
     "en": "there is / there are (formal)",
     "root": "dapat",
     "root_cn": "得到；能",
-    "example": "Di seberang kantor pos itu terdapat apotek yang buka 24 jam.",
-    "example_cn": "那家邮局对面有一家24小时营业的药店。",
+    "example": "Pada daftar itu terdapat catatan tentang barang yang belum ditemukan.",
+    "example_cn": "那份清单上有一条关于还没找到的物品的记录。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-27 08:00",
-    "last_seen": "2026-10-27 18:00",
+    "last_seen": "2026-12-18 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-27"
+      "2026-10-27",
+      "2026-12-18"
     ],
     "lesson_occurrences": [
       "2026-10-27 08:00",
-      "2026-10-27 18:00"
+      "2026-10-27 18:00",
+      "2026-12-18 18:00"
     ]
   },
   {

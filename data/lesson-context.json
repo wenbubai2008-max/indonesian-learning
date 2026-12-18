@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-18",
-    "session": "pm",
-    "time": "18:00",
-    "day": 119
+    "date": "2026-12-19",
+    "session": "am",
+    "time": "08:00",
+    "day": 120
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-18T09:40:58.781Z",
-    "lesson_watermark": "2026-12-18 08:00",
+    "runtime_generated_at": "2026-12-18T10:36:41.665Z",
+    "lesson_watermark": "2026-12-18 18:00",
     "index_updated": "2026-12-18",
-    "runtime_hash": "4e61a4fa5dcb7026fe6dfa13a8b7c408b67b070e7dbc0fa23f7ca4d8d3759eed",
-    "index_hash": "a4d121e78df9070f63f77bc4c9856530262994958c0eda8384ff72bd79e83368",
+    "runtime_hash": "ac7076ec2c32f7ff55ddb3242b9ef51d288b2db1aeade5a19bf609972423e4b3",
+    "index_hash": "74c027fdc4ded0ea091bdf8a0596653bfdc2ce2be6ed4c20bb1ee2a25a0f94c8",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -770,16 +770,6 @@
         "爆炸；突然爆发",
         "ledak",
         "爆炸"
-      ],
-      [
-        "mundur",
-        2,
-        0,
-        "",
-        "2026-11-23T04:37:02.532Z",
-        "后退；倒退；落后",
-        "mundur",
-        "后退；倒退"
       ],
       [
         "membunuh",
@@ -2102,16 +2092,6 @@
         ""
       ],
       [
-        "baterai",
-        3,
-        0,
-        "",
-        "2026-12-05T15:06:24.670Z",
-        "电池；（手机、电脑的）电量",
-        "baterai",
-        "电池（外来词）"
-      ],
-      [
         "hadir",
         3,
         0,
@@ -2130,16 +2110,6 @@
         "航班；（一次）飞行；航空",
         "terbang",
         "飞"
-      ],
-      [
-        "antara",
-        3,
-        0,
-        "",
-        "2026-12-06T04:09:58.258Z",
-        "在……之间；……之间",
-        "",
-        ""
       ],
       [
         "gua",
@@ -2182,16 +2152,6 @@
         "混合；掺杂"
       ],
       [
-        "mundurin",
-        3,
-        0,
-        "",
-        "2026-11-15T03:29:50.197Z",
-        "把时间往后推；推迟（口语）",
-        "mundur",
-        "后退；往后"
-      ],
-      [
         "penulis",
         3,
         0,
@@ -2222,16 +2182,6 @@
         ""
       ],
       [
-        "terdapat",
-        1,
-        1,
-        "2026-10-27T03:07:19.186Z",
-        "2026-12-06T04:09:53.943Z",
-        "有；存在；（在某处）可以找到",
-        "dapat",
-        "得到；能"
-      ],
-      [
         "kurir",
         3,
         0,
@@ -2250,6 +2200,56 @@
         "通过；经由；从……经过",
         "lalu",
         "经过；过去"
+      ],
+      [
+        "ngatur",
+        3,
+        0,
+        "",
+        "2026-11-15T03:33:32.662Z",
+        "安排；管理",
+        "atur",
+        "安排；整理"
+      ],
+      [
+        "ngebut",
+        3,
+        0,
+        "",
+        "2026-11-15T03:29:10.329Z",
+        "加速赶；猛赶进度；开快车（口语）",
+        "kebut",
+        "快速赶；高速行进"
+      ],
+      [
+        "nggak tega",
+        3,
+        0,
+        "",
+        "2026-11-14T08:24:32.349Z",
+        "不忍心；狠不下心（口语）",
+        "tega",
+        "忍心；狠得下心"
+      ],
+      [
+        "kewalahan",
+        2,
+        3,
+        "2026-10-25T01:52:29.330Z",
+        "2026-12-05T15:05:38.294Z",
+        "忙不过来；招架不住",
+        "kewalahan",
+        "应付不过来；招架不住"
+      ],
+      [
+        "praktis",
+        2,
+        1,
+        "2026-10-23T23:34:50.746Z",
+        "2026-12-03T13:55:26.233Z",
+        "方便；省事；实用",
+        "praktis",
+        "方便；实用"
       ],
       [
         "resi",
@@ -2650,56 +2650,6 @@
         "隔壁邻居",
         "tetangga + belah",
         "邻居＋侧"
-      ],
-      [
-        "mengincar",
-        1,
-        1,
-        "2026-12-18T06:08:56.591Z",
-        "2026-12-18T06:08:56.591Z",
-        "盯上；瞄准；一心想得到",
-        "incar",
-        "瞄准；盯着"
-      ],
-      [
-        "menyala",
-        2,
-        0,
-        "",
-        "2026-11-29T03:38:47.742Z",
-        "亮着；燃烧；（机器）启动",
-        "nyala",
-        "火焰、亮"
-      ],
-      [
-        "wangi",
-        2,
-        0,
-        "",
-        "2026-11-23T04:52:09.610Z",
-        "香的；香味好闻",
-        "wangi",
-        "香"
-      ],
-      [
-        "namun",
-        2,
-        0,
-        "",
-        "2026-11-23T04:37:06.177Z",
-        "然而；不过",
-        "namun",
-        "然而；不过"
-      ],
-      [
-        "nempel",
-        2,
-        0,
-        "",
-        "2026-11-23T04:37:10.265Z",
-        "黏住；贴着（口语）",
-        "tempel",
-        "贴；粘"
       ]
     ],
     "focus": [
@@ -2980,30 +2930,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-12-11",
-      "session": "am",
-      "review_core": [
-        "maupun",
-        "asuransi",
-        "kelewatan",
-        "langkah",
-        "lapangan"
-      ],
-      "new_words": []
-    },
-    {
-      "date": "2026-12-11",
-      "session": "pm",
-      "review_core": [
-        "melayani",
-        "lembut",
-        "listrik",
-        "mager",
-        "manja"
-      ],
-      "new_words": []
-    },
-    {
       "date": "2026-12-12",
       "session": "am",
       "review_core": [
@@ -3181,73 +3107,32 @@
         "molor"
       ],
       "new_words": []
+    },
+    {
+      "date": "2026-12-18",
+      "session": "pm",
+      "review_core": [
+        "mundur",
+        "mundurin",
+        "terdapat",
+        "antara",
+        "baterai"
+      ],
+      "new_words": []
     }
   ],
   "previous_pm": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "new_words": [],
     "review_core": [
-      "alami",
-      "pengalaman",
-      "menanyakan",
-      "kebentur",
-      "menyembunyikan"
+      "mundur",
+      "mundurin",
+      "terdapat",
+      "antara",
+      "baterai"
     ]
   },
-  "same_day_am": {
-    "date": "2026-12-18",
-    "vocab": [
-      [
-        "minat",
-        "兴趣；意向",
-        "interest",
-        "minat",
-        "兴趣"
-      ],
-      [
-        "mengincar",
-        "瞄准；相中并想得到",
-        "to aim for; to have one's eye on",
-        "incar",
-        "瞄准"
-      ],
-      [
-        "menyala",
-        "亮着；燃烧着",
-        "to be on; to burn",
-        "nyala",
-        "光亮；火焰"
-      ],
-      [
-        "wangi",
-        "芳香；好闻",
-        "fragrant",
-        "wangi",
-        "香"
-      ],
-      [
-        "namun",
-        "然而；不过",
-        "however",
-        "namun",
-        "然而"
-      ],
-      [
-        "nempel",
-        "贴着；粘着（口语）",
-        "to stick",
-        "tempel",
-        "贴"
-      ]
-    ],
-    "review_vocab": [
-      "ketuker",
-      "tukar",
-      "perintah",
-      "menderita",
-      "molor"
-    ]
-  },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
