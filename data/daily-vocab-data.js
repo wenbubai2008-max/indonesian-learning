@@ -8812,20 +8812,22 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-10 08:00",
-    "last_seen": "2026-10-26 18:00",
+    "last_seen": "2026-12-18 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-09-10",
-      "2026-10-26"
+      "2026-10-26",
+      "2026-12-18"
     ],
     "lesson_occurrences": [
       "2026-09-10 08:00",
-      "2026-10-26 18:00"
+      "2026-10-26 18:00",
+      "2026-12-18 08:00"
     ]
   },
   {
@@ -8879,19 +8881,21 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-10 08:00",
-    "last_seen": "2026-10-27 08:00",
+    "last_seen": "2026-12-18 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-09-10",
-      "2026-10-27"
+      "2026-10-27",
+      "2026-12-18"
     ],
     "lesson_occurrences": [
       "2026-09-10 08:00",
-      "2026-10-27 08:00"
+      "2026-10-27 08:00",
+      "2026-12-18 08:00"
     ]
   },
   {
@@ -16176,23 +16180,25 @@ window.DAILY_VOCAB_DB = [
     "en": "fragrant",
     "root": "wangi",
     "root_cn": "香",
-    "example": "Kopinya wangi sekali.",
-    "example_cn": "这咖啡特别香。",
+    "example": "Tehnya wangi karena memakai perpaduan melati dan pandan.",
+    "example_cn": "这茶很香，因为里面搭配了茉莉和香兰。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-28 08:00",
-    "last_seen": "2026-09-28 08:00",
+    "last_seen": "2026-12-18 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-28"
+      "2026-09-28",
+      "2026-12-18"
     ],
     "lesson_occurrences": [
-      "2026-09-28 08:00"
+      "2026-09-28 08:00",
+      "2026-12-18 08:00"
     ]
   },
   {
@@ -16410,23 +16416,25 @@ window.DAILY_VOCAB_DB = [
     "en": "stick; be attached",
     "root": "tempel",
     "root_cn": "贴；粘",
-    "example": "Stiker ini nempel kuat di botol.",
-    "example_cn": "这个贴纸牢牢粘在瓶子上。",
+    "example": "Label lama masih nempel di pintu kamar.",
+    "example_cn": "旧标签还贴在房门上。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-29 08:00",
-    "last_seen": "2026-09-29 08:00",
+    "last_seen": "2026-12-18 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-29"
+      "2026-09-29",
+      "2026-12-18"
     ],
     "lesson_occurrences": [
-      "2026-09-29 08:00"
+      "2026-09-29 08:00",
+      "2026-12-18 08:00"
     ]
   },
   {
@@ -16628,24 +16636,26 @@ window.DAILY_VOCAB_DB = [
     "en": "however; nevertheless",
     "root": "namun",
     "root_cn": "然而；不过",
-    "example": "Rencananya bagus, namun biayanya terlalu tinggi.",
-    "example_cn": "计划很好，不过成本太高。",
+    "example": "Rak itu terlihat rapi. Namun, ada satu paku yang belum menancap sepenuhnya.",
+    "example_cn": "架子看上去很整齐，不过有一颗钉子还没完全钉进去。",
     "categories": [
       "每日学习",
       "08:00",
       "口语"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-29 08:00",
-    "last_seen": "2026-09-29 08:00",
+    "last_seen": "2026-12-18 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-29"
+      "2026-09-29",
+      "2026-12-18"
     ],
     "lesson_occurrences": [
-      "2026-09-29 08:00"
+      "2026-09-29 08:00",
+      "2026-12-18 08:00"
     ]
   },
   {
@@ -18523,19 +18533,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "我想把这台搅拌机换成新的。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-03 18:00",
-    "last_seen": "2026-10-03 18:00",
+    "last_seen": "2026-12-18 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-03"
+      "2026-10-03",
+      "2026-12-18"
     ],
     "lesson_occurrences": [
-      "2026-10-03 18:00"
+      "2026-10-03 18:00",
+      "2026-12-18 08:00"
     ]
   },
   {
@@ -21794,23 +21808,25 @@ window.DAILY_VOCAB_DB = [
     "en": "to be lit; to blaze; to start up",
     "root": "nyala",
     "root_cn": "火焰、亮",
-    "example": "Lampu di kamar masih menyala, padahal dia sudah tidur.",
-    "example_cn": "房间的灯还亮着，可他已经睡了。",
+    "example": "Lampu di teras masih menyala saat saya pulang.",
+    "example_cn": "我到家时门廊的灯还亮着。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-12 08:00",
-    "last_seen": "2026-10-12 08:00",
+    "last_seen": "2026-12-18 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-12"
+      "2026-10-12",
+      "2026-12-18"
     ],
     "lesson_occurrences": [
-      "2026-10-12 08:00"
+      "2026-10-12 08:00",
+      "2026-12-18 08:00"
     ]
   },
   {
@@ -25209,23 +25225,25 @@ window.DAILY_VOCAB_DB = [
     "en": "to aim for; to have one's eye on",
     "root": "incar",
     "root_cn": "瞄准；盯着",
-    "example": "Dimas mengincar hadiah utama, tapi ia tidak sombong; kalau ditanya teman, ia cuma bilang, \"Coba-coba aja.\"",
-    "example_cn": "迪马斯盯着大奖，但他一点也不骄傲；同学问起来，他只说：“试试看而已。”（aja = saja，口语）",
+    "example": "Saya sudah lama mengincar kamar yang menghadap ke taman.",
+    "example_cn": "我早就相中了那间朝向花园的房间。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-22 08:00",
-    "last_seen": "2026-10-22 08:00",
+    "last_seen": "2026-12-18 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-22"
+      "2026-10-22",
+      "2026-12-18"
     ],
     "lesson_occurrences": [
-      "2026-10-22 08:00"
+      "2026-10-22 08:00",
+      "2026-12-18 08:00"
     ]
   },
   {
@@ -28897,20 +28915,22 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-11-01 08:00",
-    "last_seen": "2026-12-12 18:00",
+    "last_seen": "2026-12-18 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-11-01",
-      "2026-12-12"
+      "2026-12-12",
+      "2026-12-18"
     ],
     "lesson_occurrences": [
       "2026-11-01 08:00",
-      "2026-12-12 18:00"
+      "2026-12-12 18:00",
+      "2026-12-18 08:00"
     ]
   },
   {
@@ -29521,9 +29541,9 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-11-03 08:00",
-    "last_seen": "2026-12-15 18:00",
+    "last_seen": "2026-12-18 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -29531,12 +29551,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-11-03",
       "2026-11-05",
-      "2026-12-15"
+      "2026-12-15",
+      "2026-12-18"
     ],
     "lesson_occurrences": [
       "2026-11-03 08:00",
       "2026-11-05 18:00",
-      "2026-12-15 18:00"
+      "2026-12-15 18:00",
+      "2026-12-18 08:00"
     ]
   },
   {
@@ -30835,16 +30857,16 @@ window.DAILY_VOCAB_DB = [
     "en": "interest",
     "root": "minat",
     "root_cn": "兴趣；意愿",
-    "example": "Anakku nggak terlalu minat sama senam, dia lebih suka main bola.",
-    "example_cn": "我孩子对体操没什么兴趣，他更喜欢踢球。（sama = dengan / pada）",
+    "example": "Kegiatan di taman itu menarik minat banyak remaja.",
+    "example_cn": "公园里的那项活动吸引了不少青少年。",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 4,
+    "times_seen": 5,
     "first_seen": "2026-11-06 18:00",
-    "last_seen": "2026-12-17 08:00",
+    "last_seen": "2026-12-18 08:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -30853,13 +30875,15 @@ window.DAILY_VOCAB_DB = [
       "2026-11-06",
       "2026-11-07",
       "2026-11-26",
-      "2026-12-17"
+      "2026-12-17",
+      "2026-12-18"
     ],
     "lesson_occurrences": [
       "2026-11-06 18:00",
       "2026-11-07 18:00",
       "2026-11-26 18:00",
-      "2026-12-17 08:00"
+      "2026-12-17 08:00",
+      "2026-12-18 08:00"
     ]
   },
   {
