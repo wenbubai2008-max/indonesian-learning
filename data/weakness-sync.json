@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T15:44:33.178Z",
+  "updated_at": "2026-12-18T06:16:14.771Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-17T07:53:13.238Z",
+      "updated_at": "2026-12-18T06:03:18.118Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -91,13 +91,13 @@
     "dampak": {
       "word": "dampak",
       "status": "active",
-      "updated_at": "2026-12-15T16:48:07.615Z",
+      "updated_at": "2026-12-18T06:15:45.287Z",
       "display": "Dampak",
       "cn": "影响；产生的后果",
       "root": "dampak",
       "root_cn": "影响；后果",
       "last_wrong": "2026-12-14T15:13:27.998Z",
-      "last_review": "2026-12-15T16:48:07.589Z",
+      "last_review": "2026-12-18T06:15:45.261Z",
       "source": "阅读短文",
       "reasons": [
         "manual_unknown",
@@ -105,7 +105,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 1
+      "right_streak": 2
     },
     "padat": {
       "word": "padat",
@@ -3297,23 +3297,22 @@
     "menjelang": {
       "word": "menjelang",
       "status": "active",
-      "updated_at": "2026-12-11T03:49:33.709Z",
+      "updated_at": "2026-12-18T06:15:58.818Z",
       "display": "menjelang",
       "cn": "临近",
       "root": "jelang",
       "root_cn": "临近",
       "last_wrong": "2026-12-07T15:29:16.215Z",
-      "last_review": "2026-12-11T03:49:33.684Z",
+      "last_review": "2026-12-18T06:15:58.764Z",
       "source": "课程小测",
       "source_date": "2026-10-29",
       "session": "08:00",
       "reasons": [
         "memory_fuzzy",
-        "lesson_wrong",
-        "quick_wrong"
+        "lesson_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 2
+      "right_streak": 3
     },
     "antar": {
       "word": "antar",
@@ -7900,19 +7899,18 @@
     "kekerasan": {
       "word": "kekerasan",
       "status": "active",
-      "updated_at": "2026-12-11T03:49:30.526Z",
+      "updated_at": "2026-12-18T06:15:53.452Z",
       "display": "kekerasan",
       "cn": "暴力",
       "root": "keras",
       "root_cn": "硬的；强烈的",
       "last_wrong": "2026-12-07T15:28:46.264Z",
-      "last_review": "2026-12-11T03:49:30.490Z",
+      "last_review": "2026-12-18T06:15:53.397Z",
       "reasons": [
-        "memory_dont",
-        "quick_wrong"
+        "memory_dont"
       ],
       "wrong_count": 3,
-      "right_streak": 2
+      "right_streak": 3
     },
     "usia": {
       "word": "usia",
@@ -8209,13 +8207,13 @@
     "penggunaan": {
       "word": "penggunaan",
       "status": "active",
-      "updated_at": "2026-12-16T14:32:00.181Z",
+      "updated_at": "2026-12-18T06:15:38.989Z",
       "display": "penggunaan",
       "cn": "使用",
       "root": "guna",
       "root_cn": "用处；使用",
       "last_wrong": "2026-12-16T05:22:59.268Z",
-      "last_review": "2026-12-16T05:22:59.268Z",
+      "last_review": "2026-12-18T06:15:38.965Z",
       "source": "课程回想",
       "source_date": "2026-12-16",
       "session": "08:00",
@@ -8225,7 +8223,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 4,
-      "right_streak": 1
+      "right_streak": 2
     },
     "butir": {
       "word": "butir",
@@ -11308,8 +11306,9 @@
     "sisi": {
       "word": "sisi",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:00:51.858Z",
+      "updated_at": "2026-12-18T06:12:37.802Z",
       "display": "sisi",
+      "cn": "侧面 / 边",
       "last_review": "2026-09-12T14:13:52.419Z",
       "last_mastered": "2026-09-12T14:13:52.419Z",
       "reasons": [],
@@ -30068,20 +30067,23 @@
     "mengincar": {
       "word": "mengincar",
       "status": "active",
-      "updated_at": "2026-12-02T08:52:33.550Z",
+      "updated_at": "2026-12-18T06:08:56.626Z",
       "display": "mengincar",
-      "cn": "盯上；瞄准；一心想得到",
+      "cn": "瞄准；相中并想得到",
       "root": "incar",
       "root_cn": "瞄准；盯着",
-      "last_review": "2026-12-02T08:52:33.480Z",
-      "source": "BIPA secondary selection",
-      "source_date": "2026-09-17",
+      "last_wrong": "2026-12-18T06:08:56.591Z",
+      "last_review": "2026-12-18T06:08:56.591Z",
+      "source": "课程回想",
+      "source_date": "2026-12-18",
+      "session": "08:00",
       "reasons": [
         "bipa_secondary_dont",
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "lesson_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 4
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "menyergap": {
       "word": "menyergap",
@@ -31605,13 +31607,13 @@
     "menghela": {
       "word": "menghela",
       "status": "active",
-      "updated_at": "2026-12-15T16:48:12.514Z",
+      "updated_at": "2026-12-18T06:15:48.633Z",
       "display": "menghela",
       "cn": "拉；吸（气）；常用于叹气",
       "root": "hela",
       "root_cn": "拉；牵引；吸气",
       "last_wrong": "2026-12-14T15:13:58.409Z",
-      "last_review": "2026-12-15T16:48:12.488Z",
+      "last_review": "2026-12-18T06:15:48.611Z",
       "source": "每日学习阅读",
       "source_date": "2026-10-09",
       "session": "08:00",
@@ -31621,7 +31623,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 1
+      "right_streak": 2
     },
     "nanti dulu": {
       "word": "nanti dulu",
@@ -33665,13 +33667,13 @@
     "asuransi": {
       "word": "asuransi",
       "status": "active",
-      "updated_at": "2026-12-11T03:49:36.512Z",
+      "updated_at": "2026-12-18T06:16:04.266Z",
       "display": "asuransi",
       "cn": "保险",
       "root": "asuransi",
       "root_cn": "保险",
       "last_wrong": "2026-12-09T03:07:44.946Z",
-      "last_review": "2026-12-11T03:49:36.489Z",
+      "last_review": "2026-12-18T06:16:04.243Z",
       "source": "每日学习对话",
       "source_date": "2026-11-26",
       "session": "19:00",
@@ -33680,7 +33682,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 2
+      "right_streak": 3
     },
     "menebak": {
       "word": "menebak",
