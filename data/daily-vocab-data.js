@@ -7667,9 +7667,9 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "19:00"
     ],
-    "times_seen": 4,
+    "times_seen": 5,
     "first_seen": "2026-09-07 08:00",
-    "last_seen": "2026-10-28 08:00",
+    "last_seen": "2026-12-19 08:00",
     "sessions": [
       "08:00",
       "19:00"
@@ -7678,13 +7678,15 @@ window.DAILY_VOCAB_DB = [
       "2026-09-07",
       "2026-09-08",
       "2026-10-16",
-      "2026-10-28"
+      "2026-10-28",
+      "2026-12-19"
     ],
     "lesson_occurrences": [
       "2026-09-07 08:00",
       "2026-09-08 19:00",
       "2026-10-16 08:00",
-      "2026-10-28 08:00"
+      "2026-10-28 08:00",
+      "2026-12-19 08:00"
     ]
   },
   {
@@ -13511,20 +13513,22 @@ window.DAILY_VOCAB_DB = [
       "口语",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-21 08:00",
-    "last_seen": "2026-10-27 18:00",
+    "last_seen": "2026-12-19 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-09-21",
-      "2026-10-27"
+      "2026-10-27",
+      "2026-12-19"
     ],
     "lesson_occurrences": [
       "2026-09-21 08:00",
-      "2026-10-27 18:00"
+      "2026-10-27 18:00",
+      "2026-12-19 08:00"
     ]
   },
   {
@@ -16585,23 +16589,25 @@ window.DAILY_VOCAB_DB = [
     "en": "perfect; complete",
     "root": "sempurna",
     "root_cn": "完美；圆满",
-    "example": "Hasilnya belum sempurna, tetapi sudah cukup baik.",
-    "example_cn": "结果还不完美，但已经足够好了。",
+    "example": "Hasilnya belum sempurna, tetapi komentar teman-teman membantu saya memperbaikinya.",
+    "example_cn": "结果还不完美，不过朋友们的意见有助于我改进。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-29 08:00",
-    "last_seen": "2026-09-29 08:00",
+    "last_seen": "2026-12-19 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-29"
+      "2026-09-29",
+      "2026-12-19"
     ],
     "lesson_occurrences": [
-      "2026-09-29 08:00"
+      "2026-09-29 08:00",
+      "2026-12-19 08:00"
     ]
   },
   {
@@ -16728,24 +16734,28 @@ window.DAILY_VOCAB_DB = [
     "en": "obligatory; mandatory",
     "root": "wajib",
     "root_cn": "必须；义务",
-    "example": "Kalau ada perubahan jadwal, kita wajib ngabarin tim.",
-    "example_cn": "日程有变时，我们必须通知团队。",
+    "example": "Setiap peminjam wajib mengembalikan kunci setelah acara selesai.",
+    "example_cn": "每位借用者都必须在活动结束后归还钥匙。",
     "categories": [
       "每日学习",
       "18:00",
-      "口语"
+      "口语",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-29 18:00",
-    "last_seen": "2026-09-29 18:00",
+    "last_seen": "2026-12-19 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-09-29"
+      "2026-09-29",
+      "2026-12-19"
     ],
     "lesson_occurrences": [
-      "2026-09-29 18:00"
+      "2026-09-29 18:00",
+      "2026-12-19 08:00"
     ]
   },
   {
@@ -17102,24 +17112,28 @@ window.DAILY_VOCAB_DB = [
     "en": "have diarrhea (colloquial)",
     "root": "mencret",
     "root_cn": "拉肚子",
-    "example": "Saya mencret sejak tadi malam, jadi hari ini saya makan yang ringan saja.",
-    "example_cn": "我从昨晚开始拉肚子，所以今天只吃清淡的。",
+    "example": "Maaf, aku nggak bisa ikut makan. Aku mencret dari pagi.",
+    "example_cn": "不好意思，我不能一起吃饭了。我从早上就拉肚子。（nggak = tidak）",
     "categories": [
       "每日学习",
       "18:00",
-      "口语"
+      "口语",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-30 18:00",
-    "last_seen": "2026-09-30 18:00",
+    "last_seen": "2026-12-19 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-09-30"
+      "2026-09-30",
+      "2026-12-19"
     ],
     "lesson_occurrences": [
-      "2026-09-30 18:00"
+      "2026-09-30 18:00",
+      "2026-12-19 08:00"
     ]
   },
   {
@@ -18238,23 +18252,25 @@ window.DAILY_VOCAB_DB = [
     "en": "luxurious",
     "root": "mewah",
     "root_cn": "奢华",
-    "example": "Hotelnya mewah sekali, tiap kamar punya kolam renang sendiri.",
-    "example_cn": "那家酒店非常豪华，每个房间都有自己的泳池。",
+    "example": "Mereka memilih makan bersama di rumah daripada mengadakan pesta mewah.",
+    "example_cn": "他们选择在家一起吃饭，而不是办一场豪华派对。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-03 08:00",
-    "last_seen": "2026-10-03 08:00",
+    "last_seen": "2026-12-19 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-03"
+      "2026-10-03",
+      "2026-12-19"
     ],
     "lesson_occurrences": [
-      "2026-10-03 08:00"
+      "2026-10-03 08:00",
+      "2026-12-19 08:00"
     ]
   },
   {
@@ -19899,19 +19915,21 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-07 08:00",
-    "last_seen": "2026-10-28 08:00",
+    "last_seen": "2026-12-19 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-10-07",
-      "2026-10-28"
+      "2026-10-28",
+      "2026-12-19"
     ],
     "lesson_occurrences": [
       "2026-10-07 08:00",
-      "2026-10-28 08:00"
+      "2026-10-28 08:00",
+      "2026-12-19 08:00"
     ]
   },
   {
@@ -23401,23 +23419,27 @@ window.DAILY_VOCAB_DB = [
     "en": "to follow later; to catch up with",
     "root": "susul",
     "root_cn": "追随；随后跟上",
-    "example": "Kalian berangkat duluan saja, saya menyusul setelah urusan di kantor selesai.",
-    "example_cn": "你们先出发吧，我办完公司的事随后就到。",
+    "example": "Kalian berangkat dulu supaya tidak kesiangan. Saya menyusul nanti.",
+    "example_cn": "你们先出发免得太晚，我等会儿再过去。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-16 18:00",
-    "last_seen": "2026-10-16 18:00",
+    "last_seen": "2026-12-19 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-16"
+      "2026-10-16",
+      "2026-12-19"
     ],
     "lesson_occurrences": [
-      "2026-10-16 18:00"
+      "2026-10-16 18:00",
+      "2026-12-19 08:00"
     ]
   },
   {
@@ -24863,23 +24885,25 @@ window.DAILY_VOCAB_DB = [
     "en": "refresh; invigorate",
     "root": "segar",
     "root_cn": "清新；清爽",
-    "example": "Dewi menikmati es jeruk yang menyegarkan setelah konser selesai; ia akhirnya merasa lega.",
-    "example_cn": "音乐会结束后，德维喝着清爽的冰橙汁，终于松了口气。",
+    "example": "Udara pagi terasa menyegarkan setelah hujan semalam.",
+    "example_cn": "昨晚下了雨，早晨的空气让人精神一振。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-21 08:00",
-    "last_seen": "2026-10-21 08:00",
+    "last_seen": "2026-12-19 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-21"
+      "2026-10-21",
+      "2026-12-19"
     ],
     "lesson_occurrences": [
-      "2026-10-21 08:00"
+      "2026-10-21 08:00",
+      "2026-12-19 08:00"
     ]
   },
   {
@@ -27261,17 +27285,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-27 08:00",
-    "last_seen": "2026-10-27 08:00",
+    "last_seen": "2026-12-19 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-27"
+      "2026-10-27",
+      "2026-12-19"
     ],
     "lesson_occurrences": [
-      "2026-10-27 08:00"
+      "2026-10-27 08:00",
+      "2026-12-19 08:00"
     ]
   },
   {
@@ -29477,21 +29503,23 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-11-03 08:00",
-    "last_seen": "2026-12-16 08:00",
+    "last_seen": "2026-12-19 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-11-03",
       "2026-12-14",
-      "2026-12-16"
+      "2026-12-16",
+      "2026-12-19"
     ],
     "lesson_occurrences": [
       "2026-11-03 08:00",
       "2026-12-14 08:00",
-      "2026-12-16 08:00"
+      "2026-12-16 08:00",
+      "2026-12-19 08:00"
     ]
   },
   {
