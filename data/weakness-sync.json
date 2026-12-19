@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19T03:25:00.148Z",
+  "updated_at": "2026-12-19T03:59:29.649Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -33985,6 +33985,36 @@
       ],
       "wrong_count": 0,
       "right_streak": 1
+    },
+    "pengurus": {
+      "word": "pengurus",
+      "status": "active",
+      "updated_at": "2026-12-19T03:58:39.682Z",
+      "display": "pengurus",
+      "cn": "行政人员",
+      "source": "每日学习阅读",
+      "source_date": "2026-12-19",
+      "session": "08:00",
+      "reasons": [
+        "manual_unknown"
+      ],
+      "wrong_count": 0,
+      "right_streak": 0
+    },
+    "barulah": {
+      "word": "barulah",
+      "status": "active",
+      "updated_at": "2026-12-19T03:59:19.346Z",
+      "display": "barulah",
+      "cn": "然后",
+      "source": "每日学习阅读",
+      "source_date": "2026-12-19",
+      "session": "08:00",
+      "reasons": [
+        "manual_unknown"
+      ],
+      "wrong_count": 0,
+      "right_streak": 0
     }
   }
 }
