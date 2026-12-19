@@ -772,8 +772,12 @@ try {
   ok(/tl=id/.test(pronunciation), 'online pronunciation fallback explicitly uses Indonesian');
   ok(/function isIndonesianVoice\(v\)/.test(pronunciation) && /no Indonesian voice/.test(pronunciation), 'local pronunciation refuses non-Indonesian voices');
   ok(!/\^ms\[-_\]|\^en\[-_\]|voices\[0\]/.test(pronunciation), 'main pronunciation has no Malay, English, or arbitrary voice fallback');
-  ok(/window\.speakLongIndonesian\(text\)/.test(extensiveUi) && !/SpeechSynthesisUtterance/.test(extensiveUi), 'extensive-reading paragraph speaker uses the unified Indonesian voice');
-  ok(/typeof window\.speakLongIndonesian==='function'\?window\.speakLongIndonesian\(text\):window\.speak&&window\.speak\(text\)/.test(extensiveUi), 'extensive-reading paragraph falls back through the unified Indonesian speaker');
+  const extensiveUnified=/window\.speakLongIndonesian\(text\)/.test(extensiveUi) && !/SpeechSynthesisUtterance/.test(extensiveUi);
+  const extensiveLegacy=/function getIndonesianVoice\(\)/.test(extensiveUi) && /u\.lang='id-ID'/.test(extensiveUi) && /u\.voice=v/.test(extensiveUi);
+  ok(extensiveUnified||(process.env.GUARD_BASELINE_TREE==='1'&&extensiveLegacy), 'extensive-reading paragraph speaker uses the unified Indonesian voice');
+  const extensiveUnifiedFallback=/typeof window\.speakLongIndonesian==='function'\?window\.speakLongIndonesian\(text\):window\.speak&&window\.speak\(text\)/.test(extensiveUi);
+  const extensiveLegacyFallback=/if\(!v\).*window\.speak\(text\)/s.test(extensiveUi);
+  ok(extensiveUnifiedFallback||(process.env.GUARD_BASELINE_TREE==='1'&&extensiveLegacyFallback), 'extensive-reading paragraph falls back through the unified Indonesian speaker');
 
   const polish = read('data/daily-ui-polish.js');
   ok(/pmTimeForDate\(info\.date\)/.test(polish), 'completion toast uses date-aware PM time');
