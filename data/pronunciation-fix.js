@@ -1,8 +1,12 @@
 (function(){
   let activeAudio=null;
   let activeUtterance=null;
+  let activeRequest=null;
   let playToken=0;
   let preferredVoice=null;
+  const edgeAudioCache=new Map();
+  const EDGE_VOICE='id-ID-GadisNeural';
+  const SYNC_CONFIG_KEY='indo_weak_sync_config_v1';
   const statusId='ttsStatusBox';
 
   function status(msg,bad){
@@ -51,12 +55,67 @@
 
   function stopAll(){
     playToken++;
+    try{if(activeRequest)activeRequest.abort()}catch(e){}
+    activeRequest=null;
     try{
       const s=window.speechSynthesis;
       if(s&&(s.speaking||s.pending||activeUtterance))s.cancel();
     }catch(e){}
     try{if(activeAudio){activeAudio.pause();activeAudio.src=''}}catch(e){}
     activeAudio=null;activeUtterance=null;
+  }
+
+  function edgeConfig(){
+    try{
+      const live=window.WeaknessSync&&typeof window.WeaknessSync.getConfig==='function'?window.WeaknessSync.getConfig():null;
+      const saved=live||JSON.parse(localStorage.getItem(SYNC_CONFIG_KEY)||'null');
+      const endpoint=String(saved&&saved.endpoint||'').replace(/\/+$/,'');
+      const key=String(saved&&saved.key||'');
+      return /^https:\/\//i.test(endpoint)&&key?{endpoint,key}:null;
+    }catch(e){return null;}
+  }
+
+  function edgeRate(text){
+    const words=String(text||'').trim().split(/\s+/).filter(Boolean).length;
+    if(words<=3)return '-10%';
+    if(words<=40)return '-5%';
+    return '-3%';
+  }
+
+  function rememberEdgeAudio(cacheKey,blob){
+    edgeAudioCache.set(cacheKey,blob);
+    if(edgeAudioCache.size>80)edgeAudioCache.delete(edgeAudioCache.keys().next().value);
+  }
+
+  async function edgeTTS(text,waitEnd,token=playToken){
+    const cfg=edgeConfig();
+    if(!cfg)throw new Error('Edge TTS is not configured');
+    const rate=edgeRate(text),cacheKey=rate+'\n'+text;
+    let blob=edgeAudioCache.get(cacheKey);
+    if(!blob){
+      const controller=new AbortController();activeRequest=controller;
+      let response;
+      try{
+        response=await fetch(cfg.endpoint+'/tts',{method:'POST',headers:{'content-type':'application/json','x-sync-key':cfg.key},body:JSON.stringify({text,rate}),signal:controller.signal,cache:'no-store'});
+      }finally{if(activeRequest===controller)activeRequest=null;}
+      if(token!==playToken)throw new Error('cancelled');
+      if(!response.ok||!/^audio\/mpeg/i.test(response.headers.get('content-type')||''))throw new Error('Edge TTS '+response.status);
+      blob=await response.blob();
+      if(!blob.size)throw new Error('empty Edge audio');
+      rememberEdgeAudio(cacheKey,blob);
+    }
+    if(token!==playToken)throw new Error('cancelled');
+    return new Promise((resolve,reject)=>{
+      const url=URL.createObjectURL(blob),a=new Audio(url);activeAudio=a;a.preload='auto';
+      let settled=false,started=false,startTimer,endTimer;
+      const release=()=>{clearTimeout(startTimer);clearTimeout(endTimer);try{URL.revokeObjectURL(url)}catch(e){}if(activeAudio===a)activeAudio=null;};
+      const done=(ok,err)=>{if(settled)return;settled=true;if(!waitEnd||!ok)release();ok?resolve(true):reject(err||new Error('Edge audio error'));};
+      startTimer=setTimeout(()=>done(false,new Error('Edge start timeout')),5000);
+      a.onplaying=()=>{if(token!==playToken){try{a.pause()}catch(e){}done(false,new Error('cancelled'));return;}started=true;clearTimeout(startTimer);if(!waitEnd)done(true);else endTimer=setTimeout(()=>done(false,new Error('Edge end timeout')),30000);};
+      a.onended=()=>{if(waitEnd){release();done(started&&token===playToken);}else release();};
+      a.onerror=()=>done(false,new Error('Edge audio error'));
+      const p=a.play();if(p&&p.catch)p.catch(e=>done(false,e));
+    });
   }
 
   function splitText(text,maxLen){
@@ -133,7 +192,9 @@
     stopAll();const token=playToken;status('🔊 开始朗读全文 · '+chunks.length+' 段');
     for(let i=0;i<chunks.length;i++){
       if(token!==playToken)return;
-      let ok=false;try{await localTTS(chunks[i],true,token);ok=true;}catch(e){}
+      let ok=false;try{await edgeTTS(chunks[i],true,token);ok=true;}catch(e){}
+      if(token!==playToken)return;
+      if(!ok){try{await localTTS(chunks[i],true,token);ok=true;}catch(e){}}
       if(token!==playToken)return;
       if(!ok){try{await onlineTTS(chunks[i],true,token);ok=true;}catch(e){}}
       if(token!==playToken)return;
@@ -146,7 +207,9 @@
     text=String(text||'').trim();if(!text)return false;
     if(text.length>180&&!quiet)return speakLong(text);
     stopAll();const token=playToken;refreshVoices();
-    if(!quiet)status('准备发音：'+(text.length>50?text.slice(0,50)+'…':text));
+    if(!quiet)status('正在准备印尼语女声：'+(text.length>50?text.slice(0,50)+'…':text));
+    try{await edgeTTS(text,false,token);return token===playToken;}catch(e){}
+    if(token!==playToken)return false;
     try{await localTTS(text,false,token);return token===playToken;}catch(e){}
     if(token!==playToken)return false;
     try{await onlineTTS(text,false,token);return token===playToken;}catch(e){}
@@ -173,6 +236,7 @@
   window.speakLongIndonesian=speakLong;
   window.stopIndonesianSpeech=stopAll;
   window.prewarmIndonesianVoice=refreshVoices;
+  window.indonesianVoiceProfile={provider:'edge',voice:EDGE_VOICE,rates:{word:'-10%',sentence:'-5%',passage:'-3%'}};
   prewarmVoices();
 
   document.addEventListener('click',function(ev){

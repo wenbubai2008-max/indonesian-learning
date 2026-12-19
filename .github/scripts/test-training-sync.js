@@ -197,5 +197,22 @@ const repo=path.resolve(__dirname,'..','..');
   // Unauthorized requests are rejected by the Worker.
   const res=await worker.fetch(new Request('https://w.example/training',{headers:{'x-sync-key':'bad'}}),env);
   assert.equal(res.status,401);
+  // The authenticated TTS route fixes the Indonesian female voice and forwards
+  // the requested learning rate without exposing a general-purpose voice relay.
+  {
+    const realFetch=globalThis.fetch,listeners={},sent=[];
+    const socket={binaryType:'',accept(){},addEventListener(n,f){(listeners[n]||(listeners[n]=new Set())).add(f)},removeEventListener(n,f){listeners[n]?.delete(f)},
+      close(){},send(data){sent.push(String(data));if(sent.length===2)queueMicrotask(()=>{
+        const head=new TextEncoder().encode('Path:audio\r\nContent-Type:audio/mpeg\r\n'),frame=new Uint8Array(2+head.length+3);frame[0]=head.length>>8;frame[1]=head.length&255;frame.set(head,2);frame.set([1,2,3],2+head.length);
+        for(const f of listeners.message||[])f({data:frame.buffer});for(const f of listeners.message||[])f({data:'Path:turn.end\r\n\r\n'});
+      })}};
+    globalThis.fetch=async()=>({status:101,webSocket:socket});
+    try{
+      const req=new Request('https://w.example/tts',{method:'POST',headers:{origin:'https://wenbubai2008-max.github.io','content-type':'application/json','x-sync-key':'k'},body:JSON.stringify({text:'Saya sedang belajar bahasa Indonesia.',rate:'-5%'})});
+      const audio=await worker.fetch(req,env);assert.equal(audio.status,200);assert.equal(audio.headers.get('content-type'),'audio/mpeg');assert.equal(audio.headers.get('x-tts-voice'),'id-ID-GadisNeural');assert.deepEqual([...new Uint8Array(await audio.arrayBuffer())],[1,2,3]);
+      assert.match(sent[1],/voice name="id-ID-GadisNeural"/);assert.match(sent[1],/rate="-5%"/);
+      const bad=await worker.fetch(new Request('https://w.example/tts',{method:'POST',headers:{'content-type':'application/json','x-sync-key':'k'},body:JSON.stringify({text:'x',rate:'+80%'})}),env);assert.equal(bad.status,400);
+    }finally{globalThis.fetch=realFetch;}
+  }
   console.log('Training sync tests passed: newest record wins per word, three modes shared, key spelling kept, 404 back-off, QR setup link, GitHub write windows, auth.');
 })().catch(e=>{console.error(e);process.exit(1)});

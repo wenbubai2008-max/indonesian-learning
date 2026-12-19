@@ -354,6 +354,7 @@
     if(q||cat||sab)return '没有匹配词汇';if(activeView==='known')return '当前词库还没有标记“会了”的词。';if(activeView==='review')return '当前词库没有“模糊 / 不会”的词。';if(isPendingKey())return '此词库待学词已经清零 ✓';return '当前词库的词都测过了 ✓';
   }
   function speak(text){
+    if(typeof window.speak==='function'&&window.speak!==speak)return window.speak(text);
     text=String(text||'').trim();if(!text)return;try{if(activeAudio){activeAudio.pause();activeAudio=null}}catch(e){}try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}
     try{if(window.speechSynthesis&&typeof SpeechSynthesisUtterance!=='undefined'){const u=new SpeechSynthesisUtterance(text);u.lang='id-ID';u.rate=.88;const vs=window.speechSynthesis.getVoices?window.speechSynthesis.getVoices():[];const v=vs.find(v=>/^id(?:-|_)/i.test(v.lang||''))||vs.find(v=>/indones/i.test((v.name||'')+' '+(v.lang||'')));if(v)u.voice=v;window.speechSynthesis.speak(u);return}}catch(e){}
     try{activeAudio=new Audio('https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=id&q='+encodeURIComponent(text));activeAudio.play().catch(()=>{})}catch(e){}
@@ -455,7 +456,7 @@
     window.nextWord=()=>move(1);try{nextWord=window.nextWord}catch(e){}
     window.switchVocabLibrary=setLibrary;window.openMasterVocabulary=()=>setLibrary('master');window.refreshMasterVocabulary=()=>setLibrary('master');
     window.getUnfamiliarVocabulary=unknownWords;window.refreshUnknownLibrary=()=>{sourceCache.delete('unknown');populateLibraryOptions();if(activeKey==='unknown')setLibrary('unknown')};
-    window.speak=speak;try{speak=window.speak}catch(e){}
+    if(typeof window.speak!=='function')window.speak=speak;
   }
   function prepareHiddenLibrary(stored){
     activeKey=stored;activeView=defaultViewFor(stored);const select=$('librarySelect');if(select)select.value=stored;syncUiMode();

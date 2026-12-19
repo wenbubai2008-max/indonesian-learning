@@ -125,7 +125,7 @@
     const box=popup;document.body.append(box);align(box,info.rect);
     const changed=()=>seq===localSeq&&popup===box;
     box.querySelector('.bsel-close').addEventListener('click',hide);
-    box.querySelector('.bsel-speak').addEventListener('click',()=>{try{const u=new SpeechSynthesisUtterance(info.text);u.lang='id-ID';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){if(changed())popupMessage('朗读不可用，请检查浏览器语音设置。','浏览器语音合成');}});
+    box.querySelector('.bsel-speak').addEventListener('click',()=>{try{if(typeof window.speak==='function')window.speak(info.text);else throw new Error('missing pronunciation service');}catch(e){if(changed())popupMessage('朗读暂时不可用，请稍后重试。','印尼语女声');}});
     box.querySelector('.bsel-copy').addEventListener('click',async()=>{
       try{await navigator.clipboard.writeText(info.text);if(changed())box.querySelector('.bsel-copy').textContent='✓ 已复制';}
       catch(e){if(changed())popupMessage('无法复制，请检查浏览器剪贴板权限。','');}

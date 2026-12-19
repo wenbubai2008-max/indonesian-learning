@@ -34,55 +34,14 @@
   }
   window.showDifficultyList=showDifficultyList;
 
-  function pickIndoVoice(){
-    if(!window.speechSynthesis)return null;
-    const voices=window.speechSynthesis.getVoices()||[];
-    // Bahasa Melayu (ms) is not Bahasa Indonesia (id).
-    return voices.find(function(v){return /^id(?:[-_]|$)/i.test(v.lang||'');})||null;
-  }
-
   window.speakIdText=function(text,btn){
     if(!text)return;
-    // Use the site's guarded Indonesian-only online fallback if local TTS is absent.
-    if(!window.speechSynthesis){
-      if(typeof window.speak==='function')window.speak(text);
-      return;
-    }
-    const synth=window.speechSynthesis;
-    let finished=false;
-    function restore(){
-      if(finished)return;
-      finished=true;
-      if(btn){btn.disabled=false;btn.classList.remove('isSpeaking');}
-    }
-    function run(){
-      try{
-        synth.cancel();
-        const u=new SpeechSynthesisUtterance(text);
-        u.lang='id-ID';
-        u.rate=.88;
-        u.pitch=1;
-        const voice=pickIndoVoice();
-        if(!voice){
-          restore();
-          if(typeof window.speak==='function')window.speak(text);
-          return;
-        }
-        u.voice=voice;
-        if(btn){btn.disabled=true;btn.classList.add('isSpeaking');}
-        u.onend=restore;
-        u.onerror=restore;
-        synth.speak(u);
-        setTimeout(function(){if(synth.paused)try{synth.resume();}catch(e){}},120);
-        setTimeout(restore,15000);
-      }catch(e){restore();}
-    }
-    const voices=synth.getVoices()||[];
-    if(voices.length){run();return;}
-    let started=false;
-    const startOnce=function(){if(started)return;started=true;run();};
-    if('onvoiceschanged' in synth)synth.onvoiceschanged=startOnce;
-    setTimeout(startOnce,350);
+    if(btn){btn.disabled=true;btn.classList.add('isSpeaking');}
+    const restore=function(){if(btn){btn.disabled=false;btn.classList.remove('isSpeaking');}};
+    try{
+      const result=typeof window.speakIndonesianTracked==='function'?window.speakIndonesianTracked(text):window.speak&&window.speak(text);
+      Promise.resolve(result).finally(restore);
+    }catch(e){restore();}
   };
 
   function style(){

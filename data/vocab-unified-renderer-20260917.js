@@ -51,13 +51,10 @@
       @media(max-width:700px){#vocab .vocabUnifiedCard{min-height:430px;padding:68px 20px 36px}#vocab .vocabUnifiedProgress{left:20px;top:24px;font-size:14px}#vocab .vocabUnifiedTopic{right:18px;top:19px;max-width:55%;font-size:12px;padding:7px 10px}#vocab .vocabUnifiedWord{font-size:38px}#vocab .vocabUnifiedSound{width:50px!important;height:50px!important;min-width:50px!important}#vocab .vocabUnifiedCn{font-size:23px}}
     `;document.head.appendChild(st);
   }
-  let audio=null;
   window.vocabUnifiedSpeak=function(text){
     text=String(text||'').trim();if(!text)return;
     if(window.VocabController&&typeof window.VocabController.speak==='function')return window.VocabController.speak(text);
-    try{if(audio){audio.pause();audio=null}}catch(e){}try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}
-    try{if(window.speechSynthesis&&typeof SpeechSynthesisUtterance!=='undefined'){const u=new SpeechSynthesisUtterance(text);u.lang='id-ID';u.rate=.88;window.speechSynthesis.speak(u);return}}catch(e){}
-    try{audio=new Audio('https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=id&q='+encodeURIComponent(text));audio.play().catch(()=>{})}catch(e){}
+    if(typeof window.speak==='function')return window.speak(text);
   };
   function render(){
     installStyle();const box=$('vocabBox');if(!box)return;const a=arr(),x=current();
