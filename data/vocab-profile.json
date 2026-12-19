@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-12-19T04:06:05.158Z",
-  "source_updated_at": "2026-12-19T04:05:29.815Z",
+  "generated_at": "2026-12-19T09:41:22.061Z",
+  "source_updated_at": "2026-12-19T04:21:07.480Z",
   "taught_total": 1321,
   "confirmed_mastered": 313,
   "needs_reinforcement": 864,
@@ -43,16 +43,16 @@
     },
     {
       "word": "minat",
-      "score": 128,
+      "score": 130,
       "signals": [
         "quick_wrong",
         "lesson_wrong",
         "unknown",
         "fuzzy"
       ],
-      "wrong_count": 3,
-      "last_wrong": "2026-12-17T15:43:58.388Z",
-      "last_review": "2026-12-17T15:43:58.388Z",
+      "wrong_count": 4,
+      "last_wrong": "2026-12-19T04:11:04.687Z",
+      "last_review": "2026-12-19T04:11:04.687Z",
       "cn": "兴趣；对某事的意愿或关注"
     },
     {
