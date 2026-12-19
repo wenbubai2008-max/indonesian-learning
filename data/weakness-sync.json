@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19T04:21:07.480Z",
+  "updated_at": "2026-12-19T16:06:48.379Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-19T03:24:49.679Z",
+      "updated_at": "2026-12-19T16:06:37.854Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -23606,9 +23606,9 @@
     "praktis": {
       "word": "praktis",
       "status": "active",
-      "updated_at": "2026-12-19T04:04:24.817Z",
+      "updated_at": "2026-12-19T16:06:37.733Z",
       "display": "praktis",
-      "cn": "方便；实用",
+      "cn": "方便；省事；实用",
       "root": "praktis",
       "root_cn": "方便；实用",
       "last_wrong": "2026-10-23T23:34:50.746Z",
@@ -31810,22 +31810,23 @@
     "menata": {
       "word": "menata",
       "status": "active",
-      "updated_at": "2026-12-19T04:13:38.294Z",
+      "updated_at": "2026-12-19T15:58:38.289Z",
       "display": "menata",
       "cn": "整理摆放；布置；安排",
       "root": "tata",
       "root_cn": "秩序；安排",
-      "last_wrong": "2026-12-19T04:13:38.273Z",
-      "last_review": "2026-12-19T04:13:38.273Z",
+      "last_wrong": "2026-12-19T15:34:30.152Z",
+      "last_review": "2026-12-19T15:34:30.152Z",
       "source": "每日学习阅读",
       "source_date": "2026-10-14",
       "session": "08:00",
       "reasons": [
         "manual_unknown",
         "memory_fuzzy",
-        "quick_wrong"
+        "quick_wrong",
+        "lesson_wrong"
       ],
-      "wrong_count": 2,
+      "wrong_count": 3,
       "right_streak": 0
     },
     "harusnya": {
@@ -33998,9 +33999,11 @@
     "pengurus": {
       "word": "pengurus",
       "status": "active",
-      "updated_at": "2026-12-19T03:58:39.682Z",
+      "updated_at": "2026-12-19T16:06:37.761Z",
       "display": "pengurus",
-      "cn": "行政人员",
+      "cn": "管理者；负责组织的人",
+      "root": "urus",
+      "root_cn": "处理；管理",
       "source": "每日学习阅读",
       "source_date": "2026-12-19",
       "session": "08:00",
@@ -34013,9 +34016,11 @@
     "barulah": {
       "word": "barulah",
       "status": "active",
-      "updated_at": "2026-12-19T03:59:19.346Z",
+      "updated_at": "2026-12-19T16:06:37.792Z",
       "display": "barulah",
-      "cn": "然后",
+      "cn": "这才；然后才",
+      "root": "baru",
+      "root_cn": "才；新",
       "source": "每日学习阅读",
       "source_date": "2026-12-19",
       "session": "08:00",
@@ -34028,9 +34033,11 @@
     "pemandu": {
       "word": "pemandu",
       "status": "active",
-      "updated_at": "2026-12-19T04:05:19.552Z",
+      "updated_at": "2026-12-19T16:06:37.821Z",
       "display": "pemandu",
-      "cn": "指导",
+      "cn": "向导；引导者",
+      "root": "pandu",
+      "root_cn": "引导",
       "source": "每日学习高频句子",
       "source_date": "2026-12-19",
       "session": "08:00",
