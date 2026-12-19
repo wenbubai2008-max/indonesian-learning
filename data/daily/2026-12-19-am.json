@@ -1,0 +1,261 @@
+{
+  "date": "2026-12-19",
+  "session": "am",
+  "time": "08:00",
+  "day": 120,
+  "title": "08:00 早课｜Rumah Sudah Kering, Giliran Balai Warga · 房子干了，再去借社区活动室",
+  "vocab": [
+    {
+      "word": "menyegarkan",
+      "display": "menyegarkan",
+      "audio_text": "menyegarkan",
+      "cn": "使清爽；令人精神一振",
+      "en": "to refresh",
+      "root": "segar",
+      "root_cn": "清新；清爽",
+      "formation": "meN-＋segar＋-kan，s 脱落。常用：menyegarkan badan、minuman yang menyegarkan。",
+      "example": "Udara pagi terasa menyegarkan setelah hujan semalam.",
+      "example_cn": "昨晚下了雨，早晨的空气让人精神一振。",
+      "synonym_note": "segar 描述状态；menyegarkan 表示使人清爽。",
+      "is_oral_new": false
+    },
+    {
+      "word": "menyusul",
+      "display": "menyusul",
+      "audio_text": "menyusul",
+      "cn": "随后赶来；随后补上",
+      "en": "to follow; catch up",
+      "root": "susul",
+      "root_cn": "跟上",
+      "formation": "meN-＋susul，s 脱落。常用：menyusul ke lokasi、menyusul rombongan。",
+      "example": "Kalian berangkat dulu supaya tidak kesiangan. Saya menyusul nanti.",
+      "example_cn": "你们先出发免得太晚，我等会儿再过去。",
+      "synonym_note": "menyusul 常指先后行动；ikut 也可以指从一开始就一起去。",
+      "is_oral_new": false
+    },
+    {
+      "word": "mewah",
+      "display": "mewah",
+      "audio_text": "mewah",
+      "cn": "奢华；豪华",
+      "en": "luxurious",
+      "root": "mewah",
+      "root_cn": "豪华",
+      "formation": "基础词。常用：rumah mewah、pesta mewah。",
+      "example": "Mereka memilih makan bersama di rumah daripada mengadakan pesta mewah.",
+      "example_cn": "他们选择在家一起吃饭，而不是办一场豪华派对。",
+      "synonym_note": "",
+      "is_oral_new": false
+    },
+    {
+      "word": "sempurna",
+      "display": "sempurna",
+      "audio_text": "sempurna",
+      "cn": "完美；完整无缺",
+      "en": "perfect",
+      "root": "sempurna",
+      "root_cn": "完美",
+      "formation": "基础词。常用：hasil yang sempurna、hampir sempurna。",
+      "example": "Hasilnya belum sempurna, tetapi komentar teman-teman membantu saya memperbaikinya.",
+      "example_cn": "结果还不完美，不过朋友们的意见有助于我改进。",
+      "synonym_note": "",
+      "is_oral_new": false
+    },
+    {
+      "word": "wajib",
+      "display": "wajib",
+      "audio_text": "wajib",
+      "cn": "必须；有义务",
+      "en": "mandatory",
+      "root": "wajib",
+      "root_cn": "必须",
+      "formation": "基础词。常用：wajib mengisi formulir、wajib hadir。",
+      "example": "Setiap peminjam wajib mengembalikan kunci setelah acara selesai.",
+      "example_cn": "每位借用者都必须在活动结束后归还钥匙。",
+      "synonym_note": "wajib 多见于规则和义务；harus 还可以表示情势所需。",
+      "is_oral_new": false
+    },
+    {
+      "word": "mencret",
+      "display": "mencret",
+      "audio_text": "mencret",
+      "cn": "拉肚子（口语）",
+      "en": "to have diarrhea",
+      "root": "mencret",
+      "root_cn": "拉肚子",
+      "formation": "口语基础词。常用：lagi mencret、mencret sejak pagi。",
+      "example": "Maaf, aku nggak bisa ikut makan. Aku mencret dari pagi.",
+      "example_cn": "不好意思，我不能一起吃饭了。我从早上就拉肚子。（nggak = tidak）",
+      "synonym_note": "聊天常说 mencret；较正式或看医生时可说 diare。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "menyegarkan",
+    "menyusul",
+    "mewah",
+    "sempurna",
+    "wajib",
+    "mencret"
+  ],
+  "review_vocab": [
+    "penggunaan",
+    "ngatur",
+    "kewalahan",
+    "praktis",
+    "gua"
+  ],
+  "sentences": [
+    {
+      "text": "Aku bisa ngatur kursinya, nanti kamu menyusul aja.",
+      "cn": "我可以安排座位，你等会儿再来就行。（ngatur = mengatur，aja = saja）"
+    },
+    {
+      "text": "Membawa bekal dari rumah lebih praktis kalau kita akan pulang malam.",
+      "cn": "如果要到晚上才回家，从家里带吃的更方便。"
+    },
+    {
+      "text": "Kalau panitia kewalahan, kita bisa bantu mengangkat kursi.",
+      "cn": "如果组织者忙不过来，我们可以帮忙搬椅子。"
+    },
+    {
+      "text": "Saat penjelajahan gua, pemandu memeriksa apakah senter semua peserta berfungsi.",
+      "cn": "探洞时，向导检查了每位参加者的手电筒是否能用。"
+    },
+    {
+      "text": "Paling lambat besok pagi, saya akan mengisi formulir penggunaan ruangan.",
+      "cn": "我最迟明早填好场地使用申请表。"
+    }
+  ],
+  "reading": {
+    "title": "Rumah Sudah Kering, Giliran Balai Warga · 房子干了，再去借社区活动室",
+    "text": "Sabtu pagi, Ayu kembali ke rumah di ujung gang. Hujan semalam cukup deras, tetapi bagian bawah jendela kering. Ayu dan Bu Lilis akhirnya menandatangani perjanjian. Selanjutnya, Bu Lilis berjalan ke balai warga. Ayu akan menyusul setelah menyimpan salinan perjanjiannya.\n\nAyu ingin meminjam ruangan di balai itu untuk pertemuan kecil. Ia tidak mencari tempat yang mewah. Ia hanya butuh meja, beberapa kursi, dan kipas yang berfungsi. Pengurus menunjukkan formulir penggunaan ruangan. Orang yang mau meminjam wajib menulis jam mulai dan jam selesai.\n\nTernyata ruangan dipakai sampai pukul tiga. Ayu sempat khawatir akan kewalahan menyiapkan kursi kalau acara dimulai terlalu cepat. Bu Lilis menyarankan mulai pukul empat. Itu lebih praktis karena ada waktu untuk merapikan ruangan. “Jadi kita sepakat mulai jam empat, ya?” tanya Ayu kepada pengurus. Setelah pengurus mengangguk, barulah Ayu mengabari teman-temannya.",
+    "cn": "星期六早上，阿尤回到巷子尽头的房子。昨晚雨下得挺大，窗户下方却还是干的。阿尤和莉莉丝终于签了协议。随后，莉莉丝步行去了社区活动室。阿尤把自己的协议副本收好就过去会合。\n\n阿尤想借那里的一个房间开个小聚会。她对场地是否豪华没什么要求，只需要一张桌子、几把椅子和一台能用的风扇。管理员给她看了场地使用申请表。借用的人必须写明开始和结束时间。\n\n原来房间要用到三点。阿尤一度担心活动开始得太早，自己会忙不过来，来不及摆好椅子。莉莉丝建议四点开始。这样更方便，因为有时间收拾场地。“那我们说好四点开始，对吧？”阿尤问管理员。等对方点了头，阿尤这才通知朋友们。"
+  },
+  "quiz": [
+    {
+      "question": "Mengapa Ayu memilih mulai acara pukul empat?",
+      "options": [
+        "Supaya pengurus sempat membeli kipas untuk ruangan itu.",
+        "Supaya bisa menata ruangan setelah acara sebelumnya selesai.",
+        "Supaya teman-teman bisa ikut memeriksa jendela rumah.",
+        "Supaya Bu Lilis bisa membaca perjanjian sebelum acara."
+      ],
+      "answer": "Supaya bisa menata ruangan setelah acara sebelumnya selesai.",
+      "answer_index": 1,
+      "explain": "B。房间用到三点，四点开始能留出准备时间。其余选项分别误加了买风扇、验窗和看协议。"
+    },
+    {
+      "question": "我们还没有讨论这个房间的使用。",
+      "options": [
+        "Kita sudah membahas penggunaan ruangan ini.",
+        "Kita belum membahas penggunaan ruangan itu.",
+        "Kita belum membahas penggunaan ruangan ini.",
+        "Kita belum membahas ukuran ruangan ini."
+      ],
+      "answer": "Kita belum membahas penggunaan ruangan ini.",
+      "answer_index": 2,
+      "explain": "C。belum 是尚未，penggunaan 是使用。A 换成已经，B 改为那个房间，D 指房间大小。",
+      "kind": "zh2id",
+      "target": "penggunaan",
+      "point": "penggunaan 与 ukuran；belum 表示尚未"
+    },
+    {
+      "question": "如果所有人同时到，我就会忙不过来。",
+      "options": [
+        "Kalau semua datang bersamaan, saya akan kewalahan.",
+        "Kalau semua datang bergantian, saya akan kewalahan.",
+        "Kalau semua datang bersamaan, saya tidak akan kewalahan.",
+        "Kalau semua datang bersamaan, dia akan kewalahan."
+      ],
+      "answer": "Kalau semua datang bersamaan, saya akan kewalahan.",
+      "answer_index": 0,
+      "explain": "A。bersamaan 是同时，kewalahan 是忙不过来。B 改成轮流，C 加否定，D 换了主语。",
+      "kind": "zh2id",
+      "target": "kewalahan",
+      "point": "同时到场与忙不过来的表达"
+    }
+  ],
+  "output": {
+    "task": "假设管理员改口说五点才能用活动室。你是阿尤，请对方说明必须填哪些内容，提议改到六点，并说明朋友会随后到。",
+    "frame": "Bagian mana yang wajib ……? Kalau ruangannya baru kosong jam lima, boleh kita ……? Teman-teman saya akan …… .",
+    "reference_answer": "Bagian mana yang wajib saya isi? Kalau ruangannya baru kosong jam lima, boleh kita mulai jam enam? Teman-teman saya akan menyusul setelah saya menata kursinya.",
+    "reference_cn": "哪些地方我必须填？如果活动室五点才空出来，我们可以六点开始吗？我摆好椅子后，朋友们就会陆续过来。"
+  },
+  "review": [
+    "三秒回想：让人清爽、随后赶来、豪华、完美、必须、拉肚子，分别怎么说？",
+    "penggunaan ruangan 是场地使用；一个人手上的事太多、顾不过来，可以说 kewalahan。",
+    "想象要借一个房间，先说明用途，再确认最迟什么时候交表。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "id": "penggunaan",
+        "cn": "使用；用途"
+      },
+      {
+        "id": "ngatur",
+        "cn": "安排（口语）"
+      },
+      {
+        "id": "kewalahan",
+        "cn": "忙不过来"
+      },
+      {
+        "id": "praktis",
+        "cn": "实用；方便"
+      },
+      {
+        "id": "gua",
+        "cn": "洞穴"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "ngatur",
+            "cn": "安排（口语）"
+          },
+          {
+            "id": "mengatur",
+            "cn": "安排（标准语）"
+          }
+        ],
+        "note": "和朋友直接说 aku ngatur kursinya 很自然；正式场合可说 saya mengatur tempat duduk。"
+      }
+    ]
+  },
+  "story": {
+    "series": "Rumah di Ujung Gang · 巷子尽头的家",
+    "episode": 6,
+    "previously_cn": "师傅封好了漏水的窗缝。阿尤和莉莉丝约好，等实际下雨再检查，通过后才签约。"
+  },
+  "lesson_focus": {
+    "words": [
+      "menyegarkan",
+      "menyusul",
+      "mewah"
+    ],
+    "patterns": [
+      {
+        "pattern": "Jadi kita sepakat …, ya?",
+        "cn": "那我们说好……，对吧？",
+        "example": "Jadi kita sepakat mulai jam empat, ya?",
+        "example_cn": "那我们说好四点开始，对吧？",
+        "function": "settle-agreement"
+      },
+      {
+        "pattern": "Paling lambat …",
+        "cn": "最迟……",
+        "example": "Paling lambat besok pagi, saya akan mengisi formulir penggunaan ruangan.",
+        "example_cn": "我最迟明早填好场地使用申请表。",
+        "function": "settle-agreement"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "housing",
+    "day_role": "transfer"
+  }
+}
