@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-19T10:37:58.103Z",
+    "runtime_generated_at": "2026-12-19T23:41:14.758Z",
     "lesson_watermark": "2026-12-19 18:00",
     "index_updated": "2026-12-19",
-    "runtime_hash": "e8b3bb21731010b18b4f508bc30faf88c93ea1a6a3c1137fa1edfcf2c88578b0",
+    "runtime_hash": "83897995edf5d146a16d575ba14d8fdd62198f8522c1c2c69e26c4ddfe7d9fae",
     "index_hash": "2743df666abbe80a6a2dc4ccc218142ab7ca90dc473ec5d507f3dab2422b3420",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
@@ -70,6 +70,16 @@
         "兴趣；对某事的意愿或关注",
         "minat",
         "兴趣；意愿"
+      ],
+      [
+        "menata",
+        1,
+        3,
+        "2026-12-19T15:34:30.152Z",
+        "2026-12-19T15:34:30.152Z",
+        "整理摆放；布置；安排",
+        "tata",
+        "秩序；安排"
       ],
       [
         "menunjukkan",
@@ -500,16 +510,6 @@
         "心里有点卡；觉得哪里不对劲；有件事没说开（口语）",
         "ganjal",
         "垫住；卡住；妨碍"
-      ],
-      [
-        "menata",
-        1,
-        2,
-        "2026-12-19T04:13:38.273Z",
-        "2026-12-19T04:13:38.273Z",
-        "整理摆放；布置；安排",
-        "tata",
-        "秩序；安排"
       ],
       [
         "menanyakan",
@@ -2674,6 +2674,16 @@
         ]
       ],
       [
+        "menata",
+        128,
+        [
+          "quick_wrong",
+          "lesson_wrong",
+          "unknown",
+          "fuzzy"
+        ]
+      ],
+      [
         "menunjukkan",
         126,
         [
@@ -2914,15 +2924,6 @@
           "lesson_wrong",
           "unknown",
           "dont"
-        ]
-      ],
-      [
-        "penanganan",
-        94,
-        [
-          "lesson_wrong",
-          "dont",
-          "fuzzy"
         ]
       ]
     ],

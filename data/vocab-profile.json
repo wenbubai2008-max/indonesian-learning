@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-12-19T10:38:02.288Z",
-  "source_updated_at": "2026-12-19T04:21:07.480Z",
+  "generated_at": "2026-12-19T23:41:14.894Z",
+  "source_updated_at": "2026-12-19T16:06:48.379Z",
   "taught_total": 1324,
   "confirmed_mastered": 313,
   "needs_reinforcement": 867,
@@ -54,6 +54,20 @@
       "last_wrong": "2026-12-19T04:11:04.687Z",
       "last_review": "2026-12-19T04:11:04.687Z",
       "cn": "兴趣；对某事的意愿或关注"
+    },
+    {
+      "word": "menata",
+      "score": 128,
+      "signals": [
+        "quick_wrong",
+        "lesson_wrong",
+        "unknown",
+        "fuzzy"
+      ],
+      "wrong_count": 3,
+      "last_wrong": "2026-12-19T15:34:30.152Z",
+      "last_review": "2026-12-19T15:34:30.152Z",
+      "cn": "整理摆放；布置；安排"
     },
     {
       "word": "menunjukkan",
@@ -119,19 +133,6 @@
       "last_wrong": "2026-12-02T09:01:47.604Z",
       "last_review": "2026-12-02T09:01:47.604Z",
       "cn": "强调；明确说明；确认"
-    },
-    {
-      "word": "nggak kepegang",
-      "score": 118,
-      "signals": [
-        "automation_fail",
-        "lesson_wrong",
-        "dont"
-      ],
-      "wrong_count": 2,
-      "last_wrong": "2026-11-07T13:06:53.821Z",
-      "last_review": "2026-11-12T04:09:19.861Z",
-      "cn": "顾不过来；管不过来"
     }
   ],
   "definitions": {
