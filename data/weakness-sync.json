@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19T03:59:29.649Z",
+  "updated_at": "2026-12-19T04:05:29.815Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -10884,8 +10884,9 @@
     "membawa": {
       "word": "membawa",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:00:51.283Z",
+      "updated_at": "2026-12-19T04:04:02.302Z",
       "display": "membawa",
+      "cn": "携带 / 拿走",
       "last_review": "2026-09-12T14:13:51.856Z",
       "last_mastered": "2026-09-12T14:13:51.856Z",
       "reasons": [],
@@ -23606,15 +23607,19 @@
     "praktis": {
       "word": "praktis",
       "status": "active",
-      "updated_at": "2026-12-03T13:55:26.306Z",
+      "updated_at": "2026-12-19T04:04:24.817Z",
       "display": "praktis",
       "cn": "方便；实用",
       "root": "praktis",
       "root_cn": "方便；实用",
       "last_wrong": "2026-10-23T23:34:50.746Z",
       "last_review": "2026-12-03T13:55:26.233Z",
+      "source": "每日学习高频句子",
+      "source_date": "2026-12-19",
+      "session": "08:00",
       "reasons": [
-        "memory_dont"
+        "memory_dont",
+        "manual_unknown"
       ],
       "wrong_count": 1,
       "right_streak": 4
@@ -34008,6 +34013,21 @@
       "display": "barulah",
       "cn": "然后",
       "source": "每日学习阅读",
+      "source_date": "2026-12-19",
+      "session": "08:00",
+      "reasons": [
+        "manual_unknown"
+      ],
+      "wrong_count": 0,
+      "right_streak": 0
+    },
+    "pemandu": {
+      "word": "pemandu",
+      "status": "active",
+      "updated_at": "2026-12-19T04:05:19.552Z",
+      "display": "pemandu",
+      "cn": "指导",
+      "source": "每日学习高频句子",
       "source_date": "2026-12-19",
       "session": "08:00",
       "reasons": [
