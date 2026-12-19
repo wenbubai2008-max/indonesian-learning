@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-19",
+  "session": "pm",
+  "time": "18:00",
+  "day": 120,
+  "title": "18:00 晚课｜Titik Kumpul Pindah · 集合地点变了",
+  "write_status": "lesson_complete",
+  "new_words": [
+    "pengurus",
+    "barulah",
+    "pemandu"
+  ],
+  "vocab": [
+    {
+      "word": "pengurus",
+      "display": "pengurus",
+      "audio_text": "pengurus",
+      "cn": "管理者；负责组织的人",
+      "en": "organizer; administrator",
+      "root": "urus",
+      "root_cn": "处理；管理",
+      "formation": "peN-＋urus → pengurus。常用：pengurus komunitas、hubungi pengurus。",
+      "example": "Pengurus komunitas menyiapkan beberapa macam kegiatan untuk akhir pekan.",
+      "example_cn": "社区组织者为周末准备了几种活动。",
+      "synonym_note": "pengurus 负责管理事务；panitia 通常指为某次活动组成的筹办团队。",
+      "usage_note": "参加活动有疑问，可说 Coba hubungi pengurusnya。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "barulah",
+      "display": "barulah",
+      "audio_text": "barulah",
+      "cn": "这才；然后才",
+      "en": "only then",
+      "root": "baru",
+      "root_cn": "才；新",
+      "formation": "baru＋-lah，强调前一步完成后才做下一步。常用：setelah selesai, barulah …；sesudah itu, barulah …。",
+      "example": "Setelah semua peserta datang, barulah pemandu membuka pintu.",
+      "example_cn": "所有参加者都到齐后，导游才开门。",
+      "synonym_note": "baru 也能表示刚刚或新；barulah 在这类句子中强调先后次序。",
+      "usage_note": "口语常可用 baru，例如 Tunggu dia dulu, baru masuk。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "pemandu",
+      "display": "pemandu",
+      "audio_text": "pemandu",
+      "cn": "向导；引导者",
+      "en": "guide",
+      "root": "pandu",
+      "root_cn": "引导",
+      "formation": "peN-＋pandu → pemandu（p 脱落）。常用：pemandu wisata、ikuti pemandu。",
+      "example": "Pemandu menjelaskan fungsi benteng itu pada masa perang.",
+      "example_cn": "向导介绍了那座堡垒在战争时期的用途。",
+      "synonym_note": "pemandu wisata 带人参观；pengurus 可以负责报名等事务。",
+      "usage_note": "找导游可以问 Pemandunya sudah datang belum?",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "menata",
+      "display": "menata",
+      "audio_text": "menata",
+      "cn": "布置；整理",
+      "en": "to arrange",
+      "root": "tata",
+      "root_cn": "安排；秩序",
+      "formation": "meN-＋tata → menata（首个 t 脱落）。常用：menata meja、menata ruangan。",
+      "example": "Mereka menata meja supaya orang tidak perlu mencampur barang yang sudah diperiksa dengan barang yang belum diperiksa.",
+      "example_cn": "他们摆好桌子，免得人们把已检查和未检查的物品混在一起。",
+      "synonym_note": "menata 强调把东西布置得有条理；merapikan 更侧重收拾整齐。",
+      "usage_note": "布置签到区时可用 menata meja daftar ulang。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "berita",
+      "display": "berita",
+      "audio_text": "berita",
+      "cn": "消息；新闻",
+      "en": "news",
+      "root": "berita",
+      "root_cn": "消息",
+      "formation": "基础词。常用：baca berita、berita terbaru。",
+      "example": "Aku baca berita soal pintu aula yang susah ditutup karena ada ganjel di bawahnya.",
+      "example_cn": "我看到一则消息，说礼堂的门下面塞着门挡，很难关上。",
+      "synonym_note": "聊天中，个人近况或临时通知也常说 kabar。",
+      "usage_note": "朋友间可问 Ada kabar terbaru?",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Kamu dan Mira akan ikut tur museum bersama dua teman. Kamu datang lebih dulu untuk membantu di meja daftar ulang, sedangkan Mira baru sampai saat lokasi berkumpul berubah.",
+    "cn": "你和米拉要跟另外两个朋友一起参加博物馆导览。你先到签到桌帮忙，米拉到的时候，集合地点刚换了。"
+  },
+  "dialogue": {
+    "title": "Titik Kumpul Pindah · 集合地点变了",
+    "lines": [
+      {
+        "speaker": "你",
+        "id": "Mir, udah baca berita dari pengurus tur? Pintu depan museum lagi ditutup.",
+        "cn": "米拉，你看活动组织方的消息了吗？博物馆正门暂时关了。（udah = sudah，lagi = sedang）"
+      },
+      {
+        "speaker": "Mira",
+        "id": "Belum. Jadi pemandu nunggu kita di mana? Aku udah di depan museum.",
+        "cn": "还没。那导游在哪儿等我们？我已经到博物馆门口了。（nunggu = menunggu）"
+      },
+      {
+        "speaker": "你",
+        "id": "Di pintu samping. Aku bantu pengurus menata meja daftar ulang di sana.",
+        "cn": "在侧门。我在那儿帮组织方摆签到桌。"
+      },
+      {
+        "speaker": "Mira",
+        "id": "Oke, aku ke sana. Tapi dua temanku masih di jalan.",
+        "cn": "好，我过去。不过我两个朋友还在路上。"
+      },
+      {
+        "speaker": "你",
+        "id": "Eh, pengurus baru kirim kabar lagi. Pemandu kita baru bisa datang jam sepuluh.",
+        "cn": "咦，组织方刚又发来消息。我们的导游十点才能到。"
+      },
+      {
+        "speaker": "Mira",
+        "id": "Aku sempat kesel, sih. Tapi masih ada waktu buat ngabarin teman-temanku.",
+        "cn": "我刚才有点烦。不过还有时间通知我朋友。（kesel = kesal，buat = untuk，ngabarin = memberi kabar）"
+      },
+      {
+        "speaker": "你",
+        "id": "Kita daftar dulu. Setelah pemandu datang, barulah kita masuk bareng.",
+        "cn": "我们先签到，等导游来了再一起进去。（bareng = bersama-sama）"
+      },
+      {
+        "speaker": "Mira",
+        "id": "Aku perkirakan mereka sampai jam sembilan lewat empat puluh. Aku tunggu di pintu samping, ya.",
+        "cn": "我估计他们九点四十到。我就在侧门等他们。"
+      },
+      {
+        "speaker": "你",
+        "id": "Sip. Jadi kita sepakat ketemu di pintu samping, ya?",
+        "cn": "好。那我们说好在侧门碰面，对吧？（sip = baik，ketemu = bertemu）"
+      }
+    ],
+    "twist": 4,
+    "practice": {
+      "role": "你",
+      "lines": [
+        {
+          "speaker": "你",
+          "id": "Mir, pengurus bilang pintu depan lagi ditutup.",
+          "cn": "米拉，活动负责人说正门暂时关了。"
+        },
+        {
+          "speaker": "Mira",
+          "id": "Oh, terus kita kumpul di mana?",
+          "cn": "哦，那我们去哪儿集合？"
+        },
+        {
+          "speaker": "你",
+          "id": "Di pintu samping. Pemandu baru datang jam sepuluh.",
+          "cn": "在侧门。导游十点才能来。"
+        },
+        {
+          "speaker": "Mira",
+          "id": "Oke, aku kabarin dua temanku dulu.",
+          "cn": "行，我先告诉我那两个朋友。"
+        },
+        {
+          "speaker": "你",
+          "id": "Kita daftar dulu, barulah masuk bareng pemandu.",
+          "cn": "我们先签到，然后才跟着导游一起进去。"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "侧门也临时关闭，组织者让大家去售票处。告诉朋友新集合点，说明什么时候入场，并确认约定。",
+      "frame": "Pengurus minta kita kumpul di ……. Setelah ……, barulah kita masuk bareng. Jadi kita sepakat ……, ya?",
+      "reference_answer": "Pengurus minta kita kumpul di loket tiket. Setelah pemandu datang, barulah kita masuk bareng. Jadi kita sepakat ketemu di loket, ya?",
+      "reference_cn": "组织者让我们在售票处集合。导游到了我们才一起进去。那我们说好在售票处见，对吧？"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Peserta sudah daftar ulang, tetapi orang yang akan mengajak mereka berkeliling museum belum datang. Siapa yang masih mereka tunggu?",
+        "options": [
+          "Pengurus komunitas.",
+          "Penjual tiket.",
+          "Pemandu tur.",
+          "Petugas kebersihan."
+        ],
+        "answer_index": 2,
+        "answer": "Pemandu tur.",
+        "explain": "pemandu 带人参观。pengurus 负责组织事务，其他两项分别是售票员、保洁员。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Kalian harus menunggu semua teman sampai sebelum masuk. Kalimat mana yang paling pas?",
+        "options": [
+          "Setelah semua teman sampai, barulah kita masuk.",
+          "Sebelum semua teman sampai, kita sudah masuk.",
+          "Kita masuk dulu, lalu teman-teman datang.",
+          "Kalau teman-teman sampai, kita langsung pulang."
+        ],
+        "answer_index": 0,
+        "answer": "Setelah semua teman sampai, barulah kita masuk.",
+        "explain": "barulah 强调等人到齐才进去。其他句改了先后次序或把入场改成回家。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Mira membantu ___ kursi sebelum acara dimulai.（布置）",
+        "answer": "menata",
+        "explain": "menata kursi 是按需要摆放椅子。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列：那我们说好在侧门碰面，对吧？",
+        "tokens": [
+          "Jadi",
+          "kita sepakat",
+          "ketemu",
+          "di pintu",
+          "samping,",
+          "ya?"
+        ],
+        "answer": "Jadi kita sepakat ketemu di pintu samping, ya?",
+        "answer_cn": "那我们说好在侧门碰面，对吧？",
+        "explain": "sepakat 后面说约好的事，句末 ya 用于确认。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "pengurus",
+      "barulah",
+      "pemandu"
+    ],
+    "patterns": [
+      {
+        "pattern": "Jadi kita sepakat …, ya?",
+        "cn": "那我们说好……，对吧？",
+        "example": "Sip. Jadi kita sepakat ketemu di pintu samping, ya?",
+        "example_cn": "那我们说好在侧门碰面，对吧？",
+        "function": "settle-agreement"
+      },
+      {
+        "pattern": "Setelah …, barulah …",
+        "cn": "……之后，才……",
+        "example": "Setelah pemandu datang, barulah kita masuk bareng.",
+        "example_cn": "等导游来了再一起进去。"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "housing",
+    "day_role": "transfer"
+  }
+}
