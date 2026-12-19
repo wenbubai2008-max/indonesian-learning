@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-19T04:01:11.016Z",
+    "runtime_generated_at": "2026-12-19T04:06:05.001Z",
     "lesson_watermark": "2026-12-19 08:00",
     "index_updated": "2026-12-19",
-    "runtime_hash": "db7b076e21172ed9c6963600d784cf27e486fbf180bd72f38c0f2d239cf5d6a7",
+    "runtime_hash": "108f9d6d9a99e41b475ab92d000976ea41a93b2bca4b1307bba5260d00478286",
     "index_hash": "7d0a110374f93b5771e7cf448ce39951d3017f37a5a9e99b51a563c5a48634c9",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
@@ -56,6 +56,10 @@
       [
         "barulah",
         "然后"
+      ],
+      [
+        "pemandu",
+        "指导"
       ]
     ],
     "new_fuzzy": [],
