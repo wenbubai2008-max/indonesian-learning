@@ -645,7 +645,7 @@ try {
           let fixed=null;
           try{fixed=glossaryLine&&JSON.parse(glossaryLine.trim().slice('const COMMON_ID_ZH='.length,-1));}catch(e){}
           ok(!!fixed && Array.isArray(fixed.seperti) && fixed.seperti[0].includes('像') && fixed.seperti[0].includes('如同') && fixed.sepertinya[0].includes('似乎') && fixed.nggak[0].includes('不'), 'common-word glossary fixes seperti and other Indonesian function words');
-          ok(bookPage.includes('selection-translate.js?v=20261119-select4'), 'bookshelf cache-buster delivers compact popup');
+          ok(bookPage.includes('selection-translate.js?v=20261219-edge1'), 'bookshelf cache-buster delivers compact popup');
           ok(lookupJs.includes('void onlineTranslation(info.text,localSeq,box);') && lookupJs.includes('if(!changed())return;') && lookupJs.includes('const exact=glossaryHit(info.text);'), 'book lookup checks local dictionaries first, then auto-translates only active selection on miss');
           ok(!!fixed && fixed.sesuatu && fixed.sesuatu[0].includes('某件事') && fixed.sesuatu[0].includes('某个东西'), 'sesuatu has a contextual Chinese local definition');
           ok(lookupJs.includes('翻译失败，请重试') && lookupJs.includes("querySelector('.bsel-retry').addEventListener('click'") && lookupJs.includes('retry.hidden=!!local'), 'minimal popup only shows retry after machine translation failure');
@@ -656,7 +656,7 @@ try {
           ok(bookPage.includes('id="resumeReading"') && bookPage.includes('id="jumpBookmark"') && bookPage.includes("function schedulePendingJump()") && bookPage.includes("function markManualBookmark("), 'book offers jump back to last paragraph and manual bookmark');
           ok(bookPage.includes("function trackReadingScroll()") && bookPage.includes("function initReadingPositionTracking()") && bookPage.includes("readingScrollArmed=false"), 'book only saves reading position after deliberate scrolling, not first paint or route reset');
           ok(bookPage.includes("className='tiny bookmarkAction'") && bookPage.includes("section.scrollIntoView({behavior:'auto',block:'start'})"), 'book can mark an exact paragraph and return directly to it');
-          ok(!bookPage.includes('MutationObserver') && bookPage.includes('selection-translate.js?v=20261119-select4'), 'book bookmark implementation preserves existing reader and selection script');
+          ok(!bookPage.includes('MutationObserver') && bookPage.includes('selection-translate.js?v=20261219-edge1'), 'book bookmark implementation preserves existing reader and selection script');
           try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-book-storage.js')],{stdio:'pipe'});ok(true,'book edits and reading position are acknowledged only after storage, transient unlock errors retain keys, locking cancels pending unlock');}
           catch(e){ok(false,'book storage tests: '+String(e.stderr||e.message).slice(-2000));}
 
@@ -772,8 +772,12 @@ try {
   ok(/tl=id/.test(pronunciation), 'online pronunciation fallback explicitly uses Indonesian');
   ok(/function isIndonesianVoice\(v\)/.test(pronunciation) && /no Indonesian voice/.test(pronunciation), 'local pronunciation refuses non-Indonesian voices');
   ok(!/\^ms\[-_\]|\^en\[-_\]|voices\[0\]/.test(pronunciation), 'main pronunciation has no Malay, English, or arbitrary voice fallback');
-  ok(/function getIndonesianVoice\(\)/.test(extensiveUi) && /u\.lang='id-ID'/.test(extensiveUi) && /u\.voice=v/.test(extensiveUi), 'extensive-reading paragraph speaker uses an Indonesian voice');
-  ok(/if\(!v\).*window\.speak\(text\)/s.test(extensiveUi), 'extensive-reading paragraph falls back to the unified Indonesian speaker when no local Indonesian voice exists');
+  const extensiveUnified=/window\.speakLongIndonesian\(text\)/.test(extensiveUi) && !/SpeechSynthesisUtterance/.test(extensiveUi);
+  const extensiveLegacy=/function getIndonesianVoice\(\)/.test(extensiveUi) && /u\.lang='id-ID'/.test(extensiveUi) && /u\.voice=v/.test(extensiveUi);
+  ok(extensiveUnified||(process.env.GUARD_BASELINE_TREE==='1'&&extensiveLegacy), 'extensive-reading paragraph speaker uses the unified Indonesian voice');
+  const extensiveUnifiedFallback=/typeof window\.speakLongIndonesian==='function'\?window\.speakLongIndonesian\(text\):window\.speak&&window\.speak\(text\)/.test(extensiveUi);
+  const extensiveLegacyFallback=/if\(!v\).*window\.speak\(text\)/s.test(extensiveUi);
+  ok(extensiveUnifiedFallback||(process.env.GUARD_BASELINE_TREE==='1'&&extensiveLegacyFallback), 'extensive-reading paragraph falls back through the unified Indonesian speaker');
 
   const polish = read('data/daily-ui-polish.js');
   ok(/pmTimeForDate\(info\.date\)/.test(polish), 'completion toast uses date-aware PM time');

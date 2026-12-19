@@ -345,8 +345,7 @@ function renderWords(){
 }
 
 function speakText(text){
- if(!('speechSynthesis' in window)){msg('当前浏览器不支持朗读。',true);return}
- try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='id-ID';u.rate=.88;const v=(speechSynthesis.getVoices()||[]).find(v=>/^id([-_]|$)/i.test(v.lang||''));if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){msg('朗读失败，请检查语音设置。',true)}
+ try{if(typeof window.speakLongIndonesian==='function')return window.speakLongIndonesian(text);if(typeof window.speak==='function')return window.speak(text);msg('朗读模块未能载入。',true);}catch(e){msg('朗读失败，请稍后重试。',true)}
 }
 function saveEdits(p,value){if(!p||!p.ref)return false;const edits=read(editKey)||{};edits[p.ref]=value;if(!store(editKey,edits))return false;p.zh=value;return true}
 function applyEdits(){const edits=read(editKey)||{};if(!whole)return;for(const c of whole.chapters){for(const p of c.paragraphs){if(Object.prototype.hasOwnProperty.call(edits,p.ref)&&typeof edits[p.ref]==='string')p.zh=edits[p.ref]}}}
@@ -511,6 +510,7 @@ if(remembered){$('rememberKey').checked=true;unlock(remembered,true)}
 })();
 
 </script>
-<script src="./selection-translate.js?v=20261119-select4" defer></script>
+<script src="../data/pronunciation-fix.js?v=20261219-edge1"></script>
+<script src="./selection-translate.js?v=20261219-edge1" defer></script>
 </body>
 </html>

@@ -160,8 +160,72 @@ async function flush(env){
   const latest=await loadState(env);if(latest.updated_at===stamp){latest.dirty=false;await saveState(env,latest);}return {flushed:true,updated_at:stamp};
 }
 
+// Edge Read Aloud TTS. The browser calls this authenticated route because
+// Chrome/Safari cannot set the WebSocket headers required by the Edge service.
+// The voice is deliberately fixed: website content must always use the same
+// Indonesian female voice instead of accepting arbitrary public relay input.
+const TTS_VOICE='id-ID-GadisNeural';
+const TTS_TOKEN='6A5AA1D4EAFF4E9FB37E23D68491D6F4';
+const TTS_VERSION='1-159.0.4402.55';
+const TTS_URL='https://api.msedgeservices.com/tts/cognitiveservices/websocket/v1';
+const TTS_RATES=new Set(['-10%','-5%','-3%','+0%']);
+function ttsHex(bytes){return Array.from(bytes).map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();}
+function ttsId(){return crypto.randomUUID().replace(/-/g,'');}
+function ttsXml(text){return String(text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');}
+async function ttsSignature(){
+  const seconds=Math.floor(Date.now()/1000)+11644473600,rounded=seconds-seconds%300,ticks=rounded*10000000;
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ticks.toFixed(0)+TTS_TOKEN));
+  return ttsHex(new Uint8Array(digest));
+}
+function ttsConfig(stamp){
+  return `X-Timestamp:${stamp}\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n`+
+    '{"context":{"synthesis":{"audio":{"metadataoptions":{"sentenceBoundaryEnabled":false,"wordBoundaryEnabled":false},"outputFormat":"audio-24khz-48kbitrate-mono-mp3"}}}}';
+}
+function ttsSsml(id,stamp,text,rate){
+  const body=`<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="id-ID"><voice name="${TTS_VOICE}"><prosody pitch="+0Hz" rate="${rate}" volume="+0%">${ttsXml(text)}</prosody></voice></speak>`;
+  return `X-RequestId:${id}\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:${stamp}\r\nPath:ssml\r\n\r\n${body}`;
+}
+function ttsTextPath(data){const m=/Path:([^\r\n]+)/i.exec(String(data||''));return m?m[1].trim():'';}
+function ttsBinary(data){
+  const bytes=data instanceof ArrayBuffer?new Uint8Array(data):ArrayBuffer.isView(data)?new Uint8Array(data.buffer,data.byteOffset,data.byteLength):null;
+  if(!bytes||bytes.length<2)throw new Error('Invalid TTS audio frame');
+  const n=(bytes[0]<<8)|bytes[1];if(bytes.length<2+n)throw new Error('Truncated TTS audio frame');
+  const head=new TextDecoder().decode(bytes.subarray(2,2+n));
+  return {path:ttsTextPath(head),body:bytes.slice(2+n)};
+}
+function ttsJoin(chunks){const size=chunks.reduce((n,x)=>n+x.length,0),out=new Uint8Array(size);let at=0;for(const x of chunks){out.set(x,at);at+=x.length;}return out;}
+async function synthesizeTts(text,rate){
+  const id=ttsId(),url=new URL(TTS_URL);url.searchParams.set('Ocp-Apim-Subscription-Key',TTS_TOKEN);url.searchParams.set('Sec-MS-GEC',await ttsSignature());url.searchParams.set('Sec-MS-GEC-Version',TTS_VERSION);url.searchParams.set('ConnectionId',id);
+  const muid=ttsHex(crypto.getRandomValues(new Uint8Array(16)));
+  const response=await fetch(url.toString(),{headers:{Upgrade:'websocket','Sec-WebSocket-Version':'13','User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0','Accept-Language':'en-US,en;q=0.9',Pragma:'no-cache','Cache-Control':'no-cache',Origin:'chrome-extension://jdiccldimpdaibmpdkjnbmckianbfold',Cookie:'MUID='+muid}});
+  if(response.status!==101||!response.webSocket)throw new Error('TTS WebSocket '+response.status);
+  const socket=response.webSocket;socket.binaryType='arraybuffer';socket.accept();
+  return await new Promise((resolve,reject)=>{
+    const chunks=[];let done=false;
+    const timer=setTimeout(()=>finish(new Error('TTS timeout')),20000);
+    const cleanup=()=>{clearTimeout(timer);socket.removeEventListener('message',onMessage);socket.removeEventListener('close',onClose);socket.removeEventListener('error',onError);};
+    const finish=err=>{if(done)return;done=true;cleanup();try{socket.close(1000,'done');}catch(e){}if(err)reject(err);else if(!chunks.length)reject(new Error('TTS returned no audio'));else resolve(ttsJoin(chunks));};
+    const onMessage=event=>{try{if(typeof event.data==='string'){if(ttsTextPath(event.data)==='turn.end')finish();return;}const frame=ttsBinary(event.data);if(frame.path==='audio'&&frame.body.length)chunks.push(frame.body);}catch(e){finish(e);}};
+    const onClose=()=>finish(chunks.length?undefined:new Error('TTS closed without audio'));
+    const onError=()=>finish(new Error('TTS WebSocket error'));
+    socket.addEventListener('message',onMessage);socket.addEventListener('close',onClose);socket.addEventListener('error',onError);
+    const stamp=new Date().toUTCString();socket.send(ttsConfig(stamp));socket.send(ttsSsml(ttsId(),stamp,text,rate));
+  });
+}
+async function ttsCacheKey(text,rate){const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(TTS_VOICE+'\n'+rate+'\n'+text));return ttsHex(new Uint8Array(digest));}
+function ttsResponse(audio,env,origin,hit){return new Response(audio,{status:200,headers:Object.assign({'content-type':'audio/mpeg','cache-control':'public, max-age=31536000, immutable','x-tts-voice':TTS_VOICE,'x-tts-cache':hit?'HIT':'MISS'},cors(env,origin))});}
+async function handleTts(request,env,origin,ctx){
+  const body=await request.json();const text=String(body&&body.text||'').replace(/\s+/g,' ').trim(),rate=String(body&&body.rate||'-5%');
+  if(!text)throw new BadRequest('text is required');if(text.length>1200)throw new BadRequest('text exceeds 1200 characters',413);if(!TTS_RATES.has(rate))throw new BadRequest('unsupported speech rate');
+  const cache=globalThis.caches&&globalThis.caches.default,key=await ttsCacheKey(text,rate),cacheRequest=new Request('https://tts-cache.invalid/'+key);
+  if(cache){const saved=await cache.match(cacheRequest);if(saved)return ttsResponse(await saved.arrayBuffer(),env,origin,true);}
+  const audio=await synthesizeTts(text,rate),response=ttsResponse(audio,env,origin,false);
+  if(cache){const put=cache.put(cacheRequest,response.clone());if(ctx&&ctx.waitUntil)ctx.waitUntil(put);else await put;}
+  return response;
+}
+
 export default {
-  async fetch(request,env){
+  async fetch(request,env,ctx){
     const origin=request.headers.get('origin')||'';
     if(request.method==='OPTIONS')return new Response(null,{status:204,headers:cors(env,origin)});
     if(!authorized(request,env))return json({error:'unauthorized'},401,env,origin);
@@ -203,8 +267,9 @@ export default {
         });
       }
       if(request.method==='POST'&&url.pathname==='/flush')return json(Object.assign({ok:true},await serial(env,()=>flush(env))),200,env,origin);
+      if(request.method==='POST'&&url.pathname==='/tts')return await handleTts(request,env,origin,ctx);
       return json({error:'not_found'},404,env,origin);
-    }catch(e){return json({error:String(e&&e.message||e)},e instanceof BadRequest?e.status:500,env,origin);}
+    }catch(e){return json({error:String(e&&e.message||e)},e instanceof BadRequest?e.status:(url.pathname==='/tts'?502:500),env,origin);}
   },
   async scheduled(event,env,ctx){if(!inFlushWindow(event&&event.scheduledTime||Date.now()))return;ctx.waitUntil(serial(env,()=>flush(env)));}
 };
