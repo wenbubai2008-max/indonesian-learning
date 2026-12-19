@@ -724,10 +724,10 @@
     },
     {
       "date": "2026-12-19",
-      "generated_at": "2026-12-19T00:28:29.801Z",
-      "taught_total": 1321,
+      "generated_at": "2026-12-19T10:38:02.317Z",
+      "taught_total": 1324,
       "confirmed_mastered": 313,
-      "needs_reinforcement": 864,
+      "needs_reinforcement": 867,
       "unverified": 42,
       "excluded_from_training": 102
     }

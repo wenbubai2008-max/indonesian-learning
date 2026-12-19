@@ -27442,23 +27442,27 @@ window.DAILY_VOCAB_DB = [
     "en": "news",
     "root": "berita",
     "root_cn": "新闻；消息",
-    "example": "Menurut berita pagi ini, suhu di Jakarta siang nanti bisa mencapai 36 derajat.",
-    "example_cn": "据今天早上的新闻，雅加达今天中午的气温可能达到 36 度。",
+    "example": "Aku baca berita soal pintu aula yang susah ditutup karena ada ganjel di bawahnya.",
+    "example_cn": "我看到一则消息，说礼堂的门下面塞着门挡，很难关上。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-28 08:00",
-    "last_seen": "2026-10-28 08:00",
+    "last_seen": "2026-12-19 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-28"
+      "2026-10-28",
+      "2026-12-19"
     ],
     "lesson_occurrences": [
-      "2026-10-28 08:00"
+      "2026-10-28 08:00",
+      "2026-12-19 18:00"
     ]
   },
   {
@@ -30663,28 +30667,30 @@ window.DAILY_VOCAB_DB = [
     "en": "arrange; organize",
     "root": "tata",
     "root_cn": "秩序；安排",
-    "example": "Petugas toko sedang menata barang baru di rak depan.",
-    "example_cn": "店员正在把新货摆到前面的货架上。",
+    "example": "Mereka menata meja supaya orang tidak perlu mencampur barang yang sudah diperiksa dengan barang yang belum diperiksa.",
+    "example_cn": "他们摆好桌子，免得人们把已检查和未检查的物品混在一起。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-11-06 08:00",
-    "last_seen": "2026-11-08 18:00",
+    "last_seen": "2026-12-19 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-11-06",
-      "2026-11-08"
+      "2026-11-08",
+      "2026-12-19"
     ],
     "lesson_occurrences": [
       "2026-11-06 08:00",
       "2026-11-06 18:00",
-      "2026-11-08 18:00"
+      "2026-11-08 18:00",
+      "2026-12-19 18:00"
     ]
   },
   {
@@ -36844,6 +36850,81 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-17 08:00"
+    ]
+  },
+  {
+    "word": "pengurus",
+    "cn": "管理者；负责组织的人",
+    "en": "organizer; administrator",
+    "root": "urus",
+    "root_cn": "处理；管理",
+    "example": "Pengurus komunitas menyiapkan beberapa macam kegiatan untuk akhir pekan.",
+    "example_cn": "社区组织者为周末准备了几种活动。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-19 18:00",
+    "last_seen": "2026-12-19 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-19"
+    ],
+    "lesson_occurrences": [
+      "2026-12-19 18:00"
+    ]
+  },
+  {
+    "word": "barulah",
+    "cn": "这才；然后才",
+    "en": "only then",
+    "root": "baru",
+    "root_cn": "才；新",
+    "example": "Setelah semua peserta datang, barulah pemandu membuka pintu.",
+    "example_cn": "所有参加者都到齐后，导游才开门。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-19 18:00",
+    "last_seen": "2026-12-19 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-19"
+    ],
+    "lesson_occurrences": [
+      "2026-12-19 18:00"
+    ]
+  },
+  {
+    "word": "pemandu",
+    "cn": "向导；引导者",
+    "en": "guide",
+    "root": "pandu",
+    "root_cn": "引导",
+    "example": "Pemandu menjelaskan fungsi benteng itu pada masa perang.",
+    "example_cn": "向导介绍了那座堡垒在战争时期的用途。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-19 18:00",
+    "last_seen": "2026-12-19 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-19"
+    ],
+    "lesson_occurrences": [
+      "2026-12-19 18:00"
     ]
   }
 ];
