@@ -3,19 +3,19 @@
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
     "date": "2026-12-20",
-    "session": "am",
-    "time": "08:00",
+    "session": "pm",
+    "time": "18:00",
     "day": 121
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-19T23:41:14.758Z",
-    "lesson_watermark": "2026-12-19 18:00",
-    "index_updated": "2026-12-19",
-    "runtime_hash": "83897995edf5d146a16d575ba14d8fdd62198f8522c1c2c69e26c4ddfe7d9fae",
-    "index_hash": "2743df666abbe80a6a2dc4ccc218142ab7ca90dc473ec5d507f3dab2422b3420",
+    "runtime_generated_at": "2026-12-20T00:29:40.156Z",
+    "lesson_watermark": "2026-12-20 08:00",
+    "index_updated": "2026-12-20",
+    "runtime_hash": "16990d83a301a55deefda6d5df88c7d4da047780dbde76ff5993287711ae62ec",
+    "index_hash": "2e7d7e2f43c12afaa04b05803d37390198f6fe129a775e3a90cf80a3361c246b",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -722,16 +722,6 @@
         "如此；这样"
       ],
       [
-        "pendidikan",
-        2,
-        0,
-        "",
-        "2026-11-23T04:42:11.279Z",
-        "教育；教育程度",
-        "didik",
-        "教育；培养"
-      ],
-      [
         "meledak",
         2,
         0,
@@ -822,16 +812,6 @@
         "安装；装上"
       ],
       [
-        "sebelah",
-        2,
-        0,
-        "",
-        "2026-11-23T04:43:31.407Z",
-        "旁边；一侧",
-        "sebelah",
-        "一侧"
-      ],
-      [
         "sembuh",
         2,
         0,
@@ -870,16 +850,6 @@
         "闪耀；发光",
         "sinar",
         "光线"
-      ],
-      [
-        "mencetak",
-        3,
-        0,
-        "",
-        "2026-11-22T01:49:22.417Z",
-        "打印；印刷",
-        "cetak",
-        "印；打印"
       ],
       [
         "gelar",
@@ -970,16 +940,6 @@
         "忠诚的；专一的",
         "setia",
         "忠诚"
-      ],
-      [
-        "mogok",
-        2,
-        0,
-        "",
-        "2026-11-23T04:36:47.470Z",
-        "抛锚；（机器、车辆）发动不了；罢工",
-        "mogok",
-        "抛锚；罢工"
       ],
       [
         "muat",
@@ -2042,16 +2002,6 @@
         ""
       ],
       [
-        "hadir",
-        3,
-        0,
-        "",
-        "2026-12-05T15:05:55.961Z",
-        "出席；到场；在场",
-        "hadir",
-        "出席；在场"
-      ],
-      [
         "penerbangan",
         3,
         0,
@@ -2122,16 +2072,6 @@
         ""
       ],
       [
-        "kurir",
-        3,
-        0,
-        "",
-        "2026-12-06T04:10:22.648Z",
-        "快递员；送货员",
-        "kurir",
-        "快递员（外来词）"
-      ],
-      [
         "melalui",
         3,
         0,
@@ -2160,16 +2100,6 @@
         "不忍心；狠不下心（口语）",
         "tega",
         "忍心；狠得下心"
-      ],
-      [
-        "ceplas-ceplos",
-        3,
-        0,
-        "",
-        "2026-11-15T03:29:17.543Z",
-        "说话直来直去；想到什么说什么",
-        "ceplas-ceplos",
-        "直来直去地说"
       ],
       [
         "macam",
@@ -2250,6 +2180,76 @@
         "明亮的；（天）亮的；清楚的",
         "terang",
         "亮；清楚"
+      ],
+      [
+        "kebuang",
+        4,
+        0,
+        "2026-09-22T13:15:49.160Z",
+        "2026-11-29T01:38:19.066Z",
+        "被白白浪费掉",
+        "buang",
+        "扔掉；浪费"
+      ],
+      [
+        "membangun",
+        2,
+        0,
+        "",
+        "2026-11-22T01:48:46.681Z",
+        "建造；建设；建立",
+        "bangun",
+        "建；起；醒"
+      ],
+      [
+        "nyangkut",
+        2,
+        0,
+        "",
+        "2026-11-15T03:29:23.701Z",
+        "卡住；事情卡在某一步",
+        "sangkut",
+        "挂住；卡住；牵连"
+      ],
+      [
+        "divisi",
+        3,
+        0,
+        "",
+        "2026-12-07T15:29:54.771Z",
+        "部门；事业部",
+        "divisi",
+        "部门（外来词）"
+      ],
+      [
+        "jarang",
+        3,
+        0,
+        "",
+        "2026-12-06T16:33:08.155Z",
+        "很少；不常；（头发、树等）稀疏",
+        "jarang",
+        "稀少"
+      ],
+      [
+        "keras",
+        3,
+        0,
+        "",
+        "2026-12-06T16:33:11.377Z",
+        "硬的；（声音）大的；用力的；严厉的",
+        "keras",
+        "硬；猛；大声"
+      ],
+      [
+        "ngulur",
+        3,
+        0,
+        "",
+        "2026-11-15T03:29:28.830Z",
+        "拖时间；故意往后拖",
+        "ulur",
+        "延长；拖长"
       ],
       [
         "resi",
@@ -2650,6 +2650,46 @@
         "隔壁邻居",
         "tetangga + belah",
         "邻居＋侧"
+      ],
+      [
+        "mogok",
+        2,
+        0,
+        "",
+        "2026-11-23T04:36:47.470Z",
+        "抛锚；（机器、车辆）发动不了；罢工",
+        "mogok",
+        "抛锚；罢工"
+      ],
+      [
+        "pendidikan",
+        2,
+        0,
+        "",
+        "2026-11-23T04:42:11.279Z",
+        "教育；教育程度",
+        "didik",
+        "教育；培养"
+      ],
+      [
+        "mencetak",
+        3,
+        0,
+        "",
+        "2026-11-22T01:49:22.417Z",
+        "打印；印刷",
+        "cetak",
+        "印；打印"
+      ],
+      [
+        "sebelah",
+        2,
+        0,
+        "",
+        "2026-11-23T04:43:31.407Z",
+        "旁边；一侧",
+        "sebelah",
+        "一侧"
       ]
     ],
     "focus": [
@@ -3119,6 +3159,18 @@
         "barulah",
         "pemandu"
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "session": "am",
+      "review_core": [
+        "menyerahkan",
+        "minat",
+        "ceplas-ceplos",
+        "hadir",
+        "kurir"
+      ],
+      "new_words": []
     }
   ],
   "previous_pm": {
@@ -3133,7 +3185,60 @@
       "berita"
     ]
   },
-  "same_day_am": null,
+  "same_day_am": {
+    "date": "2026-12-20",
+    "vocab": [
+      [
+        "berantakan",
+        "乱七八糟；一团乱",
+        "messy",
+        "berantak",
+        "散乱"
+      ],
+      [
+        "berteriak",
+        "大喊；叫喊",
+        "to shout",
+        "teriak",
+        "喊"
+      ],
+      [
+        "mogok",
+        "抛锚；停止运转；罢工",
+        "to break down; go on strike",
+        "mogok",
+        "停下；罢工"
+      ],
+      [
+        "pendidikan",
+        "教育",
+        "education",
+        "didik",
+        "教育；培养"
+      ],
+      [
+        "mencetak",
+        "打印；印刷",
+        "to print",
+        "cetak",
+        "印刷"
+      ],
+      [
+        "sebelah",
+        "旁边；一侧",
+        "side; next to",
+        "belah",
+        "边；部分"
+      ]
+    ],
+    "review_vocab": [
+      "menyerahkan",
+      "minat",
+      "ceplas-ceplos",
+      "hadir",
+      "kurir"
+    ]
+  },
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"

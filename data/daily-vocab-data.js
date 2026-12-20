@@ -6695,16 +6695,16 @@ window.DAILY_VOCAB_DB = [
     "cn": "乱七八糟；一团乱；很凌乱",
     "en": "messy; chaotic; in a mess",
     "root": "berantak",
-    "example": "Kardusnya penyok dan isinya berantakan, tapi untung keripiknya nggak ada yang hancur.",
-    "example_cn": "箱子压瘪了，里面乱成一团，不过好在薯片一包都没碎。（nggak = tidak）",
+    "example": "Barang di kamar masih berantakan karena kardusnya belum dibuka.",
+    "example_cn": "房间里的东西还乱着，因为纸箱没拆。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 5,
+    "times_seen": 6,
     "first_seen": "2026-09-04 08:00",
-    "last_seen": "2026-11-19 08:00",
+    "last_seen": "2026-12-20 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -6714,7 +6714,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-02",
       "2026-10-03",
       "2026-11-18",
-      "2026-11-19"
+      "2026-11-19",
+      "2026-12-20"
     ],
     "root_cn": "乱；散乱",
     "lesson_occurrences": [
@@ -6722,7 +6723,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-02 18:00",
       "2026-10-03 08:00",
       "2026-11-18 18:00",
-      "2026-11-19 08:00"
+      "2026-11-19 08:00",
+      "2026-12-20 08:00"
     ]
   },
   {
@@ -9610,21 +9612,23 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "19:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-11 08:00",
-    "last_seen": "2026-10-28 08:00",
+    "last_seen": "2026-12-20 08:00",
     "sessions": [
       "08:00",
       "19:00"
     ],
     "dates": [
       "2026-09-11",
-      "2026-10-28"
+      "2026-10-28",
+      "2026-12-20"
     ],
     "lesson_occurrences": [
       "2026-09-11 08:00",
       "2026-09-11 19:00",
-      "2026-10-28 08:00"
+      "2026-10-28 08:00",
+      "2026-12-20 08:00"
     ]
   },
   {
@@ -14079,16 +14083,16 @@ window.DAILY_VOCAB_DB = [
     "en": "shout; scream",
     "root": "teriak",
     "root_cn": "喊叫",
-    "example": "Penonton berteriak kegirangan waktu gol kemenangan dicetak di menit terakhir laga final.",
-    "example_cn": "决赛最后一分钟打进制胜球时，观众高兴得大叫起来。",
+    "example": "Adik saya sampai melompat dan berteriak waktu timnya menang.",
+    "example_cn": "弟弟的球队获胜时，他又蹦又喊。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 7,
+    "times_seen": 8,
     "first_seen": "2026-09-24 08:00",
-    "last_seen": "2026-11-19 18:00",
+    "last_seen": "2026-12-20 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -14098,7 +14102,8 @@ window.DAILY_VOCAB_DB = [
       "2026-11-11",
       "2026-11-12",
       "2026-11-14",
-      "2026-11-19"
+      "2026-11-19",
+      "2026-12-20"
     ],
     "lesson_occurrences": [
       "2026-09-24 08:00",
@@ -14107,7 +14112,8 @@ window.DAILY_VOCAB_DB = [
       "2026-11-12 18:00",
       "2026-11-14 08:00",
       "2026-11-19 08:00",
-      "2026-11-19 18:00"
+      "2026-11-19 18:00",
+      "2026-12-20 08:00"
     ]
   },
   {
@@ -17028,23 +17034,25 @@ window.DAILY_VOCAB_DB = [
     "en": "education",
     "root": "didik",
     "root_cn": "教育；培养",
-    "example": "Pendidikan dan pengalaman sama-sama penting dalam pekerjaan.",
-    "example_cn": "教育和经验在工作中都很重要。",
+    "example": "Ia menyimpan kwitansi pembayaran biaya pendidikan di map biru.",
+    "example_cn": "她把教育费用的付款收据放在蓝色文件夹里。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-09-30 08:00",
-    "last_seen": "2026-09-30 08:00",
+    "last_seen": "2026-12-20 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-09-30"
+      "2026-09-30",
+      "2026-12-20"
     ],
     "lesson_occurrences": [
-      "2026-09-30 08:00"
+      "2026-09-30 08:00",
+      "2026-12-20 08:00"
     ]
   },
   {
@@ -17810,23 +17818,25 @@ window.DAILY_VOCAB_DB = [
     "en": "side; next to",
     "root": "sebelah",
     "root_cn": "一侧",
-    "example": "Toko itu ada di sebelah bank.",
-    "example_cn": "那家店在银行旁边。",
+    "example": "Kalau gelap, nyalakan lampu di sebelah pintu. Ada air minum di meja kalau kamu haus.",
+    "example_cn": "如果屋里暗，就打开门旁边的灯。口渴的话，桌上有水。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-02 08:00",
-    "last_seen": "2026-10-02 08:00",
+    "last_seen": "2026-12-20 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-02"
+      "2026-10-02",
+      "2026-12-20"
     ],
     "lesson_occurrences": [
-      "2026-10-02 08:00"
+      "2026-10-02 08:00",
+      "2026-12-20 08:00"
     ]
   },
   {
@@ -18173,23 +18183,27 @@ window.DAILY_VOCAB_DB = [
     "en": "print",
     "root": "cetak",
     "root_cn": "印；打印",
-    "example": "Saya perlu mencetak dua salinan laporan ini.",
-    "example_cn": "我需要打印两份这份报告。",
+    "example": "Di ruangan yang terang itu, Sari mencetak dua salinan perjanjian.",
+    "example_cn": "萨莉在那间亮堂的房间里打印了两份协议。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-02 18:00",
-    "last_seen": "2026-10-02 18:00",
+    "last_seen": "2026-12-20 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-02"
+      "2026-10-02",
+      "2026-12-20"
     ],
     "lesson_occurrences": [
-      "2026-10-02 18:00"
+      "2026-10-02 18:00",
+      "2026-12-20 08:00"
     ]
   },
   {
@@ -19728,23 +19742,25 @@ window.DAILY_VOCAB_DB = [
     "en": "to break down; to go on strike",
     "root": "mogok",
     "root_cn": "抛锚；罢工",
-    "example": "Motornya mogok pas hujan deras, jadi aku terpaksa mendorongnya sampai bengkel.",
-    "example_cn": "摩托车在下大雨的时候抛锚了，我只好一路推到修车厂。",
+    "example": "Kurir itu terlambat karena motornya mogok di jalan.",
+    "example_cn": "快递员迟到了，因为他的摩托车在路上抛锚了。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-07 08:00",
-    "last_seen": "2026-10-07 08:00",
+    "last_seen": "2026-12-20 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-07"
+      "2026-10-07",
+      "2026-12-20"
     ],
     "lesson_occurrences": [
-      "2026-10-07 08:00"
+      "2026-10-07 08:00",
+      "2026-12-20 08:00"
     ]
   },
   {
@@ -27047,19 +27063,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "全体员工这周六必须参加培训，好掌握新的收银系统。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-26 18:00",
-    "last_seen": "2026-10-26 18:00",
+    "last_seen": "2026-12-20 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-26"
+      "2026-10-26",
+      "2026-12-20"
     ],
     "lesson_occurrences": [
-      "2026-10-26 18:00"
+      "2026-10-26 18:00",
+      "2026-12-20 08:00"
     ]
   },
   {
@@ -27340,19 +27360,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "快递员敲了三次门，可是没有人来开。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-27 18:00",
-    "last_seen": "2026-10-27 18:00",
+    "last_seen": "2026-12-20 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-27"
+      "2026-10-27",
+      "2026-12-20"
     ],
     "lesson_occurrences": [
-      "2026-10-27 18:00"
+      "2026-10-27 18:00",
+      "2026-12-20 08:00"
     ]
   },
   {
@@ -30167,21 +30191,25 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "工作人员记下来访居民的名字后，把那封信交给他。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-11-04 18:00",
-    "last_seen": "2026-12-15 18:00",
+    "last_seen": "2026-12-20 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
       "2026-11-04",
-      "2026-12-15"
+      "2026-12-15",
+      "2026-12-20"
     ],
     "lesson_occurrences": [
       "2026-11-04 18:00",
-      "2026-12-15 18:00"
+      "2026-12-15 18:00",
+      "2026-12-20 08:00"
     ]
   },
   {
@@ -30914,9 +30942,9 @@ window.DAILY_VOCAB_DB = [
       "18:00",
       "08:00"
     ],
-    "times_seen": 5,
+    "times_seen": 6,
     "first_seen": "2026-11-06 18:00",
-    "last_seen": "2026-12-18 08:00",
+    "last_seen": "2026-12-20 08:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -30926,14 +30954,16 @@ window.DAILY_VOCAB_DB = [
       "2026-11-07",
       "2026-11-26",
       "2026-12-17",
-      "2026-12-18"
+      "2026-12-18",
+      "2026-12-20"
     ],
     "lesson_occurrences": [
       "2026-11-06 18:00",
       "2026-11-07 18:00",
       "2026-11-26 18:00",
       "2026-12-17 08:00",
-      "2026-12-18 08:00"
+      "2026-12-18 08:00",
+      "2026-12-20 08:00"
     ]
   },
   {
