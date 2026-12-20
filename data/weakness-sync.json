@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T13:50:01.186Z",
+  "updated_at": "2026-12-20T16:15:12.161Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -6719,13 +6719,13 @@
     "mengenali": {
       "word": "mengenali",
       "status": "active",
-      "updated_at": "2026-12-12T12:52:37.159Z",
+      "updated_at": "2026-12-20T14:12:14.748Z",
       "display": "mengenali",
-      "cn": "辨认、识别",
+      "cn": "认出；辨认出（凭特征认出来）",
       "root": "kenal",
       "root_cn": "认识；熟悉",
-      "last_wrong": "2026-12-09T03:13:16.751Z",
-      "last_review": "2026-12-12T12:52:37.132Z",
+      "last_wrong": "2026-12-20T14:12:14.725Z",
+      "last_review": "2026-12-20T14:12:14.725Z",
       "source": "课程自检",
       "source_date": "2026-10-16",
       "session": "18:00",
@@ -6734,8 +6734,8 @@
         "lesson_wrong",
         "quick_wrong"
       ],
-      "wrong_count": 5,
-      "right_streak": 2
+      "wrong_count": 6,
+      "right_streak": 0
     },
     "majalah": {
       "word": "majalah",
@@ -8659,19 +8659,19 @@
     "akal": {
       "word": "akal",
       "status": "active",
-      "updated_at": "2026-12-17T07:53:17.742Z",
+      "updated_at": "2026-12-20T14:12:04.522Z",
       "display": "akal",
       "cn": "智慧",
       "root": "akal",
       "root_cn": "智慧；头脑",
       "last_wrong": "2026-12-15T14:56:30.703Z",
-      "last_review": "2026-12-17T07:53:17.718Z",
+      "last_review": "2026-12-20T14:12:04.500Z",
       "reasons": [
         "memory_fuzzy",
         "quick_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 1
+      "right_streak": 2
     },
     "kolam": {
       "word": "kolam",
@@ -18143,12 +18143,12 @@
     "bahu": {
       "word": "bahu",
       "status": "active",
-      "updated_at": "2026-11-22T12:54:11.235Z",
+      "updated_at": "2026-12-20T14:16:05.477Z",
       "display": "bahu",
       "cn": "肩；肩膀",
       "root": "bahu",
       "root_cn": "肩",
-      "last_review": "2026-11-20T07:51:55.706Z",
+      "last_review": "2026-12-20T14:16:05.455Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -18156,7 +18156,7 @@
         "bipa_secondary_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "ras": {
       "word": "ras",
@@ -20670,13 +20670,13 @@
     "sering": {
       "word": "sering",
       "status": "active",
-      "updated_at": "2026-12-17T15:44:07.687Z",
+      "updated_at": "2026-12-20T14:11:38.619Z",
       "display": "sering",
       "cn": "经常",
       "root": "sering",
       "root_cn": "经常",
       "last_wrong": "2026-12-16T14:47:08.304Z",
-      "last_review": "2026-12-17T15:44:07.662Z",
+      "last_review": "2026-12-20T14:11:38.596Z",
       "last_mastered": "2026-09-12T16:53:06.764Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
@@ -20685,7 +20685,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 1
+      "right_streak": 2
     },
     "kadang": {
       "word": "kadang",
@@ -25763,10 +25763,10 @@
     "wisuda": {
       "word": "wisuda",
       "status": "active",
-      "updated_at": "2026-11-19T05:08:53.747Z",
+      "updated_at": "2026-12-20T14:14:29.518Z",
       "display": "wisuda",
       "cn": "毕业典礼；毕业",
-      "last_review": "2026-11-19T05:08:53.681Z",
+      "last_review": "2026-12-20T14:14:29.492Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -25774,7 +25774,7 @@
         "bipa_secondary_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "skripsi": {
       "word": "skripsi",
@@ -25853,12 +25853,12 @@
     "tempat lahir": {
       "word": "tempat lahir",
       "status": "active",
-      "updated_at": "2026-11-20T07:51:50.872Z",
+      "updated_at": "2026-12-20T14:16:02.600Z",
       "display": "tempat lahir",
       "cn": "出生地",
       "root": "lahir",
       "root_cn": "出生",
-      "last_review": "2026-11-20T07:51:50.805Z",
+      "last_review": "2026-12-20T14:16:02.576Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -25866,7 +25866,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "jenis kelamin": {
       "word": "jenis kelamin",
@@ -27060,12 +27060,12 @@
     "ikat pinggang": {
       "word": "ikat pinggang",
       "status": "active",
-      "updated_at": "2026-11-19T05:09:17.161Z",
+      "updated_at": "2026-12-20T14:14:42.370Z",
       "display": "ikat pinggang",
       "cn": "腰带；皮带",
       "root": "ikat",
       "root_cn": "系；绑",
-      "last_review": "2026-11-19T05:09:17.087Z",
+      "last_review": "2026-12-20T14:14:42.348Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -27073,7 +27073,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "kalung": {
       "word": "kalung",
@@ -27171,12 +27171,12 @@
     "jas": {
       "word": "jas",
       "status": "active",
-      "updated_at": "2026-11-19T05:09:20.864Z",
+      "updated_at": "2026-12-20T14:14:46.627Z",
       "display": "jas",
       "cn": "西装外套（正式场合穿）",
       "root": "jas",
       "root_cn": "西装外套",
-      "last_review": "2026-11-19T05:09:20.797Z",
+      "last_review": "2026-12-20T14:14:46.606Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -27184,7 +27184,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "gaun": {
       "word": "gaun",
@@ -27263,12 +27263,12 @@
     "kebaya": {
       "word": "kebaya",
       "status": "active",
-      "updated_at": "2026-11-19T05:11:04.585Z",
+      "updated_at": "2026-12-20T14:14:50.845Z",
       "display": "kebaya",
       "cn": "可巴雅（印尼传统女式上衣）",
       "root": "kebaya",
       "root_cn": "可巴雅上衣",
-      "last_review": "2026-11-19T05:11:04.517Z",
+      "last_review": "2026-12-20T14:14:50.825Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -27276,7 +27276,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "separuh baya": {
       "word": "separuh baya",
@@ -27409,20 +27409,22 @@
     "sanggul": {
       "word": "sanggul",
       "status": "active",
-      "updated_at": "2026-11-19T05:08:49.939Z",
+      "updated_at": "2026-12-20T14:14:07.489Z",
       "display": "sanggul",
       "cn": "发髻（把长发盘在脑后）",
       "root": "sanggul",
       "root_cn": "发髻",
-      "last_review": "2026-11-19T05:08:49.871Z",
+      "last_wrong": "2026-12-20T14:14:07.467Z",
+      "last_review": "2026-12-20T14:14:07.467Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
         "bipa_secondary_fuzzy",
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "quick_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 3
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "kucir": {
       "word": "kucir",
@@ -27729,12 +27731,12 @@
     "berkendara": {
       "word": "berkendara",
       "status": "active",
-      "updated_at": "2026-11-19T05:08:16.382Z",
+      "updated_at": "2026-12-20T14:12:57.665Z",
       "display": "berkendara",
       "cn": "开车或骑车出行；驾驶（交通工具）",
       "root": "kendara",
       "root_cn": "乘骑、驾驭（单独很少用）",
-      "last_review": "2026-11-19T05:08:16.306Z",
+      "last_review": "2026-12-20T14:12:57.642Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -27742,7 +27744,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "berkebun": {
       "word": "berkebun",
@@ -28659,12 +28661,12 @@
     "megah": {
       "word": "megah",
       "status": "active",
-      "updated_at": "2026-11-19T05:08:44.522Z",
+      "updated_at": "2026-12-20T14:13:55.713Z",
       "display": "megah",
       "cn": "宏伟的；气派的",
       "root": "megah",
       "root_cn": "宏伟；气派",
-      "last_review": "2026-11-19T05:08:44.446Z",
+      "last_review": "2026-12-20T14:13:55.686Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -28672,7 +28674,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "kokoh": {
       "word": "kokoh",
@@ -28783,13 +28785,13 @@
     "mengharukan": {
       "word": "mengharukan",
       "status": "active",
-      "updated_at": "2026-12-08T06:19:25.468Z",
+      "updated_at": "2026-12-20T14:13:17.208Z",
       "display": "mengharukan",
       "cn": "感人的；令人动容的",
       "root": "haru",
       "root_cn": "感动；动容",
       "last_wrong": "2026-12-08T06:19:25.367Z",
-      "last_review": "2026-12-08T06:19:25.367Z",
+      "last_review": "2026-12-20T14:13:17.184Z",
       "source": "课程小测",
       "source_date": "2026-11-27",
       "session": "18:00",
@@ -28800,7 +28802,7 @@
         "automation_fail"
       ],
       "wrong_count": 2,
-      "right_streak": 0
+      "right_streak": 1
     },
     "menakjubkan": {
       "word": "menakjubkan",
@@ -29113,13 +29115,13 @@
     "dimaksudkan": {
       "word": "dimaksudkan",
       "status": "active",
-      "updated_at": "2026-11-19T13:42:19.574Z",
+      "updated_at": "2026-12-20T14:15:02.199Z",
       "display": "dimaksudkan",
       "cn": "意在；旨在；（被）打算用来……",
       "root": "maksud",
       "root_cn": "意思；目的",
       "last_wrong": "2026-11-09T06:53:31.350Z",
-      "last_review": "2026-11-19T13:42:19.420Z",
+      "last_review": "2026-12-20T14:15:02.172Z",
       "source": "课程小测",
       "source_date": "2026-10-29",
       "session": "18:00",
@@ -29129,7 +29131,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 3,
-      "right_streak": 3
+      "right_streak": 4
     },
     "menghirup": {
       "word": "menghirup",
@@ -29531,13 +29533,13 @@
     "menimpa": {
       "word": "menimpa",
       "status": "active",
-      "updated_at": "2026-11-20T05:13:19.553Z",
+      "updated_at": "2026-12-20T14:15:39.179Z",
       "display": "menimpa",
       "cn": "砸到；压到（掉下来落在……上）；（灾祸）降临到",
       "root": "timpa",
       "root_cn": "压下；砸落",
       "last_wrong": "2026-11-10T15:08:23.671Z",
-      "last_review": "2026-11-20T05:13:19.477Z",
+      "last_review": "2026-12-20T14:15:39.156Z",
       "source": "课程小测",
       "source_date": "2026-11-10",
       "session": "18:00",
@@ -29548,7 +29550,7 @@
         "automation_fail"
       ],
       "wrong_count": 1,
-      "right_streak": 3
+      "right_streak": 4
     },
     "personil": {
       "word": "personil",
@@ -29762,13 +29764,13 @@
     "tercantum": {
       "word": "tercantum",
       "status": "active",
-      "updated_at": "2026-11-19T13:42:43.737Z",
+      "updated_at": "2026-12-20T14:15:21.519Z",
       "display": "tercantum",
       "cn": "写明的；被列在（文件、标签、合同等）上的",
       "root": "cantum",
       "root_cn": "载明；列入",
       "last_wrong": "2026-11-09T06:55:58.933Z",
-      "last_review": "2026-11-19T13:42:43.577Z",
+      "last_review": "2026-12-20T14:15:21.495Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -29776,7 +29778,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 1,
-      "right_streak": 3
+      "right_streak": 4
     },
     "dipatok": {
       "word": "dipatok",
@@ -29883,13 +29885,13 @@
     "keterangan": {
       "word": "keterangan",
       "status": "active",
-      "updated_at": "2026-12-19T04:14:15.215Z",
+      "updated_at": "2026-12-20T14:10:54.686Z",
       "display": "keterangan",
       "cn": "说明；信息；注释",
       "root": "terang",
       "root_cn": "明亮；清楚",
       "last_wrong": "2026-12-19T04:14:15.186Z",
-      "last_review": "2026-12-19T04:14:15.186Z",
+      "last_review": "2026-12-20T14:10:54.663Z",
       "source": "每日学习阅读",
       "source_date": "2026-11-30",
       "session": "08:00",
@@ -29900,18 +29902,18 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "penyimpanan": {
       "word": "penyimpanan",
       "status": "active",
-      "updated_at": "2026-12-19T04:20:49.934Z",
+      "updated_at": "2026-12-20T14:10:59.059Z",
       "display": "penyimpanan",
       "cn": "存放；储存（这件事或方式）",
       "root": "simpan",
       "root_cn": "保存；收起",
-      "last_wrong": "2026-12-19T04:20:49.907Z",
-      "last_review": "2026-12-19T04:20:49.907Z",
+      "last_wrong": "2026-12-20T14:10:59.036Z",
+      "last_review": "2026-12-20T14:10:59.036Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -29919,7 +29921,7 @@
         "memory_fuzzy",
         "quick_wrong"
       ],
-      "wrong_count": 1,
+      "wrong_count": 2,
       "right_streak": 0
     },
     "ditipu": {
@@ -29975,20 +29977,22 @@
     "berbaris": {
       "word": "berbaris",
       "status": "active",
-      "updated_at": "2026-11-19T05:08:08.444Z",
+      "updated_at": "2026-12-20T14:13:08.307Z",
       "display": "berbaris",
       "cn": "排成一列；列队",
       "root": "baris",
       "root_cn": "行；排",
-      "last_review": "2026-11-19T05:08:08.360Z",
+      "last_wrong": "2026-12-20T14:13:08.279Z",
+      "last_review": "2026-12-20T14:13:08.279Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
         "bipa_secondary_fuzzy",
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "quick_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 3
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "meloloskan diri": {
       "word": "meloloskan diri",
@@ -30188,20 +30192,22 @@
     "menancap": {
       "word": "menancap",
       "status": "active",
-      "updated_at": "2026-11-19T05:08:29.246Z",
+      "updated_at": "2026-12-20T14:13:35.509Z",
       "display": "menancap",
       "cn": "扎进去；插在（某处）",
       "root": "tancap",
       "root_cn": "插、扎",
-      "last_review": "2026-11-19T05:08:29.178Z",
+      "last_wrong": "2026-12-20T14:13:35.485Z",
+      "last_review": "2026-12-20T14:13:35.485Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
         "bipa_secondary_fuzzy",
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "quick_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 3
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "paku": {
       "word": "paku",
@@ -30235,13 +30241,13 @@
     "menambalnya": {
       "word": "menambalnya",
       "status": "active",
-      "updated_at": "2026-11-19T05:09:04.747Z",
+      "updated_at": "2026-12-20T14:14:38.009Z",
       "display": "menambalnya",
       "cn": "把它补上；给它补好（补胎、补洞、补牙）",
       "root": "tambal",
       "root_cn": "补、补丁",
       "last_wrong": "2026-11-09T14:37:03.847Z",
-      "last_review": "2026-11-19T05:09:04.669Z",
+      "last_review": "2026-12-20T14:14:37.986Z",
       "source": "课程小测",
       "source_date": "2026-11-09",
       "session": "18:00",
@@ -30251,7 +30257,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 1,
-      "right_streak": 3
+      "right_streak": 4
     },
     "menyegarkan": {
       "word": "menyegarkan",
@@ -30645,13 +30651,13 @@
     "menyerahkan": {
       "word": "menyerahkan",
       "status": "active",
-      "updated_at": "2026-12-19T04:11:31.742Z",
+      "updated_at": "2026-12-20T14:10:32.070Z",
       "display": "menyerahkan",
       "cn": "交给；提交；移交",
       "root": "serah",
       "root_cn": "交；移交",
-      "last_wrong": "2026-12-19T04:11:31.717Z",
-      "last_review": "2026-12-19T04:11:31.717Z",
+      "last_wrong": "2026-12-20T14:10:32.048Z",
+      "last_review": "2026-12-20T14:10:32.048Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -30659,7 +30665,7 @@
         "memory_fuzzy",
         "quick_wrong"
       ],
-      "wrong_count": 3,
+      "wrong_count": 4,
       "right_streak": 0
     },
     "strategis": {
@@ -30767,12 +30773,12 @@
     "berkaitan": {
       "word": "berkaitan",
       "status": "active",
-      "updated_at": "2026-11-20T07:51:46.232Z",
+      "updated_at": "2026-12-20T14:15:49.401Z",
       "display": "berkaitan",
       "cn": "相关；有关联（与……）",
       "root": "kait",
       "root_cn": "钩；挂住",
-      "last_review": "2026-11-20T07:51:46.130Z",
+      "last_review": "2026-12-20T14:15:49.374Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -30780,7 +30786,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "menyerang": {
       "word": "menyerang",
@@ -31819,13 +31825,13 @@
     "menata": {
       "word": "menata",
       "status": "active",
-      "updated_at": "2026-12-19T15:58:38.289Z",
+      "updated_at": "2026-12-20T14:10:39.848Z",
       "display": "menata",
       "cn": "整理摆放；布置；安排",
       "root": "tata",
       "root_cn": "秩序；安排",
-      "last_wrong": "2026-12-19T15:34:30.152Z",
-      "last_review": "2026-12-19T15:34:30.152Z",
+      "last_wrong": "2026-12-20T14:10:39.828Z",
+      "last_review": "2026-12-20T14:10:39.828Z",
       "source": "每日学习阅读",
       "source_date": "2026-10-14",
       "session": "08:00",
@@ -31835,7 +31841,7 @@
         "quick_wrong",
         "lesson_wrong"
       ],
-      "wrong_count": 3,
+      "wrong_count": 4,
       "right_streak": 0
     },
     "harusnya": {
@@ -33206,15 +33212,15 @@
     "minat": {
       "word": "minat",
       "status": "active",
-      "updated_at": "2026-12-20T13:49:48.897Z",
+      "updated_at": "2026-12-20T16:15:09.845Z",
       "display": "minat",
       "cn": "兴趣；对某事的意愿或关注",
       "root": "minat",
       "root_cn": "兴趣；意愿",
       "last_wrong": "2026-12-20T13:40:50.439Z",
-      "last_review": "2026-12-20T13:40:50.439Z",
-      "source": "课程小测",
-      "source_date": "2026-12-20",
+      "last_review": "2026-12-20T14:10:27.652Z",
+      "source": "泛读",
+      "source_date": "2026-11-05",
       "session": "08:00",
       "reasons": [
         "manual_unknown",
@@ -33223,7 +33229,7 @@
         "quick_wrong"
       ],
       "wrong_count": 5,
-      "right_streak": 0
+      "right_streak": 1
     },
     "mahir": {
       "word": "mahir",
@@ -33461,23 +33467,22 @@
     "pengantar": {
       "word": "pengantar",
       "status": "active",
-      "updated_at": "2026-12-13T13:25:26.950Z",
+      "updated_at": "2026-12-20T14:11:58.930Z",
       "display": "pengantar",
       "cn": "介绍信（surat pengantar）；引言、前言（kata pengantar）；递送的人",
       "root": "antar",
       "root_cn": "送；陪同前往",
       "last_wrong": "2026-12-10T05:55:20.866Z",
-      "last_review": "2026-12-13T13:25:26.927Z",
+      "last_review": "2026-12-20T14:11:58.876Z",
       "source": "每日学习阅读",
       "source_date": "2026-11-30",
       "session": "08:00",
       "reasons": [
         "manual_unknown",
-        "lesson_wrong",
-        "quick_wrong"
+        "lesson_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 2
+      "right_streak": 3
     },
     "ijazah": {
       "word": "ijazah",
@@ -33543,23 +33548,22 @@
     "rangkap": {
       "word": "rangkap",
       "status": "active",
-      "updated_at": "2026-12-12T12:52:43.557Z",
+      "updated_at": "2026-12-20T14:12:22.110Z",
       "display": "rangkap",
       "cn": "（文件、复印件）份；一式几份；双重的",
       "root": "rangkap",
       "root_cn": "成双；重叠",
       "last_wrong": "2026-12-10T02:32:59.809Z",
-      "last_review": "2026-12-12T12:52:43.537Z",
+      "last_review": "2026-12-20T14:12:22.057Z",
       "source": "课程小测",
       "source_date": "2026-12-10",
       "session": "08:00",
       "reasons": [
         "automation_fail",
-        "quick_wrong",
         "lesson_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 2
+      "right_streak": 3
     },
     "mengangguk": {
       "word": "mengangguk",
@@ -33671,18 +33675,18 @@
     "patokan": {
       "word": "patokan",
       "status": "active",
-      "updated_at": "2026-12-12T12:52:23.779Z",
+      "updated_at": "2026-12-20T14:11:08.585Z",
       "display": "patokan",
       "cn": "参照物；地标（报地址、认路用）；（另义）标准、参考",
       "root": "patok",
       "root_cn": "桩子；标桩",
-      "last_wrong": "2026-12-09T03:12:57.216Z",
-      "last_review": "2026-12-12T12:52:23.753Z",
+      "last_wrong": "2026-12-20T14:11:08.561Z",
+      "last_review": "2026-12-20T14:11:08.561Z",
       "reasons": [
         "quick_wrong"
       ],
-      "wrong_count": 2,
-      "right_streak": 2
+      "wrong_count": 3,
+      "right_streak": 0
     },
     "asuransi": {
       "word": "asuransi",
@@ -33725,29 +33729,27 @@
     "lemas": {
       "word": "lemas",
       "status": "active",
-      "updated_at": "2026-12-13T03:19:05.151Z",
+      "updated_at": "2026-12-20T14:12:30.307Z",
       "display": "lemas",
       "cn": "浑身无力；没劲",
       "root": "lemas",
       "root_cn": "无力",
       "last_wrong": "2026-12-10T02:43:04.249Z",
-      "last_review": "2026-12-13T03:19:05.125Z",
-      "reasons": [
-        "quick_wrong"
-      ],
+      "last_review": "2026-12-20T14:12:30.254Z",
+      "reasons": [],
       "wrong_count": 1,
-      "right_streak": 2
+      "right_streak": 3
     },
     "surat sakit": {
       "word": "surat sakit",
       "status": "active",
-      "updated_at": "2026-12-13T03:20:11.184Z",
+      "updated_at": "2026-12-20T14:12:53.788Z",
       "display": "surat sakit",
       "cn": "病假条；医生出具的患病证明",
       "root": "surat; sakit",
       "root_cn": "信；文件 / 生病；疼痛",
       "last_wrong": "2026-12-10T14:23:59.031Z",
-      "last_review": "2026-12-13T03:20:11.162Z",
+      "last_review": "2026-12-20T14:12:53.766Z",
       "source": "课程小测",
       "source_date": "2026-12-10",
       "session": "18:00",
@@ -33755,7 +33757,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 2
+      "right_streak": 3
     },
     "kambuh": {
       "word": "kambuh",
@@ -33978,18 +33980,18 @@
     "perpanjang sewa": {
       "word": "perpanjang sewa",
       "status": "active",
-      "updated_at": "2026-12-17T15:43:56.301Z",
+      "updated_at": "2026-12-20T14:12:28.323Z",
       "display": "perpanjang sewa",
       "cn": "续租（正式：memperpanjang masa sewa）",
       "root": "panjang + sewa",
       "root_cn": "长＋租赁",
       "last_wrong": "2026-12-16T14:46:20.067Z",
-      "last_review": "2026-12-17T15:43:56.260Z",
+      "last_review": "2026-12-20T14:12:28.302Z",
       "reasons": [
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 1
+      "right_streak": 2
     },
     "keran": {
       "word": "keran",
@@ -34009,11 +34011,12 @@
     "pengurus": {
       "word": "pengurus",
       "status": "active",
-      "updated_at": "2026-12-19T16:06:37.761Z",
+      "updated_at": "2026-12-20T14:11:50.969Z",
       "display": "pengurus",
       "cn": "管理者；负责组织的人",
       "root": "urus",
       "root_cn": "处理；管理",
+      "last_review": "2026-12-20T14:11:50.947Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-19",
       "session": "08:00",
@@ -34021,16 +34024,17 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 0
+      "right_streak": 1
     },
     "barulah": {
       "word": "barulah",
       "status": "active",
-      "updated_at": "2026-12-19T16:06:37.792Z",
+      "updated_at": "2026-12-20T14:11:43.118Z",
       "display": "barulah",
       "cn": "这才；然后才",
       "root": "baru",
       "root_cn": "才；新",
+      "last_review": "2026-12-20T14:11:43.090Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-19",
       "session": "08:00",
@@ -34038,16 +34042,17 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 0
+      "right_streak": 1
     },
     "pemandu": {
       "word": "pemandu",
       "status": "active",
-      "updated_at": "2026-12-19T16:06:37.821Z",
+      "updated_at": "2026-12-20T14:11:45.600Z",
       "display": "pemandu",
       "cn": "向导；引导者",
       "root": "pandu",
       "root_cn": "引导",
+      "last_review": "2026-12-20T14:11:45.539Z",
       "source": "每日学习高频句子",
       "source_date": "2026-12-19",
       "session": "08:00",
@@ -34055,7 +34060,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 0
+      "right_streak": 1
     },
     "teras": {
       "word": "teras",
