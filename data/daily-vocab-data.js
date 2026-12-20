@@ -5756,14 +5756,16 @@ window.DAILY_VOCAB_DB = [
     "categories": [
       "每日学习",
       "19:00",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 11,
+    "times_seen": 12,
     "first_seen": "2026-09-02 19:00",
-    "last_seen": "2026-10-28 08:00",
+    "last_seen": "2026-12-20 18:00",
     "sessions": [
       "19:00",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
       "2026-09-02",
@@ -5776,10 +5778,11 @@ window.DAILY_VOCAB_DB = [
       "2026-09-09",
       "2026-09-10",
       "2026-09-11",
-      "2026-10-28"
+      "2026-10-28",
+      "2026-12-20"
     ],
-    "example": "Kalau terus mikirin hal kecil, energi kita malah kebuang.",
-    "example_cn": "如果一直纠结小事，我们的精力反而会被浪费。",
+    "example": "Waktu belajarku kebuang karena aku kebablasan nonton sampai tengah malam.",
+    "example_cn": "我一不小心看节目看到半夜，学习时间就这么浪费了。",
     "root_cn": "扔掉；浪费",
     "lesson_occurrences": [
       "2026-09-02 19:00",
@@ -5792,7 +5795,8 @@ window.DAILY_VOCAB_DB = [
       "2026-09-09 19:00",
       "2026-09-10 19:00",
       "2026-09-11 19:00",
-      "2026-10-28 08:00"
+      "2026-10-28 08:00",
+      "2026-12-20 18:00"
     ]
   },
   {
@@ -26380,23 +26384,27 @@ window.DAILY_VOCAB_DB = [
     "en": "to report",
     "root": "lapor",
     "root_cn": "报告",
-    "example": "Kalau melihat orang mencuri di dalam kereta, langsung lapor ke petugas, jangan dikejar sendiri.",
-    "example_cn": "如果在电车里看到有人偷东西，马上报告工作人员，别自己去追。",
+    "example": "Kalau ada masalah, langsung lapor ke pengelola.",
+    "example_cn": "有问题就马上报告给管理方。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-25 08:00",
-    "last_seen": "2026-10-25 08:00",
+    "last_seen": "2026-12-20 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-25"
+      "2026-10-25",
+      "2026-12-20"
     ],
     "lesson_occurrences": [
-      "2026-10-25 08:00"
+      "2026-10-25 08:00",
+      "2026-12-20 18:00"
     ]
   },
   {
@@ -27495,26 +27503,28 @@ window.DAILY_VOCAB_DB = [
     "en": "hard; loud; strict",
     "root": "keras",
     "root_cn": "硬；猛；大声",
-    "example": "Maaf kalau tadi saya bicara terlalu keras, Bu.",
-    "example_cn": "对不起，刚才我说话太冲了。",
+    "example": "Kalau musiknya terlalu keras, kita sampai harus teriak.",
+    "example_cn": "如果音乐太响，我们说话就得喊。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-28 08:00",
-    "last_seen": "2026-10-28 18:00",
+    "last_seen": "2026-12-20 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-28"
+      "2026-10-28",
+      "2026-12-20"
     ],
     "lesson_occurrences": [
       "2026-10-28 08:00",
-      "2026-10-28 18:00"
+      "2026-10-28 18:00",
+      "2026-12-20 18:00"
     ]
   },
   {
@@ -27598,26 +27608,28 @@ window.DAILY_VOCAB_DB = [
     "en": "rarely; seldom; sparse",
     "root": "jarang",
     "root_cn": "稀少",
-    "example": "Sejak kerja dari rumah, aku jarang olahraga karena mager terus.",
-    "example_cn": "自从在家办公，我就很少运动，因为总是懒得动。（mager = malas gerak）",
+    "example": "Dia jarang cerewet soal suara dari kamar sebelah.",
+    "example_cn": "她很少因为隔壁房间的声音而唠叨。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-28 08:00",
-    "last_seen": "2026-10-28 18:00",
+    "last_seen": "2026-12-20 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-28"
+      "2026-10-28",
+      "2026-12-20"
     ],
     "lesson_occurrences": [
       "2026-10-28 08:00",
-      "2026-10-28 18:00"
+      "2026-10-28 18:00",
+      "2026-12-20 18:00"
     ]
   },
   {
@@ -27755,23 +27767,25 @@ window.DAILY_VOCAB_DB = [
     "en": "division; department",
     "root": "divisi",
     "root_cn": "部门（外来词）",
-    "example": "Divisi keuangan sedang menghitung ulang anggaran untuk tahun depan.",
-    "example_cn": "财务部正在重新核算明年的预算。",
+    "example": "Dia kerja di divisi teknik gedung ini.",
+    "example_cn": "他在这栋楼的工程部门工作。",
     "categories": [
       "每日学习",
       "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-28 18:00",
-    "last_seen": "2026-10-28 18:00",
+    "last_seen": "2026-12-20 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
-      "2026-10-28"
+      "2026-10-28",
+      "2026-12-20"
     ],
     "lesson_occurrences": [
-      "2026-10-28 18:00"
+      "2026-10-28 18:00",
+      "2026-12-20 18:00"
     ]
   },
   {
