@@ -1,0 +1,344 @@
+{
+  "date": "2026-12-20",
+  "session": "pm",
+  "time": "18:00",
+  "day": 121,
+  "title": "18:00 晚课｜Pompa Berisik Tengah Malam · 半夜水泵太吵",
+  "write_status": "lesson_complete",
+  "new_words": [],
+  "vocab": [
+    {
+      "word": "jarang",
+      "display": "jarang",
+      "audio_text": "jarang",
+      "cn": "很少；不常",
+      "en": "rarely",
+      "root": "jarang",
+      "root_cn": "少见；不常",
+      "formation": "基础词。常用：jarang dipakai、jarang keluar。",
+      "example": "Dia jarang cerewet soal suara dari kamar sebelah.",
+      "example_cn": "她很少因为隔壁房间的声音而唠叨。",
+      "synonym_note": "jarang 表示频率低，hampir tidak pernah 表示几乎从来没有。",
+      "usage_note": "放在动作前，比如 jarang keluar。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "divisi",
+      "display": "divisi",
+      "audio_text": "divisi",
+      "cn": "部门；分部",
+      "en": "division",
+      "root": "divisi",
+      "root_cn": "部门；分部",
+      "formation": "借词。常用：divisi teknik、kepala divisi。",
+      "example": "Dia kerja di divisi teknik gedung ini.",
+      "example_cn": "他在这栋楼的工程部门工作。",
+      "synonym_note": "",
+      "usage_note": "说管理方的工程部门可用 divisi teknik。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "kebuang",
+      "display": "kebuang",
+      "audio_text": "kebuang",
+      "cn": "被白白浪费掉；被扔掉（口语）",
+      "en": "go to waste; get thrown away",
+      "root": "buang",
+      "root_cn": "扔；丢",
+      "formation": "口语 ke-＋buang。常用：waktu kebuang、makanan kebuang。",
+      "example": "Waktu belajarku kebuang karena aku kebablasan nonton sampai tengah malam.",
+      "example_cn": "我一不小心看节目看到半夜，学习时间就这么浪费了。",
+      "synonym_note": "kebuang 常带无意或可惜的语气，正式表达多用 terbuang。",
+      "usage_note": "抱怨时间白费，可说 Waktuku kebuang buat nunggu。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "keras",
+      "display": "keras",
+      "audio_text": "keras",
+      "cn": "大声的；硬的",
+      "en": "loud; hard",
+      "root": "keras",
+      "root_cn": "响亮；坚硬",
+      "formation": "基础词。常用：suara keras、bicara terlalu keras。",
+      "example": "Kalau musiknya terlalu keras, kita sampai harus teriak.",
+      "example_cn": "如果音乐太响，我们说话就得喊。",
+      "synonym_note": "声音大可用 keras，berisik 更强调吵得让人烦。",
+      "usage_note": "想说某个声音很响，可以说 Suaranya keras banget。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "lapor",
+      "display": "lapor",
+      "audio_text": "lapor",
+      "cn": "报告；报备",
+      "en": "report",
+      "root": "lapor",
+      "root_cn": "报告",
+      "formation": "基础词。常用：lapor ke satpam、lapor lewat chat。",
+      "example": "Kalau ada masalah, langsung lapor ke pengelola.",
+      "example_cn": "有问题就马上报告给管理方。",
+      "synonym_note": "lapor 侧重把情况反映给负责人，bilang 只是告诉别人。",
+      "usage_note": "聊天常说 Aku udah lapor ke pengelola。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Kamu menyewa kamar di sebuah gedung kecil supaya bisa ngirit. Di iklan tertulis bahwa kamarnya tenang, tetapi pompa air di dekat kamarmu belakangan ini bikin kamu susah tidur.",
+    "cn": "为了省点钱，你在一栋小楼里租了个房间。广告上说房间很安静，可最近房间旁边的水泵吵得你睡不着。"
+  },
+  "dialogue": {
+    "title": "Pompa Berisik Tengah Malam · 半夜水泵太吵",
+    "lines": [
+      {
+        "speaker": "你",
+        "id": "Pak, saya mau lapor. Suara pompa di dekat kamar saya keras banget.",
+        "cn": "先生，我想反映个问题。我房间旁边的水泵声音特别响。"
+      },
+      {
+        "speaker": "Dedi",
+        "id": "Mulainya jam berapa? Siang tadi pompanya jarang nyala.",
+        "cn": "几点开始的？今天白天水泵没怎么开。"
+      },
+      {
+        "speaker": "你",
+        "id": "Sekitar jam sebelas malam. Saya lagi ngelarin kerjaan dan suaranya kedengaran dari meja.",
+        "cn": "晚上十一点左右。我正在收尾工作，坐在桌前都能听见。"
+      },
+      {
+        "speaker": "Dedi",
+        "id": "Baik, saya hubungi divisi teknik dulu. Ada rekaman suaranya?",
+        "cn": "好，我先联系工程部。您录下声音了吗？"
+      },
+      {
+        "speaker": "你",
+        "id": "Ada. Saya rekam lima menit. Sayang kalau waktu kebuang buat nunggu bunyinya lagi.",
+        "cn": "有，我录了五分钟。再等它响一遍，时间就白费了。"
+      },
+      {
+        "speaker": "Dedi",
+        "id": "Oh, teknisinya baru bisa datang besok. Malam ini saya cuma bisa cek dari luar.",
+        "cn": "哦，维修师傅明天才能来。今晚我只能先从外面看一下。"
+      },
+      {
+        "speaker": "你",
+        "id": "Kalau begitu, saya kirim rekamannya sekarang. Tolong kabari saya sebelum teknisinya datang.",
+        "cn": "那我现在把录音发给您。请在师傅来之前告诉我一声。"
+      },
+      {
+        "speaker": "Dedi",
+        "id": "Siap. Saya teruskan rekamannya malam ini dan saya kabari besok pagi.",
+        "cn": "好的。我今晚就把录音转过去，明早给您消息。"
+      },
+      {
+        "speaker": "你",
+        "id": "Jadi kita sepakat saya dapat kabar besok pagi, ya?",
+        "cn": "那我们说好我明早能收到消息，对吧？"
+      }
+    ],
+    "twist": 5,
+    "practice": {
+      "role": "你",
+      "lines": [
+        {
+          "speaker": "你",
+          "id": "Pak, saya mau lapor soal suara pompa dekat kamar.",
+          "cn": "先生，我想反映一下房间旁边的水泵噪音。"
+        },
+        {
+          "speaker": "Dedi",
+          "id": "Mulai bunyi jam berapa?",
+          "cn": "几点开始响的？"
+        },
+        {
+          "speaker": "你",
+          "id": "Jam sebelas. Suaranya keras sampai kedengaran dari meja.",
+          "cn": "十一点。声音很响，坐在桌前都能听见。"
+        },
+        {
+          "speaker": "Dedi",
+          "id": "Saya hubungi divisi teknik, tapi teknisinya baru datang besok.",
+          "cn": "我联系工程部，不过维修师傅明天才能来。"
+        },
+        {
+          "speaker": "你",
+          "id": "Saya kirim rekamannya. Jadi kita sepakat besok pagi saya dikabari, ya?",
+          "cn": "我把录音发给您。那我们说好明早给我消息，对吧？"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "管理方无法接收录音，只能先看书面说明。告诉对方你要报告什么、声音有多大，并确认今晚会把说明转给工程部。",
+      "frame": "Saya mau lapor soal ……. Suaranya keras sampai ……. Jadi kita sepakat catatan saya ……, ya?",
+      "reference_answer": "Saya mau lapor soal pompa di dekat kamar saya. Suaranya keras sampai kedengaran dari meja. Jadi kita sepakat catatan saya diteruskan ke divisi teknik malam ini, ya?",
+      "reference_cn": "我想反映一下我房间旁边的水泵问题。声音很响，坐在桌前都能听见。那我们说好今晚把我的书面说明转给工程部，对吧？"
+    },
+    {
+      "kind": "challenge",
+      "mode": "retell",
+      "words": [
+        "kontrakan",
+        "rembes",
+        "teknisi",
+        "mogok"
+      ],
+      "task": "用印尼语复述本周早课连载。按四个节点讲：看中离公司近的出租屋、发现窗边渗水并请师傅检查、下雨后复查签约、快递员抛锚但阿尤拿到钥匙。",
+      "reference_answer": "Ayu melihat kontrakan dekat tempat kerjanya. Saat datang lagi setelah hujan, ia melihat air rembes dari sela jendela. Bu Lilis meminta teknisi memeriksa dan menutup celahnya. Setelah hujan berikutnya, bagian bawah jendela tetap kering, jadi mereka menandatangani perjanjian. Minggu pagi, motor kurir mogok sehingga kardusnya akan datang lebih siang. Sambil menunggu, Ayu mencetak catatan kondisi rumah, lalu menerima dan mencoba kedua kunci.",
+      "reference_cn": "阿尤看了一处离单位近的出租屋。雨后再来看房时，她发现水从窗缝渗进来。莉莉丝请师傅检查并封好窗缝。又下了一场雨后，窗下仍然干燥，于是她们签了协议。周日早上，快递员的摩托车抛锚了，纸箱要晚点到。等待时，阿尤打印了房屋状况记录，然后收下两把钥匙并试了试。"
+    }
+  ],
+  "daily_test": {
+    "week_words": [
+      "kontrakan",
+      "deposit",
+      "rembes",
+      "teknisi",
+      "mogok",
+      "mencetak",
+      "denah",
+      "perjanjian sewa",
+      "kurir"
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Fani ingin tinggal dekat kantor. Setiap bulan ia akan membayar pemilik rumah. Tempat seperti apa yang ia cari?",
+        "options": [
+          "Kamar di rumah sendiri.",
+          "Rumah kontrakan.",
+          "Ruang rapat di kantor.",
+          "Tempat kerja baru."
+        ],
+        "answer_index": 1,
+        "answer": "Rumah kontrakan.",
+        "explain": "她每月向房东付钱，找的是 rumah kontrakan（出租屋）。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Saat hujan, air masuk pelan-pelan lewat sela jendela. Kalimat mana yang paling pas?",
+        "options": [
+          "Airnya mengalir dari keran.",
+          "Airnya tumpah dari ember.",
+          "Airnya menetes dari botol.",
+          "Airnya rembes lewat sela jendela."
+        ],
+        "answer_index": 3,
+        "answer": "Airnya rembes lewat sela jendela.",
+        "explain": "rembes 用于水慢慢渗过缝隙。其余是从龙头流、从桶里洒、从瓶子滴。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Motor kurir berhenti di jalan dan tidak bisa dinyalakan lagi. Apa yang terjadi?",
+        "options": [
+          "Motornya mogok.",
+          "Motornya belum sampai.",
+          "Motornya terlalu berat.",
+          "Motornya jarang dipakai."
+        ],
+        "answer_index": 0,
+        "answer": "Motornya mogok.",
+        "explain": "mogok 指车辆出故障停下。没到、太重或很少用都说不出这个故障。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Ayu mau tahu letak kamar dan dapur sebelum datang melihat rumah lagi. Apa yang perlu ia buka?",
+        "options": [
+          "Foto pintu depan rumah.",
+          "Daftar biaya sewa rumah.",
+          "Denah rumah.",
+          "Catatan kondisi jendela."
+        ],
+        "answer_index": 2,
+        "answer": "Denah rumah.",
+        "explain": "denah 是平面图，能帮她看清房间和厨房的位置。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Ayu pergi ke tempat fotokopi untuk ___ catatan kondisi rumah.（打印）",
+        "answer": "mencetak",
+        "explain": "mencetak catatan 是把记录打印到纸上。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Bu Lilis menghubungi ___ untuk memeriksa jendela yang bocor.（维修师傅）",
+        "answer": "teknisi",
+        "explain": "teknisi 指检查或修理设备、设施的技术人员。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Ayu ingin tahu kapan uang ___ akan dikembalikan setelah ia pindah.（押金）",
+        "answer": "deposit",
+        "explain": "deposit 在租房场景指押金，可以问什么时候退还。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列：阿尤明天会签租赁协议。",
+        "tokens": [
+          "Ayu",
+          "akan",
+          "menandatangani",
+          "perjanjian sewa",
+          "besok."
+        ],
+        "answer": "Ayu akan menandatangani perjanjian sewa besok.",
+        "answer_cn": "阿尤明天会签租赁协议。",
+        "explain": "akan 放在动作前，perjanjian sewa 是签署的文件。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列：快递员会在中午之后送来纸箱。",
+        "tokens": [
+          "Kurir",
+          "akan",
+          "mengantar",
+          "kardus",
+          "setelah",
+          "tengah hari."
+        ],
+        "answer": "Kurir akan mengantar kardus setelah tengah hari.",
+        "answer_cn": "快递员会在中午之后送来纸箱。",
+        "explain": "主语 kurir 是送件的人，setelah tengah hari 表示中午之后。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "lapor",
+      "keras",
+      "kebuang"
+    ],
+    "patterns": [
+      {
+        "pattern": "Jadi kita sepakat …, ya?",
+        "cn": "那我们说好……，对吧？",
+        "example": "Jadi kita sepakat saya dapat kabar besok pagi, ya?",
+        "example_cn": "那我们说好我明早能收到消息，对吧？",
+        "function": "settle-agreement"
+      },
+      {
+        "pattern": "Tolong … sebelum …",
+        "cn": "请在……之前……",
+        "example": "Tolong kabari saya sebelum teknisinya datang.",
+        "example_cn": "请在师傅来之前告诉我一声。"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "housing",
+    "day_role": "weekly_test"
+  }
+}
