@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-12-20T14:01:19.711Z",
-  "source_updated_at": "2026-12-20T13:50:01.186Z",
+  "generated_at": "2026-12-20T23:41:33.063Z",
+  "source_updated_at": "2026-12-20T16:15:12.161Z",
   "taught_total": 1324,
   "confirmed_mastered": 313,
   "needs_reinforcement": 867,
@@ -25,7 +25,7 @@
       "none": 62
     }
   },
-  "focus_total": 858,
+  "focus_total": 857,
   "focus_words": [
     {
       "word": "berlaku sampai",
@@ -52,21 +52,21 @@
       ],
       "wrong_count": 5,
       "last_wrong": "2026-12-20T13:40:50.439Z",
-      "last_review": "2026-12-20T13:40:50.439Z",
+      "last_review": "2026-12-20T14:10:27.652Z",
       "cn": "兴趣；对某事的意愿或关注"
     },
     {
       "word": "menata",
-      "score": 128,
+      "score": 130,
       "signals": [
         "quick_wrong",
         "lesson_wrong",
         "unknown",
         "fuzzy"
       ],
-      "wrong_count": 3,
-      "last_wrong": "2026-12-19T15:34:30.152Z",
-      "last_review": "2026-12-19T15:34:30.152Z",
+      "wrong_count": 4,
+      "last_wrong": "2026-12-20T14:10:39.828Z",
+      "last_review": "2026-12-20T14:10:39.828Z",
       "cn": "整理摆放；布置；安排"
     },
     {
@@ -81,19 +81,6 @@
       "last_wrong": "2026-11-13T02:22:53.157Z",
       "last_review": "2026-11-13T02:22:53.157Z",
       "cn": "指出"
-    },
-    {
-      "word": "rangkap",
-      "score": 126,
-      "signals": [
-        "automation_fail",
-        "quick_wrong",
-        "lesson_wrong"
-      ],
-      "wrong_count": 2,
-      "last_wrong": "2026-12-10T02:32:59.809Z",
-      "last_review": "2026-12-12T12:52:43.537Z",
-      "cn": "（文件、复印件）份；一式几份；双重的"
     },
     {
       "word": "kelabakan",
@@ -133,6 +120,19 @@
       "last_wrong": "2026-12-02T09:01:47.604Z",
       "last_review": "2026-12-02T09:01:47.604Z",
       "cn": "强调；明确说明；确认"
+    },
+    {
+      "word": "nggak kepegang",
+      "score": 118,
+      "signals": [
+        "automation_fail",
+        "lesson_wrong",
+        "dont"
+      ],
+      "wrong_count": 2,
+      "last_wrong": "2026-11-07T13:06:53.821Z",
+      "last_review": "2026-11-12T04:09:19.861Z",
+      "cn": "顾不过来；管不过来"
     }
   ],
   "definitions": {
