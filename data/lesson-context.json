@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-20T13:28:29.803Z",
+    "runtime_generated_at": "2026-12-20T14:01:19.545Z",
     "lesson_watermark": "2026-12-20 18:00",
     "index_updated": "2026-12-20",
-    "runtime_hash": "31d293b04e24655296742c6330dedb4efad1be5b5982c71f4cecf468f710711b",
+    "runtime_hash": "0551e3ba70601642eabafc4c06b031d48cfec0311583b77d487280a17a06364a",
     "index_hash": "171edb53b4615c3df1aa0c232882cccd66b863706ed76aef4616348676071587",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
@@ -48,7 +48,12 @@
     ]
   },
   "candidates": {
-    "new_dont": [],
+    "new_dont": [
+      [
+        "teras",
+        "阳台"
+      ]
+    ],
     "new_fuzzy": [],
     "review": [
       [
@@ -64,9 +69,9 @@
       [
         "minat",
         1,
-        4,
-        "2026-12-19T04:11:04.687Z",
-        "2026-12-19T04:11:04.687Z",
+        5,
+        "2026-12-20T13:40:50.439Z",
+        "2026-12-20T13:40:50.439Z",
         "兴趣；对某事的意愿或关注",
         "minat",
         "兴趣；意愿"
@@ -2665,7 +2670,7 @@
       ],
       [
         "minat",
-        130,
+        132,
         [
           "quick_wrong",
           "lesson_wrong",
