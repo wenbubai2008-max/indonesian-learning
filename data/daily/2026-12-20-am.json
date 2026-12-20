@@ -1,0 +1,260 @@
+{
+  "date": "2026-12-20",
+  "session": "am",
+  "time": "08:00",
+  "day": 121,
+  "title": "08:00 早课｜Kunci di Tangan Ayu · 阿尤拿到钥匙了",
+  "vocab": [
+    {
+      "word": "berantakan",
+      "display": "berantakan",
+      "audio_text": "berantakan",
+      "cn": "乱七八糟；一团乱",
+      "en": "messy",
+      "root": "berantak",
+      "root_cn": "散乱",
+      "formation": "常用形式 berantakan。搭配：kamar berantakan、barang masih berantakan。",
+      "example": "Barang di kamar masih berantakan karena kardusnya belum dibuka.",
+      "example_cn": "房间里的东西还乱着，因为纸箱没拆。",
+      "synonym_note": "berantakan 强调整体混乱；berserakan 多指物品散得到处都是。",
+      "is_oral_new": false
+    },
+    {
+      "word": "berteriak",
+      "display": "berteriak",
+      "audio_text": "berteriak",
+      "cn": "大喊；叫喊",
+      "en": "to shout",
+      "root": "teriak",
+      "root_cn": "喊",
+      "formation": "ber-＋teriak。常用：berteriak minta tolong、berteriak dari luar。",
+      "example": "Adik saya sampai melompat dan berteriak waktu timnya menang.",
+      "example_cn": "弟弟的球队获胜时，他又蹦又喊。",
+      "synonym_note": "berteriak 说发出喊声；meneriaki 常接被喊叫的对象。",
+      "is_oral_new": false
+    },
+    {
+      "word": "mogok",
+      "display": "mogok",
+      "audio_text": "mogok",
+      "cn": "抛锚；停止运转；罢工",
+      "en": "to break down; go on strike",
+      "root": "mogok",
+      "root_cn": "停下；罢工",
+      "formation": "基础词。常用：mobil mogok、mogok kerja。",
+      "example": "Kurir itu terlambat karena motornya mogok di jalan.",
+      "example_cn": "快递员迟到了，因为他的摩托车在路上抛锚了。",
+      "synonym_note": "车辆用 mogok 可表示半路停摆；mogok kerja 则指罢工。",
+      "is_oral_new": false
+    },
+    {
+      "word": "pendidikan",
+      "display": "pendidikan",
+      "audio_text": "pendidikan",
+      "cn": "教育",
+      "en": "education",
+      "root": "didik",
+      "root_cn": "教育；培养",
+      "formation": "peN-＋didik＋-an → pendidikan，d 保留。常用：biaya pendidikan、pendidikan anak。",
+      "example": "Ia menyimpan kwitansi pembayaran biaya pendidikan di map biru.",
+      "example_cn": "她把教育费用的付款收据放在蓝色文件夹里。",
+      "synonym_note": "pendidikan 涵盖教育过程或教育体系；sekolah 可以指学校。",
+      "is_oral_new": false
+    },
+    {
+      "word": "mencetak",
+      "display": "mencetak",
+      "audio_text": "mencetak",
+      "cn": "打印；印刷",
+      "en": "to print",
+      "root": "cetak",
+      "root_cn": "印刷",
+      "formation": "meN-＋cetak，c 保留。常用：mencetak dokumen、mencetak foto。",
+      "example": "Di ruangan yang terang itu, Sari mencetak dua salinan perjanjian.",
+      "example_cn": "萨莉在那间亮堂的房间里打印了两份协议。",
+      "synonym_note": "在办事场景也常直接说 cetak dokumen。",
+      "is_oral_new": false
+    },
+    {
+      "word": "sebelah",
+      "display": "sebelah",
+      "audio_text": "sebelah",
+      "cn": "旁边；一侧",
+      "en": "side; next to",
+      "root": "belah",
+      "root_cn": "边；部分",
+      "formation": "se-＋belah。常用：di sebelah kiri、rumah sebelah。",
+      "example": "Kalau gelap, nyalakan lampu di sebelah pintu. Ada air minum di meja kalau kamu haus.",
+      "example_cn": "如果屋里暗，就打开门旁边的灯。口渴的话，桌上有水。",
+      "synonym_note": "di sebelah 表示相邻或在某侧；di seberang 表示在对面。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "berantakan",
+    "berteriak",
+    "mogok",
+    "pendidikan",
+    "mencetak",
+    "sebelah"
+  ],
+  "review_vocab": [
+    "menyerahkan",
+    "minat",
+    "ceplas-ceplos",
+    "hadir",
+    "kurir"
+  ],
+  "sentences": [
+    {
+      "text": "Tolong serahkan paketnya ke petugas kalau kurir datang saat saya keluar.",
+      "cn": "如果快递员在我外出时到了，请把包裹交给工作人员。"
+    },
+    {
+      "text": "Besok kamu bisa hadir, nggak? Aku mau kenalin kamu ke tetangga.",
+      "cn": "你明天能来吗？我想把你介绍给邻居认识。（nggak = tidak，kenalin = memperkenalkan）"
+    },
+    {
+      "text": "Ia punya minat pada pendidikan anak dan sering membantu di perpustakaan.",
+      "cn": "她对儿童教育感兴趣，经常去图书馆帮忙。"
+    },
+    {
+      "text": "Dia memang suka bicara ceplas-ceplos, tapi kali ini dia memilih diam.",
+      "cn": "他说话一向很直，不过这次选择了沉默。"
+    },
+    {
+      "text": "Sebelum barangnya tiba, Ayu masih bisa mencetak catatan.",
+      "cn": "东西送到之前，阿尤还来得及打印记录。"
+    }
+  ],
+  "reading": {
+    "title": "Kunci di Tangan Ayu · 阿尤拿到钥匙了",
+    "text": "Minggu pagi, kurir yang membawa kardus Ayu menelepon. Motornya mogok di jalan, jadi ia akan datang lebih siang. Ayu sempat khawatir rumahnya akan berantakan sampai malam. Bu Lilis mengingatkan bahwa Ayu masih punya waktu untuk mencetak catatan kondisi rumah sebelum barangnya tiba.\n\nKetika Ayu kembali dari tempat fotokopi, Bu Lilis sudah menunggu di teras. Ia menyerahkan dua kunci dan menunjukkan pintu mana yang cocok untuk setiap kunci. Di sebelah jendela, ruangan terasa terang berkat cahaya pagi. Ayu mencoba kedua kunci, lalu menyimpan catatan bersama perjanjian.\n\nSeorang tetangga lewat sambil membawa tas belanja. Ia sempat berteriak memanggil anaknya dari pagar, lalu berhenti untuk menyapa Ayu. Ia juga hadir di pertemuan kecil di balai warga kemarin. “Kalau ada waktu, mampir, ya,” katanya. Bagi Ayu, bisa kenal tetangga sebelum selesai pindahan terasa istimewa.",
+    "cn": "星期天早上，负责送阿尤纸箱的快递员打来电话。他的摩托车在路上抛锚了，所以要晚点到。阿尤一度担心家里会一直乱到晚上。莉莉丝提醒她，东西到之前，还有时间去打印房屋状况记录。\n\n阿尤从复印店回来时，莉莉丝已经在门廊等她。莉莉丝把两把钥匙交给她，并告诉她每把钥匙对应哪扇门。晨光照进来，窗边很亮堂。阿尤试了两把钥匙，把记录和协议一起收好。\n\n一位邻居提着购物袋经过。她在院门口喊了一声自己的孩子，然后停下来跟阿尤打招呼。昨天社区活动室的小聚会，她也来了。“有空来坐坐啊。”她说。对阿尤来说，东西还没搬完就认识了邻居，感觉挺特别。"
+  },
+  "quiz": [
+    {
+      "question": "Apa yang dilakukan Ayu sebelum barangnya tiba?",
+      "options": [
+        "Ia menunggu kurir di balai warga.",
+        "Ia mencetak catatan tentang kondisi rumah.",
+        "Ia pergi membeli kunci yang baru.",
+        "Ia membantu tetangga membawa tas belanja."
+      ],
+      "answer": "Ia mencetak catatan tentang kondisi rumah.",
+      "answer_index": 1,
+      "explain": "B。送货推迟，阿尤趁这段时间去打印房屋状况记录。其余选项与她当时做的事不符。"
+    },
+    {
+      "question": "我还没把钥匙交给房东。",
+      "options": [
+        "Saya belum menyerahkan kunci kepada pemilik rumah.",
+        "Saya sudah menyerahkan kunci kepada pemilik rumah.",
+        "Saya belum meminjam kunci dari pemilik rumah.",
+        "Saya belum menyerahkan kunci kepada tetangga."
+      ],
+      "answer": "Saya belum menyerahkan kunci kepada pemilik rumah.",
+      "answer_index": 0,
+      "explain": "A 的 belum 表示还没，menyerahkan 指交给对方。B 表示已经，C 是借入，D 换成了邻居。",
+      "kind": "zh2id",
+      "target": "menyerahkan",
+      "point": "交付方向与 belum"
+    },
+    {
+      "question": "我对儿童教育有兴趣。",
+      "options": [
+        "Saya punya minat pada pendidikan orang dewasa.",
+        "Saya tidak punya minat pada pendidikan anak.",
+        "Dia punya minat pada pendidikan anak.",
+        "Saya punya minat pada pendidikan anak."
+      ],
+      "answer": "Saya punya minat pada pendidikan anak.",
+      "answer_index": 3,
+      "explain": "D 的 punya minat pada 表示对某事有兴趣。A 变成成人教育，B 加否定，C 改了主语。",
+      "kind": "zh2id",
+      "target": "minat",
+      "point": "punya minat pada 的搭配"
+    }
+  ],
+  "output": {
+    "task": "假设快递推迟到下午四点。你是阿尤，告诉房东发生了什么，说明打印记录的时间，再确认几点交钥匙。",
+    "frame": "Motor kurirnya …… di jalan. Saya bisa mencetak …… sebelum jam empat. Jadi kita sepakat untuk serah terima kunci …… , ya?",
+    "reference_answer": "Motor kurirnya mogok di jalan. Saya bisa mencetak catatan kondisi rumah sebelum jam tiga. Jadi kita sepakat untuk serah terima kunci jam tiga, ya?",
+    "reference_cn": "快递员的摩托车在路上抛锚了。我能在三点前打印好房屋状况记录。那我们说好三点交接钥匙，对吧？"
+  },
+  "review": [
+    "三秒回想：乱七八糟、大喊、抛锚、教育、打印、旁边，各怎么说？",
+    "要说把钥匙交给房东，用 menyerahkan kunci kepada pemilik rumah；说对某事有兴趣，用 punya minat pada。",
+    "试着说：如果快递员晚到，你打算先办哪件事？"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "id": "menyerahkan",
+        "cn": "交给；移交"
+      },
+      {
+        "id": "minat",
+        "cn": "兴趣；意向"
+      },
+      {
+        "id": "ceplas-ceplos",
+        "cn": "说话直来直去"
+      },
+      {
+        "id": "hadir",
+        "cn": "出席；到场"
+      },
+      {
+        "id": "kurir",
+        "cn": "快递员"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "hadir",
+            "cn": "出席"
+          },
+          {
+            "id": "absen",
+            "cn": "缺席"
+          }
+        ],
+        "note": "点名时回答 hadir 表示人在场；absen 也可指缺席，如 dia absen hari ini。日常说 isi absen 则指填签到记录。"
+      }
+    ]
+  },
+  "story": {
+    "series": "Rumah di Ujung Gang · 巷子尽头的家",
+    "episode": 7,
+    "previously_cn": "雨后窗边是干的，阿尤和莉莉丝签了租赁协议。阿尤也借到社区活动室，约好四点开始聚会。"
+  },
+  "lesson_focus": {
+    "words": [
+      "berantakan",
+      "mogok",
+      "mencetak"
+    ],
+    "patterns": [
+      {
+        "pattern": "Jadi kita sepakat …, ya?",
+        "cn": "那我们说好……，对吧？",
+        "example": "Jadi kita sepakat untuk serah terima kunci jam tiga, ya?",
+        "example_cn": "那我们说好三点交接钥匙，对吧？",
+        "function": "settle-agreement"
+      },
+      {
+        "pattern": "Sebelum …, …",
+        "cn": "在……之前，……",
+        "example": "Sebelum barangnya tiba, Ayu masih bisa mencetak catatan.",
+        "example_cn": "东西送到之前，阿尤还来得及打印记录。"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "housing",
+    "day_role": "weekly_test"
+  }
+}
