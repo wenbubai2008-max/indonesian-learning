@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T16:15:12.161Z",
+  "updated_at": "2026-12-21T07:01:00.206Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-20T13:49:50.613Z",
+      "updated_at": "2026-12-21T06:34:55.217Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -2160,8 +2160,11 @@
     "bangunan": {
       "word": "bangunan",
       "status": "active",
-      "updated_at": "2026-11-18T14:19:41.330Z",
+      "updated_at": "2026-12-21T06:44:02.379Z",
       "display": "bangunan",
+      "cn": "建筑；建筑物",
+      "root": "bangun",
+      "root_cn": "建；起；醒",
       "last_review": "2026-11-18T14:19:41.266Z",
       "reasons": [
         "memory_dont"
@@ -6719,9 +6722,9 @@
     "mengenali": {
       "word": "mengenali",
       "status": "active",
-      "updated_at": "2026-12-20T14:12:14.748Z",
+      "updated_at": "2026-12-21T06:34:53.263Z",
       "display": "mengenali",
-      "cn": "认出；辨认出（凭特征认出来）",
+      "cn": "辨认、识别",
       "root": "kenal",
       "root_cn": "认识；熟悉",
       "last_wrong": "2026-12-20T14:12:14.725Z",
@@ -7030,15 +7033,20 @@
     "tindakan": {
       "word": "tindakan",
       "status": "active",
-      "updated_at": "2026-11-23T04:51:39.467Z",
+      "updated_at": "2026-12-21T06:41:40.064Z",
       "display": "tindakan",
-      "cn": "行动",
-      "last_review": "2026-11-23T04:51:39.404Z",
+      "cn": "行动；措施",
+      "last_wrong": "2026-12-21T06:41:40.019Z",
+      "last_review": "2026-12-21T06:41:40.019Z",
+      "source": "课程回想",
+      "source_date": "2026-12-21",
+      "session": "08:00",
       "reasons": [
-        "memory_dont"
+        "memory_dont",
+        "lesson_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 4
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "petugas": {
       "word": "petugas",
@@ -28865,13 +28873,13 @@
     "menanyakan": {
       "word": "menanyakan",
       "status": "active",
-      "updated_at": "2026-12-19T04:11:01.076Z",
+      "updated_at": "2026-12-21T07:00:35.809Z",
       "display": "menanyakan",
       "cn": "询问；问及某事",
       "root": "tanya",
       "root_cn": "问",
       "last_wrong": "2026-12-17T07:54:50.147Z",
-      "last_review": "2026-12-19T04:11:01.054Z",
+      "last_review": "2026-12-21T07:00:35.784Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -28880,7 +28888,7 @@
         "quick_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 1
+      "right_streak": 2
     },
     "menikmati": {
       "word": "menikmati",
@@ -33762,28 +33770,26 @@
     "kambuh": {
       "word": "kambuh",
       "status": "active",
-      "updated_at": "2026-12-14T03:02:53.341Z",
+      "updated_at": "2026-12-21T07:00:24.191Z",
       "display": "kambuh",
       "cn": "（老毛病）又犯了；复发",
       "root": "kambuh",
       "root_cn": "复发；又犯了",
       "last_wrong": "2026-12-10T14:27:11.505Z",
-      "last_review": "2026-12-14T03:02:53.315Z",
-      "reasons": [
-        "quick_wrong"
-      ],
+      "last_review": "2026-12-21T07:00:24.137Z",
+      "reasons": [],
       "wrong_count": 1,
-      "right_streak": 2
+      "right_streak": 3
     },
     "ngeledek": {
       "word": "ngeledek",
       "status": "active",
-      "updated_at": "2026-12-14T03:03:39.539Z",
+      "updated_at": "2026-12-21T07:00:43.842Z",
       "display": "ngeledek",
       "cn": "取笑；拿人开玩笑",
       "root": "ledek",
       "root_cn": "取笑",
-      "last_review": "2026-12-14T03:03:39.515Z",
+      "last_review": "2026-12-21T07:00:43.803Z",
       "source": "每日学习对话",
       "source_date": "2026-12-11",
       "session": "19:00",
@@ -33791,7 +33797,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 2
+      "right_streak": 3
     },
     "suruh": {
       "word": "suruh",
@@ -34065,9 +34071,12 @@
     "teras": {
       "word": "teras",
       "status": "active",
-      "updated_at": "2026-12-20T13:23:26.472Z",
+      "updated_at": "2026-12-21T07:00:49.791Z",
       "display": "teras",
-      "cn": "阳台",
+      "cn": "门廊；露台",
+      "root": "teras",
+      "root_cn": "门廊",
+      "last_review": "2026-12-21T07:00:49.775Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-20",
       "session": "08:00",
@@ -34075,7 +34084,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 0
+      "right_streak": 1
     }
   }
 }
