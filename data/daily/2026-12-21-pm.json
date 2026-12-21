@@ -1,0 +1,274 @@
+{
+  "date": "2026-12-21",
+  "session": "pm",
+  "time": "18:00",
+  "day": 122,
+  "title": "18:00 晚课｜Pilih Film untuk Sabtu · 给周六活动选电影",
+  "write_status": "lesson_complete",
+  "new_words": [],
+  "vocab": [
+    {
+      "word": "pasangan",
+      "display": "pasangan",
+      "audio_text": "pasangan",
+      "cn": "搭档；伴侣",
+      "en": "partner",
+      "root": "pasang",
+      "root_cn": "一对；安装",
+      "formation": "pasang＋-an。搭配：pasangan kerja、pasangan hidup。",
+      "example": "Rini dan Dimas biasanya jadi pasangan kerja saat ada acara kantor.",
+      "example_cn": "办公室有活动时，里妮和迪马斯通常搭档。",
+      "synonym_note": "作名词时 pasangan 可指一对中的另一方。pasang 作动词可指安装。",
+      "usage_note": "谈工作搭档，用 pasangan kerja；谈人生伴侣，用 pasangan hidup。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "pasang",
+      "display": "pasang",
+      "audio_text": "pasang",
+      "cn": "安装；装上",
+      "en": "put up; install",
+      "root": "pasang",
+      "root_cn": "安装；一对",
+      "formation": "基础词。搭配：pasang layar、pasang lampu。",
+      "example": "Sebelum film mulai, tolong pasang layar di depan.",
+      "example_cn": "电影开始前，请把幕布装在前面。",
+      "synonym_note": "pasang 在这里是动作；一双鞋里的 pasang 是量词，搭档用 pasangan。",
+      "usage_note": "交代任务时可直接说 Tolong pasang layar。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "memilah",
+      "display": "memilah",
+      "audio_text": "memilah",
+      "cn": "筛分；分类",
+      "en": "sort; separate",
+      "root": "pilah",
+      "root_cn": "分开；分类",
+      "formation": "meN-＋pilah，p 脱落。搭配：memilah sampah、memilah film berdasarkan usia。",
+      "example": "Rini memilah film berdasarkan usia penonton.",
+      "example_cn": "里妮按观众年龄给电影分类。",
+      "synonym_note": "memilah 强调按条件分组或筛分；memilih 强调选出要的那一个。",
+      "usage_note": "可以先 memilah 合适的候选，再 memilih 最终要放的一部。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "bepergian",
+      "display": "bepergian",
+      "audio_text": "bepergian",
+      "cn": "出门远行；外出",
+      "en": "travel; go away",
+      "root": "pergi",
+      "root_cn": "去；离开",
+      "formation": "ber-＋pergi＋-an。搭配：bepergian ke luar kota、bepergian sendiri。",
+      "example": "Kalau harus bepergian ke luar kota, kabari tim dulu.",
+      "example_cn": "如果要去外地，先跟团队说一声。",
+      "synonym_note": "pergi 泛指去某处；bepergian 更强调出行这件事。",
+      "usage_note": "说因公外出可用 bepergian untuk urusan kantor。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "beragam",
+      "display": "beragam",
+      "audio_text": "beragam",
+      "cn": "多样的；各式各样的",
+      "en": "varied",
+      "root": "ragam",
+      "root_cn": "种类；样式",
+      "formation": "ber-＋ragam。搭配：pilihan beragam、beragam jenis film。",
+      "example": "Pilihannya beragam, dari komedi sampai film laga.",
+      "example_cn": "选择很多，从喜剧到动作片都有。",
+      "synonym_note": "",
+      "usage_note": "可以说 pilihannya beragam，也可以把它放在名词前，如 beragam pilihan。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Kantormu mau mengadakan acara keluarga hari Sabtu. Kamu dan Rini bertemu di ruang rapat untuk membagi tugas. Kalian perlu memilih film yang bisa ditonton bersama anak-anak.",
+    "cn": "你们公司打算周六办一场家庭活动。你和里妮在会议室碰头分工。你们得选一部可以和孩子一起看的电影。"
+  },
+  "dialogue": {
+    "title": "Pilih Film untuk Sabtu · 给周六活动选电影",
+    "lines": [
+      {
+        "speaker": "你",
+        "id": "Bisa minta tolong pilah film untuk acara keluarga hari Sabtu?",
+        "cn": "能麻烦你筛一下周六家庭活动要放的电影吗？"
+      },
+      {
+        "speaker": "Rini",
+        "id": "Bisa. Pilihannya beragam, ada film misteri, film laga, dan komedi.",
+        "cn": "可以。选择挺多，有悬疑片、动作片和喜剧。"
+      },
+      {
+        "speaker": "你",
+        "id": "Tolong cek hak tayangnya sebelum kita pilih filmnya.",
+        "cn": "请在我们选片前查一下放映权。"
+      },
+      {
+        "speaker": "Rini",
+        "id": "Kalau hak tayangnya belum jelas, saya tanya tim hukum dulu.",
+        "cn": "如果放映权还不明确，我就先问法务团队。"
+      },
+      {
+        "speaker": "Rini",
+        "id": "Untuk urusan layar, pasangan kerja saya biasanya Dimas.",
+        "cn": "幕布这块儿，我通常和迪马斯搭档。"
+      },
+      {
+        "speaker": "你",
+        "id": "Kalau begitu, minta Dimas pasang layar setelah makan siang, ya.",
+        "cn": "那请迪马斯午饭后把幕布装好。"
+      },
+      {
+        "speaker": "Rini",
+        "id": "Dimas harus bepergian untuk urusan kantor. Sabtu dia masih di luar kota.",
+        "cn": "迪马斯得出差，周六还在外地。"
+      },
+      {
+        "speaker": "你",
+        "id": "Kalau begitu, saya yang pasang layar. Kamu fokus memilah filmnya saja.",
+        "cn": "那我来装幕布。你专心筛片就好。"
+      },
+      {
+        "speaker": "Rini",
+        "id": "Oke. Saya cari film yang memenuhi syarat dan nggak banyak adegan kekerasan.",
+        "cn": "好。我找符合要求、暴力镜头少的电影。"
+      },
+      {
+        "speaker": "你",
+        "id": "Kirim dua judul sebelum jam tiga, ya. Nanti kita pilih bareng.",
+        "cn": "三点前发两个片名给我，我们到时候一起选。"
+      }
+    ],
+    "twist": 6,
+    "practice": {
+      "role": "你",
+      "lines": [
+        {
+          "speaker": "你",
+          "id": "Bisa minta tolong pilah film buat hari Sabtu?",
+          "cn": "能麻烦你筛一下周六要放的片吗？"
+        },
+        {
+          "speaker": "Rini",
+          "id": "Bisa. Pilihannya beragam, termasuk komedi dan film misteri.",
+          "cn": "可以。选择挺多，包括喜剧和悬疑片。"
+        },
+        {
+          "speaker": "你",
+          "id": "Tolong cek hak tayangnya sebelum kita menentukan pilihan.",
+          "cn": "请在我们做决定前查一下放映权。"
+        },
+        {
+          "speaker": "Rini",
+          "id": "Dimas harus bepergian. Sabtu dia belum pulang.",
+          "cn": "迪马斯得出差，周六还没回来。"
+        },
+        {
+          "speaker": "你",
+          "id": "Saya yang pasang layar. Kirim dua judul sebelum jam tiga, ya.",
+          "cn": "我来装幕布。三点前把两个片名发给我。"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "主办方临时通知，厅里已有幕布，但只允许放二十分钟以内的片子。请同事重新筛片，查放映权，并约定交名单的时间。",
+      "frame": "Karena ……, kita nggak perlu pasang layar. Bisa minta tolong ……? Tolong cek hak tayangnya sebelum …….",
+      "reference_answer": "Karena layarnya sudah ada, kita nggak perlu pasang layar. Bisa minta tolong pilah film yang durasinya paling lama dua puluh menit? Tolong cek hak tayangnya sebelum kirim daftar judul jam dua.",
+      "reference_cn": "幕布已经有了，我们不用再装。能麻烦你筛出二十分钟以内的片子吗？请在两点发片单之前查一下放映权。"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Rini membagi film menjadi dua kelompok: cocok untuk anak dan khusus dewasa. Apa yang dia lakukan?",
+        "options": [
+          "Memilih satu film.",
+          "Memilah film.",
+          "Memutar film.",
+          "Menonton film."
+        ],
+        "answer_index": 1,
+        "answer": "Memilah film.",
+        "explain": "按适合的年龄分组用 memilah。memilih satu film 是选定一部。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Dimas pergi ke luar kota untuk urusan kantor dan baru pulang hari Minggu. Mana yang sesuai?",
+        "options": [
+          "Dimas harus pasang layar hari Sabtu.",
+          "Dimas bekerja di rumah hari Sabtu.",
+          "Dimas harus bepergian.",
+          "Dimas sudah pulang hari Jumat."
+        ],
+        "answer_index": 2,
+        "answer": "Dimas harus bepergian.",
+        "explain": "bepergian 指出行。迪马斯周日才回，不能推断他周六在家或负责装幕布。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Rini dan Dimas biasanya jadi ___ kerja saat ada acara kantor.（搭档）",
+        "answer": "pasangan",
+        "explain": "pasangan kerja 是工作搭档。pasang 作动词可以表示安装。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列：请在电影开始前把幕布装好。",
+        "tokens": [
+          "Tolong",
+          "pasang",
+          "layar",
+          "sebelum",
+          "film",
+          "mulai."
+        ],
+        "answer": "Tolong pasang layar sebelum film mulai.",
+        "answer_cn": "请在电影开始前把幕布装好。",
+        "explain": "Tolong 后接要做的事，sebelum 后接必须赶在其前的事件。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "memilah",
+      "pasang",
+      "pasangan"
+    ],
+    "patterns": [
+      {
+        "pattern": "Bisa minta tolong …?",
+        "cn": "能麻烦你……吗？",
+        "example": "Bisa minta tolong pilah film untuk acara keluarga hari Sabtu?",
+        "example_cn": "能麻烦你筛一下周六家庭活动要放的电影吗？",
+        "function": "assign-task"
+      },
+      {
+        "pattern": "Tolong … sebelum …",
+        "cn": "请在……之前……",
+        "example": "Tolong cek hak tayangnya sebelum kita pilih filmnya.",
+        "example_cn": "请在我们选片前查一下放映权。",
+        "function": "assign-task"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "work",
+    "day_role": "core"
+  }
+}
