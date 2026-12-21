@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-21",
+  "session": "am",
+  "time": "08:00",
+  "day": 122,
+  "title": "08:00 早课｜Meja di Teras · 门廊上的桌子",
+  "vocab": [
+    {
+      "word": "teras",
+      "cn": "门廊；露台",
+      "en": "terrace",
+      "root": "teras",
+      "root_cn": "门廊",
+      "formation": "本义为房屋外的门廊或露台。搭配：teras depan、duduk di teras。",
+      "example": "Di teras depan, tim menaruh meja untuk promosi.",
+      "example_cn": "团队在前面的门廊放了一张促销用的桌子。",
+      "synonym_note": "teras 通常与房屋相连；halaman 指屋前或屋旁的院子。",
+      "display": "teras",
+      "audio_text": "teras",
+      "is_oral_new": false
+    },
+    {
+      "word": "patokan",
+      "cn": "参照；基准",
+      "en": "reference point",
+      "root": "patok",
+      "root_cn": "标桩；标定",
+      "formation": "patok＋-an。搭配：jadi patokan、patokan harga。",
+      "example": "Harga tas yang paling laku bisa jadi patokan.",
+      "example_cn": "最好卖的包的价格可以作为参考。",
+      "synonym_note": "patokan 提供参照；target 指要达到的目标。",
+      "display": "patokan",
+      "audio_text": "patokan",
+      "is_oral_new": false
+    },
+    {
+      "word": "remaja",
+      "cn": "青少年",
+      "en": "teenager",
+      "root": "remaja",
+      "root_cn": "青少年",
+      "formation": "基础词。搭配：anak remaja、untuk remaja。",
+      "example": "Dari penelitian kecil itu, tim tahu tas mana yang lebih disukai remaja.",
+      "example_cn": "通过那项小调查，团队知道了青少年更喜欢哪款包。",
+      "synonym_note": "",
+      "display": "remaja",
+      "audio_text": "remaja",
+      "is_oral_new": false
+    },
+    {
+      "word": "perpaduan",
+      "cn": "搭配；融合",
+      "en": "combination",
+      "root": "padu",
+      "root_cn": "协调；合一",
+      "formation": "per-＋padu＋-an。搭配：perpaduan warna、perpaduan rasa。",
+      "example": "Rina suka perpaduan warna biru dan perak pada tas itu.",
+      "example_cn": "丽娜喜欢那个包的蓝色和银色搭配。",
+      "synonym_note": "",
+      "display": "perpaduan",
+      "audio_text": "perpaduan",
+      "is_oral_new": false
+    },
+    {
+      "word": "sembuh",
+      "cn": "病愈；伤愈",
+      "en": "to recover",
+      "root": "sembuh",
+      "root_cn": "痊愈",
+      "formation": "基础词。搭配：sudah sembuh、sembuh dari sakit。",
+      "example": "Dimas baru sembuh dari flu dan hari ini sudah masuk kerja.",
+      "example_cn": "迪马斯刚从流感中康复，今天已经来上班了。",
+      "synonym_note": "sembuh 指病伤痊愈；merasa lebih baik 只是感觉好些了。",
+      "display": "sembuh",
+      "audio_text": "sembuh",
+      "is_oral_new": false
+    },
+    {
+      "word": "tindakan",
+      "cn": "行动；措施",
+      "en": "action",
+      "root": "tindak",
+      "root_cn": "行动",
+      "formation": "tindak＋-an。搭配：mengambil tindakan、tindakan cepat。",
+      "example": "Manajer akan mengambil tindakan kalau pintu keluar tertutup barang.",
+      "example_cn": "如果出口被东西堵住，经理会采取措施。",
+      "synonym_note": "",
+      "display": "tindakan",
+      "audio_text": "tindakan",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "patokan",
+    "remaja",
+    "perpaduan",
+    "sembuh",
+    "tindakan"
+  ],
+  "review_vocab": [
+    "bangunan",
+    "membangun",
+    "penyimpanan",
+    "mengenali",
+    "canggung"
+  ],
+  "sentences": [
+    {
+      "text": "Tolong cek teras sebelum toko buka.",
+      "cn": "请在开店前检查一下门廊。"
+    },
+    {
+      "text": "Bisa minta tolong cek ruang penyimpanan?",
+      "cn": "能麻烦你检查一下储物间吗？"
+    },
+    {
+      "text": "Aku masih canggung, tapi nggak sungkan minta bantuan sama Rina.",
+      "cn": "我还有点拘谨，不过找丽娜帮忙不会不好意思。（nggak = tidak，minta bantuan sama = minta bantuan kepada）"
+    },
+    {
+      "text": "Rina bisa mengenali tas yang biasa dibeli remaja.",
+      "cn": "丽娜能认出青少年常买的那款包。"
+    },
+    {
+      "text": "Pemilik toko menyatakan bahwa tim boleh membangun rak kecil di belakang bangunan.",
+      "cn": "店主表示团队可以在楼后搭一个小架子。"
+    }
+  ],
+  "reading": {
+    "title": "Meja di Teras · 门廊上的桌子",
+    "text": "Senin pagi, Rina dan Dimas menyiapkan meja untuk promosi di teras toko tas. Dimas baru sembuh dari flu. Ia masih agak canggung karena selama ia sakit, Rina mengubah letak barang di ruang penyimpanan. “Bisa minta tolong ambil tas biru di rak bawah?” kata Rina.\n\nDimas langsung mengenali tas itu dari perpaduan warna biru dan perak. Model itu paling laku di kalangan remaja, jadi Rina ingin memakainya sebagai patokan saat memilih tas lain untuk meja depan.\n\nSaat membawa tas ke depan, Dimas melihat sebuah kardus menutup jalan ke pintu. Ia segera mengambil tindakan. Ia memindahkan kardus itu ke belakang meja kasir, lalu memberi tahu Rina. Ketika toko buka, pengunjung bisa masuk tanpa harus berjalan memutar.",
+    "cn": "周一早上，丽娜和迪马斯在包店的门廊布置促销桌。迪马斯刚从流感中康复。他还有些不自在，因为他生病期间，丽娜调整了储物间里东西的位置。“能麻烦你从下层架子拿一下那个蓝色的包吗？”丽娜说。\n\n迪马斯一眼就凭蓝色和银色的搭配认出了那个包。这个款式在青少年里卖得最好，所以丽娜想以它为参照，为门口的桌子再选几款包。\n\n把包拿到前面时，迪马斯看到一个纸箱堵住了通往门口的路。他马上采取行动，把纸箱挪到收银台后面，然后告诉丽娜。开门时，顾客不用绕路就能进店。"
+  },
+  "quiz": [
+    {
+      "question": "Bagaimana Dimas membuat jalan ke pintu lebih mudah dilewati?",
+      "options": [
+        "Ia memindahkan meja ke teras.",
+        "Ia membawa tas biru ke rak bawah.",
+        "Ia memindahkan kardus ke belakang meja kasir.",
+        "Ia memindahkan kardus ke ruang penyimpanan."
+      ],
+      "answer_index": 2,
+      "answer": "Ia memindahkan kardus ke belakang meja kasir.",
+      "explain": "迪马斯把挡路的纸箱挪到了收银台后面。桌子本来就在门廊，拿包并不能清出通道，纸箱也没被搬到储物间。"
+    },
+    {
+      "question": "我还认不出那款蓝色的包。",
+      "options": [
+        "Saya sudah bisa mengenali tas biru itu.",
+        "Saya belum bisa mengenali tas biru itu.",
+        "Saya belum bisa mengenali tas merah itu.",
+        "Saya belum bisa memilih tas biru itu."
+      ],
+      "answer_index": 1,
+      "answer": "Saya belum bisa mengenali tas biru itu.",
+      "explain": "belum bisa 是“还不能”，mengenali 是“认出”。其他项分别变成已经能、红色的包、还不能挑选。聊天时也常说 belum bisa kenali。",
+      "kind": "zh2id",
+      "target": "mengenali",
+      "point": "belum bisa 和 mengenali"
+    },
+    {
+      "question": "请在开店前检查一下门廊。",
+      "options": [
+        "Tolong cek teras sebelum toko tutup.",
+        "Tolong cek teras setelah toko buka.",
+        "Tolong bersihkan teras sebelum toko buka.",
+        "Tolong cek teras sebelum toko buka."
+      ],
+      "answer_index": 3,
+      "answer": "Tolong cek teras sebelum toko buka.",
+      "explain": "cek teras 是检查门廊，sebelum toko buka 是开店前。其他项分别变成关店前、开店后、打扫门廊。cek 在这里是日常说法。",
+      "kind": "zh2id",
+      "target": "teras",
+      "point": "sebelum 和 setelah 表示的先后顺序"
+    }
+  ],
+  "output": {
+    "task": "你是丽娜。下雨了，你要请迪马斯开店前检查门廊，把桌子搬进屋，并告诉他选包的参照。",
+    "frame": "Tolong cek …… sebelum toko buka. Kalau hujan, tolong pindahkan meja ke dalam. Pakai tas biru sebagai …… saat memilih tas lain.",
+    "reference_answer": "Tolong cek teras sebelum toko buka. Kalau hujan, tolong pindahkan meja ke dalam. Pakai tas biru sebagai patokan saat memilih tas lain.",
+    "reference_cn": "请在开店前检查一下门廊。如果下雨，请把桌子搬进屋。挑其他包时，以那个蓝色的包为参照。"
+  },
+  "review": [
+    "三秒回想：门廊、参照、青少年、搭配、痊愈、措施，各怎么说？",
+    "看到 bangunan 想“建筑物”，看到 membangun 想“建造”。说“以这个价格为参照”，用 jadikan harga ini sebagai patokan。",
+    "门口有东西挡路。试着用 tindakan 说你会采取什么措施。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "id": "bangunan",
+        "cn": "建筑物"
+      },
+      {
+        "id": "membangun",
+        "cn": "建造"
+      },
+      {
+        "id": "penyimpanan",
+        "cn": "存放；储存"
+      },
+      {
+        "id": "mengenali",
+        "cn": "认出；辨认"
+      },
+      {
+        "id": "canggung",
+        "cn": "拘谨；不自在"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "bangunan",
+            "cn": "建筑物"
+          },
+          {
+            "id": "membangun",
+            "cn": "建造"
+          }
+        ],
+        "note": "同根 bangun。bangunan 是作为实体的建筑物；membangun 是建造，可以接 rak、rumah 等作宾语。"
+      }
+    ]
+  },
+  "story": {
+    "series": "Toko Tas Rina · 丽娜的包店",
+    "episode": 1
+  },
+  "lesson_focus": {
+    "words": [
+      "teras",
+      "patokan",
+      "remaja"
+    ],
+    "patterns": [
+      {
+        "pattern": "Tolong … sebelum …",
+        "cn": "请在……之前……",
+        "example": "Tolong cek teras sebelum toko buka.",
+        "example_cn": "请在开店前检查一下门廊。",
+        "function": "assign-task"
+      },
+      {
+        "pattern": "Bisa minta tolong …?",
+        "cn": "能麻烦你……吗？",
+        "example": "Bisa minta tolong cek ruang penyimpanan?",
+        "example_cn": "能麻烦你检查一下储物间吗？",
+        "function": "assign-task"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "work",
+    "day_role": "core"
+  }
+}
