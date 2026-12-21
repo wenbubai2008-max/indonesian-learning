@@ -53,7 +53,7 @@ cd ~/Projects/indonesian-learning-tts/voice-service
 gcloud run deploy indo-voice --source . --region asia-southeast2 \
   --project delta-env-518407-t0 \
   --service-account voice-tts-runner@delta-env-518407-t0.iam.gserviceaccount.com \
-  --min-instances 0 --max-instances 1 --cpu 1 --memory 512Mi \
+  --min-instances 0 --max-instances 1 --min 0 --max 1 --cpu 1 --memory 512Mi \
   --timeout 60 --concurrency 10 --allow-unauthenticated \
   --set-secrets ACCESS_PASSWORD_HASH=indo-voice-access-password-hash:latest,SESSION_SIGNING_KEY=indo-voice-session-signing-key:latest \
   --set-env-vars GOOGLE_CLOUD_PROJECT=delta-env-518407-t0,BASELINE_PERIOD=2026-12,BASELINE_CHIRP=20000,BASELINE_WAVENET=5000
@@ -63,4 +63,4 @@ gcloud run deploy indo-voice --source . --region asia-southeast2 \
 
 ## 成本提示
 
-min-instances=0、max-instances=1；空闲不计费，冷启动约数秒。TTS 在免费额度内为 0，安全上限保证不越过免费池。另有结算预算告警（IDR 10,000，50/90/100% 阈值）兜底，但预算只告警不自动停服，真正的硬闸是本服务的额度预留。
+min-instances=0、max-instances=1（修订级），且服务级 --min 0 --max 1（控制台显示的实例上限，缺省 20，部署必须显式设置）；空闲不计费，冷启动约数秒。TTS 在免费额度内为 0，安全上限保证不越过免费池。另有结算预算告警（IDR 10,000，50/90/100% 阈值）兜底，但预算只告警不自动停服，真正的硬闸是本服务的额度预留。
