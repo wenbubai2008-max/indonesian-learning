@@ -89,18 +89,18 @@
     return sec(wk?'📝 本周小测':(t.title||'当日小测 · 5–8分钟'),h,'dailyLightTest');
   }
 
-  function taskHtml(it,i){
+  function taskHtml(it,i,withSpeech=false){
     const task=it.task||it.prompt||'';
     const ans=it.reference_answer||it.answer||'';
     const cn=it.reference_cn||it.answer_cn||'';
     // 2026-11-16 (REVIEW-PHASE.md 3.1): a slim review-phase twist task carries a sentence frame to fill in before the answer.
     const frame=it.frame?`<div class="dailyLightFrame"><span>句子骨架 · 把 …… 换成你的话，说出来或写下来</span>${esc(it.frame)}</div>`:'';
-    return `<div class="dailyFixItem"><b>${i+1}. ${esc(task)}</b>${frame}${ans?`<br><button class="dailyFixToggle" onclick="this.parentElement.classList.toggle('dailyFixOpen')">参考答案</button><div class="dailyFixAnswer"><div class="dailyFixId">${esc(ans)}</div>${cn?`<div class="dailyFixCnLine">${esc(cn)}</div>`:''}</div>`:''}</div>`;
+    return `<div class="dailyFixItem"><b>${i+1}. ${esc(task)}</b>${frame}${ans?`<br><button class="dailyFixToggle" onclick="this.parentElement.classList.toggle('dailyFixOpen')">参考答案</button><div class="dailyFixAnswer"><div class="dailyFixId">${esc(ans)}${withSpeech&&String(ans).trim()?` <button type="button" class="rcSay" data-rc-say="${esc(ans)}" aria-label="朗读参考答案">🔊</button>`:''}</div>${cn?`<div class="dailyFixCnLine">${esc(cn)}</div>`:''}</div>`:''}</div>`;
   }
   function rewriteHtml(x){
     const rw=Array.isArray(x.rewrite)?x.rewrite.filter(r=>!(r&&r.kind==='challenge')):[];
     if(!rw.length)return '';
-    return sec('主动改写 · 应用练习',rw.map(taskHtml).join(''),'dailyLightExtra dailyRewritePatch');
+    return sec('主动改写 · 应用练习',rw.map((it,i)=>taskHtml(it,i,true)).join(''),'dailyLightExtra dailyRewritePatch');
   }
   // 2026-11-22 (user decision): the Sunday open-speaking challenge gets its own section with the week's three steps.
   function challengeHtml(x,fnNames){

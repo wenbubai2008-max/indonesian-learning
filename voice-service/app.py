@@ -27,6 +27,7 @@ VOICES = {
     "id-ID-Chirp3-HD-Aoede": "chirp",
     "id-ID-Chirp3-HD-Kore": "chirp",
     "id-ID-Chirp3-HD-Zephyr": "chirp",
+    "id-ID-Chirp3-HD-Puck": "chirp",
     "id-ID-Wavenet-A": "wavenet",
     "id-ID-Wavenet-D": "wavenet",
     "id-ID-Wavenet-C": "wavenet",
@@ -297,7 +298,7 @@ def initial_quota(period):
 
 
 def quota_view(period, data):
-    out = {"period": period}
+    out = {"period": period, "voices": list(VOICES)}
     for model in ("chirp", "wavenet"):
         used = int(data.get(f"{model}_used", 0))
         out[model] = {

@@ -772,7 +772,8 @@ try {
   voiceOk(!/workers\.dev|msedgeservices|translate_tts|speechSynthesis|SpeechSynthesisUtterance|GadisNeural/.test(pronunciation), 'pronunciation module has no Edge, local-voice, or Translate-TTS fallback');
   voiceOk(pronunciation.includes('window.speak=') && pronunciation.includes('window.speakIndonesianTracked=') && pronunciation.includes('window.speakLongIndonesian=') && pronunciation.includes('window.stopIndonesianSpeech=') && pronunciation.includes('window.prewarmIndonesianVoice=') && pronunciation.includes('window.indonesianVoiceProfile'), 'pronunciation module keeps the global speak contract');
   voiceOk(pronunciation.includes("SETTINGS_KEY='indo_voice_settings_v1'") && pronunciation.includes("SESSION_KEY='indo_voice_session_v1'"), 'voice settings/session use the documented storage keys');
-  voiceOk(indexHtml.includes('id="voiceSettingsBtn"') && indexHtml.includes('pronunciation-fix.js?v=20261221-gtts1') && read('books/index.html').includes('pronunciation-fix.js?v=20261221-gtts1') && read('root-families/index.html').includes('pronunciation-fix.js?v=20261221-gtts1'), 'homepage voice-settings button is static HTML and all three pages load the same pronunciation version');
+  const voiceVersion='pronunciation-fix.js?v='+require('crypto').createHash('sha256').update(pronunciation).digest('hex').slice(0,12);
+  voiceOk(indexHtml.includes('id="voiceSettingsBtn"') && indexHtml.includes(voiceVersion) && read('books/index.html').includes(voiceVersion) && read('root-families/index.html').includes(voiceVersion), 'homepage voice-settings button is static HTML and all three pages load the same pronunciation version');
   voiceOk(!/SpeechSynthesisUtterance|translate_tts/.test(read('data/deep-teach.js')+read('data/vocab-controller-20260917.js')), 'deep-teach and vocab controller have no local/Translate voice fallback');
   if(process.env.GUARD_BASELINE_TREE!=='1'){
     try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-listening-playback.js')],{stdio:'pipe'});ok(true,'listening playback starts the clock only after audio, cancelled requests cannot restart old speech');}
@@ -891,10 +892,14 @@ try {
     try{
       const cut=(a,b)=>{const start=hv.indexOf(a),end=hv.indexOf(b,start+1);if(start<0||end<0)throw new Error('missing renderer '+a);return hv.slice(start,end)};
       vm.createContext(ctx);
-      vm.runInContext(cut('function rcOldWords(x)','function rcMeaning(x,w)')+cut('function rcSetup(x)','function vcRcCls(w)')+cut('function rcReading(html,R)','if(!window.__rcRecallBound)')+cut('function readingBody(x,f)','// 2026-11-16 (user decision, REVIEW-PHASE.md 2.1)')+';this.setup=rcSetup;this.render=readingBody;',ctx);
+      vm.runInContext(cut('function rcOldWords(x)','function rcMeaning(x,w)')+cut('function rcSetup(x)','function vcRcCls(w)')+cut('function rcReading(html,R)','if(!window.__rcRecallBound)')+cut('const sentSay=','// 2026-11-16 (user decision, REVIEW-PHASE.md 2.1)')+';this.setup=rcSetup;this.render=readingBody;',ctx);
       const base={date:'2026-12-15',session:'am',phase:{theme_id:'housing'},vocab:[{word:'deposit'}],cycle_vocab:[],review_vocab:['basah'],reading:{text:'Dinding masih basah.',cn:'墙还湿着。'}};
       const a=ctx.setup(base),html=ctx.render(base,null);
       ok(a&&a.cards.size===0&&a.peek.has('basah')&&html.includes('data-rc-cn-toggle')&&html.includes('dailyFixTranslation rcFold')&&html.includes('data-rc-peek="basah"'),'review reading: zero old cards still folds Chinese and enables review-word lookup');
+      const paragraphs={...base,reading:{text:'Dinding masih basah.\n\nSaya tunggu.',cn:'中文'}};
+      const paraHtml=ctx.render(paragraphs,null);
+      ok((paraHtml.match(/aria-label="朗读本段"/g)||[]).length===2&&paraHtml.includes('data-rc-say="Dinding masih basah."')&&paraHtml.includes('data-rc-say="Saya tunggu."')&&!paraHtml.includes('朗读全文'),'AM reading: one pronunciation button per original paragraph');
+      ok(ctx.render({...paragraphs,session:'pm'},null).includes('朗读全文'),'PM reading retains full-text pronunciation');
       const mixed={...base,cycle_vocab:['deposit']},m=ctx.setup(mixed);
       ok(m&&m.cards.has('deposit')&&m.peek.has('basah')&&ctx.render(mixed,null).includes('data-rc-cn-toggle'),'review reading: mixed old/new cards retain existing recall');
       const empty={...base,review_vocab:[]};
