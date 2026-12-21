@@ -794,6 +794,9 @@ try {
   ok(/function selfCheckHtml\(items\)/.test(light) && !/function selfCheckHtml\([^)]*\)\{return ''/.test(light), 'PM self_check is rendered');
   ok(/x\.review\.steps/.test(light) && /x\.review\.items/.test(light), 'PM final review renders steps and legacy items');
   ok(/am\.review_vocab/.test(light), 'same-day AM review_vocab is recognized for application marker');
+  if(process.env.GUARD_BASELINE_TREE!=='1'){
+    ok(light.includes('out.appendChild(btn)')&&light.includes('wrap.appendChild(btn)')&&light.includes('Array.from(out.querySelectorAll(\'.dailyLightToken\')'),'sentence ordering moves actual clickable token instances both ways');
+  }
 
   validateRecentDailyWindow();
   validateLatestAm();

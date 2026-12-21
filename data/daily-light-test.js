@@ -7,7 +7,7 @@
   if(!document.getElementById('dailyLightPatchStyle')){
     const st=document.createElement('style');
     st.id='dailyLightPatchStyle';
-    st.textContent='.dailyAmTaught{display:block;margin:0 0 6px;color:#3157d5;font-weight:800}.dailyLightToken{width:auto!important;min-width:72px!important}.dailyLightOrderOut{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.dailyLightExtra .dailyFixAnswer{margin-top:8px}.dailyLightSelf{margin-top:12px;padding:10px 12px;background:#f8faff;border-radius:10px}.dailyLightFrame{margin:9px 0 4px;padding:9px 12px;background:#f6f8fc;border:1px dashed #c9d4e6;border-radius:10px;color:#1e3a8a;font-weight:600;line-height:1.7}.dailyLightFrame span{display:block;font-size:12.5px;font-weight:500;color:#667085;margin-bottom:2px}.dailyLightSelf ul{margin:7px 0 0;padding-left:20px}.dailyLightSelf li{margin:4px 0}.dailyLightStuck{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:5px 0 2px;font-size:12px;color:#667085}.dailyLightStuck button{border:1px solid #dce3ef;background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;color:#3b465b;cursor:pointer}.dailyLightStuck button.done{background:#fff4e5;border-color:#f5c27a;color:#7a4b00}.dailyWeekWords{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.dailyWeekWords span{padding:3px 10px;border-radius:999px;background:#eef3ff;color:#3157d5;font-weight:700;font-size:14px}.dailyChallengeSteps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;font-weight:700}.dailyChallengeSteps span{padding:3px 10px;border-radius:999px;background:#fff4e5;color:#b45309}.dailyChallengeSteps em{font-style:normal;color:#9ca3af}';
+    st.textContent='.dailyAmTaught{display:block;margin:0 0 6px;color:#3157d5;font-weight:800}.dailyLightToken{width:auto!important;min-width:72px!important}.dailyLightOrderOut{display:flex;gap:7px;flex-wrap:wrap;align-items:center;align-content:flex-start}.dailyLightOrderOut .dailyLightToken{background:#eef3ff;border-color:#b9c9ef;color:#3157d5}.dailyLightTokenWrap{min-height:42px;align-items:flex-start}.dailyLightExtra .dailyFixAnswer{margin-top:8px}.dailyLightSelf{margin-top:12px;padding:10px 12px;background:#f8faff;border-radius:10px}.dailyLightFrame{margin:9px 0 4px;padding:9px 12px;background:#f6f8fc;border:1px dashed #c9d4e6;border-radius:10px;color:#1e3a8a;font-weight:600;line-height:1.7}.dailyLightFrame span{display:block;font-size:12.5px;font-weight:500;color:#667085;margin-bottom:2px}.dailyLightSelf ul{margin:7px 0 0;padding-left:20px}.dailyLightSelf li{margin:4px 0}.dailyLightStuck{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:5px 0 2px;font-size:12px;color:#667085}.dailyLightStuck button{border:1px solid #dce3ef;background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;color:#3b465b;cursor:pointer}.dailyLightStuck button.done{background:#fff4e5;border-color:#f5c27a;color:#7a4b00}.dailyWeekWords{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.dailyWeekWords span{padding:3px 10px;border-radius:999px;background:#eef3ff;color:#3157d5;font-weight:700;font-size:14px}.dailyChallengeSteps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;font-weight:700}.dailyChallengeSteps span{padding:3px 10px;border-radius:999px;background:#fff4e5;color:#b45309}.dailyChallengeSteps em{font-style:normal;color:#9ca3af}';
     document.head.appendChild(st);
   }
 
@@ -58,7 +58,7 @@
   }
   const orderCnFallback={'sebaiknya kita cek arah lagi dulu':'我们最好先再确认一下方向。'};
   function orderCn(it){const explicit=String(it.answer_cn||'').trim();if(explicit)return explicit;return orderCnFallback[norm(it.answer||'')]||'';}
-  function tokenButtons(tokens){return shuffleTokens(tokens).map(t=>`<button type="button" class="dailyFixChoice dailyLightToken" data-token="${esc(t)}" onclick="dailyLightPick(this)">${esc(t)}</button>`).join('')}
+  function tokenButtons(tokens){return shuffleTokens(tokens).map(t=>`<button type="button" class="dailyFixChoice dailyLightToken" data-token="${esc(t)}" title="点击加入答案" onclick="dailyLightPick(this)">${esc(t)}</button>`).join('')}
   function orderPrompt(it){
     const p=String(it.prompt||'').trim();
     if(/按照中文|根据中文/.test(p)&&!p.includes('/'))return p;
@@ -144,7 +144,16 @@
 
   window.dailyLightChoice=function(btn,ok,explain){const box=btn.closest('.dailyFixItem');if(!box||box.dataset.done)return;box.dataset.done='1';box.querySelectorAll('.dailyFixChoice').forEach(b=>{b.disabled=true});box.querySelectorAll(correctSelector).forEach(b=>b.classList.add('correct'));if(!ok)btn.classList.add('wrong');const fb=box.querySelector('.dailyFixFeedback');if(fb){fb.textContent=(ok?'答对了。':'答错了。')+(explain||'');fb.classList.add('show')}};
   window.dailyLightFillCheck=function(btn,answer,cn){const box=btn.closest('.dailyFixItem'),inp=box.querySelector('.dailyLightFill'),fb=box.querySelector('.dailyFixFeedback');if(!inp||!fb)return;const ok=norm(inp.value)===norm(answer);inp.disabled=true;btn.disabled=true;fb.innerHTML=ok?'答对了。':`参考答案：<b>${esc(answer)}</b>${cn?`<div class="dailyFixCnLine">${esc(cn)}</div>`:''}`;fb.classList.add('show')};
-  window.dailyLightPick=function(btn){const box=btn.closest('.dailyLightOrder'),out=box.querySelector('.dailyLightOrderOut'),arr=JSON.parse(box.dataset.order||'[]');arr.push(btn.dataset.token||'');box.dataset.order=JSON.stringify(arr);btn.disabled=true;out.textContent=arr.join(' ')};
+  window.dailyLightPick=function(btn){
+    const box=btn.closest('.dailyLightOrder');if(!box)return;
+    const wrap=box.querySelector('.dailyLightTokenWrap'),out=box.querySelector('.dailyLightOrderOut');
+    if(!wrap||!out)return;
+    if(btn.parentElement===wrap){out.appendChild(btn);btn.title='点击退回词块'}
+    else if(btn.parentElement===out){wrap.appendChild(btn);btn.title='点击加入答案'}
+    else return;
+    box.dataset.order=JSON.stringify(Array.from(out.querySelectorAll('.dailyLightToken'),b=>b.dataset.token||''));
+    const fb=box.querySelector('.dailyFixFeedback');if(fb){fb.classList.remove('show');fb.textContent=''}
+  };
   window.dailyLightOrderReset=function(btn){const box=btn.closest('.dailyLightOrder');box.dataset.order='[]';box.querySelector('.dailyLightOrderOut').textContent='';const wrap=box.querySelector('.dailyLightTokenWrap');if(wrap){let tokens=[];try{tokens=JSON.parse(wrap.dataset.tokens||'[]')}catch(e){}wrap.innerHTML=tokenButtons(tokens)}const fb=box.querySelector('.dailyFixFeedback');if(fb){fb.classList.remove('show');fb.textContent=''}};
   window.dailyLightOrderCheck=function(btn,answer,cn){const box=btn.closest('.dailyLightOrder'),arr=JSON.parse(box.dataset.order||'[]'),fb=box.querySelector('.dailyFixFeedback'),ok=norm(arr.join(' '))===norm(answer);fb.innerHTML=ok?'顺序正确。':`参考答案：<b>${esc(answer)}</b>${cn?`<div class="dailyFixCnLine">${esc(cn)}</div>`:''}`;fb.classList.add('show')};
   window.dailyLightSelf=function(btn,key,val){try{localStorage.setItem('daily_light_self_'+key,val)}catch(e){}btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('correct'));btn.classList.add('correct')};
