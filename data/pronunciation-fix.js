@@ -16,12 +16,14 @@
   const MEMORY_CACHE_MAX_BYTES=20*1024*1024;
   const IDB_CACHE_MAX_ITEMS=300;
   const IDB_CACHE_MAX_BYTES=50*1024*1024;
-  // auto = 后端优先 Chirp 3 HD，额度到安全上限后由后端自动切换；其余六个为可手动选的音色。
+  // auto = 后端优先 Chirp 3 HD，额度到安全上限后由后端自动切换；其余七个为可手动选的音色。
+  const PUCK='id-ID-Chirp3-HD-Puck';
   const VOICES=[
     {id:'auto',label:'自动选择',gender:'',model:'优先 Chirp 3 HD，额度不足时自动切换'},
     {id:'id-ID-Chirp3-HD-Aoede',label:'Aoede',gender:'女声',model:'Chirp 3 HD'},
     {id:'id-ID-Chirp3-HD-Kore',label:'Kore',gender:'女声',model:'Chirp 3 HD'},
     {id:'id-ID-Chirp3-HD-Zephyr',label:'Zephyr',gender:'女声',model:'Chirp 3 HD'},
+    {id:PUCK,label:'Puck',gender:'男声',model:'Chirp 3 HD'},
     {id:'id-ID-Wavenet-A',label:'WaveNet A',gender:'女声',model:'WaveNet'},
     {id:'id-ID-Wavenet-D',label:'WaveNet D',gender:'女声',model:'WaveNet'},
     {id:'id-ID-Wavenet-C',label:'WaveNet C',gender:'男声',model:'WaveNet'}
@@ -37,6 +39,7 @@
   let settings=loadSettings();
   let lastActualVoice='';
   let lastQuota=null;
+  let puckAvailable=false;
   let lastQuotaHeaders=null;
   let authPromise=null;
   let closeAuthDialog=null;
@@ -806,6 +809,8 @@
         const data=await res.json().catch(()=>null);
         lastQuota=normalizeQuota(data);
         if(!lastQuota)throw voiceError('bad-quota','额度服务返回异常，请稍后重试。');
+        puckAvailable=Array.isArray(data.voices)&&data.voices.includes(PUCK);
+        syncSettingsUi();
         renderQuotaData();
         return true;
       }catch(err){
@@ -838,7 +843,7 @@
     const voiceRows=VOICES.map(v=>
       '<label class="iv-voice"><input type="radio" name="ivVoice" value="'+esc(v.id)+'">'+
       '<span class="iv-voice-main"><b>'+esc(v.id==='auto'?'自动选择（默认）':v.label)+'</b>'+
-      '<small>'+esc([v.gender,v.model].filter(Boolean).join(' · '))+(v.id==='auto'?'':' · '+esc(v.id))+'</small></span>'+
+      '<small>'+esc([v.gender,v.model].filter(Boolean).join(' · '))+(v.id==='auto'?'':' · '+esc(v.id))+'</small>'+(v.id===PUCK?'<small data-iv-puck-status>刷新额度以确认后端支持</small>':'')+'</span>'+
       '<button type="button" class="iv-preview" data-iv-preview="'+esc(v.id)+'">试听</button></label>'
     ).join('');
     const ratePills=RATES.map(r=>
@@ -889,7 +894,12 @@
     if(!settingsEl)return;
     settingsEl.querySelectorAll('input[name="ivVoice"]').forEach(input=>{
       input.checked=input.value===settings.voice;
+      if(input.value===PUCK)input.disabled=!puckAvailable;
     });
+    const puckPreview=settingsEl.querySelector('[data-iv-preview="'+PUCK+'"]');
+    if(puckPreview)puckPreview.disabled=!puckAvailable;
+    const puckStatus=settingsEl.querySelector('[data-iv-puck-status]');
+    if(puckStatus){puckStatus.hidden=puckAvailable;puckStatus.textContent=lastQuota?'等待语音后端更新':'刷新额度以确认后端支持';}
     settingsEl.querySelectorAll('input[name="ivRate"]').forEach(input=>{
       input.checked=Number(input.value)===settings.rate;
     });

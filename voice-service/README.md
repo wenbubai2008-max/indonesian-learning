@@ -9,9 +9,9 @@
 | `GET /healthz`（run.app 域名下用 `GET /health`） | 无 | 健康检查，不消耗额度。注：Google Frontend 会拦截 run.app 域名上精确的 `/healthz` 路径返回其自有 404，故提供等价别名 `/health`；绑自定义域名后 `/healthz` 本身可用 |
 | `POST /auth` `{password}` | 无 | 校验访问密码，返回 `{token, expires_at}`（永久有效，撤销/换密码才失效） |
 | `POST /tts` `{text, voice, rate}` | Bearer token | 返回 `audio/mpeg`；响应头 `X-Voice-Actual` / `X-Model-Actual` / `X-Quota-Switched` / `X-Chars-Charged` 及两模型已用/剩余安全额度 |
-| `GET /quota` | Bearer token | 当月（America/Los_Angeles）两模型 used / 官方免费 / 安全上限 / 剩余 / 比例 / 基线说明 |
+| `GET /quota` | Bearer token | 当月（America/Los_Angeles）两模型 used / 官方免费 / 安全上限 / 剩余 / 比例 / 基线说明及后端支持的音色列表（voices） |
 
-- 音色白名单：`id-ID-Chirp3-HD-Aoede/Kore/Zephyr`、`id-ID-Wavenet-A/D/C`、`auto`（默认 Chirp Aoede）
+- 音色白名单：`id-ID-Chirp3-HD-Aoede/Kore/Zephyr/Puck`、`id-ID-Wavenet-A/D/C`、`auto`（默认 Chirp Aoede）
 - 语速白名单：0.7 / 0.8 / 0.9 / 1.0 / 1.1 / 1.2；文本上限 1500 字符
 - 错误统一 `{error:{code,message}}`，message 为中文
 
