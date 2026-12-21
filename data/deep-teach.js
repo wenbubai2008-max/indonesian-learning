@@ -409,7 +409,7 @@ function summary(){
   <p><small>深讲版不保存任何结果，关闭后清空。</small></p>`;
   add('sum',h);scrollEnd();ask([{label:'从头再上一遍',cls:'primary'}]).then(()=>start(0))}
 
-function speak(t){try{const content=t.replace(/_{2,}/g,'…');if(typeof window.speak==='function'){window.speak(content);return}const u=new SpeechSynthesisUtterance(content);u.lang='id-ID';const v=speechSynthesis.getVoices().find(x=>/^id/i.test(x.lang));if(v)u.voice=v;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function speak(t){try{const content=t.replace(/_{2,}/g,'…');if(typeof window.speak==='function'){window.speak(content);return}alert('印尼语朗读模块未能载入，已停止播放，请刷新页面后再试。')}catch(e){}}
 overlay.addEventListener('click',e=>{const b=e.target.closest('.spk');if(b){speak(b.dataset.say);return}
   const c=e.target.closest('.cnbtn');if(c){const d=c.nextElementSibling;d.hidden=!d.hidden;c.textContent=d.hidden?'看中文':'收起中文'}});
 $('#dtSimple').onchange=e=>{if(S)S.simple=e.target.checked};

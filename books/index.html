@@ -482,7 +482,7 @@ function init(){
  $('clearKey').addEventListener('click',()=>{
   ++unlockSequence;opening=false;$('unlockButton').disabled=false;$('privatePassword').value='';unlockMsg('');
   let cleared=true;try{localStorage.removeItem(passKey)}catch(e){cleared=false}
-  whole=null;pendingJump=null;window.speechSynthesis&&speechSynthesis.cancel();msg(cleared?'已锁定，已清除本机记住的密钥。':'已锁定，但浏览器未能清除记住的密钥。',!cleared);
+  whole=null;pendingJump=null;if(window.stopIndonesianSpeech)window.stopIndonesianSpeech();msg(cleared?'已锁定，已清除本机记住的密钥。':'已锁定，但浏览器未能清除记住的密钥。',!cleared);
   shelf();route();
  });
  $('chapterSelect').addEventListener('change',e=>{location.hash='chapter-'+e.target.value});
@@ -510,7 +510,7 @@ if(remembered){$('rememberKey').checked=true;unlock(remembered,true)}
 })();
 
 </script>
-<script src="../data/pronunciation-fix.js?v=20261219-edge1"></script>
+<script src="../data/pronunciation-fix.js?v=20261221-gtts1"></script>
 <script src="./selection-translate.js?v=20261219-edge1" defer></script>
 </body>
 </html>

@@ -2,23 +2,49 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('node:assert/strict');
 const read=f=>fs.readFileSync(path.join(__dirname,'..','..',f),'utf8');
 (async()=>{
-  // No Indonesian local voice: online fallback can resolve only when playing fires.
-  const audios=[],timers=new Map();let id=0;
-  class AudioMock{constructor(){audios.push(this)} play(){return Promise.resolve()} pause(){this.paused=true}}
-  const window={};
-  const ctx={window,Audio:AudioMock,document:{addEventListener(){}},setTimeout:f=>{timers.set(++id,f);return id},clearTimeout:k=>timers.delete(k)};
-  vm.runInNewContext(read('data/pronunciation-fix.js'),ctx);
+  // 2026-12-21: pronunciation goes through the Cloud Run voice service only.
+  // Mock /tts (no real backend, no characters consumed) with a preset session,
+  // and verify tracked semantics: resolve(true) only after playback really starts.
+  const voiceSource=read('data/pronunciation-fix.js').replace(/const VOICE_API_BASE='[^']+'/,"const VOICE_API_BASE='https://voice.example.test'");
+  const audios=[],requests=[];
+  class AudioMock{constructor(){this.duration=1;audios.push(this)} play(){return Promise.resolve()} pause(){this.paused=true}}
+  const store=new Map([['indo_voice_session_v1',JSON.stringify({token:'test-token',expires_at:Date.now()+86400000})]]);
+  const window={localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)}};
+  let failNext=false;
+  const ctx={window,Audio:AudioMock,AbortController,setTimeout,clearTimeout,
+    URL:{createObjectURL:()=>'blob:mock',revokeObjectURL(){}},
+    document:{addEventListener(){},getElementById:()=>null,body:null},
+    fetch:async(url,opts)=>{
+      requests.push({url,body:JSON.parse(opts.body),auth:opts.headers.authorization});
+      if(failNext){failNext=false;return{ok:false,status:429,headers:{get:()=>null,forEach(){}},clone(){return this},json:async()=>({error:{code:'rate_limited',message:'too many'}}),blob:async()=>({size:0})};}
+      return{ok:true,status:200,headers:{get:k=>k==='content-type'?'audio/mpeg':null,forEach(){}},clone(){return this},json:async()=>({}),blob:async()=>({size:123,type:'audio/mpeg'})};
+    }};
+  vm.runInNewContext(voiceSource,ctx);
   const tick=()=>new Promise(r=>setImmediate(r));
-  const a=window.speakIndonesianTracked('lama');await tick();
-  assert.equal(audios.length,1);let done=false;a.then(()=>{done=true});await tick();assert.equal(done,false,'not resolved before playback');
-  const oldError=audios[0].onerror;
-  const b=window.speakIndonesianTracked('baru');await tick();
-  assert.equal(audios.length,2);oldError();assert.equal(await a,false,'obsolete request is cancelled');
-  assert.equal(audios.length,2,'cancelled request cannot start another audio');
-  audios[1].onplaying();assert.equal(await b,true,'real playback starts');
-  const c=window.speakIndonesianTracked('uji');await tick();
-  const e=audios[2].onerror;e();e();assert.equal(audios.length,4,'duplicate errors from previous attempt cannot skip a source');
-  audios[3].onerror();audios[4].onerror();assert.equal(await c,false,'all playback sources failed');
+  const a=window.speakIndonesianTracked('lama');
+  const dup=window.speakIndonesianTracked('lama');
+  assert.equal(a,dup,'duplicate in-flight click is deduped, not parallel');
+  await tick();await tick();
+  assert.equal(requests.length,1,'one /tts request for the deduped click');
+  assert.equal(requests[0].url,'https://voice.example.test/tts');
+  assert.deepEqual(requests[0].body,{text:'lama',voice:'auto',rate:0.9});
+  assert.equal(requests[0].auth,'Bearer test-token');
+  assert.equal(audios.length,1);
+  let done=false;a.then(()=>{done=true});await tick();
+  assert.equal(done,false,'not resolved before playback starts');
+  const b=window.speakIndonesianTracked('baru');await tick();await tick();
+  assert.equal(await a,false,'superseded request resolves false');
+  assert.equal(audios.length,2,'new click stops the old audio instead of overlapping');
+  audios[1].onplaying();assert.equal(await b,true,'real playback starts the clock');
+  audios[1].onended();await tick();
+  failNext=true;
+  const c=window.speakIndonesianTracked('uji');
+  assert.equal(await c,false,'backend failure resolves false (no silent fallback)');
+  assert.equal(requests.length,3,'429 is not auto-retried');
+  const d=window.speakIndonesianTracked('baru');await tick();await tick();
+  assert.equal(requests.length,3,'cache hit does not refetch');
+  window.stopIndonesianSpeech();
+  assert.equal(await d,false,'stop resolves false');
 
   // Test the actual listening renderer's playback and scoring guards.
   const source=read('data/listening-word-training.js');
