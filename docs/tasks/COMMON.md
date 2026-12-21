@@ -29,6 +29,7 @@
 - 除此之外，禁止 `-v2`、`-fix`、`-new` 之类的第二条分支，禁止第二个 PR、第二份课程或第二篇泛读。
 - 不直接写 main；不写 `data/daily/index.json`、`data/daily-vocab-data.js`、`data/learning-runtime.json`、`data/lesson-context.json`、`data/weakness-sync.json`、词库、mastered 状态、规则、Validator、Workflow，也不写本目录以外的任何文档。不新增工作流、定时任务、数据写入者或外部 API。
 - **一次性 push**：从最新 `origin/main` 在本地建分支，只提交自己的那一个文件，一次 push。不要先推空分支，不要 force push。push 后回读远端文件，确认内容完整、可解析，记下 commit SHA。
+- **终端认证失败时的发布方式（早课、晚课、泛读共用）**：若登录检查显示终端没有可用 GitHub 认证，或 HTTPS 推送报 `could not read Username`，先用 GitHub 连接器回查 main、当天唯一分支、原稿路径与 PR。确认未完成且连接器已获仓库写入授权时，用连接器从最新 main 建分支（已有分支则按恢复规则复用），在该分支只提交同一份通过本地校验的原稿，回读内容并核对 Git blob SHA，再创建或复用带原定独立自动发布标记的 PR。建分支后立即提交原稿，连接器只支持分步操作时允许短暂存在空分支。本条仅替代各说明书里的 Git push 和 REST 开 PR 命令。已存在的同内容提交或 PR 直接续验。权限或安全拒绝按 §5 处理，不换接口绕过。
 - **课程与泛读任务不自己合并**。仓库 `sync-daily-vocab.yml` 的 `lesson_release` / `extensive_reading_release` / `teach_release` job 负责最终校验、生成派生文件、squash merge、触发 Sync 和 Pages。PR 页面出现绿勾不等于已发布。
 - **仅限既有主题词表维护授权的例外**：`THEME-WORDS.md` 的 `theme-words-N` 分支只追加 `data/theme-words.json` 中下周词表，单独 PR，按其原有授权及检查合并；不使用课程发布 marker、不写课程或派生数据、不新增定时任务。避开雅加达 06:40–08:30 / 17:20–18:30；若课程、泛读、同步、runtime 重建仍在运行或 main 已前进，暂不合并，先核验或报告。合并后确认已有 runtime 重建工作流结果，不自行写 runtime。
 
