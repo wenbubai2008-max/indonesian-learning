@@ -1,7 +1,7 @@
 """Indonesian-learning voice backend (Google Cloud Run).
 
 Auth: shared access password (scrypt hash in Secret Manager) -> HMAC session
-token (30 days). Quota counters + security state in Firestore. TTS via
+token (permanent until revoked). Quota counters + security state in Firestore. TTS via
 Google Cloud Text-to-Speech synchronous MP3 synthesis.
 
 Never log passwords or tokens.
@@ -58,7 +58,7 @@ ALLOWED_ORIGINS = {
     "http://127.0.0.1:8000",
 }
 
-TOKEN_TTL_SECONDS = 30 * 24 * 3600
+TOKEN_TTL_SECONDS = 100 * 365 * 24 * 3600  # effectively permanent; revocation is via revoke_version
 IP_FAIL_LIMIT = 5
 IP_LOCK_SECONDS = 15 * 60
 GLOBAL_FAIL_WINDOW = 3600
@@ -235,8 +235,10 @@ def parse_token(token):
         if not hmac.compare_digest(_b64url_decode(sig), expected):
             return None
         payload = json.loads(_b64url_decode(body))
-        if payload.get("exp", 0) < int(time.time()):
-            return None
+        # Sessions do not expire by time (owner decision): a token stays
+        # valid until sessions are revoked or the password is rotated,
+        # both of which bump revoke_version. exp is kept only as metadata,
+        # so tokens issued under the old 30-day TTL also remain valid.
         return payload
     except Exception:
         return None

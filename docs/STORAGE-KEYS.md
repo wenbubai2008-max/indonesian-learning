@@ -76,7 +76,7 @@
 | 键 | 用途 | 格式 | 写入 | 读取 |
 |---|---|---|---|---|
 | `indo_voice_settings_v1` | 语音设置：音色与语速，首页/书籍/词根页同域名共享，切换立即生效 | 对象：`{voice: 'auto' 或六个 id-ID 音色名之一, rate: 0.7–1.2}`，默认 `{voice:'auto', rate:0.9}` | `pronunciation-fix.js`（语音设置弹窗） | `pronunciation-fix.js` |
-| `indo_voice_session_v1` | 语音服务会话凭证（**机密**）：首次输入访问密码后由 Cloud Run voice-service 签发，约 30 天有效；不得写日志、不得进截图、不得提交到仓库。401 时前端会清除并重新要求输入密码 | 对象：`{token, expires_at}` | `pronunciation-fix.js`（密码弹窗验证成功后） | `pronunciation-fix.js` |
+| `indo_voice_session_v1` | 语音服务会话凭证（**机密**）：首次输入访问密码后由 Cloud Run voice-service 签发，永久有效（撤销会话或换密码才失效）；不得写日志、不得进截图、不得提交到仓库。401 时前端会清除并重新要求输入密码 | 对象：`{token, expires_at}` | `pronunciation-fix.js`（密码弹窗验证成功后） | `pronunciation-fix.js` |
 
 语音音频缓存不在 localStorage：内存 Map + IndexedDB（库名 `indonesian-voice-cache`，上限 300 条 / 约 50 MB，LRU 清理），键含版本/语言/请求音色/语速/文本，命中不发请求。
 
