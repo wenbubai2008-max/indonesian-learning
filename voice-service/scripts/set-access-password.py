@@ -3,7 +3,7 @@
 
     python3 voice-service/scripts/set-access-password.py
 
-Prompts twice with hidden input (>=10 chars), hashes locally with scrypt,
+Prompts twice with hidden input (>=8 chars), hashes locally with scrypt,
 writes ONLY the hash to Secret Manager, bumps the session revoke version in
 Firestore (old tokens die immediately), and forces a new Cloud Run revision
 so the new secret version is picked up. The plaintext password is never
@@ -108,12 +108,12 @@ def main():
 
     if args.from_env:
         password = os.environ.get(args.from_env, "")
-        if len(password) < 10:
-            sys.exit("环境变量中的密码长度不足 10 位。")
+        if len(password) < 8:
+            sys.exit("环境变量中的密码长度不足 8 位。")
     else:
-        password = getpass.getpass("请输入新的访问密码（至少 10 位，输入不显示）: ")
-        if len(password) < 10:
-            sys.exit("密码至少需要 10 位，已取消，未做任何修改。")
+        password = getpass.getpass("请输入新的访问密码（至少 8 位，输入不显示）: ")
+        if len(password) < 8:
+            sys.exit("密码至少需要 8 位，已取消，未做任何修改。")
         again = getpass.getpass("请再次输入确认: ")
         if password != again:
             sys.exit("两次输入不一致，已取消，未做任何修改。")

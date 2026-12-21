@@ -32,7 +32,7 @@
 
 ## 设置 / 轮换访问密码（一条命令）
 
-在自己的 Mac 终端运行（隐藏输入两次，≥10 位）：
+在自己的 Mac 终端运行（隐藏输入两次，≥8 位）：
 
 ```bash
 ~/.local/bin/python3.12 ~/Projects/indonesian-learning-tts/voice-service/scripts/set-access-password.py
