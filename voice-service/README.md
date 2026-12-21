@@ -7,7 +7,7 @@
 | 接口 | 鉴权 | 说明 |
 |---|---|---|
 | `GET /healthz`（run.app 域名下用 `GET /health`） | 无 | 健康检查，不消耗额度。注：Google Frontend 会拦截 run.app 域名上精确的 `/healthz` 路径返回其自有 404，故提供等价别名 `/health`；绑自定义域名后 `/healthz` 本身可用 |
-| `POST /auth` `{password}` | 无 | 校验访问密码，返回 `{token, expires_at}`（30 天） |
+| `POST /auth` `{password}` | 无 | 校验访问密码，返回 `{token, expires_at}`（永久有效，撤销/换密码才失效） |
 | `POST /tts` `{text, voice, rate}` | Bearer token | 返回 `audio/mpeg`；响应头 `X-Voice-Actual` / `X-Model-Actual` / `X-Quota-Switched` / `X-Chars-Charged` 及两模型已用/剩余安全额度 |
 | `GET /quota` | Bearer token | 当月（America/Los_Angeles）两模型 used / 官方免费 / 安全上限 / 剩余 / 比例 / 基线说明 |
 
@@ -25,7 +25,7 @@
 ## 安全
 
 - 不用 Firebase Auth。独立访问密码：本地 scrypt 哈希存 Secret Manager（`indo-voice-access-password-hash`），明文不落盘/日志/Git
-- 会话 token：HMAC-SHA256 签名（密钥在 Secret Manager `indo-voice-session-signing-key`），含 exp/iat/jti/撤销版本，30 天有效
+- 会话 token：HMAC-SHA256 签名（密钥在 Secret Manager `indo-voice-session-signing-key`），含 exp/iat/jti/撤销版本，永久有效（exp 仅作元数据，服务端不按时间过期；撤销版本提升或换密码才失效）
 - 登录失败：单 IP 5 次失败锁 15 分钟；全局 1 小时内失败 ≥100 次时全体加 2 秒延迟且单 IP 阈值降为 3 次（不做全局硬锁，防 DoS 锁死本人）
 - 限流：每 IP / 每 token 60 次/分钟（/tts），并发合成上限 4；CORS 仅允许 `https://wenbubai2008-max.github.io` 与本地 8000 预览
 - 服务账号 `voice-tts-runner` 最小权限：Firestore 读写 + 指定两个 secret 的读取

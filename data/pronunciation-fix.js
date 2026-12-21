@@ -84,8 +84,8 @@
     try{raw=JSON.parse(storageGet(SESSION_KEY)||'null');}catch(e){}
     const token=raw&&typeof raw.token==='string'?raw.token:'';
     if(!token)return null;
-    const expiresAt=parseExpiry(raw.expires_at);
-    if(expiresAt&&expiresAt<=Date.now()){storageRemove(SESSION_KEY);return null;}
+    // Session is permanent until revoked server-side (password rotation /
+    // revoke-sessions); expires_at is metadata only, never a local cutoff.
     return {token,expires_at:raw.expires_at||null};
   }
   function saveSession(token,expiresAt){
