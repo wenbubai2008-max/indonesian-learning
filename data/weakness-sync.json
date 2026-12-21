@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T07:01:00.206Z",
+  "updated_at": "2026-12-21T13:34:26.734Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-21T06:34:55.217Z",
+      "updated_at": "2026-12-21T13:27:17.965Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -6932,17 +6932,22 @@
     "pasangan": {
       "word": "pasangan",
       "status": "active",
-      "updated_at": "2026-12-08T05:49:07.070Z",
+      "updated_at": "2026-12-21T13:21:58.503Z",
       "display": "pasangan",
-      "cn": "伴侣；另一半；（一）对",
+      "cn": "搭档；伴侣",
       "root": "pasang",
       "root_cn": "一对；安装",
-      "last_review": "2026-12-07T15:30:19.368Z",
+      "last_wrong": "2026-12-21T13:21:58.474Z",
+      "last_review": "2026-12-21T13:21:58.474Z",
+      "source": "课程回想",
+      "source_date": "2026-12-21",
+      "session": "18:00",
       "reasons": [
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "lesson_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 4
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "hutan": {
       "word": "hutan",
@@ -15337,16 +15342,22 @@
     "pasang": {
       "word": "pasang",
       "status": "active",
-      "updated_at": "2026-11-23T04:37:44.244Z",
+      "updated_at": "2026-12-21T13:34:16.200Z",
       "display": "pasang",
-      "cn": "安装；放置；配对",
+      "cn": "安装；装上",
       "root": "pasang",
-      "last_review": "2026-11-23T04:37:44.178Z",
+      "root_cn": "安装；一对",
+      "last_wrong": "2026-12-21T13:34:16.168Z",
+      "last_review": "2026-12-21T13:34:16.168Z",
+      "source": "课程小测",
+      "source_date": "2026-12-21",
+      "session": "18:00",
       "reasons": [
-        "memory_dont"
+        "memory_dont",
+        "lesson_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 4
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "kerugian": {
       "word": "kerugian",
