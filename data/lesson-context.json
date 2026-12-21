@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-21T05:39:32.683Z",
+    "runtime_generated_at": "2026-12-21T09:41:36.841Z",
     "lesson_watermark": "2026-12-21 08:00",
     "index_updated": "2026-12-21",
-    "runtime_hash": "2ef6bb6f0dc0ac395ac9b39c9833b1a9bc6e2000674462afdec816967ec5fa5b",
+    "runtime_hash": "2bc18c3451d746793d9346f06d8cf41609dc78a25dfe34deba1cb53edcda88fb",
     "index_hash": "be94d2cd5d313b19ce278849f7f48dcb41f6108c26b3f3bde88cbae2920c1fcf",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
@@ -516,7 +516,7 @@
         1,
         2,
         "2026-12-17T07:54:50.147Z",
-        "2026-12-19T04:11:01.054Z",
+        "2026-12-21T07:00:35.784Z",
         "询问；问及某事",
         "tanya",
         "问"
@@ -2656,7 +2656,7 @@
         1,
         0,
         "",
-        "",
+        "2026-12-21T07:00:49.775Z",
         "门廊；露台",
         "teras",
         "门廊"
@@ -2673,10 +2673,10 @@
       ],
       [
         "tindakan",
-        2,
-        0,
-        "",
-        "2026-11-23T04:51:39.404Z",
+        1,
+        1,
+        "2026-12-21T06:41:40.019Z",
+        "2026-12-21T06:41:40.019Z",
         "行动；措施",
         "tindak",
         "行动；处理"
