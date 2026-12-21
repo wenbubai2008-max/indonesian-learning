@@ -355,9 +355,8 @@
   }
   function speak(text){
     if(typeof window.speak==='function'&&window.speak!==speak)return window.speak(text);
-    text=String(text||'').trim();if(!text)return;try{if(activeAudio){activeAudio.pause();activeAudio=null}}catch(e){}try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}
-    try{if(window.speechSynthesis&&typeof SpeechSynthesisUtterance!=='undefined'){const u=new SpeechSynthesisUtterance(text);u.lang='id-ID';u.rate=.88;const vs=window.speechSynthesis.getVoices?window.speechSynthesis.getVoices():[];const v=vs.find(v=>/^id(?:-|_)/i.test(v.lang||''))||vs.find(v=>/indones/i.test((v.name||'')+' '+(v.lang||'')));if(v)u.voice=v;window.speechSynthesis.speak(u);return}}catch(e){}
-    try{activeAudio=new Audio('https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=id&q='+encodeURIComponent(text));activeAudio.play().catch(()=>{})}catch(e){}
+    // 统一语音模块未载入时明确失败，不再用本机语音或第三方在线音频回退。
+    if(String(text||'').trim())alert('印尼语朗读模块未能载入，已停止播放，请刷新页面后再试。');
   }
   async function translateZh(word){const w=String(word||'').trim();if(!w)return '';try{const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=id&tl=zh-CN&dt=t&q='+encodeURIComponent(w),{cache:'no-store'});if(!r.ok)return '';const data=await r.json();return Array.isArray(data?.[0])?data[0].map(x=>Array.isArray(x)?x[0]:'').join('').trim():''}catch(e){return ''}}
   async function fillMissingUnknownMeanings(){

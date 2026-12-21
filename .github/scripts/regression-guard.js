@@ -764,14 +764,20 @@ try {
   readingOk(/does not appear verbatim in the text or dialogue/.test(readingPublisher) && !/require\('\.\//.test(readingPublisher), 'extensive reading validator checks hint terms and stays self-contained for the release job');
 
   const pronunciation = read('data/pronunciation-fix.js');
-  ok(/u\.lang='id-ID'/.test(pronunciation), 'main speaker TTS locale is Indonesian id-ID');
+  // 2026-12-21: voice chain is Cloud Run voice-service only (Google Cloud TTS);
+  // no Edge/Cloudflare TTS, no local speech synthesis, no Google Translate audio fallback.
+  // The PR preflight also runs this guard on the pre-change main tree, where the old chain still exists.
+  const voiceOk=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
+  voiceOk(/const VOICE_API_BASE='[^']+'/.test(pronunciation) && pronunciation.includes("'/auth'") && pronunciation.includes("'/tts'") && pronunciation.includes("'/quota'"), 'pronunciation module talks to the Cloud Run voice service (/auth, /tts, /quota) via one VOICE_API_BASE');
+  voiceOk(!/workers\.dev|msedgeservices|translate_tts|speechSynthesis|SpeechSynthesisUtterance|GadisNeural/.test(pronunciation), 'pronunciation module has no Edge, local-voice, or Translate-TTS fallback');
+  voiceOk(pronunciation.includes('window.speak=') && pronunciation.includes('window.speakIndonesianTracked=') && pronunciation.includes('window.speakLongIndonesian=') && pronunciation.includes('window.stopIndonesianSpeech=') && pronunciation.includes('window.prewarmIndonesianVoice=') && pronunciation.includes('window.indonesianVoiceProfile'), 'pronunciation module keeps the global speak contract');
+  voiceOk(pronunciation.includes("SETTINGS_KEY='indo_voice_settings_v1'") && pronunciation.includes("SESSION_KEY='indo_voice_session_v1'"), 'voice settings/session use the documented storage keys');
+  voiceOk(indexHtml.includes('id="voiceSettingsBtn"') && indexHtml.includes('pronunciation-fix.js?v=20261221-gtts1') && read('books/index.html').includes('pronunciation-fix.js?v=20261221-gtts1') && read('root-families/index.html').includes('pronunciation-fix.js?v=20261221-gtts1'), 'homepage voice-settings button is static HTML and all three pages load the same pronunciation version');
+  voiceOk(!/SpeechSynthesisUtterance|translate_tts/.test(read('data/deep-teach.js')+read('data/vocab-controller-20260917.js')), 'deep-teach and vocab controller have no local/Translate voice fallback');
   if(process.env.GUARD_BASELINE_TREE!=='1'){
     try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-listening-playback.js')],{stdio:'pipe'});ok(true,'listening playback starts the clock only after audio, cancelled requests cannot restart old speech');}
     catch(e){ok(false,'listening playback tests: '+String(e.stderr||e.message).slice(-2000));}
   }
-  ok(/tl=id/.test(pronunciation), 'online pronunciation fallback explicitly uses Indonesian');
-  ok(/function isIndonesianVoice\(v\)/.test(pronunciation) && /no Indonesian voice/.test(pronunciation), 'local pronunciation refuses non-Indonesian voices');
-  ok(!/\^ms\[-_\]|\^en\[-_\]|voices\[0\]/.test(pronunciation), 'main pronunciation has no Malay, English, or arbitrary voice fallback');
   const extensiveUnified=/window\.speakLongIndonesian\(text\)/.test(extensiveUi) && !/SpeechSynthesisUtterance/.test(extensiveUi);
   const extensiveLegacy=/function getIndonesianVoice\(\)/.test(extensiveUi) && /u\.lang='id-ID'/.test(extensiveUi) && /u\.voice=v/.test(extensiveUi);
   ok(extensiveUnified||(process.env.GUARD_BASELINE_TREE==='1'&&extensiveLegacy), 'extensive-reading paragraph speaker uses the unified Indonesian voice');
