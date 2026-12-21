@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-21",
-    "session": "pm",
-    "time": "18:00",
-    "day": 122
+    "date": "2026-12-22",
+    "session": "am",
+    "time": "08:00",
+    "day": 123
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-21T09:41:36.841Z",
-    "lesson_watermark": "2026-12-21 08:00",
+    "runtime_generated_at": "2026-12-21T10:29:49.961Z",
+    "lesson_watermark": "2026-12-21 18:00",
     "index_updated": "2026-12-21",
-    "runtime_hash": "2bc18c3451d746793d9346f06d8cf41609dc78a25dfe34deba1cb53edcda88fb",
-    "index_hash": "be94d2cd5d313b19ce278849f7f48dcb41f6108c26b3f3bde88cbae2920c1fcf",
+    "runtime_hash": "c52c869bd7b570d3b63fa96449a35dabd453d9b31344760cd5474a8b78d6ccd9",
+    "index_hash": "e264c2446e40387d85502d473b0323657fdbbaa77d493a7b9bd80a9d90e5c763",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -800,16 +800,6 @@
         "故事；叙事",
         "kisah",
         "故事"
-      ],
-      [
-        "pasang",
-        2,
-        0,
-        "",
-        "2026-11-23T04:37:44.178Z",
-        "安装；装上；配对",
-        "pasang",
-        "安装；装上"
       ],
       [
         "semoga",
@@ -2192,36 +2182,6 @@
         "硬的；强烈的"
       ],
       [
-        "memilah",
-        2,
-        1,
-        "2026-10-24T02:35:33.130Z",
-        "2026-12-03T13:55:53.660Z",
-        "分拣；分类；区分（把混在一起的东西分开）",
-        "pilah",
-        "分开；区分"
-      ],
-      [
-        "bepergian",
-        3,
-        0,
-        "",
-        "2026-12-07T15:29:31.874Z",
-        "出门（去外地）；出行；远行",
-        "pergi",
-        "去；离开"
-      ],
-      [
-        "beragam",
-        3,
-        0,
-        "",
-        "2026-12-07T15:29:01.766Z",
-        "各种各样的；多样的",
-        "ragam",
-        "种类；样式"
-      ],
-      [
         "menyenangkan",
         3,
         0,
@@ -2232,16 +2192,6 @@
         "高兴；喜欢"
       ],
       [
-        "pasangan",
-        3,
-        0,
-        "",
-        "2026-12-07T15:30:19.368Z",
-        "伴侣；另一半；（一）对",
-        "pasang",
-        "一对；安装"
-      ],
-      [
         "pengunjung",
         3,
         0,
@@ -2250,6 +2200,56 @@
         "参观者；来访者；（商场、景点等的）客人",
         "kunjung",
         "访问；拜访"
+      ],
+      [
+        "sepanjang",
+        3,
+        0,
+        "",
+        "2026-12-07T15:30:24.442Z",
+        "沿着（整条）；整个……期间",
+        "panjang",
+        "长"
+      ],
+      [
+        "tersenyum",
+        3,
+        0,
+        "",
+        "2026-12-07T15:29:50.532Z",
+        "微笑",
+        "senyum",
+        "微笑；笑容"
+      ],
+      [
+        "tradisional",
+        3,
+        0,
+        "",
+        "2026-12-07T15:30:31.867Z",
+        "传统的",
+        "",
+        ""
+      ],
+      [
+        "angkat",
+        3,
+        0,
+        "",
+        "2026-12-08T08:29:38.224Z",
+        "接（电话）；抬起；举起",
+        "angkat",
+        "抬；举"
+      ],
+      [
+        "batas",
+        3,
+        0,
+        "",
+        "2026-12-08T08:29:52.739Z",
+        "界限；限度；期限",
+        "batas",
+        "边界；界限"
       ],
       [
         "resi",
@@ -2650,36 +2650,6 @@
         "隔壁邻居",
         "tetangga + belah",
         "邻居＋侧"
-      ],
-      [
-        "teras",
-        1,
-        0,
-        "",
-        "2026-12-21T07:00:49.775Z",
-        "门廊；露台",
-        "teras",
-        "门廊"
-      ],
-      [
-        "sembuh",
-        2,
-        0,
-        "",
-        "2026-11-23T04:43:46.768Z",
-        "恢复；痊愈",
-        "sembuh",
-        "痊愈"
-      ],
-      [
-        "tindakan",
-        1,
-        1,
-        "2026-12-21T06:41:40.019Z",
-        "2026-12-21T06:41:40.019Z",
-        "行动；措施",
-        "tindak",
-        "行动；处理"
       ]
     ],
     "focus": [
@@ -2960,34 +2930,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-12-14",
-      "session": "am",
-      "review_core": [
-        "berhasil",
-        "menghasilkan",
-        "saking",
-        "penggunaan",
-        "kejadian"
-      ],
-      "new_words": [
-        "kontrakan",
-        "kamar mandi dalam"
-      ]
-    },
-    {
-      "date": "2026-12-14",
-      "session": "pm",
-      "review_core": [
-        "ketutup",
-        "menutupi"
-      ],
-      "new_words": [
-        "sewa bulanan",
-        "token listrik",
-        "kipas"
-      ]
-    },
-    {
       "date": "2026-12-15",
       "session": "am",
       "review_core": [
@@ -3160,73 +3102,32 @@
       "new_words": [
         "teras"
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "session": "pm",
+      "review_core": [
+        "pasangan",
+        "pasang",
+        "memilah",
+        "bepergian",
+        "beragam"
+      ],
+      "new_words": []
     }
   ],
   "previous_pm": {
-    "date": "2026-12-20",
+    "date": "2026-12-21",
     "new_words": [],
     "review_core": [
-      "jarang",
-      "divisi",
-      "kebuang",
-      "keras",
-      "lapor"
+      "pasangan",
+      "pasang",
+      "memilah",
+      "bepergian",
+      "beragam"
     ]
   },
-  "same_day_am": {
-    "date": "2026-12-21",
-    "vocab": [
-      [
-        "teras",
-        "门廊；露台",
-        "terrace",
-        "teras",
-        "门廊"
-      ],
-      [
-        "patokan",
-        "参照；基准",
-        "reference point",
-        "patok",
-        "标桩；标定"
-      ],
-      [
-        "remaja",
-        "青少年",
-        "teenager",
-        "remaja",
-        "青少年"
-      ],
-      [
-        "perpaduan",
-        "搭配；融合",
-        "combination",
-        "padu",
-        "协调；合一"
-      ],
-      [
-        "sembuh",
-        "病愈；伤愈",
-        "to recover",
-        "sembuh",
-        "痊愈"
-      ],
-      [
-        "tindakan",
-        "行动；措施",
-        "action",
-        "tindak",
-        "行动"
-      ]
-    ],
-    "review_vocab": [
-      "bangunan",
-      "membangun",
-      "penyimpanan",
-      "mengenali",
-      "canggung"
-    ]
-  },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"

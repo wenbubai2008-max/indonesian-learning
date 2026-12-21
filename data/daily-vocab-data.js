@@ -18071,19 +18071,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "请在房间里装上新灯。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-02 08:00",
-    "last_seen": "2026-10-02 08:00",
+    "last_seen": "2026-12-21 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-02"
+      "2026-10-02",
+      "2026-12-21"
     ],
     "lesson_occurrences": [
-      "2026-10-02 08:00"
+      "2026-10-02 08:00",
+      "2026-12-21 18:00"
     ]
   },
   {
@@ -24890,27 +24894,29 @@ window.DAILY_VOCAB_DB = [
     "en": "to sort out; to separate; to tell apart",
     "root": "pilah",
     "root_cn": "分开；区分",
-    "example": "Sebelum pindahan, aku memilah barang: mana yang masih ada gunanya, mana yang mau dijual.",
-    "example_cn": "搬家前，我把东西分了分：哪些还有用，哪些要卖掉。",
+    "example": "Rini memilah film berdasarkan usia penonton.",
+    "example_cn": "里妮按观众年龄给电影分类。",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-20 18:00",
-    "last_seen": "2026-10-29 08:00",
+    "last_seen": "2026-12-21 18:00",
     "sessions": [
       "18:00",
       "08:00"
     ],
     "dates": [
       "2026-10-20",
-      "2026-10-29"
+      "2026-10-29",
+      "2026-12-21"
     ],
     "lesson_occurrences": [
       "2026-10-20 18:00",
-      "2026-10-29 08:00"
+      "2026-10-29 08:00",
+      "2026-12-21 18:00"
     ]
   },
   {
@@ -27810,23 +27816,27 @@ window.DAILY_VOCAB_DB = [
     "en": "to travel; to go on a trip",
     "root": "pergi",
     "root_cn": "去；离开",
-    "example": "Sebelum bepergian ke luar kota, Ayah selalu mencetak tiket keretanya, padahal tiket di HP sudah cukup.",
-    "example_cn": "爸爸每次去外地之前都要把火车票打印出来，其实手机上的票就够了。",
+    "example": "Kalau harus bepergian ke luar kota, kabari tim dulu.",
+    "example_cn": "如果要去外地，先跟团队说一声。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-29 08:00",
-    "last_seen": "2026-10-29 08:00",
+    "last_seen": "2026-12-21 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-29"
+      "2026-10-29",
+      "2026-12-21"
     ],
     "lesson_occurrences": [
-      "2026-10-29 08:00"
+      "2026-10-29 08:00",
+      "2026-12-21 18:00"
     ]
   },
   {
@@ -27835,23 +27845,27 @@ window.DAILY_VOCAB_DB = [
     "en": "partner; spouse; couple; pair",
     "root": "pasang",
     "root_cn": "一对；安装",
-    "example": "Pasangan muda itu berkeliling kota naik motor sambil mencari rumah kontrakan.",
-    "example_cn": "那对年轻夫妻骑着摩托车在城里转，一边找出租的房子。",
+    "example": "Rini dan Dimas biasanya jadi pasangan kerja saat ada acara kantor.",
+    "example_cn": "办公室有活动时，里妮和迪马斯通常搭档。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-29 08:00",
-    "last_seen": "2026-10-29 08:00",
+    "last_seen": "2026-12-21 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-29"
+      "2026-10-29",
+      "2026-12-21"
     ],
     "lesson_occurrences": [
-      "2026-10-29 08:00"
+      "2026-10-29 08:00",
+      "2026-12-21 18:00"
     ]
   },
   {
@@ -27910,23 +27924,27 @@ window.DAILY_VOCAB_DB = [
     "en": "various; diverse",
     "root": "ragam",
     "root_cn": "种类；样式",
-    "example": "Pilihan makanan di festival itu sangat beragam, dari sate sampai es krim durian.",
-    "example_cn": "那个美食节的食物选择非常多样，从沙爹到榴莲冰淇淋都有。",
+    "example": "Pilihannya beragam, dari komedi sampai film laga.",
+    "example_cn": "选择很多，从喜剧到动作片都有。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-29 08:00",
-    "last_seen": "2026-10-29 08:00",
+    "last_seen": "2026-12-21 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-29"
+      "2026-10-29",
+      "2026-12-21"
     ],
     "lesson_occurrences": [
-      "2026-10-29 08:00"
+      "2026-10-29 08:00",
+      "2026-12-21 18:00"
     ]
   },
   {
