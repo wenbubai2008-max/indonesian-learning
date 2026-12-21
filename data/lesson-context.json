@@ -3,19 +3,19 @@
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
     "date": "2026-12-21",
-    "session": "am",
-    "time": "08:00",
+    "session": "pm",
+    "time": "18:00",
     "day": 122
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-20T23:41:32.939Z",
-    "lesson_watermark": "2026-12-20 18:00",
-    "index_updated": "2026-12-20",
-    "runtime_hash": "d60f4cb5d1602dc1e149a358498ee2ebf747e9b3c306459227904ab70937f378",
-    "index_hash": "171edb53b4615c3df1aa0c232882cccd66b863706ed76aef4616348676071587",
+    "runtime_generated_at": "2026-12-21T05:39:32.683Z",
+    "lesson_watermark": "2026-12-21 08:00",
+    "index_updated": "2026-12-21",
+    "runtime_hash": "2ef6bb6f0dc0ac395ac9b39c9833b1a9bc6e2000674462afdec816967ec5fa5b",
+    "index_hash": "be94d2cd5d313b19ce278849f7f48dcb41f6108c26b3f3bde88cbae2920c1fcf",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -48,12 +48,7 @@
     ]
   },
   "candidates": {
-    "new_dont": [
-      [
-        "teras",
-        "阳台"
-      ]
-    ],
+    "new_dont": [],
     "new_fuzzy": [],
     "review": [
       [
@@ -817,16 +812,6 @@
         "安装；装上"
       ],
       [
-        "sembuh",
-        2,
-        0,
-        "",
-        "2026-11-23T04:43:46.768Z",
-        "恢复；痊愈",
-        "sembuh",
-        "痊愈"
-      ],
-      [
         "semoga",
         2,
         0,
@@ -835,16 +820,6 @@
         "希望；祝愿",
         "semoga",
         "希望；祝愿"
-      ],
-      [
-        "tindakan",
-        2,
-        0,
-        "",
-        "2026-11-23T04:51:39.404Z",
-        "行动；措施",
-        "tindak",
-        "行动；处理"
       ],
       [
         "bersinar",
@@ -2177,16 +2152,6 @@
         "亮；清楚"
       ],
       [
-        "membangun",
-        2,
-        0,
-        "",
-        "2026-11-22T01:48:46.681Z",
-        "建造；建设；建立",
-        "bangun",
-        "建；起；醒"
-      ],
-      [
         "nyangkut",
         2,
         0,
@@ -2217,26 +2182,6 @@
         "晋升；推广（外来词）"
       ],
       [
-        "canggung",
-        1,
-        0,
-        "",
-        "2026-11-14T08:25:51.925Z",
-        "尴尬拘谨；相处不自然",
-        "canggung",
-        "拘谨；不自然"
-      ],
-      [
-        "bangunan",
-        2,
-        0,
-        "",
-        "2026-11-18T14:19:41.266Z",
-        "建筑；建筑物",
-        "bangun",
-        "建；起；醒"
-      ],
-      [
         "kekerasan",
         2,
         3,
@@ -2255,6 +2200,56 @@
         "分拣；分类；区分（把混在一起的东西分开）",
         "pilah",
         "分开；区分"
+      ],
+      [
+        "bepergian",
+        3,
+        0,
+        "",
+        "2026-12-07T15:29:31.874Z",
+        "出门（去外地）；出行；远行",
+        "pergi",
+        "去；离开"
+      ],
+      [
+        "beragam",
+        3,
+        0,
+        "",
+        "2026-12-07T15:29:01.766Z",
+        "各种各样的；多样的",
+        "ragam",
+        "种类；样式"
+      ],
+      [
+        "menyenangkan",
+        3,
+        0,
+        "",
+        "2026-12-07T15:29:35.957Z",
+        "令人愉快的；让人开心的",
+        "senang",
+        "高兴；喜欢"
+      ],
+      [
+        "pasangan",
+        3,
+        0,
+        "",
+        "2026-12-07T15:30:19.368Z",
+        "伴侣；另一半；（一）对",
+        "pasang",
+        "一对；安装"
+      ],
+      [
+        "pengunjung",
+        3,
+        0,
+        "",
+        "2026-12-07T15:29:47.812Z",
+        "参观者；来访者；（商场、景点等的）客人",
+        "kunjung",
+        "访问；拜访"
       ],
       [
         "resi",
@@ -2655,6 +2650,36 @@
         "隔壁邻居",
         "tetangga + belah",
         "邻居＋侧"
+      ],
+      [
+        "teras",
+        1,
+        0,
+        "",
+        "",
+        "门廊；露台",
+        "teras",
+        "门廊"
+      ],
+      [
+        "sembuh",
+        2,
+        0,
+        "",
+        "2026-11-23T04:43:46.768Z",
+        "恢复；痊愈",
+        "sembuh",
+        "痊愈"
+      ],
+      [
+        "tindakan",
+        2,
+        0,
+        "",
+        "2026-11-23T04:51:39.404Z",
+        "行动；措施",
+        "tindak",
+        "行动；处理"
       ]
     ],
     "focus": [
@@ -3121,6 +3146,20 @@
         "lapor"
       ],
       "new_words": []
+    },
+    {
+      "date": "2026-12-21",
+      "session": "am",
+      "review_core": [
+        "bangunan",
+        "membangun",
+        "penyimpanan",
+        "mengenali",
+        "canggung"
+      ],
+      "new_words": [
+        "teras"
+      ]
     }
   ],
   "previous_pm": {
@@ -3134,7 +3173,60 @@
       "lapor"
     ]
   },
-  "same_day_am": null,
+  "same_day_am": {
+    "date": "2026-12-21",
+    "vocab": [
+      [
+        "teras",
+        "门廊；露台",
+        "terrace",
+        "teras",
+        "门廊"
+      ],
+      [
+        "patokan",
+        "参照；基准",
+        "reference point",
+        "patok",
+        "标桩；标定"
+      ],
+      [
+        "remaja",
+        "青少年",
+        "teenager",
+        "remaja",
+        "青少年"
+      ],
+      [
+        "perpaduan",
+        "搭配；融合",
+        "combination",
+        "padu",
+        "协调；合一"
+      ],
+      [
+        "sembuh",
+        "病愈；伤愈",
+        "to recover",
+        "sembuh",
+        "痊愈"
+      ],
+      [
+        "tindakan",
+        "行动；措施",
+        "action",
+        "tindak",
+        "行动"
+      ]
+    ],
+    "review_vocab": [
+      "bangunan",
+      "membangun",
+      "penyimpanan",
+      "mengenali",
+      "canggung"
+    ]
+  },
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"

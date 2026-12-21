@@ -9910,21 +9910,23 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "19:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-12 08:00",
-    "last_seen": "2026-10-29 08:00",
+    "last_seen": "2026-12-21 08:00",
     "sessions": [
       "08:00",
       "19:00"
     ],
     "dates": [
       "2026-09-12",
-      "2026-10-29"
+      "2026-10-29",
+      "2026-12-21"
     ],
     "lesson_occurrences": [
       "2026-09-12 08:00",
       "2026-09-12 19:00",
-      "2026-10-29 08:00"
+      "2026-10-29 08:00",
+      "2026-12-21 08:00"
     ]
   },
   {
@@ -17072,21 +17074,23 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-30 08:00",
-    "last_seen": "2026-10-29 08:00",
+    "last_seen": "2026-12-21 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-09-30",
-      "2026-10-29"
+      "2026-10-29",
+      "2026-12-21"
     ],
     "lesson_occurrences": [
       "2026-09-30 08:00",
       "2026-09-30 18:00",
-      "2026-10-29 08:00"
+      "2026-10-29 08:00",
+      "2026-12-21 08:00"
     ]
   },
   {
@@ -17102,20 +17106,22 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-30 08:00",
-    "last_seen": "2026-10-28 18:00",
+    "last_seen": "2026-12-21 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-09-30",
-      "2026-10-28"
+      "2026-10-28",
+      "2026-12-21"
     ],
     "lesson_occurrences": [
       "2026-09-30 08:00",
-      "2026-10-28 18:00"
+      "2026-10-28 18:00",
+      "2026-12-21 08:00"
     ]
   },
   {
@@ -17663,23 +17669,25 @@ window.DAILY_VOCAB_DB = [
     "en": "recover; heal",
     "root": "sembuh",
     "root_cn": "痊愈",
-    "example": "Batuknya sudah membaik, tapi dia belum sembuh sepenuhnya.",
-    "example_cn": "他的咳嗽好转了，但还没有完全痊愈。",
+    "example": "Dimas baru sembuh dari flu dan hari ini sudah masuk kerja.",
+    "example_cn": "迪马斯刚从流感中康复，今天已经来上班了。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-02 08:00",
-    "last_seen": "2026-10-02 08:00",
+    "last_seen": "2026-12-21 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-02"
+      "2026-10-02",
+      "2026-12-21"
     ],
     "lesson_occurrences": [
-      "2026-10-02 08:00"
+      "2026-10-02 08:00",
+      "2026-12-21 08:00"
     ]
   },
   {
@@ -17743,23 +17751,25 @@ window.DAILY_VOCAB_DB = [
     "en": "action; measure",
     "root": "tindak",
     "root_cn": "行动；处理",
-    "example": "Perusahaan perlu mengambil tindakan sebelum masalahnya makin besar.",
-    "example_cn": "公司需要在问题变大前采取行动。",
+    "example": "Manajer akan mengambil tindakan kalau pintu keluar tertutup barang.",
+    "example_cn": "如果出口被东西堵住，经理会采取措施。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-02 08:00",
-    "last_seen": "2026-10-02 08:00",
+    "last_seen": "2026-12-21 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-02"
+      "2026-10-02",
+      "2026-12-21"
     ],
     "lesson_occurrences": [
-      "2026-10-02 08:00"
+      "2026-10-02 08:00",
+      "2026-12-21 08:00"
     ]
   },
   {
@@ -23409,9 +23419,9 @@ window.DAILY_VOCAB_DB = [
       "18:00",
       "08:00"
     ],
-    "times_seen": 6,
+    "times_seen": 7,
     "first_seen": "2026-10-16 18:00",
-    "last_seen": "2026-12-10 08:00",
+    "last_seen": "2026-12-21 08:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -23422,7 +23432,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-27",
       "2026-11-27",
       "2026-12-08",
-      "2026-12-10"
+      "2026-12-10",
+      "2026-12-21"
     ],
     "lesson_occurrences": [
       "2026-10-16 18:00",
@@ -23430,7 +23441,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-27 18:00",
       "2026-11-27 08:00",
       "2026-12-08 08:00",
-      "2026-12-10 08:00"
+      "2026-12-10 08:00",
+      "2026-12-21 08:00"
     ]
   },
   {
@@ -23943,27 +23955,29 @@ window.DAILY_VOCAB_DB = [
     "en": "teenager; adolescent",
     "root": "remaja",
     "root_cn": "青少年",
-    "example": "Anak saya yang remaja itu pendiam, jarang cerita soal sekolah.",
-    "example_cn": "我那个十几岁的孩子不爱说话，很少讲学校的事。",
+    "example": "Dari penelitian kecil itu, tim tahu tas mana yang lebih disukai remaja.",
+    "example_cn": "通过那项小调查，团队知道了青少年更喜欢哪款包。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-18 08:00",
-    "last_seen": "2026-11-20 18:00",
+    "last_seen": "2026-12-21 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-10-18",
-      "2026-11-20"
+      "2026-11-20",
+      "2026-12-21"
     ],
     "lesson_occurrences": [
       "2026-10-18 08:00",
-      "2026-11-20 18:00"
+      "2026-11-20 18:00",
+      "2026-12-21 08:00"
     ]
   },
   {
@@ -25017,16 +25031,16 @@ window.DAILY_VOCAB_DB = [
     "en": "combination; blend",
     "root": "padu",
     "root_cn": "协调；融合",
-    "example": "Paket campur ini perpaduan keripik pisang yang manis dan keripik singkong yang pedas.",
-    "example_cn": "这个混合装是甜香蕉片和辣木薯片的搭配。",
+    "example": "Rina suka perpaduan warna biru dan perak pada tas itu.",
+    "example_cn": "丽娜喜欢那个包的蓝色和银色搭配。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 7,
+    "times_seen": 8,
     "first_seen": "2026-10-21 08:00",
-    "last_seen": "2026-11-20 08:00",
+    "last_seen": "2026-12-21 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -25038,7 +25052,8 @@ window.DAILY_VOCAB_DB = [
       "2026-11-12",
       "2026-11-13",
       "2026-11-16",
-      "2026-11-20"
+      "2026-11-20",
+      "2026-12-21"
     ],
     "lesson_occurrences": [
       "2026-10-21 08:00",
@@ -25047,7 +25062,8 @@ window.DAILY_VOCAB_DB = [
       "2026-11-12 18:00",
       "2026-11-13 08:00",
       "2026-11-16 08:00",
-      "2026-11-20 08:00"
+      "2026-11-20 08:00",
+      "2026-12-21 08:00"
     ]
   },
   {
@@ -31983,17 +31999,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-09 08:00",
-    "last_seen": "2026-11-09 08:00",
+    "last_seen": "2026-12-21 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-11-09"
+      "2026-11-09",
+      "2026-12-21"
     ],
     "lesson_occurrences": [
-      "2026-11-09 08:00"
+      "2026-11-09 08:00",
+      "2026-12-21 08:00"
     ]
   },
   {
@@ -34996,27 +35014,29 @@ window.DAILY_VOCAB_DB = [
     "en": "landmark (for directions); benchmark",
     "root": "patok",
     "root_cn": "桩子；标桩",
-    "example": "Kalau alamatnya susah dicari, kasih patokan yang jelas, misalnya masjid atau minimarket.",
-    "example_cn": "如果地址不好找，就给个明显的参照物，比如清真寺或者便利店。",
+    "example": "Harga tas yang paling laku bisa jadi patokan.",
+    "example_cn": "最好卖的包的价格可以作为参考。",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-11-24 18:00",
-    "last_seen": "2026-12-10 08:00",
+    "last_seen": "2026-12-21 08:00",
     "sessions": [
       "18:00",
       "08:00"
     ],
     "dates": [
       "2026-11-24",
-      "2026-12-10"
+      "2026-12-10",
+      "2026-12-21"
     ],
     "lesson_occurrences": [
       "2026-11-24 18:00",
-      "2026-12-10 08:00"
+      "2026-12-10 08:00",
+      "2026-12-21 08:00"
     ]
   },
   {
@@ -36969,6 +36989,31 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-19 18:00"
+    ]
+  },
+  {
+    "word": "teras",
+    "cn": "门廊；露台",
+    "en": "terrace",
+    "root": "teras",
+    "root_cn": "门廊",
+    "example": "Di teras depan, tim menaruh meja untuk promosi.",
+    "example_cn": "团队在前面的门廊放了一张促销用的桌子。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-21 08:00",
+    "last_seen": "2026-12-21 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-21"
+    ],
+    "lesson_occurrences": [
+      "2026-12-21 08:00"
     ]
   }
 ];
