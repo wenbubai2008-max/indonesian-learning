@@ -2408,22 +2408,24 @@ window.DAILY_VOCAB_DB = [
       "原始课程",
       "后续纠正版"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-08-30 08:00",
-    "last_seen": "2026-10-14 08:00",
+    "last_seen": "2026-12-22 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-08-30",
-      "2026-10-14"
+      "2026-10-14",
+      "2026-12-22"
     ],
     "root_cn": "橡胶；引申为时间被‘拉长’",
-    "example": "Dia kalau janjian suka ngarét.",
-    "example_cn": "他约时间经常迟到。",
+    "example": "Kurirnya bilang dia bakal ngaret setengah jam.",
+    "example_cn": "快递员说他会晚半小时。",
     "lesson_occurrences": [
       "2026-08-30 08:00",
-      "2026-10-14 08:00"
+      "2026-10-14 08:00",
+      "2026-12-22 08:00"
     ]
   },
   {
@@ -7701,17 +7703,17 @@ window.DAILY_VOCAB_DB = [
     "en": "stall; drag out",
     "root": "ulur",
     "root_cn": "延长；拖长",
-    "example": "Jangan ngulur-ngulur lagi, bilang aja ke bos kalau kamu mau resign.",
-    "example_cn": "别再拖了，想辞职就直接跟老板说吧。（bilang = berkata，aja = saja）",
+    "example": "Kalau barangnya belum siap, bilang terus terang, jangan ngulur waktu.",
+    "example_cn": "货还没好就直说，别拖时间。",
     "categories": [
       "每日学习",
       "08:00",
       "19:00",
       "18:00"
     ],
-    "times_seen": 6,
+    "times_seen": 7,
     "first_seen": "2026-09-07 08:00",
-    "last_seen": "2026-10-28 18:00",
+    "last_seen": "2026-12-22 08:00",
     "sessions": [
       "08:00",
       "19:00",
@@ -7722,7 +7724,8 @@ window.DAILY_VOCAB_DB = [
       "2026-09-09",
       "2026-09-10",
       "2026-09-11",
-      "2026-10-28"
+      "2026-10-28",
+      "2026-12-22"
     ],
     "lesson_occurrences": [
       "2026-09-07 08:00",
@@ -7730,7 +7733,8 @@ window.DAILY_VOCAB_DB = [
       "2026-09-09 19:00",
       "2026-09-10 19:00",
       "2026-09-11 19:00",
-      "2026-10-28 18:00"
+      "2026-10-28 18:00",
+      "2026-12-22 08:00"
     ]
   },
   {
@@ -9935,16 +9939,16 @@ window.DAILY_VOCAB_DB = [
     "en": "feel something is off; have something unresolved",
     "root": "ganjal",
     "root_cn": "垫住；卡住；妨碍",
-    "example": "Tawarannya kedengarannya sempurna, tapi rasanya masih ada yang ganjel.",
-    "example_cn": "这个报价听起来很完美，可总觉得还有哪里不对劲。",
+    "example": "Ganjel kaki meja itu dengan kayu biar mejanya nggak goyang.",
+    "example_cn": "拿木头垫一下桌腿，桌子就不晃了。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 5,
+    "times_seen": 6,
     "first_seen": "2026-09-12 08:00",
-    "last_seen": "2026-11-21 08:00",
+    "last_seen": "2026-12-22 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -9954,14 +9958,16 @@ window.DAILY_VOCAB_DB = [
       "2026-10-06",
       "2026-10-14",
       "2026-10-20",
-      "2026-11-21"
+      "2026-11-21",
+      "2026-12-22"
     ],
     "lesson_occurrences": [
       "2026-09-12 08:00",
       "2026-10-06 18:00",
       "2026-10-14 18:00",
       "2026-10-20 18:00",
-      "2026-11-21 08:00"
+      "2026-11-21 08:00",
+      "2026-12-22 08:00"
     ]
   },
   {
@@ -18809,23 +18815,25 @@ window.DAILY_VOCAB_DB = [
     "en": "severe; terrible",
     "root": "parah",
     "root_cn": "严重",
-    "example": "Banjir di kota itu cukup parah tahun ini.",
-    "example_cn": "那座城市今年的洪水相当严重。",
+    "example": "Jalan depan pasar macet parah sejak pagi.",
+    "example_cn": "市场前面那条路从早上就堵得厉害。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-04 08:00",
-    "last_seen": "2026-10-04 08:00",
+    "last_seen": "2026-12-22 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-04"
+      "2026-10-04",
+      "2026-12-22"
     ],
     "lesson_occurrences": [
-      "2026-10-04 08:00"
+      "2026-10-04 08:00",
+      "2026-12-22 08:00"
     ]
   },
   {
@@ -19317,23 +19325,27 @@ window.DAILY_VOCAB_DB = [
     "en": "make sure; ensure (imperative form)",
     "root": "pasti",
     "root_cn": "确定；一定",
-    "example": "Pastikan alamatnya benar sebelum kamu bayar, ya.",
-    "example_cn": "付款之前先确认地址没写错哦。",
+    "example": "Pastikan tasnya muat di motor sebelum kurir datang.",
+    "example_cn": "快递员来之前，确认包能放上摩托车。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-05 18:00",
-    "last_seen": "2026-10-05 18:00",
+    "last_seen": "2026-12-22 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-05"
+      "2026-10-05",
+      "2026-12-22"
     ],
     "lesson_occurrences": [
-      "2026-10-05 18:00"
+      "2026-10-05 18:00",
+      "2026-12-22 08:00"
     ]
   },
   {
@@ -19864,23 +19876,25 @@ window.DAILY_VOCAB_DB = [
     "en": "to fit; to hold; to load",
     "root": "muat",
     "root_cn": "容纳；装载",
-    "example": "Bagasi mobil ini cukup besar, koper dan kardus itu pasti muat.",
-    "example_cn": "这辆车的后备箱够大，那个行李箱和纸箱肯定装得下。",
+    "example": "Tas ini muat dua kotak kecil.",
+    "example_cn": "这个包能装下两个小盒子。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-07 08:00",
-    "last_seen": "2026-10-07 08:00",
+    "last_seen": "2026-12-22 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-07"
+      "2026-10-07",
+      "2026-12-22"
     ],
     "lesson_occurrences": [
-      "2026-10-07 08:00"
+      "2026-10-07 08:00",
+      "2026-12-22 08:00"
     ]
   },
   {
@@ -27611,17 +27625,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-28 08:00",
-    "last_seen": "2026-10-28 08:00",
+    "last_seen": "2026-12-22 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-28"
+      "2026-10-28",
+      "2026-12-22"
     ],
     "lesson_occurrences": [
-      "2026-10-28 08:00"
+      "2026-10-28 08:00",
+      "2026-12-22 08:00"
     ]
   },
   {
@@ -28115,19 +28131,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "电话没人接，他可能正在坐小巴。（nggak = tidak，lagi = sedang）",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-29 18:00",
-    "last_seen": "2026-10-29 18:00",
+    "last_seen": "2026-12-22 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-29"
+      "2026-10-29",
+      "2026-12-22"
     ],
     "lesson_occurrences": [
-      "2026-10-29 18:00"
+      "2026-10-29 18:00",
+      "2026-12-22 08:00"
     ]
   },
   {
@@ -28140,19 +28160,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "要是你过了期限才报名，报名就不会被接受。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-29 18:00",
-    "last_seen": "2026-10-29 18:00",
+    "last_seen": "2026-12-22 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-29"
+      "2026-10-29",
+      "2026-12-22"
     ],
     "lesson_occurrences": [
-      "2026-10-29 18:00"
+      "2026-10-29 18:00",
+      "2026-12-22 08:00"
     ]
   },
   {
@@ -30242,9 +30266,9 @@ window.DAILY_VOCAB_DB = [
       "18:00",
       "08:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-11-04 18:00",
-    "last_seen": "2026-12-20 08:00",
+    "last_seen": "2026-12-22 08:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -30252,12 +30276,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-11-04",
       "2026-12-15",
-      "2026-12-20"
+      "2026-12-20",
+      "2026-12-22"
     ],
     "lesson_occurrences": [
       "2026-11-04 18:00",
       "2026-12-15 18:00",
-      "2026-12-20 08:00"
+      "2026-12-20 08:00",
+      "2026-12-22 08:00"
     ]
   },
   {
@@ -30750,9 +30776,9 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 4,
+    "times_seen": 5,
     "first_seen": "2026-11-06 08:00",
-    "last_seen": "2026-12-19 18:00",
+    "last_seen": "2026-12-22 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -30760,13 +30786,15 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-11-06",
       "2026-11-08",
-      "2026-12-19"
+      "2026-12-19",
+      "2026-12-22"
     ],
     "lesson_occurrences": [
       "2026-11-06 08:00",
       "2026-11-06 18:00",
       "2026-11-08 18:00",
-      "2026-12-19 18:00"
+      "2026-12-19 18:00",
+      "2026-12-22 08:00"
     ]
   },
   {
