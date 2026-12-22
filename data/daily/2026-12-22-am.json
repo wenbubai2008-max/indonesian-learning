@@ -1,0 +1,274 @@
+{
+  "date": "2026-12-22",
+  "session": "am",
+  "time": "08:00",
+  "day": 123,
+  "title": "08:00 早课｜Kurir Datang Terlambat · 快递员来晚了",
+  "vocab": [
+    {
+      "word": "ganjel",
+      "display": "ganjel",
+      "audio_text": "ganjel",
+      "cn": "垫住；塞住（口语）",
+      "en": "prop up; wedge",
+      "root": "ganjal",
+      "root_cn": "垫；塞",
+      "formation": "ganjal 的口语形式。搭配：ganjel kaki meja、ganjel pintu。",
+      "example": "Ganjel kaki meja itu dengan kayu biar mejanya nggak goyang.",
+      "example_cn": "拿木头垫一下桌腿，桌子就不晃了。",
+      "synonym_note": "正式写作可用 mengganjal。",
+      "is_oral_new": false
+    },
+    {
+      "word": "muat",
+      "display": "muat",
+      "audio_text": "muat",
+      "cn": "装得下；放得下",
+      "en": "fit; hold",
+      "root": "muat",
+      "root_cn": "容纳；装载",
+      "formation": "基础词。搭配：muat di mobil、muat dua kotak。",
+      "example": "Tas ini muat dua kotak kecil.",
+      "example_cn": "这个包能装下两个小盒子。",
+      "synonym_note": "muat 说空间够不够；memuat 还可表示装载或刊登。",
+      "is_oral_new": false
+    },
+    {
+      "word": "ngaret",
+      "display": "ngaret",
+      "audio_text": "ngaret",
+      "cn": "拖到比约定时间晚；迟到（口语）",
+      "en": "run late",
+      "root": "karet",
+      "root_cn": "橡胶",
+      "formation": "来自 karet。搭配：rapat ngaret、jangan ngaret。",
+      "example": "Kurirnya bilang dia bakal ngaret setengah jam.",
+      "example_cn": "快递员说他会晚半小时。",
+      "synonym_note": "ngaret 说时间超出约定；ngulur waktu 侧重主动拖延。",
+      "is_oral_new": false
+    },
+    {
+      "word": "ngulur",
+      "display": "ngulur",
+      "audio_text": "ngulur",
+      "cn": "拖延；拖着（口语）",
+      "en": "stall; drag out",
+      "root": "ulur",
+      "root_cn": "放长；延缓",
+      "formation": "ulur 的口语动词。搭配：ngulur waktu、ngulur jadwal。",
+      "example": "Kalau barangnya belum siap, bilang terus terang, jangan ngulur waktu.",
+      "example_cn": "货还没好就直说，别拖时间。",
+      "synonym_note": "ngulur waktu 强调拖延的做法；ngaret 强调比约定时间晚。",
+      "is_oral_new": false
+    },
+    {
+      "word": "parah",
+      "display": "parah",
+      "audio_text": "parah",
+      "cn": "严重；厉害",
+      "en": "severe; bad",
+      "root": "parah",
+      "root_cn": "严重",
+      "formation": "基础词。搭配：macet parah、rusak parah。",
+      "example": "Jalan depan pasar macet parah sejak pagi.",
+      "example_cn": "市场前面那条路从早上就堵得厉害。",
+      "synonym_note": "parah 强调程度高，比如 macet parah。",
+      "is_oral_new": false
+    },
+    {
+      "word": "pastikan",
+      "display": "pastikan",
+      "audio_text": "pastikan",
+      "cn": "请确认；务必确保",
+      "en": "make sure; verify",
+      "root": "pasti",
+      "root_cn": "确定",
+      "formation": "pasti＋-kan。搭配：pastikan alamatnya benar、pastikan pintu terkunci。",
+      "example": "Pastikan tasnya muat di motor sebelum kurir datang.",
+      "example_cn": "快递员来之前，确认包能放上摩托车。",
+      "synonym_note": "pasti 表示确定；pastikan 是让对方确认或确保。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "ganjel",
+    "muat",
+    "ngaret",
+    "ngulur",
+    "parah",
+    "pastikan"
+  ],
+  "review_vocab": [
+    "menata",
+    "menyerahkan",
+    "angkat",
+    "batas",
+    "macam"
+  ],
+  "sentences": [
+    {
+      "text": "Tolong pastikan semua tas muat sebelum kamu menutup kotaknya.",
+      "cn": "合上盒子前，请确认所有包都装得下。"
+    },
+    {
+      "text": "Bisa minta tolong angkat meja ini?",
+      "cn": "能麻烦你抬一下这张桌子吗？"
+    },
+    {
+      "text": "Kalau truknya belum datang, kita bisa menata tas dulu.",
+      "cn": "货车要是还没来，我们可以先把包摆好。"
+    },
+    {
+      "text": "Jangan menyerahkan barang sebelum nama penerimanya cocok.",
+      "cn": "确认收件人姓名一致之前，先别交货。"
+    },
+    {
+      "text": "Dimas asyik menata dua macam tas sampai lupa melihat jam.",
+      "cn": "迪马斯摆两款包摆得太投入，都忘了看时间。"
+    }
+  ],
+  "reading": {
+    "title": "Kurir Datang Terlambat · 快递员来晚了",
+    "text": "Selasa pagi, Rina punya niat mengirim dua macam tas ke pelanggan dekat pasar tradisional. Kurir janji datang jam sembilan, tetapi jalan di depan pasar macet parah. “Kalau dia ngaret, kita menata tas dulu,” kata Rina. “Batas waktu kirimnya jam sebelas.”\n\nDimas mau angkat kotak dari meja ketika sadar salah satu kaki meja goyang. Ia pakai potongan kayu untuk ganjel kaki meja, lalu mencoba memasukkan kedua tas. Tas yang bulat ternyata muat kalau diletakkan di atas tas yang lebih kecil. “Pastikan kotaknya bisa ditutup,” kata Rina.\n\nDimas lagi asyik merapikan meja waktu kurir mengetuk pintu. “Maaf, Bu. Tadi saya sempat berhenti karena mual,” kata kurir. Dimas nggak mau ngulur waktu. Dimas memeriksa nama penerima sebelum menyerahkan kotak. Saat kurir berangkat, waktu masih cukup untuk sampai sebelum jam sebelas.",
+    "cn": "周二早上，丽娜打算给传统市场附近的一位顾客寄两款包。快递员说好九点来，可市场前面堵得厉害。“他要是来晚了，我们就先摆包，”丽娜说，“最晚十一点要送到。”\n\n迪马斯正要把盒子从桌上抬起来，发现一条桌腿晃动。他用一小块木头垫住桌腿，然后试着把两个包装进去。原来把圆包放在小一点的包上面，就能装下了。“确认盒子能合上，”丽娜说。\n\n迪马斯正专心收拾桌子，这时快递员敲了门。“抱歉，女士。刚才有点恶心，在路上停了一会儿。”快递员说。迪马斯也不想再耽搁。迪马斯核对了收件人姓名后才把盒子交给他。快递员出发时，赶在十一点前送到还来得及。"
+  },
+  "story": {
+    "series": "Toko Tas Rina · 丽娜的包店",
+    "episode": 2,
+    "previously_cn": "周一，丽娜和迪马斯布置了门口的促销桌，迪马斯挪开纸箱，清出了进店的路。"
+  },
+  "quiz": [
+    {
+      "question": "Bagaimana Dimas membuat kedua tas muat di dalam kotak?",
+      "options": [
+        "Ia meletakkan tas bulat di atas tas yang lebih kecil.",
+        "Ia meletakkan tas kecil di atas tas yang bulat.",
+        "Ia meletakkan kedua tas di samping kotak.",
+        "Ia memberikan tas yang bulat tanpa kotak."
+      ],
+      "answer_index": 0,
+      "answer": "Ia meletakkan tas bulat di atas tas yang lebih kecil.",
+      "explain": "他把圆包放在小包上才装得下。其他选项放反了、放到了盒外，或把其中一个包单独交付。"
+    },
+    {
+      "question": "请在快递员来之前把包摆好。",
+      "options": [
+        "Bisa bantu menata tas sebelum kurir pulang?",
+        "Bisa bantu menata tas sebelum kurir datang?",
+        "Bisa bantu menata tas setelah kurir datang?",
+        "Bisa bantu membawa tas sebelum kurir datang?"
+      ],
+      "answer_index": 1,
+      "answer": "Bisa bantu menata tas sebelum kurir datang?",
+      "explain": "menata 表示摆放整理，sebelum kurir datang 是快递员来之前。其余分别换成离开前、到达后和把包带来。日常也可以说 Tolong tata tasnya。",
+      "kind": "zh2id",
+      "target": "menata",
+      "point": "menata 的动作含义和 sebelum 的时间关系"
+    },
+    {
+      "question": "这两个包已经能装进盒子了。",
+      "options": [
+        "Kedua tas ini belum muat di kotak.",
+        "Kedua tas ini sudah muat di lemari.",
+        "Kedua tas ini sudah rusak di kotak.",
+        "Kedua tas ini sudah muat di kotak."
+      ],
+      "answer_index": 3,
+      "answer": "Kedua tas ini sudah muat di kotak.",
+      "explain": "sudah muat 表示已经装得下。其他选项分别是还装不下、装进柜子、在盒里坏了。口语常说 Udah muat。",
+      "kind": "zh2id",
+      "target": "muat",
+      "point": "sudah muat 与 belum muat"
+    }
+  ],
+  "output": {
+    "task": "你是丽娜。给迪马斯留言，请他提前确认两个包能装下，快递员迟到就告诉你，到场后把盒子交给他。",
+    "frame": "Tolong pastikan …… sebelum kurir datang. Kalau kurirnya ……, kabari saya. Setelah dia datang, tolong …… ke dia.",
+    "reference_answer": "Tolong pastikan dua tas ini muat di kotak sebelum kurir datang. Kalau kurirnya ngaret, kabari saya. Setelah dia datang, tolong serahkan kotaknya ke dia.",
+    "reference_cn": "请在快递员来之前确认这两个包能装进盒子。如果快递员迟到，告诉我一声。他到后，请把盒子交给他。"
+  },
+  "review": [
+    "合上盒子前，凭记忆说出“确认装得下”和“垫住桌腿”。",
+    "ngaret 说比预定时间晚，ngulur waktu 说主动拖时间。menata tas 是摆包，menyerahkan kotak 是交付盒子。",
+    "设想路上堵得厉害，试着通知同事快递员会晚半小时。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "id": "menata",
+        "cn": "摆放；整理"
+      },
+      {
+        "id": "menyerahkan",
+        "cn": "交给；交付"
+      },
+      {
+        "id": "angkat",
+        "cn": "抬起；拿起"
+      },
+      {
+        "id": "batas",
+        "cn": "界限；限度"
+      },
+      {
+        "id": "macam",
+        "cn": "种类；款式"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "ngaret",
+            "cn": "比约定时间晚"
+          },
+          {
+            "id": "ngulur",
+            "cn": "拖着做；拖延"
+          }
+        ],
+        "note": "ngaret 描述实际晚于约定时间，不交代是不是故意。ngulur waktu 指主动把时间往后拖。"
+      },
+      {
+        "items": [
+          {
+            "id": "menata",
+            "cn": "摆放好"
+          },
+          {
+            "id": "menyerahkan",
+            "cn": "交给别人"
+          }
+        ],
+        "note": "menata tas 是整理陈列；menyerahkan kotak ke kurir 是把盒子交给快递员。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "ngaret",
+      "ngulur",
+      "muat"
+    ],
+    "patterns": [
+      {
+        "pattern": "Tolong … sebelum …",
+        "cn": "请在……之前……",
+        "example": "Tolong pastikan semua tas muat sebelum kamu menutup kotaknya.",
+        "example_cn": "合上盒子前，请确认所有包都装得下。",
+        "function": "assign-task"
+      },
+      {
+        "pattern": "Bisa minta tolong …?",
+        "cn": "能麻烦你……吗？",
+        "example": "Bisa minta tolong angkat meja ini?",
+        "example_cn": "能麻烦你抬一下这张桌子吗？",
+        "function": "assign-task"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "work",
+    "day_role": "core"
+  }
+}
