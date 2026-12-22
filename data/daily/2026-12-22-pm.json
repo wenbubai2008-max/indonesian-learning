@@ -1,0 +1,269 @@
+{
+  "date": "2026-12-22",
+  "session": "pm",
+  "time": "18:00",
+  "day": 123,
+  "title": "18:00 晚课｜Revisi Video Katering · 修改餐饮宣传视频",
+  "write_status": "lesson_complete",
+  "new_words": [],
+  "vocab": [
+    {
+      "word": "menegangkan",
+      "display": "menegangkan",
+      "audio_text": "menegangkan",
+      "cn": "令人紧张的",
+      "en": "tense; suspenseful",
+      "root": "tegang",
+      "root_cn": "紧张；绷紧",
+      "formation": "meN-＋tegang＋-kan。搭配：adegan menegangkan、suasana menegangkan。",
+      "example": "Musiknya menegangkan, jadi penonton menunggu sesuatu yang buruk terjadi.",
+      "example_cn": "音乐让人紧张，观众就等着看会不会出事。",
+      "synonym_note": "tegang 描述紧张状态；menegangkan 描述让人紧张的事物。",
+      "usage_note": "评价影片时可说 adegannya menegangkan。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "usahakan",
+      "display": "usahakan",
+      "audio_text": "usahakan",
+      "cn": "尽量做到；设法做到",
+      "en": "try to make sure",
+      "root": "usaha",
+      "root_cn": "努力；经营",
+      "formation": "usaha＋-kan。搭配：usahakan datang tepat waktu、usahakan selesai hari ini。",
+      "example": "Usahakan suaranya tetap jelas meski musiknya pelan.",
+      "example_cn": "尽量让人听清说话声，音乐可以放轻一些。",
+      "synonym_note": "usahakan 是请人尽量做到。usaha 可作名词，表示努力或生意。",
+      "usage_note": "Usahakan selesai hari ini 是希望对方尽力今天做完。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "usaha",
+      "display": "usaha",
+      "audio_text": "usaha",
+      "cn": "生意；经营项目；努力",
+      "en": "business; effort",
+      "root": "usaha",
+      "root_cn": "经营；努力",
+      "formation": "基础词。搭配：usaha katering、usaha kecil。",
+      "example": "Bu Nita menjalankan usaha katering dari rumah.",
+      "example_cn": "妮塔女士在家经营餐饮外烩生意。",
+      "synonym_note": "usaha 在 usaha katering 里指生意，usahakan 用来提出希望尽力办成的事。",
+      "usage_note": "说小生意可用 usaha kecil。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "menancap",
+      "display": "menancap",
+      "audio_text": "menancap",
+      "cn": "插入并留在里面；扎着",
+      "en": "be stuck in; stick into",
+      "root": "tancap",
+      "root_cn": "插；扎",
+      "formation": "meN-＋tancap，t 脱落。搭配：paku menancap、menancap di tanah。",
+      "example": "Sebuah paku masih menancap di papan kayu itu.",
+      "example_cn": "还有一颗钉子钉在那块木板上。",
+      "synonym_note": "menancap 着重东西已插进去；menancapkan 指把某物插进去的动作。",
+      "usage_note": "说明插在哪里，用 menancap di＋位置。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "asam",
+      "display": "asam",
+      "audio_text": "asam",
+      "cn": "酸的；酸味",
+      "en": "sour",
+      "root": "asam",
+      "root_cn": "酸",
+      "formation": "基础词。搭配：rasa asam、terlalu asam。",
+      "example": "Kalau sausnya terlalu asam, rasa nanasnya jadi kurang terasa.",
+      "example_cn": "酱汁要是太酸，就不太尝得出菠萝的味道了。",
+      "synonym_note": "",
+      "usage_note": "问口味可说 Sausnya asam, nggak?",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Kamu bekerja sebagai penulis untuk tim video kecil. Hari ini kamu dan Sari bertemu di studio untuk memeriksa video makanan yang akan dikirim ke Bu Nita sore ini.",
+    "cn": "你在一个小型视频团队负责写文案。今天你和莎莉在工作室碰面，要检查下午发给妮塔女士的美食视频。"
+  },
+  "dialogue": {
+    "title": "Revisi Video Katering · 修改餐饮宣传视频",
+    "lines": [
+      {
+        "speaker": "你",
+        "id": "Bisa minta tolong cek video untuk usaha katering Bu Nita?",
+        "cn": "能麻烦你检查一下给妮塔女士的餐饮店做的视频吗？"
+      },
+      {
+        "speaker": "Sari",
+        "id": "Bisa. Musik pembukanya agak menegangkan, padahal ini video makanan.",
+        "cn": "可以。开头的音乐有点紧张，可这明明是美食视频。"
+      },
+      {
+        "speaker": "你",
+        "id": "Tolong ganti musiknya sebelum kamu kirim video itu ke Bu Nita.",
+        "cn": "请先换掉音乐，再把视频发给妮塔女士。"
+      },
+      {
+        "speaker": "Sari",
+        "id": "Siap. Ada satu momen saat tusuk sate masih menancap di potongan nanas.",
+        "cn": "好。有个镜头里，竹签还插在那块菠萝上。"
+      },
+      {
+        "speaker": "你",
+        "id": "Bagian itu boleh dipakai. Usahakan orang bisa lihat tekstur sausnya yang halus.",
+        "cn": "那段可以用。尽量让大家看清酱汁细腻的质地。"
+      },
+      {
+        "speaker": "Sari",
+        "id": "Bu Nita baru bilang sausnya sudah diganti. Yang baru nggak terlalu asam.",
+        "cn": "妮塔女士刚说酱汁已经换了，新配方没那么酸。"
+      },
+      {
+        "speaker": "你",
+        "id": "Kalau begitu, hapus tulisan “saus asam” agar orang nggak salah paham.",
+        "cn": "那就删掉“酸味酱汁”这行字，免得大家误会。"
+      },
+      {
+        "speaker": "Sari",
+        "id": "Oke. Untuk musiknya, aku bebas pilih, kan?",
+        "cn": "好。音乐我可以自己选，对吧？"
+      },
+      {
+        "speaker": "你",
+        "id": "Iya. Kirim ke aku dulu supaya kita bisa cek tulisan dan musiknya bareng.",
+        "cn": "可以。先发给我，我们一起核对文字和音乐。"
+      }
+    ],
+    "twist": 5,
+    "practice": {
+      "role": "你",
+      "lines": [
+        {
+          "speaker": "你",
+          "id": "Bisa bantu cek video usaha katering Bu Nita?",
+          "cn": "能帮忙检查一下给妮塔女士的餐饮店做的视频吗？"
+        },
+        {
+          "speaker": "Sari",
+          "id": "Musiknya menegangkan. Kayaknya perlu diganti.",
+          "cn": "那段音乐有点紧张，好像得换掉。"
+        },
+        {
+          "speaker": "你",
+          "id": "Usahakan sausnya kelihatan jelas, ya.",
+          "cn": "尽量让酱汁看得清楚些。"
+        },
+        {
+          "speaker": "Sari",
+          "id": "Sausnya sudah diganti. Yang baru nggak begitu asam.",
+          "cn": "酱汁换了，新配方没那么酸。"
+        },
+        {
+          "speaker": "你",
+          "id": "Hapus tulisan soal rasa asam, lalu kirim videonya ke aku.",
+          "cn": "删掉写酸味的文字，再把视频发给我。"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "客户改为只收竖屏视频。请同事改画幅，尽量保留酱汁特写，并在交给客户前先发你确认。",
+      "frame": "Bisa minta tolong ……? Usahakan ……. Tolong …… sebelum kamu kirim ke Bu Nita.",
+      "reference_answer": "Bisa minta tolong ubah videonya jadi vertikal? Usahakan sausnya tetap kelihatan jelas. Tolong kirim hasilnya ke aku dulu sebelum kamu kirim ke Bu Nita.",
+      "reference_cn": "能麻烦你把视频改成竖屏吗？尽量让酱汁还是看得清楚。请先把改好的版本发给我，再发给妮塔女士。"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Musik ini bikin penonton tegang dan penasaran apa yang akan terjadi. Bagaimana musiknya?",
+        "options": [
+          "Pelan dan santai.",
+          "Menegangkan.",
+          "Ramah dan ceria.",
+          "Hampir tidak terdengar."
+        ],
+        "answer_index": 1,
+        "answer": "Menegangkan.",
+        "explain": "menegangkan 表示让人感到紧张。声音轻、欢快或听不见都没有这个含义。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Ada paku di papan dan ujungnya sudah masuk ke kayu. Mana kalimat yang tepat?",
+        "options": [
+          "Pakunya tergeletak di dekat papan.",
+          "Pakunya jatuh dari papan.",
+          "Pakunya menancap di papan.",
+          "Pakunya ada di dalam kotak."
+        ],
+        "answer_index": 2,
+        "answer": "Pakunya menancap di papan.",
+        "explain": "menancap 表示钉子已经扎进木板。其他选项没有表达扎进去。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Bu Nita menjalankan ___ katering dari rumah.（生意）",
+        "answer": "usaha",
+        "explain": "usaha katering 是餐饮生意。usahakan 则用于请人尽量做到。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列：尽量今天把视频发出去。",
+        "tokens": [
+          "Usahakan",
+          "videonya",
+          "bisa",
+          "dikirim",
+          "hari",
+          "ini."
+        ],
+        "answer": "Usahakan videonya bisa dikirim hari ini.",
+        "answer_cn": "尽量今天把视频发出去。",
+        "explain": "Usahakan 后面接希望做到的事，hari ini 表示今天。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "menegangkan",
+      "menancap",
+      "usahakan"
+    ],
+    "patterns": [
+      {
+        "pattern": "Bisa minta tolong …?",
+        "cn": "能麻烦你……吗？",
+        "example": "Bisa minta tolong cek video untuk usaha katering Bu Nita?",
+        "example_cn": "能麻烦你检查一下给妮塔女士的餐饮店做的视频吗？",
+        "function": "assign-task"
+      },
+      {
+        "pattern": "Tolong … sebelum …",
+        "cn": "请在……之前……",
+        "example": "Tolong ganti musiknya sebelum kamu kirim video itu ke Bu Nita.",
+        "example_cn": "请先换掉音乐，再把视频发给妮塔女士。",
+        "function": "assign-task"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "work",
+    "day_role": "core"
+  }
+}
