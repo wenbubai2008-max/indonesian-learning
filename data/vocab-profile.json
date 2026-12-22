@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-12-21T14:01:22.884Z",
-  "source_updated_at": "2026-12-21T13:34:26.734Z",
+  "generated_at": "2026-12-22T03:41:20.038Z",
+  "source_updated_at": "2026-12-22T02:43:50.852Z",
   "taught_total": 1325,
   "confirmed_mastered": 313,
   "needs_reinforcement": 868,
@@ -66,7 +66,7 @@
       ],
       "wrong_count": 4,
       "last_wrong": "2026-12-20T14:10:39.828Z",
-      "last_review": "2026-12-20T14:10:39.828Z",
+      "last_review": "2026-12-22T02:41:53.959Z",
       "cn": "整理摆放；布置；安排"
     },
     {
