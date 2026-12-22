@@ -15060,27 +15060,29 @@ window.DAILY_VOCAB_DB = [
     "en": "effort; business; enterprise",
     "root": "usaha",
     "root_cn": "努力；事业",
-    "example": "Usaha tim produksi menghasilkan efek visual yang memukau, tetapi ceritanya terasa kosong.",
-    "example_cn": "制作团队的努力换来了惊艳的视觉效果，可是故事显得很空洞。",
+    "example": "Bu Nita menjalankan usaha katering dari rumah.",
+    "example_cn": "妮塔女士在家经营餐饮外烩生意。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-25 08:00",
-    "last_seen": "2026-10-22 18:00",
+    "last_seen": "2026-12-22 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-09-25",
-      "2026-10-22"
+      "2026-10-22",
+      "2026-12-22"
     ],
     "lesson_occurrences": [
       "2026-09-25 08:00",
-      "2026-10-22 18:00"
+      "2026-10-22 18:00",
+      "2026-12-22 18:00"
     ]
   },
   {
@@ -15300,16 +15302,16 @@ window.DAILY_VOCAB_DB = [
     "en": "try to; make an effort to",
     "root": "usaha",
     "root_cn": "努力；事业",
-    "example": "Saya usahakan kwitansinya dikirim hari ini, Bu.",
-    "example_cn": "我尽量今天把收据发给您，女士。",
+    "example": "Usahakan suaranya tetap jelas meski musiknya pelan.",
+    "example_cn": "尽量让人听清说话声，音乐可以放轻一些。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-26 08:00",
-    "last_seen": "2026-10-30 08:00",
+    "last_seen": "2026-12-22 18:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -15317,12 +15319,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-09-26",
       "2026-10-22",
-      "2026-10-30"
+      "2026-10-30",
+      "2026-12-22"
     ],
     "lesson_occurrences": [
       "2026-09-26 08:00",
       "2026-10-22 18:00",
-      "2026-10-30 08:00"
+      "2026-10-30 08:00",
+      "2026-12-22 18:00"
     ]
   },
   {
@@ -28258,25 +28262,29 @@ window.DAILY_VOCAB_DB = [
     "word": "asam",
     "cn": "酸的；（名词）罗望子",
     "en": "sour; tamarind",
-    "root": "",
-    "root_cn": "",
-    "example": "Mangga muda ini masih asam, enaknya dimakan dengan garam dan cabai.",
-    "example_cn": "这个青芒果还很酸，蘸盐和辣椒吃最好吃。",
+    "root": "asam",
+    "root_cn": "酸",
+    "example": "Kalau sausnya terlalu asam, rasa nanasnya jadi kurang terasa.",
+    "example_cn": "酱汁要是太酸，就不太尝得出菠萝的味道了。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-30 08:00",
-    "last_seen": "2026-10-30 08:00",
+    "last_seen": "2026-12-22 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-30"
+      "2026-10-30",
+      "2026-12-22"
     ],
     "lesson_occurrences": [
-      "2026-10-30 08:00"
+      "2026-10-30 08:00",
+      "2026-12-22 18:00"
     ]
   },
   {
@@ -32221,23 +32229,25 @@ window.DAILY_VOCAB_DB = [
     "en": "to be stuck in; to pierce into",
     "root": "tancap",
     "root_cn": "插、扎",
-    "example": "Ada paku kecil menancap di ban belakang, makanya bannya kempis.",
-    "example_cn": "后轮扎着一根小钉子，难怪轮胎瘪了。",
+    "example": "Sebuah paku masih menancap di papan kayu itu.",
+    "example_cn": "还有一颗钉子钉在那块木板上。",
     "categories": [
       "每日学习",
       "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-09 18:00",
-    "last_seen": "2026-11-09 18:00",
+    "last_seen": "2026-12-22 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
-      "2026-11-09"
+      "2026-11-09",
+      "2026-12-22"
     ],
     "lesson_occurrences": [
-      "2026-11-09 18:00"
+      "2026-11-09 18:00",
+      "2026-12-22 18:00"
     ]
   },
   {
@@ -33261,23 +33271,27 @@ window.DAILY_VOCAB_DB = [
     "en": "tense; nerve-racking; thrilling",
     "root": "tegang",
     "root_cn": "紧张；绷紧",
-    "example": "Film horor itu menegangkan dari awal sampai akhir.",
-    "example_cn": "那部恐怖片从头到尾都让人紧张。",
+    "example": "Musiknya menegangkan, jadi penonton menunggu sesuatu yang buruk terjadi.",
+    "example_cn": "音乐让人紧张，观众就等着看会不会出事。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-12 08:00",
-    "last_seen": "2026-11-12 08:00",
+    "last_seen": "2026-12-22 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-11-12"
+      "2026-11-12",
+      "2026-12-22"
     ],
     "lesson_occurrences": [
-      "2026-11-12 08:00"
+      "2026-11-12 08:00",
+      "2026-12-22 18:00"
     ]
   },
   {

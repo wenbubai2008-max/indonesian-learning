@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-22",
-    "session": "pm",
-    "time": "18:00",
-    "day": 123
+    "date": "2026-12-23",
+    "session": "am",
+    "time": "08:00",
+    "day": 124
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-22T03:41:19.876Z",
-    "lesson_watermark": "2026-12-22 08:00",
+    "runtime_generated_at": "2026-12-22T10:37:45.953Z",
+    "lesson_watermark": "2026-12-22 18:00",
     "index_updated": "2026-12-22",
-    "runtime_hash": "437c30ef2c6e992ff07446c07ebab7b367492dd69a3d9e1068bd11122f31e151",
-    "index_hash": "0e2ff42ebd118a254e3faeec78894538e5e0d08587359570444a4b86c5e8fa7b",
+    "runtime_hash": "d8f81757d2232e7aa5609bb103a8d7777d1469fd9e05c7263285466c0d0f0786",
+    "index_hash": "cf75a68b9058959e39abe0382c61fc965e1765f2a57fcb568ad700a39e64e6cf",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -1592,16 +1592,6 @@
         "预告片（英语借词）"
       ],
       [
-        "usaha",
-        2,
-        0,
-        "",
-        "2026-11-15T03:36:33.723Z",
-        "努力；生意；企业",
-        "usaha",
-        "努力；事业"
-      ],
-      [
         "usah",
         3,
         0,
@@ -2202,26 +2192,6 @@
         "责任；负责"
       ],
       [
-        "usahakan",
-        2,
-        2,
-        "2026-10-25T05:08:40.041Z",
-        "2026-12-05T15:05:44.145Z",
-        "尽量；努力做到",
-        "usaha",
-        "努力；事业"
-      ],
-      [
-        "asam",
-        3,
-        0,
-        "",
-        "2026-12-09T08:22:49.552Z",
-        "酸的；（名词）罗望子",
-        "",
-        ""
-      ],
-      [
         "berani",
         3,
         0,
@@ -2250,6 +2220,36 @@
         "细腻的；光滑的；（说话）委婉",
         "halus",
         "细；滑"
+      ],
+      [
+        "memotong",
+        3,
+        0,
+        "",
+        "2026-12-09T08:23:03.430Z",
+        "切；剪；切断",
+        "potong",
+        "切；（一）块"
+      ],
+      [
+        "mirip",
+        3,
+        0,
+        "",
+        "2026-12-09T08:23:08.085Z",
+        "相像；相似",
+        "mirip",
+        "相像"
+      ],
+      [
+        "sendok",
+        3,
+        0,
+        "",
+        "2026-12-09T08:23:11.596Z",
+        "勺子；（一）勺",
+        "",
+        ""
       ],
       [
         "resi",
@@ -2650,56 +2650,6 @@
         "隔壁邻居",
         "tetangga + belah",
         "邻居＋侧"
-      ],
-      [
-        "muat",
-        1,
-        1,
-        "2026-12-22T01:42:56.641Z",
-        "2026-12-22T01:42:56.641Z",
-        "装得下；容纳；装载",
-        "muat",
-        "容纳；装载"
-      ],
-      [
-        "ngaret",
-        1,
-        1,
-        "2026-12-22T01:43:12.825Z",
-        "2026-12-22T01:43:12.825Z",
-        "拖延、迟到",
-        "karet",
-        "橡胶；引申为时间被‘拉长’"
-      ],
-      [
-        "ngulur",
-        3,
-        0,
-        "",
-        "2026-11-15T03:29:28.830Z",
-        "拖时间；故意往后拖",
-        "ulur",
-        "延长；拖长"
-      ],
-      [
-        "parah",
-        2,
-        0,
-        "",
-        "2026-11-23T04:37:42.401Z",
-        "严重的；糟糕的（多指坏事）",
-        "parah",
-        "严重"
-      ],
-      [
-        "pastikan",
-        3,
-        0,
-        "",
-        "2026-11-23T04:37:53.260Z",
-        "确保；弄清楚",
-        "pasti",
-        "确定；一定"
       ]
     ],
     "focus": [
@@ -2981,38 +2931,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-12-15",
-      "session": "am",
-      "review_core": [
-        "dampak",
-        "kebutuhan",
-        "masuk akal",
-        "alergi",
-        "basah"
-      ],
-      "new_words": [
-        "deposit",
-        "perjanjian sewa",
-        "membicarakan",
-        "sekaligus",
-        "denah",
-        "penghuni"
-      ]
-    },
-    {
-      "date": "2026-12-15",
-      "session": "pm",
-      "review_core": [
-        "menyerahkan",
-        "menderita",
-        "berawan"
-      ],
-      "new_words": [
-        "saluran mampet",
-        "keran"
-      ]
-    },
-    {
       "date": "2026-12-16",
       "session": "am",
       "review_core": [
@@ -3177,73 +3095,32 @@
         "macam"
       ],
       "new_words": []
+    },
+    {
+      "date": "2026-12-22",
+      "session": "pm",
+      "review_core": [
+        "menegangkan",
+        "usahakan",
+        "usaha",
+        "menancap",
+        "asam"
+      ],
+      "new_words": []
     }
   ],
   "previous_pm": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "new_words": [],
     "review_core": [
-      "pasangan",
-      "pasang",
-      "memilah",
-      "bepergian",
-      "beragam"
+      "menegangkan",
+      "usahakan",
+      "usaha",
+      "menancap",
+      "asam"
     ]
   },
-  "same_day_am": {
-    "date": "2026-12-22",
-    "vocab": [
-      [
-        "ganjel",
-        "垫住；塞住（口语）",
-        "prop up; wedge",
-        "ganjal",
-        "垫；塞"
-      ],
-      [
-        "muat",
-        "装得下；放得下",
-        "fit; hold",
-        "muat",
-        "容纳；装载"
-      ],
-      [
-        "ngaret",
-        "拖到比约定时间晚；迟到（口语）",
-        "run late",
-        "karet",
-        "橡胶"
-      ],
-      [
-        "ngulur",
-        "拖延；拖着（口语）",
-        "stall; drag out",
-        "ulur",
-        "放长；延缓"
-      ],
-      [
-        "parah",
-        "严重；厉害",
-        "severe; bad",
-        "parah",
-        "严重"
-      ],
-      [
-        "pastikan",
-        "请确认；务必确保",
-        "make sure; verify",
-        "pasti",
-        "确定"
-      ]
-    ],
-    "review_vocab": [
-      "menata",
-      "menyerahkan",
-      "angkat",
-      "batas",
-      "macam"
-    ]
-  },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
