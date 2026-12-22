@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T02:43:50.852Z",
+  "updated_at": "2026-12-22T13:09:00.012Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-22T01:34:54.754Z",
+      "updated_at": "2026-12-22T12:57:56.371Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -1237,20 +1237,19 @@
     "maupun": {
       "word": "maupun",
       "status": "active",
-      "updated_at": "2026-12-15T07:33:50.609Z",
+      "updated_at": "2026-12-22T13:06:52.484Z",
       "display": "maupun",
       "cn": "以及/或者",
       "root": "maupun",
       "root_cn": "以及",
       "last_wrong": "2026-12-12T02:52:51.276Z",
-      "last_review": "2026-12-15T07:33:50.579Z",
+      "last_review": "2026-12-22T13:06:52.435Z",
       "reasons": [
         "memory_fuzzy",
-        "automation_fail",
-        "quick_wrong"
+        "automation_fail"
       ],
       "wrong_count": 2,
-      "right_streak": 2
+      "right_streak": 3
     },
     "pusat": {
       "word": "pusat",
@@ -2747,19 +2746,18 @@
     "titik": {
       "word": "titik",
       "status": "active",
-      "updated_at": "2026-12-15T07:33:35.333Z",
+      "updated_at": "2026-12-22T13:06:44.599Z",
       "display": "titik",
       "cn": "点、滴",
       "root": "titik",
       "root_cn": "点",
       "last_wrong": "2026-12-11T14:24:45.330Z",
-      "last_review": "2026-12-15T07:33:35.314Z",
+      "last_review": "2026-12-22T13:06:44.548Z",
       "reasons": [
-        "memory_fuzzy",
-        "quick_wrong"
+        "memory_fuzzy"
       ],
       "wrong_count": 1,
-      "right_streak": 2
+      "right_streak": 3
     },
     "umumnya": {
       "word": "umumnya",
@@ -6968,19 +6966,18 @@
     "tampak": {
       "word": "tampak",
       "status": "active",
-      "updated_at": "2026-12-15T07:33:32.168Z",
+      "updated_at": "2026-12-22T13:06:40.195Z",
       "display": "tampak",
       "cn": "看起来",
       "root": "tampak",
       "root_cn": "显现；看得见",
       "last_wrong": "2026-12-11T14:23:29.213Z",
-      "last_review": "2026-12-15T07:33:32.150Z",
+      "last_review": "2026-12-22T13:06:40.146Z",
       "reasons": [
-        "memory_fuzzy",
-        "quick_wrong"
+        "memory_fuzzy"
       ],
       "wrong_count": 2,
-      "right_streak": 2
+      "right_streak": 3
     },
     "berhenti": {
       "word": "berhenti",
@@ -7004,8 +7001,11 @@
     "halus": {
       "word": "halus",
       "status": "active",
-      "updated_at": "2026-12-09T08:22:58.355Z",
+      "updated_at": "2026-12-22T12:59:02.735Z",
       "display": "halus",
+      "cn": "细腻的；光滑的；（说话）委婉",
+      "root": "halus",
+      "root_cn": "细；滑",
       "last_review": "2026-12-09T08:22:58.284Z",
       "reasons": [
         "memory_fuzzy"
@@ -8896,23 +8896,22 @@
     "perintah": {
       "word": "perintah",
       "status": "active",
-      "updated_at": "2026-12-15T07:33:57.955Z",
+      "updated_at": "2026-12-22T13:07:05.660Z",
       "display": "perintah",
       "cn": "命令、指令",
       "root": "perintah",
       "root_cn": "命令",
       "last_wrong": "2026-12-12T12:35:24.652Z",
-      "last_review": "2026-12-15T07:33:57.934Z",
+      "last_review": "2026-12-22T13:07:05.608Z",
       "source": "课程回想",
       "source_date": "2026-12-12",
       "session": "18:00",
       "reasons": [
         "memory_fuzzy",
-        "quick_wrong",
         "lesson_wrong"
       ],
       "wrong_count": 3,
-      "right_streak": 2
+      "right_streak": 3
     },
     "hutang": {
       "word": "hutang",
@@ -15474,18 +15473,22 @@
     "tenggara": {
       "word": "tenggara",
       "status": "active",
-      "updated_at": "2026-11-22T07:51:35.803Z",
+      "updated_at": "2026-12-22T13:08:35.829Z",
       "display": "tenggara",
-      "cn": "东南",
-      "last_review": "2026-11-22T07:51:35.738Z",
+      "cn": "东南（方）",
+      "root": "tenggara",
+      "root_cn": "东南",
+      "last_wrong": "2026-12-22T13:08:35.800Z",
+      "last_review": "2026-12-22T13:08:35.800Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
         "memory_fuzzy",
-        "bipa_secondary_fuzzy"
+        "bipa_secondary_fuzzy",
+        "quick_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 3
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "perdagangan": {
       "word": "perdagangan",
@@ -16505,10 +16508,10 @@
     "fungsi": {
       "word": "fungsi",
       "status": "active",
-      "updated_at": "2026-11-22T07:51:43.773Z",
+      "updated_at": "2026-12-22T13:08:41.167Z",
       "display": "fungsi",
       "cn": "功能；作用",
-      "last_review": "2026-11-22T07:51:43.704Z",
+      "last_review": "2026-12-22T13:08:41.144Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -16516,7 +16519,7 @@
         "bipa_secondary_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "seni": {
       "word": "seni",
@@ -20590,18 +20593,22 @@
     "usahakan": {
       "word": "usahakan",
       "status": "active",
-      "updated_at": "2026-12-05T15:05:44.212Z",
+      "updated_at": "2026-12-22T13:05:27.114Z",
       "display": "usahakan",
-      "cn": "尽量；努力做到",
+      "cn": "尽量做到；设法做到",
       "root": "usaha",
-      "root_cn": "努力；事业",
-      "last_wrong": "2026-10-25T05:08:40.041Z",
-      "last_review": "2026-12-05T15:05:44.145Z",
+      "root_cn": "努力；经营",
+      "last_wrong": "2026-12-22T13:05:27.072Z",
+      "last_review": "2026-12-22T13:05:27.072Z",
+      "source": "课程小测",
+      "source_date": "2026-12-22",
+      "session": "18:00",
       "reasons": [
-        "memory_dont"
+        "memory_dont",
+        "lesson_wrong"
       ],
-      "wrong_count": 2,
-      "right_streak": 4
+      "wrong_count": 3,
+      "right_streak": 0
     },
     "berhasil": {
       "word": "berhasil",
@@ -27218,12 +27225,12 @@
     "gaun": {
       "word": "gaun",
       "status": "active",
-      "updated_at": "2026-11-22T07:51:46.485Z",
+      "updated_at": "2026-12-22T13:08:49.581Z",
       "display": "gaun",
       "cn": "连衣裙；（女式）礼服",
       "root": "gaun",
       "root_cn": "连衣裙；礼服",
-      "last_review": "2026-11-22T07:51:46.418Z",
+      "last_review": "2026-12-22T13:08:49.557Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -27231,7 +27238,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "blus": {
       "word": "blus",
@@ -28183,12 +28190,12 @@
     "mendaki": {
       "word": "mendaki",
       "status": "active",
-      "updated_at": "2026-11-22T07:51:13.469Z",
+      "updated_at": "2026-12-22T13:07:24.767Z",
       "display": "mendaki",
       "cn": "登山；爬（山、坡）",
       "root": "daki",
       "root_cn": "攀登",
-      "last_review": "2026-11-22T07:51:13.406Z",
+      "last_review": "2026-12-22T13:07:24.743Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -28196,7 +28203,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "laga": {
       "word": "laga",
@@ -28265,12 +28272,12 @@
     "penjelajahan": {
       "word": "penjelajahan",
       "status": "active",
-      "updated_at": "2026-11-22T07:51:33.232Z",
+      "updated_at": "2026-12-22T13:07:31.596Z",
       "display": "penjelajahan",
       "cn": "探险；探索（的活动）",
       "root": "jelajah",
       "root_cn": "探索；游历",
-      "last_review": "2026-11-22T07:51:33.168Z",
+      "last_review": "2026-12-22T13:07:31.573Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -28278,7 +28285,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "fiksi ilmiah": {
       "word": "fiksi ilmiah",
@@ -29361,13 +29368,13 @@
     "pengaturan": {
       "word": "pengaturan",
       "status": "active",
-      "updated_at": "2026-11-22T07:51:16.275Z",
+      "updated_at": "2026-12-22T13:07:44.683Z",
       "display": "pengaturan",
       "cn": "设置（手机、App 里的设定）；安排；调配",
       "root": "atur",
       "root_cn": "安排；整理；调整",
       "last_wrong": "2026-11-17T11:18:10.164Z",
-      "last_review": "2026-11-22T07:51:16.210Z",
+      "last_review": "2026-12-22T13:07:44.659Z",
       "source": "课程小测",
       "source_date": "2026-11-17",
       "session": "18:00",
@@ -29377,17 +29384,17 @@
         "memory_fuzzy"
       ],
       "wrong_count": 2,
-      "right_streak": 1
+      "right_streak": 2
     },
     "bertema": {
       "word": "bertema",
       "status": "active",
-      "updated_at": "2026-11-22T07:51:18.720Z",
+      "updated_at": "2026-12-22T13:07:52.246Z",
       "display": "bertema",
       "cn": "以……为主题的",
       "root": "tema",
       "root_cn": "主题",
-      "last_review": "2026-11-22T07:51:18.652Z",
+      "last_review": "2026-12-22T13:07:52.220Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -29395,17 +29402,17 @@
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "persahabatan": {
       "word": "persahabatan",
       "status": "active",
-      "updated_at": "2026-11-22T07:51:23.537Z",
+      "updated_at": "2026-12-22T13:08:10.681Z",
       "display": "persahabatan",
       "cn": "友谊；友情",
       "root": "sahabat",
       "root_cn": "挚友；好朋友",
-      "last_review": "2026-11-22T07:51:23.471Z",
+      "last_review": "2026-12-22T13:08:10.656Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -29413,7 +29420,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "pesan cerita": {
       "word": "pesan cerita",
@@ -30082,21 +30089,23 @@
     "alangkah": {
       "word": "alangkah",
       "status": "active",
-      "updated_at": "2026-11-22T07:51:27.840Z",
+      "updated_at": "2026-12-22T13:08:25.055Z",
       "display": "alangkah",
       "cn": "多么……啊（感叹）",
       "root": "alangkah",
       "root_cn": "多么",
-      "last_review": "2026-11-22T07:51:27.772Z",
+      "last_wrong": "2026-12-22T13:08:25.030Z",
+      "last_review": "2026-12-22T13:08:25.030Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
         "bipa_secondary_fuzzy",
         "memory_fuzzy",
-        "automation_fail"
+        "automation_fail",
+        "quick_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 3
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "santap": {
       "word": "santap",
@@ -30223,21 +30232,23 @@
     "menancap": {
       "word": "menancap",
       "status": "active",
-      "updated_at": "2026-12-22T02:42:19.901Z",
+      "updated_at": "2026-12-22T12:57:54.717Z",
       "display": "menancap",
       "cn": "扎进去；插在（某处）",
       "root": "tancap",
       "root_cn": "插、扎",
-      "last_wrong": "2026-12-22T02:42:19.877Z",
-      "last_review": "2026-12-22T02:42:19.877Z",
-      "source": "BIPA secondary selection",
-      "source_date": "2026-09-17",
+      "last_wrong": "2026-12-22T12:54:23.722Z",
+      "last_review": "2026-12-22T12:54:23.722Z",
+      "source": "课程回想",
+      "source_date": "2026-12-22",
+      "session": "18:00",
       "reasons": [
         "bipa_secondary_fuzzy",
         "memory_fuzzy",
-        "quick_wrong"
+        "quick_wrong",
+        "lesson_wrong"
       ],
-      "wrong_count": 2,
+      "wrong_count": 3,
       "right_streak": 0
     },
     "paku": {
@@ -31093,18 +31104,18 @@
     "kepake": {
       "word": "kepake",
       "status": "active",
-      "updated_at": "2026-11-22T07:51:09.852Z",
+      "updated_at": "2026-12-22T13:07:38.076Z",
       "display": "kepake",
       "cn": "用得上；派得上用场",
       "root": "pakai",
       "root_cn": "使用；穿戴",
       "last_wrong": "2026-11-12T04:08:24.260Z",
-      "last_review": "2026-11-22T07:51:09.709Z",
+      "last_review": "2026-12-22T13:07:38.051Z",
       "reasons": [
         "memory_fuzzy"
       ],
       "wrong_count": 2,
-      "right_streak": 3
+      "right_streak": 4
     },
     "ngirit": {
       "word": "ngirit",
@@ -33826,12 +33837,12 @@
     "suruh": {
       "word": "suruh",
       "status": "active",
-      "updated_at": "2026-12-15T07:34:02.128Z",
+      "updated_at": "2026-12-22T13:07:16.091Z",
       "display": "suruh",
       "cn": "叫某人做；吩咐",
       "root": "suruh",
       "root_cn": "吩咐",
-      "last_review": "2026-12-15T07:34:02.105Z",
+      "last_review": "2026-12-22T13:07:16.065Z",
       "source": "每日学习对话",
       "source_date": "2026-12-12",
       "session": "19:00",
@@ -33839,7 +33850,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 2
+      "right_streak": 3
     },
     "surat kuasa": {
       "word": "surat kuasa",
