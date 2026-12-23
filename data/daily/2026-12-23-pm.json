@@ -1,0 +1,270 @@
+{
+  "date": "2026-12-23",
+  "session": "pm",
+  "time": "18:00",
+  "day": 124,
+  "title": "18:00 晚课｜Gelas untuk Cicip Kopi · 咖啡试喝用什么杯",
+  "write_status": "lesson_complete",
+  "new_words": [],
+  "vocab": [
+    {
+      "word": "mengukur",
+      "display": "mengukur",
+      "audio_text": "mengukur",
+      "cn": "测量",
+      "en": "measure",
+      "root": "ukur",
+      "root_cn": "量",
+      "formation": "meN-＋ukur 变成 mengukur。搭配：mengukur volume、mengukur suhu。",
+      "example": "Maya mengukur volume air di dalam gelas.",
+      "example_cn": "玛雅测量杯子里的水量。",
+      "synonym_note": "mengukur 描述测量动作；直接交代任务时常用 ukur。",
+      "usage_note": "说自己做了什么可用 Saya mengukur volumenya。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "ukur",
+      "display": "ukur",
+      "audio_text": "ukur",
+      "cn": "量；测量",
+      "en": "measure",
+      "root": "ukur",
+      "root_cn": "量",
+      "formation": "基础词。搭配：ukur ulang、ukur panjang meja。",
+      "example": "Tolong ukur volume airnya sekali lagi.",
+      "example_cn": "请再量一次水量。",
+      "synonym_note": "Ukur… 常用于指令；mengukur 可用于说明谁在做测量。",
+      "usage_note": "交代任务时可说 Tolong ukur dulu。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "intinya",
+      "display": "intinya",
+      "audio_text": "intinya",
+      "cn": "总之；关键是",
+      "en": "the point is",
+      "root": "inti",
+      "root_cn": "核心",
+      "formation": "inti＋-nya。搭配：intinya begini、intinya kita perlu…。",
+      "example": "Intinya, kita perlu satu orang lagi agar antreannya lancar.",
+      "example_cn": "总之，我们还需要一个人，好让排队顺畅些。",
+      "synonym_note": "intinya 用来归纳关键点；misalnya 用来举例。",
+      "usage_note": "讨论偏离问题时可用 intinya 拉回重点。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "menekan",
+      "display": "menekan",
+      "audio_text": "menekan",
+      "cn": "压低；按压",
+      "en": "reduce; press",
+      "root": "tekan",
+      "root_cn": "压",
+      "formation": "meN-＋tekan，t 脱落。搭配：menekan biaya、menekan tombol。",
+      "example": "Salah satu upaya untuk menekan biaya adalah memakai gelas yang masih ada.",
+      "example_cn": "降低成本的一个办法是用现有的杯子。",
+      "synonym_note": "menekan biaya 强调设法把费用压下来。",
+      "usage_note": "说避免多花钱，常用 menekan biaya。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "buang",
+      "display": "buang",
+      "audio_text": "buang",
+      "cn": "扔掉；倒掉",
+      "en": "throw away; discard",
+      "root": "buang",
+      "root_cn": "丢",
+      "formation": "基础词。搭配：buang sampah、buang sisa kopi。",
+      "example": "Jangan buang sisa kopi sebelum semua orang selesai mencicipi.",
+      "example_cn": "等大家都尝完再倒掉剩下的咖啡。",
+      "synonym_note": "buang 强调扔掉或倒掉；tumpah 表示洒了。",
+      "usage_note": "命令句常说 Jangan buang dulu。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Kamu dan Maya bekerja di kedai kopi kecil. Besok pengunjung boleh mencicipi kopi baru sambil duduk nyantai. Sore ini kalian mencoba beberapa ukuran gelas di dekat meja kasir.",
+    "cn": "你和玛雅在一家小咖啡店工作。明天顾客可以坐下来悠闲地品尝新款咖啡。今天下午，你们在收银台旁试用几种大小的杯子。"
+  },
+  "dialogue": {
+    "title": "Gelas untuk Cicip Kopi · 咖啡试喝用什么杯",
+    "lines": [
+      {
+        "speaker": "你",
+        "id": "Maya, besok kita mau bagi-bagi kopi gratis. Kamu sudah coba gelas kecilnya?",
+        "cn": "玛雅，明天我们要送试喝咖啡。你试过那个小杯子了吗？"
+      },
+      {
+        "speaker": "Maya",
+        "id": "Sudah. Aku tadi mengukur kapasitas gelasnya. Kalau pakai es, kopinya cuma muat sedikit.",
+        "cn": "试过。我刚量了杯子的容量。加冰的话，咖啡就只能装一点。"
+      },
+      {
+        "speaker": "你",
+        "id": "Menurut saya, kita bisa menekan biaya dengan tetap pakai gelas kecil.",
+        "cn": "我觉得继续用小杯子可以压低成本。"
+      },
+      {
+        "speaker": "Maya",
+        "id": "Tapi kalau kopinya sedikit banget, orang cuma sempat menghirup aromanya.",
+        "cn": "可咖啡要是太少，别人就只能闻闻香味了。"
+      },
+      {
+        "speaker": "你",
+        "id": "Tolong ukur lagi sebelum kita pesan gelasnya. Coba pakai satu sendok es serut saja.",
+        "cn": "请在订杯子前再量一次。试试只放一勺碎冰。"
+      },
+      {
+        "speaker": "Maya",
+        "id": "Eh, pemasok baru bilang gelas kecilnya habis. Yang besar masih ada.",
+        "cn": "哎，供应商刚说小杯子卖完了。大杯还有。"
+      },
+      {
+        "speaker": "你",
+        "id": "Intinya, kita butuh gelas buat besok. Kita pakai stok gelas besar di sini saja.",
+        "cn": "总之，我们明天得有杯子。就用店里现有的大杯吧。"
+      },
+      {
+        "speaker": "Maya",
+        "id": "Oke. Aku tuang sedikit dulu biar nanti nggak banyak kopi yang kita buang.",
+        "cn": "好。我先少倒一点，免得到时候得倒掉很多咖啡。"
+      },
+      {
+        "speaker": "你",
+        "id": "Sip. Seenggaknya kita bisa coba satu gelas dulu tanpa ngeribetin pemasok.",
+        "cn": "行。至少我们可以先试一杯，省得再麻烦供应商。"
+      }
+    ],
+    "twist": 5,
+    "practice": {
+      "role": "你",
+      "lines": [
+        {
+          "speaker": "你",
+          "id": "Udah coba gelas kecil buat kopi besok?",
+          "cn": "试过明天装咖啡的小杯子了吗？"
+        },
+        {
+          "speaker": "Maya",
+          "id": "Udah aku ukur. Kalau ada es, kopinya muat sedikit.",
+          "cn": "我量过了。放冰的话，咖啡只能装一点。"
+        },
+        {
+          "speaker": "你",
+          "id": "Coba ukur lagi pakai satu sendok es serut.",
+          "cn": "用一勺碎冰再量一次。"
+        },
+        {
+          "speaker": "Maya",
+          "id": "Tapi pemasok bilang gelas kecilnya udah habis.",
+          "cn": "可供应商说小杯子已经卖完了。"
+        },
+        {
+          "speaker": "你",
+          "id": "Pakai gelas besar yang ada aja. Jangan sampai buang kopi.",
+          "cn": "就用现有的大杯吧。别到头来把咖啡倒掉。"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "试喝活动改在门口举行，店里的大玻璃杯不能拿出去。建议用现有带盖纸杯，并请同事先量容量、再倒咖啡。",
+      "frame": "Menurut saya, kita bisa pakai ……. Tolong ukur …… sebelum …….",
+      "reference_answer": "Menurut saya, kita bisa pakai gelas kertas yang ada tutupnya. Tolong ukur kapasitas gelasnya dulu sebelum kamu tuang kopi.",
+      "reference_cn": "我觉得可以用带盖的纸杯。请在倒咖啡之前先量一下容量。"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Apa yang dilakukan Maya dengan gelas kecil sebelum pemasok memberi kabar?",
+        "options": [
+          "Ia membuang gelasnya.",
+          "Ia mengukur isi gelasnya.",
+          "Ia memesan gelas yang lebih besar.",
+          "Ia menuang kopi untuk pengunjung."
+        ],
+        "answer_index": 1,
+        "answer": "Ia mengukur isi gelasnya.",
+        "explain": "Maya 先量了小杯的容量。供应商说断货后，他们才决定用现有的大杯。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Biayanya terlalu tinggi. Kita pakai gelas yang sudah ada supaya lebih hemat. Apa tujuannya?",
+        "options": [
+          "Menambah biaya.",
+          "Mengukur biaya.",
+          "Menekan biaya.",
+          "Mengganti pemasok."
+        ],
+        "answer_index": 2,
+        "answer": "Menekan biaya.",
+        "explain": "menekan biaya 指降低成本。用现成的杯子可以少花一笔钱。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：___, kita butuh gelas buat besok.（总之）",
+        "answer": "intinya",
+        "explain": "intinya 用来把讨论归结到关键点，这里是明天要有杯子。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列：请在倒咖啡前量一下杯子的容量。",
+        "tokens": [
+          "Tolong",
+          "ukur",
+          "isi",
+          "gelasnya",
+          "sebelum",
+          "menuang",
+          "kopi."
+        ],
+        "answer": "Tolong ukur isi gelasnya sebelum menuang kopi.",
+        "answer_cn": "请在倒咖啡前量一下杯子的容量。",
+        "explain": "Tolong ukur 是请对方测量，sebelum menuang kopi 表示在倒咖啡之前。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "mengukur",
+      "ukur",
+      "menekan"
+    ],
+    "patterns": [
+      {
+        "pattern": "Menurut saya, …",
+        "cn": "我认为……",
+        "example": "Menurut saya, kita bisa menekan biaya dengan tetap pakai gelas kecil..",
+        "example_cn": "我觉得继续用小杯子可以压低成本。",
+        "function": "give-opinion"
+      },
+      {
+        "pattern": "Tolong … sebelum …",
+        "cn": "请在……之前……",
+        "example": "Tolong ukur lagi sebelum kita pesan gelasnya. Coba pakai satu sendok es serut saja.",
+        "example_cn": "请在订杯子前再量一次。试试只放一勺碎冰。",
+        "function": "assign-task"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "work",
+    "day_role": "core"
+  }
+}
