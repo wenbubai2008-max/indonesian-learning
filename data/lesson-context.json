@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-23T14:06:23.714Z",
+    "runtime_generated_at": "2026-12-23T23:41:21.151Z",
     "lesson_watermark": "2026-12-23 18:00",
     "index_updated": "2026-12-23",
-    "runtime_hash": "2e58a516e40a1c9dac3e9803e25c3be34161c4ae6b59e157a437357198acd76d",
+    "runtime_hash": "673637eada0f2734fd874c3518de5650f808afd8a7a9de34a33605605aa7033b",
     "index_hash": "ddd170b9685c0a7285cd0ef3cf23fa2862f2258847f8aabb1029a9b71ed52155",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
@@ -48,7 +48,12 @@
     ]
   },
   "candidates": {
-    "new_dont": [],
+    "new_dont": [
+      [
+        "tuang",
+        "倒"
+      ]
+    ],
     "new_fuzzy": [],
     "review": [
       [
@@ -142,6 +147,16 @@
         "建；起；醒"
       ],
       [
+        "alangkah",
+        1,
+        2,
+        "2026-12-23T14:15:43.364Z",
+        "2026-12-23T14:15:43.364Z",
+        "多么……啊（感叹）",
+        "alangkah",
+        "多么"
+      ],
+      [
         "menegangkan",
         1,
         2,
@@ -170,16 +185,6 @@
         "（政府的）厅、局、部门；公务（lagi dinas = 出差）",
         "dinas",
         "公务；职能部门（外来词，来自荷兰语 dienst）"
-      ],
-      [
-        "alangkah",
-        1,
-        1,
-        "2026-12-22T13:08:25.030Z",
-        "2026-12-22T13:08:25.030Z",
-        "多么……啊（感叹）",
-        "alangkah",
-        "多么"
       ],
       [
         "menimpa",
@@ -2738,6 +2743,15 @@
         ]
       ],
       [
+        "alangkah",
+        110,
+        [
+          "automation_fail",
+          "quick_wrong",
+          "fuzzy"
+        ]
+      ],
+      [
         "menegangkan",
         110,
         [
@@ -2762,15 +2776,6 @@
           "quick_wrong",
           "lesson_wrong",
           "unknown"
-        ]
-      ],
-      [
-        "alangkah",
-        108,
-        [
-          "automation_fail",
-          "quick_wrong",
-          "fuzzy"
         ]
       ],
       [
