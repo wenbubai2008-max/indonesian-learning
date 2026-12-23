@@ -6,7 +6,7 @@
 
 - 用户在学印尼语（A2+ → B1，目标是实用的日常印尼语，中文是工作语言）。每天 08:00 早课、18:00 晚课由另外两个 Antigravity Automations 定时任务负责，本任务**不要碰课程**。
 - 由 Antigravity Automations 接替原 ChatGPT Work（2026-11-03 起接替原 Claude）泛读任务，按现有两天一次的定时计划约 11:24 开始（12:00 泛读）。用户的要求：**泛读要尽量复用“学过但还没掌握”的词，让同一个弱词隔几天在不同场景里反复出现**，同时仍然是基于真实、近期新闻改写的短文。规则来源：`data/learning-pool-rules.json` 的 `review_rotation.extensive_reading_recurrence`、`docs/REGRESSION-GUARD.md` §12。
-- 每个计划运行日最多发布一篇，不自行添加每日任务、单双日判断或补发非计划日内容。分支 `extensive-reading-D`，候选文件 `data/extensive-reading-candidate.json`。
+- 每个计划运行日最多发布一篇。反重力远程自动化只提供每日/每周频率时，保留唯一每日唤醒任务，按距 2026-12-25 的雅加达自然日差判断，非负且为偶数才生成；其他日期直接结束。禁止另建泛读任务、按月内单双日判断或补发非计划日内容。分支 `extensive-reading-D`，候选文件 `data/extensive-reading-candidate.json`。
 - 不得手动修改 `data/extensive-reading-data.js`、`data/extensive-reading-history.js` 或历史归档；不得自行合并 PR。
 
 ## 一、先确认远端状态（checkpoint，先恢复、后生成）
@@ -84,7 +84,7 @@
 - 用 REST 查看该 PR 对应的 `Sync daily vocab` 运行。成功标志：PR `merged=true`；main 上 `data/extensive-reading-data.js` 的文章 id/date 是今天这篇；`data/extensive-reading-history.js` 新增了昨天的条目；随后 main 的 `pages build and deployment` 为 success。
 - 若运行失败并提示 “Main advanced before reading merge”（main 在合并前前进了），用 `gh api --method POST repos/wenbubai2008-max/indonesian-learning/actions/runs/<run_id>/rerun` 重跑同一运行（它会基于最新 main 重新校验），最多 2 次；不要新建第二个分支或 PR。
 - 其他失败：读取日志或注释中的 `EXTENSIVE_READING_RELEASE_ERROR`，若是稿件问题，可在**同一分支**提交修正后的候选文件（不重新选新闻、不换主题），最多一次；否则保留现场如实报告。
-- 若最终没能发布，用 SendUserFile 把候选 JSON 发给用户，说明网站未更新。不得生成第二篇不同的文章。
+- 若最终没能发布，在任务结果中提供同一份候选 JSON（平台支持附件时附文件），说明网站未更新。不得生成第二篇不同的文章。
 
 ## 十、汇报（简洁中文）
 
