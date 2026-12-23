@@ -10353,17 +10353,17 @@ window.DAILY_VOCAB_DB = [
     "en": "the point is; essentially",
     "root": "inti",
     "root_cn": "核心；要点",
-    "example": "Dia bicara panjang lebar, tapi intinya kita diminta menyusul ke lokasi besok pagi.",
-    "example_cn": "他说了一大堆，但重点是让我们明天早上随后赶到现场。",
+    "example": "Intinya, kita perlu satu orang lagi agar antreannya lancar.",
+    "example_cn": "总之，我们还需要一个人，好让排队顺畅些。",
     "categories": [
       "每日学习",
       "08:00",
       "19:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-13 08:00",
-    "last_seen": "2026-10-30 18:00",
+    "last_seen": "2026-12-23 18:00",
     "sessions": [
       "08:00",
       "19:00",
@@ -10371,12 +10371,14 @@ window.DAILY_VOCAB_DB = [
     ],
     "dates": [
       "2026-09-13",
-      "2026-10-30"
+      "2026-10-30",
+      "2026-12-23"
     ],
     "lesson_occurrences": [
       "2026-09-13 08:00",
       "2026-09-13 19:00",
-      "2026-10-30 18:00"
+      "2026-10-30 18:00",
+      "2026-12-23 18:00"
     ]
   },
   {
@@ -24660,27 +24662,29 @@ window.DAILY_VOCAB_DB = [
     "en": "to press; to reduce (costs); to pressure",
     "root": "tekan",
     "root_cn": "压；按",
-    "example": "Untuk menekan biaya, perusahaan membatalkan sejumlah perjalanan dinas tahun ini.",
-    "example_cn": "为了压低成本，公司今年取消了一些出差。",
+    "example": "Salah satu upaya untuk menekan biaya adalah memakai gelas yang masih ada.",
+    "example_cn": "降低成本的一个办法是用现有的杯子。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-20 08:00",
-    "last_seen": "2026-10-30 18:00",
+    "last_seen": "2026-12-23 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-10-20",
-      "2026-10-30"
+      "2026-10-30",
+      "2026-12-23"
     ],
     "lesson_occurrences": [
       "2026-10-20 08:00",
-      "2026-10-30 18:00"
+      "2026-10-30 18:00",
+      "2026-12-23 18:00"
     ]
   },
   {
@@ -26314,24 +26318,26 @@ window.DAILY_VOCAB_DB = [
     "en": "to measure",
     "root": "ukur",
     "root_cn": "量、测量",
-    "example": "Sebelum pesan gorden, Ibu mengukur tinggi jendela dua kali supaya tidak salah.",
-    "example_cn": "订窗帘之前，妈妈把窗户的高度量了两遍，免得出错。",
+    "example": "Maya mengukur volume air di dalam gelas.",
+    "example_cn": "玛雅测量杯子里的水量。",
     "categories": [
       "每日学习",
       "18:00",
       "口语"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-24 18:00",
-    "last_seen": "2026-10-24 18:00",
+    "last_seen": "2026-12-23 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
-      "2026-10-24"
+      "2026-10-24",
+      "2026-12-23"
     ],
     "lesson_occurrences": [
-      "2026-10-24 18:00"
+      "2026-10-24 18:00",
+      "2026-12-23 18:00"
     ]
   },
   {
@@ -28340,26 +28346,28 @@ window.DAILY_VOCAB_DB = [
     "en": "to throw away; to waste",
     "root": "buang",
     "root_cn": "扔",
-    "example": "Lampu teras jangan dinyalakan siang-siang, buang-buang listrik.",
-    "example_cn": "白天别开门廊的灯，太浪费电了。",
+    "example": "Jangan buang sisa kopi sebelum semua orang selesai mencicipi.",
+    "example_cn": "等大家都尝完再倒掉剩下的咖啡。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-30 08:00",
-    "last_seen": "2026-10-30 18:00",
+    "last_seen": "2026-12-23 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-10-30"
+      "2026-10-30",
+      "2026-12-23"
     ],
     "lesson_occurrences": [
       "2026-10-30 08:00",
-      "2026-10-30 18:00"
+      "2026-10-30 18:00",
+      "2026-12-23 18:00"
     ]
   },
   {
@@ -28450,23 +28458,27 @@ window.DAILY_VOCAB_DB = [
     "en": "to measure (imperative / base form)",
     "root": "ukur",
     "root_cn": "量",
-    "example": "Sebelum memesan gorden, ukur dulu tinggi dan lebar jendelanya.",
-    "example_cn": "订窗帘之前，先量一下窗户的高和宽。",
+    "example": "Tolong ukur volume airnya sekali lagi.",
+    "example_cn": "请再量一次水量。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-30 08:00",
-    "last_seen": "2026-10-30 08:00",
+    "last_seen": "2026-12-23 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-30"
+      "2026-10-30",
+      "2026-12-23"
     ],
     "lesson_occurrences": [
-      "2026-10-30 08:00"
+      "2026-10-30 08:00",
+      "2026-12-23 18:00"
     ]
   },
   {

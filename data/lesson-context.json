@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-23",
-    "session": "pm",
-    "time": "18:00",
-    "day": 124
+    "date": "2026-12-24",
+    "session": "am",
+    "time": "08:00",
+    "day": 125
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-23T09:41:21.966Z",
-    "lesson_watermark": "2026-12-23 08:00",
+    "runtime_generated_at": "2026-12-23T10:30:48.889Z",
+    "lesson_watermark": "2026-12-23 18:00",
     "index_updated": "2026-12-23",
-    "runtime_hash": "834b9b77dc8281cf99d7c01132385da1f55d748d06bac9cf85a53175c9571daf",
-    "index_hash": "f9528be0c25c3395aead69552a19e77961471a8ed41c22ddbe529c0c619974f3",
+    "runtime_hash": "4ddbda2f7833a5c58f2f3144fd7b6770c9bae51566b5817887bbff98dec30948",
+    "index_hash": "ddd170b9685c0a7285cd0ef3cf23fa2862f2258847f8aabb1029a9b71ed52155",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -1742,16 +1742,6 @@
         "推"
       ],
       [
-        "mengukur",
-        3,
-        0,
-        "",
-        "2026-12-03T13:56:39.445Z",
-        "测量；量（尺寸、长度、体温等）",
-        "ukur",
-        "量、测量"
-      ],
-      [
         "ngeduluin",
         3,
         0,
@@ -2192,46 +2182,6 @@
         "薄的"
       ],
       [
-        "ukur",
-        3,
-        0,
-        "",
-        "2026-12-09T08:23:19.197Z",
-        "量；测量",
-        "ukur",
-        "量"
-      ],
-      [
-        "intinya",
-        2,
-        0,
-        "",
-        "2026-11-15T03:31:40.689Z",
-        "重点是；核心就是",
-        "inti",
-        "核心；要点"
-      ],
-      [
-        "menekan",
-        2,
-        1,
-        "2026-10-30T01:56:09.743Z",
-        "2026-12-09T08:22:30.621Z",
-        "按；压；压低（成本）；施压",
-        "tekan",
-        "压；按"
-      ],
-      [
-        "buang",
-        3,
-        0,
-        "",
-        "2026-12-09T08:23:22.179Z",
-        "扔；丢掉；（口语）浪费",
-        "buang",
-        "扔"
-      ],
-      [
         "rendah",
         3,
         0,
@@ -2250,6 +2200,56 @@
         "迹象；信号；标志；记号",
         "tanda",
         "标记；迹象"
+      ],
+      [
+        "jaringan",
+        1,
+        1,
+        "2026-10-26T13:21:04.637Z",
+        "2026-12-05T15:05:04.906Z",
+        "网络；（手机、网络的）信号连接；（人、机构的）网",
+        "jaring",
+        "网（渔网等）"
+      ],
+      [
+        "karyawan",
+        1,
+        1,
+        "2026-10-28T15:42:11.294Z",
+        "2026-12-07T15:30:03.880Z",
+        "员工；职员（多指公司员工）",
+        "karya",
+        "作品；工作成果"
+      ],
+      [
+        "mengunduh",
+        2,
+        0,
+        "",
+        "2026-11-23T04:33:06.345Z",
+        "下载",
+        "unduh",
+        "下载"
+      ],
+      [
+        "unduh",
+        2,
+        1,
+        "2026-10-24T02:33:31.563Z",
+        "2026-12-03T13:55:39.917Z",
+        "下载（文件）",
+        "unduh",
+        "下载"
+      ],
+      [
+        "arti",
+        3,
+        0,
+        "",
+        "2026-12-09T08:23:47.864Z",
+        "意思；意义",
+        "arti",
+        "意思；意义"
       ],
       [
         "resi",
@@ -2650,46 +2650,6 @@
         "隔壁邻居",
         "tetangga + belah",
         "邻居＋侧"
-      ],
-      [
-        "nyangkut",
-        1,
-        1,
-        "2026-12-23T02:14:28.411Z",
-        "2026-12-23T02:14:28.411Z",
-        "卡住；事情卡在某一步",
-        "sangkut",
-        "挂住；卡住；牵连"
-      ],
-      [
-        "yaitu",
-        2,
-        0,
-        "",
-        "2026-11-23T04:52:16.354Z",
-        "即；就是；也就是",
-        "yaitu",
-        "即"
-      ],
-      [
-        "retur",
-        2,
-        0,
-        "",
-        "2026-11-23T04:43:05.449Z",
-        "退货；退回",
-        "retur",
-        "退回；退货（外来词，本身就是词根）"
-      ],
-      [
-        "selamanya",
-        2,
-        0,
-        "",
-        "2026-11-23T04:43:39.300Z",
-        "永远；一辈子",
-        "lama",
-        "久；长"
       ]
     ],
     "focus": [
@@ -2970,34 +2930,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-12-16",
-      "session": "am",
-      "review_core": [
-        "keganggu",
-        "mengganggu",
-        "akal",
-        "dinas",
-        "cerah"
-      ],
-      "new_words": [
-        "rembes",
-        "teknisi"
-      ]
-    },
-    {
-      "date": "2026-12-16",
-      "session": "pm",
-      "review_core": [
-        "tidak sabar",
-        "sabar",
-        "mendung"
-      ],
-      "new_words": [
-        "tetangga sebelah",
-        "perpanjang sewa"
-      ]
-    },
-    {
       "date": "2026-12-17",
       "session": "am",
       "review_core": [
@@ -3158,73 +3090,32 @@
         "daun"
       ],
       "new_words": []
+    },
+    {
+      "date": "2026-12-23",
+      "session": "pm",
+      "review_core": [
+        "mengukur",
+        "ukur",
+        "intinya",
+        "menekan",
+        "buang"
+      ],
+      "new_words": []
     }
   ],
   "previous_pm": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "new_words": [],
     "review_core": [
-      "menegangkan",
-      "usahakan",
-      "usaha",
-      "menancap",
-      "asam"
+      "mengukur",
+      "ukur",
+      "intinya",
+      "menekan",
+      "buang"
     ]
   },
-  "same_day_am": {
-    "date": "2026-12-23",
-    "vocab": [
-      [
-        "golongan darah",
-        "血型",
-        "blood type",
-        "golongan",
-        "类别"
-      ],
-      [
-        "seolah-olah",
-        "仿佛；好像",
-        "as if",
-        "olah",
-        "仿佛"
-      ],
-      [
-        "nyangkut",
-        "卡住；挂住（口语）",
-        "get caught",
-        "sangkut",
-        "挂；卡"
-      ],
-      [
-        "yaitu",
-        "即；也就是",
-        "namely",
-        "yaitu",
-        "即"
-      ],
-      [
-        "retur",
-        "退货",
-        "return of goods",
-        "retur",
-        "退回"
-      ],
-      [
-        "selamanya",
-        "永远；一直",
-        "forever",
-        "lama",
-        "长久"
-      ]
-    ],
-    "review_vocab": [
-      "penyimpanan",
-      "ganjel",
-      "berani",
-      "bertanggung jawab",
-      "daun"
-    ]
-  },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
