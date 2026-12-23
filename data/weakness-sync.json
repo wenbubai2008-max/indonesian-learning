@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T13:09:00.012Z",
+  "updated_at": "2026-12-23T02:22:06.342Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-22T12:57:56.371Z",
+      "updated_at": "2026-12-23T02:05:37.236Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -2869,8 +2869,11 @@
     "kehilangan": {
       "word": "kehilangan",
       "status": "active",
-      "updated_at": "2026-11-15T03:34:02.281Z",
+      "updated_at": "2026-12-23T02:06:10.880Z",
       "display": "kehilangan",
+      "cn": "失去",
+      "root": "hilang",
+      "root_cn": "消失；丢失",
       "last_review": "2026-11-15T03:34:02.221Z",
       "reasons": [
         "memory_fuzzy"
@@ -24102,23 +24105,22 @@
     "kurangi": {
       "word": "kurangi",
       "status": "active",
-      "updated_at": "2026-12-15T14:56:37.053Z",
+      "updated_at": "2026-12-23T02:21:32.872Z",
       "display": "kurangi",
       "cn": "减少",
       "root": "kurang",
       "root_cn": "少；不够",
       "last_wrong": "2026-12-13T03:14:15.081Z",
-      "last_review": "2026-12-15T14:56:37.029Z",
+      "last_review": "2026-12-23T02:21:32.819Z",
       "source": "课程小测",
       "source_date": "2026-12-13",
       "session": "08:00",
       "reasons": [
         "memory_fuzzy",
-        "quick_wrong",
         "lesson_wrong"
       ],
       "wrong_count": 4,
-      "right_streak": 2
+      "right_streak": 3
     },
     "ubah": {
       "word": "ubah",
@@ -29923,13 +29925,13 @@
     "keterangan": {
       "word": "keterangan",
       "status": "active",
-      "updated_at": "2026-12-20T14:10:54.686Z",
+      "updated_at": "2026-12-23T02:21:25.341Z",
       "display": "keterangan",
       "cn": "说明；信息；注释",
       "root": "terang",
       "root_cn": "明亮；清楚",
       "last_wrong": "2026-12-19T04:14:15.186Z",
-      "last_review": "2026-12-20T14:10:54.663Z",
+      "last_review": "2026-12-23T02:21:25.299Z",
       "source": "每日学习阅读",
       "source_date": "2026-11-30",
       "session": "08:00",
@@ -29940,7 +29942,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 1
+      "right_streak": 2
     },
     "penyimpanan": {
       "word": "penyimpanan",
@@ -32716,17 +32718,22 @@
     "nyangkut": {
       "word": "nyangkut",
       "status": "active",
-      "updated_at": "2026-11-15T03:29:23.762Z",
+      "updated_at": "2026-12-23T02:14:28.441Z",
       "display": "nyangkut",
-      "cn": "卡住；事情卡在某一步",
+      "cn": "卡住；挂住（口语）",
       "root": "sangkut",
       "root_cn": "挂住；卡住；牵连",
-      "last_review": "2026-11-15T03:29:23.701Z",
+      "last_wrong": "2026-12-23T02:14:28.411Z",
+      "last_review": "2026-12-23T02:14:28.411Z",
+      "source": "课程回想",
+      "source_date": "2026-12-23",
+      "session": "08:00",
       "reasons": [
-        "memory_dont"
+        "memory_dont",
+        "lesson_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 1
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "nyicil": {
       "word": "nyicil",
@@ -33255,13 +33262,13 @@
     "minat": {
       "word": "minat",
       "status": "active",
-      "updated_at": "2026-12-20T16:15:09.845Z",
+      "updated_at": "2026-12-23T02:21:13.289Z",
       "display": "minat",
       "cn": "兴趣；对某事的意愿或关注",
       "root": "minat",
       "root_cn": "兴趣；意愿",
       "last_wrong": "2026-12-20T13:40:50.439Z",
-      "last_review": "2026-12-20T14:10:27.652Z",
+      "last_review": "2026-12-23T02:21:13.266Z",
       "source": "泛读",
       "source_date": "2026-11-05",
       "session": "08:00",
@@ -33272,7 +33279,7 @@
         "quick_wrong"
       ],
       "wrong_count": 5,
-      "right_streak": 1
+      "right_streak": 2
     },
     "mahir": {
       "word": "mahir",
@@ -34052,12 +34059,12 @@
     "pengurus": {
       "word": "pengurus",
       "status": "active",
-      "updated_at": "2026-12-20T14:11:50.969Z",
+      "updated_at": "2026-12-23T02:21:55.878Z",
       "display": "pengurus",
       "cn": "管理者；负责组织的人",
       "root": "urus",
       "root_cn": "处理；管理",
-      "last_review": "2026-12-20T14:11:50.947Z",
+      "last_review": "2026-12-23T02:21:55.853Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-19",
       "session": "08:00",
@@ -34065,17 +34072,17 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 1
+      "right_streak": 2
     },
     "barulah": {
       "word": "barulah",
       "status": "active",
-      "updated_at": "2026-12-20T14:11:43.118Z",
+      "updated_at": "2026-12-23T02:21:42.832Z",
       "display": "barulah",
       "cn": "这才；然后才",
       "root": "baru",
       "root_cn": "才；新",
-      "last_review": "2026-12-20T14:11:43.090Z",
+      "last_review": "2026-12-23T02:21:42.779Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-19",
       "session": "08:00",
@@ -34083,17 +34090,17 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 1
+      "right_streak": 2
     },
     "pemandu": {
       "word": "pemandu",
       "status": "active",
-      "updated_at": "2026-12-20T14:11:45.600Z",
+      "updated_at": "2026-12-23T02:21:46.074Z",
       "display": "pemandu",
       "cn": "向导；引导者",
       "root": "pandu",
       "root_cn": "引导",
-      "last_review": "2026-12-20T14:11:45.539Z",
+      "last_review": "2026-12-23T02:21:46.047Z",
       "source": "每日学习高频句子",
       "source_date": "2026-12-19",
       "session": "08:00",
@@ -34101,7 +34108,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 1
+      "right_streak": 2
     },
     "teras": {
       "word": "teras",
