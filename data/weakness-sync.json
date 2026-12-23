@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T14:03:26.702Z",
+  "updated_at": "2026-12-23T14:16:05.265Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -15481,13 +15481,13 @@
     "tenggara": {
       "word": "tenggara",
       "status": "active",
-      "updated_at": "2026-12-22T13:08:35.829Z",
+      "updated_at": "2026-12-23T14:15:51.145Z",
       "display": "tenggara",
       "cn": "东南（方）",
       "root": "tenggara",
       "root_cn": "东南",
       "last_wrong": "2026-12-22T13:08:35.800Z",
-      "last_review": "2026-12-22T13:08:35.800Z",
+      "last_review": "2026-12-23T14:15:51.123Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -15496,7 +15496,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "perdagangan": {
       "word": "perdagangan",
@@ -30096,13 +30096,13 @@
     "alangkah": {
       "word": "alangkah",
       "status": "active",
-      "updated_at": "2026-12-22T13:08:25.055Z",
+      "updated_at": "2026-12-23T14:15:43.388Z",
       "display": "alangkah",
       "cn": "多么……啊（感叹）",
       "root": "alangkah",
       "root_cn": "多么",
-      "last_wrong": "2026-12-22T13:08:25.030Z",
-      "last_review": "2026-12-22T13:08:25.030Z",
+      "last_wrong": "2026-12-23T14:15:43.364Z",
+      "last_review": "2026-12-23T14:15:43.364Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -30111,7 +30111,7 @@
         "automation_fail",
         "quick_wrong"
       ],
-      "wrong_count": 1,
+      "wrong_count": 2,
       "right_streak": 0
     },
     "santap": {
@@ -34118,12 +34118,12 @@
     "teras": {
       "word": "teras",
       "status": "active",
-      "updated_at": "2026-12-21T07:00:49.791Z",
+      "updated_at": "2026-12-23T14:15:53.808Z",
       "display": "teras",
       "cn": "门廊；露台",
       "root": "teras",
       "root_cn": "门廊",
-      "last_review": "2026-12-21T07:00:49.775Z",
+      "last_review": "2026-12-23T14:15:53.785Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-20",
       "session": "08:00",
@@ -34131,7 +34131,22 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 1
+      "right_streak": 2
+    },
+    "tuang": {
+      "word": "tuang",
+      "status": "active",
+      "updated_at": "2026-12-23T14:07:53.718Z",
+      "display": "tuang",
+      "cn": "倒",
+      "source": "每日学习对话",
+      "source_date": "2026-12-23",
+      "session": "19:00",
+      "reasons": [
+        "manual_unknown"
+      ],
+      "wrong_count": 0,
+      "right_streak": 0
     }
   }
 }
