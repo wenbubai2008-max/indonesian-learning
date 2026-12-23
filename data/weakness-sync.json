@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T02:22:06.342Z",
+  "updated_at": "2026-12-23T06:39:56.659Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-23T02:05:37.236Z",
+      "updated_at": "2026-12-23T06:38:17.150Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -8746,18 +8746,22 @@
     "peran": {
       "word": "peran",
       "status": "active",
-      "updated_at": "2026-11-23T04:22:18.588Z",
+      "updated_at": "2026-12-23T06:39:26.095Z",
       "display": "peran",
       "cn": "角色；作用",
-      "last_review": "2026-11-23T04:22:18.533Z",
+      "root": "peran",
+      "root_cn": "角色",
+      "last_wrong": "2026-12-23T06:39:26.071Z",
+      "last_review": "2026-12-23T06:39:26.071Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
         "memory_fuzzy",
-        "bipa_secondary_fuzzy"
+        "bipa_secondary_fuzzy",
+        "quick_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 3
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "menceritakan": {
       "word": "menceritakan",
@@ -17002,10 +17006,10 @@
     "natal": {
       "word": "Natal",
       "status": "active",
-      "updated_at": "2026-11-23T04:22:21.437Z",
+      "updated_at": "2026-12-23T06:39:45.381Z",
       "display": "Natal",
       "cn": "圣诞节",
-      "last_review": "2026-11-23T04:22:21.383Z",
+      "last_review": "2026-12-23T06:39:45.356Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -17013,7 +17017,7 @@
         "bipa_secondary_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "lurus": {
       "word": "lurus",
@@ -17776,10 +17780,10 @@
     "aspek": {
       "word": "aspek",
       "status": "active",
-      "updated_at": "2026-11-23T04:22:07.955Z",
+      "updated_at": "2026-12-23T06:39:37.991Z",
       "display": "aspek",
       "cn": "方面",
-      "last_review": "2026-11-23T04:22:07.901Z",
+      "last_review": "2026-12-23T06:39:37.968Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -17787,7 +17791,7 @@
         "bipa_secondary_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "teori": {
       "word": "teori",
@@ -25993,12 +25997,12 @@
     "pengajar": {
       "word": "pengajar",
       "status": "active",
-      "updated_at": "2026-11-23T04:21:58.986Z",
+      "updated_at": "2026-12-23T06:39:08.625Z",
       "display": "pengajar",
       "cn": "教师；讲师；教课的人",
       "root": "ajar",
       "root_cn": "教；教导",
-      "last_review": "2026-11-23T04:21:58.930Z",
+      "last_review": "2026-12-23T06:39:08.600Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -26006,7 +26010,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "berasal dari": {
       "word": "berasal dari",
@@ -27429,12 +27433,12 @@
     "ikal": {
       "word": "ikal",
       "status": "active",
-      "updated_at": "2026-11-23T04:22:03.838Z",
+      "updated_at": "2026-12-23T06:39:16.592Z",
       "display": "ikal",
       "cn": "（头发）波浪卷的",
       "root": "ikal",
       "root_cn": "卷；波浪卷",
-      "last_review": "2026-11-23T04:22:03.781Z",
+      "last_review": "2026-12-23T06:39:16.568Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -27442,18 +27446,18 @@
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "sanggul": {
       "word": "sanggul",
       "status": "active",
-      "updated_at": "2026-12-22T02:42:26.561Z",
+      "updated_at": "2026-12-23T06:38:39.061Z",
       "display": "sanggul",
       "cn": "发髻（把长发盘在脑后）",
       "root": "sanggul",
       "root_cn": "发髻",
       "last_wrong": "2026-12-22T02:42:26.535Z",
-      "last_review": "2026-12-22T02:42:26.535Z",
+      "last_review": "2026-12-23T06:38:39.032Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -27462,7 +27466,7 @@
         "quick_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 0
+      "right_streak": 1
     },
     "kucir": {
       "word": "kucir",
@@ -28804,13 +28808,13 @@
     "menegangkan": {
       "word": "menegangkan",
       "status": "active",
-      "updated_at": "2026-12-22T02:42:50.631Z",
+      "updated_at": "2026-12-23T06:38:46.332Z",
       "display": "menegangkan",
       "cn": "令人紧张的；惊险刺激的",
       "root": "tegang",
       "root_cn": "紧张；绷紧",
-      "last_wrong": "2026-12-22T02:42:50.604Z",
-      "last_review": "2026-12-22T02:42:50.604Z",
+      "last_wrong": "2026-12-23T06:38:46.308Z",
+      "last_review": "2026-12-23T06:38:46.308Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -28819,7 +28823,7 @@
         "automation_fail",
         "quick_wrong"
       ],
-      "wrong_count": 1,
+      "wrong_count": 2,
       "right_streak": 0
     },
     "mengharukan": {
@@ -29947,13 +29951,13 @@
     "penyimpanan": {
       "word": "penyimpanan",
       "status": "active",
-      "updated_at": "2026-12-22T02:42:01.415Z",
+      "updated_at": "2026-12-23T06:38:24.853Z",
       "display": "penyimpanan",
       "cn": "存放；储存（这件事或方式）",
       "root": "simpan",
       "root_cn": "保存；收起",
       "last_wrong": "2026-12-22T02:42:01.389Z",
-      "last_review": "2026-12-22T02:42:01.389Z",
+      "last_review": "2026-12-23T06:38:24.830Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -29962,7 +29966,7 @@
         "quick_wrong"
       ],
       "wrong_count": 3,
-      "right_streak": 0
+      "right_streak": 1
     },
     "ditipu": {
       "word": "ditipu",
@@ -30234,13 +30238,13 @@
     "menancap": {
       "word": "menancap",
       "status": "active",
-      "updated_at": "2026-12-22T12:57:54.717Z",
+      "updated_at": "2026-12-23T06:38:28.731Z",
       "display": "menancap",
       "cn": "扎进去；插在（某处）",
       "root": "tancap",
       "root_cn": "插、扎",
       "last_wrong": "2026-12-22T12:54:23.722Z",
-      "last_review": "2026-12-22T12:54:23.722Z",
+      "last_review": "2026-12-23T06:38:28.709Z",
       "source": "课程回想",
       "source_date": "2026-12-22",
       "session": "18:00",
@@ -30251,7 +30255,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 3,
-      "right_streak": 0
+      "right_streak": 1
     },
     "paku": {
       "word": "paku",
