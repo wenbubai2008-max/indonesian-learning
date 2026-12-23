@@ -1,4 +1,5 @@
 window.EXTENSIVE_READING_HISTORY_INDEX=[
+{"id":"er-20261221-reza-arap-jam-tonton","date":"2026-12-21","title":"Reza Arap Naik ke Peringkat Dua, Apa Arti Jam Tonton?","title_cn":"Reza Arap 排到第二，观看时长怎么算？","path":"data/extensive-reading-history/2026-12-21.js"},
 {"id":"er-20261219-liburan-museum-vredeburg","date":"2026-12-19","title":"Liburan di Vredeburg: Lihat Pameran atau Ikut Bermain?","title_cn":"在弗雷德堡过假期：看展还是一起玩？","path":"data/extensive-reading-history/2026-12-19.js"},
 {"id":"er-20261217-taman-terhubung-jakarta","date":"2026-12-17","title":"Dari Satu Taman ke Taman Lain di Jakarta","title_cn":"在雅加达，从一座公园走到另一座","path":"data/extensive-reading-history/2026-12-17.js"},
 {"id":"er-20261215-flag-football-jakarta","date":"2026-12-15","title":"Dua Emas untuk Indonesia di Lapangan Flag Football","title_cn":"印尼在腰旗橄榄球赛上夺得两金","path":"data/extensive-reading-history/2026-12-15.js"},
