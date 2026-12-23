@@ -1,0 +1,261 @@
+{
+  "date": "2026-12-23",
+  "session": "am",
+  "time": "08:00",
+  "day": 124,
+  "title": "08:00 早课｜Tas yang Dikembalikan · 被退回的包",
+  "vocab": [
+    {
+      "word": "golongan darah",
+      "display": "golongan darah",
+      "audio_text": "golongan darah",
+      "cn": "血型",
+      "en": "blood type",
+      "root": "golongan",
+      "root_cn": "类别",
+      "formation": "golongan（类别）＋darah（血）。常用：cek golongan darah、golongan darah O。",
+      "example": "Kartu kecil ini mencatat golongan darah saya.",
+      "example_cn": "这张小卡片上记着我的血型。",
+      "synonym_note": "",
+      "is_oral_new": false
+    },
+    {
+      "word": "seolah-olah",
+      "display": "seolah-olah",
+      "audio_text": "seolah-olah",
+      "cn": "仿佛；好像",
+      "en": "as if",
+      "root": "olah",
+      "root_cn": "仿佛",
+      "formation": "常用：bersikap seolah-olah、terlihat seolah-olah。",
+      "example": "Dia bicara seolah-olah dia sudah melihat tasnya.",
+      "example_cn": "他说得好像已经亲眼看过这个包。",
+      "synonym_note": "seolah-olah 强调看上去像某种情况，事实可能不同。",
+      "is_oral_new": false
+    },
+    {
+      "word": "nyangkut",
+      "display": "nyangkut",
+      "audio_text": "nyangkut",
+      "cn": "卡住；挂住（口语）",
+      "en": "get caught",
+      "root": "sangkut",
+      "root_cn": "挂；卡",
+      "formation": "sangkut 的口语形式。常用：kain nyangkut di ritsleting、tali nyangkut di pintu。",
+      "example": "Ujung kainnya nyangkut di ritsleting tas.",
+      "example_cn": "布头卡在包的拉链里了。",
+      "synonym_note": "书面语可用 tersangkut。",
+      "is_oral_new": false
+    },
+    {
+      "word": "yaitu",
+      "display": "yaitu",
+      "audio_text": "yaitu",
+      "cn": "即；也就是",
+      "en": "namely",
+      "root": "yaitu",
+      "root_cn": "即",
+      "formation": "用于具体说明前面的内容。常用：satu syarat, yaitu…、dua pilihan, yaitu… dan…。",
+      "example": "Ada dua pilihan, yaitu tukar tas atau ambil uang kembali.",
+      "example_cn": "有两种选择，即换包或退款。",
+      "synonym_note": "misalnya 是举例；yaitu 明确指出所说的是哪一项。",
+      "is_oral_new": false
+    },
+    {
+      "word": "retur",
+      "display": "retur",
+      "audio_text": "retur",
+      "cn": "退货",
+      "en": "return of goods",
+      "root": "retur",
+      "root_cn": "退回",
+      "formation": "借词。常用：minta retur、proses retur。",
+      "example": "Pelanggan menghubungi toko untuk minta retur.",
+      "example_cn": "顾客联系店里要求退货。",
+      "synonym_note": "retur 指退货流程，tukar 强调换成另一件。",
+      "is_oral_new": false
+    },
+    {
+      "word": "selamanya",
+      "display": "selamanya",
+      "audio_text": "selamanya",
+      "cn": "永远；一直",
+      "en": "forever",
+      "root": "lama",
+      "root_cn": "长久",
+      "formation": "se-＋lama＋-nya。常用：berlaku selamanya、ingat selamanya。",
+      "example": "Jaminan toko ini tidak berlaku selamanya.",
+      "example_cn": "这家店的保修并非永久有效。",
+      "synonym_note": "selamanya 指永远；sementara 表示暂时。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "golongan darah",
+    "seolah-olah",
+    "nyangkut",
+    "yaitu",
+    "retur",
+    "selamanya"
+  ],
+  "review_vocab": [
+    "penyimpanan",
+    "ganjel",
+    "berani",
+    "bertanggung jawab",
+    "daun"
+  ],
+  "sentences": [
+    {
+      "text": "Tolong cek ruang penyimpanan sebelum pelanggan datang.",
+      "cn": "请在顾客到之前检查储物间。"
+    },
+    {
+      "text": "Menurut saya, kita harus bertanggung jawab atas biaya kirimnya.",
+      "cn": "我认为我们应该承担运费。"
+    },
+    {
+      "text": "Jangan tarik kainnya kalau ada benang yang mulai terurai.",
+      "cn": "如果线头已经开始散开，就别拉那块布。"
+    },
+    {
+      "text": "Kartu golongan darah itu jangan sampai hilang.",
+      "cn": "那张血型卡可别弄丢了。"
+    },
+    {
+      "text": "Ada dua pilihan, yaitu retur atau tukar barang.",
+      "cn": "有两个选择，即退货或换货。"
+    }
+  ],
+  "reading": {
+    "title": "Tas yang Dikembalikan · 被退回的包",
+    "text": "Rabu pagi, pelanggan yang menerima tas kemarin datang ke toko Rina. Ritsleting tas bergambar daun macet karena kainnya nyangkut. Ia takut kehilangan kartu golongan darah yang masih ada di dalam tas. Dimas memakai potongan kayu untuk ganjel kaki meja yang masih goyang.\n\nRina mengajak pelanggan duduk untuk bahas masalahnya. “Saya nggak berani tarik keras,” kata pelanggan. “Tadi saya tarik terus, seolah-olah kainnya bisa lepas begitu saja. Sekarang saya nyesel.” Rina pelan-pelan menarik kain ke samping. Kartu itu akhirnya bisa diambil.\n\nRina menawarkan dua pilihan, yaitu retur atau tukar tas. “Toko kami bertanggung jawab kalau ada masalah seperti ini,” katanya. “Jaminannya memang tidak berlaku selamanya, tapi tas ini baru dibeli kemarin.” Dimas mengambil tas pengganti dari ruang penyimpanan. Pelanggan mencoba ritsletingnya dan setuju untuk tukar. Setelah tercapai kesepakatan itu, Rina mencatat bahwa pihak toko akan menyimpan tas lama untuk diperiksa.",
+    "cn": "周三早上，昨天收到包的顾客来到丽娜店里。印着叶子的包拉链卡住了，因为布料卷进去了。顾客还怕弄丢包里的血型卡。迪马斯用木块垫住仍在晃的桌腿。\n\n丽娜请顾客坐下来聊聊情况。“我不敢用力拉，”顾客说，“刚才我一直拉，还以为布料能就这么松开。现在后悔了。”丽娜慢慢把布料往旁边拉，卡片终于能取出来了。\n\n丽娜给了两个选择，也就是退货或换包。“遇到这种问题，我们店会负责，”她说，“保修有期限，不过这个包是昨天刚买的。”迪马斯从储物间拿了个替换的包。顾客试过拉链后，同意换货。双方谈妥后，丽娜记下店里会把旧包留下来检查。"
+  },
+  "story": {
+    "series": "Toko Tas Rina · 丽娜的包店",
+    "episode": 3,
+    "previously_cn": "昨天快递员来晚了，迪马斯核对收件人后，把装着两款包的盒子交给了他。"
+  },
+  "quiz": [
+    {
+      "question": "Mengapa pelanggan juga khawatir selain karena ritsletingnya macet?",
+      "options": [
+        "Ia takut kehilangan kartu golongan darah.",
+        "Ia takut tidak menemukan toko Rina.",
+        "Ia takut kayu di bawah meja hilang.",
+        "Ia takut tidak bisa duduk di kursi."
+      ],
+      "answer_index": 0,
+      "answer": "Ia takut kehilangan kartu golongan darah.",
+      "explain": "血型卡还在包内，顾客担心卡片拿不出来。"
+    },
+    {
+      "question": "店家必须对这个问题负责。",
+      "options": [
+        "Pihak toko boleh bertanggung jawab atas masalah ini.",
+        "Pihak toko harus bertanggung jawab atas masalah ini.",
+        "Pihak toko harus bertanggung jawab atas biaya ini.",
+        "Pihak toko belum bertanggung jawab atas masalah ini."
+      ],
+      "answer_index": 1,
+      "answer": "Pihak toko harus bertanggung jawab atas masalah ini.",
+      "explain": "harus 表示必须，masalah ini 指这个问题。其他选项是可以负责、必须承担费用、还未负责。",
+      "kind": "zh2id",
+      "target": "bertanggung jawab",
+      "point": "harus 的义务含义及 atas 搭配"
+    },
+    {
+      "question": "布料还卡在包的拉链里。",
+      "options": [
+        "Kainnya masih nyangkut di tali tas.",
+        "Kainnya sempat nyangkut di ritsleting tas.",
+        "Kainnya tidak nyangkut di ritsleting tas.",
+        "Kainnya masih nyangkut di ritsleting tas."
+      ],
+      "answer_index": 3,
+      "answer": "Kainnya masih nyangkut di ritsleting tas.",
+      "explain": "masih nyangkut 是还卡着。其他项分别说卡在包带、之前卡过、没有卡住。书面语可用 tersangkut。",
+      "kind": "zh2id",
+      "target": "nyangkut",
+      "point": "masih 表示状态仍在持续"
+    }
+  ],
+  "output": {
+    "task": "你是丽娜。请迪马斯在顾客来前检查储物间，提出由店里承担运费，并告诉他顾客有哪两个选择。",
+    "frame": "Tolong cek …… sebelum pelanggan datang. Menurut saya, kita harus bertanggung jawab atas ……. Ada dua pilihan, yaitu …….",
+    "reference_answer": "Tolong cek ruang penyimpanan sebelum pelanggan datang. Menurut saya, kita harus bertanggung jawab atas biaya kirimnya. Ada dua pilihan, yaitu retur atau tukar barang.",
+    "reference_cn": "请在顾客到之前检查储物间。我认为我们应该承担运费。有两个选择，即退货或换货。"
+  },
+  "review": [
+    "回想血型、拉链卡住、退货分别怎么说。",
+    "ganjel 是拿东西把物件垫稳，nyangkut 是物件被卡住。",
+    "试着告诉顾客店里会负责，并给出退货和换货两个选项。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "id": "penyimpanan",
+        "cn": "存放；储存"
+      },
+      {
+        "id": "ganjel",
+        "cn": "垫住；塞住"
+      },
+      {
+        "id": "berani",
+        "cn": "敢；勇敢"
+      },
+      {
+        "id": "bertanggung jawab",
+        "cn": "负责"
+      },
+      {
+        "id": "daun",
+        "cn": "叶子"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "ganjel",
+            "cn": "垫住；塞住"
+          },
+          {
+            "id": "nyangkut",
+            "cn": "卡住；挂住"
+          }
+        ],
+        "note": "ganjel kaki meja 是主动把桌腿垫稳。kain nyangkut di ritsleting 是布料意外卡在拉链里。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "golongan darah",
+      "seolah-olah",
+      "nyangkut"
+    ],
+    "patterns": [
+      {
+        "pattern": "Tolong … sebelum …",
+        "cn": "请在……之前……",
+        "example": "Tolong cek ruang penyimpanan sebelum pelanggan datang.",
+        "example_cn": "请在顾客到之前检查储物间。",
+        "function": "assign-task"
+      },
+      {
+        "pattern": "Menurut saya, …",
+        "cn": "我认为……",
+        "example": "Menurut saya, kita harus bertanggung jawab atas biaya kirimnya.",
+        "example_cn": "我认为我们应该承担运费。",
+        "function": "give-opinion"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "work",
+    "day_role": "core"
+  }
+}
