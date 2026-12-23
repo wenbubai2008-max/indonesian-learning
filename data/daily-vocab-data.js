@@ -8106,17 +8106,17 @@ window.DAILY_VOCAB_DB = [
     "en": "get stuck; be held up",
     "root": "sangkut",
     "root_cn": "挂住；卡住；牵连",
-    "example": "Layangan anak itu nyangkut di kabel listrik.",
-    "example_cn": "那个孩子的风筝挂在电线上了。",
+    "example": "Ujung kainnya nyangkut di ritsleting tas.",
+    "example_cn": "布头卡在包的拉链里了。",
     "categories": [
       "每日学习",
       "08:00",
       "19:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-08 08:00",
-    "last_seen": "2026-10-28 18:00",
+    "last_seen": "2026-12-23 08:00",
     "sessions": [
       "08:00",
       "19:00",
@@ -8124,12 +8124,14 @@ window.DAILY_VOCAB_DB = [
     ],
     "dates": [
       "2026-09-08",
-      "2026-10-28"
+      "2026-10-28",
+      "2026-12-23"
     ],
     "lesson_occurrences": [
       "2026-09-08 08:00",
       "2026-09-08 19:00",
-      "2026-10-28 18:00"
+      "2026-10-28 18:00",
+      "2026-12-23 08:00"
     ]
   },
   {
@@ -9946,9 +9948,9 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 6,
+    "times_seen": 7,
     "first_seen": "2026-09-12 08:00",
-    "last_seen": "2026-12-22 08:00",
+    "last_seen": "2026-12-23 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -9959,7 +9961,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-14",
       "2026-10-20",
       "2026-11-21",
-      "2026-12-22"
+      "2026-12-22",
+      "2026-12-23"
     ],
     "lesson_occurrences": [
       "2026-09-12 08:00",
@@ -9967,7 +9970,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-14 18:00",
       "2026-10-20 18:00",
       "2026-11-21 08:00",
-      "2026-12-22 08:00"
+      "2026-12-22 08:00",
+      "2026-12-23 08:00"
     ]
   },
   {
@@ -10293,21 +10297,23 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "19:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-13 08:00",
-    "last_seen": "2026-10-30 08:00",
+    "last_seen": "2026-12-23 08:00",
     "sessions": [
       "08:00",
       "19:00"
     ],
     "dates": [
       "2026-09-13",
-      "2026-10-30"
+      "2026-10-30",
+      "2026-12-23"
     ],
     "lesson_occurrences": [
       "2026-09-13 08:00",
       "2026-09-13 19:00",
-      "2026-10-30 08:00"
+      "2026-10-30 08:00",
+      "2026-12-23 08:00"
     ]
   },
   {
@@ -10417,21 +10423,23 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "19:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-13 08:00",
-    "last_seen": "2026-10-30 08:00",
+    "last_seen": "2026-12-23 08:00",
     "sessions": [
       "08:00",
       "19:00"
     ],
     "dates": [
       "2026-09-13",
-      "2026-10-30"
+      "2026-10-30",
+      "2026-12-23"
     ],
     "lesson_occurrences": [
       "2026-09-13 08:00",
       "2026-09-13 19:00",
-      "2026-10-30 08:00"
+      "2026-10-30 08:00",
+      "2026-12-23 08:00"
     ]
   },
   {
@@ -15800,16 +15808,16 @@ window.DAILY_VOCAB_DB = [
     "en": "as if; as though",
     "root": "olah",
     "root_cn": "处理；操练（词形关联）",
-    "example": "Dia memukul meja, seolah-olah semua masalah ini salah kami.",
-    "example_cn": "他一拍桌子，好像这些问题全是我们的错似的。",
+    "example": "Dia bicara seolah-olah dia sudah melihat tasnya.",
+    "example_cn": "他说得好像已经亲眼看过这个包。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 4,
+    "times_seen": 5,
     "first_seen": "2026-09-27 08:00",
-    "last_seen": "2026-11-22 08:00",
+    "last_seen": "2026-12-23 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -15818,13 +15826,15 @@ window.DAILY_VOCAB_DB = [
       "2026-09-27",
       "2026-10-16",
       "2026-10-22",
-      "2026-11-22"
+      "2026-11-22",
+      "2026-12-23"
     ],
     "lesson_occurrences": [
       "2026-09-27 08:00",
       "2026-10-16 18:00",
       "2026-10-22 18:00",
-      "2026-11-22 08:00"
+      "2026-11-22 08:00",
+      "2026-12-23 08:00"
     ]
   },
   {
@@ -18402,23 +18412,25 @@ window.DAILY_VOCAB_DB = [
     "en": "namely; that is",
     "root": "yaitu",
     "root_cn": "即",
-    "example": "Saya cuma butuh dua hal, yaitu kopi dan tidur yang cukup.",
-    "example_cn": "我只需要两样东西，就是咖啡和充足的睡眠。",
+    "example": "Ada dua pilihan, yaitu tukar tas atau ambil uang kembali.",
+    "example_cn": "有两种选择，即换包或退款。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-03 08:00",
-    "last_seen": "2026-10-03 08:00",
+    "last_seen": "2026-12-23 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-03"
+      "2026-10-03",
+      "2026-12-23"
     ],
     "lesson_occurrences": [
-      "2026-10-03 08:00"
+      "2026-10-03 08:00",
+      "2026-12-23 08:00"
     ]
   },
   {
@@ -19358,23 +19370,27 @@ window.DAILY_VOCAB_DB = [
     "en": "return (goods); to send back",
     "root": "retur",
     "root_cn": "退回；退货（外来词，本身就是词根）",
-    "example": "Aku mau ajukan retur karena ukurannya nggak cocok.",
-    "example_cn": "我想申请退货，因为尺寸不合适。",
+    "example": "Pelanggan menghubungi toko untuk minta retur.",
+    "example_cn": "顾客联系店里要求退货。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-05 18:00",
-    "last_seen": "2026-10-05 18:00",
+    "last_seen": "2026-12-23 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-05"
+      "2026-10-05",
+      "2026-12-23"
     ],
     "lesson_occurrences": [
-      "2026-10-05 18:00"
+      "2026-10-05 18:00",
+      "2026-12-23 08:00"
     ]
   },
   {
@@ -19663,23 +19679,25 @@ window.DAILY_VOCAB_DB = [
     "en": "forever",
     "root": "lama",
     "root_cn": "久；长",
-    "example": "Hujan nggak akan turun selamanya, sabar ya.",
-    "example_cn": "雨不会一直下个没完，耐心点。",
+    "example": "Jaminan toko ini tidak berlaku selamanya.",
+    "example_cn": "这家店的保修并非永久有效。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-06 08:00",
-    "last_seen": "2026-10-06 08:00",
+    "last_seen": "2026-12-23 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-06"
+      "2026-10-06",
+      "2026-12-23"
     ],
     "lesson_occurrences": [
-      "2026-10-06 08:00"
+      "2026-10-06 08:00",
+      "2026-12-23 08:00"
     ]
   },
   {
@@ -25397,25 +25415,27 @@ window.DAILY_VOCAB_DB = [
     "en": "blood type",
     "root": "golong",
     "root_cn": "类；组",
-    "example": "Sebelum donor darah, petugas PMI menanyakan golongan darahku dan mengecek tekanan darah.",
-    "example_cn": "献血前，红十字会的工作人员问了我的血型，还量了血压。（PMI = 印尼红十字会）",
+    "example": "Kartu kecil ini mencatat golongan darah saya.",
+    "example_cn": "这张小卡片上记着我的血型。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-22 08:00",
-    "last_seen": "2026-11-22 08:00",
+    "last_seen": "2026-12-23 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-10-22",
-      "2026-11-22"
+      "2026-11-22",
+      "2026-12-23"
     ],
     "lesson_occurrences": [
       "2026-10-22 08:00",
-      "2026-11-22 08:00"
+      "2026-11-22 08:00",
+      "2026-12-23 08:00"
     ]
   },
   {
@@ -28220,17 +28240,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-30 08:00",
-    "last_seen": "2026-10-30 08:00",
+    "last_seen": "2026-12-23 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-30"
+      "2026-10-30",
+      "2026-12-23"
     ],
     "lesson_occurrences": [
-      "2026-10-30 08:00"
+      "2026-10-30 08:00",
+      "2026-12-23 08:00"
     ]
   },
   {
@@ -32053,19 +32075,21 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-11-09 08:00",
-    "last_seen": "2026-12-21 08:00",
+    "last_seen": "2026-12-23 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-11-09",
-      "2026-12-21"
+      "2026-12-21",
+      "2026-12-23"
     ],
     "lesson_occurrences": [
       "2026-11-09 08:00",
-      "2026-12-21 08:00"
+      "2026-12-21 08:00",
+      "2026-12-23 08:00"
     ]
   },
   {

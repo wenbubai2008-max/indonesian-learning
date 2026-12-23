@@ -3,19 +3,19 @@
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
     "date": "2026-12-23",
-    "session": "am",
-    "time": "08:00",
+    "session": "pm",
+    "time": "18:00",
     "day": 124
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-22T14:01:37.389Z",
-    "lesson_watermark": "2026-12-22 18:00",
-    "index_updated": "2026-12-22",
-    "runtime_hash": "d34e5e4b7c1385be90782284d515c0f610c68d29a9ae83254acd727b16915e2b",
-    "index_hash": "cf75a68b9058959e39abe0382c61fc965e1765f2a57fcb568ad700a39e64e6cf",
+    "runtime_generated_at": "2026-12-23T00:24:05.026Z",
+    "lesson_watermark": "2026-12-23 08:00",
+    "index_updated": "2026-12-23",
+    "runtime_hash": "bb972fc15969484614788a570a8b037a4068aa623e5eeb2f1ef57c8739e6b607",
+    "index_hash": "f9528be0c25c3395aead69552a19e77961471a8ed41c22ddbe529c0c619974f3",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -832,16 +832,6 @@
         "头衔；展开"
       ],
       [
-        "yaitu",
-        2,
-        0,
-        "",
-        "2026-11-23T04:52:16.354Z",
-        "即；就是；也就是",
-        "yaitu",
-        "即"
-      ],
-      [
         "kekuatan",
         2,
         0,
@@ -860,26 +850,6 @@
         "小偷；偷东西的人",
         "curi",
         "偷"
-      ],
-      [
-        "retur",
-        2,
-        0,
-        "",
-        "2026-11-23T04:43:05.449Z",
-        "退货；退回",
-        "retur",
-        "退回；退货（外来词，本身就是词根）"
-      ],
-      [
-        "selamanya",
-        2,
-        0,
-        "",
-        "2026-11-23T04:43:39.300Z",
-        "永远；一辈子",
-        "lama",
-        "久；长"
       ],
       [
         "setia",
@@ -2082,16 +2052,6 @@
         "亮；清楚"
       ],
       [
-        "nyangkut",
-        2,
-        0,
-        "",
-        "2026-11-15T03:29:23.701Z",
-        "卡住；事情卡在某一步",
-        "sangkut",
-        "挂住；卡住；牵连"
-      ],
-      [
         "promosi",
         3,
         0,
@@ -2182,36 +2142,6 @@
         "时刻；瞬间（外来词）"
       ],
       [
-        "bertanggung jawab",
-        2,
-        0,
-        "",
-        "2026-11-14T08:26:40.069Z",
-        "负责；承担责任",
-        "tanggung jawab",
-        "责任；负责"
-      ],
-      [
-        "berani",
-        3,
-        0,
-        "",
-        "2026-11-15T03:30:30.350Z",
-        "敢；有勇气",
-        "berani",
-        "敢；有勇气"
-      ],
-      [
-        "daun",
-        3,
-        0,
-        "",
-        "2026-12-09T08:22:52.113Z",
-        "叶子；叶",
-        "",
-        ""
-      ],
-      [
         "halus",
         3,
         0,
@@ -2250,6 +2180,76 @@
         "勺子；（一）勺",
         "",
         ""
+      ],
+      [
+        "tipis",
+        3,
+        0,
+        "",
+        "2026-12-09T08:23:15.426Z",
+        "薄的；（差距、希望等）很小",
+        "tipis",
+        "薄的"
+      ],
+      [
+        "ukur",
+        3,
+        0,
+        "",
+        "2026-12-09T08:23:19.197Z",
+        "量；测量",
+        "ukur",
+        "量"
+      ],
+      [
+        "intinya",
+        2,
+        0,
+        "",
+        "2026-11-15T03:31:40.689Z",
+        "重点是；核心就是",
+        "inti",
+        "核心；要点"
+      ],
+      [
+        "menekan",
+        2,
+        1,
+        "2026-10-30T01:56:09.743Z",
+        "2026-12-09T08:22:30.621Z",
+        "按；压；压低（成本）；施压",
+        "tekan",
+        "压；按"
+      ],
+      [
+        "buang",
+        3,
+        0,
+        "",
+        "2026-12-09T08:23:22.179Z",
+        "扔；丢掉；（口语）浪费",
+        "buang",
+        "扔"
+      ],
+      [
+        "rendah",
+        3,
+        0,
+        "",
+        "2026-12-09T08:23:36.945Z",
+        "低的；（数值、程度、地位）低",
+        "rendah",
+        "低"
+      ],
+      [
+        "tanda",
+        3,
+        0,
+        "",
+        "2026-12-09T08:23:41.763Z",
+        "迹象；信号；标志；记号",
+        "tanda",
+        "标记；迹象"
       ],
       [
         "resi",
@@ -2650,6 +2650,46 @@
         "隔壁邻居",
         "tetangga + belah",
         "邻居＋侧"
+      ],
+      [
+        "nyangkut",
+        2,
+        0,
+        "",
+        "2026-11-15T03:29:23.701Z",
+        "卡住；事情卡在某一步",
+        "sangkut",
+        "挂住；卡住；牵连"
+      ],
+      [
+        "yaitu",
+        2,
+        0,
+        "",
+        "2026-11-23T04:52:16.354Z",
+        "即；就是；也就是",
+        "yaitu",
+        "即"
+      ],
+      [
+        "retur",
+        2,
+        0,
+        "",
+        "2026-11-23T04:43:05.449Z",
+        "退货；退回",
+        "retur",
+        "退回；退货（外来词，本身就是词根）"
+      ],
+      [
+        "selamanya",
+        2,
+        0,
+        "",
+        "2026-11-23T04:43:39.300Z",
+        "永远；一辈子",
+        "lama",
+        "久；长"
       ]
     ],
     "focus": [
@@ -3107,6 +3147,18 @@
         "asam"
       ],
       "new_words": []
+    },
+    {
+      "date": "2026-12-23",
+      "session": "am",
+      "review_core": [
+        "penyimpanan",
+        "ganjel",
+        "berani",
+        "bertanggung jawab",
+        "daun"
+      ],
+      "new_words": []
     }
   ],
   "previous_pm": {
@@ -3120,7 +3172,60 @@
       "asam"
     ]
   },
-  "same_day_am": null,
+  "same_day_am": {
+    "date": "2026-12-23",
+    "vocab": [
+      [
+        "golongan darah",
+        "血型",
+        "blood type",
+        "golongan",
+        "类别"
+      ],
+      [
+        "seolah-olah",
+        "仿佛；好像",
+        "as if",
+        "olah",
+        "仿佛"
+      ],
+      [
+        "nyangkut",
+        "卡住；挂住（口语）",
+        "get caught",
+        "sangkut",
+        "挂；卡"
+      ],
+      [
+        "yaitu",
+        "即；也就是",
+        "namely",
+        "yaitu",
+        "即"
+      ],
+      [
+        "retur",
+        "退货",
+        "return of goods",
+        "retur",
+        "退回"
+      ],
+      [
+        "selamanya",
+        "永远；一直",
+        "forever",
+        "lama",
+        "长久"
+      ]
+    ],
+    "review_vocab": [
+      "penyimpanan",
+      "ganjel",
+      "berani",
+      "bertanggung jawab",
+      "daun"
+    ]
+  },
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
