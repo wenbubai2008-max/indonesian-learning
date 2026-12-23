@@ -9,13 +9,13 @@
 | 18:00 晚课 | 17:30（实际可能晚几分钟） | `docs/tasks/PM-LESSON.md` |
 | 早课、晚课之后的深讲 | **2026-11-10 起已取消，不再生成** | `docs/tasks/DEEP-TEACH.md`（仅存历史格式） |
 
-2026-11-03 起 ChatGPT Work 接替 Claude，是早课、晚课、泛读唯一正式自动生成入口，不并行启用其他生成者、互不写对方产物。泛读按既有两天一次计划，每计划运行日最多一篇。主题词表独立维护见 [THEME-WORDS.md](THEME-WORDS.md)，不据此创建、恢复或启动定时任务。
+反重力（Antigravity Automations）接替原 ChatGPT Work（2026-11-03 起接替 Claude），作为早课、晚课、泛读唯一正式自动生成入口，不并行启用其他生成者、互不写对方产物。泛读按既有两天一次计划，每计划运行日最多一篇。主题词表独立维护见 [THEME-WORDS.md](THEME-WORDS.md)，不据此创建、恢复或启动定时任务。
 
 ## 1. 身份、日期与仓库
 
-- 每次运行都是全新会话，没有之前的对话记忆。向用户汇报一律用简洁中文。
+- 每次运行都是全新会话，没有之前的对话记忆。向用户汇报一律用简洁中文。反重力远程自动化目前按整点唤醒，早课 07:00、晚课 17:00、泛读 11:00 可先读规则，分别到 07:24、17:30、11:24 后再读取最终数据并生成。提前启动时等待到对应时间；无法等待或数据尚未同步时报告阻碍，不用过期数据。泛读仅在距 2026-12-25 为非负偶数个雅加达自然日时执行，其余日期直接结束。
 - 当天日期 `D = TZ=Asia/Jakarta date +%F`，不得写死任何历史日期。
-- 仓库：`wenbubai2008-max/indonesian-learning`（主分支 main）。会话里没有该仓库时，先用 add_repo（owner=wenbubai2008-max，repo=indonesian-learning，access=push）添加，再 `git clone --depth 50`（给足约 10 分钟超时，只 clone 一次）。部分回归测试需要较深历史，测试因缺提交失败时 `git fetch --no-tags --depth=1500 origin main`。
+- 仓库：`wenbubai2008-max/indonesian-learning`（主分支 main）。使用反重力项目已挂载的仓库，确认 origin 和当前分支；如未挂载，按项目资源连接此仓库后运行。工作区已有仓库则复用并 fetch 最新 main，不重复 clone。部分回归测试需要较深历史，测试因缺提交失败时 `git fetch --no-tags --depth=1500 origin main`。
 - 本环境的 GitHub 身份就是仓库所有者，能通过 release job 的作者闸门。GitHub GraphQL 不可用，`gh pr ...` 会失败，一律用 REST：`gh api repos/wenbubai2008-max/indonesian-learning/...`。
 - 不得把 token 或密钥写进课程、提交信息或日志。
 
@@ -49,8 +49,8 @@
 - 失败先查远端，按 §3 恢复，禁止重做整节课。
 - 写入失败要区分 timeout、连接错误、429、5xx、409/422、权限拒绝、上游安全拒绝。结果不确定时先回读同一路径，已写入就继续；可重试的临时错误最多两次有界重试，遵守 Retry-After；明确的安全拒绝不得反复提交，也不得换接口绕过。记录原始错误和 Request ID。
 - 稿件问题（Validator 或 check 报错）：还没写入远端就改同一份原稿重验；已进入 PR 的，只在同一分支做一次有记录的修正（详见各说明书），不改已锁定的词汇资格和内容语义。
-- release job 失败而日志无法下载时，先在最新 main 上运行 `node .github/scripts/regression-guard.js`。若 main 本身有失败项，那是 main 的问题：不要自行修改守卫或其他仓库文件，保留 PR 和原稿，用 SendUserFile 发出完整 JSON，并用 PushNotification 明确告诉用户需要修复 main。main 修好后由用户重跑 release job，不开第二个 PR。
-- 内容已生成但没能发布：用 SendUserFile 把**同一份**完整 JSON 发给用户，让用户当天仍能学习，并明确说明网站未更新。
+- release job 失败而日志无法下载时，先在最新 main 上运行 `node .github/scripts/regression-guard.js`。若 main 本身有失败项，那是 main 的问题：不要自行修改守卫或其他仓库文件，保留 PR 和原稿，在任务结果中附完整 JSON（平台支持附件时附文件），明确告诉用户需要修复 main。旧 Work 的 SendUserFile / PushNotification 在反重力中不可用时，以任务结果交付并报告。main 修好后由用户重跑 release job，不开第二个 PR。
+- 内容已生成但没能发布：在任务结果中提供**同一份**完整 JSON（平台支持附件时附文件），让用户当天仍能学习，并明确说明网站未更新。
 - 失败汇报必须写清：失败发生在哪个阶段、原始错误、远端已完成到哪个 checkpoint、是否已正式发布、恢复还需要什么。不要只说“GitHub 出错了”。
 - 无论成功或失败，都不得禁用、暂停或修改任何定时任务（包括自己）。
 
@@ -79,3 +79,5 @@ V4 备用生成已永久移除。08:30 / 18:05 健康检查与 Sync 只能恢复
 - 复习资格与优先级按排序及有效配置，真实新错、冷却、7 天词卡和 30 天轮换不自行放宽；时段配额/例外见对应说明书。
 - **独立重点词冷却（2026-11-04 起）**：按 `data/learning-pool-rules.json` 的 `lesson_focus_rotation`，读取 index 最近 7 天已完成课的 `lesson_focus.words`；72 小时内入选过或 7 天已入选 2 次默认不再入选。仅有时间证据的真实新错（`runtime.review_pool.last_wrong` 晚于最近重点及主动复习，并符合配置时间界限）可按原规则例外；普通旧错/旧 focus 标签不能突破。只在合法候选中替代，替代不足按原规则保留必要重复，不改词池、卡数、自然复现或学习状态。AM 强制新词优先不受旧错挤占；见各时段说明书与 `LESSON_FOCUS_COOLDOWN`。
 - `natural_recurrence.min_required` 是本节自然复现最低数；候选不足时 `check-recurrence.js` 按实际合法候选数检查。名单词优先自然进入实用句、例句、阅读、对话及 output/rewrite 参考答案；本课核心词和仅出现于小测的词不计入。`avoid_in_text` 里的词除非本课核心词，不写进阅读、对话和例句；`overused_in_text` 不刻意重复。具体统计以脚本为准，不为凑数写别扭句子。
+
+反重力泛读若无法完成，先保留原稿和远端发布断点，由任务管理方暂停反重力泛读后恢复 Work 泛读；恢复同一原稿，避免两边同时生成。
