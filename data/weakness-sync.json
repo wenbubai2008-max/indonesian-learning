@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T06:39:56.659Z",
+  "updated_at": "2026-12-23T14:03:26.702Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-23T06:38:17.150Z",
+      "updated_at": "2026-12-23T14:02:57.344Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -10576,8 +10576,9 @@
     "duduk": {
       "word": "duduk",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:00:50.844Z",
+      "updated_at": "2026-12-23T14:03:16.440Z",
       "display": "duduk",
+      "cn": "坐",
       "last_review": "2026-09-12T14:13:51.430Z",
       "last_mastered": "2026-09-12T14:13:51.430Z",
       "reasons": [],
