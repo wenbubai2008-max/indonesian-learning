@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-12-22T14:01:37.528Z",
-  "source_updated_at": "2026-12-22T13:09:00.012Z",
+  "generated_at": "2026-12-23T03:41:15.226Z",
+  "source_updated_at": "2026-12-23T02:22:06.342Z",
   "taught_total": 1325,
   "confirmed_mastered": 313,
   "needs_reinforcement": 868,
@@ -52,7 +52,7 @@
       ],
       "wrong_count": 5,
       "last_wrong": "2026-12-20T13:40:50.439Z",
-      "last_review": "2026-12-20T14:10:27.652Z",
+      "last_review": "2026-12-23T02:21:13.266Z",
       "cn": "兴趣；对某事的意愿或关注"
     },
     {
