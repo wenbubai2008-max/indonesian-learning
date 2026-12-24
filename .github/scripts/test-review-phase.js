@@ -36,11 +36,13 @@ t('only active===true from activated_at on counts as on',()=>{
   assert.deepEqual(RP.counts({...ON,activated_at:'2099-01-05'},'2026-10-20'),RP.counts({active:false},'2026-10-20'));
   assert.deepEqual(RP.counts(ON,'2026-10-20').am_cards,[5,7]);assert.equal(RP.recurrenceMin(ON,'2026-10-20','pm'),8);
 });
-t('theme week: Monday start, 3 core / 2 variation / transfer / weekly test, then the next theme; wraps after 7 weeks',()=>{
+t('theme week: Monday start, 3 core / 2 variation / transfer / weekly test, then the next theme; wraps after all themes',()=>{
   const role=d=>RP.dayPlan(ON,d,themes);
   assert.equal(role('2026-10-12').theme_id,'online-shop');assert.equal(role('2026-10-14').day_role,'core');
   assert.equal(role('2026-10-16').day_role,'variation');assert.equal(role('2026-10-17').day_role,'transfer');assert.equal(role('2026-10-18').day_role,'weekly_test');
-  assert.equal(role('2026-10-19').theme_id,'logistics');assert.equal(role('2026-11-30').theme_id,'online-shop');
+  assert.equal(role('2026-10-19').theme_id,'logistics');assert.equal(role('2026-11-30').theme_id,'restaurant');
+  const wrapDate=new Date(Date.parse('2026-10-12T00:00:00Z')+themes.themes.length*7*86400000).toISOString().slice(0,10);
+  assert.equal(role(wrapDate).theme_id,'online-shop');
   assert.equal(RP.dayPlan({...ON,theme_start_date:'2026-10-13'},'2026-10-14',themes),null,'a start that is not a Monday is ignored');
   assert.equal(RP.dayPlan({active:false},'2026-10-14',themes),null);
 });

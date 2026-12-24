@@ -22,7 +22,7 @@ node .github/scripts/review-phase.js --date D --session am|pm
 
 ## 四、主题周
 
-- 主题表：`data/themes.json`，7 个主题按顺序每周一个，从 `theme_start_date`（周一）开始轮换。
+- 主题表：`data/themes.json`，按顺序每周一个，从 `theme_start_date`（周一）开始推进。**主题扩充规则（2026-12-24 用户决定）**：主题表快走完、将要回到前面已学过的主题时，先对照已有主题继续补充印尼日常生活里未覆盖的常见新主题（按 `themes.json` 格式补齐 `scenes` 和 `functions`）顺延下去，不急着循环；如果实在找不到合适的新日常主题，再向用户提出来决定是否开始循环。
 - 一周分工（`day_role`）：周一到周三 `core` 核心场景；周四、周五 `variation` 同主题换情况；周六 `transfer` 把本周说法搬到别的场景；周日 `weekly_test`。
 - **本周交流动作（2026-10-31 用户决定）**：每个主题配 2–3 个交流动作（如网店客服周：说明问题、解释原因、提出办法），每个动作有 2–3 个固定句型，见 `themes.json` 的 `functions`，`review-phase.js` 输出的 `plan.functions` 就是本周的。**每节课 `lesson_focus.patterns` 的 2 个句型里，至少 1 个必须逐字是本周的某个句型**，并加 `"function": "<动作 id>"`；它的 `example` 要真的用上这个句型（固定部分按顺序出现），照常从本课原文逐字摘。另一个句型照旧自由选。这样同几个句型一周里在不同情况下反复出现。句型不占复习词名额；为套句型写出别扭的句子就换本周另一个句型，不硬写。
 - 周日晚课 = 本周小测 + 开口挑战：
