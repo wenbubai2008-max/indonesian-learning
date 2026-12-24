@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T07:39:54.568Z",
+  "updated_at": "2026-12-24T14:23:12.956Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-24T06:56:40.268Z",
+      "updated_at": "2026-12-24T14:21:47.389Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -778,17 +778,22 @@
     "berbagai": {
       "word": "berbagai",
       "status": "active",
-      "updated_at": "2026-11-15T03:32:48.702Z",
+      "updated_at": "2026-12-24T14:16:37.489Z",
       "display": "berbagai",
       "cn": "各种；多种多样的",
       "root": "bagai",
       "root_cn": "种类；方式",
-      "last_review": "2026-11-15T03:32:48.640Z",
+      "last_wrong": "2026-12-24T14:16:37.460Z",
+      "last_review": "2026-12-24T14:16:37.460Z",
+      "source": "课程小测",
+      "source_date": "2026-12-24",
+      "session": "18:00",
       "reasons": [
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "lesson_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 9
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "ketua": {
       "word": "ketua",
@@ -6734,9 +6739,9 @@
     "mengenali": {
       "word": "mengenali",
       "status": "active",
-      "updated_at": "2026-12-24T07:39:23.933Z",
+      "updated_at": "2026-12-24T14:21:45.590Z",
       "display": "mengenali",
-      "cn": "认出；辨认出（凭特征认出来）",
+      "cn": "辨认、识别",
       "root": "kenal",
       "root_cn": "认识；熟悉",
       "last_wrong": "2026-12-24T07:39:23.905Z",
@@ -7010,17 +7015,22 @@
     "halus": {
       "word": "halus",
       "status": "active",
-      "updated_at": "2026-12-22T12:59:02.735Z",
+      "updated_at": "2026-12-24T14:15:57.565Z",
       "display": "halus",
       "cn": "细腻的；光滑的；（说话）委婉",
       "root": "halus",
       "root_cn": "细；滑",
-      "last_review": "2026-12-09T08:22:58.284Z",
+      "last_wrong": "2026-12-24T14:15:57.524Z",
+      "last_review": "2026-12-24T14:15:57.524Z",
+      "source": "课程小测",
+      "source_date": "2026-12-24",
+      "session": "18:00",
       "reasons": [
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "lesson_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 4
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "gagal": {
       "word": "gagal",
@@ -18366,12 +18376,12 @@
     "membicarakan": {
       "word": "membicarakan",
       "status": "active",
-      "updated_at": "2026-12-17T07:55:07.794Z",
+      "updated_at": "2026-12-24T14:22:27.278Z",
       "display": "membicarakan",
       "cn": "谈论；商量",
       "root": "bicara",
       "root_cn": "说话",
-      "last_review": "2026-12-17T07:55:07.760Z",
+      "last_review": "2026-12-24T14:22:27.243Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-14",
       "session": "08:00",
@@ -18380,7 +18390,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 2
+      "right_streak": 3
     },
     "sinetron": {
       "word": "sinetron",
@@ -28880,13 +28890,13 @@
     "menyebalkan": {
       "word": "menyebalkan",
       "status": "active",
-      "updated_at": "2026-12-17T07:54:23.669Z",
+      "updated_at": "2026-12-24T14:22:14.916Z",
       "display": "menyebalkan",
       "cn": "令人烦恼的；让人恼火的",
       "root": "sebal",
       "root_cn": "烦；恼火",
-      "last_wrong": "2026-12-13T13:26:15.900Z",
-      "last_review": "2026-12-17T07:54:23.646Z",
+      "last_wrong": "2026-12-24T14:22:14.892Z",
+      "last_review": "2026-12-24T14:22:14.892Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -28894,8 +28904,8 @@
         "memory_fuzzy",
         "quick_wrong"
       ],
-      "wrong_count": 1,
-      "right_streak": 2
+      "wrong_count": 2,
+      "right_streak": 0
     },
     "mencegah": {
       "word": "mencegah",
@@ -30106,13 +30116,13 @@
     "alangkah": {
       "word": "alangkah",
       "status": "active",
-      "updated_at": "2026-12-23T14:15:43.388Z",
+      "updated_at": "2026-12-24T14:21:52.078Z",
       "display": "alangkah",
       "cn": "多么……啊（感叹）",
       "root": "alangkah",
       "root_cn": "多么",
       "last_wrong": "2026-12-23T14:15:43.364Z",
-      "last_review": "2026-12-23T14:15:43.364Z",
+      "last_review": "2026-12-24T14:21:52.061Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -30122,7 +30132,7 @@
         "quick_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 0
+      "right_streak": 1
     },
     "santap": {
       "word": "santap",
@@ -30185,13 +30195,13 @@
     "saking": {
       "word": "saking",
       "status": "active",
-      "updated_at": "2026-12-17T07:53:26.162Z",
+      "updated_at": "2026-12-24T14:21:59.042Z",
       "display": "saking",
       "cn": "太……以至于；由于非常……",
       "root": "saking",
       "root_cn": "由于太……",
-      "last_wrong": "2026-12-13T13:25:46.495Z",
-      "last_review": "2026-12-17T07:53:26.137Z",
+      "last_wrong": "2026-12-24T14:21:59.024Z",
+      "last_review": "2026-12-24T14:21:59.024Z",
       "source": "课程小测",
       "source_date": "2026-11-04",
       "session": "08:00",
@@ -30201,8 +30211,8 @@
         "memory_fuzzy",
         "quick_wrong"
       ],
-      "wrong_count": 2,
-      "right_streak": 2
+      "wrong_count": 3,
+      "right_streak": 0
     },
     "mengintai": {
       "word": "mengintai",
@@ -33592,23 +33602,22 @@
     "dinas": {
       "word": "dinas",
       "status": "active",
-      "updated_at": "2026-12-17T07:53:22.788Z",
+      "updated_at": "2026-12-24T14:21:54.937Z",
       "display": "dinas",
       "cn": "（政府的）厅、局、部门；公务（lagi dinas = 出差）",
       "root": "dinas",
       "root_cn": "公务；职能部门（外来词，来自荷兰语 dienst）",
       "last_wrong": "2026-12-13T13:25:10.115Z",
-      "last_review": "2026-12-17T07:53:22.764Z",
+      "last_review": "2026-12-24T14:21:54.897Z",
       "source": "每日学习对话",
       "source_date": "2026-11-30",
       "session": "19:00",
       "reasons": [
         "manual_unknown",
-        "lesson_wrong",
-        "quick_wrong"
+        "lesson_wrong"
       ],
       "wrong_count": 3,
-      "right_streak": 2
+      "right_streak": 3
     },
     "rangkap": {
       "word": "rangkap",
@@ -33891,12 +33900,12 @@
     "kipas": {
       "word": "kipas",
       "status": "active",
-      "updated_at": "2026-12-17T07:55:14.112Z",
+      "updated_at": "2026-12-24T14:22:36.163Z",
       "display": "kipas",
       "cn": "扇子；风扇",
       "root": "kipas",
       "root_cn": "扇子；风扇",
-      "last_review": "2026-12-17T07:55:14.086Z",
+      "last_review": "2026-12-24T14:22:36.137Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-14",
       "session": "08:00",
@@ -33904,17 +33913,17 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 2
+      "right_streak": 3
     },
     "sekaligus": {
       "word": "sekaligus",
       "status": "active",
-      "updated_at": "2026-12-17T07:55:56.372Z",
+      "updated_at": "2026-12-24T14:23:01.575Z",
       "display": "sekaligus",
       "cn": "一次完成；同时也",
       "root": "sekali + gus",
       "root_cn": "一次；一并",
-      "last_review": "2026-12-17T07:55:56.347Z",
+      "last_review": "2026-12-24T14:23:01.552Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-14",
       "session": "08:00",
@@ -33922,17 +33931,17 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 2
+      "right_streak": 3
     },
     "denah": {
       "word": "denah",
       "status": "active",
-      "updated_at": "2026-12-17T07:55:54.006Z",
+      "updated_at": "2026-12-24T14:22:56.277Z",
       "display": "denah",
       "cn": "平面图；示意图",
       "root": "denah",
       "root_cn": "平面图",
-      "last_review": "2026-12-17T07:55:53.984Z",
+      "last_review": "2026-12-24T14:22:56.250Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-14",
       "session": "08:00",
@@ -33940,17 +33949,17 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 2
+      "right_streak": 3
     },
     "penghuni": {
       "word": "penghuni",
       "status": "active",
-      "updated_at": "2026-12-17T07:55:11.833Z",
+      "updated_at": "2026-12-24T14:22:33.134Z",
       "display": "penghuni",
       "cn": "住户；居住者",
       "root": "huni",
       "root_cn": "居住",
-      "last_review": "2026-12-17T07:55:11.810Z",
+      "last_review": "2026-12-24T14:22:33.103Z",
       "source": "每日学习高频句子",
       "source_date": "2026-12-14",
       "session": "08:00",
@@ -33958,7 +33967,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 2
+      "right_streak": 3
     },
     "kamar mandi dalam": {
       "word": "kamar mandi dalam",
