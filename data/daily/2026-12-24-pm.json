@@ -1,0 +1,269 @@
+{
+  "date": "2026-12-24",
+  "session": "pm",
+  "time": "18:00",
+  "day": 125,
+  "title": "18:00 晚课｜Balasan Kaku ke Peserta · 给学员回了生硬的消息",
+  "write_status": "lesson_complete",
+  "new_words": [],
+  "vocab": [
+    {
+      "word": "mengenali",
+      "display": "mengenali",
+      "audio_text": "mengenali",
+      "cn": "认出；辨认出",
+      "en": "recognize; identify",
+      "root": "kenal",
+      "root_cn": "认识；熟悉",
+      "formation": "meN-＋kenal（k 脱落）＋-i。搭配：mengenali wajah、mengenali suara。",
+      "example": "Saya hampir tidak mengenali suara teman lama saya karena dia sedang flu.",
+      "example_cn": "我差点没认出老朋友的声音，因为他正在感冒。",
+      "synonym_note": "mengenali 侧重凭特征认出来；mengenal 多指认识或了解。口语有时说 ngenalin（也常指介绍）。",
+      "usage_note": "谈认出面孔、声音或名字，常用 tidak/belum mengenali …。这是近期容易出错的词，注意与 mengenal 区分。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "saat",
+      "display": "saat",
+      "audio_text": "saat",
+      "cn": "时候；时刻",
+      "en": "when; moment",
+      "root": "saat",
+      "root_cn": "时刻；时候",
+      "formation": "基础词。搭配：saat ini（目前）、saat itu（那时）、pada saat yang tepat。",
+      "example": "Situasi seperti ini memang menyebalkan, apalagi saat jadwal sedang padat.",
+      "example_cn": "这种情况确实让人恼火，尤其是日程正满的时候。",
+      "synonym_note": "saat 与 ketika 都指“当……时”，书面和口语都常用；日常聊天也常说 waktu 或 pas。",
+      "usage_note": "说“此刻/当前”常用 saat ini，引导时间句可直接放句首。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "arti",
+      "display": "arti",
+      "audio_text": "arti",
+      "cn": "意思；意义",
+      "en": "meaning; sense",
+      "root": "arti",
+      "root_cn": "意思；意义",
+      "formation": "基础名词。搭配：arti kata（词义）、arti kalimat（句意）、punya arti。",
+      "example": "Alangkah baiknya kalau kita mengecek arti setiap kalimat sebelum mengirim pesan penting.",
+      "example_cn": "发重要消息之前，要是能先核对每句话的意思就再好不过了。",
+      "synonym_note": "arti 多指词句的含义或事情的意义；maksud 更侧重说话人想表达的意图或目的。",
+      "usage_note": "问某个词的意思常说 Apa arti …?；表示“重要”可说 punya arti penting。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "berbagai",
+      "display": "berbagai",
+      "audio_text": "berbagai",
+      "cn": "各种；多种多样的",
+      "en": "various; diverse",
+      "root": "bagai",
+      "root_cn": "种类；方式",
+      "formation": "ber-＋bagai。搭配：berbagai pilihan（多种选择）、berbagai cara。",
+      "example": "Tim menyiapkan berbagai contoh balasan; dengan demikian, staf baru lebih mudah memilih kalimat yang sopan.",
+      "example_cn": "团队准备了各种回复范例；这样一来，新员工就更容易选出礼貌的句子。",
+      "synonym_note": "berbagai 与 macam-macam 都能接多种事物；berbagai 稍正式，口语更常说 macem-macem。",
+      "usage_note": "berbagai 后直接接名词，不用再重复名词（不说 berbagai buku-buku）。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "halus",
+      "display": "halus",
+      "audio_text": "halus",
+      "cn": "细腻的；光滑的；（说话）委婉",
+      "en": "smooth; gentle; polite",
+      "root": "halus",
+      "root_cn": "细；滑",
+      "formation": "基础形容词。搭配：bahasa yang halus（委婉的措辞）、kulit halus。",
+      "example": "Gunakan nada yang halus supaya pesanmu tidak membuat orang lain tersinggung.",
+      "example_cn": "请用委婉一点的语气，免得你的消息让别人觉得被冒犯。",
+      "synonym_note": "形容语气时 halus 侧重柔和委婉；sopan 侧重符合礼貌规范，两者常可配合使用。",
+      "usage_note": "既能形容手感光滑或质地细腻，也能指说话方式温和、不生硬。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Kamu dan Mbak Dini mengatur kelas keramik akhir pekan. Tadi siang, kamu tidak sengaja mengirim balasan bernada kaku ke Ibu Nadia karena tidak mengenali nama akunnya. Sore ini, kamu langsung melapor ke Mbak Dini untuk memperbaiki kesalahan tersebut.",
+    "cn": "你和迪妮姐负责组织周末的陶瓷体验课。今天中午，因为没认出娜迪亚女士的账号名，你不小心给她发了一条语气生硬的回复。今天下午，你立刻向迪妮姐汇报，准备补救这个失误。"
+  },
+  "dialogue": {
+    "title": "Balasan Kaku ke Peserta · 给学员回了生硬的消息",
+    "lines": [
+      {
+        "speaker": "你",
+        "id": "Maaf, Mbak Dini, pesan ke Bu Nadia jadi bermasalah gara-gara saya.",
+        "cn": "抱歉，迪妮姐，发给娜迪亚女士的消息出问题了，都怪我。"
+      },
+      {
+        "speaker": "Mbak Dini",
+        "id": "Kenapa? Pesan tadi udah nyampe ke dia?",
+        "cn": "怎么了？刚才那条消息已经发到她那边了吗？（udah = sudah，nyampe = sampai）"
+      },
+      {
+        "speaker": "你",
+        "id": "Udah, Mbak. Saya nggak mengenali akunnya, terus sempat kepancing waktu dia protes jadwal.",
+        "cn": "到了，姐。我没认出她的账号，她抱怨日程的时候我还差点上头了。（nggak = tidak，terus = lalu，kepancing = terpancing）"
+      },
+      {
+        "speaker": "Mbak Dini",
+        "id": "Waduh. Sekarang tulis ulang pakai bahasa yang lebih halus, biar nggak jadi ribut.",
+        "cn": "哎呀。现在用更委婉的话重写一遍，免得闹出不愉快。（biar = supaya/agar）"
+      },
+      {
+        "speaker": "你",
+        "id": "Iya, Mbak. Saat saya baca ulang, arti kalimat itu memang gampang bikin salah paham.",
+        "cn": "嗯，姐。我重读的时候才觉得，那句话的意思确实容易让人误会。（bikin = membuat）"
+      },
+      {
+        "speaker": "Mbak Dini",
+        "id": "Tunggu. Barusan Bu Nadia telepon saya. Ternyata dia itu ketua rombongan dari sekolah.",
+        "cn": "等等。娜迪亚女士刚给我打过电话。原来她是学校那边带队的负责人。"
+      },
+      {
+        "speaker": "你",
+        "id": "Astaga! Mumpung belum telat, saya kirim permintaan maaf dulu atau langsung telepon, Mbak?",
+        "cn": "天哪！趁着还没太晚，我是先发消息道歉，还是直接打电话，姐？"
+      },
+      {
+        "speaker": "Mbak Dini",
+        "id": "Telepon aja sekalian. Terus kirim chat berisi berbagai pilihan jadwal baru buat mereka.",
+        "cn": "直接打电话吧。然后再发条消息，把新的几种日程选项发给他们。（aja = saja，buat = untuk）"
+      },
+      {
+        "speaker": "你",
+        "id": "Saya setuju, tapi saya cek dulu kalimatnya sama Mbak. Udah nanggung, saya beresin sekarang!",
+        "cn": "我同意，不过我先跟姐核对一下措辞。都已经到这一步了，我这就处理好！（sama = dengan/bersama，beresin = selesaikan）"
+      }
+    ],
+    "twist": 5,
+    "practice": {
+      "role": "你",
+      "lines": [
+        {
+          "speaker": "你",
+          "id": "Maaf ya, Mbak, pesan ke Bu Nadia bermasalah gara-gara saya.",
+          "cn": "抱歉啊，姐，发给娜迪亚女士的消息出问题了，都怪我。"
+        },
+        {
+          "speaker": "Mbak Dini",
+          "id": "Tulis ulang pakai bahasa halus, biar nggak ribut.",
+          "cn": "用委婉点的话重写一遍，免得闹起来。"
+        },
+        {
+          "speaker": "你",
+          "id": "Iya, arti kalimat tadi memang gampang bikin salah paham.",
+          "cn": "嗯，刚才那句话的意思确实容易让人误会。"
+        },
+        {
+          "speaker": "Mbak Dini",
+          "id": "Oh iya, barusan beliau telepon. Dia ketua rombongan sekolah.",
+          "cn": "对了，她刚打电话过来。她是学校的带队负责人。"
+        },
+        {
+          "speaker": "你",
+          "id": "Saya setuju, tapi tolong Mbak cek dulu kalimatnya.",
+          "cn": "我同意，不过麻烦姐先帮我看看措辞。"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "新情况：娜迪亚女士的电话打不通，对方只方便看文字消息。请写一段简短消息：为刚才的话道歉、说明没认出她的账号，并给出周六或周日上午两种时间选择。",
+      "frame": "Maaf, Bu Nadia, kesalahpahaman tadi terjadi gara-gara saya. Saat itu ……, sehingga arti kalimatnya ……. Untuk jadwal kelas, kami punya berbagai pilihan: …….",
+      "reference_answer": "Maaf, Bu Nadia, kesalahpahaman tadi terjadi gara-gara saya. Saat itu saya belum mengenali nama akun Ibu, sehingga arti kalimatnya terasa kurang halus bagi Ibu. Untuk jadwal kelas, kami punya berbagai pilihan: Sabtu pagi atau Minggu pagi.",
+      "reference_cn": "娜迪亚女士，抱歉，刚才的误会都怪我。当时我没认出您的账号名，结果那句话的意思在您听来显得不够委婉。课程时间方面，我们有几种选择：周六上午或周日上午。"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Meskipun mereka sudah pernah bertemu minggu lalu, Dini sempat tidak ___ wajah peserta itu karena peserta itu memakai masker.",
+        "options": [
+          "mengenalkan",
+          "dikenal",
+          "mengenali",
+          "perkenalan"
+        ],
+        "answer_index": 2,
+        "answer": "mengenali",
+        "explain": "mengenali 指凭特征认出已见过的人或物；mengenalkan 是介绍，dikenal 是被动“被熟知”，perkenalan 是名词“介绍/相识”。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Setelah Mbak Dini menyampaikan kabar baru tentang Ibu Nadia, apa langkah pertama yang disarankan?",
+        "options": [
+          "Menghubungi Ibu Nadia lewat telepon untuk minta maaf.",
+          "Menunggu sampai Ibu Nadia membalas pesan sebelumnya.",
+          "Menghapus seluruh pesan di grup kelas akhir pekan.",
+          "Mengganti jadwal kelas tanpa memberi tahu peserta."
+        ],
+        "answer_index": 0,
+        "answer": "Menghubungi Ibu Nadia lewat telepon untuk minta maaf.",
+        "explain": "得知她是学校带队负责人后，迪妮姐建议直接先打电话道歉，再发各种日程选择，而不是干等、删消息或擅自改期。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Tolong pakai bahasa yang lebih ___ supaya pesannya tidak terdengar kaku.（委婉的）",
+        "answer": "halus",
+        "explain": "halus 形容语言时表示温和委婉、不生硬；常搭配 bahasa yang halus 或 nada yang halus。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列：我们准备了多种课程时间选择。",
+        "tokens": [
+          "Kami",
+          "menyiapkan",
+          "berbagai",
+          "pilihan",
+          "jadwal",
+          "kelas."
+        ],
+        "answer": "Kami menyiapkan berbagai pilihan jadwal kelas.",
+        "answer_cn": "我们准备了多种课程时间选择。",
+        "explain": "先说动作 Kami menyiapkan，再接宾语 berbagai pilihan jadwal kelas；berbagai 后直接接名词。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "mengenali",
+      "saat",
+      "halus"
+    ],
+    "patterns": [
+      {
+        "pattern": "Maaf, … gara-gara saya.",
+        "cn": "抱歉，……都怪我。",
+        "example": "Maaf, Mbak Dini, pesan ke Bu Nadia jadi bermasalah gara-gara saya.",
+        "example_cn": "抱歉，迪妮姐，发给娜迪亚女士的消息出问题了，都怪我。",
+        "function": "apologize-fix"
+      },
+      {
+        "pattern": "Saya setuju, tapi …",
+        "cn": "我同意，不过……",
+        "example": "Saya setuju, tapi saya cek dulu kalimatnya sama Mbak.",
+        "example_cn": "我同意，不过我先跟姐核对一下措辞。",
+        "function": "give-opinion"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "work",
+    "day_role": "variation"
+  }
+}
