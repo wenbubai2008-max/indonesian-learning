@@ -1,0 +1,289 @@
+{
+  "date": "2026-12-24",
+  "session": "am",
+  "time": "08:00",
+  "day": 125,
+  "title": "08:00 早课｜Rak Roboh di Gudang · 仓库里倒下的架子",
+  "vocab": [
+    {
+      "word": "tuang",
+      "display": "tuang",
+      "audio_text": "tuang",
+      "cn": "倒（液体、粉末等）",
+      "en": "pour",
+      "root": "tuang",
+      "root_cn": "倒；倾倒",
+      "formation": "基础动词，主动式 menuang、被动式 dituang。搭配：tuang air panas、tuang kopi ke cangkir。",
+      "example": "Tolong tuang air hangat ke gelas sebelum rapatnya mulai.",
+      "example_cn": "请在开会前把温水倒进杯子里。",
+      "synonym_note": "tuang 指主动把液体或细碎物倒出；tumpah 是意外洒出。口语常直接用 tuang。",
+      "is_oral_new": false
+    },
+    {
+      "word": "menimpa",
+      "display": "menimpa",
+      "audio_text": "menimpa",
+      "cn": "砸到；压到；（灾祸）降临",
+      "en": "fall on; hit",
+      "root": "timpa",
+      "root_cn": "压下；砸落",
+      "formation": "meN-＋timpa（t 脱落）。搭配：pohon menimpa mobil、masalah menimpa keluarga。",
+      "example": "Atap tua itu roboh saat hujan deras dan menimpa pagar di sebelahnya.",
+      "example_cn": "那处旧屋顶在下暴雨时倒塌，砸到了旁边的围栏。",
+      "synonym_note": "menimpa 强调掉下来压到或降临到某人某物上；menjatuhkan 是主动把东西丢下。",
+      "is_oral_new": false
+    },
+    {
+      "word": "karyawan",
+      "display": "karyawan",
+      "audio_text": "karyawan",
+      "cn": "员工；职员",
+      "en": "employee",
+      "root": "karya",
+      "root_cn": "作品；工作",
+      "formation": "来自 karya（工作/作品）＋-wan（……的人）。搭配：karyawan toko、karyawan tetap。",
+      "example": "Dua karyawan toko itu tetap datang pagi meski jalanan sempat macet.",
+      "example_cn": "尽管路上一度堵车，那家店的两名员工还是早上准时到了。",
+      "synonym_note": "karyawan 多指公司或店里的受雇员工；petugas 偏执勤或窗口工作人员。",
+      "is_oral_new": false
+    },
+    {
+      "word": "pedagang",
+      "display": "pedagang",
+      "audio_text": "pedagang",
+      "cn": "商贩；商人",
+      "en": "merchant; trader",
+      "root": "dagang",
+      "root_cn": "买卖；经商",
+      "formation": "dagang（买卖）→ pedagang（做买卖的人），对应动词 berdagang。搭配：pedagang pasar、pedagang kecil。",
+      "example": "Pedagang kecil itu menjual berbagai tas kain sambil mengangsur motornya.",
+      "example_cn": "那位小商贩卖各种布包，同时分期供摩托车。",
+      "synonym_note": "pedagang 指做买卖的人；pembeli / pelanggan 是买东西的顾客。",
+      "is_oral_new": false
+    },
+    {
+      "word": "setia",
+      "display": "setia",
+      "audio_text": "setia",
+      "cn": "忠诚的；一直支持的",
+      "en": "loyal",
+      "root": "setia",
+      "root_cn": "忠诚",
+      "formation": "基础形容词。搭配：pelanggan setia、teman setia。",
+      "example": "Mereka adalah pelanggan setia yang suka mampir saat berjalan-jalan di dekat pasar.",
+      "example_cn": "他们是老顾客，在市场附近散步时总爱顺道进来看看。",
+      "synonym_note": "",
+      "is_oral_new": false
+    },
+    {
+      "word": "mengumpulkan",
+      "display": "mengumpulkan",
+      "audio_text": "mengumpulkan",
+      "cn": "收集；上交；聚集",
+      "en": "collect; submit",
+      "root": "kumpul",
+      "root_cn": "聚集",
+      "formation": "meN-＋kumpul（k 脱落）＋-kan。搭配：mengumpulkan tugas、mengumpulkan data。",
+      "example": "Saya sedang mengumpulkan berbagai ulasan agar tidak ada komentar negatif yang terlewat.",
+      "example_cn": "我正在收集各种评价，以免漏掉任何负面评论。",
+      "synonym_note": "mengumpulkan 是把人或东西聚起来、上交；berkumpul 是大家自己聚在一起。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "menimpa",
+    "karyawan",
+    "pedagang",
+    "setia",
+    "mengumpulkan"
+  ],
+  "review_vocab": [
+    "unduh",
+    "mengunduh",
+    "menancap",
+    "usahakan",
+    "jaringan"
+  ],
+  "sentences": [
+    {
+      "text": "Aku nggak bisa ngandelin jaringan di sini, jadi belum sempat download (unduh) daftar harga barunya.",
+      "cn": "我没法指望这儿的网络，所以还没来得及下载新的价格表。（nggak = tidak，ngandelin = mengandalkan；日常多说 download，unduh 偏书面）"
+    },
+    {
+      "text": "Maaf, rak kecilnya roboh gara-gara saya menaruh kardus berat di atasnya.",
+      "cn": "抱歉，小架子倒了，都怪我把重纸箱放在上面。"
+    },
+    {
+      "text": "Supaya tidak terulang, usahakan rak dicek dulu sebelum toko buka.",
+      "cn": "为了不再发生，请尽量在开店前先检查一下架子。"
+    },
+    {
+      "text": "Begitu jaringan lancar, karyawan baru itu bisa mengunduh daftarnya dan memahami arti setiap tanda.",
+      "cn": "网络一恢复畅通，那位新员工就能下载清单并看懂每个标记的意思。"
+    },
+    {
+      "text": "Walau sibuk ngejar pesanan, dia tetap nyempetin waktu buat bantu cabut paku yang menancap di kardus.",
+      "cn": "虽然忙着赶订单，他还是挤出时间帮忙拔掉扎在纸箱上的钉子。（ngejar = mengejar，nyempetin = menyempatkan，buat = untuk）"
+    }
+  ],
+  "reading": {
+    "title": "Rak Roboh di Gudang · 仓库里倒下的架子",
+    "text": "Kamis pagi, Pak Hadi datang ke toko Rina. Ia adalah pedagang pasar yang sudah lama menjadi pelanggan setia. Rina meminta Dimas, karyawan toko, menyiapkan pesanan sekaligus mengumpulkan nota kemarin. “Dimas, tolong tuang kopi ke cangkir untuk Pak Hadi,” kata Rina.\n\nSetelah meletakkan kopi di meja, Dimas berjalan ke ruang belakang untuk mengambil nota. Saat ia menarik map dari rak kayu yang sudah miring, rak itu tiba-tiba roboh dan menimpa kardus kosong. Sebuah paku kecil dari tepi rak menancap di samping kardus itu. “Maaf, Mbak Rina, raknya roboh gara-gara saya menaruh kardus berat di atasnya kemarin,” kata Dimas.\n\nPak Hadi lega karena tidak ada yang terluka dan tas pesanannya aman di meja depan. Rina segera membantu Dimas mengangkat rak itu. “Supaya tidak terulang, kotak berat harus ditaruh di bawah,” kata Rina. “Usahakan semua nota selesai dicek sebelum siang.” Setelah itu, Rina bersiap mengunduh daftar harga baru begitu jaringan di toko lancar lagi.",
+    "cn": "周四早上，哈迪先生来到丽娜的店里。他是市场里的商贩，一直是店里的老顾客。丽娜让店员迪马斯准备订单，顺便把昨天的单据收齐。“迪马斯，麻烦帮哈迪先生倒杯咖啡，”丽娜说。\n\n把咖啡放到桌上后，迪马斯走到后面的房间去拿单据。他从原本已经歪了的木架上抽文件夹时，架子突然倒下来，砸到了一个空纸箱上。架子边缘的一颗小钉子扎进了纸箱的侧面。“抱歉，丽娜姐，架子倒了，都怪我昨天把重纸箱放在上面，”迪马斯说。\n\n哈迪先生松了口气，因为没人受伤，而且他订的包好好放在前桌上。丽娜立刻帮迪马斯把架子扶起来。“为了不再发生，重箱子必须放在下面，”丽娜说，“尽量在中午前把所有单据都核对完。”之后，丽娜准备等店里的网络恢复顺畅，就下载新的价格表。"
+  },
+  "story": {
+    "series": "Toko Tas Rina · 丽娜的包店",
+    "episode": 4,
+    "previously_cn": "昨天顾客来换拉链卡住的叶子图案包，丽娜取出里面的血型卡并答应换货，留下旧包准备检查。",
+    "next_cn": "丽娜和哈迪先生会核对新一批订单的颜色和数量。"
+  },
+  "quiz": [
+    {
+      "question": "Mengapa rak kayu di ruang belakang toko Rina roboh?",
+      "options": [
+        "Karena Pak Hadi menyenggol rak kayu itu saat baru tiba.",
+        "Karena Dimas tidak sengaja menumpahkan kopi ke rak itu.",
+        "Karena Dimas meletakkan kotak berat di atas rak kemarin.",
+        "Karena Dimas menarik kardus kosong itu terlalu keras."
+      ],
+      "answer_index": 2,
+      "answer": "Karena Dimas meletakkan kotak berat di atas rak kemarin.",
+      "explain": "迪马斯承认架子倒下是因为他昨天把重纸箱放在架子上面。哈迪先生没碰架子，咖啡已先放在桌上，也不是拉空纸箱导致的。"
+    },
+    {
+      "question": "一颗小钉子还扎在那个纸箱的侧面。",
+      "kind": "zh2id",
+      "target": "menancap",
+      "target_cn": "扎着；插在",
+      "options": [
+        "Sebuah paku kecil masih menancap di samping kardus itu.",
+        "Sebuah paku kecil sudah menancap di samping kardus itu.",
+        "Sebuah paku kecil masih menancap di bawah kardus itu.",
+        "Sebuah paku kecil masih menempel di samping kardus itu."
+      ],
+      "answer_index": 0,
+      "answer": "Sebuah paku kecil masih menancap di samping kardus itu.",
+      "point": "masih 表示持续状态，menancap（扎进）vs menempel（贴在表面）",
+      "explain": "A 的 masih menancap di samping 指还扎在侧面。B 的 sudah 是已经，C 的 bawah 是下面，D 的 menempel 只是贴在表面，没有扎进去。"
+    },
+    {
+      "question": "尽量在中午之前把所有单据都核对完。",
+      "kind": "zh2id",
+      "target": "usahakan",
+      "target_cn": "尽量做到",
+      "options": [
+        "Usahakan semua nota selesai dicek setelah siang.",
+        "Usahakan satu nota selesai dicek sebelum siang.",
+        "Jangan usahakan semua nota selesai dicek sebelum siang.",
+        "Usahakan semua nota selesai dicek sebelum siang."
+      ],
+      "answer_index": 3,
+      "answer": "Usahakan semua nota selesai dicek sebelum siang.",
+      "point": "usahakan 的祈使句用法，sebelum siang 与 semua nota",
+      "explain": "D 的 Usahakan… sebelum siang 是尽量在中午前做到。A 变成中午后，B 变成一张单据，C 加了 jangan 变成不要。口语常说 usahain。"
+    }
+  ],
+  "output": {
+    "task": "你是丽娜。向迪马斯说明老顾客要来了，请他先倒咖啡，再把单据收齐并尽量在中午前弄完。",
+    "frame": "Pak Hadi adalah pelanggan …… yang akan datang sebentar lagi. Tolong …… kopi hangat untuk beliau sebelum kita mulai membahas pesanan. Usahakan kamu bisa …… semua nota sebelum siang.",
+    "reference_answer": "Pak Hadi adalah pelanggan setia yang akan datang sebentar lagi. Tolong tuang kopi hangat untuk beliau sebelum kita mulai membahas pesanan. Usahakan kamu bisa mengumpulkan semua nota sebelum siang.",
+    "reference_cn": "哈迪先生是位老顾客，一会儿就到。请在开始谈订单前为他倒一杯热咖啡。尽量在中午之前把所有单据都收齐。"
+  },
+  "review": [
+    "三秒回想：倒（液体、粉末等）、员工、商贩、忠诚的、收齐各怎么说。",
+    "辨析与搭配：menancap di samping kardus（扎进侧面）区别于 menempel（贴在表面）；usahakan… sebelum siang（尽量在中午前……），口语常说 usahain；unduh / mengunduh 同根，日常聊天多说 download。",
+    "遇到小失误时，试着用 Maaf, … gara-gara saya. 道歉，再用 Supaya tidak terulang, … 说补救办法。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "id": "unduh",
+        "cn": "下载（日常多说 download）"
+      },
+      {
+        "id": "mengunduh",
+        "cn": "下载（主动式；日常多说 download）"
+      },
+      {
+        "id": "menancap",
+        "cn": "扎进去；插在里面"
+      },
+      {
+        "id": "usahakan",
+        "cn": "尽量；设法做到"
+      },
+      {
+        "id": "jaringan",
+        "cn": "网络；信号连接"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "menimpa",
+            "cn": "砸到；压到"
+          },
+          {
+            "id": "menancap",
+            "cn": "扎进；插在里面"
+          }
+        ],
+        "note": "menimpa 是东西从上方倒下压到另一物（rak menimpa kardus）；menancap 是尖物插进并留在里面（paku menancap di kardus）。"
+      },
+      {
+        "items": [
+          {
+            "id": "karyawan",
+            "cn": "员工；职员"
+          },
+          {
+            "id": "pedagang",
+            "cn": "商贩；商人"
+          }
+        ],
+        "note": "karyawan 是受雇于公司或店铺的员工；pedagang 是自己做买卖的商贩。"
+      },
+      {
+        "items": [
+          {
+            "id": "unduh",
+            "cn": "下载（词根/祈使）"
+          },
+          {
+            "id": "mengunduh",
+            "cn": "下载（主动式）"
+          }
+        ],
+        "note": "同根 unduh。mengunduh 多用于书面叙述动作；unduh 常见于按钮或口令。日常聊天两者都常说 download。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "tuang",
+      "menimpa",
+      "mengumpulkan"
+    ],
+    "patterns": [
+      {
+        "pattern": "Maaf, … gara-gara saya.",
+        "cn": "抱歉，……都怪我。",
+        "example": "Maaf, rak kecilnya roboh gara-gara saya menaruh kardus berat di atasnya.",
+        "example_cn": "抱歉，小架子倒了，都怪我把重纸箱放在上面。",
+        "function": "apologize-fix"
+      },
+      {
+        "pattern": "Supaya tidak terulang, …",
+        "cn": "为了不再发生，……",
+        "example": "Supaya tidak terulang, usahakan rak dicek dulu sebelum toko buka.",
+        "example_cn": "为了不再发生，请尽量在开店前先检查一下架子。",
+        "function": "apologize-fix"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "work",
+    "day_role": "variation"
+  }
+}
