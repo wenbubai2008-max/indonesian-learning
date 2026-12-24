@@ -3,19 +3,19 @@
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
     "date": "2026-12-24",
-    "session": "am",
-    "time": "08:00",
+    "session": "pm",
+    "time": "18:00",
     "day": 125
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-23T23:41:21.151Z",
-    "lesson_watermark": "2026-12-23 18:00",
-    "index_updated": "2026-12-23",
-    "runtime_hash": "673637eada0f2734fd874c3518de5650f808afd8a7a9de34a33605605aa7033b",
-    "index_hash": "ddd170b9685c0a7285cd0ef3cf23fa2862f2258847f8aabb1029a9b71ed52155",
+    "runtime_generated_at": "2026-12-24T00:28:33.407Z",
+    "lesson_watermark": "2026-12-24 08:00",
+    "index_updated": "2026-12-24",
+    "runtime_hash": "292b244cbc1ca56d5a9bd38fcf6099f16e409111ba1e8ddb1b601d7fcff7deed",
+    "index_hash": "08e827cf6da34ae45387823ef246f0acee6c05166b7c6cfec8cfddb4fb6f6743",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -48,12 +48,7 @@
     ]
   },
   "candidates": {
-    "new_dont": [
-      [
-        "tuang",
-        "倒"
-      ]
-    ],
+    "new_dont": [],
     "new_fuzzy": [],
     "review": [
       [
@@ -857,16 +852,6 @@
         "偷"
       ],
       [
-        "setia",
-        2,
-        0,
-        "",
-        "2026-11-23T04:44:53.876Z",
-        "忠诚的；专一的",
-        "setia",
-        "忠诚"
-      ],
-      [
         "putaran",
         2,
         0,
@@ -885,16 +870,6 @@
         "撞；撞上",
         "tabrak",
         "撞"
-      ],
-      [
-        "mengumpulkan",
-        3,
-        0,
-        "",
-        "2026-11-23T04:32:51.574Z",
-        "交（作业、报告）；收集；把……聚到一起",
-        "kumpul",
-        "聚集；聚在一起"
       ],
       [
         "mencuri",
@@ -1095,16 +1070,6 @@
         "记住；想起；考虑到",
         "ingat",
         "记得、想起"
-      ],
-      [
-        "pedagang",
-        2,
-        0,
-        "",
-        "2026-11-29T03:40:19.957Z",
-        "商贩；商人",
-        "dagang",
-        "做买卖；经商"
       ],
       [
         "peralatan",
@@ -2207,46 +2172,6 @@
         "标记；迹象"
       ],
       [
-        "jaringan",
-        1,
-        1,
-        "2026-10-26T13:21:04.637Z",
-        "2026-12-05T15:05:04.906Z",
-        "网络；（手机、网络的）信号连接；（人、机构的）网",
-        "jaring",
-        "网（渔网等）"
-      ],
-      [
-        "karyawan",
-        1,
-        1,
-        "2026-10-28T15:42:11.294Z",
-        "2026-12-07T15:30:03.880Z",
-        "员工；职员（多指公司员工）",
-        "karya",
-        "作品；工作成果"
-      ],
-      [
-        "mengunduh",
-        2,
-        0,
-        "",
-        "2026-11-23T04:33:06.345Z",
-        "下载",
-        "unduh",
-        "下载"
-      ],
-      [
-        "unduh",
-        2,
-        1,
-        "2026-10-24T02:33:31.563Z",
-        "2026-12-03T13:55:39.917Z",
-        "下载（文件）",
-        "unduh",
-        "下载"
-      ],
-      [
         "arti",
         3,
         0,
@@ -2255,6 +2180,76 @@
         "意思；意义",
         "arti",
         "意思；意义"
+      ],
+      [
+        "berbagai",
+        3,
+        0,
+        "",
+        "2026-11-15T03:32:48.640Z",
+        "各种；多种多样的",
+        "bagai",
+        "种类；方式"
+      ],
+      [
+        "kalimat",
+        3,
+        0,
+        "",
+        "2026-12-09T08:24:14.233Z",
+        "句子",
+        "kalimat",
+        "句子"
+      ],
+      [
+        "kertas",
+        3,
+        0,
+        "",
+        "2026-12-09T08:22:41.690Z",
+        "纸；纸张",
+        "kertas",
+        "纸"
+      ],
+      [
+        "pegawai",
+        3,
+        0,
+        "",
+        "2026-12-09T08:22:27.748Z",
+        "员工；职员",
+        "pegawai",
+        "员工；职员"
+      ],
+      [
+        "saat",
+        3,
+        0,
+        "",
+        "2026-12-09T08:24:03.064Z",
+        "时候；时刻",
+        "saat",
+        "时刻；时候"
+      ],
+      [
+        "sebut",
+        3,
+        0,
+        "",
+        "2026-12-09T08:22:46.643Z",
+        "提到；说出（名字）；称作",
+        "sebut",
+        "提到；称呼"
+      ],
+      [
+        "terbuka",
+        3,
+        0,
+        "",
+        "2026-12-09T08:24:10.516Z",
+        "开着的；公开的；（人）开放、乐于接受",
+        "buka",
+        "开；打开"
       ],
       [
         "resi",
@@ -2655,6 +2650,56 @@
         "隔壁邻居",
         "tetangga + belah",
         "邻居＋侧"
+      ],
+      [
+        "tuang",
+        1,
+        0,
+        "",
+        "",
+        "倒（液体、粉末等）",
+        "tuang",
+        "倒；倾倒"
+      ],
+      [
+        "karyawan",
+        1,
+        1,
+        "2026-10-28T15:42:11.294Z",
+        "2026-12-07T15:30:03.880Z",
+        "员工；职员（多指公司员工）",
+        "karya",
+        "作品；工作成果"
+      ],
+      [
+        "pedagang",
+        2,
+        0,
+        "",
+        "2026-11-29T03:40:19.957Z",
+        "商贩；商人",
+        "dagang",
+        "做买卖；经商"
+      ],
+      [
+        "setia",
+        2,
+        0,
+        "",
+        "2026-11-23T04:44:53.876Z",
+        "忠诚的；专一的",
+        "setia",
+        "忠诚"
+      ],
+      [
+        "mengumpulkan",
+        3,
+        0,
+        "",
+        "2026-11-23T04:32:51.574Z",
+        "交（作业、报告）；收集；把……聚到一起",
+        "kumpul",
+        "聚集；聚在一起"
       ]
     ],
     "focus": [
@@ -3107,6 +3152,20 @@
         "buang"
       ],
       "new_words": []
+    },
+    {
+      "date": "2026-12-24",
+      "session": "am",
+      "review_core": [
+        "unduh",
+        "mengunduh",
+        "menancap",
+        "usahakan",
+        "jaringan"
+      ],
+      "new_words": [
+        "tuang"
+      ]
     }
   ],
   "previous_pm": {
@@ -3120,7 +3179,60 @@
       "buang"
     ]
   },
-  "same_day_am": null,
+  "same_day_am": {
+    "date": "2026-12-24",
+    "vocab": [
+      [
+        "tuang",
+        "倒（液体、粉末等）",
+        "pour",
+        "tuang",
+        "倒；倾倒"
+      ],
+      [
+        "menimpa",
+        "砸到；压到；（灾祸）降临",
+        "fall on; hit",
+        "timpa",
+        "压下；砸落"
+      ],
+      [
+        "karyawan",
+        "员工；职员",
+        "employee",
+        "karya",
+        "作品；工作"
+      ],
+      [
+        "pedagang",
+        "商贩；商人",
+        "merchant; trader",
+        "dagang",
+        "买卖；经商"
+      ],
+      [
+        "setia",
+        "忠诚的；一直支持的",
+        "loyal",
+        "setia",
+        "忠诚"
+      ],
+      [
+        "mengumpulkan",
+        "收集；上交；聚集",
+        "collect; submit",
+        "kumpul",
+        "聚集"
+      ]
+    ],
+    "review_vocab": [
+      "unduh",
+      "mengunduh",
+      "menancap",
+      "usahakan",
+      "jaringan"
+    ]
+  },
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"

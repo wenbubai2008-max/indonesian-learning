@@ -15319,9 +15319,9 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 4,
+    "times_seen": 5,
     "first_seen": "2026-09-26 08:00",
-    "last_seen": "2026-12-22 18:00",
+    "last_seen": "2026-12-24 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -15330,13 +15330,15 @@ window.DAILY_VOCAB_DB = [
       "2026-09-26",
       "2026-10-22",
       "2026-10-30",
-      "2026-12-22"
+      "2026-12-22",
+      "2026-12-24"
     ],
     "lesson_occurrences": [
       "2026-09-26 08:00",
       "2026-10-22 18:00",
       "2026-10-30 08:00",
-      "2026-12-22 18:00"
+      "2026-12-22 18:00",
+      "2026-12-24 08:00"
     ]
   },
   {
@@ -16022,9 +16024,9 @@ window.DAILY_VOCAB_DB = [
       "口语",
       "08:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-27 18:00",
-    "last_seen": "2026-10-31 08:00",
+    "last_seen": "2026-12-24 08:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -16032,12 +16034,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-09-27",
       "2026-10-25",
-      "2026-10-31"
+      "2026-10-31",
+      "2026-12-24"
     ],
     "lesson_occurrences": [
       "2026-09-27 18:00",
       "2026-10-25 08:00",
-      "2026-10-31 08:00"
+      "2026-10-31 08:00",
+      "2026-12-24 08:00"
     ]
   },
   {
@@ -17443,19 +17447,21 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-01 08:00",
-    "last_seen": "2026-10-31 08:00",
+    "last_seen": "2026-12-24 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-10-01",
-      "2026-10-31"
+      "2026-10-31",
+      "2026-12-24"
     ],
     "lesson_occurrences": [
       "2026-10-01 08:00",
-      "2026-10-31 08:00"
+      "2026-10-31 08:00",
+      "2026-12-24 08:00"
     ]
   },
   {
@@ -19600,23 +19606,25 @@ window.DAILY_VOCAB_DB = [
     "en": "loyal; faithful",
     "root": "setia",
     "root_cn": "忠诚",
-    "example": "Anjing itu setia menunggu pemiliknya di depan stasiun setiap sore.",
-    "example_cn": "那条狗每天傍晚都忠实地在车站前等它的主人。",
+    "example": "Mereka adalah pelanggan setia yang suka mampir saat berjalan-jalan di dekat pasar.",
+    "example_cn": "他们是老顾客，在市场附近散步时总爱顺道进来看看。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-06 08:00",
-    "last_seen": "2026-10-06 08:00",
+    "last_seen": "2026-12-24 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-06"
+      "2026-10-06",
+      "2026-12-24"
     ],
     "lesson_occurrences": [
-      "2026-10-06 08:00"
+      "2026-10-06 08:00",
+      "2026-12-24 08:00"
     ]
   },
   {
@@ -20094,24 +20102,28 @@ window.DAILY_VOCAB_DB = [
     "en": "to submit (homework); to collect; to gather",
     "root": "kumpul",
     "root_cn": "聚集；聚在一起",
-    "example": "Semua peserta harus mengumpulkan formulir sebelum jam lima sore.",
-    "example_cn": "所有参加者必须在下午五点前交表格。",
+    "example": "Saya sedang mengumpulkan berbagai ulasan agar tidak ada komentar negatif yang terlewat.",
+    "example_cn": "我正在收集各种评价，以免漏掉任何负面评论。",
     "categories": [
       "每日学习",
       "18:00",
-      "口语"
+      "口语",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-07 18:00",
-    "last_seen": "2026-10-07 18:00",
+    "last_seen": "2026-12-24 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-07"
+      "2026-10-07",
+      "2026-12-24"
     ],
     "lesson_occurrences": [
-      "2026-10-07 18:00"
+      "2026-10-07 18:00",
+      "2026-12-24 08:00"
     ]
   },
   {
@@ -22486,23 +22498,25 @@ window.DAILY_VOCAB_DB = [
     "en": "trader; vendor",
     "root": "dagang",
     "root_cn": "做买卖；经商",
-    "example": "Pedagang di pasar ini biasanya buka dari pagi sekali.",
-    "example_cn": "这个市场的商贩通常一大早就开门。",
+    "example": "Pedagang kecil itu menjual berbagai tas kain sambil mengangsur motornya.",
+    "example_cn": "那位小商贩卖各种布包，同时分期供摩托车。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-14 08:00",
-    "last_seen": "2026-10-14 08:00",
+    "last_seen": "2026-12-24 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-14"
+      "2026-10-14",
+      "2026-12-24"
     ],
     "lesson_occurrences": [
-      "2026-10-14 08:00"
+      "2026-10-14 08:00",
+      "2026-12-24 08:00"
     ]
   },
   {
@@ -27111,20 +27125,22 @@ window.DAILY_VOCAB_DB = [
       "18:00",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-26 18:00",
-    "last_seen": "2026-10-31 08:00",
+    "last_seen": "2026-12-24 08:00",
     "sessions": [
       "18:00",
       "08:00"
     ],
     "dates": [
       "2026-10-26",
-      "2026-10-31"
+      "2026-10-31",
+      "2026-12-24"
     ],
     "lesson_occurrences": [
       "2026-10-26 18:00",
-      "2026-10-31 08:00"
+      "2026-10-31 08:00",
+      "2026-12-24 08:00"
     ]
   },
   {
@@ -27781,27 +27797,29 @@ window.DAILY_VOCAB_DB = [
     "en": "employee",
     "root": "karya",
     "root_cn": "作品；工作成果",
-    "example": "Perusahaan itu membatasi jam lembur karyawan, maksimal dua jam sehari.",
-    "example_cn": "那家公司限制员工的加班时间，每天最多两个小时。",
+    "example": "Dua karyawan toko itu tetap datang pagi meski jalanan sempat macet.",
+    "example_cn": "尽管路上一度堵车，那家店的两名员工还是早上准时到了。",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-28 18:00",
-    "last_seen": "2026-10-31 08:00",
+    "last_seen": "2026-12-24 08:00",
     "sessions": [
       "18:00",
       "08:00"
     ],
     "dates": [
       "2026-10-28",
-      "2026-10-31"
+      "2026-10-31",
+      "2026-12-24"
     ],
     "lesson_occurrences": [
       "2026-10-28 18:00",
-      "2026-10-31 08:00"
+      "2026-10-31 08:00",
+      "2026-12-24 08:00"
     ]
   },
   {
@@ -32269,21 +32287,25 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "还有一颗钉子钉在那块木板上。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-11-09 18:00",
-    "last_seen": "2026-12-22 18:00",
+    "last_seen": "2026-12-24 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
       "2026-11-09",
-      "2026-12-22"
+      "2026-12-22",
+      "2026-12-24"
     ],
     "lesson_occurrences": [
       "2026-11-09 18:00",
-      "2026-12-22 18:00"
+      "2026-12-22 18:00",
+      "2026-12-24 08:00"
     ]
   },
   {
@@ -32635,16 +32657,16 @@ window.DAILY_VOCAB_DB = [
     "en": "to fall on / hit; to befall",
     "root": "timpa",
     "root_cn": "压下；砸落",
-    "example": "Waktu gempa kemarin, rak buku di kamar saya roboh dan menimpa meja kerja.",
-    "example_cn": "昨天地震的时候，我房间的书架倒了，砸在了办公桌上。",
+    "example": "Atap tua itu roboh saat hujan deras dan menimpa pagar di sebelahnya.",
+    "example_cn": "那处旧屋顶在下暴雨时倒塌，砸到了旁边的围栏。",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-11-10 18:00",
-    "last_seen": "2026-11-23 18:00",
+    "last_seen": "2026-12-24 08:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -32652,12 +32674,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-11-10",
       "2026-11-11",
-      "2026-11-23"
+      "2026-11-23",
+      "2026-12-24"
     ],
     "lesson_occurrences": [
       "2026-11-10 18:00",
       "2026-11-11 08:00",
-      "2026-11-23 18:00"
+      "2026-11-23 18:00",
+      "2026-12-24 08:00"
     ]
   },
   {
@@ -37110,6 +37134,31 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-21 08:00"
+    ]
+  },
+  {
+    "word": "tuang",
+    "cn": "倒（液体、粉末等）",
+    "en": "pour",
+    "root": "tuang",
+    "root_cn": "倒；倾倒",
+    "example": "Tolong tuang air hangat ke gelas sebelum rapatnya mulai.",
+    "example_cn": "请在开会前把温水倒进杯子里。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-24 08:00",
+    "last_seen": "2026-12-24 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-24"
+    ],
+    "lesson_occurrences": [
+      "2026-12-24 08:00"
     ]
   }
 ];
