@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T14:16:05.265Z",
+  "updated_at": "2026-12-24T07:39:54.568Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-23T14:02:57.344Z",
+      "updated_at": "2026-12-24T06:56:40.268Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -5926,14 +5926,20 @@
     "setia": {
       "word": "setia",
       "status": "active",
-      "updated_at": "2026-11-23T04:44:53.939Z",
+      "updated_at": "2026-12-24T07:29:14.607Z",
       "display": "setia",
-      "last_review": "2026-11-23T04:44:53.876Z",
+      "cn": "忠诚的；一直支持的",
+      "last_wrong": "2026-12-24T07:29:14.585Z",
+      "last_review": "2026-12-24T07:29:14.585Z",
+      "source": "课程回想",
+      "source_date": "2026-12-24",
+      "session": "08:00",
       "reasons": [
-        "memory_dont"
+        "memory_dont",
+        "lesson_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 4
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "sombong": {
       "word": "sombong",
@@ -6728,13 +6734,13 @@
     "mengenali": {
       "word": "mengenali",
       "status": "active",
-      "updated_at": "2026-12-22T02:42:10.005Z",
+      "updated_at": "2026-12-24T07:39:23.933Z",
       "display": "mengenali",
-      "cn": "辨认、识别",
+      "cn": "认出；辨认出（凭特征认出来）",
       "root": "kenal",
       "root_cn": "认识；熟悉",
-      "last_wrong": "2026-12-20T14:12:14.725Z",
-      "last_review": "2026-12-22T02:42:09.976Z",
+      "last_wrong": "2026-12-24T07:39:23.905Z",
+      "last_review": "2026-12-24T07:39:23.905Z",
       "source": "课程自检",
       "source_date": "2026-10-16",
       "session": "18:00",
@@ -6743,8 +6749,8 @@
         "lesson_wrong",
         "quick_wrong"
       ],
-      "wrong_count": 6,
-      "right_streak": 1
+      "wrong_count": 7,
+      "right_streak": 0
     },
     "majalah": {
       "word": "majalah",
@@ -8746,13 +8752,13 @@
     "peran": {
       "word": "peran",
       "status": "active",
-      "updated_at": "2026-12-23T06:39:26.095Z",
+      "updated_at": "2026-12-24T07:38:07.354Z",
       "display": "peran",
       "cn": "角色；作用",
       "root": "peran",
       "root_cn": "角色",
       "last_wrong": "2026-12-23T06:39:26.071Z",
-      "last_review": "2026-12-23T06:39:26.071Z",
+      "last_review": "2026-12-24T07:38:07.328Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -8761,7 +8767,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "menceritakan": {
       "word": "menceritakan",
@@ -23289,8 +23295,10 @@
     "nota": {
       "word": "nota",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:01:13.192Z",
+      "updated_at": "2026-12-24T06:56:38.702Z",
       "display": "nota",
+      "cn": "小票；账单",
+      "root": "nota",
       "last_review": "2026-09-12T17:03:47.512Z",
       "last_mastered": "2026-09-12T17:03:47.512Z",
       "reasons": [],
@@ -28809,13 +28817,13 @@
     "menegangkan": {
       "word": "menegangkan",
       "status": "active",
-      "updated_at": "2026-12-23T06:38:46.332Z",
+      "updated_at": "2026-12-24T07:37:54.730Z",
       "display": "menegangkan",
       "cn": "令人紧张的；惊险刺激的",
       "root": "tegang",
       "root_cn": "紧张；绷紧",
       "last_wrong": "2026-12-23T06:38:46.308Z",
-      "last_review": "2026-12-23T06:38:46.308Z",
+      "last_review": "2026-12-24T07:37:54.704Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -28825,7 +28833,7 @@
         "quick_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 0
+      "right_streak": 1
     },
     "mengharukan": {
       "word": "mengharukan",
@@ -29562,15 +29570,17 @@
     "roboh": {
       "word": "roboh",
       "status": "active",
-      "updated_at": "2026-11-29T03:48:06.190Z",
+      "updated_at": "2026-12-24T07:20:50.698Z",
       "display": "roboh",
       "cn": "倒塌；（整个）倒下",
       "last_review": "2026-11-29T03:48:06.124Z",
-      "source": "BIPA secondary selection",
-      "source_date": "2026-09-17",
+      "source": "每日学习阅读",
+      "source_date": "2026-12-24",
+      "session": "08:00",
       "reasons": [
         "bipa_secondary_dont",
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "manual_unknown"
       ],
       "wrong_count": 0,
       "right_streak": 4
@@ -29578,24 +29588,24 @@
     "menimpa": {
       "word": "menimpa",
       "status": "active",
-      "updated_at": "2026-12-20T14:15:39.179Z",
+      "updated_at": "2026-12-24T07:27:14.007Z",
       "display": "menimpa",
-      "cn": "砸到；压到（掉下来落在……上）；（灾祸）降临到",
+      "cn": "砸到；压到；（灾祸）降临",
       "root": "timpa",
       "root_cn": "压下；砸落",
-      "last_wrong": "2026-11-10T15:08:23.671Z",
-      "last_review": "2026-12-20T14:15:39.156Z",
-      "source": "课程小测",
-      "source_date": "2026-11-10",
-      "session": "18:00",
+      "last_wrong": "2026-12-24T07:27:13.987Z",
+      "last_review": "2026-12-24T07:27:13.987Z",
+      "source": "课程回想",
+      "source_date": "2026-12-24",
+      "session": "08:00",
       "reasons": [
         "bipa_secondary_fuzzy",
         "lesson_wrong",
         "memory_fuzzy",
         "automation_fail"
       ],
-      "wrong_count": 1,
-      "right_streak": 4
+      "wrong_count": 2,
+      "right_streak": 0
     },
     "personil": {
       "word": "personil",
@@ -30022,13 +30032,13 @@
     "berbaris": {
       "word": "berbaris",
       "status": "active",
-      "updated_at": "2026-12-22T02:42:12.416Z",
+      "updated_at": "2026-12-24T07:39:31.277Z",
       "display": "berbaris",
       "cn": "排成一列；列队",
       "root": "baris",
       "root_cn": "行；排",
       "last_wrong": "2026-12-20T14:13:08.279Z",
-      "last_review": "2026-12-22T02:42:12.389Z",
+      "last_review": "2026-12-24T07:39:31.246Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -30037,7 +30047,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 1
+      "right_streak": 2
     },
     "meloloskan diri": {
       "word": "meloloskan diri",
@@ -30700,13 +30710,13 @@
     "menyerahkan": {
       "word": "menyerahkan",
       "status": "active",
-      "updated_at": "2026-12-22T02:41:50.703Z",
+      "updated_at": "2026-12-24T07:38:37.753Z",
       "display": "menyerahkan",
       "cn": "交给；提交；移交",
       "root": "serah",
       "root_cn": "交；移交",
       "last_wrong": "2026-12-20T14:10:32.048Z",
-      "last_review": "2026-12-22T02:41:50.681Z",
+      "last_review": "2026-12-24T07:38:37.728Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -30715,7 +30725,7 @@
         "quick_wrong"
       ],
       "wrong_count": 4,
-      "right_streak": 1
+      "right_streak": 2
     },
     "strategis": {
       "word": "strategis",
@@ -31875,13 +31885,13 @@
     "menata": {
       "word": "menata",
       "status": "active",
-      "updated_at": "2026-12-22T02:41:53.983Z",
+      "updated_at": "2026-12-24T07:38:58.017Z",
       "display": "menata",
       "cn": "整理摆放；布置；安排",
       "root": "tata",
       "root_cn": "秩序；安排",
       "last_wrong": "2026-12-20T14:10:39.828Z",
-      "last_review": "2026-12-22T02:41:53.959Z",
+      "last_review": "2026-12-24T07:38:57.988Z",
       "source": "每日学习阅读",
       "source_date": "2026-10-14",
       "session": "08:00",
@@ -31892,7 +31902,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 4,
-      "right_streak": 1
+      "right_streak": 2
     },
     "harusnya": {
       "word": "harusnya",
@@ -33730,18 +33740,18 @@
     "patokan": {
       "word": "patokan",
       "status": "active",
-      "updated_at": "2026-12-22T02:41:44.626Z",
+      "updated_at": "2026-12-24T07:38:12.876Z",
       "display": "patokan",
       "cn": "参照物；地标（报地址、认路用）；（另义）标准、参考",
       "root": "patok",
       "root_cn": "桩子；标桩",
       "last_wrong": "2026-12-20T14:11:08.561Z",
-      "last_review": "2026-12-22T02:41:44.599Z",
+      "last_review": "2026-12-24T07:38:12.827Z",
       "reasons": [
         "quick_wrong"
       ],
       "wrong_count": 3,
-      "right_streak": 1
+      "right_streak": 2
     },
     "asuransi": {
       "word": "asuransi",
@@ -33867,18 +33877,16 @@
     "surat kuasa": {
       "word": "surat kuasa",
       "status": "active",
-      "updated_at": "2026-12-16T14:45:34.377Z",
+      "updated_at": "2026-12-24T07:38:22.370Z",
       "display": "surat kuasa",
       "cn": "委托书（授权别人替你办事的书面证明）",
       "root": "kuasa",
       "root_cn": "权力；授权",
       "last_wrong": "2026-12-13T03:19:49.535Z",
-      "last_review": "2026-12-16T14:45:34.359Z",
-      "reasons": [
-        "quick_wrong"
-      ],
+      "last_review": "2026-12-24T07:38:22.317Z",
+      "reasons": [],
       "wrong_count": 1,
-      "right_streak": 2
+      "right_streak": 3
     },
     "kipas": {
       "word": "kipas",
@@ -33955,10 +33963,10 @@
     "kamar mandi dalam": {
       "word": "kamar mandi dalam",
       "status": "active",
-      "updated_at": "2026-12-16T14:46:02.510Z",
+      "updated_at": "2026-12-24T07:39:38.911Z",
       "display": "kamar mandi dalam",
       "last_wrong": "2026-12-14T03:01:08.534Z",
-      "last_review": "2026-12-16T14:46:02.482Z",
+      "last_review": "2026-12-24T07:39:38.888Z",
       "source": "课程小测",
       "source_date": "2026-12-14",
       "session": "08:00",
@@ -33966,7 +33974,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 2
+      "right_streak": 3
     },
     "perjanjian sewa": {
       "word": "perjanjian sewa",
@@ -34136,9 +34144,12 @@
     "tuang": {
       "word": "tuang",
       "status": "active",
-      "updated_at": "2026-12-23T14:07:53.718Z",
+      "updated_at": "2026-12-24T07:39:44.151Z",
       "display": "tuang",
-      "cn": "倒",
+      "cn": "倒（液体、粉末等）",
+      "root": "tuang",
+      "root_cn": "倒；倾倒",
+      "last_review": "2026-12-24T07:39:44.126Z",
       "source": "每日学习对话",
       "source_date": "2026-12-23",
       "session": "19:00",
@@ -34146,7 +34157,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 0
+      "right_streak": 1
     }
   }
 }
