@@ -10556,25 +10556,29 @@ window.DAILY_VOCAB_DB = [
     "en": "various; a variety of",
     "root": "bagai",
     "root_cn": "种类；方式",
-    "example": "Kami punya berbagai pilihan kegiatan untuk akhir bulan.",
-    "example_cn": "我们月底有各种活动选择。",
+    "example": "Tim menyiapkan berbagai contoh balasan; dengan demikian, staf baru lebih mudah memilih kalimat yang sopan.",
+    "example_cn": "团队准备了各种回复范例；这样一来，新员工就更容易选出礼貌的句子。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-14 08:00",
-    "last_seen": "2026-10-31 08:00",
+    "last_seen": "2026-12-24 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
       "2026-09-14",
-      "2026-10-31"
+      "2026-10-31",
+      "2026-12-24"
     ],
     "lesson_occurrences": [
       "2026-09-14 08:00",
-      "2026-10-31 08:00"
+      "2026-10-31 08:00",
+      "2026-12-24 18:00"
     ]
   },
   {
@@ -23468,16 +23472,16 @@ window.DAILY_VOCAB_DB = [
     "en": "to recognize",
     "root": "kenal",
     "root_cn": "认识；熟悉",
-    "example": "Saya mengenali suara Mbak Rini meskipun belum melihat wajahnya.",
-    "example_cn": "虽然还没看到莉妮小姐的脸，我已经认出了她的声音。",
+    "example": "Saya hampir tidak mengenali suara teman lama saya karena dia sedang flu.",
+    "example_cn": "我差点没认出老朋友的声音，因为他正在感冒。",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 7,
+    "times_seen": 8,
     "first_seen": "2026-10-16 18:00",
-    "last_seen": "2026-12-21 08:00",
+    "last_seen": "2026-12-24 18:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -23489,7 +23493,8 @@ window.DAILY_VOCAB_DB = [
       "2026-11-27",
       "2026-12-08",
       "2026-12-10",
-      "2026-12-21"
+      "2026-12-21",
+      "2026-12-24"
     ],
     "lesson_occurrences": [
       "2026-10-16 18:00",
@@ -23498,7 +23503,8 @@ window.DAILY_VOCAB_DB = [
       "2026-11-27 08:00",
       "2026-12-08 08:00",
       "2026-12-10 08:00",
-      "2026-12-21 08:00"
+      "2026-12-21 08:00",
+      "2026-12-24 18:00"
     ]
   },
   {
@@ -28451,23 +28457,27 @@ window.DAILY_VOCAB_DB = [
     "en": "smooth; fine; refined, polite",
     "root": "halus",
     "root_cn": "细；滑",
-    "example": "Bawang dan cabainya diulek sampai halus dulu, baru ditumis sampai harum.",
-    "example_cn": "先把蒜和辣椒捣到细碎，再炒到出香味。",
+    "example": "Gunakan nada yang halus supaya pesanmu tidak membuat orang lain tersinggung.",
+    "example_cn": "请用委婉一点的语气，免得你的消息让别人觉得被冒犯。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-30 08:00",
-    "last_seen": "2026-10-30 08:00",
+    "last_seen": "2026-12-24 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-30"
+      "2026-10-30",
+      "2026-12-24"
     ],
     "lesson_occurrences": [
-      "2026-10-30 08:00"
+      "2026-10-30 08:00",
+      "2026-12-24 18:00"
     ]
   },
   {
@@ -28769,23 +28779,27 @@ window.DAILY_VOCAB_DB = [
     "en": "meaning",
     "root": "arti",
     "root_cn": "意思；意义",
-    "example": "Kalau kamu belum tahu arti kata kenyal, coba gigit bakso ini. Nah, itu yang namanya kenyal!",
-    "example_cn": "要是你还不知道 kenyal 是什么意思，就咬一口这个肉丸。你看，这就叫 kenyal（Q弹）！",
+    "example": "Alangkah baiknya kalau kita mengecek arti setiap kalimat sebelum mengirim pesan penting.",
+    "example_cn": "发重要消息之前，要是能先核对每句话的意思就再好不过了。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-31 08:00",
-    "last_seen": "2026-10-31 08:00",
+    "last_seen": "2026-12-24 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-31"
+      "2026-10-31",
+      "2026-12-24"
     ],
     "lesson_occurrences": [
-      "2026-10-31 08:00"
+      "2026-10-31 08:00",
+      "2026-12-24 18:00"
     ]
   },
   {
@@ -28819,23 +28833,27 @@ window.DAILY_VOCAB_DB = [
     "en": "moment; when; at the time",
     "root": "saat",
     "root_cn": "时刻；时候",
-    "example": "Saat masih remaja, Ayah sering membantu Kakek menjual sayur di pasar.",
-    "example_cn": "爸爸十几岁的时候，常常帮爷爷在市场卖菜。",
+    "example": "Situasi seperti ini memang menyebalkan, apalagi saat jadwal sedang padat.",
+    "example_cn": "这种情况确实让人恼火，尤其是日程正满的时候。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-31 08:00",
-    "last_seen": "2026-10-31 08:00",
+    "last_seen": "2026-12-24 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-10-31"
+      "2026-10-31",
+      "2026-12-24"
     ],
     "lesson_occurrences": [
-      "2026-10-31 08:00"
+      "2026-10-31 08:00",
+      "2026-12-24 18:00"
     ]
   },
   {

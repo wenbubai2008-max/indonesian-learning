@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-24",
-    "session": "pm",
-    "time": "18:00",
-    "day": 125
+    "date": "2026-12-25",
+    "session": "am",
+    "time": "08:00",
+    "day": 126
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-24T09:41:20.576Z",
-    "lesson_watermark": "2026-12-24 08:00",
+    "runtime_generated_at": "2026-12-24T10:34:30.222Z",
+    "lesson_watermark": "2026-12-24 18:00",
     "index_updated": "2026-12-24",
-    "runtime_hash": "3d158e7533ec1a948538b7271d3d4b9d6856a597e1a9842d92fdd14784682f90",
-    "index_hash": "08e827cf6da34ae45387823ef246f0acee6c05166b7c6cfec8cfddb4fb6f6743",
+    "runtime_hash": "14341fcd0f7bceeda2efb34f1f56ba2e05444dfd0b1cae8578df54aa979fcd61",
+    "index_hash": "4c5e0267baaa3c394925be23c9f03eed45632217a1937b09b143d54d1874c674",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -2102,16 +2102,6 @@
         "时刻；瞬间（外来词）"
       ],
       [
-        "halus",
-        3,
-        0,
-        "",
-        "2026-12-09T08:22:58.284Z",
-        "细腻的；光滑的；（说话）委婉",
-        "halus",
-        "细；滑"
-      ],
-      [
         "memotong",
         3,
         0,
@@ -2172,26 +2162,6 @@
         "标记；迹象"
       ],
       [
-        "arti",
-        3,
-        0,
-        "",
-        "2026-12-09T08:23:47.864Z",
-        "意思；意义",
-        "arti",
-        "意思；意义"
-      ],
-      [
-        "berbagai",
-        3,
-        0,
-        "",
-        "2026-11-15T03:32:48.640Z",
-        "各种；多种多样的",
-        "bagai",
-        "种类；方式"
-      ],
-      [
         "kalimat",
         3,
         0,
@@ -2222,16 +2192,6 @@
         "员工；职员"
       ],
       [
-        "saat",
-        3,
-        0,
-        "",
-        "2026-12-09T08:24:03.064Z",
-        "时候；时刻",
-        "saat",
-        "时刻；时候"
-      ],
-      [
         "sebut",
         3,
         0,
@@ -2250,6 +2210,46 @@
         "开着的；公开的；（人）开放、乐于接受",
         "buka",
         "开；打开"
+      ],
+      [
+        "ubah",
+        3,
+        0,
+        "",
+        "2026-12-09T08:24:16.721Z",
+        "改；改变（mengubah 的词根和命令式）",
+        "ubah",
+        "改变"
+      ],
+      [
+        "aliran",
+        2,
+        0,
+        "",
+        "2026-11-18T14:19:23.807Z",
+        "流动；流派；流向",
+        "alir",
+        "流；流动"
+      ],
+      [
+        "memanggil",
+        2,
+        0,
+        "",
+        "2026-11-18T07:07:54.394Z",
+        "呼唤 / 叫",
+        "panggil",
+        "叫；呼唤"
+      ],
+      [
+        "mengalir",
+        2,
+        1,
+        "2026-11-23T04:22:55.593Z",
+        "2026-12-07T15:25:06.995Z",
+        "流动",
+        "alir",
+        "流；流动"
       ],
       [
         "resi",
@@ -2650,56 +2650,6 @@
         "隔壁邻居",
         "tetangga + belah",
         "邻居＋侧"
-      ],
-      [
-        "tuang",
-        1,
-        0,
-        "",
-        "2026-12-24T07:39:44.126Z",
-        "倒（液体、粉末等）",
-        "tuang",
-        "倒；倾倒"
-      ],
-      [
-        "karyawan",
-        1,
-        1,
-        "2026-10-28T15:42:11.294Z",
-        "2026-12-07T15:30:03.880Z",
-        "员工；职员（多指公司员工）",
-        "karya",
-        "作品；工作成果"
-      ],
-      [
-        "pedagang",
-        2,
-        0,
-        "",
-        "2026-11-29T03:40:19.957Z",
-        "商贩；商人",
-        "dagang",
-        "做买卖；经商"
-      ],
-      [
-        "setia",
-        1,
-        1,
-        "2026-12-24T07:29:14.585Z",
-        "2026-12-24T07:29:14.585Z",
-        "忠诚的；专一的",
-        "setia",
-        "忠诚"
-      ],
-      [
-        "mengumpulkan",
-        3,
-        0,
-        "",
-        "2026-11-23T04:32:51.574Z",
-        "交（作业、报告）；收集；把……聚到一起",
-        "kumpul",
-        "聚集；聚在一起"
       ]
     ],
     "focus": [
@@ -2980,33 +2930,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-12-17",
-      "session": "am",
-      "review_core": [
-        "minat",
-        "lampiran",
-        "lusa",
-        "menangani",
-        "mengesankan"
-      ],
-      "new_words": [
-        "serah terima kunci",
-        "pengembalian deposit"
-      ]
-    },
-    {
-      "date": "2026-12-17",
-      "session": "pm",
-      "review_core": [
-        "alami",
-        "pengalaman",
-        "menanyakan",
-        "kebentur",
-        "menyembunyikan"
-      ],
-      "new_words": []
-    },
-    {
       "date": "2026-12-18",
       "session": "am",
       "review_core": [
@@ -3166,73 +3089,32 @@
       "new_words": [
         "tuang"
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "session": "pm",
+      "review_core": [
+        "mengenali",
+        "saat",
+        "arti",
+        "berbagai",
+        "halus"
+      ],
+      "new_words": []
     }
   ],
   "previous_pm": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "new_words": [],
     "review_core": [
-      "mengukur",
-      "ukur",
-      "intinya",
-      "menekan",
-      "buang"
+      "mengenali",
+      "saat",
+      "arti",
+      "berbagai",
+      "halus"
     ]
   },
-  "same_day_am": {
-    "date": "2026-12-24",
-    "vocab": [
-      [
-        "tuang",
-        "倒（液体、粉末等）",
-        "pour",
-        "tuang",
-        "倒；倾倒"
-      ],
-      [
-        "menimpa",
-        "砸到；压到；（灾祸）降临",
-        "fall on; hit",
-        "timpa",
-        "压下；砸落"
-      ],
-      [
-        "karyawan",
-        "员工；职员",
-        "employee",
-        "karya",
-        "作品；工作"
-      ],
-      [
-        "pedagang",
-        "商贩；商人",
-        "merchant; trader",
-        "dagang",
-        "买卖；经商"
-      ],
-      [
-        "setia",
-        "忠诚的；一直支持的",
-        "loyal",
-        "setia",
-        "忠诚"
-      ],
-      [
-        "mengumpulkan",
-        "收集；上交；聚集",
-        "collect; submit",
-        "kumpul",
-        "聚集"
-      ]
-    ],
-    "review_vocab": [
-      "unduh",
-      "mengunduh",
-      "menancap",
-      "usahakan",
-      "jaringan"
-    ]
-  },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
