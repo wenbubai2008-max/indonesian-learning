@@ -73,6 +73,12 @@
       "better": "Udah nanggung, jangan berhenti sekarang!",
       "why": "nanggung 放进口语引语更自然",
       "source": "Day 43–45"
+    },
+    {
+      "pattern": "\\bmenancap\\s+di\\s+samping\\b",
+      "better": "menancap di sisi …",
+      "why": "di samping 表示“在旁边”，表达“扎在某物侧面”应用 di sisi …",
+      "source": "2026-12-24"
     }
   ]
 }

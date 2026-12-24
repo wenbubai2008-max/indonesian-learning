@@ -29,6 +29,7 @@
 真实反例（示例只说明语言写法，不是当天词表，不得绕过未教词限制）：
 
 - 2026-12-10 晚课 `Saya kira percakapan ini bakal menegangkan, ternyata Ibu bantu cari jalan keluar.` 在办事结束时略显刻意。更自然如 `Tadi saya sempat khawatir. Untung Ibu bantu cari solusinya.` 若原词必须覆盖，应另找自然台词或合规复现位置，并重新检查覆盖及重点例句；不得因改写丢掉必用词。
+- 2026-12-24 早课反例：方位词与中文须一致（“扎在纸箱侧面”用 `menancap di sisi kardus`，`di samping` 意为“在旁边”）；中文不补原文没有的信息（`tetap datang pagi` 译“还是/仍然一早到了”，不加“准时”）；词卡例句不得为塞自然复现词硬拼无关场景（如 `pedagang kecil` 硬拼 `mengangsur motornya`，应放回市场/顾客/订单等日常情境，该复现词换句或跳过）。
 - 典型搭配：mengambil/membuat keputusan（不用 menghasilkan keputusan）；harganya sepadan dengan kualitasnya（口语 worth it）；barang yang cuma saya inginkan（不用残缺的 barang yang hanya ingin）；terpeleset karena menginjak kulit pisang；Udah nanggung, jangan berhenti sekarang!；tidak boleh mengikuti ujian / kehilangan hak untuk mengikuti ujian。完整原反例与改法见快照及搭配清单。
 
 凡是把名词直接接在不及物/被动动词后面、或自己造出来的“固定搭配”，都要问一遍本地人是否真这样说；不确定就改成更完整、更常见的说法。
@@ -62,6 +63,7 @@
 - 真实反例：第 1 句“我爷爷上个月去世了”，第 4 句却“爷爷的病相当严重，到现在体力还没恢复”。发现矛盾就改句子（例如改成 “Sebelum meninggal, kondisi kakek rupanya sudah cukup parah. Kekuatan tubuhnya makin berkurang.”），保留已锁定的核心词，不得更换合法核心词。
 - 人物的情绪、评价或决定（如 rugi banget、kesel、terpaksa）出现前，必须已交代原因。真实反例：Bu Sari 突然说 “Aduh, rugi banget hari ini!”，前面应补 “Karena harus ke UGD, warungnya terpaksa tutup lebih awal.”。在事实表里给每个情绪/评价句标出“原因句”，没有就补，篇幅仍控制在要求范围内。
 - **早课来源回查（Day 48，必须）：** 任何学习文字写“今天早课学过 / 今天08:00新学 / 今天08:00复习过”的词（含历史 application），逐词回查当日 AM `vocab` 与 `review_vocab`（cycle 为旧词）。反例：ngeh 未在当天 AM 出现却标今日已学；来源不符写“此前已学的弱项词”或不提，不伪标。
+- **物体称呼与状态衔接一致（2026-12-24）：** 同一事件的物体称呼前后统一（如全文用 `kardus`，不在后文或题目里突然改称 `kotak`）；小测若沿用短文情节并考察持续状态（如 `masih`），短文也应先交代该状态，或与题干表述对齐。
 
 ## 4. 阅读
 
