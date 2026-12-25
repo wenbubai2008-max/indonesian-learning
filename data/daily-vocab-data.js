@@ -26722,25 +26722,27 @@ window.DAILY_VOCAB_DB = [
     "en": "policy",
     "root": "bijak",
     "root_cn": "明智的",
-    "example": "Kebijakan baru toko itu cukup ketat: barang yang sudah dibeli tidak bisa ditukar.",
-    "example_cn": "那家店的新规定挺严：已经买下的东西不能换。",
+    "example": "Semua karyawan diharapkan mematuhi kebijakan baru yang mulai berlaku minggu depan.",
+    "example_cn": "希望所有员工都能遵守下周起生效的新规定。",
     "categories": [
       "每日学习",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-25 18:00",
-    "last_seen": "2026-10-31 18:00",
+    "last_seen": "2026-12-25 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
       "2026-10-25",
-      "2026-10-31"
+      "2026-10-31",
+      "2026-12-25"
     ],
     "lesson_occurrences": [
       "2026-10-25 18:00",
-      "2026-10-31 18:00"
+      "2026-10-31 18:00",
+      "2026-12-25 18:00"
     ]
   },
   {
@@ -28881,23 +28883,25 @@ window.DAILY_VOCAB_DB = [
     "en": "second (of time); a moment",
     "root": "detik",
     "root_cn": "秒",
-    "example": "Saya cuma menoleh beberapa detik, tapi anak saya sudah lari ke ujung lorong supermarket.",
-    "example_cn": "我只是回头看了几秒钟，我儿子就已经跑到超市过道的另一头了。",
+    "example": "Ia sempat ragu beberapa detik sebelum menjawab pertanyaan bos di ruang rapat.",
+    "example_cn": "在会议室回答老板的问题前，他迟疑了几秒钟。",
     "categories": [
       "每日学习",
       "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-31 18:00",
-    "last_seen": "2026-10-31 18:00",
+    "last_seen": "2026-12-25 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
-      "2026-10-31"
+      "2026-10-31",
+      "2026-12-25"
     ],
     "lesson_occurrences": [
-      "2026-10-31 18:00"
+      "2026-10-31 18:00",
+      "2026-12-25 18:00"
     ]
   },
   {
@@ -28937,27 +28941,29 @@ window.DAILY_VOCAB_DB = [
     "en": "fair; just",
     "root": "adil",
     "root_cn": "公平；公正",
-    "example": "Bagi tugasnya yang adil, dong. Jangan cuma ngandelin anak yang paling rajin.",
-    "example_cn": "任务分得公平一点嘛。别总是指望最勤快的那个孩子。（ngandelin = mengandalkan）",
+    "example": "Coba bandingkan beban kerja tiap tim supaya pembagiannya terasa lebih adil.",
+    "example_cn": "试着比较一下各组的工作量，让分配显得更公平一些。",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-31 18:00",
-    "last_seen": "2026-11-01 08:00",
+    "last_seen": "2026-12-25 18:00",
     "sessions": [
       "18:00",
       "08:00"
     ],
     "dates": [
       "2026-10-31",
-      "2026-11-01"
+      "2026-11-01",
+      "2026-12-25"
     ],
     "lesson_occurrences": [
       "2026-10-31 18:00",
-      "2026-11-01 08:00"
+      "2026-11-01 08:00",
+      "2026-12-25 18:00"
     ]
   },
   {
@@ -28966,23 +28972,25 @@ window.DAILY_VOCAB_DB = [
     "en": "wise; sensible",
     "root": "bijak",
     "root_cn": "明智",
-    "example": "Orang tua yang bijak tidak membandingkan anaknya dengan anak tetangga.",
-    "example_cn": "明智的父母不会拿自己的孩子跟邻居家的孩子比。",
+    "example": "Lebih bijak kalau kita mengecek dulu keadaan jalan sebelum menentukan jadwal kirim.",
+    "example_cn": "在确定配送日程之前，先查一下路况会更明智。",
     "categories": [
       "每日学习",
       "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-31 18:00",
-    "last_seen": "2026-10-31 18:00",
+    "last_seen": "2026-12-25 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
-      "2026-10-31"
+      "2026-10-31",
+      "2026-12-25"
     ],
     "lesson_occurrences": [
-      "2026-10-31 18:00"
+      "2026-10-31 18:00",
+      "2026-12-25 18:00"
     ]
   },
   {
@@ -37202,6 +37210,31 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-24 08:00"
+    ]
+  },
+  {
+    "word": "mengerem",
+    "cn": "刹车；踩刹车；制动",
+    "en": "to brake",
+    "root": "rem",
+    "root_cn": "刹车；制动",
+    "example": "Di jalan yang licin setelah hujan, pengendara motor sebaiknya tidak mengerem mendadak.",
+    "example_cn": "雨后路滑，骑摩托车的人最好不要急刹车。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-25 18:00",
+    "last_seen": "2026-12-25 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-25"
+    ],
+    "lesson_occurrences": [
+      "2026-12-25 18:00"
     ]
   }
 ];

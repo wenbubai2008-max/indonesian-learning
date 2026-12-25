@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-25",
-    "session": "pm",
-    "time": "18:00",
-    "day": 126
+    "date": "2026-12-26",
+    "session": "am",
+    "time": "08:00",
+    "day": 127
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-25T03:41:20.062Z",
-    "lesson_watermark": "2026-12-25 08:00",
+    "runtime_generated_at": "2026-12-25T10:35:12.771Z",
+    "lesson_watermark": "2026-12-25 18:00",
     "index_updated": "2026-12-25",
-    "runtime_hash": "9b752ee0487a6f32d9151ac00e9ecb17d31dac0f2039ec06857599d57eba2797",
-    "index_hash": "e39cb6a631a5f28548c887d5a8d0661ea5d8e4f05174a3a4b193efcfb507aed6",
+    "runtime_hash": "66a22ceb5f0cf69af638559e6c303778f291581d9a430123862db95c645675c9",
+    "index_hash": "633d7fa4bf8eba6aa149964232c82cfa587e86f2a4e8822454da0ada5f2b80de",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -48,12 +48,7 @@
     ]
   },
   "candidates": {
-    "new_dont": [
-      [
-        "mengerem",
-        "制动"
-      ]
-    ],
+    "new_dont": [],
     "new_fuzzy": [],
     "review": [
       [
@@ -2177,16 +2172,6 @@
         "流；流动"
       ],
       [
-        "bijak",
-        3,
-        0,
-        "",
-        "2026-12-10T15:45:15.726Z",
-        "明智的；有分寸的",
-        "bijak",
-        "明智"
-      ],
-      [
         "buruk",
         3,
         0,
@@ -2197,26 +2182,6 @@
         "坏的；差的"
       ],
       [
-        "detik",
-        3,
-        0,
-        "",
-        "2026-12-10T15:45:20.669Z",
-        "秒；片刻",
-        "detik",
-        "秒"
-      ],
-      [
-        "kebijakan",
-        3,
-        1,
-        "2026-10-25T12:16:56.720Z",
-        "2026-12-05T15:05:14.886Z",
-        "政策；（店家、公司、学校定的）规定、做法",
-        "bijak",
-        "明智的"
-      ],
-      [
         "khususnya",
         3,
         0,
@@ -2225,16 +2190,6 @@
         "尤其是；特别是",
         "khusus",
         "特别的；专门的"
-      ],
-      [
-        "adil",
-        1,
-        1,
-        "2026-10-31T13:05:46.556Z",
-        "2026-12-10T15:45:23.297Z",
-        "公平的；公正的",
-        "adil",
-        "公平；公正"
       ],
       [
         "atur",
@@ -2255,6 +2210,46 @@
         "风格；样式；（游泳）泳姿",
         "gaya",
         "风格；样式"
+      ],
+      [
+        "lemah",
+        3,
+        0,
+        "",
+        "2026-12-10T15:45:29.209Z",
+        "弱的；虚弱的；无力的",
+        "lemah",
+        "弱"
+      ],
+      [
+        "memukul",
+        3,
+        0,
+        "",
+        "2026-12-10T15:45:38.827Z",
+        "打；击打",
+        "pukul",
+        "打；击；（时间）点钟"
+      ],
+      [
+        "positif",
+        3,
+        0,
+        "",
+        "2026-12-10T15:45:07.959Z",
+        "积极的；正面的；（检测）阳性",
+        "positif",
+        "积极的；阳性的"
+      ],
+      [
+        "sungguh",
+        3,
+        0,
+        "",
+        "2026-12-10T15:45:12.613Z",
+        "真的；实在；确实",
+        "sungguh",
+        "真的；确实"
       ],
       [
         "resi",
@@ -2655,56 +2650,6 @@
         "隔壁邻居",
         "tetangga + belah",
         "邻居＋侧"
-      ],
-      [
-        "memanggil",
-        2,
-        0,
-        "",
-        "2026-11-18T07:07:54.394Z",
-        "呼唤 / 叫",
-        "panggil",
-        "叫；呼唤"
-      ],
-      [
-        "pelayanan",
-        2,
-        0,
-        "",
-        "2026-11-23T04:37:58.795Z",
-        "服务；服务质量",
-        "layan",
-        "服务；招待"
-      ],
-      [
-        "putaran",
-        2,
-        0,
-        "",
-        "2026-11-23T04:42:31.139Z",
-        "掉头处；转弯处；转一圈",
-        "putar",
-        "转；旋转"
-      ],
-      [
-        "tabrak",
-        1,
-        1,
-        "2026-12-25T01:30:15.814Z",
-        "2026-12-25T01:30:15.814Z",
-        "撞；撞上",
-        "tabrak",
-        "撞"
-      ],
-      [
-        "memutuskan",
-        3,
-        0,
-        "",
-        "2026-11-14T08:25:27.192Z",
-        "决定",
-        "putus",
-        "断；决定"
       ]
     ],
     "focus": [
@@ -2985,30 +2930,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-12-18",
-      "session": "am",
-      "review_core": [
-        "ketuker",
-        "tukar",
-        "perintah",
-        "menderita",
-        "molor"
-      ],
-      "new_words": []
-    },
-    {
-      "date": "2026-12-18",
-      "session": "pm",
-      "review_core": [
-        "mundur",
-        "mundurin",
-        "terdapat",
-        "antara",
-        "baterai"
-      ],
-      "new_words": []
-    },
-    {
       "date": "2026-12-19",
       "session": "am",
       "review_core": [
@@ -3168,73 +3089,34 @@
         "kertas"
       ],
       "new_words": []
+    },
+    {
+      "date": "2026-12-25",
+      "session": "pm",
+      "review_core": [
+        "kebijakan",
+        "bijak",
+        "detik",
+        "adil"
+      ],
+      "new_words": [
+        "mengerem"
+      ]
     }
   ],
   "previous_pm": {
-    "date": "2026-12-24",
-    "new_words": [],
-    "review_core": [
-      "mengenali",
-      "saat",
-      "arti",
-      "berbagai",
-      "halus"
-    ]
-  },
-  "same_day_am": {
     "date": "2026-12-25",
-    "vocab": [
-      [
-        "minat",
-        "兴趣；意愿",
-        "interest",
-        "minat",
-        "兴趣；意愿"
-      ],
-      [
-        "memanggil",
-        "叫；呼唤；叫来",
-        "call; summon",
-        "panggil",
-        "叫；呼唤"
-      ],
-      [
-        "pelayanan",
-        "服务；服务质量",
-        "service",
-        "layan",
-        "服务；招待"
-      ],
-      [
-        "putaran",
-        "掉头处；转弯处；一圈；一轮",
-        "U-turn; round",
-        "putar",
-        "转；旋转"
-      ],
-      [
-        "tabrak",
-        "撞；撞上",
-        "hit; collide",
-        "tabrak",
-        "撞"
-      ],
-      [
-        "memutuskan",
-        "决定",
-        "decide",
-        "putus",
-        "断；决定"
-      ]
+    "new_words": [
+      "mengerem"
     ],
-    "review_vocab": [
-      "saking",
-      "menegangkan",
-      "hapus",
-      "kalimat",
-      "kertas"
+    "review_core": [
+      "kebijakan",
+      "bijak",
+      "detik",
+      "adil"
     ]
   },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
