@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T14:23:12.956Z",
+  "updated_at": "2026-12-25T01:41:23.499Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-24T14:21:47.389Z",
+      "updated_at": "2026-12-25T01:17:59.067Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -24795,16 +24795,21 @@
     "tabrak": {
       "word": "tabrak",
       "status": "active",
-      "updated_at": "2026-11-23T04:46:50.156Z",
+      "updated_at": "2026-12-25T01:30:15.841Z",
       "display": "tabrak",
-      "cn": "撞；碰撞",
+      "cn": "撞；撞上",
       "root": "tabrak",
-      "last_review": "2026-11-23T04:46:50.091Z",
+      "last_wrong": "2026-12-25T01:30:15.814Z",
+      "last_review": "2026-12-25T01:30:15.814Z",
+      "source": "课程回想",
+      "source_date": "2026-12-25",
+      "session": "08:00",
       "reasons": [
-        "memory_dont"
+        "memory_dont",
+        "lesson_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 4
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "lancar": {
       "word": "lancar",
@@ -34066,17 +34071,17 @@
     "keran": {
       "word": "keran",
       "status": "active",
-      "updated_at": "2026-12-17T15:44:20.166Z",
+      "updated_at": "2026-12-25T01:41:12.979Z",
       "display": "keran",
       "cn": "水龙头",
       "root": "keran",
       "root_cn": "水龙头",
-      "last_review": "2026-12-17T15:44:20.140Z",
+      "last_review": "2026-12-25T01:41:12.950Z",
       "reasons": [
         "automation_fail"
       ],
       "wrong_count": 0,
-      "right_streak": 1
+      "right_streak": 2
     },
     "pengurus": {
       "word": "pengurus",
@@ -34167,6 +34172,21 @@
       ],
       "wrong_count": 0,
       "right_streak": 1
+    },
+    "mengerem": {
+      "word": "mengerem",
+      "status": "active",
+      "updated_at": "2026-12-25T01:24:54.126Z",
+      "display": "mengerem",
+      "cn": "制动",
+      "source": "每日学习阅读",
+      "source_date": "2026-12-25",
+      "session": "08:00",
+      "reasons": [
+        "manual_unknown"
+      ],
+      "wrong_count": 0,
+      "right_streak": 0
     }
   }
 }
