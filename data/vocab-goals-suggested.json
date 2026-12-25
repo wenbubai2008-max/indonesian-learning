@@ -5,14 +5,14 @@
  "counts": {
   "all": {
    "use": 1181,
-   "recognize": 114,
-   "unsure": 32,
+   "recognize": 113,
+   "unsure": 33,
    "fast": 137
   },
   "active": {
    "use": 742,
-   "recognize": 98,
-   "unsure": 30,
+   "recognize": 97,
+   "unsure": 31,
    "fast": 51
   }
  },
@@ -9763,11 +9763,12 @@
    ]
   },
   "menyebalkan": {
-   "goal": "recognize",
+   "goal": "unsure",
    "fast": false,
-   "by": "rule",
+   "by": "rule+history",
    "status": "active",
    "why": [
+    "答错较多，不建议只要求认识",
     "第二词库低重要度（A2 / B）"
    ]
   },
