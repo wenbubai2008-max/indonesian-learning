@@ -4,13 +4,13 @@
  "note": "阶段一旁路观察：只做统计和建议，不被选词、复习排程、掌握判定或课程生成读取。",
  "counts": {
   "all": {
-   "use": 1180,
+   "use": 1181,
    "recognize": 114,
    "unsure": 32,
    "fast": 137
   },
   "active": {
-   "use": 741,
+   "use": 742,
    "recognize": 98,
    "unsure": 30,
    "fast": 51
@@ -12171,6 +12171,15 @@
    ]
   },
   "tuang": {
+   "goal": "use",
+   "fast": false,
+   "by": "rule",
+   "status": "active",
+   "why": [
+    "课程里出现的派生词或常用表达"
+   ]
+  },
+  "mengerem": {
    "goal": "use",
    "fast": false,
    "by": "rule",
