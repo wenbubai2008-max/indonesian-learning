@@ -1,0 +1,273 @@
+{
+  "date": "2026-12-25",
+  "session": "pm",
+  "time": "18:00",
+  "day": 126,
+  "title": "18:00 晚课｜Aturan Telat yang Lebih Bijak · 更明智的迟到规定",
+  "write_status": "lesson_complete",
+  "new_words": [
+    "mengerem"
+  ],
+  "vocab": [
+    {
+      "word": "mengerem",
+      "display": "mengerem",
+      "audio_text": "mengerem",
+      "cn": "刹车；踩刹车；制动",
+      "en": "to brake",
+      "root": "rem",
+      "root_cn": "刹车；制动",
+      "formation": "meN-＋rem（单音节词根前用 menge-）。搭配：mengerem mendadak（急刹车）、mengerem pelan-pelan。",
+      "example": "Di jalan yang licin setelah hujan, pengendara motor sebaiknya tidak mengerem mendadak.",
+      "example_cn": "雨后路滑，骑摩托车的人最好不要急刹车。",
+      "synonym_note": "mengerem 指踩刹车减速或刹住；berhenti 是“停下”的结果。口语常说 ngerem。",
+      "usage_note": "形容车辆或骑车人刹车时用 mengerem；紧急急刹常说 mengerem mendadak。",
+      "everyday": "日常聊天常说 ngerem；书面或正式提醒多用 mengerem。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "kebijakan",
+      "display": "kebijakan",
+      "audio_text": "kebijakan",
+      "cn": "政策；（公司、店家等定的）规定、方针",
+      "en": "policy",
+      "root": "bijak",
+      "root_cn": "明智；审慎",
+      "formation": "ke-＋bijak＋-an，与同词根 bijak（明智）同源。搭配：kebijakan baru（新规定）、membuat kebijakan。",
+      "example": "Semua karyawan diharapkan mematuhi kebijakan baru yang mulai berlaku minggu depan.",
+      "example_cn": "希望所有员工都能遵守下周起生效的新规定。",
+      "synonym_note": "kebijakan 多指整体方针政策；aturan 偏具体的规则条款，很多场合可互换或并称。",
+      "usage_note": "谈公司、学校或店铺的规定与安排时常用 kebijakan baru / kebijakan kantor。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "bijak",
+      "display": "bijak",
+      "audio_text": "bijak",
+      "cn": "明智的；有分寸的",
+      "en": "wise; sensible",
+      "root": "bijak",
+      "root_cn": "明智；审慎",
+      "formation": "基础形容词；派生词 kebijakan（政策、规定）、kebijaksanaan（智慧）。搭配：keputusan yang bijak、langkah bijak。",
+      "example": "Lebih bijak kalau kita mengecek dulu keadaan jalan sebelum menentukan jadwal kirim.",
+      "example_cn": "在确定配送日程之前，先查一下路况会更明智。",
+      "synonym_note": "bijak 强调考虑周全、处事有分寸；pintar 侧重聪明或学得快。与同词根 kebijakan 同源。",
+      "usage_note": "常用于评价决定或建议（keputusan yang bijak / lebih bijak kalau …）。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "detik",
+      "display": "detik",
+      "audio_text": "detik",
+      "cn": "秒；片刻；关键时刻",
+      "en": "second; moment",
+      "root": "detik",
+      "root_cn": "秒",
+      "formation": "基础名词。搭配：beberapa detik（几秒）、hitungan detik（几秒内）、detik-detik terakhir（最后时刻）。",
+      "example": "Ia sempat ragu beberapa detik sebelum menjawab pertanyaan bos di ruang rapat.",
+      "example_cn": "在会议室回答老板的问题前，他迟疑了几秒钟。",
+      "synonym_note": "detik 是时间单位“秒”；menit 是“分钟”。detik-detik terakhir 可指“最后关头”。",
+      "usage_note": "谈极短时间常用 beberapa detik 或 cuma selisih beberapa detik（只差几秒）。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "adil",
+      "display": "adil",
+      "audio_text": "adil",
+      "cn": "公平的；公正的",
+      "en": "fair; just",
+      "root": "adil",
+      "root_cn": "公平；公正",
+      "formation": "基础形容词；派生词 keadilan（公正）、mengadili（审判）。搭配：pembagian yang adil、perlakuan adil。",
+      "example": "Coba bandingkan beban kerja tiap tim supaya pembagiannya terasa lebih adil.",
+      "example_cn": "试着比较一下各组的工作量，让分配显得更公平一些。",
+      "synonym_note": "adil 强调不偏心、合情合理；sama 只是“相同”，平均分配未必算 adil。",
+      "usage_note": "常用 terasa adil（显得公平）、kurang adil（不太公平）、adil untuk semua（对大家都公平）。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Sore ini kamu bertemu Mas Bima di kantor teknisi setelah kejadian kecil di jalan. Karena takut melewati batas absen dan kena potongan dari kebijakan baru, rekanmu Tomi terpaksa mengerem mendadak di perempatan yang licin. Kamu dan Mas Bima sekarang membahas apakah aturan itu sudah cukup adil.",
+    "cn": "今天下午，在路上出了点小状况后，你在技术员办公室见到了比马哥。因为怕超过打卡时限而被新规定扣钱，你的同事托米不得不在湿滑的十字路口急刹车。你和比马哥正在讨论这项规定是否足够公平。"
+  },
+  "dialogue": {
+    "title": "Aturan Telat yang Lebih Bijak · 更明智的迟到规定",
+    "lines": [
+      {
+        "speaker": "你",
+        "id": "Mas Bima, tadi Tomi sampai mengerem mendadak di perempatan gara-gara ngejar jam absen sesuai kebijakan baru.",
+        "cn": "比马哥，托米刚才为了赶新规定的打卡时间，在十字路口急刹车了。（sampai = 竟然/以至于，ngejar = mengejar，gara-gara = karena）"
+      },
+      {
+        "speaker": "Mas Bima",
+        "id": "Iya, saya udah dengar. Kita butuh aturan yang lebih bijak dan adil, khususnya untuk tim lapangan.",
+        "cn": "嗯，我听说了。我们需要更明智、更公平的规定，尤其是对外勤团队。（udah = sudah，dengar = mendengar）"
+      },
+      {
+        "speaker": "你",
+        "id": "Saya setuju, tapi kalau langsung dipotong cuma karena telat beberapa detik, rasanya kurang adil sih.",
+        "cn": "我同意，不过要是只因为迟到几秒钟就直接扣钱，感觉确实不太公平。（cuma = hanya，sih 为口语语气词）"
+      },
+      {
+        "speaker": "Mas Bima",
+        "id": "Betul, nggak bijak juga. Tadi Pak Arman sempat nyinggung soal aturan itu pas rapat pagi.",
+        "cn": "没错，也不明智。刚才阿曼先生早会时也顺口提到了那个规定。（nggak = tidak，nyinggung = menyinggung，pas = saat/ketika）"
+      },
+      {
+        "speaker": "你",
+        "id": "Foto pengumumannya di grup susah kebaca, Mas. Padahal uji cobanya cuma berlaku sampai akhir bulan.",
+        "cn": "群里发的通知照片很难看清，哥。而且试行规定其实只有效到月底。（kebaca = terbaca）"
+      },
+      {
+        "speaker": "Mas Bima",
+        "id": "Nah, ini masalahnya. Barusan Pak Arman chat saya, katanya mulai besok nggak boleh ada kelonggaran lagi.",
+        "cn": "唉，问题就在这儿。阿曼先生刚发消息给我，说明天起不能再有通融了。（barusan = baru saja，chat 为日常借词，此处指发消息）"
+      },
+      {
+        "speaker": "你",
+        "id": "Waduh, hari ini kerjaan aja nggak kepegang karena hujan. Ngejar beberapa detik gitu bahaya banget!",
+        "cn": "哎呀，今天光是因为下雨，工作都顾不过来了。那样抢几秒钟太危险了！（kerjaan = pekerjaan，aja = saja，gitu = begitu，banget = sekali/sangat）"
+      },
+      {
+        "speaker": "Mas Bima",
+        "id": "Tolong bandingkan data telat pas hujan sama hari biasa sebelum jam lima, ya.",
+        "cn": "请你在五点之前把下雨天和平时的迟到数据对比一下。（sama = dengan）"
+      },
+      {
+        "speaker": "你",
+        "id": "Siap, Mas. Saya rapihin sekarang, terus saya tandai titik mana yang paling sering macet.",
+        "cn": "好的，哥。我这就整理好，顺便把最常堵车的地点标出来。（rapihin = rapikan，terus = lalu）"
+      }
+    ],
+    "twist": 5,
+    "practice": {
+      "role": "你",
+      "lines": [
+        {
+          "speaker": "你",
+          "id": "Mas, Tomi tadi ngerem mendadak gara-gara ngejar absen baru.",
+          "cn": "哥，托米刚才为了赶新打卡急刹车了。"
+        },
+        {
+          "speaker": "Mas Bima",
+          "id": "Iya, kita butuh aturan lebih bijak dan adil.",
+          "cn": "嗯，我们需要更明智公平的规定。"
+        },
+        {
+          "speaker": "你",
+          "id": "Saya setuju, tapi telat beberapa detik nggak usah dipotong.",
+          "cn": "我同意，不过迟到几秒不用扣钱吧。"
+        },
+        {
+          "speaker": "Mas Bima",
+          "id": "Masalahnya, Pak Arman minta besok nggak ada kelonggaran.",
+          "cn": "问题是阿曼先生要求明天起不给通融。"
+        },
+        {
+          "speaker": "你",
+          "id": "Kalau harus ngejar detik kayak gitu, bahaya banget.",
+          "cn": "要是还得那样抢那几秒，太危险了。"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "新情况：阿曼先生今天没空开会，让你直接发消息说明情况。请简洁说明托米急刹车的原因，指出迟到几秒就扣钱不太公平，并建议先看数据再定新规定。",
+      "frame": "Maaf mengganggu, Pak Arman. Tadi Tomi sempat …… karena ……. Menurut saya, potongan karena telat beberapa detik ……, jadi …….",
+      "reference_answer": "Maaf mengganggu, Pak Arman. Tadi Tomi sempat mengerem mendadak karena takut telat saat jalanan licin. Menurut saya, potongan karena telat beberapa detik kurang adil untuk tim lapangan, jadi lebih bijak kalau kita bandingkan data dulu supaya semua staf bisa mematuhi kebijakan itu tanpa terburu-buru di jalan.",
+      "reference_cn": "阿曼先生，打扰了。刚才托米因为路面湿滑又怕迟到，只好急刹车。我认为只因迟到几秒就扣钱对外勤团队不太公平，所以最好先比较一下数据，好让所有员工都能遵守那项规定，不用在路上赶得太急。"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Waktu lampu berubah merah, sopir sempat ___ mendadak supaya mobil berhenti tepat sebelum garis.",
+        "options": [
+          "direm",
+          "mengerem",
+          "pengereman",
+          "melaju"
+        ],
+        "answer_index": 1,
+        "answer": "mengerem",
+        "explain": "主语是 sopir，需主动动词 mengerem；direm 是被动语态，pengereman 是名词，melaju 是往前开。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Menurut Mas Bima di akhir percakapan, apa yang perlu dilakukan sebelum membahas aturan baru dengan Pak Arman?",
+        "options": [
+          "Meminta seluruh teknisi menandatangani surat aturan baru sore ini.",
+          "Menghapus potongan keterlambatan mulai besok tanpa izin atasan.",
+          "Membandingkan data keterlambatan saat hujan dengan hari biasa.",
+          "Mengirim ulang foto peraturan lama yang kurang terbaca ke grup."
+        ],
+        "answer_index": 2,
+        "answer": "Membandingkan data keterlambatan saat hujan dengan hari biasa.",
+        "explain": "比马哥建议先对比下雨天和平时的迟到数据再去谈，而不是直接签字、擅自取消或重发旧图。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Keputusan Mas Bima cukup ___ karena ia mendengar pendapat tim lapangan dulu.（明智的）",
+        "answer": "bijak",
+        "explain": "bijak 表示明智、考虑周全；常用于形容决定、做法或建议，如 keputusan yang bijak。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列：公司制定了更公平的新规定。",
+        "tokens": [
+          "Perusahaan",
+          "membuat",
+          "kebijakan",
+          "baru",
+          "yang",
+          "lebih",
+          "adil."
+        ],
+        "answer": "Perusahaan membuat kebijakan baru yang lebih adil.",
+        "answer_cn": "公司制定了更公平的新规定。",
+        "explain": "顺序为“主语 + 动词 + 宾语（kebijakan baru）+ yang lebih adil（更公平的）”。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "mengerem",
+      "kebijakan",
+      "adil"
+    ],
+    "patterns": [
+      {
+        "pattern": "Saya setuju, tapi …",
+        "cn": "我同意，不过……",
+        "example": "Saya setuju, tapi kalau langsung dipotong cuma karena telat beberapa detik, rasanya kurang adil sih.",
+        "example_cn": "我同意，不过要是只因为迟到几秒钟就直接扣钱，感觉确实不太公平。",
+        "function": "give-opinion"
+      },
+      {
+        "pattern": "Tolong … sebelum …",
+        "cn": "请在……之前……",
+        "example": "Tolong bandingkan data telat pas hujan sama hari biasa sebelum jam lima, ya.",
+        "example_cn": "请你在五点之前把下雨天和平时的迟到数据对比一下。",
+        "function": "assign-task"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "work",
+    "day_role": "variation"
+  }
+}
