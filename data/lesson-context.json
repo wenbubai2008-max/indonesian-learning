@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-25T00:29:00.852Z",
+    "runtime_generated_at": "2026-12-25T03:41:20.062Z",
     "lesson_watermark": "2026-12-25 08:00",
     "index_updated": "2026-12-25",
-    "runtime_hash": "c5850cceb0b0591a51868adebd8fc7a8844d1ea341c02381667a299e94904732",
+    "runtime_hash": "9b752ee0487a6f32d9151ac00e9ecb17d31dac0f2039ec06857599d57eba2797",
     "index_hash": "e39cb6a631a5f28548c887d5a8d0661ea5d8e4f05174a3a4b193efcfb507aed6",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
@@ -48,7 +48,12 @@
     ]
   },
   "candidates": {
-    "new_dont": [],
+    "new_dont": [
+      [
+        "mengerem",
+        "制动"
+      ]
+    ],
     "new_fuzzy": [],
     "review": [
       [
@@ -2683,10 +2688,10 @@
       ],
       [
         "tabrak",
-        2,
-        0,
-        "",
-        "2026-11-23T04:46:50.091Z",
+        1,
+        1,
+        "2026-12-25T01:30:15.814Z",
+        "2026-12-25T01:30:15.814Z",
         "撞；撞上",
         "tabrak",
         "撞"

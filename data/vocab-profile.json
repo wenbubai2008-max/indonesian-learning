@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-12-24T23:41:21.423Z",
-  "source_updated_at": "2026-12-24T14:23:12.956Z",
+  "generated_at": "2026-12-25T03:41:20.243Z",
+  "source_updated_at": "2026-12-25T01:41:23.499Z",
   "taught_total": 1326,
   "confirmed_mastered": 313,
   "needs_reinforcement": 869,
@@ -14,7 +14,7 @@
   "primary_coverage_percent": 66.2,
   "primary_eligible_new_total": 0,
   "secondary_eligible_new_total": 0,
-  "active_master_pool": "exhausted",
+  "active_master_pool": "secondary_bipa",
   "review_phase": {
     "active": true,
     "activated_at": "2026-11-16",
