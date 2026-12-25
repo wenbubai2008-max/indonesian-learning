@@ -1,0 +1,290 @@
+{
+  "date": "2026-12-25",
+  "session": "am",
+  "time": "08:00",
+  "day": 126,
+  "title": "08:00 早课｜Pesanan Pak Hadi · 哈迪先生的订单",
+  "vocab": [
+    {
+      "word": "minat",
+      "display": "minat",
+      "audio_text": "minat",
+      "cn": "兴趣；意愿",
+      "en": "interest",
+      "root": "minat",
+      "root_cn": "兴趣；意愿",
+      "formation": "基础名词，常见派生词 berminat（有兴趣）。搭配：minat terhadap…、punya minat besar。",
+      "example": "Sejak melihat katalog baru, banyak anak muda punya minat terhadap tas warna cokelat.",
+      "example_cn": "自从看了新目录，很多年轻人对棕色包有兴趣。",
+      "synonym_note": "minat 偏较稳定的兴趣或意愿；tertarik 是形容词，侧重被吸引或当场感兴趣。",
+      "is_oral_new": false
+    },
+    {
+      "word": "memanggil",
+      "display": "memanggil",
+      "audio_text": "memanggil",
+      "cn": "叫；呼唤；叫来",
+      "en": "call; summon",
+      "root": "panggil",
+      "root_cn": "叫；呼唤",
+      "formation": "meN-＋panggil（p 脱落）。搭配：memanggil nama、memanggil kurir。",
+      "example": "Rina memanggil kurir masuk ke toko setelah semua kotak selesai dicek.",
+      "example_cn": "所有箱子检查完后，丽娜叫快递员进店里来。",
+      "synonym_note": "memanggil 是叫人过来或点名；menelepon 专指打电话。口语常说 manggil。",
+      "is_oral_new": false
+    },
+    {
+      "word": "pelayanan",
+      "display": "pelayanan",
+      "audio_text": "pelayanan",
+      "cn": "服务；服务质量",
+      "en": "service",
+      "root": "layan",
+      "root_cn": "服务；招待",
+      "formation": "layan（服务）→ pelayanan（服务过程/质量），对应动词 melayani。搭配：pelayanan ramah、kualitas pelayanan。",
+      "example": "Pelayanan yang cepat dan sopan membuat pembeli nyaman untuk datang lagi.",
+      "example_cn": "快捷又礼貌的服务让买家觉得安心，愿意再来。",
+      "synonym_note": "pelayanan 多指服务过程或态度；layanan 多指具体服务项目（如 layanan antar），部分场合可互换。",
+      "is_oral_new": false
+    },
+    {
+      "word": "putaran",
+      "display": "putaran",
+      "audio_text": "putaran",
+      "cn": "掉头处；转弯处；一圈；一轮",
+      "en": "U-turn; round",
+      "root": "putar",
+      "root_cn": "转；旋转",
+      "formation": "putar＋-an。搭配：putaran balik（掉头处）、putaran pertama（第一轮）。",
+      "example": "Mobil barang itu berhenti sejenak di dekat putaran sebelum masuk ke gang toko.",
+      "example_cn": "那辆货车在开进店所在的小巷前，先在掉头处附近停了一下。",
+      "synonym_note": "putaran 指掉头处、一圈或一轮；belokan 指一般转弯处。",
+      "is_oral_new": false
+    },
+    {
+      "word": "tabrak",
+      "display": "tabrak",
+      "audio_text": "tabrak",
+      "cn": "撞；撞上",
+      "en": "hit; collide",
+      "root": "tabrak",
+      "root_cn": "撞",
+      "formation": "基础动词，主动式 menabrak（t 脱落）、被动式 ditabrak。搭配：tabrak lari、hampir tabrak。",
+      "example": "“Pelan-pelan, Mas, jangan sampai tabrak sepeda di dekat gerbang!” kata tukang parkir.",
+      "example_cn": "“慢一点，哥们，别撞到门口附近的自行车！”看车场的大叔说。",
+      "synonym_note": "日常口语常用 tabrak 或 nabrak；书面叙述多用 menabrak。",
+      "is_oral_new": false
+    },
+    {
+      "word": "memutuskan",
+      "display": "memutuskan",
+      "audio_text": "memutuskan",
+      "cn": "决定",
+      "en": "decide",
+      "root": "putus",
+      "root_cn": "断；决定",
+      "formation": "meN-＋putus（p 脱落）＋-kan。搭配：memutuskan untuk…、memutuskan jadwal。",
+      "example": "Setelah melihat hasil yang nyata dari uji coba, tim kami memutuskan untuk menambah stok tas biru.",
+      "example_cn": "看到试卖的明显效果后，我们团队决定增加蓝色包的库存。",
+      "synonym_note": "此处表示做决定；在别的语境也可指切断或终止（如 memutuskan hubungan）。memilih 偏在选项中挑选。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "minat",
+    "memanggil",
+    "pelayanan",
+    "putaran",
+    "tabrak",
+    "memutuskan"
+  ],
+  "review_vocab": [
+    "saking",
+    "menegangkan",
+    "hapus",
+    "kalimat",
+    "kertas"
+  ],
+  "sentences": [
+    {
+      "text": "Maaf, satu kalimat di kertas pesanan ini tertulis dua kali gara-gara saya.",
+      "cn": "抱歉，这张订货单上的一句话写了两遍，都怪我。"
+    },
+    {
+      "text": "Saya setuju, tapi sebelum memutuskan jumlahnya, kita cek dulu seberapa banyak stok yang tersedia.",
+      "cn": "我同意，不过在决定数量之前，我们先查一下还有多少库存。"
+    },
+    {
+      "text": "Aku tadi kejebak macet di dekat putaran, terus saking paniknya aku hampir lupa upload (unggah) foto sampel ke grup.",
+      "cn": "我刚才在掉头处附近堵车了，慌得差点忘了把样品照片上传到群里。（kejebak = terjebak，terus = lalu；日常多说 upload，unggah 偏书面）"
+    },
+    {
+      "text": "Pelayanan toko ini nggak ribet, misalnya pembeli bisa pilih bayar COD waktu barang diantar.",
+      "cn": "这家店的服务不麻烦，比如买家可以在送货时选择货到付款。（nggak = tidak，ribet = rumit/repot，waktu = saat；COD 读作 se-o-de）"
+    },
+    {
+      "text": "Sebelum memanggil kurir, tolong hapus dulu catatan lama supaya tidak terjadi salah kirim.",
+      "cn": "叫快递员之前，请先把旧备注删掉，免得发生寄错。"
+    }
+  ],
+  "reading": {
+    "title": "Pesanan Pak Hadi · 哈迪先生的订单",
+    "text": "Jumat pagi, Pak Hadi kembali ke toko Rina untuk mengecek warna dan jumlah pesanan barunya. Ia menyerahkan selembar kertas berisi catatan singkat. “Maaf, satu kalimat di kertas ini tertulis dua kali gara-gara saya buru-buru tadi malam,” katanya. Saking padatnya jadwal, ia lupa mengecek ulang jumlahnya. Menurut Pak Hadi, banyak pembelinya punya minat terhadap tas biru tua dan cokelat.\n\nRina memanggil Dimas membawa sampel tas cokelat supaya Pak Hadi bisa menyentuh bahannya. Lalu Dimas keluar membantu sopir Pak Hadi memutar mobil pikap di putaran sempit depan toko. Dimas sempat cemas melihat jaraknya. “Pelan-pelan di putaran, Mas, jangan sampai tabrak pagar!” serunya. Suasana sempat menegangkan, untung sopir cepat mengerem. Dimas menghela napas lega.\n\nSaat Dimas kembali ke meja depan, Rina berkata, “Tolong hapus catatan yang ganda itu, ya.” Pak Hadi akhirnya memutuskan memesan dua puluh tas biru dan sepuluh tas cokelat. Ia memuji pelayanan toko Rina yang ramah dan rapi. Pesanan ini tentu sangat membantu pemasukan toko.",
+    "cn": "周五早上，哈迪先生回到丽娜的店里，核对新订单的颜色和数量。他递过一张写着简短备注的纸。“抱歉，这张纸上的一句话写了两遍，都怪我昨晚太匆忙，”他说。因为日程太满，他忘了再核对一遍数量。据哈迪先生说，他的很多买家对深蓝色和棕色的包很感兴趣。\n\n丽娜叫来迪马斯拿棕色包的样品，好让哈迪先生亲手摸摸面料。随后，迪马斯出去帮哈迪先生的司机在店前狭窄的掉头处把皮卡车调转方向。看到距离很近，迪马斯一度有点担心。“掉头处慢点儿，师傅，别撞到围栏！”他喊道。气氛一度让人紧张，幸好司机及时踩了刹车。迪马斯松了口气。\n\n等迪马斯回到前桌，丽娜说：“麻烦把那条重复的备注删掉吧。”哈迪先生最后决定订二十个蓝色包和十个棕色包。他夸丽娜店里的服务既友好又周到。这笔订单当然对店里的收入很有帮助。"
+  },
+  "story": {
+    "series": "Toko Tas Rina · 丽娜的包店",
+    "episode": 5,
+    "previously_cn": "周四早上，店里倒下的木架子已扶好，哈迪先生订的包平安无事；丽娜和迪马斯收拾好单据，准备核对新一批订单。",
+    "next_cn": "丽娜会让迪马斯把修改后的订货单发给供货处确认库存。"
+  },
+  "quiz": [
+    {
+      "question": "Apa alasan Pak Hadi datang kembali ke toko Rina pada Jumat pagi?",
+      "options": [
+        "Ia ingin mengambil uang kembalian dari nota kemarin.",
+        "Ia ingin memesan ulang rak kayu baru untuk ruang belakang.",
+        "Ia ingin mengecek warna dan jumlah untuk pesanan berikutnya.",
+        "Ia ingin mengembalikan tas berwarna biru yang rusak."
+      ],
+      "answer_index": 2,
+      "answer": "Ia ingin mengecek warna dan jumlah untuk pesanan berikutnya.",
+      "explain": "哈迪先生周五早上回来是为了核对新订单的颜色和数量（C）。A 的拿找零、B 的重订木架、D 的退坏蓝包都与本集情节不符。"
+    },
+    {
+      "question": "太着急了，我差点忘了带那张纸。",
+      "kind": "zh2id",
+      "target": "saking",
+      "target_cn": "太……以至于",
+      "options": [
+        "Walau buru-buru, saya hampir lupa membawa kertas itu.",
+        "Saking buru-burunya, saya hampir lupa membawa kertas itu.",
+        "Saking buru-burunya, saya sudah lupa membawa kertas itu.",
+        "Saking buru-burunya, saya hampir lupa menghapus kertas itu."
+      ],
+      "answer_index": 1,
+      "answer": "Saking buru-burunya, saya hampir lupa membawa kertas itu.",
+      "point": "saking …-nya 表示“太……以至于”，hampir 与 sudah，membawa 与 menghapus",
+      "explain": "B 正确：saking …-nya 表原因程度，hampir lupa membawa 是“差点忘了带”。A 的 walau 是“虽然”；C 的 sudah 是“已经”；D 的 menghapus 是“删掉/擦掉”。口语也常说 Saking buru-burunya, aku hampir lupa bawa kertasnya。"
+    },
+    {
+      "question": "这家店的服务非常友好而且很快。",
+      "kind": "zh2id",
+      "target": "pelayanan",
+      "target_cn": "服务",
+      "options": [
+        "Pelayanan di toko ini cukup ramah dan cepat.",
+        "Pelayanan di toko ini sangat ramah, tetapi lambat.",
+        "Pekerjaan di toko ini sangat ramah dan cepat.",
+        "Pelayanan di toko ini sangat ramah dan cepat."
+      ],
+      "answer_index": 3,
+      "answer": "Pelayanan di toko ini sangat ramah dan cepat.",
+      "point": "pelayanan（服务）vs pekerjaan（工作），sangat（非常）vs cukup（还算）",
+      "explain": "D 正确：pelayanan 是名词“服务”，sangat ramah dan cepat 是“非常友好且很快”。A 的 cukup 只是“还算”，程度偏弱；B 的 tetapi lambat 成了“但很慢”；C 的 pekerjaan 是“工作”。日常口语也常说 Pelayanannya ramah banget dan cepet。"
+    }
+  ],
+  "output": {
+    "task": "你是丽娜。告诉迪马斯哈迪先生已决定订货数量，请他删掉重复句子，并提醒他帮司机看好掉头处。",
+    "frame": "Pak Hadi sudah …… untuk memesan dua puluh tas biru dan sepuluh tas cokelat karena minat pembelinya tinggi. Tolong …… kalimat yang tertulis dua kali di kertas catatan itu sebelum kamu memanggil sopir. Waktu mobilnya keluar, bantu arahkan sopir di …… depan biar nggak tabrak pagar.",
+    "reference_answer": "Pak Hadi sudah memutuskan untuk memesan dua puluh tas biru dan sepuluh tas cokelat karena minat pembelinya tinggi. Tolong hapus kalimat yang tertulis dua kali di kertas catatan itu sebelum kamu memanggil sopir. Waktu mobilnya keluar, bantu arahkan sopir di putaran depan biar nggak tabrak pagar.",
+    "reference_cn": "哈迪先生已经决定订二十个蓝色包和十个棕色包，因为他的买家兴趣很高。请在叫司机之前，把备注纸上写了两遍的那句话删掉。车开出去时，帮着在前面掉头处指挥一下司机，别撞到围栏。"
+  },
+  "review": [
+    "三秒回想：兴趣、叫人过来、服务质量、掉头处、撞上、决定各怎么说。",
+    "易混与搭配：saking …-nya 后常接结果（如 saking buru-burunya, saya hampir lupa）；menegangkan 形容局面让人紧张；minat terhadap…（对……有兴趣）不同于做决定的 memutuskan untuk…。",
+    "写错或需要调整方案时，试着用 Maaf, … gara-gara saya. 先认错，再用 Saya setuju, tapi … 说自己的建议。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "id": "saking",
+        "cn": "太……以至于（常配 -nya）"
+      },
+      {
+        "id": "menegangkan",
+        "cn": "令人紧张的"
+      },
+      {
+        "id": "hapus",
+        "cn": "删除；擦掉"
+      },
+      {
+        "id": "kalimat",
+        "cn": "句子"
+      },
+      {
+        "id": "kertas",
+        "cn": "纸；纸张"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "minat",
+            "cn": "兴趣；意愿"
+          },
+          {
+            "id": "memutuskan",
+            "cn": "决定"
+          }
+        ],
+        "note": "先有兴趣（punya minat terhadap…），再做决定（memutuskan untuk memesan…）；一个是名词状态，一个是行动动词。"
+      },
+      {
+        "items": [
+          {
+            "id": "putaran",
+            "cn": "掉头处；一轮"
+          },
+          {
+            "id": "tabrak",
+            "cn": "撞；撞上"
+          }
+        ],
+        "note": "putaran 是名词（掉头处、一圈/一轮）；tabrak 是动词（撞上），书面语多用 menabrak。"
+      },
+      {
+        "items": [
+          {
+            "id": "saking",
+            "cn": "太……以至于"
+          },
+          {
+            "id": "menegangkan",
+            "cn": "令人紧张的"
+          }
+        ],
+        "note": "saking 引出过度的原因（saking padatnya jadwal… / saking buru-burunya…）；menegangkan 形容事情本身让人紧张。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "minat",
+      "pelayanan",
+      "memutuskan"
+    ],
+    "patterns": [
+      {
+        "pattern": "Maaf, … gara-gara saya.",
+        "cn": "抱歉，……都怪我。",
+        "example": "Maaf, satu kalimat di kertas pesanan ini tertulis dua kali gara-gara saya.",
+        "example_cn": "抱歉，这张订货单上的一句话写了两遍，都怪我。",
+        "function": "apologize-fix"
+      },
+      {
+        "pattern": "Saya setuju, tapi …",
+        "cn": "我同意，不过……",
+        "example": "Saya setuju, tapi sebelum memutuskan jumlahnya, kita cek dulu seberapa banyak stok yang tersedia.",
+        "example_cn": "我同意，不过在决定数量之前，我们先查一下还有多少库存。",
+        "function": "give-opinion"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "work",
+    "day_role": "variation"
+  }
+}
