@@ -2579,7 +2579,7 @@ window.DAILY_VOCAB_DB = [
   {
     "word": "memutuskan",
     "cn": "决定",
-    "en": "",
+    "en": "decide",
     "root": "putus",
     "categories": [
       "每日学习",
@@ -2587,23 +2587,26 @@ window.DAILY_VOCAB_DB = [
       "原始课程",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-08-23 19:00",
-    "last_seen": "2026-10-09 08:00",
+    "last_seen": "2026-12-25 08:00",
     "sessions": [
       "19:00",
       "08:00"
     ],
     "dates": [
       "2026-08-23",
-      "2026-10-09"
+      "2026-10-09",
+      "2026-12-25"
     ],
-    "example": "Saya memutuskan untuk tetap tinggal di Indonesia.",
-    "example_cn": "我决定继续留在印尼。",
+    "example": "Setelah melihat hasil yang nyata dari uji coba, tim kami memutuskan untuk menambah stok tas biru.",
+    "example_cn": "看到试卖的明显效果后，我们团队决定增加蓝色包的库存。",
     "lesson_occurrences": [
       "2026-08-23 19:00",
-      "2026-10-09 08:00"
-    ]
+      "2026-10-09 08:00",
+      "2026-12-25 08:00"
+    ],
+    "root_cn": "断；决定"
   },
   {
     "word": "mengalami",
@@ -13041,16 +13044,16 @@ window.DAILY_VOCAB_DB = [
     "en": "call / summon",
     "root": "panggil",
     "root_cn": "叫；呼唤",
-    "example": "Satpam memanggil pemilik mobil merah itu lewat pengeras suara karena lampu mobilnya masih menyala.",
-    "example_cn": "保安用广播喊那辆红车的车主，因为车灯还亮着。",
+    "example": "Rina memanggil kurir masuk ke toko setelah semua kotak selesai dicek.",
+    "example_cn": "所有箱子检查完后，丽娜叫快递员进店里来。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 4,
+    "times_seen": 5,
     "first_seen": "2026-09-20 08:00",
-    "last_seen": "2026-10-31 18:00",
+    "last_seen": "2026-12-25 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -13059,13 +13062,15 @@ window.DAILY_VOCAB_DB = [
       "2026-09-20",
       "2026-09-29",
       "2026-10-01",
-      "2026-10-31"
+      "2026-10-31",
+      "2026-12-25"
     ],
     "lesson_occurrences": [
       "2026-09-20 08:00",
       "2026-09-29 08:00",
       "2026-10-01 08:00",
-      "2026-10-31 18:00"
+      "2026-10-31 18:00",
+      "2026-12-25 08:00"
     ]
   },
   {
@@ -16119,28 +16124,30 @@ window.DAILY_VOCAB_DB = [
     "en": "service",
     "root": "layan",
     "root_cn": "服务；招待",
-    "example": "Pelayanan pelanggan tetap harus ramah saat sistem bermasalah.",
-    "example_cn": "系统出问题时，对客户的服务仍应友好。",
+    "example": "Pelayanan yang cepat dan sopan membuat pembeli nyaman untuk datang lagi.",
+    "example_cn": "快捷又礼貌的服务让买家觉得安心，愿意再来。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-28 08:00",
-    "last_seen": "2026-10-24 08:00",
+    "last_seen": "2026-12-25 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-09-28",
-      "2026-10-24"
+      "2026-10-24",
+      "2026-12-25"
     ],
     "lesson_occurrences": [
       "2026-09-28 08:00",
       "2026-09-28 18:00",
-      "2026-10-24 08:00"
+      "2026-10-24 08:00",
+      "2026-12-25 08:00"
     ]
   },
   {
@@ -19835,23 +19842,25 @@ window.DAILY_VOCAB_DB = [
     "en": "U-turn spot; a turn; a rotation",
     "root": "putar",
     "root_cn": "转；旋转",
-    "example": "Mobil kami harus lewat putaran balik di depan pasar dulu, baru bisa ke arah rumah.",
-    "example_cn": "我们的车得先在市场前面的掉头处转过去，才能往家的方向走。",
+    "example": "Mobil barang itu berhenti sejenak di dekat putaran sebelum masuk ke gang toko.",
+    "example_cn": "那辆货车在开进店所在的小巷前，先在掉头处附近停了一下。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-07 08:00",
-    "last_seen": "2026-10-07 08:00",
+    "last_seen": "2026-12-25 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-07"
+      "2026-10-07",
+      "2026-12-25"
     ],
     "lesson_occurrences": [
-      "2026-10-07 08:00"
+      "2026-10-07 08:00",
+      "2026-12-25 08:00"
     ]
   },
   {
@@ -19887,23 +19896,25 @@ window.DAILY_VOCAB_DB = [
     "en": "to crash into; to hit",
     "root": "tabrak",
     "root_cn": "撞",
-    "example": "Hati-hati waktu mundur, jangan sampai menabrak pagar rumah orang.",
-    "example_cn": "倒车的时候小心，别撞到别人家的围墙。",
+    "example": "“Pelan-pelan, Mas, jangan sampai tabrak sepeda di dekat gerbang!” kata tukang parkir.",
+    "example_cn": "“慢一点，哥们，别撞到门口附近的自行车！”看车场的大叔说。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-07 08:00",
-    "last_seen": "2026-10-07 08:00",
+    "last_seen": "2026-12-25 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-07"
+      "2026-10-07",
+      "2026-12-25"
     ],
     "lesson_occurrences": [
-      "2026-10-07 08:00"
+      "2026-10-07 08:00",
+      "2026-12-25 08:00"
     ]
   },
   {
@@ -28160,19 +28171,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "麻烦把我的私人照片从群里删掉，好吗？",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-29 18:00",
-    "last_seen": "2026-10-29 18:00",
+    "last_seen": "2026-12-25 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-29"
+      "2026-10-29",
+      "2026-12-25"
     ],
     "lesson_occurrences": [
-      "2026-10-29 18:00"
+      "2026-10-29 18:00",
+      "2026-12-25 08:00"
     ]
   },
   {
@@ -28629,17 +28644,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-31 08:00",
-    "last_seen": "2026-10-31 08:00",
+    "last_seen": "2026-12-25 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-31"
+      "2026-10-31",
+      "2026-12-25"
     ],
     "lesson_occurrences": [
-      "2026-10-31 08:00"
+      "2026-10-31 08:00",
+      "2026-12-25 08:00"
     ]
   },
   {
@@ -28760,17 +28777,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-31 08:00",
-    "last_seen": "2026-10-31 08:00",
+    "last_seen": "2026-12-25 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-31"
+      "2026-10-31",
+      "2026-12-25"
     ],
     "lesson_occurrences": [
-      "2026-10-31 08:00"
+      "2026-10-31 08:00",
+      "2026-12-25 08:00"
     ]
   },
   {
@@ -30183,21 +30202,23 @@ window.DAILY_VOCAB_DB = [
       "口语",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-11-04 08:00",
-    "last_seen": "2026-12-14 08:00",
+    "last_seen": "2026-12-25 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-11-04",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-25"
     ],
     "lesson_occurrences": [
       "2026-11-04 08:00",
       "2026-11-04 18:00",
-      "2026-12-14 08:00"
+      "2026-12-14 08:00",
+      "2026-12-25 08:00"
     ]
   },
   {
@@ -31089,16 +31110,16 @@ window.DAILY_VOCAB_DB = [
     "en": "interest",
     "root": "minat",
     "root_cn": "兴趣；意愿",
-    "example": "Kegiatan di taman itu menarik minat banyak remaja.",
-    "example_cn": "公园里的那项活动吸引了不少青少年。",
+    "example": "Sejak melihat katalog baru, banyak anak muda punya minat terhadap tas warna cokelat.",
+    "example_cn": "自从看了新目录，很多年轻人对棕色包有兴趣。",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 6,
+    "times_seen": 7,
     "first_seen": "2026-11-06 18:00",
-    "last_seen": "2026-12-20 08:00",
+    "last_seen": "2026-12-25 08:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -31109,7 +31130,8 @@ window.DAILY_VOCAB_DB = [
       "2026-11-26",
       "2026-12-17",
       "2026-12-18",
-      "2026-12-20"
+      "2026-12-20",
+      "2026-12-25"
     ],
     "lesson_occurrences": [
       "2026-11-06 18:00",
@@ -31117,7 +31139,8 @@ window.DAILY_VOCAB_DB = [
       "2026-11-26 18:00",
       "2026-12-17 08:00",
       "2026-12-18 08:00",
-      "2026-12-20 08:00"
+      "2026-12-20 08:00",
+      "2026-12-25 08:00"
     ]
   },
   {
@@ -33356,20 +33379,22 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-11-12 08:00",
-    "last_seen": "2026-12-22 18:00",
+    "last_seen": "2026-12-25 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-11-12",
-      "2026-12-22"
+      "2026-12-22",
+      "2026-12-25"
     ],
     "lesson_occurrences": [
       "2026-11-12 08:00",
-      "2026-12-22 18:00"
+      "2026-12-22 18:00",
+      "2026-12-25 08:00"
     ]
   },
   {
