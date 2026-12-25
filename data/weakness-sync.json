@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-25T14:01:27.706Z",
+  "updated_at": "2026-12-25T14:27:07.214Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -91,21 +91,20 @@
     "dampak": {
       "word": "dampak",
       "status": "active",
-      "updated_at": "2026-12-18T06:15:45.287Z",
+      "updated_at": "2026-12-25T14:26:16.254Z",
       "display": "Dampak",
       "cn": "影响；产生的后果",
       "root": "dampak",
       "root_cn": "影响；后果",
       "last_wrong": "2026-12-14T15:13:27.998Z",
-      "last_review": "2026-12-18T06:15:45.261Z",
+      "last_review": "2026-12-25T14:26:16.196Z",
       "source": "阅读短文",
       "reasons": [
         "manual_unknown",
-        "memory_dont",
-        "quick_wrong"
+        "memory_dont"
       ],
       "wrong_count": 1,
-      "right_streak": 2
+      "right_streak": 3
     },
     "padat": {
       "word": "padat",
@@ -6739,13 +6738,13 @@
     "mengenali": {
       "word": "mengenali",
       "status": "active",
-      "updated_at": "2026-12-24T14:21:45.590Z",
+      "updated_at": "2026-12-25T14:23:34.594Z",
       "display": "mengenali",
       "cn": "辨认、识别",
       "root": "kenal",
       "root_cn": "认识；熟悉",
       "last_wrong": "2026-12-24T07:39:23.905Z",
-      "last_review": "2026-12-24T07:39:23.905Z",
+      "last_review": "2026-12-25T14:23:34.569Z",
       "source": "课程自检",
       "source_date": "2026-10-16",
       "session": "18:00",
@@ -6755,7 +6754,7 @@
         "quick_wrong"
       ],
       "wrong_count": 7,
-      "right_streak": 0
+      "right_streak": 1
     },
     "majalah": {
       "word": "majalah",
@@ -8250,23 +8249,22 @@
     "penggunaan": {
       "word": "penggunaan",
       "status": "active",
-      "updated_at": "2026-12-18T06:15:38.989Z",
+      "updated_at": "2026-12-25T14:26:07.095Z",
       "display": "penggunaan",
       "cn": "使用",
       "root": "guna",
       "root_cn": "用处；使用",
       "last_wrong": "2026-12-16T05:22:59.268Z",
-      "last_review": "2026-12-18T06:15:38.965Z",
+      "last_review": "2026-12-25T14:26:07.033Z",
       "source": "课程回想",
       "source_date": "2026-12-16",
       "session": "08:00",
       "reasons": [
         "memory_fuzzy",
-        "quick_wrong",
         "lesson_wrong"
       ],
       "wrong_count": 4,
-      "right_streak": 2
+      "right_streak": 3
     },
     "butir": {
       "word": "butir",
@@ -15497,13 +15495,13 @@
     "tenggara": {
       "word": "tenggara",
       "status": "active",
-      "updated_at": "2026-12-23T14:15:51.145Z",
+      "updated_at": "2026-12-25T14:26:48.966Z",
       "display": "tenggara",
       "cn": "东南（方）",
       "root": "tenggara",
       "root_cn": "东南",
       "last_wrong": "2026-12-22T13:08:35.800Z",
-      "last_review": "2026-12-23T14:15:51.123Z",
+      "last_review": "2026-12-25T14:26:48.943Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -15512,7 +15510,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 1
+      "right_streak": 2
     },
     "perdagangan": {
       "word": "perdagangan",
@@ -27475,13 +27473,13 @@
     "sanggul": {
       "word": "sanggul",
       "status": "active",
-      "updated_at": "2026-12-23T06:38:39.061Z",
+      "updated_at": "2026-12-25T14:26:43.512Z",
       "display": "sanggul",
       "cn": "发髻（把长发盘在脑后）",
       "root": "sanggul",
       "root_cn": "发髻",
       "last_wrong": "2026-12-22T02:42:26.535Z",
-      "last_review": "2026-12-23T06:38:39.032Z",
+      "last_review": "2026-12-25T14:26:43.483Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -27490,7 +27488,7 @@
         "quick_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 1
+      "right_streak": 2
     },
     "kucir": {
       "word": "kucir",
@@ -28895,13 +28893,13 @@
     "menyebalkan": {
       "word": "menyebalkan",
       "status": "active",
-      "updated_at": "2026-12-24T14:22:14.916Z",
+      "updated_at": "2026-12-25T14:23:57.863Z",
       "display": "menyebalkan",
       "cn": "令人烦恼的；让人恼火的",
       "root": "sebal",
       "root_cn": "烦；恼火",
-      "last_wrong": "2026-12-24T14:22:14.892Z",
-      "last_review": "2026-12-24T14:22:14.892Z",
+      "last_wrong": "2026-12-25T14:23:57.830Z",
+      "last_review": "2026-12-25T14:23:57.830Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -28909,7 +28907,7 @@
         "memory_fuzzy",
         "quick_wrong"
       ],
-      "wrong_count": 2,
+      "wrong_count": 3,
       "right_streak": 0
     },
     "mencegah": {
@@ -29977,13 +29975,13 @@
     "penyimpanan": {
       "word": "penyimpanan",
       "status": "active",
-      "updated_at": "2026-12-23T06:38:24.853Z",
+      "updated_at": "2026-12-25T14:26:29.211Z",
       "display": "penyimpanan",
       "cn": "存放；储存（这件事或方式）",
       "root": "simpan",
       "root_cn": "保存；收起",
       "last_wrong": "2026-12-22T02:42:01.389Z",
-      "last_review": "2026-12-23T06:38:24.830Z",
+      "last_review": "2026-12-25T14:26:29.184Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -29992,7 +29990,7 @@
         "quick_wrong"
       ],
       "wrong_count": 3,
-      "right_streak": 1
+      "right_streak": 2
     },
     "ditipu": {
       "word": "ditipu",
@@ -30200,13 +30198,13 @@
     "saking": {
       "word": "saking",
       "status": "active",
-      "updated_at": "2026-12-24T14:21:59.042Z",
+      "updated_at": "2026-12-25T14:23:46.946Z",
       "display": "saking",
       "cn": "太……以至于；由于非常……",
       "root": "saking",
       "root_cn": "由于太……",
       "last_wrong": "2026-12-24T14:21:59.024Z",
-      "last_review": "2026-12-24T14:21:59.024Z",
+      "last_review": "2026-12-25T14:23:46.914Z",
       "source": "课程小测",
       "source_date": "2026-11-04",
       "session": "08:00",
@@ -30217,7 +30215,7 @@
         "quick_wrong"
       ],
       "wrong_count": 3,
-      "right_streak": 0
+      "right_streak": 1
     },
     "mengintai": {
       "word": "mengintai",
@@ -30264,13 +30262,13 @@
     "menancap": {
       "word": "menancap",
       "status": "active",
-      "updated_at": "2026-12-23T06:38:28.731Z",
+      "updated_at": "2026-12-25T14:26:33.193Z",
       "display": "menancap",
       "cn": "扎进去；插在（某处）",
       "root": "tancap",
       "root_cn": "插、扎",
       "last_wrong": "2026-12-22T12:54:23.722Z",
-      "last_review": "2026-12-23T06:38:28.709Z",
+      "last_review": "2026-12-25T14:26:33.167Z",
       "source": "课程回想",
       "source_date": "2026-12-22",
       "session": "18:00",
@@ -30281,7 +30279,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 3,
-      "right_streak": 1
+      "right_streak": 2
     },
     "paku": {
       "word": "paku",
@@ -31705,23 +31703,22 @@
     "menghela": {
       "word": "menghela",
       "status": "active",
-      "updated_at": "2026-12-18T06:15:48.633Z",
+      "updated_at": "2026-12-25T14:26:21.501Z",
       "display": "menghela",
       "cn": "拉；吸（气）；常用于叹气",
       "root": "hela",
       "root_cn": "拉；牵引；吸气",
       "last_wrong": "2026-12-14T15:13:58.409Z",
-      "last_review": "2026-12-18T06:15:48.611Z",
+      "last_review": "2026-12-25T14:26:21.445Z",
       "source": "每日学习阅读",
       "source_date": "2026-10-09",
       "session": "08:00",
       "reasons": [
         "manual_unknown",
-        "memory_fuzzy",
-        "quick_wrong"
+        "memory_fuzzy"
       ],
       "wrong_count": 1,
-      "right_streak": 2
+      "right_streak": 3
     },
     "nanti dulu": {
       "word": "nanti dulu",
@@ -34176,11 +34173,12 @@
     "mengerem": {
       "word": "mengerem",
       "status": "active",
-      "updated_at": "2026-12-25T14:01:17.031Z",
+      "updated_at": "2026-12-25T14:26:56.423Z",
       "display": "mengerem",
       "cn": "刹车；踩刹车；制动",
       "root": "rem",
       "root_cn": "刹车；制动",
+      "last_review": "2026-12-25T14:26:56.398Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-25",
       "session": "08:00",
@@ -34188,7 +34186,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 0
+      "right_streak": 1
     }
   }
 }
