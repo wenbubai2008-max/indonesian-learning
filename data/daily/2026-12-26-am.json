@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-26",
+  "session": "am",
+  "time": "08:00",
+  "day": 127,
+  "title": "08:00 早课｜Konfirmasi ke Pemasok · 向供货处确认",
+  "vocab": [
+    {
+      "word": "nyinggung",
+      "display": "nyinggung",
+      "audio_text": "nyinggung",
+      "cn": "提到；触及（常指让人不舒服的话题，口语）",
+      "en": "bring up; touch on; offend",
+      "root": "singgung",
+      "root_cn": "触及；提到",
+      "formation": "singgung 的口语主动式（标准形 menyinggung）。搭配：nyinggung soal…、jangan nyinggung masalah itu。",
+      "example": "Tolong jangan nyinggung keterlambatan bulan lalu dulu supaya Pak Arif tetap fokus menyiapkan stok kita.",
+      "example_cn": "请先别提上个月迟到的事，好让阿里夫先生专心准备我们的货。",
+      "synonym_note": "正式写作多用 menyinggung；nyinggung 也可指无意冒犯别人（nyinggung perasaan）。",
+      "is_oral_new": false
+    },
+    {
+      "word": "nggak kepegang",
+      "display": "nggak kepegang",
+      "audio_text": "nggak kepegang",
+      "cn": "顾不过来；忙不过来（口语）",
+      "en": "cannot handle; overwhelmed",
+      "root": "pegang",
+      "root_cn": "拿；握；掌管",
+      "formation": "nggak（不）＋kepegang（口语被动，对应标准形 terpegang）。搭配：pesanan nggak kepegang、kerjaan nggak kepegang。",
+      "example": "Waktu hujan deras kemarin, banyak pesan dari pelanggan yang nggak kepegang sampai sore.",
+      "example_cn": "昨天暴雨的时候，很多顾客的消息一直到下午都没顾上回复。",
+      "synonym_note": "书面可说 tidak tertangani；口语常说 nggak kepegang。",
+      "is_oral_new": false
+    },
+    {
+      "word": "berlaku sampai",
+      "display": "berlaku sampai",
+      "audio_text": "berlaku sampai",
+      "cn": "有效期至；有效到……为止",
+      "en": "valid until",
+      "root": "laku",
+      "root_cn": "有效；通行",
+      "formation": "ber-＋laku（有效）＋sampai（直到）。搭配：berlaku sampai akhir bulan、berlaku sampai besok。",
+      "example": "Potongan harga dari pemasok hanya berlaku sampai tanggal tiga puluh satu Desember.",
+      "example_cn": "供货处给的折扣只有效到十二月三十一日。",
+      "synonym_note": "mulai berlaku 表示“从……开始生效”，注意与表示截止时间的 berlaku sampai 区分。",
+      "is_oral_new": false
+    },
+    {
+      "word": "rapi",
+      "display": "rapi",
+      "audio_text": "rapi",
+      "cn": "整齐；整洁；有条理",
+      "en": "neat; tidy; orderly",
+      "root": "rapi",
+      "root_cn": "整齐；有条理",
+      "formation": "基础形容词，派生动词 merapikan（整理）。搭配：catatan yang rapi、tersusun rapi。",
+      "example": "Kemasan yang rapi membuat toko kecil kita tidak kalah menarik dari toko besar.",
+      "example_cn": "整洁的包装让我们的小店不输给大店。",
+      "synonym_note": "rapi 强调摆放整齐、做事有条理；bersih 侧重干净、没有污垢。口语常用 rapihin（整理）。",
+      "is_oral_new": false
+    },
+    {
+      "word": "sampah",
+      "display": "sampah",
+      "audio_text": "sampah",
+      "cn": "垃圾；废物",
+      "en": "trash; rubbish",
+      "root": "sampah",
+      "root_cn": "垃圾",
+      "formation": "基础名词。搭配：sampah daun（落叶垃圾）、membuang sampah。",
+      "example": "Dimas memasukkan potongan plastik dan sampah daun ke dalam kantong hitam di belakang gudang.",
+      "example_cn": "迪马斯把塑料碎片和落叶垃圾装进了仓库后面的黑袋子里。",
+      "synonym_note": "sampah 多指日常垃圾或落叶杂物；limbah 多指工业、医疗或污水等废弃物。",
+      "is_oral_new": false
+    },
+    {
+      "word": "tubuh",
+      "display": "tubuh",
+      "audio_text": "tubuh",
+      "cn": "身体；躯体",
+      "en": "body",
+      "root": "tubuh",
+      "root_cn": "身体",
+      "formation": "基础名词。搭配：daya tahan tubuh（免疫力）、menjaga kesehatan tubuh。",
+      "example": "Setelah bekerja berjam-jam di tempat yang panas, tubuh perlu istirahat cukup dan air minum.",
+      "example_cn": "在闷热的地方工作几个小时后，身体需要充足的休息和饮水。",
+      "synonym_note": "tubuh 与 badan 常可互换；badan 在日常口语里更常见，tubuh 稍偏书面或谈健康、结构。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "nyinggung",
+    "nggak kepegang",
+    "berlaku sampai",
+    "rapi",
+    "sampah",
+    "tubuh"
+  ],
+  "review_vocab": [
+    "memukul",
+    "pukul",
+    "menimpa",
+    "atur",
+    "buruk"
+  ],
+  "sentences": [
+    {
+      "text": "Bisa minta tolong lacak kiriman sampel dari pemasok sebelum jam sebelas?",
+      "cn": "能麻烦你在十一点之前追踪一下供货处寄来的样品吗？"
+    },
+    {
+      "text": "Menurut saya, kita sebaiknya mulai menerapkan aturan cek ulang sebelum pesanan dikirim.",
+      "cn": "我认为，我们最好在订单发出前开始实行复核规则。"
+    },
+    {
+      "text": "Aku baru ngeh kalau daftar harga itu cuma berlaku sampai akhir bulan, padahal minggu depan harganya udah naik.",
+      "cn": "我刚反应过来那份价格表只有效到月底，可下周价格就要涨了。（ngeh = menyadari，kalau = bahwa，cuma = hanya，udah = sudah）"
+    },
+    {
+      "text": "Jangan terlalu memaksakan diri saat tubuh sedang lelah; lebih baik istirahat dulu supaya daya tahan tubuh tidak makin lemah.",
+      "cn": "身体累的时候别太勉强自己；最好先休息一下，免得免疫力越来越弱。"
+    },
+    {
+      "text": "Pukul sembilan pagi, Dimas memukul paku kecil dengan palu supaya rak kayu itu tidak goyang lagi dan sudut ruang belakang tetap rapi.",
+      "cn": "早上九点，迪马斯用锤子敲小钉子，让木架不再晃动，也让后面角落保持整洁。"
+    }
+  ],
+  "reading": {
+    "title": "Konfirmasi ke Pemasok · 向供货处确认",
+    "text": "Sabtu pagi, pukul delapan lewat sedikit, Rina meminta Dimas mengirim daftar pesanan Pak Hadi kepada pemasok, Pak Arif. Daftar harga lama dari pemasok itu hanya berlaku sampai akhir Desember, jadi Rina ingin memastikan stok secepatnya. “Bisa minta tolong pastikan warna kain biru tuanya tidak mudah pudar?” pesan Rina. “Dan jangan nyinggung soal keterlambatan bulan lalu, ya, supaya obrolannya tetap enak.”\n\nSaat ditelepon, Pak Arif memberi respons positif seraya menjelaskan kendala di tempat produksinya. Akibat cuaca buruk kemarin sore, sebatang ranting besar jatuh dan menimpa pagar depan gudangnya. Karena timnya harus membersihkan sampah daun dan merapikan halaman, beberapa pesanan sampai nggak kepegang. “Menurut saya, lebih aman kalau dua puluh tas biru dikirim hari ini, lalu sisanya menyusul besok,” katanya. Rina setuju. “Kita atur jadwal kirimnya saja, Pak, supaya catatan pesanan tetap rapi,” balas Rina.",
+    "cn": "周六早上八点刚过，丽娜请迪马斯把哈迪先生的订货单发给供货商阿里夫先生。供货处的旧价格表只有效到十二月底，所以丽娜想尽快确认库存。“能麻烦你顺便确认一下深蓝色布料容不容易褪色吗？”丽娜嘱咐道，“还有，别提上个月迟到的事儿，这样聊起来才愉快。”\n\n接通电话后，阿里夫先生给出了积极的回应，同时也解释了生产场地遇到的困难。受昨天下午恶劣天气的影响，一根大树枝掉下来砸到了仓库前门。因为团队得清理落叶垃圾、收拾院子，有几笔订单一时顾不过来。“我认为，更稳妥的做法是今天先发二十个蓝色包，剩下的明天补发，”他说。丽娜同意了。“那我们就把发货时间安排好，这样订单记录也能保持井井有条，”丽娜回答。"
+  },
+  "story": {
+    "series": "Toko Tas Rina · 丽娜的包店",
+    "episode": 6,
+    "previously_cn": "周五早上，哈迪先生决定订二十个深蓝色包和十个棕色包，丽娜准备让迪马斯把修改后的订货单发给供货处确认库存。",
+    "next_cn": "迪马斯会在下午发信息确认周日到货的时间和箱数。"
+  },
+  "quiz": [
+    {
+      "question": "Apa penyebab sebagian pesanan di tempat Pak Arif sempat tertunda?",
+      "options": [
+        "Kain warna biru tua di gudang ternyata mudah pudar.",
+        "Timnya sibuk membereskan cabang pohon yang jatuh.",
+        "Rina mengubah jumlah pesanan menjadi dua kali lipat.",
+        "Daftar harga lama sudah tidak berlaku sejak kemarin."
+      ],
+      "answer_index": 1,
+      "answer": "Timnya sibuk membereskan cabang pohon yang jatuh.",
+      "explain": "B 正确：暴雨天大树枝砸到仓库前门，团队忙着清理落叶和杂物，导致部分订单顾不过来。A 的面料褪色只是丽娜请他确认的事项；C 的数量翻倍原文未提；D 的旧价目表有效至十二月底，并非昨天失效。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "一根大树枝昨天下午砸到了仓库前门。",
+      "target": "menimpa",
+      "target_cn": "砸到；压到",
+      "options": [
+        "Sebatang ranting besar menimpa pagar depan gudang kemarin sore.",
+        "Sebatang ranting besar menimpa pagar belakang gudang kemarin sore.",
+        "Sebatang ranting besar memukul pagar depan gudang kemarin sore.",
+        "Sebatang ranting besar menimpa pagar depan gudang besok sore."
+      ],
+      "answer_index": 0,
+      "answer": "Sebatang ranting besar menimpa pagar depan gudang kemarin sore.",
+      "point": "menimpa（掉落砸到）vs memukul（主动击打），方位 depan 与时间 kemarin",
+      "explain": "A 正确：menimpa 表示树枝从上方掉下来砸到，depan 是前门，kemarin sore 是昨天下午。B 变成后门（belakang）；C 的 memukul 是主动挥打或敲击；D 变成明天下午（besok sore）。日常聊天也常说 jatuh kena pagar depan。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "这份旧价格表只有效到本月底。",
+      "target": "berlaku sampai",
+      "target_cn": "有效期至",
+      "options": [
+        "Daftar harga lama ini baru mulai berlaku akhir bulan ini.",
+        "Daftar harga baru ini hanya berlaku sampai akhir bulan ini.",
+        "Daftar harga lama ini hanya berlaku sampai awal bulan ini.",
+        "Daftar harga lama ini hanya berlaku sampai akhir bulan ini."
+      ],
+      "answer_index": 3,
+      "answer": "Daftar harga lama ini hanya berlaku sampai akhir bulan ini.",
+      "point": "berlaku sampai（有效到……为止）vs mulai berlaku（从……开始生效），lama/baru 与 akhir/awal",
+      "explain": "D 正确：daftar harga lama 是旧价格表，hanya berlaku sampai akhir bulan ini 是只有效到本月底。A 变成“到本月底才开始生效”（baru mulai berlaku）；B 变成新价格表（baru）；C 变成月初（awal）。口语里常说 cuma berlaku sampai akhir bulan。"
+    }
+  ],
+  "output": {
+    "task": "你是丽娜。给迪马斯留言：请他十点前联系阿里夫先生确认库存和价格，提醒别提旧事，并安排先发蓝色包。",
+    "frame": "Bisa minta tolong hubungi Pak Arif sebelum pukul sepuluh untuk mengecek stok dan harga yang …… akhir Desember? Tolong jangan …… keterlambatan bulan lalu supaya obrolannya tetap enak. Menurut saya, kita perlu …… jadwal kirim dua puluh tas biru hari ini agar catatan pesanan tetap rapi.",
+    "reference_answer": "Bisa minta tolong hubungi Pak Arif sebelum pukul sepuluh untuk mengecek stok dan harga yang berlaku sampai akhir Desember? Tolong jangan nyinggung keterlambatan bulan lalu supaya obrolannya tetap enak. Menurut saya, kita perlu atur jadwal kirim dua puluh tas biru hari ini agar catatan pesanan tetap rapi.",
+    "reference_cn": "能麻烦你在十点之前联系阿里夫先生，确认库存和有效到十二月底的价格吗？请别提上个月迟到的事，让聊天气氛保持愉快。我认为我们今天需要安排好二十个蓝色包的发货时间，好让订单记录保持整齐。"
+  },
+  "review": [
+    "三秒回想：提到敏感话头、顾不过来、有效期至、整齐、垃圾、身体，各怎么说？",
+    "同词根辨析：pukul 在数字前指“几点钟”（pukul sembilan），作动词也可指“打、敲”；memukul 是主动动词“打、击打”（memukul paku）。另外 menimpa 指从上方掉下砸到，不要和主动挥打的 memukul 混用。",
+    "工作沟通迁移：安排任务用 Bisa minta tolong …?，表达想法用 Menurut saya, …，试着向供货处确认库存并商量发货时间。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "id": "memukul",
+        "cn": "打；击打"
+      },
+      {
+        "id": "pukul",
+        "cn": "（几）点钟；打"
+      },
+      {
+        "id": "menimpa",
+        "cn": "砸到；压到"
+      },
+      {
+        "id": "atur",
+        "cn": "安排；调整；管理"
+      },
+      {
+        "id": "buruk",
+        "cn": "坏的；差的；糟糕的"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "pukul",
+            "cn": "（几）点钟；打"
+          },
+          {
+            "id": "memukul",
+            "cn": "打；击打"
+          }
+        ],
+        "note": "同根词 pukul。pukul 在数字前表示“几点钟”（pukul sembilan），作动词也可指敲打；memukul 是主动动词“打、击打”，常接具体宾语（如 memukul paku）。"
+      },
+      {
+        "items": [
+          {
+            "id": "nyinggung",
+            "cn": "提到；触及（口语）"
+          },
+          {
+            "id": "nggak kepegang",
+            "cn": "顾不过来（口语）"
+          }
+        ],
+        "note": "两个常见工作口语。nyinggung（标准形 menyinggung）指提到或触及让人不太舒服的话题；nggak kepegang（标准形 tidak terpegang）指事情太多忙不过来。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "nyinggung",
+      "nggak kepegang",
+      "berlaku sampai"
+    ],
+    "patterns": [
+      {
+        "pattern": "Bisa minta tolong …?",
+        "cn": "能麻烦你……吗？",
+        "example": "Bisa minta tolong lacak kiriman sampel dari pemasok sebelum jam sebelas?",
+        "example_cn": "能麻烦你在十一点之前追踪一下供货处寄来的样品吗？",
+        "function": "assign-task"
+      },
+      {
+        "pattern": "Menurut saya, …",
+        "cn": "我认为……",
+        "example": "Menurut saya, kita sebaiknya mulai menerapkan aturan cek ulang sebelum pesanan dikirim.",
+        "example_cn": "我认为，我们最好在订单发出前开始实行复核规则。",
+        "function": "give-opinion"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "work",
+    "day_role": "transfer"
+  }
+}
