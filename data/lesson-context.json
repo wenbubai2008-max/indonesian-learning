@@ -3,19 +3,19 @@
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
     "date": "2026-12-26",
-    "session": "am",
-    "time": "08:00",
+    "session": "pm",
+    "time": "18:00",
     "day": 127
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-25T23:41:21.757Z",
-    "lesson_watermark": "2026-12-25 18:00",
-    "index_updated": "2026-12-25",
-    "runtime_hash": "4dac7f8906ed67633b514e47aaf6a96937774818e95ee6689ef683574c9371e0",
-    "index_hash": "633d7fa4bf8eba6aa149964232c82cfa587e86f2a4e8822454da0ada5f2b80de",
+    "runtime_generated_at": "2026-12-26T00:28:42.350Z",
+    "lesson_watermark": "2026-12-26 08:00",
+    "index_updated": "2026-12-26",
+    "runtime_hash": "50f332da57ce11c917f32389c01fb435a9543cc596a822846e6a9933c3be6fea",
+    "index_hash": "e608e406e80db858e6cb101ba4667d060c63900661c1cf534b1bf99a60be4100",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -882,26 +882,6 @@
         "位置"
       ],
       [
-        "rapi",
-        2,
-        0,
-        "",
-        "2026-11-23T04:53:02.030Z",
-        "整齐；整洁；有条理",
-        "rapi",
-        "整齐"
-      ],
-      [
-        "sampah",
-        3,
-        0,
-        "",
-        "2026-11-23T04:53:04.662Z",
-        "垃圾",
-        "sampah",
-        "垃圾"
-      ],
-      [
         "keberadaan",
         2,
         3,
@@ -930,16 +910,6 @@
         "拉伸；伸展运动",
         "regang",
         "绷紧；伸展"
-      ],
-      [
-        "tubuh",
-        3,
-        0,
-        "",
-        "2026-11-29T01:39:09.885Z",
-        "身体；躯体",
-        "tubuh",
-        "身体"
       ],
       [
         "curi",
@@ -1932,16 +1902,6 @@
         "树"
       ],
       [
-        "pukul",
-        3,
-        0,
-        "",
-        "2026-12-06T16:33:17.915Z",
-        "（几）点钟；打",
-        "pukul",
-        "打；（几）点钟"
-      ],
-      [
         "selasa",
         3,
         0,
@@ -2172,16 +2132,6 @@
         "流；流动"
       ],
       [
-        "buruk",
-        3,
-        0,
-        "",
-        "2026-12-09T08:23:49.994Z",
-        "坏的；差的；糟糕的",
-        "buruk",
-        "坏的；差的"
-      ],
-      [
         "khususnya",
         3,
         0,
@@ -2190,16 +2140,6 @@
         "尤其是；特别是",
         "khusus",
         "特别的；专门的"
-      ],
-      [
-        "atur",
-        2,
-        0,
-        "",
-        "2026-11-18T14:19:27.086Z",
-        "安排；调整；管理",
-        "atur",
-        "安排；调整"
       ],
       [
         "gaya",
@@ -2222,16 +2162,6 @@
         "弱"
       ],
       [
-        "memukul",
-        3,
-        0,
-        "",
-        "2026-12-10T15:45:38.827Z",
-        "打；击打",
-        "pukul",
-        "打；击；（时间）点钟"
-      ],
-      [
         "positif",
         3,
         0,
@@ -2250,6 +2180,76 @@
         "真的；实在；确实",
         "sungguh",
         "真的；确实"
+      ],
+      [
+        "terbang",
+        3,
+        0,
+        "",
+        "2026-12-10T15:45:46.176Z",
+        "飞；（坐飞机）飞往",
+        "terbang",
+        "飞"
+      ],
+      [
+        "lancar",
+        1,
+        1,
+        "2026-10-27T14:17:38.631Z",
+        "2026-12-06T04:10:26.065Z",
+        "顺利；顺畅；流利",
+        "lancar",
+        "顺畅"
+      ],
+      [
+        "mengapung",
+        1,
+        1,
+        "2026-11-01T04:04:37.271Z",
+        "2026-12-10T15:44:40.053Z",
+        "漂浮；浮在水面上",
+        "apung",
+        "浮"
+      ],
+      [
+        "bawain",
+        2,
+        0,
+        "",
+        "2026-11-14T08:24:08.569Z",
+        "帮带来、给某人带",
+        "bawa",
+        "带；拿"
+      ],
+      [
+        "kegiatan",
+        2,
+        0,
+        "",
+        "2026-11-15T03:31:33.364Z",
+        "活动；要做的事情",
+        "giat",
+        "积极；活跃；勤奋"
+      ],
+      [
+        "badan",
+        3,
+        0,
+        "",
+        "2026-12-10T15:45:24.892Z",
+        "身体；（政府）机构",
+        "badan",
+        "身体；机构"
+      ],
+      [
+        "bergetar",
+        3,
+        0,
+        "",
+        "2026-12-11T14:24:40.441Z",
+        "震动；颤动",
+        "getar",
+        "振动；颤动"
       ],
       [
         "resi",
@@ -2650,6 +2650,36 @@
         "隔壁邻居",
         "tetangga + belah",
         "邻居＋侧"
+      ],
+      [
+        "rapi",
+        2,
+        0,
+        "",
+        "2026-11-23T04:53:02.030Z",
+        "整齐；整洁；有条理",
+        "rapi",
+        "整齐"
+      ],
+      [
+        "sampah",
+        3,
+        0,
+        "",
+        "2026-11-23T04:53:04.662Z",
+        "垃圾",
+        "sampah",
+        "垃圾"
+      ],
+      [
+        "tubuh",
+        3,
+        0,
+        "",
+        "2026-11-29T01:39:09.885Z",
+        "身体；躯体",
+        "tubuh",
+        "身体"
       ]
     ],
     "focus": [
@@ -3102,6 +3132,18 @@
       "new_words": [
         "mengerem"
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "session": "am",
+      "review_core": [
+        "memukul",
+        "pukul",
+        "menimpa",
+        "atur",
+        "buruk"
+      ],
+      "new_words": []
     }
   ],
   "previous_pm": {
@@ -3116,7 +3158,60 @@
       "adil"
     ]
   },
-  "same_day_am": null,
+  "same_day_am": {
+    "date": "2026-12-26",
+    "vocab": [
+      [
+        "nyinggung",
+        "提到；触及（常指让人不舒服的话题，口语）",
+        "bring up; touch on; offend",
+        "singgung",
+        "触及；提到"
+      ],
+      [
+        "nggak kepegang",
+        "顾不过来；忙不过来（口语）",
+        "cannot handle; overwhelmed",
+        "pegang",
+        "拿；握；掌管"
+      ],
+      [
+        "berlaku sampai",
+        "有效期至；有效到……为止",
+        "valid until",
+        "laku",
+        "有效；通行"
+      ],
+      [
+        "rapi",
+        "整齐；整洁；有条理",
+        "neat; tidy; orderly",
+        "rapi",
+        "整齐；有条理"
+      ],
+      [
+        "sampah",
+        "垃圾；废物",
+        "trash; rubbish",
+        "sampah",
+        "垃圾"
+      ],
+      [
+        "tubuh",
+        "身体；躯体",
+        "body",
+        "tubuh",
+        "身体"
+      ]
+    ],
+    "review_vocab": [
+      "memukul",
+      "pukul",
+      "menimpa",
+      "atur",
+      "buruk"
+    ]
+  },
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
