@@ -5,13 +5,13 @@
   // 没有本机语音、没有第三方在线音频回退；失败时明确提示并可重试，不静默降级。
   // Cloud Run voice-service 地址（不要带末尾斜杠）。
   const VOICE_API_BASE='https://indo-voice-884288492615.asia-southeast2.run.app';
-  const CACHE_VERSION='gtts1';
+  const CACHE_VERSION='gtts2';
   const SETTINGS_KEY='indo_voice_settings_v1';
   const SESSION_KEY='indo_voice_session_v1';
   const PREVIEW_TEXT='Selamat pagi, apa kabar hari ini? Saya sedang belajar bahasa Indonesia.';
   const RATES=[0.7,0.8,0.9,1.0,1.1,1.2];
   const DEFAULT_RATE=0.9;
-  const MAX_SEGMENT_CHARS=220;
+  const MAX_SEGMENT_CHARS=600;
   const MEMORY_CACHE_MAX_ITEMS=60;
   const MEMORY_CACHE_MAX_BYTES=20*1024*1024;
   const IDB_CACHE_MAX_ITEMS=300;
@@ -442,6 +442,12 @@
       count--;total-=row.size;
     }
   }
+  async function clearAudioCache(){
+    memoryCache.clear();
+    inFlightFetches.clear();
+    await idbRequest('audio','readwrite',store=>store.clear());
+    await idbRequest('meta','readwrite',store=>store.clear());
+  }
 
   async function fetchAudio(text,voice,rate,token,interactive){
     const res=await apiRequest('/tts',{
@@ -490,13 +496,13 @@
     return promise;
   }
 
-  // ---------- 长文本拆分：按自然句打包到约 220 字符，不截断词 ----------
+  // ---------- 长文本拆分：按自然句打包到约 600 字符，不截断词或拆分闭合引号 ----------
   function splitText(text,maxLen){
     const limit=maxLen||MAX_SEGMENT_CHARS;
     const clean=String(text||'').replace(/\s+/g,' ').trim();
     if(!clean)return [];
     if(clean.length<=limit)return [clean];
-    const sentences=clean.match(/[^.!?…。！？;；]+[.!?…。！？;；]*/g)||[clean];
+    const sentences=clean.match(/[^.!?…。！？;；]+(?:[.!?…。！？;；]+[”’"'\)\）]*)?/g)||[clean];
     const out=[];
     let cur='';
     const pushCur=()=>{if(cur){out.push(cur);cur='';}};
@@ -858,6 +864,8 @@
       '<p class="iv-sub" style="margin:8px 0 0">默认 0.9×，和原来的学习速度接近。</p></div>'+
       '<div class="iv-section"><h3>本月额度 <button type="button" class="iv-refresh" data-iv-refresh-quota>刷新额度</button></h3>'+
       '<div class="iv-quota" data-iv-quota></div></div>'+
+      '<div class="iv-section"><button type="button" class="iv-refresh" data-iv-clear-cache>清除本地语音缓存</button>'+
+      '<p class="iv-sub" style="margin:6px 0 0">若某段朗读偶尔出现多读或漏读，可清缓存后重新合成；不影响音色设置和登录状态。</p></div>'+
       '<div class="iv-saved" data-iv-saved></div>'+
       '</div>';
     document.body.appendChild(overlay);
@@ -873,6 +881,12 @@
       }
       if(ev.target.closest&&ev.target.closest('[data-iv-close]'))close();
       if(ev.target.closest&&ev.target.closest('[data-iv-refresh-quota]'))refreshQuota(true);
+      if(ev.target.closest&&ev.target.closest('[data-iv-clear-cache]')){
+        clearAudioCache().then(()=>{
+          const saved=overlay.querySelector('[data-iv-saved]');
+          if(saved)saved.textContent='✓ 已清除本地语音缓存，下次点击朗读将重新合成。';
+        });
+      }
     });
     overlay.addEventListener('change',ev=>{
       const input=ev.target;
