@@ -98,6 +98,30 @@
         {"word": "serah terima kunci", "cn": "交接钥匙", "formal": "penyerahan kunci", "note": "Kita serah terima kuncinya hari Sabtu, ya, Pak? 那我们星期六交接钥匙，对吧？"},
         {"word": "pengembalian deposit", "cn": "退押金", "formal": "pengembalian uang jaminan", "note": "Untuk pengembalian deposit, biasanya berapa hari, Pak? 退押金一般要几天？"}
       ]
+    },
+    {
+      "theme_id": "friends",
+      "start_date": "2026-12-28",
+      "approved": true,
+      "approved_note": "2026-12-26 起草，用户可在周一早课前划掉",
+      "words": [
+        {"word": "ngajak", "cn": "约；邀请一起（口语）", "formal": "mengajak", "note": "Dia ngajak aku makan bareng habis kerja. 他约我下班后一起吃饭。"},
+        {"word": "ketemuan", "cn": "见面；碰头（口语）", "formal": "bertemu", "note": "Minggu sore ketemuan di kafe, yuk! 周日下午去咖啡馆碰头吧！"},
+        {"word": "wacana", "cn": "嘴上说说（总约不成的计划）", "formal": "", "note": "Jangan cuma wacana terus, ayo tentuin harinya! 别光嘴上说说，定个日子吧！"},
+        {"word": "batalin", "cn": "取消（约定）", "formal": "membatalkan", "note": "Sori banget, aku terpaksa batalin janji malam ini. 真抱歉，今晚的约我只能取消了。"},
+        {"word": "undur", "cn": "推迟；改期", "formal": "mengundur", "note": "Gimana kalau kita undur ke hari Minggu aja? 改到周日怎么样？"},
+        {"word": "nebeng", "cn": "搭顺风车；蹭车", "formal": "menumpang", "note": "Boleh nebeng sampai stasiun nggak? 能搭你顺风车到车站吗？"},
+        {"word": "traktir", "cn": "请客", "formal": "mentraktir", "note": "Hari ini aku yang traktir kopi, ya! 今天咖啡我请客！"},
+        {"word": "cabut", "cn": "先走；闪人（口语）", "formal": "pergi lebih dulu", "note": "Aku cabut duluan ya, besok masuk pagi. 我先走了，明天要早起上班。"},
+        {"word": "beda pendapat", "cn": "意见不同", "formal": "berbeda pendapat", "note": "Beda pendapat itu biasa, yang penting tetap saling dengar. 意见不同很正常，重要的是互相倾听。"},
+        {"word": "wajar", "cn": "正常；合情合理", "formal": "", "note": "Wajar kok kalau kamu lagi kesel. 你现在生气很正常。"},
+        {"word": "lebay", "cn": "太夸张；小题大做（口语）", "formal": "berlebihan", "note": "Ah, kamu lebay, masalahnya nggak separah itu kok. 哎呀你太夸张了，没那么严重。"},
+        {"word": "salut", "cn": "佩服；点赞", "formal": "kagum", "note": "Aku salut sama kamu, tetap sabar meski capek. 我真佩服你，这么累还能保持耐心。"},
+        {"word": "kasihan", "cn": "真可怜；心疼", "formal": "", "note": "Kasihan dia, minggu ini lembur terus. 真心疼他，这周天天加班。"},
+        {"word": "mikirin", "cn": "一直想着；操心（口语）", "formal": "memikirkan", "note": "Udah, jangan terlalu dipikirin lagi. 好啦，别老想着这事了。"},
+        {"word": "ngalah", "cn": "让步；退一步（口语）", "formal": "mengalah", "note": "Kadang lebih enak ngalah dulu daripada ribut panjang. 有时候先退一步比吵个没完强。"},
+        {"word": "plong", "cn": "心里舒坦了；松了口气", "formal": "lega", "note": "Setelah cerita ke kamu, rasanya jadi lebih plong. 跟你说完，心里舒坦多了。"}
+      ]
     }
   ]
 }
