@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-26",
+  "session": "pm",
+  "time": "18:00",
+  "day": 127,
+  "title": "18:00 晚课｜Jadwal Penerbangan Liburan · 假期航班安排",
+  "write_status": "lesson_complete",
+  "new_words": [],
+  "vocab": [
+    {
+      "word": "penerbangan",
+      "display": "penerbangan",
+      "audio_text": "penerbangan",
+      "cn": "航班；（一次）飞行；航空",
+      "en": "flight; aviation",
+      "root": "terbang",
+      "root_cn": "飞",
+      "formation": "peN-＋terbang＋-an（t 脱落），与同词根 terbang（飞）同源。搭配：jadwal penerbangan（航班时间）、penerbangan pagi（早班机）。",
+      "example": "Penanganan perubahan jadwal penerbangan selama libur akhir tahun biasanya butuh waktu lebih lama.",
+      "example_cn": "年底假期期间，处理航班改期通常需要更长的时间。",
+      "synonym_note": "penerbangan 指具体的航班或飞行过程；pesawat 指飞机本身。日常里 jadwal pesawat 也常听到，但说航班号用 nomor penerbangan。",
+      "usage_note": "谈订票、延误或航班号时常用 jadwal penerbangan、penerbangan langsung（直飞）。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "terbang",
+      "display": "terbang",
+      "audio_text": "terbang",
+      "cn": "飞；（坐飞机）飞往",
+      "en": "to fly",
+      "root": "terbang",
+      "root_cn": "飞",
+      "formation": "基础动词；派生名词 penerbangan（航班），动词 menerbangkan（驾驶飞机、放飞）。搭配：terbang ke Bali、terbang pagi。",
+      "example": "Kami berencana terbang ke Belitung besok pagi supaya bisa santai lebih lama di pantai.",
+      "example_cn": "我们打算明天早上飞往勿里洞，这样能在海边多放松一会儿。",
+      "synonym_note": "terbang 表示“飞、坐飞机去”；naik pesawat 侧重“乘飞机”这种交通方式，日常聊天常可互换。",
+      "usage_note": "常接 ke + 地点表示飞往某地，如 terbang ke Surabaya。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "lancar",
+      "display": "lancar",
+      "audio_text": "lancar",
+      "cn": "顺利；顺畅；流利",
+      "en": "smooth; fluent",
+      "root": "lancar",
+      "root_cn": "顺畅",
+      "formation": "基础形容词；派生动词 melancarkan（使顺畅、推进）。搭配：berjalan lancar（进展顺利）、bahasa Indonesia yang lancar。",
+      "example": "Semoga perjalanan kita besok lancar dan nuansa liburan di sana benar-benar menyenangkan.",
+      "example_cn": "希望我们明天的行程一切顺利，那里的假期氛围真的让人开心。",
+      "synonym_note": "lancar 强调过程没有阻碍或说话流利；sukses 侧重结果“成功”。说路况顺畅常用 jalanan lancar。",
+      "usage_note": "祝福或谈安排常用 semoga lancar、semuanya lancar；谈语言水平用 bicara lancar。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "mengapung",
+      "display": "mengapung",
+      "audio_text": "mengapung",
+      "cn": "漂浮；浮在水面上",
+      "en": "to float",
+      "root": "apung",
+      "root_cn": "浮",
+      "formation": "meN-＋apung（浮）；常见派生 terapung（漂浮着）。搭配：mengapung di air、mengapung dengan tenang。",
+      "example": "Meski belum mahir berenang, aku bisa mengapung dengan tenang kalau memakai pelampung.",
+      "example_cn": "虽然我还不太会游泳，不过穿上救生衣的话，就能安心浮在水面上了。",
+      "synonym_note": "mengapung 指平稳浮在水面；tenggelam 是反义词“沉没、溺水”。口语常说 ngapung。",
+      "usage_note": "常用于泳池、海边聊天，也用于描述船只或轻物浮在水面。",
+      "everyday": "日常聊天常说 ngapung；说明或书面多用 mengapung。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "badan",
+      "display": "badan",
+      "audio_text": "badan",
+      "cn": "身体；（政府）机构",
+      "en": "body; agency",
+      "root": "badan",
+      "root_cn": "身体；机构",
+      "formation": "基础名词；多义词。搭配：badan pegal（身体酸痛）、badan usaha（企业机构）、menjaga kesehatan badan。",
+      "example": "Setelah berendam air hangat dan makan soto dengan kuah gurih, badan terasa jauh lebih ringan.",
+      "example_cn": "泡完热水澡、喝完汤味鲜美的索托后，身体感觉轻松多了。",
+      "synonym_note": "谈身体时 badan 是日常口语最常用的词；在正式名称里 badan 也可指机构，如 badan kesehatan（卫生机构）。",
+      "usage_note": "描述累或不适常说 badan capek、badan pegal、kurang enak badan（身体不太舒服）。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Sabtu sore sehari setelah Natal, kamu dan Mbak Laras membahas jadwal perjalanan ke Belitung untuk besok pagi. Kalian memilih penerbangan awal supaya punya waktu istirahat lebih lama setelah seminggu bekerja. Namun, notifikasi baru di ponsel membuat rencana liburan itu harus cepat disesuaikan.",
+    "cn": "周六下午，也就是圣诞节后一天，你和拉拉斯姐正在聊明天一早去勿里洞的行程。你们选了早班机，好在忙完一周后有更多时间休息。不过，手机上的新通知让这段假期计划得赶紧调整。"
+  },
+  "dialogue": {
+    "title": "Jadwal Penerbangan Liburan · 假期航班安排",
+    "lines": [
+      {
+        "speaker": "你",
+        "id": "Mbak Laras, tiket penerbangan besok pagi udah aman semua, kan?",
+        "cn": "拉拉斯姐，明天早上的航班机票都确认好了吧？（udah = sudah，kan = 口语确认语气词）"
+      },
+      {
+        "speaker": "Mbak Laras",
+        "id": "Aman sih, kita terbang jam tujuh. Badan saya masih capek habis kerja seminggu penuh.",
+        "cn": "没问题，我们七点飞。忙完一整周，我身体还是有点累。（sih = 口语语气词，habis = sesudah/setelah，capek = lelah）"
+      },
+      {
+        "speaker": "你",
+        "id": "Sama, Mbak. Semoga perjalanan besok lancar, jadi sampai sana bisa langsung berendam.",
+        "cn": "我也是，姐。希望明天一路顺畅，到了那儿就能直接泡个水。"
+      },
+      {
+        "speaker": "Mbak Laras",
+        "id": "Iya, nuansa Natal di hotel masih kerasa. Bawa pelampung juga kalau mau main air.",
+        "cn": "嗯，酒店里的圣诞氛围还在。想去玩水的话，记得也带上救生衣。（iya = ya，kerasa = terasa）"
+      },
+      {
+        "speaker": "你",
+        "id": "Pasti, Mbak! Saya belum mahir berenang, takut tenggelam kalau menyelam dalam. Enaknya mengapung santai aja.",
+        "cn": "那当然，姐！我还不太会游泳，潜太深怕沉下去。还是轻松浮着舒服。（aja = saja）"
+      },
+      {
+        "speaker": "Mbak Laras",
+        "id": "HP saya bergetar nih! Kata teman di grup, penerbangan kita digeser ke jam dua siang.",
+        "cn": "我手机在震呢！群里的朋友说，我们的航班被改到下午两点了。（nih = ini/口语语气词，digeser = 被改期/挪后）"
+      },
+      {
+        "speaker": "你",
+        "id": "Wah, kok bisa? Kita kan udah pesan hotel, nanggung banget kalau sampai batal.",
+        "cn": "哇，怎么会这样？我们酒店都订好了呀，要是取消实在太可惜了。（kok = kenapa，pesan = memesan，nanggung = 做到一半不好放弃，banget = sangat/sekali）"
+      },
+      {
+        "speaker": "Mbak Laras",
+        "id": "Tadi emailnya baru kebaca, katanya karena cuaca buruk. Bisa minta tolong kabarin hotel soal check-in?",
+        "cn": "刚才那封邮件我才看到，说是天气不好。能麻烦你通知酒店一下入住时间吗？（kebaca = terbaca，kabarin = mengabari/告知，check-in = 办理入住的日常借词）"
+      },
+      {
+        "speaker": "你",
+        "id": "Siap, Mbak! Saya langsung telepon hotel sekarang, terus kirim infonya ke grup.",
+        "cn": "好的，姐！我马上给酒店打电话，然后把消息发到群里。（siap = 好的/收到，terus = lalu，infonya = informasinya）"
+      },
+      {
+        "speaker": "Mbak Laras",
+        "id": "Terima kasih ya. Supaya tidak terulang, saya akan selalu cek email maskapai lebih awal.",
+        "cn": "谢谢你啊。为了不再发生，我以后都会早点查看航空公司的邮件。"
+      }
+    ],
+    "twist": 5,
+    "practice": {
+      "role": "你",
+      "lines": [
+        {
+          "speaker": "你",
+          "id": "Mbak Laras, penerbangan kita besok pagi masih aman, kan?",
+          "cn": "拉拉斯姐，明天早上的航班还稳妥吧？"
+        },
+        {
+          "speaker": "Mbak Laras",
+          "id": "Aman, kita terbang jam tujuh. Badan masih capek banget.",
+          "cn": "稳妥，我们七点飞。身体还是挺累的。"
+        },
+        {
+          "speaker": "你",
+          "id": "Semoga besok lancar, sampai sana saya mau mengapung santai.",
+          "cn": "希望明天一切顺利，到了那儿我想轻松浮在水面上。"
+        },
+        {
+          "speaker": "Mbak Laras",
+          "id": "Eh, ada kabar baru. Jadwalnya digeser ke jam dua siang.",
+          "cn": "咦，有新消息了。时间改到下午两点了。"
+        },
+        {
+          "speaker": "你",
+          "id": "Waduh, udah nanggung pesan hotel. Sekarang harus gimana, Mbak?",
+          "cn": "哎呀，酒店都订好了。现在该怎么办，姐？"
+        },
+        {
+          "speaker": "Mbak Laras",
+          "id": "Bisa minta tolong telepon hotel? Lain kali saya cek lebih awal.",
+          "cn": "能麻烦你给酒店打个电话吗？下次我早点查。"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "新情况：你致电酒店后，前台说假期房满，明天下午三点半前没书面确认可能不留房。请发消息说明航班改期、确认保留房间并询问明晚泡池时间。",
+      "frame": "Selamat sore, saya ingin mengonfirmasi ……. Karena cuaca buruk, jadwal kami ……. Bisa minta tolong …… supaya rencana liburan kami berjalan lancar?",
+      "reference_answer": "Selamat sore, saya ingin mengonfirmasi pemesanan kamar atas nama rombongan Laras. Karena cuaca buruk, jadwal kami berubah; penerbangan pagi digeser dan kami baru terbang jam dua siang. Bisa minta tolong pastikan kamar kami masih tersedia besok sampai jam empat sore dan infokan apakah kolam air hangat untuk berendam masih buka besok malam supaya rencana liburan kami berjalan lancar?",
+      "reference_cn": "下午好，我想确认一下以拉拉斯一行名义预订的房间。由于天气不好，我们的行程有变：早班机被改期了，我们下午两点才飞。能麻烦确保明天下午四点前仍有房间给我们，并告知明晚能泡的热水池是否还开放，让我们的假期计划顺利进行吗？"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Dengan jaket pelampung, wisatawan yang belum bisa berenang masih bisa ___ dengan tenang di permukaan air laut.",
+        "options": [
+          "mengapung",
+          "tenggelam",
+          "menyelam",
+          "mengapungkan"
+        ],
+        "answer_index": 0,
+        "answer": "mengapung",
+        "explain": "A 正确：穿救生衣平稳浮在水面用 mengapung。B 沉没、C 潜入水下与水面不符，D 为及物动词需加宾语。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Mengapa Mbak Laras meminta bantuan untuk menghubungi pihak hotel di akhir percakapan?",
+        "options": [
+          "Karena jadwal pesawat pagi dibatalkan dan diganti hari lain.",
+          "Karena harga kamar naik akibat libur akhir tahun yang ramai.",
+          "Karena waktu tiba berubah setelah penerbangan digeser ke siang hari.",
+          "Karena mereka lupa memesan pelampung sebelum berangkat ke pulau."
+        ],
+        "answer_index": 2,
+        "answer": "Karena waktu tiba berubah setelah penerbangan digeser ke siang hari.",
+        "explain": "C 正确：早班机改到下午两点，入住时间变了，所以请我通知酒店。A 改天、B 涨价、D 忘订救生衣均不符。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Semoga proses pindah jadwal tiket kita berjalan ___ tanpa kendala lagi.（顺利）",
+        "answer": "lancar",
+        "explain": "lancar 表示过程顺利、没有阻碍；常用搭配 berjalan lancar（进展顺利）。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列：坐飞机旅行后，我的身体觉得累。",
+        "tokens": [
+          "Setelah",
+          "terbang,",
+          "badan",
+          "saya",
+          "terasa",
+          "lelah."
+        ],
+        "answer": "Setelah terbang, badan saya terasa lelah.",
+        "answer_cn": "坐飞机旅行后，我的身体觉得累。",
+        "explain": "先放时间状语 Setelah terbang（坐飞机后），再接主语 badan saya 和 terasa lelah。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "penerbangan",
+      "lancar",
+      "mengapung"
+    ],
+    "patterns": [
+      {
+        "pattern": "Bisa minta tolong …?",
+        "cn": "能麻烦你……吗？",
+        "example": "Bisa minta tolong kabarin hotel soal check-in?",
+        "example_cn": "能麻烦你通知酒店一下办理入住的事吗？",
+        "function": "assign-task"
+      },
+      {
+        "pattern": "Supaya tidak terulang, …",
+        "cn": "为了不再发生，……",
+        "example": "Supaya tidak terulang, saya akan selalu cek email maskapai lebih awal.",
+        "example_cn": "为了不再发生，我以后都会早点查看航空公司的邮件。",
+        "function": "apologize-fix"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "work",
+    "day_role": "transfer"
+  }
+}
