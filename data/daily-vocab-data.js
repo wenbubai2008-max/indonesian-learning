@@ -27105,23 +27105,25 @@ window.DAILY_VOCAB_DB = [
     "en": "flight; aviation",
     "root": "terbang",
     "root_cn": "飞",
-    "example": "Di dalam penerbangan, penumpang dilarang merokok, termasuk rokok elektrik.",
-    "example_cn": "在航班上，乘客禁止吸烟，电子烟也包括在内。",
+    "example": "Penanganan perubahan jadwal penerbangan selama libur akhir tahun biasanya butuh waktu lebih lama.",
+    "example_cn": "年底假期期间，处理航班改期通常需要更长的时间。",
     "categories": [
       "每日学习",
       "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-26 18:00",
-    "last_seen": "2026-10-26 18:00",
+    "last_seen": "2026-12-26 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
-      "2026-10-26"
+      "2026-10-26",
+      "2026-12-26"
     ],
     "lesson_occurrences": [
-      "2026-10-26 18:00"
+      "2026-10-26 18:00",
+      "2026-12-26 18:00"
     ]
   },
   {
@@ -27514,25 +27516,27 @@ window.DAILY_VOCAB_DB = [
     "en": "smooth; fluent",
     "root": "lancar",
     "root_cn": "顺畅",
-    "example": "Untung perjalanan ke Bandung lancar, nggak macet dan nggak ada ban bocor.",
-    "example_cn": "幸好去万隆一路顺利，不堵车，也没爆胎。",
+    "example": "Semoga perjalanan kita besok lancar dan nuansa liburan di sana benar-benar menyenangkan.",
+    "example_cn": "希望我们明天的行程一切顺利，那里的假期氛围真的让人开心。",
     "categories": [
       "每日学习",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-27 18:00",
-    "last_seen": "2026-11-01 18:00",
+    "last_seen": "2026-12-26 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
       "2026-10-27",
-      "2026-11-01"
+      "2026-11-01",
+      "2026-12-26"
     ],
     "lesson_occurrences": [
       "2026-10-27 18:00",
-      "2026-11-01 18:00"
+      "2026-11-01 18:00",
+      "2026-12-26 18:00"
     ]
   },
   {
@@ -29050,26 +29054,28 @@ window.DAILY_VOCAB_DB = [
     "en": "to float",
     "root": "apung",
     "root_cn": "浮",
-    "example": "Cara gampang cek telur: masukkan ke air. Kalau telurnya mengapung, berarti sudah lama.",
-    "example_cn": "检查鸡蛋的简单方法：放进水里。如果鸡蛋浮起来，说明已经放很久了。",
+    "example": "Meski belum mahir berenang, aku bisa mengapung dengan tenang kalau memakai pelampung.",
+    "example_cn": "虽然我还不太会游泳，不过穿上救生衣的话，就能安心浮在水面上了。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-11-01 08:00",
-    "last_seen": "2026-11-01 18:00",
+    "last_seen": "2026-12-26 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-11-01"
+      "2026-11-01",
+      "2026-12-26"
     ],
     "lesson_occurrences": [
       "2026-11-01 08:00",
-      "2026-11-01 18:00"
+      "2026-11-01 18:00",
+      "2026-12-26 18:00"
     ]
   },
   {
@@ -29128,26 +29134,28 @@ window.DAILY_VOCAB_DB = [
     "en": "body; agency",
     "root": "badan",
     "root_cn": "身体；机构",
-    "example": "Habis begadang ngerjain skripsi, badanku pegal semua.",
-    "example_cn": "熬夜赶毕业论文之后，我浑身酸痛。",
+    "example": "Setelah berendam air hangat dan makan soto dengan kuah gurih, badan terasa jauh lebih ringan.",
+    "example_cn": "泡完热水澡、喝完汤味鲜美的索托后，身体感觉轻松多了。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-11-01 08:00",
-    "last_seen": "2026-11-01 18:00",
+    "last_seen": "2026-12-26 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-11-01"
+      "2026-11-01",
+      "2026-12-26"
     ],
     "lesson_occurrences": [
       "2026-11-01 08:00",
-      "2026-11-01 18:00"
+      "2026-11-01 18:00",
+      "2026-12-26 18:00"
     ]
   },
   {
@@ -29212,23 +29220,27 @@ window.DAILY_VOCAB_DB = [
     "en": "to fly",
     "root": "terbang",
     "root_cn": "飞",
-    "example": "Pesawat kami terbang jam enam pagi, jadi kami berangkat ke bandara jam tiga.",
-    "example_cn": "我们的飞机早上六点起飞，所以我们三点就出发去机场。",
+    "example": "Kami berencana terbang ke Belitung besok pagi supaya bisa santai lebih lama di pantai.",
+    "example_cn": "我们打算明天早上飞往勿里洞，这样能在海边多放松一会儿。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-01 08:00",
-    "last_seen": "2026-11-01 08:00",
+    "last_seen": "2026-12-26 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-11-01"
+      "2026-11-01",
+      "2026-12-26"
     ],
     "lesson_occurrences": [
-      "2026-11-01 08:00"
+      "2026-11-01 08:00",
+      "2026-12-26 18:00"
     ]
   },
   {
