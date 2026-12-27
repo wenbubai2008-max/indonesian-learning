@@ -426,6 +426,10 @@ function lessonText(L){
 function recurrenceText(L){
  const t=[lessonText(L)];
  if(L&&L.output&&L.output.reference_answer)t.push(String(L.output.reference_answer));
+ if(L&&L.confusable_pair&&typeof L.confusable_pair==='object'){
+  for(const ex of (L.confusable_pair.examples||[]))if(ex&&ex.id)t.push(String(ex.id));
+  if(L.confusable_pair.summary_id)t.push(String(L.confusable_pair.summary_id));
+ }
  for(const r of (L&&L.rewrite)||[])t.push(String((r&&r.reference_answer)||''));
  if(L&&L.review&&!Array.isArray(L.review)&&L.review.retell_reference)t.push(String(L.review.retell_reference)); // 2026-11-16 slim PM retell (REVIEW-PHASE.md 3.1)
  return t.join(' \n ').toLowerCase();

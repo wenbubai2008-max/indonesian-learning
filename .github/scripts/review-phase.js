@@ -143,14 +143,20 @@ function pmPractice(phase,date){const s=phase&&phase.pm_practice;return !!(on(ph
 /** 2026-11-17 (user decision, REVIEW-PHASE.md 2.6): from `am_zh2id.from` on, 2 of the review-phase 08:00 quiz's 3
  *  questions are 中文 → 选印尼语 sentence items (`kind: "zh2id"`): Chinese sentence, four near-miss Indonesian sentences. */
 function amZh2id(phase,date){const s=phase&&phase.am_zh2id;return !!(on(phase,date)&&s&&typeof s==='object'&&validDate(s.from)&&String(date)>=s.from)}
+/** 2026-12-27 (user decision): from `am_confusable.from` on, fixed 3-sentence AM output is retired and replaced by
+ *  optional dynamic confusable-word discrimination (`confusable_pair`). Historical AM lessons keep `output`. */
+function amConfusable(phase,date){const s=phase&&phase.am_confusable;return !!(on(phase,date)&&s&&typeof s==='object'&&validDate(s.from)&&String(date)>=s.from)}
+/** 2026-12-27 (user decision): from `pm_interact.from` on, shared AM pattern must be used by the learner's role,
+ *  practice supports intent_cn/keywords, and rewrite hints/frame are collapsed by default. */
+function pmInteract(phase,date){const s=phase&&phase.pm_interact;return !!(on(phase,date)&&s&&typeof s==='object'&&validDate(s.from)&&String(date)>=s.from)}
 function describe(date,session,root=REPO){
   const phase=load(root),active=on(phase,date);
   if(!active)return {date,session:session||null,active:false,note:'复习阶段未启用：按现在的说明书和规则出课，忽略 docs/tasks/REVIEW-PHASE.md。'};
   const plan=dayPlan(phase,date,loadThemes(root));
   return {date,session:session||null,active:true,activated_at:phase.activated_at,counts:counts(phase,date),plan,
     recurrence_min:session?recurrenceMin(phase,date,session):phase.recurrence_min||null,
-    ...(session==='am'?{story:storyPlan(phase,date,weekAms(phase,date,root)),am_slim:amSlim(phase,date),am_zh2id:amZh2id(phase,date),am_lite:amLite(phase,date)}:{}),
-    ...(session==='pm'?{pm_slim:pmSlim(phase,date),pm_practice:pmPractice(phase,date),pm_lite:pmLite(phase,date),test:pmTestShape(phase,date,loadThemes(root))}:{}),
+    ...(session==='am'?{story:storyPlan(phase,date,weekAms(phase,date,root)),am_slim:amSlim(phase,date),am_zh2id:amZh2id(phase,date),am_lite:amLite(phase,date),am_confusable:amConfusable(phase,date)}:{}),
+    ...(session==='pm'?{pm_slim:pmSlim(phase,date),pm_practice:pmPractice(phase,date),pm_lite:pmLite(phase,date),pm_interact:pmInteract(phase,date),test:pmTestShape(phase,date,loadThemes(root))}:{}),
     note:'复习阶段已启用：按 docs/tasks/REVIEW-PHASE.md 出课（数量、结构以本输出为准）。'};
 }
 if(require.main===module){
@@ -170,4 +176,4 @@ function pmTestShape(phase,date,themes){
   if(!plan||plan.day_role!=='weekly_test')return STD;
   return {choice:s.choice,fill:s.fill,order:s.order};
 }
-module.exports={pmTestShape,pmLite,amLite,load,on,counts,recurrenceMin,loadThemes,dayPlan,goals,storyRule,weekStart,weekAms,storyPlan,pmSlim,amSlim,amZh2id,pmPractice,describe,LEGACY,ROLES,PM_FIVE_FROM,PM_FIVE};
+module.exports={pmTestShape,pmLite,amLite,amConfusable,pmInteract,load,on,counts,recurrenceMin,loadThemes,dayPlan,goals,storyRule,weekStart,weekAms,storyPlan,pmSlim,amSlim,amZh2id,pmPractice,describe,LEGACY,ROLES,PM_FIVE_FROM,PM_FIVE};

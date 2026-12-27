@@ -72,6 +72,10 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
   const AS=session==="am"&&RP.amSlim(phase,date);
   // 中文 → 选印尼语 sentence quiz items (2026-11-17 user decision, REVIEW-PHASE.md 2.5). AZ=false keeps the old AM quiz contract.
   const AZ=session==="am"&&typeof RP.amZh2id==="function"&&RP.amZh2id(phase,date);
+  // 2026-12-27 (user decision): from am_confusable.from, fixed AM output is retired and replaced by optional confusable_pair.
+  const AC=session==="am"&&typeof RP.amConfusable==="function"&&RP.amConfusable(phase,date);
+  // 2026-12-27 (user decision): from pm_interact.from, learner uses shared AM pattern, practice supports intent/keywords, rewrite hints/frame collapsed.
+  const PI=session==="pm"&&typeof RP.pmInteract==="function"&&RP.pmInteract(phase,date);
   const SP=session==="am"&&RP.storyRule(phase,date)?RP.storyPlan(phase,date,weekAms===undefined?RP.weekAms(phase,date):weekAms):null;
   check(rules.version===4&&runtime.version===4&&runtime.rules_version===4&&runtime.stats?.master_unique===977,"RULE_RUNTIME_MISMATCH","Rules/runtime v4, 977 primary master required");
   check(Number.isFinite(Date.parse(runtime.generated_at||"")),"RUNTIME_INVALID","Runtime generated_at invalid");
@@ -182,10 +186,34 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
         if(ok)check(opts.every((o,k)=>k===a||sim(o,ansText)>=0.4),"PHASE_AM_ZH2ID_EASY","zh2id item "+(j+1)+": every wrong option must stay close to the correct sentence (differ in one point), not be guessable by meaning");});
     }
     quiz.forEach((q,i)=>{const recognition=/词义|意思|含义|形式|哪一个词|哪个词|哪种形式|正确形式|识别/.test(q?.question||"");if(ans[i])check(!String(q.question||"").toLowerCase().includes(ans[i])||recognition,"AM_QUIZ_ANSWER_LEAK","Question "+(i+1)+" leaks answer")});
-    check(["task","reference_answer","reference_cn"].every(k=>str(lesson.output?.[k])),"AM_OUTPUT_INVALID","Active output incomplete");
-    if(AS)check(str(lesson.output?.frame)&&/……|___/.test(lesson.output.frame),"PHASE_AM_SLIM_OUTPUT","Review phase: output.frame = the reference answer's sentence skeleton with …… blanks");
-    if(AL){const o=lesson.output||{},blanks=(String(o.frame||"").match(/……|___/g)||[]).length,sents=String(o.reference_answer||"").split(/(?<=[.!?])\s+/).filter(x=>x.trim()).length;
-      check(String(o.task||"").length<=AL.output_task_max&&range(blanks,2,AL.output_sentences)&&sents===AL.output_sentences,"PHASE_AM_LITE_OUTPUT","Output: task at most "+AL.output_task_max+" characters (who you are, who you talk to, what you need), a frame with 2-"+AL.output_sentences+" blanks and a "+AL.output_sentences+"-sentence reference answer (got "+blanks+" blanks / "+sents+" sentences)");}
+    if(AC){
+      check(lesson.output===undefined,"PHASE_AM_OUTPUT_RETIRED","From "+phase.am_confusable.from+", fixed AM output is replaced by optional confusable_pair; omit output instead of writing placeholders");
+      if(lesson.confusable_pair!==undefined&&lesson.confusable_pair!==null){
+        const cp=lesson.confusable_pair,okObj=cp&&typeof cp==="object"&&!Array.isArray(cp);
+        const rawWords=okObj&&Array.isArray(cp.words)?cp.words:[];
+        const cws=rawWords.map(w=>typeof w==="string"?norm(w):norm(w&&w.word)).filter(Boolean);
+        const cex=okObj&&Array.isArray(cp.examples)?cp.examples:[];
+        const cchk=okObj&&Array.isArray(cp.checks)?cp.checks:[];
+        const cwSet=new Set(cws);
+        check(okObj&&range(cws.length,2,3)&&cwSet.size===cws.length,"AM_CONFUSABLE_INVALID","confusable_pair.words must have 2-3 distinct words");
+        check(rawWords.every(x=>x&&typeof x==="object"&&str(x.word)&&str(x.cn)&&str(x.core)),"AM_CONFUSABLE_INVALID","confusable_pair.words items must include {word, cn, core}");
+        check(cex.length>=2&&cex.every(x=>x&&str(x.id)&&str(x.cn)),"AM_CONFUSABLE_INVALID","confusable_pair.examples must have at least 2 bilingual {id, cn} sentences");
+        check(str(cp.memory_tip),"AM_CONFUSABLE_INVALID","confusable_pair.memory_tip (one-sentence Chinese memory logic) required");
+        check(range(cchk.length,2,3)&&cchk.every(q=>{
+          const stem=q&&(q.question||q.prompt);
+          if(!q||!str(stem)||!Array.isArray(q.options)||!range(q.options.length,2,3)||!q.options.every(str))return false;
+          if(!Number.isInteger(q.answer_index)||q.answer_index<0||q.answer_index>=q.options.length)return false;
+          const a=q.options[q.answer_index];
+          const target=q.target||a;
+          return cwSet.has(norm(target))&&str(q.explain)&&!norm(stem).includes(norm(a));
+        }),"AM_CONFUSABLE_INVALID","confusable_pair.checks: 2-3 items {question (no answer leak), options (2-3), answer_index, target (in words), explain}");
+      }
+    }else{
+      check(["task","reference_answer","reference_cn"].every(k=>str(lesson.output?.[k])),"AM_OUTPUT_INVALID","Active output incomplete");
+      if(AS)check(str(lesson.output?.frame)&&/……|___/.test(lesson.output.frame),"PHASE_AM_SLIM_OUTPUT","Review phase: output.frame = the reference answer's sentence skeleton with …… blanks");
+      if(AL){const o=lesson.output||{},blanks=(String(o.frame||"").match(/……|___/g)||[]).length,sents=String(o.reference_answer||"").split(/(?<=[.!?])\s+/).filter(x=>x.trim()).length;
+        check(String(o.task||"").length<=AL.output_task_max&&range(blanks,2,AL.output_sentences)&&sents===AL.output_sentences,"PHASE_AM_LITE_OUTPUT","Output: task at most "+AL.output_task_max+" characters (who you are, who you talk to, what you need), a frame with 2-"+AL.output_sentences+" blanks and a "+AL.output_sentences+"-sentence reference answer (got "+blanks+" blanks / "+sents+" sentences)");}
+    }
     check(Array.isArray(lesson.review)&&lesson.review.length===3&&lesson.review.every(str),"AM_FINAL_REVIEW_INVALID","Three final review points required");
     // 2026-10-16 (user decision): optional structured copy of the same three review points, for the review cards on the
     // page. Absent = fine (the page shows the three strings). Present = must be well formed; every recall answer must be
@@ -276,8 +304,9 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
     check(!has(lesson,"rewrite_application"),"PM_LEGACY_REWRITE","Use root rewrite");
     check(Array.isArray(lesson.rewrite)&&range(lesson.rewrite.length,SL?1:3,SL?2:4)&&lesson.rewrite.every(x=>["task","reference_answer","reference_cn"].every(k=>str(x?.[k]))),"PM_REWRITE_INVALID",SL?"Review phase: 1 rewrite (the twist; Sunday also the challenge), each bilingual":"3-4 bilingual rewrite tasks required");
     if(SL){const rw=Array.isArray(lesson.rewrite)?lesson.rewrite:[],tw=rw.filter(x=>x&&x.kind==="twist");
-      check(tw.length===1&&str(tw[0].frame)&&/……|___/.test(tw[0].frame)&&rw.every(x=>x&&(x.kind==="twist"||x.kind==="challenge")),"PHASE_PM_SLIM_REWRITE","Review phase: exactly one rewrite with kind \"twist\" and a fill-in frame (blanks as …… or ___); any other rewrite must be the Sunday challenge");
-      if(PL&&tw.length)check(String(tw[0].task||"").length<=PL.twist_task_max,"PHASE_PM_LITE_TWIST","The twist task text is at most "+PL.twist_task_max+" characters (2-3 short sentences; the frame carries the rest)");}
+      const hasHintOrFrame=t=>t&&((str(t.frame)&&/……|___/.test(t.frame))||(PI&&Array.isArray(t.hints)&&range(t.hints.length,1,4)&&t.hints.every(str)));
+      check(tw.length===1&&hasHintOrFrame(tw[0])&&rw.every(x=>x&&(x.kind==="twist"||x.kind==="challenge")),"PHASE_PM_SLIM_REWRITE","Review phase: exactly one rewrite with kind \"twist\" and a fill-in frame (or hints from pm_interact); any other rewrite must be the Sunday challenge");
+      if(PL&&tw.length)check(String(tw[0].task||"").length<=PL.twist_task_max,"PHASE_PM_LITE_TWIST","The twist task text is at most "+PL.twist_task_max+" characters (2-3 short sentences; the frame/hints carry the rest)");}
     const test=lesson.daily_test,qs=Array.isArray(test?.questions)?test.questions:[];
     // 2026-11-22: the Sunday weekly test is 4 choice + 3 fill + 2 order from weekly_test_size.from; every other PM 3 + 2 + 1.
     const TS=RP.pmTestShape(phase,date,themes);
@@ -360,8 +389,10 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
     if(lf===undefined)check(date+" "+time<(from.length===10?from+" 00:00":from),"LESSON_FOCUS_MISSING","lesson_focus (3 words + 2 patterns) required from "+from);
     else{
       const own=new Set(session==="am"?[...vocab.map(word),...ws(lesson.review_vocab),...ws(lesson.cycle_vocab)]:vocab.map(word));
+      const cpTexts=session==="am"&&lesson.confusable_pair&&typeof lesson.confusable_pair==="object"
+        ?[...(Array.isArray(lesson.confusable_pair.examples)?lesson.confusable_pair.examples.map(e=>e&&e.id):[]),lesson.confusable_pair.summary_id]:[];
       const texts=[...(session==="am"?(Array.isArray(lesson.sentences)?lesson.sentences.map(x=>x&&x.text):[]):[]),lesson.reading&&lesson.reading.text,
-        ...vocab.map(v=>v&&v.example),...(session==="am"?[lesson.output&&lesson.output.reference_answer]:[]),
+        ...vocab.map(v=>v&&v.example),...(session==="am"?[lesson.output&&lesson.output.reference_answer,...cpTexts]:[]),
         ...(session==="pm"?[...(lesson.dialogue&&Array.isArray(lesson.dialogue.lines)?lesson.dialogue.lines.map(l=>l&&l.id):[]),...(Array.isArray(lesson.rewrite)?lesson.rewrite.map(r=>r&&r.reference_answer):[]),...(lesson.review&&lesson.review.retell_reference?[lesson.review.retell_reference]:[])]:[])]
         .filter(str).map(norm).join(" | ");
       const fw=lf&&Array.isArray(lf.words)?lf.words:[],fp=lf&&Array.isArray(lf.patterns)?lf.patterns:[];
@@ -372,7 +403,22 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
       for(const e of checkFocus({lesson,reviewHistory,runtime,config:rules.lesson_focus_rotation}))add(e.code,e.detail);
       // 2026-12-03 (REVIEW-PHASE.md 3.2): the 18:00 lesson says out loud at least one pattern read in today's 08:00 lesson.
       if(PL&&PL.am_pattern_from&&date>=PL.am_pattern_from){const amp=(sameDayAm&&sameDayAm.lesson_focus&&Array.isArray(sameDayAm.lesson_focus.patterns)?sameDayAm.lesson_focus.patterns:[]).map(p=>norm(p&&p.pattern)).filter(Boolean);
-        if(amp.length)check(fp.some(p=>p&&amp.includes(norm(p.pattern))),"PHASE_PM_SHARE_AM_PATTERN","At least one of the 2 focus patterns must be one of today's 08:00 focus patterns (copied as written): "+amp.join(" / "));}
+        if(amp.length){
+          const sharedPats=fp.filter(p=>p&&amp.includes(norm(p.pattern)));
+          check(sharedPats.length>0,"PHASE_PM_SHARE_AM_PATTERN","At least one of the 2 focus patterns must be one of today's 08:00 focus patterns (copied as written): "+amp.join(" / "));
+          if(PI&&sharedPats.length>0){
+            const patOk=(pat,line)=>{const ps=String(pat||"").split(/(?:\.\.\.|……|_+)/).map(norm).filter(Boolean);if(!ps.length)return false;let at=0,s=norm(line);for(const p of ps){const i=s.indexOf(p,at);if(i<0)return false;at=i+p.length;}return true;};
+            const role=lesson.dialogue&&lesson.dialogue.practice&&str(lesson.dialogue.practice.role)?norm(lesson.dialogue.practice.role):"";
+            const learnerLines=[
+              ...(role&&lesson.dialogue&&Array.isArray(lesson.dialogue.lines)?lesson.dialogue.lines.filter(l=>l&&norm(l.speaker)===role).map(l=>l.id):[]),
+              ...(role&&lesson.dialogue&&lesson.dialogue.practice&&Array.isArray(lesson.dialogue.practice.lines)?lesson.dialogue.practice.lines.filter(l=>l&&norm(l.speaker)===role).map(l=>l.id):[]),
+              ...(Array.isArray(lesson.rewrite)?lesson.rewrite.map(r=>r&&r.reference_answer):[])
+            ].filter(str);
+            const usedByLearner=sharedPats.some(sp=>learnerLines.some(line=>patOk(sp.pattern,line)||norm(line).includes(norm(sp.example))));
+            check(usedByLearner,"PHASE_PM_LEARNER_PATTERN","At least one shared 08:00 pattern must be spoken by the learner role ("+(role||"dialogue.practice.role")+") in dialogue/practice or rewrite.reference_answer");
+          }
+        }
+      }
     }
   }
   if(String(date||"")>=(jargonFrom||JARGON_FROM)){

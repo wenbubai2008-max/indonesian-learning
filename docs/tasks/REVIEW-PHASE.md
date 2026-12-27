@@ -14,20 +14,20 @@ node .github/scripts/review-phase.js --date D --session am|pm
 
 ## 二、早课
 
-原 2.1–2.6 的现行合同见 [AM-LESSON.md](AM-LESSON.md)，日常说法见质量 §7e。
+现行合同（含 `2026-12-28` 起以动态 `confusable_pair` 替换固定 `output`）见 [AM-LESSON.md](AM-LESSON.md) 与 [LESSON-JSON-SCHEMA.md](../LESSON-JSON-SCHEMA.md)，日常说法见质量 §7e。
 
 ## 三、晚课
 
-原 3.1–3.2 的现行合同见 [PM-LESSON.md](PM-LESSON.md)，历史按原归档的有效日期。
+现行合同（含 `2026-12-28` 起学习者角色实说共享句型、藏台词意图/关键词提示与折叠提示改写）见 [PM-LESSON.md](PM-LESSON.md) 与 [LESSON-JSON-SCHEMA.md](../LESSON-JSON-SCHEMA.md)。
 
 ## 四、主题周
 
 - 主题表：`data/themes.json`，7 个主题按顺序每周一个，从 `theme_start_date`（周一）开始轮换。
 - 一周分工（`day_role`）：周一到周三 `core` 核心场景；周四、周五 `variation` 同主题换情况；周六 `transfer` 把本周说法搬到别的场景；周日 `weekly_test`。
-- **本周交流动作（2026-10-31 用户决定）**：每个主题配 2–3 个交流动作（如网店客服周：说明问题、解释原因、提出办法），每个动作有 2–3 个固定句型，见 `themes.json` 的 `functions`，`review-phase.js` 输出的 `plan.functions` 就是本周的。**每节课 `lesson_focus.patterns` 的 2 个句型里，至少 1 个必须逐字是本周的某个句型**，并加 `"function": "<动作 id>"`；它的 `example` 要真的用上这个句型（固定部分按顺序出现），照常从本课原文逐字摘。另一个句型照旧自由选。这样同几个句型一周里在不同情况下反复出现。句型不占复习词名额；为套句型写出别扭的句子就换本周另一个句型，不硬写。
+- **本周交流动作（2026-10-31 用户决定）**：每个主题配 2–3 个交流动作（见 `plan.functions`）。**每节课 `lesson_focus.patterns` 的 2 个句型里，至少 1 个必须逐字是本周的某个句型**，并加 `"function": "<动作 id>"`；`example` 真实使用该句型且从本课原文逐字摘。句型不占复习词名额，不硬写别扭句。
 - 周日晚课 = 本周小测 + 开口挑战：
-  - 按 Schema 的 Sunday 结构：`daily_test.week_words` 为本周周一起 6–12 个已教/复习词，每个真实考到；2026-11-29 起 9 题（4 选择+3 填空+2 排序）。
-  - 2026-12-06 起 `pm_lite` 的开口挑战为复述本周连载：`{"kind": "challenge", "mode": "retell", "words": [...], "task": "…", "reference_answer": "…", "reference_cn": "…"}`，不写 functions。按 Schema 用 3–6 个本周已教/复习词作提示，全部进入 40–100 词口语参考复述。task 一两句中文：不看参考、按顺序说；给 3–4 个真实已发布剧情锚点（短语/箭头，不泄露完整答案，事件不足不编造）。`PHASE_WEEKLY_CHALLENGE`；既有网页显示不变。
+  - 按 Schema：`daily_test.week_words` 为本周周一起 6–12 个已教/复习词，每个真实考到；9 题（4 选择+3 填空+2 排序）。本周若有到期复测的易混词组合（`rank-confusable-pairs.js` 的 `retest_due`），优先复用现有 1–2 道题位换场景复测，不新增题量、不强行凑数。
+  - 开口挑战为复述本周连载：`{"kind": "challenge", "mode": "retell", "words": [...], "task": "…", "reference_answer": "…", "reference_cn": "…"}`（不写 `functions`），用 3–6 个本周词全部进入 40–100 词口语复述，给 3–4 个已发布剧情锚点。`PHASE_WEEKLY_CHALLENGE`。
 
 - 主题只决定场景，不决定选哪些词：核心复习词仍由排序脚本按轮换、冷却和错词规则选；主题词靠阅读、对话和例句自然复现。学过的词不会因为换周而退出复习。
 - **主题新词（2026-11-21 用户同意）**：用户确认的 `data/theme-words.json` 只收未学词，用户划掉即删除。上周日晚课发布后 runtime 按列表顺序每节放最多 2 个未教主题词入 `new_pool`（dont）；按合法新词优先/循环规则自动选，不增词卡、不手挑。词卡依据 `runtime.theme_new_pool`（`[word, cn, formal, note, theme_id]`）：
