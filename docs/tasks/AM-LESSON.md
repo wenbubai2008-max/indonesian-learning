@@ -101,7 +101,7 @@ runtime 尚未同步时，不得用过期词池生成新课；先确认现有 Sy
 - **先读前几集再写**：按 `review-phase.js` 的 `story` 输出打开本周已发布各集的 `story` / `reading`，接续事件；首集定 series，整周不改。人物、身份、地点、已发生事实一致，不重演或重讲上一集。
 - **每集一件完整的小事**：有起因、自然发展和结果；可以正常办事、闲聊、推进关系，也可以有麻烦或幽默，不必每集设置严重冲突。结尾可留小悬念或下一步（可选 `next_cn`），也可自然收尾。贴近成年人的生活，不说教、不写成课文腔；人物对话用引号，口语和情节照 `LESSON-QUALITY.md` §1、§3、§4。
 - **词放进情节里**：本课词卡词和 `review_vocab` 在情节里自然出现（复现数照排序输出 `natural_recurrence.min_required`）；本周前几集出现过的复习词可以再出现，这正是连载的用处。不为塞词写别扭的句子。
-- **长度**：110–160 个印尼语词，`reading.cn` 逐段对应。`reading.title` = 本集标题，`印尼语 · 中文`。
+- **长度**：110–160 个印尼语词（软目标优先 **120–140 词**、短句均长 8–12 词，不强行凑词或结尾说教，详见 `docs/LESSON-QUALITY.md` §1、§4），`reading.cn` 逐段对应。`reading.title` = 本集标题，`印尼语 · 中文`。
 - `story` 键名见 Schema：`series`、`episode`（已发布集数+1，缺课顺延不跳号）、第 2 集起 `previously_cn` 必填（中文1–2句），可选 `next_cn`（中文一句）。实用句可取本集或同场景；小测至少 1 题必须读懂本集才能答对。按 `PHASE_AM_STORY_*` / `READING_INVALID` 的实际详情校正。页面布局说明保留在[精简前快照](archive/2026-12-10-before-runbook-compaction/AM-LESSON.md)，不改变网页。
 
 ### 5.2 小测（原复习阶段 2.5）里的「中文 → 选印尼语」（2026-11-17 用户决定，2026-11-18 早课起）
@@ -120,8 +120,8 @@ runtime 尚未同步时，不得用过期词池生成新课；先确认现有 Sy
 
 ### 5.3 主动输出、词卡与复习卡（原复习阶段 2.2、2.6）
 
-- **薄词卡**：按 Schema 的字段/各 ≤150 字上限；formation 写词根、构词、两个常用搭配，synonym_note 仅在有易混词时写，否则保留空字符串；example 一句（`PHASE_AM_LITE_CARD`）。
-- **主动输出**：按 Schema 的 3 句参考答案、2–3 个空和 task ≤100 字；task 只交代角色、对象、目的，词和句型放 frame；接本集、用至少 2 个本课重点词，骨架与答案一一对应（`PHASE_AM_LITE_OUTPUT`）。
+- **薄词卡**：按 Schema 的字段/各 ≤150 字上限；formation 写词根、构词、两个常用搭配，synonym_note 仅在有易混词时写，否则保留空字符串；example 一句（软目标 6–12 词、单句一意、日常自然搭配，见 `docs/LESSON-QUALITY.md` §2）（`PHASE_AM_LITE_CARD`）。
+- **主动输出**：按 Schema 的 3 句参考答案、2–3 个空和 task ≤100 字；task 只交代角色、对象、目的，词和句型放 frame；接本集、用至少 2 个本课重点词，骨架与答案一一对应（`PHASE_AM_LITE_OUTPUT`）。软目标按 `docs/LESSON-QUALITY.md` §6：参考答案优先 20–30 词（每句 6–12 词），`frame` 固定文字占 40%–60%，至少一空需独立组织 4 词以上表达，避免三空都只填单个词。
 - **review_cards**：按 Schema 必填，实际 recall 4–6 个，只用未上词卡的 review_vocab；contrasts 1–3 组、每组 2–3 词，讲清组内关系；不写 frames/apply。`review` 保留 3 条备用文本（主动提取、易混词/搭配、实际应用）。`PHASE_AM_SLIM_OUTPUT` / `PHASE_AM_SLIM_REVIEW_CARDS`。
   - `AM_REVIEW_CARDS_INVALID` / `AM_REVIEW_CARDS_ANSWER` 按报错在原稿中修正，遵守原稿恢复协议的有界修正。当前复习阶段 `review_cards` 必填，不得通过删字段绕过。历史可选字段合同仍保留原容错：仅在 Validator 允许缺省的日期，改一次仍失败才**删掉整个 review_cards**，不改 review 或其他内容；网页退回 3 段备用文本。
 
@@ -131,7 +131,7 @@ runtime 尚未同步时，不得用过期词池生成新课；先确认现有 Sy
 
 ## 六、教学质量
 
-执行 `docs/LESSON-QUALITY.md` 全部适用条款（含 `node .github/scripts/check-collocations.js --candidate data/daily/D-am.json`）。 按 §0 同一次五项教学审稿，薄词卡侧重理解与辨析，逐词检查三次接触；不增加词卡、题量或输出句数。
+执行 `docs/LESSON-QUALITY.md` 全部适用条款（含 `node .github/scripts/check-collocations.js --candidate data/daily/D-am.json`）。 按 §0 同一次八项教学审稿，薄词卡侧重理解与辨析，逐词检查三次接触；不增加词卡、题量或输出句数。
 
 ## 七、写入前校验
 
