@@ -1,29 +1,34 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * Full-pool confusable-word relation index builder.
+ * Confusable-word relation index builder.
  *
- * Reads all authoritative vocabulary sources (977 primary, 191 secondary, full BIPA A1-B2 catalog,
- * 242 oral candidates, daily-vocab taught words, theme-words, unfamiliar DB, 715 base vocab,
- * weakness-sync status/records, relations.json, root-families/roots.json) inside GitHub Runner /
- * local maintenance only, and emits a compact static index at `data/confusable-words-index.json`.
+ * Pool scope (strictly bounded per user decision 2026-12-27):
+ *   1. Primary master bank (977): data/master-vocab-data*.js
+ *   2. Secondary master bank (191): data/master-vocab-secondary.js
+ *   3. Formally taught daily words (incl. review-phase newly added theme/unfamiliar words): data/daily-vocab-data.js
+ *
+ * Metadata-only enrichment (never adds outside/untaught words):
+ *   - data/weakness-sync.json (status, active/mastered, excluded, wrong_count, last_wrong)
+ *   - data/oral-vocab-candidates.js (oral/formal register links)
+ *   - root-families/roots.json (root metadata)
+ *   - data/relations.json (curated pairs whose members are all inside the bounded pool)
  *
  * Maintenance policy:
  *  - Idempotent: if vocab_fingerprint is unchanged and < 30 days since last_full_scan_at (and no --force),
  *    keeps existing generated_at and makes zero diff.
  *  - Incremental: when words are added or cn/root changed, recomputes relations involving changed words
- *    against the full pool and merges cleanly.
+ *    against the bounded pool and merges cleanly.
  *  - Periodic full scan: automatically runs a full rescan if >= 30 days elapsed or schema version changed.
  */
 const fs = require('fs');
 const path = require('path');
-const zlib = require('zlib');
 const vm = require('vm');
 const crypto = require('crypto');
 
 const REPO = path.resolve(__dirname, '..', '..');
 const DEFAULT_OUT = path.join(REPO, 'data', 'confusable-words-index.json');
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 const RESCAN_DAYS = 30;
 
 function norm(s) {
@@ -54,16 +59,6 @@ function loadJsArray(filePath) {
   return [];
 }
 
-function loadBipaGz(filePath) {
-  if (!fs.existsSync(filePath)) return [];
-  const txt = fs.readFileSync(filePath, 'utf8');
-  const m = txt.match(/["']([A-Za-z0-9+/=]{100,})["']/);
-  if (!m) return [];
-  const raw = zlib.gunzipSync(Buffer.from(m[1], 'base64')).toString('utf8');
-  const parsed = JSON.parse(raw);
-  return Array.isArray(parsed) ? parsed : [];
-}
-
 function loadJson(filePath) {
   if (!fs.existsSync(filePath)) return null;
   try {
@@ -78,15 +73,26 @@ function loadAllVocab(root = REPO) {
   const sourceCounts = {
     master_977: 0,
     secondary_191: 0,
-    bipa_catalog: 0,
-    oral_242: 0,
     daily_taught: 0,
-    theme_words: 0,
-    unfamiliar_db: 0,
-    vocab_715: 0,
-    weakness_sync: 0,
-    root_families: 0
+    weakness_enriched: 0,
+    oral_enriched: 0,
+    root_families_enriched: 0
   };
+
+  function applyInfo(rec, info, sourceName) {
+    rec.sources.add(sourceName);
+    if (info.cn && (!rec.cn || info.preferCn)) rec.cn = String(info.cn).trim();
+    if (info.en && (!rec.en || info.preferEn)) rec.en = String(info.en).trim();
+    if (info.root && !rec.root) rec.root = norm(info.root);
+    if (info.oral && !rec.oral) rec.oral = norm(info.oral);
+    if (info.formal && !rec.formal) rec.formal = norm(info.formal);
+    if (info.register && !rec.register) rec.register = String(info.register).trim();
+    if (info.taught) rec.taught = true;
+    if (info.status) rec.status = info.status;
+    if (info.excluded) rec.excluded = true;
+    if (Number.isFinite(info.wrong_count) && info.wrong_count > rec.wrong_count) rec.wrong_count = info.wrong_count;
+    if (info.last_wrong && String(info.last_wrong) > rec.last_wrong) rec.last_wrong = String(info.last_wrong);
+  }
 
   function upsert(rawWord, info, sourceName) {
     const w = norm(rawWord);
@@ -110,21 +116,17 @@ function loadAllVocab(root = REPO) {
       };
       pool.set(w, rec);
     }
-    rec.sources.add(sourceName);
-    if (info.cn && (!rec.cn || info.preferCn)) rec.cn = String(info.cn).trim();
-    if (info.en && (!rec.en || info.preferEn)) rec.en = String(info.en).trim();
-    if (info.root && !rec.root) rec.root = norm(info.root);
-    if (info.oral && !rec.oral) rec.oral = norm(info.oral);
-    if (info.formal && !rec.formal) rec.formal = norm(info.formal);
-    if (info.register && !rec.register) rec.register = String(info.register).trim();
-    if (info.taught) rec.taught = true;
-    if (info.status) rec.status = info.status;
-    if (info.excluded) rec.excluded = true;
-    if (Number.isFinite(info.wrong_count) && info.wrong_count > rec.wrong_count) rec.wrong_count = info.wrong_count;
-    if (info.last_wrong && String(info.last_wrong) > rec.last_wrong) rec.last_wrong = String(info.last_wrong);
+    applyInfo(rec, info, sourceName);
   }
 
-  // 1. 977 primary master
+  function enrichExisting(rawWord, info, sourceName) {
+    const w = norm(rawWord);
+    if (!w || !pool.has(w)) return false;
+    applyInfo(pool.get(w), info, sourceName);
+    return true;
+  }
+
+  // 1. Primary master bank (977)
   for (const f of ['data/master-vocab-data.js', 'data/master-vocab-data-2.js', 'data/master-vocab-data-3.js']) {
     const arr = loadJsArray(path.join(root, f));
     for (const item of arr) {
@@ -137,7 +139,7 @@ function loadAllVocab(root = REPO) {
     }
   }
 
-  // 2. 191 secondary master
+  // 2. Secondary master bank (191)
   for (const item of loadJsArray(path.join(root, 'data/master-vocab-secondary.js'))) {
     if (item && item.word) {
       sourceCounts.secondary_191++;
@@ -145,29 +147,7 @@ function loadAllVocab(root = REPO) {
     }
   }
 
-  // 3. Full BIPA A1-B2 catalog
-  for (const lvl of ['a1', 'a2', 'b1', 'b2']) {
-    const arr = loadBipaGz(path.join(root, `data/bipa-level-${lvl}-gz.js`));
-    for (const item of arr) {
-      if (Array.isArray(item) && item[0]) {
-        sourceCounts.bipa_catalog++;
-        upsert(item[0], { cn: item[1], en: item[2], root: item[3] }, 'bipa_catalog');
-      }
-    }
-  }
-
-  // 4. 242 oral candidates
-  for (const item of loadJsArray(path.join(root, 'data/oral-vocab-candidates.js'))) {
-    if (item && item.word) {
-      sourceCounts.oral_242++;
-      upsert(item.word, { cn: item.cn, en: item.en, root: item.root, oral: item.oral, register: item.register }, 'oral_242');
-      if (item.oral && norm(item.oral) !== norm(item.word)) {
-        upsert(item.oral, { cn: item.cn, en: item.en, root: item.root, formal: item.word, register: '口语' }, 'oral_242');
-      }
-    }
-  }
-
-  // 5. Daily taught vocab
+  // 3. Formally taught daily lesson words (including review-phase newly added theme/unfamiliar words)
   for (const item of loadJsArray(path.join(root, 'data/daily-vocab-data.js'))) {
     if (item && item.word) {
       sourceCounts.daily_taught++;
@@ -175,42 +155,27 @@ function loadAllVocab(root = REPO) {
     }
   }
 
-  // 6. Theme words
-  const tw = loadJson(path.join(root, 'data/theme-words.json'));
-  for (const wk of (tw && tw.weeks) || []) {
-    for (const item of wk.words || []) {
-      if (item && item.word) {
-        sourceCounts.theme_words++;
-        upsert(item.word, { cn: item.cn, formal: item.formal }, 'theme_words');
+  // Metadata-only enrichment (never adds outside/untaught words to pool)
+  for (const item of loadJsArray(path.join(root, 'data/oral-vocab-candidates.js'))) {
+    if (item && item.word) {
+      if (enrichExisting(item.word, { cn: item.cn, en: item.en, root: item.root, oral: item.oral, register: item.register }, 'oral_enriched')) {
+        sourceCounts.oral_enriched++;
+      }
+      if (item.oral && norm(item.oral) !== norm(item.word)) {
+        if (enrichExisting(item.oral, { cn: item.cn, en: item.en, root: item.root, formal: item.word, register: '口语' }, 'oral_enriched')) {
+          sourceCounts.oral_enriched++;
+        }
       }
     }
   }
 
-  // 7. Unfamiliar DB
-  for (const item of loadJsArray(path.join(root, 'data/unfamiliar-vocab-data.js'))) {
-    if (item && item.word) {
-      sourceCounts.unfamiliar_db++;
-      upsert(item.word, { cn: item.cn, en: item.en, root: item.root, formal: item.standard }, 'unfamiliar_db');
-    }
-  }
-
-  // 8. 715 base vocab
-  for (const item of loadJsArray(path.join(root, 'data/vocab-data.js'))) {
-    if (item && item.word) {
-      sourceCounts.vocab_715++;
-      upsert(item.word, { cn: item.cn, en: item.en, root: item.root, oral: item.oral, register: item.register }, 'vocab_715');
-    }
-  }
-
-  // 9. Weakness sync (status, active/mastered, excluded/dismissed, extra unfamiliar words)
   const wk = loadJson(path.join(root, 'data/weakness-sync.json'));
   const wkWords = (wk && wk.words) || {};
   for (const [k, v] of Object.entries(wkWords)) {
     if (!v || typeof v !== 'object') continue;
-    sourceCounts.weakness_sync++;
     const reasons = Array.isArray(v.reasons) ? v.reasons : [];
     const excluded = !!(v.dismissed || v.excluded || v.skip_training || v.status === 'dismissed' || v.status === 'excluded' || reasons.includes('dismissed') || reasons.includes('excluded'));
-    upsert(v.word || k, {
+    if (enrichExisting(v.word || k, {
       cn: v.cn,
       en: v.en,
       root: v.root,
@@ -218,21 +183,19 @@ function loadAllVocab(root = REPO) {
       excluded,
       wrong_count: Number(v.wrong_count) || 0,
       last_wrong: v.last_wrong || ''
-    }, 'weakness_sync');
+    }, 'weakness_enriched')) {
+      sourceCounts.weakness_enriched++;
+    }
   }
 
-  // 10. Root families metadata (enrich root info for existing pool words)
   const rf = loadJson(path.join(root, 'root-families/roots.json'));
   for (const fam of (rf && rf.families) || []) {
     const r = norm(fam.root || fam.id);
     for (const d of fam.forms || fam.derivatives || fam.words || fam.items || []) {
       const w = norm(typeof d === 'string' ? d : d && (d.word || d.id || d.form));
       if (!w) continue;
-      if (pool.has(w)) {
-        const rec = pool.get(w);
-        if (!rec.root && r) rec.root = r;
-        rec.sources.add('root_families');
-        sourceCounts.root_families++;
+      if (enrichExisting(w, { root: r }, 'root_families_enriched')) {
+        sourceCounts.root_families_enriched++;
       }
     }
   }

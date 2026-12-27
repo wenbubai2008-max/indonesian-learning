@@ -30,18 +30,15 @@ const runtime = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/learning-runtim
 const dailyIndex = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/daily/index.json'), 'utf8'));
 const reviewPhase = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/review-phase.json'), 'utf8'));
 
-test('A1: Full vocabulary pool covers all 10 real sources and deduplicates cleanly', () => {
+test('A1: Confusable pool strictly covers primary 977, secondary 191, and formally taught daily words (no untaught outside sources)', () => {
   const s = indexData.stats.source_counts;
   assert.strictEqual(s.master_977, 977);
   assert.ok(s.secondary_191 >= 150, 'secondary_191 expected >= 150');
-  assert.ok(s.bipa_catalog >= 1000, 'bipa_catalog expected >= 1000');
-  assert.ok(s.oral_242 >= 200, 'oral_242 expected >= 200');
   assert.ok(s.daily_taught >= 1000, 'daily_taught expected >= 1000');
-  assert.ok(s.theme_words >= 50, 'theme_words expected >= 50');
-  assert.ok(s.vocab_715 >= 700, 'vocab_715 expected >= 700');
-  assert.ok(s.weakness_sync >= 2000, 'weakness_sync expected >= 2000');
-  assert.ok(s.root_families >= 100, 'root_families expected >= 100');
-  assert.ok(indexData.stats.total_unique_pool > 2500, 'deduped pool > 2500');
+  assert.strictEqual(s.bipa_catalog, undefined, 'untaught bipa_catalog must not be added to pool');
+  assert.strictEqual(s.vocab_715, undefined, 'untaught vocab_715 must not be added to pool');
+  assert.strictEqual(s.theme_words, undefined, 'untaught theme_words must not be added to pool');
+  assert.ok(indexData.stats.total_unique_pool > 1000 && indexData.stats.total_unique_pool <= 2000, 'bounded deduped pool in (1000, 2000]');
 });
 
 test('A2: All 4 confusable relation types populated and mechanical junk pairs blocked', () => {
