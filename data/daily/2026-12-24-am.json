@@ -43,7 +43,7 @@
       "root_cn": "作品；工作",
       "formation": "来自 karya（工作/作品）＋-wan（……的人）。搭配：karyawan toko、karyawan tetap。",
       "example": "Dua karyawan toko itu tetap datang pagi meski jalanan sempat macet.",
-      "example_cn": "尽管路上一度堵车，那家店的两名员工还是早上准时到了。",
+      "example_cn": "尽管路上一度堵车，那家店的两名员工还是一早就到了。",
       "synonym_note": "karyawan 多指公司或店里的受雇员工；petugas 偏执勤或窗口工作人员。",
       "is_oral_new": false
     },
@@ -56,8 +56,8 @@
       "root": "dagang",
       "root_cn": "买卖；经商",
       "formation": "dagang（买卖）→ pedagang（做买卖的人），对应动词 berdagang。搭配：pedagang pasar、pedagang kecil。",
-      "example": "Pedagang kecil itu menjual berbagai tas kain sambil mengangsur motornya.",
-      "example_cn": "那位小商贩卖各种布包，同时分期供摩托车。",
+      "example": "Pedagang kecil itu menjual berbagai tas kain di pasar dan selalu ramah kepada pembeli.",
+      "example_cn": "那位小商贩在市场卖各种布包，对顾客一直很热情。",
       "synonym_note": "pedagang 指做买卖的人；pembeli / pelanggan 是买东西的顾客。",
       "is_oral_new": false
     },
@@ -128,8 +128,8 @@
   ],
   "reading": {
     "title": "Rak Roboh di Gudang · 仓库里倒下的架子",
-    "text": "Kamis pagi, Pak Hadi datang ke toko Rina. Ia adalah pedagang pasar yang sudah lama menjadi pelanggan setia. Rina meminta Dimas, karyawan toko, menyiapkan pesanan sekaligus mengumpulkan nota kemarin. “Dimas, tolong tuang kopi ke cangkir untuk Pak Hadi,” kata Rina.\n\nSetelah meletakkan kopi di meja, Dimas berjalan ke ruang belakang untuk mengambil nota. Saat ia menarik map dari rak kayu yang sudah miring, rak itu tiba-tiba roboh dan menimpa kardus kosong. Sebuah paku kecil dari tepi rak menancap di samping kardus itu. “Maaf, Mbak Rina, raknya roboh gara-gara saya menaruh kardus berat di atasnya kemarin,” kata Dimas.\n\nPak Hadi lega karena tidak ada yang terluka dan tas pesanannya aman di meja depan. Rina segera membantu Dimas mengangkat rak itu. “Supaya tidak terulang, kotak berat harus ditaruh di bawah,” kata Rina. “Usahakan semua nota selesai dicek sebelum siang.” Setelah itu, Rina bersiap mengunduh daftar harga baru begitu jaringan di toko lancar lagi.",
-    "cn": "周四早上，哈迪先生来到丽娜的店里。他是市场里的商贩，一直是店里的老顾客。丽娜让店员迪马斯准备订单，顺便把昨天的单据收齐。“迪马斯，麻烦帮哈迪先生倒杯咖啡，”丽娜说。\n\n把咖啡放到桌上后，迪马斯走到后面的房间去拿单据。他从原本已经歪了的木架上抽文件夹时，架子突然倒下来，砸到了一个空纸箱上。架子边缘的一颗小钉子扎进了纸箱的侧面。“抱歉，丽娜姐，架子倒了，都怪我昨天把重纸箱放在上面，”迪马斯说。\n\n哈迪先生松了口气，因为没人受伤，而且他订的包好好放在前桌上。丽娜立刻帮迪马斯把架子扶起来。“为了不再发生，重箱子必须放在下面，”丽娜说，“尽量在中午前把所有单据都核对完。”之后，丽娜准备等店里的网络恢复顺畅，就下载新的价格表。"
+    "text": "Kamis pagi, Pak Hadi datang ke toko Rina. Ia adalah pedagang pasar yang sudah lama menjadi pelanggan setia. Rina meminta Dimas, karyawan toko, menyiapkan pesanan sekaligus mengumpulkan nota kemarin. “Dimas, tolong tuang kopi ke cangkir untuk Pak Hadi,” kata Rina.\n\nSetelah meletakkan kopi di meja, Dimas berjalan ke ruang belakang untuk mengambil nota. Saat ia menarik map dari rak kayu yang sudah miring, rak itu tiba-tiba roboh dan menimpa kardus kosong. Sebuah paku kecil dari tepi rak masih menancap di sisi kardus itu. “Maaf, Mbak Rina, raknya roboh gara-gara saya menaruh kardus berat di atasnya kemarin,” kata Dimas.\n\nPak Hadi lega karena tidak ada yang terluka dan tas pesanannya aman di meja depan. Rina segera membantu Dimas mengangkat rak itu. “Supaya tidak terulang, kardus berat harus ditaruh di bawah,” kata Rina. “Usahakan semua nota selesai dicek sebelum siang.” Setelah itu, Rina bersiap mengunduh daftar harga baru begitu jaringan di toko lancar lagi.",
+    "cn": "周四早上，哈迪先生来到丽娜的店里。他是市场里的商贩，一直是店里的老顾客。丽娜让店员迪马斯准备订单，顺便把昨天的单据收齐。“迪马斯，麻烦帮哈迪先生倒杯咖啡，”丽娜说。\n\n把咖啡放到桌上后，迪马斯走到后面的房间去拿单据。他从原本已经歪了的木架上抽文件夹时，架子突然倒下来，砸到了一个空纸箱上。架子边缘的一颗小钉子还扎在那个纸箱的侧面。“抱歉，丽娜姐，架子倒了，都怪我昨天把重纸箱放在上面，”迪马斯说。\n\n哈迪先生松了口气，因为没人受伤，而且他订的包好好放在前桌上。丽娜立刻帮迪马斯把架子扶起来。“为了不再发生，重纸箱必须放在下面，”丽娜说，“尽量在中午前把所有单据都核对完。”之后，丽娜准备等店里的网络恢复顺畅，就下载新的价格表。"
   },
   "story": {
     "series": "Toko Tas Rina · 丽娜的包店",
@@ -143,11 +143,11 @@
       "options": [
         "Karena Pak Hadi menyenggol rak kayu itu saat baru tiba.",
         "Karena Dimas tidak sengaja menumpahkan kopi ke rak itu.",
-        "Karena Dimas meletakkan kotak berat di atas rak kemarin.",
+        "Karena Dimas meletakkan kardus berat di atas rak kemarin.",
         "Karena Dimas menarik kardus kosong itu terlalu keras."
       ],
       "answer_index": 2,
-      "answer": "Karena Dimas meletakkan kotak berat di atas rak kemarin.",
+      "answer": "Karena Dimas meletakkan kardus berat di atas rak kemarin.",
       "explain": "迪马斯承认架子倒下是因为他昨天把重纸箱放在架子上面。哈迪先生没碰架子，咖啡已先放在桌上，也不是拉空纸箱导致的。"
     },
     {
@@ -156,15 +156,15 @@
       "target": "menancap",
       "target_cn": "扎着；插在",
       "options": [
-        "Sebuah paku kecil masih menancap di samping kardus itu.",
-        "Sebuah paku kecil sudah menancap di samping kardus itu.",
+        "Sebuah paku kecil masih menancap di sisi kardus itu.",
+        "Sebuah paku kecil sudah menancap di sisi kardus itu.",
         "Sebuah paku kecil masih menancap di bawah kardus itu.",
-        "Sebuah paku kecil masih menempel di samping kardus itu."
+        "Sebuah paku kecil masih menempel di sisi kardus itu."
       ],
       "answer_index": 0,
-      "answer": "Sebuah paku kecil masih menancap di samping kardus itu.",
+      "answer": "Sebuah paku kecil masih menancap di sisi kardus itu.",
       "point": "masih 表示持续状态，menancap（扎进）vs menempel（贴在表面）",
-      "explain": "A 的 masih menancap di samping 指还扎在侧面。B 的 sudah 是已经，C 的 bawah 是下面，D 的 menempel 只是贴在表面，没有扎进去。"
+      "explain": "A 的 masih menancap di sisi 指还扎在侧面。B 的 sudah 是已经，C 的 bawah 是下面，D 的 menempel 只是贴在表面，没有扎进去。"
     },
     {
       "question": "尽量在中午之前把所有单据都核对完。",
@@ -191,7 +191,7 @@
   },
   "review": [
     "三秒回想：倒（液体、粉末等）、员工、商贩、忠诚的、收齐各怎么说。",
-    "辨析与搭配：menancap di samping kardus（扎进侧面）区别于 menempel（贴在表面）；usahakan… sebelum siang（尽量在中午前……），口语常说 usahain；unduh / mengunduh 同根，日常聊天多说 download。",
+    "辨析与搭配：menancap di sisi kardus（扎在纸箱侧面）区别于 menempel（贴在表面）；usahakan… sebelum siang（尽量在中午前……），口语常说 usahain；unduh / mengunduh 同根，日常聊天多说 download。",
     "遇到小失误时，试着用 Maaf, … gara-gara saya. 道歉，再用 Supaya tidak terulang, … 说补救办法。"
   ],
   "review_cards": {
