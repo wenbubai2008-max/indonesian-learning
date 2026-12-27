@@ -1,0 +1,353 @@
+{
+  "date": "2026-12-27",
+  "session": "pm",
+  "time": "18:00",
+  "day": 128,
+  "title": "18:00 晚课｜Persiapan Acara Angkatan · 筹备届友活动",
+  "write_status": "lesson_complete",
+  "new_words": [],
+  "vocab": [
+    {
+      "word": "menderita",
+      "display": "menderita",
+      "audio_text": "menderita",
+      "cn": "患有；遭受（痛苦、损失）",
+      "en": "to suffer from",
+      "root": "derita",
+      "root_cn": "痛苦；苦难",
+      "formation": "meN-＋derita（词根不变）。常见搭配：menderita sakit maag（患胃病）、menderita flu berat、menderita kerugian（遭受损失）。",
+      "example": "Harusnya dia istirahat dulu karena lagi menderita flu berat.",
+      "example_cn": "他还在患重感冒，按理说应该先休息一下。",
+      "synonym_note": "menderita 强调承受病痛、损失等坏事；mengalami 较中性，好坏经历都能用（如 mengalami perubahan）。",
+      "usage_note": "日常说生病也常说 kena flu；正式说明患病或亏损时常用 menderita。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "laku",
+      "display": "laku",
+      "audio_text": "laku",
+      "cn": "畅销；卖得出去；生效",
+      "en": "sell well; be in demand; valid",
+      "root": "laku",
+      "root_cn": "卖得出去；有销路",
+      "formation": "基础词。常见搭配：paling laku（最畅销）、laku keras（大卖）、nggak laku（卖不动）。",
+      "example": "Banyak pembeli menyukai model kaus ini, jadi cepat laku.",
+      "example_cn": "很多买家喜欢这款T恤，所以很快就能卖出去。",
+      "synonym_note": "laku 指卖得出去、有销路；laris 也指生意火爆、销路好，谈商品好卖时两者常可互换。",
+      "usage_note": "谈某款商品好不好卖，常直接说 model ini paling laku。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "acara",
+      "display": "acara",
+      "audio_text": "acara",
+      "cn": "活动；节目；仪式",
+      "en": "event; program; occasion",
+      "root": "acara",
+      "root_cn": "活动；节目",
+      "formation": "基础名词。常见搭配：acara kantor（公司活动）、acara reuni（聚会活动）、susunan acara（活动流程）。",
+      "example": "Kehadiran semua anggota penting supaya kita bisa mengakhiri acara dengan baik.",
+      "example_cn": "全体成员的到场很重要，这样我们才能好好结束活动。",
+      "synonym_note": "acara 指具体的活动、聚会或节目；kegiatan 更偏泛指日常进行的事务或集体活动。",
+      "usage_note": "谈活动安排常用 acara hari ini、susunan acara、mulai acara。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "angkatan",
+      "display": "angkatan",
+      "audio_text": "angkatan",
+      "cn": "届；年级；同一批",
+      "en": "cohort; graduating class; batch",
+      "root": "angkat",
+      "root_cn": "抬；举；任命",
+      "formation": "angkat＋-an。常见搭配：satu angkatan（同一届）、angkatan baru（新一批）、angkatan lama（老一届）。",
+      "example": "Angkatan kami cenderung memilih warna gelap yang enak dipakai seharian.",
+      "example_cn": "我们这一批人倾向于选穿一整天都舒服的深色。",
+      "synonym_note": "angkatan 指同一年入学、毕业或入职的一届/一批人；kelas 仅指同一个班级。",
+      "usage_note": "聚会或职场聊背景时常问 Kamu angkatan berapa?（你是哪一届/哪一批的？）",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "bawain",
+      "display": "bawain",
+      "audio_text": "bawain",
+      "cn": "帮……带来；顺便带给（口语）",
+      "en": "bring for someone (informal)",
+      "root": "bawa",
+      "root_cn": "带；拿",
+      "formation": "bawa＋口语后缀 -in（标准形 membawakan）。常见搭配：bawain kopi、bawain contoh bahan。",
+      "example": "Aku nanti bawain minuman hangat buat tim yang masih di kantor.",
+      "example_cn": "我待会给还在办公室的团队带热饮。（buat = untuk，bawain = membawakan）",
+      "synonym_note": "bawain 强调“替别人带、带给某人”；bawa 只是单纯“带、拿”，不强调对象。",
+      "usage_note": "发消息请同事顺手带东西常说 Bisa bawain …?；正式邮件改写为 membawakan。",
+      "everyday": "口语说 bawain；正式书面多用 membawakan。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Kamu dan Sari sedang menyiapkan acara berbagi ilmu untuk karyawan baru dari angkatan tahun ini. Selain jadwal pembicara, kalian juga mengurus penjualan kaus kenang-kenangan yang hasilnya dipakai untuk makan bersama. Sebelum acara dimulai, Sari membawa kabar mendadak dari salah satu rekan tim.",
+    "cn": "你和萨丽正在为今年新入职的一批员工筹备一场经验分享活动。除了主讲人日程，你们还负责卖纪念T恤，卖得的钱用来大家一起聚餐。活动开始前，萨丽带来了团队里一位同事的突发消息。"
+  },
+  "dialogue": {
+    "title": "Persiapan Acara Angkatan · 筹备届友活动",
+    "lines": [
+      {
+        "speaker": "你",
+        "id": "Sari, buat acara nanti siang, peserta angkatan baru sudah berapa orang?",
+        "cn": "萨丽，今天下午的活动，新一批的同事报名多少人了？（buat = untuk）"
+      },
+      {
+        "speaker": "Sari",
+        "id": "Udah tiga puluh lima. Kita harus membatasi peserta maksimal empat puluh orang.",
+        "cn": "已经三十五个了。我们得把人数限制在最多四十人。（udah = sudah）"
+      },
+      {
+        "speaker": "你",
+        "id": "Oke, cukup banget. Oh ya, kaus ukuran M kita masih laku, kan?",
+        "cn": "好，很够了。对了，我们M码的T恤还卖得动吧？（oke = baik，banget = sangat，kan = 口语确认语气词）"
+      },
+      {
+        "speaker": "Sari",
+        "id": "Masih! Banyak yang nyari. Aku nanti bawain contoh bahannya ke meja kamu.",
+        "cn": "还在卖！很多人都在找呢。我待会把面料样品带到你桌上。（nyari = mencari，bawain = membawakan）"
+      },
+      {
+        "speaker": "Sari",
+        "id": "Eh, tapi barusan Dito chat. Dia lagi menderita flu berat, jadi nggak bisa jadi pembicara.",
+        "cn": "哎，不过迪托刚发消息。他正患着重感冒，所以当不了主讲人了。（barusan = baru saja，nggak = tidak；menderita 偏书面，口语常说 kena）"
+      },
+      {
+        "speaker": "你",
+        "id": "Hah? Serius? Padahal kita mulai jam dua.",
+        "cn": "啊？真的吗？明明我们两点就开始了。（hah = 惊讶语气词）"
+      },
+      {
+        "speaker": "Sari",
+        "id": "Serius. Menurutku Mbak Nina bisa gantiin, tapi kita harus siapin rencana kedua.",
+        "cn": "真的。我觉得妮娜姐可以顶上，不过我们得准备备用方案。（menurutku = menurut saya，gantiin = menggantikan，siapin = menyiapkan）"
+      },
+      {
+        "speaker": "你",
+        "id": "Tolong hubungi Mbak Nina sebelum makan siang, ya.",
+        "cn": "请在午饭前联系一下妮娜姐哦。"
+      },
+      {
+        "speaker": "Sari",
+        "id": "Siap, aku kabarin sekarang. Jam lima tetap kelar, ya?",
+        "cn": "好的，我现在就通知她。五点还是照常结束，对吧？（siap = 好的/收到，kabarin = mengabari，kelar = selesai）"
+      },
+      {
+        "speaker": "你",
+        "id": "Supaya tidak terulang, ke depannya kita selalu siapin pembicara cadangan.",
+        "cn": "为了不再发生，以后我们每次都会准备好备用主讲人。（siapin = menyiapkan）"
+      }
+    ],
+    "twist": 4,
+    "practice": {
+      "role": "你",
+      "lines": [
+        {
+          "speaker": "你",
+          "id": "Sari, peserta angkatan baru sudah berapa yang daftar?",
+          "cn": "萨丽，新一批的同事有多少人报名了？"
+        },
+        {
+          "speaker": "Sari",
+          "id": "Tiga puluh lima. Maksimal kita terima empat puluh aja.",
+          "cn": "三十五个。我们最多只收四十个。（aja = saja）"
+        },
+        {
+          "speaker": "你",
+          "id": "Sip. Kaus ukuran M masih banyak yang cari, nggak?",
+          "cn": "行。M码的T恤还有很多人要吗？（sip = 好/没问题，nggak = tidak）"
+        },
+        {
+          "speaker": "Sari",
+          "id": "Masih laris. Eh, tapi Dito mendadak kena flu berat.",
+          "cn": "还很好卖。哎，不过迪托突然得了重感冒。"
+        },
+        {
+          "speaker": "你",
+          "id": "Waduh! Tolong chat Mbak Nina sebelum siang buat gantiin dia.",
+          "cn": "哎呀！请在午饭前发消息找妮娜姐顶上。（buat = untuk，gantiin = menggantikan）"
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "新情况：妮娜姐回消息说两点还在开会，要两点半才能到场，且要一份简短流程。请发消息给她流程、请她在一点前确认，并说明你先开场。",
+      "frame": "Halo Mbak Nina, saya kirim …… sekarang, ya. Karena Mbak baru sampai jam setengah tiga, nanti saya ……. Tolong konfirmasi sebelum …….",
+      "reference_answer": "Halo Mbak Nina, saya kirim susunan acara singkatnya sekarang, ya. Karena Mbak baru sampai jam setengah tiga, nanti saya buka acaranya dulu. Tolong konfirmasi sebelum jam satu siang, supaya jadwalnya aman.",
+      "reference_cn": "妮娜姐，我现在把简短的活动流程发给您哦。因为您两点半才能到，待会我先开场。请在下午一点前确认一下，好让时间安排稳妥。"
+    },
+    {
+      "kind": "challenge",
+      "mode": "retell",
+      "words": [
+        "teras",
+        "ngaret",
+        "retur",
+        "memutuskan",
+        "subuh"
+      ],
+      "task": "用印尼语复述本周《丽娜的包店》连载。按四个节点讲：周一布置门廊并遇快递迟到、周三处理退换货、周四木架倒塌后哈迪先生下单、周末分批到货清点完毕。",
+      "reference_answer": "Senin pagi, Rina dan Dimas menyiapkan meja promosi di teras toko. Selasa, kurir sempat ngaret, tetapi paket tetap terkirim sebelum batas waktu. Rabu, seorang pelanggan datang membawa tas yang ritsletingnya macet; Rina menawarkan retur atau tukar, lalu pelanggan memilih tukar. Kamis, rak miring di ruang belakang roboh, namun pesanan Pak Hadi tetap aman. Jumat, Pak Hadi memutuskan memesan dua puluh tas biru dan sepuluh tas cokelat. Sabtu, pemasok mengirim dua puluh tas biru dulu. Minggu, sopir berangkat sejak subuh mengantar sisa sepuluh tas cokelat, dan jumlahnya pas.",
+      "reference_cn": "周一早上，丽娜和迪马斯在店门口的门廊布置促销桌。周二，快递员迟到了一会儿，但包裹仍在截止时间前寄出。周三，一位顾客拿着拉链卡住的包来店里；丽娜提出退货或换货，顾客选了换货。周四，后屋歪斜的架子倒了，但哈迪先生订的包平安无事。周五，哈迪先生决定订二十个蓝色包和十个棕色包。周六，供货商先送来二十个蓝色包。周日，司机凌晨就出发，送来剩下的十个棕色包，数量正好。"
+    }
+  ],
+  "daily_test": {
+    "week_words": [
+      "ngaret",
+      "retur",
+      "kebijakan",
+      "muat",
+      "ongkir",
+      "menegangkan",
+      "penerbangan",
+      "tanggung jawab"
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Dito batal hadir hari ini karena ia sedang ___ flu berat.",
+        "options": [
+          "menangani",
+          "memeriksa",
+          "menderita",
+          "mengatasi"
+        ],
+        "answer_index": 2,
+        "answer": "menderita",
+        "explain": "C 正确：本人“患病”用 menderita。A 处理、B 检查、D 解决（通常指处理问题或病情），不表示自己得病。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Budi berjanji tiba di ruang rapat pukul sembilan, tetapi baru datang pukul setengah sebelas. Kalimat mana yang paling tepat?",
+        "options": [
+          "Ia datang lebih awal dari jadwal.",
+          "Ia ngaret dari jadwal yang disepakati.",
+          "Ia sudah membatalkan rapatnya dulu.",
+          "Ia sedang pindah ke ruang lain."
+        ],
+        "answer_index": 1,
+        "answer": "Ia ngaret dari jadwal yang disepakati.",
+        "explain": "B 正确：约定九点却十点半才到，口语用 ngaret（比约定时间晚、拖延）。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Tas yang dibeli pelanggan kemarin ternyata rusak saat dibuka. Pelanggan ingin mengembalikan tas itu ke toko untuk proses ___.",
+        "options": [
+          "pelayanan",
+          "deposit",
+          "ongkir",
+          "retur"
+        ],
+        "answer_index": 3,
+        "answer": "retur",
+        "explain": "D 正确：因商品损坏把东西退回商店叫 retur（退货）；ongkir 是运费，deposit 是押金。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Perusahaan menetapkan aturan baru bahwa semua karyawan boleh pulang lebih awal setiap hari Jumat. Aturan resmi itu disebut ___.",
+        "options": [
+          "kebijakan perusahaan",
+          "pelayanan pelanggan",
+          "undangan pertemuan",
+          "masalah teknis"
+        ],
+        "answer_index": 0,
+        "answer": "kebijakan perusahaan",
+        "explain": "A 正确：公司正式定的规定、方针叫 kebijakan perusahaan（公司政策）。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Kotak itu kecil, tetapi dua puluh kaus tipis masih ___ di dalamnya.（装得下）",
+        "answer": "muat",
+        "explain": "muat 表示空间“装得下、放得下”，常接 di dalam。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Kalau kamu pesan tiga kaus hari ini, biaya ___ ke Surabaya gratis.（运费）",
+        "answer": "ongkir",
+        "explain": "ongkir 是 ongkos kirim 的常用简称，指寄件运费。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Suasana rapat tadi terasa ___ karena semua peserta menunggu hasil keputusan bos.（令人紧张的）",
+        "answer": "menegangkan",
+        "explain": "menegangkan 形容气氛或过程“令人紧张的”，源自 tegang。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列：今早飞往泗水的航班运行顺利。",
+        "tokens": [
+          "Penerbangan",
+          "pagi",
+          "ke",
+          "Surabaya",
+          "berjalan",
+          "lancar."
+        ],
+        "answer": "Penerbangan pagi ke Surabaya berjalan lancar.",
+        "answer_cn": "今早飞往泗水的航班运行顺利。",
+        "explain": "主语 penerbangan pagi ke Surabaya 后接谓语 berjalan lancar。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列：按时筹备活动是我们共同的责任。",
+        "tokens": [
+          "Menyiapkan",
+          "acara",
+          "tepat",
+          "waktu",
+          "adalah",
+          "tanggung jawab",
+          "kita bersama."
+        ],
+        "answer": "Menyiapkan acara tepat waktu adalah tanggung jawab kita bersama.",
+        "answer_cn": "按时筹备活动是我们共同的责任。",
+        "explain": "Menyiapkan acara 作主语，tanggung jawab kita bersama 表示我们共同的责任。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "menderita",
+      "laku",
+      "bawain"
+    ],
+    "patterns": [
+      {
+        "pattern": "Tolong … sebelum …",
+        "cn": "请在……之前……",
+        "example": "Tolong hubungi Mbak Nina sebelum makan siang, ya.",
+        "example_cn": "请在午饭前联系一下妮娜姐哦。",
+        "function": "assign-task"
+      },
+      {
+        "pattern": "Supaya tidak terulang, …",
+        "cn": "为了不再发生，……",
+        "example": "Supaya tidak terulang, ke depannya kita selalu siapin pembicara cadangan.",
+        "example_cn": "为了不再发生，以后我们每次都会准备好备用主讲人。",
+        "function": "apologize-fix"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "work",
+    "day_role": "weekly_test"
+  }
+}
