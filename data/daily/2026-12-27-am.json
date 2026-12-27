@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-27",
+  "session": "am",
+  "time": "08:00",
+  "day": 128,
+  "title": "08:00 早课｜Kiriman Terakhir dari Pemasok · 供货处的最后一批货",
+  "vocab": [
+    {
+      "word": "penanganan",
+      "display": "penanganan",
+      "audio_text": "penanganan",
+      "cn": "处理；应对（过程）",
+      "en": "handling; treatment",
+      "root": "tangan",
+      "root_cn": "手",
+      "formation": "tangan（手）→ menangani（处理）→ penanganan（处理过程，peN-…-an）。搭配：penanganan keluhan、penanganan cepat。",
+      "example": "Setelah peristiwa kecil kemarin, penanganan masalahnya cepat, jadi kedua belah pihak puas.",
+      "example_cn": "昨天那件小事之后，问题处理得很快，所以双方都很满意。",
+      "synonym_note": "penanganan 偏整个处理过程，常接 masalah 或 keluhan；penyelesaian 侧重最后解决的结果。",
+      "is_oral_new": false
+    },
+    {
+      "word": "kebaca",
+      "display": "kebaca",
+      "audio_text": "kebaca",
+      "cn": "看得清；读得出来；不小心被看到（口语）",
+      "en": "readable; legible; accidentally read (informal)",
+      "root": "baca",
+      "root_cn": "读；阅读",
+      "formation": "baca 的口语 ke- 形式（标准形 terbaca）。搭配：nggak kebaca、masih kebaca、tulisan kebaca。",
+      "example": "Catatan di layar ini kebaca jelas, jadi aku bisa langsung nyimak penjelasanmu.",
+      "example_cn": "屏幕上的笔记看得清，所以我能直接认真听你解释。（kebaca = terbaca，nyimak = menyimak）",
+      "synonym_note": "正式场合多用 terbaca（看得清、读得出）；kebaca 用于日常口语，也可指消息无意间被别人看到。",
+      "is_oral_new": false
+    },
+    {
+      "word": "mematuhi",
+      "display": "mematuhi",
+      "audio_text": "mematuhi",
+      "cn": "遵守；服从",
+      "en": "obey; comply with; follow",
+      "root": "patuh",
+      "root_cn": "顺从；遵守",
+      "formation": "meN- + patuh + -i（p 脱落）。搭配：mematuhi aturan、mematuhi perintah。",
+      "example": "Kami selalu berusaha mematuhi aturan kerja agar semua tugas selesai tepat waktu.",
+      "example_cn": "我们一直努力遵守工作规定，好让所有任务按时完成。",
+      "synonym_note": "mematuhi 偏正式，常接 aturan、hukum、perintah；口语里常说 ikut aturan 或 nurut。",
+      "is_oral_new": false
+    },
+    {
+      "word": "tetangga",
+      "display": "tetangga",
+      "audio_text": "tetangga",
+      "cn": "邻居",
+      "en": "neighbor",
+      "root": "tetangga",
+      "root_cn": "邻居",
+      "formation": "基础名词。搭配：tetangga sebelah（隔壁邻居）、rumah tetangga、berteman dengan tetangga。",
+      "example": "Tetangga saya yang separuh baya itu selalu ikut senam di lapangan.",
+      "example_cn": "我那位中年邻居总是去场地参加健身操。",
+      "synonym_note": "",
+      "is_oral_new": false
+    },
+    {
+      "word": "ucapan",
+      "display": "ucapan",
+      "audio_text": "ucapan",
+      "cn": "所说的话；致辞；祝词",
+      "en": "remark; speech; greeting; wish",
+      "root": "ucap",
+      "root_cn": "说出；讲",
+      "formation": "ucap（说出）+ -an。搭配：ucapan terima kasih、ucapan selamat、ucapan singkat。",
+      "example": "Saat berbicara di acara keluarga, ia menyampaikan ucapan selamat tahun baru dengan singkat.",
+      "example_cn": "在家庭聚会上发言时，他简短地送上了新年祝福。",
+      "synonym_note": "ucapan 常指具体的祝词、感谢的话或致辞；perkataan 偏平时说过的言语或言行。",
+      "is_oral_new": false
+    },
+    {
+      "word": "menghitung",
+      "display": "menghitung",
+      "audio_text": "menghitung",
+      "cn": "数；计算",
+      "en": "count; calculate",
+      "root": "hitung",
+      "root_cn": "数；算",
+      "formation": "meN- + hitung（词根不变）。搭配：menghitung jumlah、menghitung biaya。",
+      "example": "Rina menghitung jumlah tas sebelum menaruhnya di lemari pajangan.",
+      "example_cn": "丽娜先数清包的数量，再把它们放进展示柜里。",
+      "synonym_note": "口语里常省略前缀直接说 ngitung（如 ngitung uang）；menghitung 用于中性或书面表达。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "penanganan",
+    "kebaca",
+    "mematuhi",
+    "tetangga",
+    "ucapan",
+    "menghitung"
+  ],
+  "review_vocab": [
+    "ongkir",
+    "pengirim",
+    "subuh",
+    "tanggung jawab",
+    "titik"
+  ],
+  "sentences": [
+    {
+      "text": "Tolong cek ongkir dan nama pengirim sebelum kotak ini dikirim, ya.",
+      "cn": "请在寄出这个箱子之前核对一下运费和寄件人姓名。"
+    },
+    {
+      "text": "Supaya tidak terulang, kita harus mematuhi aturan cek barang bersama.",
+      "cn": "为了不再发生，我们必须共同遵守核对货物的规定。"
+    },
+    {
+      "text": "Subuh tadi, aku udah bangun buat ngitung jumlah kotak yang datang.",
+      "cn": "今天凌晨我就起床数到货的箱子数量了。（udah = sudah，buat = untuk，ngitung = menghitung）"
+    },
+    {
+      "text": "Beri tanda titik di akhir setiap kalimat pada catatan ini.",
+      "cn": "请在这份记录的每个句子末尾加上句号。"
+    },
+    {
+      "text": "Kalau ada masalah, penanganan yang cepat adalah tanggung jawab kita bersama.",
+      "cn": "如果出了问题，迅速处理是我们共同的责任。"
+    }
+  ],
+  "reading": {
+    "title": "Kiriman Terakhir dari Pemasok · 供货处的最后一批货",
+    "text": "Minggu pagi setelah libur Natal, sopir Pak Arif datang lebih awal. Ia berangkat sejak subuh supaya tidak kena macet liburan akhir tahun. Dua puluh tas biru sudah tiba kemarin. Pagi ini, ia membawa dua kotak berisi sepuluh tas cokelat.\n\nSebelum tanda tangan pada nota terima, Dimas mematuhi aturan toko. Ia mengecek nama pengirim dan ongkir pada catatan di atas kotak. “Kertas alamatnya agak basah, tapi tulisannya masih kebaca jelas,” kata Dimas sambil tersenyum. Setelah itu, ia memastikan semua kotak sudah sampai di titik tujuan dengan aman.\n\nRina langsung menghitung ulang semua tas bersama Dimas. “Jumlahnya pas, sepuluh tas,” kata Rina lega. Tidak lama kemudian, tetangga sebelah mampir membawa kue kecil dan menyampaikan ucapan selamat liburan. Rina berterima kasih atas perhatiannya. Baginya, penanganan kiriman yang rapi adalah tanggung jawab bersama.",
+    "cn": "圣诞节假期后的周日早上，阿里夫先生的司机比平时来得早。他从凌晨就出发了，以免遇上年末假期的堵车。二十个蓝色包昨天已经送到。今天早上，他带来了装有十个棕色包的两个箱子。\n\n在收货单上签字前，迪马斯遵守了店里的规定。他查看了箱子上方记录里的寄件人姓名和运费。“地址纸有点湿，但字还看得清清楚楚，”迪马斯笑着说。之后，他确认所有箱子都已经安全送到了目的地。\n\n丽娜立刻和迪马斯一起把所有包重新数了一遍。“数量正好，十个包，”丽娜松了口气。没过多久，隔壁邻居顺路过来，带了点小点心并送上节日祝福。丽娜谢了对方的心意。在丽娜看来，把收货处理得井井有条，是大家共同的责任。"
+  },
+  "story": {
+    "series": "Toko Tas Rina · 丽娜的包店",
+    "episode": 7,
+    "previously_cn": "周六早上，供货商阿里夫先生答应先发二十个深蓝色包，剩下的十个棕色包周日补发；迪马斯下午确认了到货安排。",
+    "next_cn": "本周连载完结：丽娜和迪马斯清点完所有包，准备周一通知哈迪先生来取货。"
+  },
+  "quiz": [
+    {
+      "question": "Mengapa sopir Pak Arif berangkat sejak subuh pada Minggu pagi?",
+      "options": [
+        "Karena ia ingin menghindari macet selama liburan akhir tahun.",
+        "Karena ia harus mengantar dua puluh tas biru pagi ini.",
+        "Karena Rina memintanya datang sebelum tetangga sebelah bangun.",
+        "Karena kertas alamat semua kotak harus diganti dulu di toko."
+      ],
+      "answer_index": 0,
+      "answer": "Karena ia ingin menghindari macet selama liburan akhir tahun.",
+      "explain": "A 正确：原文说司机从凌晨出发，是为了避开年末假期的堵车。B 错在二十个深蓝色包昨天已经送到，今天只送十个棕色包；C 原文未提赶在邻居起床前到；D 错在只是纸湿了一点，字仍看得清，没说要更换。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "寄件人已经付清这个箱子的运费了。",
+      "target": "ongkir",
+      "target_cn": "运费",
+      "options": [
+        "Pengirim belum membayar ongkir untuk kotak ini.",
+        "Penerima sudah membayar ongkir untuk kotak ini.",
+        "Pengirim sudah membayar ongkir untuk kotak ini.",
+        "Pengirim sudah membayar harga untuk kotak ini."
+      ],
+      "answer_index": 2,
+      "answer": "Pengirim sudah membayar ongkir untuk kotak ini.",
+      "point": "pengirim（寄件人）vs penerima（收件人），sudah vs belum，ongkir vs harga",
+      "explain": "C 正确：pengirim 是寄件人，sudah membayar 是已经支付，ongkir 是运费。A 把“已经”说成“还没”（belum）；B 把“寄件人”说成“收件人”（penerima）；D 把“运费”说成“货价”（harga）。正式场合 ongkir 常说 ongkos kirim。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "我们必须在寄出货物前遵守这项规定。",
+      "target": "mematuhi",
+      "target_cn": "遵守",
+      "options": [
+        "Kita harus mematuhi aturan ini sesudah mengirim barang.",
+        "Kita harus mematuhi aturan ini sebelum mengirim barang.",
+        "Kita tidak boleh mematuhi aturan ini sebelum mengirim barang.",
+        "Kita harus mengubah aturan ini sebelum mengirim barang."
+      ],
+      "answer_index": 1,
+      "answer": "Kita harus mematuhi aturan ini sebelum mengirim barang.",
+      "point": "sebelum（……前）vs sesudah（……后），harus vs tidak boleh，mematuhi vs mengubah",
+      "explain": "B 正确：harus mematuhi 是必须遵守，sebelum mengirim barang 是寄出货物前。A 变成“寄出后”（sesudah）；C 变成“不能遵守”（tidak boleh）；D 把“遵守”换成“修改”（mengubah）。口语里也可以说 ikut aturan ini sebelum kirim barang。"
+    }
+  ],
+  "output": {
+    "task": "你是迪马斯。发消息给丽娜：告知十个棕色包已送到、纸虽然湿了但仍看得清，并说你已按规定数完。",
+    "frame": "Bu Rina, sopir Pak Arif sudah berangkat sejak …… dan sepuluh tas cokelat baru tiba. Kertas nama pengirim dan ongkir agak basah, tapi tulisannya masih …… jelas. Saya mematuhi aturan toko dengan …… ulang semua tas sebelum memasukkannya ke lemari pajangan.",
+    "reference_answer": "Bu Rina, sopir Pak Arif sudah berangkat sejak subuh dan sepuluh tas cokelat baru tiba. Kertas nama pengirim dan ongkir agak basah, tapi tulisannya masih kebaca jelas. Saya mematuhi aturan toko dengan menghitung ulang semua tas sebelum memasukkannya ke lemari pajangan.",
+    "reference_cn": "丽娜姐，阿里夫先生的司机从凌晨就出发了，十个棕色包刚送到。寄件人姓名和运费的纸有点湿，但字还看得清清楚楚。我遵守了店里的规定，在把所有包放进展示柜之前又重新数了一遍。"
+  },
+  "review": [
+    "三秒回想：处理过程、看得清（口语）、遵守、邻居、祝词、数/计算，印尼语各怎么说？",
+    "同词根与表达辨析：ongkir（来自 ongkos kirim，运费）和 pengirim（寄件人）都源于 kirim；kebaca 是口语“看得清”，书面多用 terbaca；mematuhi 多接 aturan，口语常说 ikut aturan。",
+    "本周工作沟通迁移：安排任务用 Tolong … sebelum …，防止出错重演用 Supaya tidak terulang, …；试着用今天的词交代一次收货核对。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "cn": "运费（正式：ongkos kirim）",
+        "id": "ongkir"
+      },
+      {
+        "cn": "寄件人；发送者",
+        "id": "pengirim"
+      },
+      {
+        "cn": "黎明；清早",
+        "id": "subuh"
+      },
+      {
+        "cn": "责任",
+        "id": "tanggung jawab"
+      },
+      {
+        "cn": "点；句号；目的地（如 titik tujuan）",
+        "id": "titik"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "ongkir",
+            "cn": "运费（口语常用）"
+          },
+          {
+            "id": "pengirim",
+            "cn": "寄件人"
+          }
+        ],
+        "note": "同词根 kirim（寄、送）。ongkir 来自 ongkos kirim（运费），指寄件费用；pengirim（peN- + kirim）指寄出东西的人，注意别和 penerima（收件人）混用。"
+      },
+      {
+        "items": [
+          {
+            "id": "penanganan",
+            "cn": "处理过程"
+          },
+          {
+            "id": "tanggung jawab",
+            "cn": "责任"
+          }
+        ],
+        "note": "工作沟通里常一起用：tanggung jawab 指应该承担的责任，penanganan 指处理问题或事务的整个过程（如 penanganan yang cepat adalah tanggung jawab bersama）。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "penanganan",
+      "kebaca",
+      "mematuhi"
+    ],
+    "patterns": [
+      {
+        "pattern": "Tolong … sebelum …",
+        "cn": "请在……之前……",
+        "example": "Tolong cek ongkir dan nama pengirim sebelum kotak ini dikirim, ya.",
+        "example_cn": "请在寄出这个箱子之前核对一下运费和寄件人姓名。",
+        "function": "assign-task"
+      },
+      {
+        "pattern": "Supaya tidak terulang, …",
+        "cn": "为了不再发生，……",
+        "example": "Supaya tidak terulang, kita harus mematuhi aturan cek barang bersama.",
+        "example_cn": "为了不再发生，我们必须共同遵守核对货物的规定。",
+        "function": "apologize-fix"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "work",
+    "day_role": "weekly_test"
+  }
+}
