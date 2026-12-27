@@ -64,6 +64,12 @@ on:
       - 'data/themes.json'
       - '.github/scripts/review-rotation.js'
       - '.github/scripts/rank-review-candidates.js'
+      - '.github/scripts/build-confusable-index.js'
+      - '.github/scripts/rank-confusable-pairs.js'
+      - '.github/scripts/test-confusable-system.js'
+      - 'data/daily-vocab-data.js'
+      - 'data/relations.json'
+      - 'root-families/roots.json'
       - 'data/training-sync-client.js'
       - 'data/sync-device-setup.js'
       - 'data/weakness-sync-client.js'
@@ -220,6 +226,9 @@ jobs:
           node .github/scripts/test-guided-lesson.js
           node .github/scripts/test-review-cycle.js
           node .github/scripts/test-review-phase.js
+          node --check .github/scripts/build-confusable-index.js
+          node --check .github/scripts/rank-confusable-pairs.js
+          node .github/scripts/test-confusable-system.js
           node --check .github/scripts/build-vocab-profile.js
           node --check .github/scripts/write-vocab-profile-snapshot.js
           node --check .github/scripts/test-vocab-profile-snapshot.js
@@ -238,6 +247,7 @@ jobs:
           node .github/scripts/write-vocab-profile-snapshot.js
           # 2026-10-25 phase-1 observation: goal suggestions (read by nothing that schedules or generates).
           node .github/scripts/suggest-vocab-goals.js
+          node .github/scripts/build-confusable-index.js
           incident_phase='regression_guard'; incident_category='validation'
           node .github/scripts/regression-guard.js
           node .github/scripts/vocab-ui-regression-guard.js
@@ -247,7 +257,7 @@ jobs:
               continue
             fi
             incident_phase='prepare_commit'; incident_category='git_write'
-            git add index.html data/learning-runtime.json data/lesson-context.json data/pending-vocab.json data/vocab-profile.json data/vocab-profile-history.json data/master-vocab-secondary.js data/master-handoff-state.json data/learning-pool-audit.json data/bipa-level-a1-gz.js data/bipa-level-a2-gz.js data/bipa-level-b1-gz.js data/bipa-level-b2-gz.js data/bipa-level-manifest.json data/vocab-goals-suggested.json
+            git add index.html data/learning-runtime.json data/lesson-context.json data/pending-vocab.json data/vocab-profile.json data/vocab-profile-history.json data/master-vocab-secondary.js data/master-handoff-state.json data/learning-pool-audit.json data/bipa-level-a1-gz.js data/bipa-level-a2-gz.js data/bipa-level-b1-gz.js data/bipa-level-b2-gz.js data/bipa-level-manifest.json data/vocab-goals-suggested.json data/confusable-words-index.json
             if git diff --cached --quiet; then
               echo 'Build already current; no empty commit.'
               exit 0

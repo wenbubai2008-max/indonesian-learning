@@ -162,6 +162,23 @@ function reviewCards(cards) {
   return recall.concat(contrasts);
 }
 
+function confusablePair(cp) {
+  if (!cp || typeof cp !== 'object') return [];
+  const items = [];
+  list(cp.words).filter(Boolean).forEach(w => {
+    const meta = [w.en, w.root ? '词根 ' + w.root : '', list(w.collocations).join(' / ')].filter(Boolean).join(' · ');
+    items.push(block(w.word, [w.cn, w.core, w.id_explain].filter(Boolean).join(' — '), { note: meta }));
+  });
+  list(cp.examples).filter(Boolean).forEach(ex => {
+    items.push(block(ex.id, ex.cn, { label: ex.word ? '例句 · ' + ex.word : '例句' }));
+  });
+  if (cp.memory_tip || cp.summary_id) {
+    items.push(block(cp.summary_id || '', [cp.memory_tip, cp.summary_cn].filter(Boolean).join(' · '), { label: '一句话记住' }));
+  }
+  list(cp.checks).filter(Boolean).forEach(q => items.push(exercise(q, true)));
+  return items;
+}
+
 function morning(sections, lesson, model) {
   const { vocab, oldWords, focusWords, highlights } = model;
   const { story, reading } = lesson;
@@ -183,7 +200,8 @@ function morning(sections, lesson, model) {
     relatedSentence(item.id || item.text || text(item), item.cn, highlights)));
   if (reading && !serial) section(sections, readingTitle(reading), [readingBlock(reading, fold)]);
   section(sections, '小测', list(lesson.quiz).filter(Boolean).map(item => exercise(item, true)));
-  if (lesson.output) section(sections, '主动输出', [reference(lesson.output)]);
+  if (lesson.confusable_pair) section(sections, '易混词辨析', confusablePair(lesson.confusable_pair));
+  else if (lesson.output) section(sections, '主动输出', [reference(lesson.output)]);
   const cards = reviewCards(lesson.review_cards || {});
   section(sections, '复习', cards.length ? cards :
     list(lesson.review).filter(Boolean).map(item => block(item.text || item)));
@@ -222,7 +240,7 @@ function buildLesson(lesson, session, sameDayAm) {
   const sections = [];
   const isMorning = session === 'am';
   const handled = commonFields.concat(isMorning ?
-    ['story', 'review_vocab', 'sentences', 'quiz', 'output', 'review_cards'] :
+    ['story', 'review_vocab', 'sentences', 'quiz', 'output', 'confusable_pair', 'review_cards'] :
     ['dialogue', 'rewrite', 'daily_test']);
   const vocab = list(lesson.vocab).filter(Boolean);
   const lessonFocus = lesson.lesson_focus || {};

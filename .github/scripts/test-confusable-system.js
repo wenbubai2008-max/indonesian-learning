@@ -1,0 +1,337 @@
+#!/usr/bin/env node
+'use strict';
+
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '../..');
+const { buildIndex, norm, BLOCKED_PAIRS } = require('./build-confusable-index');
+const { rankConfusablePairs } = require('./rank-confusable-pairs');
+const { validate } = require('./validate-lesson-candidate');
+const { amConfusable, pmInteract } = require('./review-phase');
+
+let passed = 0;
+function test(name, fn) {
+  try {
+    fn();
+    passed++;
+    console.log('PASS:', name);
+  } catch (err) {
+    console.error('FAIL:', name, err && err.stack ? err.stack : err);
+    process.exitCode = 1;
+  }
+}
+
+const indexPath = path.join(ROOT, 'data/confusable-words-index.json');
+const indexData = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
+const rules = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/learning-pool-rules.json'), 'utf8'));
+const runtime = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/learning-runtime.json'), 'utf8'));
+const dailyIndex = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/daily/index.json'), 'utf8'));
+const reviewPhase = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/review-phase.json'), 'utf8'));
+
+test('A1: Full vocabulary pool covers all 10 real sources and deduplicates cleanly', () => {
+  const s = indexData.stats.source_counts;
+  assert.strictEqual(s.master_977, 977);
+  assert.ok(s.secondary_191 >= 150, 'secondary_191 expected >= 150');
+  assert.ok(s.bipa_catalog >= 1000, 'bipa_catalog expected >= 1000');
+  assert.ok(s.oral_242 >= 200, 'oral_242 expected >= 200');
+  assert.ok(s.daily_taught >= 1000, 'daily_taught expected >= 1000');
+  assert.ok(s.theme_words >= 50, 'theme_words expected >= 50');
+  assert.ok(s.vocab_715 >= 700, 'vocab_715 expected >= 700');
+  assert.ok(s.weakness_sync >= 2000, 'weakness_sync expected >= 2000');
+  assert.ok(s.root_families >= 100, 'root_families expected >= 100');
+  assert.ok(indexData.stats.total_unique_pool > 2500, 'deduped pool > 2500');
+});
+
+test('A2: All 4 confusable relation types populated and mechanical junk pairs blocked', () => {
+  const bt = indexData.stats.by_type;
+  assert.ok(bt.look_sound > 0, 'look_sound > 0');
+  assert.ok(bt.near_synonym > 0, 'near_synonym > 0');
+  assert.ok(bt.same_root > 0, 'same_root > 0');
+  assert.ok(bt.oral_standard > 0, 'oral_standard > 0');
+  const blockedSamples = [
+    ['putaran', 'tabrak'],
+    ['minat', 'memutuskan'],
+    ['saking', 'menegangkan'],
+    ['menata', 'menyerahkan'],
+  ];
+  for (const [a, b] of blockedSamples) {
+    const key = [a, b].sort().join('|');
+    assert.strictEqual(BLOCKED_PAIRS.has(key), true, `blocked ${a}/${b}`);
+    const found = indexData.groups.some(g => {
+      const ws = g.words.map(norm);
+      return ws.includes(a) && ws.includes(b);
+    });
+    assert.strictEqual(found, false, `junk pair ${a}/${b} must not be in index`);
+  }
+});
+
+test('A3: Incremental update & 30-day periodic rescan guard avoids unnecessary full rebuilds', () => {
+  const res = buildIndex({ dryRun: true, force: false });
+  assert.strictEqual(res.mode, 'noop_up_to_date', 'unchanged vocab + fresh timestamp skips rebuild');
+  const forced = buildIndex({ dryRun: true, force: true });
+  assert.strictEqual(forced.mode, 'full_scan', 'force triggers full rebuild');
+  assert.ok(forced.index.vocab_fingerprint && forced.index.vocab_fingerprint.length >= 12);
+});
+
+test('A4: Daily ranker prioritizes real confusion > 14d fresh errors > 7d focus > long-term weak > unexplained', () => {
+  const mockIndex = {
+    generated_at: '2026-12-27T00:00:00Z',
+    word_status: {
+      memilih: { s: 't', wc: 1, lw: '2026-12-20' },
+      memilah: { s: 't', wc: 1, lw: '2026-12-20' },
+      halus: { s: 't', wc: 3, lw: '2026-12-25' },
+      hapus: { s: 'm', wc: 0, lw: '' },
+      mencari: { s: 't', wc: 4, lw: '2026-11-01' },
+      mencuri: { s: 't', wc: 0, lw: '' },
+      menata: { s: 't', wc: 0, lw: '' },
+      menatap: { s: 't', wc: 0, lw: '' },
+    },
+    groups: [
+      { id: 'look_sound:menata__menatap', words: ['menata', 'menatap'], type: 'look_sound', core_diff: '整理 vs 凝视', value: 4 },
+      { id: 'look_sound:mencari__mencuri', words: ['mencari', 'mencuri'], type: 'look_sound', core_diff: '寻找 vs 偷窃', value: 4 },
+      { id: 'look_sound:halus__hapus', words: ['halus', 'hapus'], type: 'look_sound', core_diff: '细腻 vs 删除', value: 4 },
+      { id: 'look_sound:memilah__memilih', words: ['memilah', 'memilih'], type: 'look_sound', core_diff: '分拣 vs 选择', value: 5 },
+    ],
+  };
+  const ranked = rankConfusablePairs({
+    date: '2026-12-28',
+    index: mockIndex,
+    runtime: { new_pool: [], focus_pool: [], listening_focus_pool: [], review_pool: [] },
+    history: { explained: new Map(), retested: new Map() },
+    confusedPairs: new Map([['look_sound:memilah__memilih', 2]]),
+  });
+  assert.strictEqual(ranked.skip_today, false);
+  assert.strictEqual(ranked.candidates[0].id, 'look_sound:memilah__memilih', 'Tier 1 real confusion first');
+  assert.strictEqual(ranked.candidates[0].tier, 1);
+  assert.strictEqual(ranked.candidates[1].id, 'look_sound:halus__hapus', 'Tier 2 14d fresh wrong + mastered contrast second');
+  assert.strictEqual(ranked.candidates[1].tier, 2);
+  assert.strictEqual(ranked.candidates[1].mastered_contrast, true, 'mastered word flagged as contrast');
+  assert.strictEqual(ranked.candidates[2].id, 'look_sound:mencari__mencuri', 'Tier 4 long-term weak third');
+  assert.strictEqual(ranked.candidates[3].id, 'look_sound:menata__menatap', 'Tier 5 unexplained fourth');
+});
+
+test('A5: Untaught words, excluded words, 14-day cooldown, 3-7 day retest, and clean skip when 0 eligible', () => {
+  const mockIndex = {
+    generated_at: '2026-12-27T00:00:00Z',
+    word_status: {
+      a1: { s: 't', wc: 0 },
+      a2: { s: 'u', wc: 0 },
+      c1: { s: 't', wc: 0 },
+      c2: { s: 't', wc: 0 },
+      d1: { s: 't', wc: 0 },
+      d2: { s: 't', wc: 0 },
+      m1: { s: 'm', wc: 0 },
+      m2: { s: 'm', wc: 0 },
+    },
+    groups: [
+      { id: 'g_untaught', words: ['a1', 'a2'], type: 'look_sound', core_diff: 'x', value: 4 },
+      { id: 'g_all_mastered', words: ['m1', 'm2'], type: 'look_sound', core_diff: 'x', value: 4 },
+      { id: 'g_cooled', words: ['c1', 'c2'], type: 'look_sound', core_diff: 'x', value: 4 },
+      { id: 'g_retest', words: ['d1', 'd2'], type: 'look_sound', core_diff: 'x', value: 4 },
+    ],
+  };
+  const history = {
+    explained: new Map([
+      ['g_cooled', { lastDate: '2026-12-24', count: 1, words: ['c1', 'c2'] }],
+      ['g_retest', { lastDate: '2026-12-23', count: 1, words: ['d1', 'd2'] }],
+    ]),
+    retested: new Map(),
+  };
+  const ranked = rankConfusablePairs({
+    date: '2026-12-28',
+    index: mockIndex,
+    runtime: { new_pool: [], focus_pool: [], listening_focus_pool: [], review_pool: [] },
+    history,
+  });
+  assert.strictEqual(ranked.eligible_total, 0);
+  assert.strictEqual(ranked.skip_today, true, 'skip_today must be true when 0 eligible pairs');
+  assert.ok(ranked.low_candidate_diagnostic && ranked.low_candidate_diagnostic.triggered, 'low candidate diagnostic triggered when < 7');
+  assert.ok(ranked.retest_due.some(r => r.id === 'g_retest'), 'g_retest (5 days ago) appears in 3-7d retest_due');
+
+  const withNew = rankConfusablePairs({
+    date: '2026-12-28',
+    index: mockIndex,
+    runtime: { new_pool: ['a2'], focus_pool: [], listening_focus_pool: [], review_pool: [] },
+    history,
+  });
+  assert.strictEqual(withNew.eligible_total, 1, 'legal new word unlocks pairing with taught partner');
+  assert.strictEqual(withNew.candidates[0].id, 'g_untaught');
+});
+
+test('A6: Fresh wrong overrides 14-day cooldown for early retest', () => {
+  const mockIndex = {
+    generated_at: '2026-12-27T00:00:00Z',
+    word_status: {
+      c1: { s: 't', wc: 2, lw: '2026-12-27' },
+      c2: { s: 't', wc: 0, lw: '' },
+    },
+    groups: [
+      { id: 'g_cooled', words: ['c1', 'c2'], type: 'look_sound', core_diff: 'x', value: 4 },
+    ],
+  };
+  const ranked = rankConfusablePairs({
+    date: '2026-12-28',
+    index: mockIndex,
+    runtime: { new_pool: [], focus_pool: [], listening_focus_pool: [], review_pool: [] },
+    history: {
+      explained: new Map([['g_cooled', { lastDate: '2026-12-24', count: 1, words: ['c1', 'c2'] }]]),
+      retested: new Map(),
+    },
+  });
+  assert.strictEqual(ranked.eligible_total, 1, 'fresh wrong after last explanation overrides 14d cooldown');
+});
+
+test('B1: Effective date boundary 2026-12-28 for amConfusable and pmInteract', () => {
+  assert.strictEqual(!!amConfusable(reviewPhase, '2026-12-27'), false);
+  assert.strictEqual(!!amConfusable(reviewPhase, '2026-12-28'), true);
+  assert.strictEqual(!!pmInteract(reviewPhase, '2026-12-27'), false);
+  assert.strictEqual(!!pmInteract(reviewPhase, '2026-12-28'), true);
+});
+
+test('B2: Historical AM lesson (2026-12-26) with output keeps miniprogram compatibility and new AM renders confusable_pair', () => {
+  const am26 = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/daily/2026-12-26-am.json'), 'utf8'));
+  assert.ok(am26.output && am26.output.reference_answer, 'historical AM has output');
+  const { buildLesson } = require(path.join(ROOT, 'miniprogram/client/pages/lesson/content.js'));
+  const oldBuilt = buildLesson(am26, 'am');
+  assert.ok(oldBuilt.sections.some(s => s.title === '主动输出'), 'miniprogram keeps 主动输出 for historical AM');
+
+  const newAm = JSON.parse(JSON.stringify(am26));
+  delete newAm.output;
+  newAm.date = '2026-12-28';
+  newAm.confusable_pair = {
+    pair_id: 'look_sound:memilah__memilih',
+    relation_type: 'look_sound',
+    mode: 'first',
+    words: [
+      { word: 'memilih', cn: '选择', en: 'choose', core: '从多个里挑出一个', id_explain: 'Menentukan satu yang kita mau.', collocations: ['memilih warna'] },
+      { word: 'memilah', cn: '分拣、分类', en: 'sort', core: '按类别分开', id_explain: 'Memisahkan barang sesuai jenis.', collocations: ['memilah pakaian'] },
+    ],
+    examples: [
+      { word: 'memilah', id: 'Saya memilah pakaian sesuai warna.', cn: '我按颜色把衣服分类。' },
+      { word: 'memilih', id: 'Saya memilih kemeja putih hari ini.', cn: '我今天选了白衬衫。' },
+    ],
+    memory_tip: '选出想要的用 memilih，分类分拣用 memilah。',
+    checks: [
+      { question: 'Tolong ___ pakaian ini berdasarkan warna.', options: ['memilih', 'memilah'], answer_index: 1, target: 'memilah', explain: '按颜色分类用 memilah。' },
+      { question: 'Saya harus ___ satu kemeja untuk besok.', options: ['memilih', 'memilah'], answer_index: 0, target: 'memilih', explain: '挑一件用 memilih。' },
+    ],
+  };
+  const newBuilt = buildLesson(newAm, 'am');
+  assert.ok(newBuilt.sections.some(s => s.title === '易混词辨析'), 'miniprogram renders 易混词辨析');
+  assert.strictEqual(newBuilt.otherFields, '', 'confusable_pair is registered in miniprogram handled fields');
+});
+
+test('B3: Validator rejects retired output on 2026-12-28+ AM and accepts both clean skip and 3-word confusable_pair', () => {
+  const baseAm = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/daily/2026-12-26-am.json'), 'utf8'));
+  const withRetiredOutput = JSON.parse(JSON.stringify(baseAm));
+  withRetiredOutput.date = '2026-12-28';
+  const res1 = validate({
+    lesson: withRetiredOutput,
+    expectedDate: '2026-12-28',
+    expectedSession: 'am',
+    rules,
+    runtime,
+    index: dailyIndex,
+    reviewHistory: [],
+    reviewPhase,
+  });
+  assert.ok(res1.errors.some(e => e.code === 'PHASE_AM_OUTPUT_RETIRED'), 'must reject output on 2026-12-28+ AM');
+
+  const cleanSkip = JSON.parse(JSON.stringify(withRetiredOutput));
+  delete cleanSkip.output;
+  const res2 = validate({
+    lesson: cleanSkip,
+    expectedDate: '2026-12-28',
+    expectedSession: 'am',
+    rules,
+    runtime,
+    index: dailyIndex,
+    reviewHistory: [],
+    reviewPhase,
+  });
+  assert.strictEqual(res2.errors.some(e => e.code === 'PHASE_AM_OUTPUT_RETIRED' || e.code === 'AM_OUTPUT'), false, 'clean skip without confusable_pair has no output error');
+
+  const with3 = JSON.parse(JSON.stringify(cleanSkip));
+  with3.confusable_pair = {
+    pair_id: 'same_root:berkurang__kekurangan__mengurangi',
+    relation_type: 'same_root',
+    mode: 'first',
+    words: [
+      { word: 'berkurang', cn: '减少（自动）', core: '数量自己变少' },
+      { word: 'mengurangi', cn: '主动减少', core: '人为把某物减掉' },
+      { word: 'kekurangan', cn: '缺少、不足', core: '不够用' },
+    ],
+    examples: [
+      { word: 'berkurang', id: 'Stok kopi mulai berkurang.', cn: '咖啡库存开始变少了。' },
+      { word: 'mengurangi', id: 'Saya mengurangi gula hari ini.', cn: '我今天少放了糖。' },
+      { word: 'kekurangan', id: 'Kami kekurangan gelas bersih.', cn: '我们缺干净杯子。' },
+    ],
+    memory_tip: '自己变少 berkurang，主动减 mengurangi，不够用 kekurangan。',
+    checks: [
+      { question: 'Dokter minta saya ___ gula.', options: ['berkurang', 'mengurangi', 'kekurangan'], answer_index: 1, target: 'mengurangi', explain: '主动减少糖分用 mengurangi。' },
+      { question: 'Toko kami sedang ___ karyawan.', options: ['berkurang', 'mengurangi', 'kekurangan'], answer_index: 2, target: 'kekurangan', explain: '缺少员工用 kekurangan。' },
+    ],
+  };
+  const res3 = validate({
+    lesson: with3,
+    expectedDate: '2026-12-28',
+    expectedSession: 'am',
+    rules,
+    runtime,
+    index: dailyIndex,
+    reviewHistory: [],
+    reviewPhase,
+  });
+  assert.strictEqual(res3.errors.some(e => e.code === 'AM_CONFUSABLE_INVALID'), false, 'valid 3-word confusable_pair passes');
+
+  const badCp = JSON.parse(JSON.stringify(with3));
+  badCp.confusable_pair.checks = [badCp.confusable_pair.checks[0]];
+  const res4 = validate({
+    lesson: badCp,
+    expectedDate: '2026-12-28',
+    expectedSession: 'am',
+    rules,
+    runtime,
+    index: dailyIndex,
+    reviewHistory: [],
+    reviewPhase,
+  });
+  assert.ok(res4.errors.some(e => e.code === 'AM_CONFUSABLE_INVALID'), 'confusable_pair with < 2 checks fails');
+});
+
+test('B4: PM 2026-12-28+ enforces learner-role usage of shared AM pattern and accepts hints-only rewrite', () => {
+  const am26 = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/daily/2026-12-26-am.json'), 'utf8'));
+  const pm26 = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/daily/2026-12-26-pm.json'), 'utf8'));
+  const pm28 = JSON.parse(JSON.stringify(pm26));
+  pm28.date = '2026-12-28';
+  if (Array.isArray(pm28.rewrite) && pm28.rewrite[0]) {
+    delete pm28.rewrite[0].frame;
+    pm28.rewrite[0].prompt_id = 'Maaf ya, aku kayaknya nggak bisa datang hari ini.';
+    pm28.rewrite[0].hints = ['nggak apa-apa', 'atur waktu lagi'];
+  }
+  const role = pm28.dialogue && pm28.dialogue.practice && pm28.dialogue.practice.role;
+  const badPm = JSON.parse(JSON.stringify(pm28));
+  if (role) {
+    badPm.dialogue.lines = badPm.dialogue.lines.map(l => l.speaker === role ? Object.assign({}, l, { id: 'Baik, nanti saya cek dulu.' }) : l);
+    badPm.dialogue.practice.lines = badPm.dialogue.practice.lines.map(l => l.speaker === role ? Object.assign({}, l, { id: 'Baik, nanti saya cek dulu.' }) : l);
+    badPm.rewrite = badPm.rewrite.map(r => Object.assign({}, r, { reference_answer: 'Baik, nanti saya cek dulu.' }));
+  }
+  const resBad = validate({
+    lesson: badPm,
+    expectedDate: '2026-12-28',
+    expectedSession: 'pm',
+    sameDayAm: am26,
+    rules,
+    runtime,
+    index: dailyIndex,
+    reviewHistory: [],
+    reviewPhase,
+  });
+  assert.ok(resBad.errors.some(e => e.code === 'PHASE_PM_LEARNER_PATTERN'), 'must fail when learner role never speaks shared AM pattern');
+  assert.strictEqual(resBad.errors.some(e => e.code === 'PHASE_PM_SLIM_REWRITE'), false, 'hints-only rewrite accepted on 2026-12-28+');
+});
+
+console.log(`\nConfusable system tests: ${passed} passed`);
+if (process.exitCode) process.exit(process.exitCode);
