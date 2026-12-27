@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T04:48:48.596Z",
+  "updated_at": "2026-12-27T16:42:27.338Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-27T04:32:59.222Z",
+      "updated_at": "2026-12-27T16:42:16.698Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -6481,9 +6481,9 @@
     "menderita": {
       "word": "menderita",
       "status": "active",
-      "updated_at": "2026-12-27T04:46:52.049Z",
+      "updated_at": "2026-12-27T16:42:14.929Z",
       "display": "menderita",
-      "cn": "患有；遭受痛苦",
+      "cn": "遭受(痛苦)",
       "root": "derita",
       "root_cn": "痛苦；苦难",
       "last_wrong": "2026-12-27T04:46:52.022Z",
@@ -7835,8 +7835,11 @@
     "ilmu": {
       "word": "ilmu",
       "status": "active",
-      "updated_at": "2026-12-11T14:25:05.888Z",
+      "updated_at": "2026-12-27T16:42:15.144Z",
       "display": "ilmu",
+      "cn": "知识；学问；（某一门）学科",
+      "root": "ilmu",
+      "root_cn": "知识；学问",
       "last_review": "2026-12-11T14:25:05.867Z",
       "reasons": [
         "memory_fuzzy"
