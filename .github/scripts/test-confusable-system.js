@@ -330,5 +330,37 @@ test('B4: PM 2026-12-28+ enforces learner-role usage of shared AM pattern and ac
   assert.strictEqual(resBad.errors.some(e => e.code === 'PHASE_PM_SLIM_REWRITE'), false, 'hints-only rewrite accepted on 2026-12-28+');
 });
 
+test('A4: Unified status rules — excluded allowed only as high-value contrast with >=1 active word, never triggers retest/wrong', () => {
+  const mockIndex = {
+    generated_at: '2026-12-27T00:00:00Z',
+    word_status: {
+      minat: { s: 't', wc: 1, lw: '2026-12-25' },
+      minta: { s: 'e', wc: 9, lw: '2026-12-26' },
+      dahaga: { s: 't' },
+      haus: { s: 'e' },
+      m1: { s: 'm', wc: 5, lw: '2026-12-26' },
+      e1: { s: 'e', wc: 5, lw: '2026-12-26' },
+    },
+    groups: [
+      { id: 'g_ex_high', words: ['minat', 'minta'], type: 'look_sound', core_diff: '兴趣 vs 请求', value: 5 },
+      { id: 'g_ex_low', words: ['dahaga', 'haus'], type: 'near_synonym', core_diff: '口渴', value: 3 },
+      { id: 'g_no_active', words: ['m1', 'e1'], type: 'look_sound', core_diff: 'all non-active', value: 5 },
+    ],
+  };
+  const ranked = rankConfusablePairs({
+    date: '2026-12-28',
+    index: mockIndex,
+    runtime: { new_pool: [], focus_pool: [], listening_focus_pool: [], review_pool: [] },
+    history: { explained: new Map(), retested: new Map() },
+  });
+  const ids = ranked.candidates.map(c => c.id);
+  assert.ok(ids.includes('g_ex_high'), 'active + excluded with value>=4 is allowed as contrast');
+  assert.ok(!ids.includes('g_ex_low'), 'active + excluded with value<4 is filtered out');
+  assert.ok(!ids.includes('g_no_active'), 'mastered + excluded with 0 active words is rejected');
+  const high = ranked.candidates.find(c => c.id === 'g_ex_high');
+  assert.strictEqual(high.excluded_contrast, true);
+  assert.strictEqual(high.max_wrong_count, 1, 'excluded partner wrong_count must not inflate group wrong count');
+});
+
 console.log(`\nConfusable system tests: ${passed} passed`);
 if (process.exitCode) process.exit(process.exitCode);

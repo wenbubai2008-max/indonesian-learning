@@ -254,8 +254,8 @@
     const note=ret?(ret.enough?ret.right+'/'+ret.n+' 次正式作答答对':'只有 '+ret.n+' 次有效作答'):'本机报告尚不可用';
     const sign=n=>(n>0?'+':'')+n;
     const delta=weekDelta?'<div class="vpRecentDelta"><span>正式学习净变化 <b>'+esc(sign(weekDelta.taught))+'</b></span><span>待强化净变化 <b>'+esc(sign(weekDelta.needs))+'</b></span></div>':'<p class="vpCoverageNote">网站历史变化暂未取得。</p>';
-    return '<section class="vpSection" aria-label="累计词汇掌握情况"><div class="vpSectionHeading"><h3>累计词汇掌握情况</h3><span class="vpCountLabel">网站学习记录</span></div><div class="vpDashboardGrid">'+cards+'</div>'+
-      '<div class="vpReviewProgressHead"><b>可训练词汇的确认掌握比例</b><strong>'+(percent===null?'—':percent.toFixed(1)+'%')+'</strong></div>'+progress+'<p class="vpCoverageNote">可训练 '+eligible+' 个 · 已退出训练 '+excluded+' 个。确认掌握是网站学习状态，不代表三项能力都已测过。</p></section>'+
+    return '<section class="vpSection" aria-label="累计词汇掌握情况"><div class="vpSectionHeading"><h3>累计词汇掌握情况</h3><span class="vpCountLabel">个人统一词库 · 网站学习记录</span></div><div class="vpDashboardGrid">'+cards+'</div>'+
+      '<div class="vpReviewProgressHead"><b>可训练词汇的确认掌握比例</b><strong>'+(percent===null?'—':percent.toFixed(1)+'%')+'</strong></div>'+progress+'<p class="vpCoverageNote">可训练 '+eligible+' 个 · 已退出训练 '+excluded+' 个（含原第一、第二词库及每日新增词，保留原有学习记录）。</p></section>'+
       '<section class="vpSection" aria-label="最近7天学习表现"><div class="vpSectionHeading"><h3>最近7天学习表现</h3><span class="vpCountLabel">'+(r?esc(r.weekStart+' 至 '+r.today):'本机报告暂不可用')+'</span></div><div class="vpDashboardGrid">'+
       metric(weekly?weekly.words:'—','课程复习词数',weekly?'共复现 '+weekly.times+' 次':'课程记录')+
       metric(accuracy,'学过7天以上 · 正确率',note)+

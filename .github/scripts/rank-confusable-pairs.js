@@ -129,9 +129,11 @@ function rankConfusablePairs(options = {}) {
 
     // Qualification check:
     // - No untaught words unless in today's legal runtime.new_pool
-    // - At least 1 active-taught or eligible-new word (cannot be all mastered)
+    // - At least 1 active-taught or eligible-new word (cannot be all mastered/excluded)
+    // - Excluded (training_excluded) words allowed only as high-value auxiliary contrast (value >= 4)
     let activeOrNewCount = 0;
     let hasMasteredContrast = false;
+    let hasExcludedContrast = false;
     let hasUntaughtIllegal = false;
     let hasNewWordPartner = false;
     let recentWrong14d = false;
@@ -145,29 +147,34 @@ function rankConfusablePairs(options = {}) {
       const st = wordStatus[w] || { s: 'u' };
       const inNew = newPool.has(w);
       const inRev = reviewMap.has(w);
-      const isMastered = st.s === 'm';
-      const isTaughtActive = st.s === 't' || inRev;
+      const isExcluded = st.s === 'e';
+      const isMastered = !isExcluded && st.s === 'm';
+      const isTaughtActive = !isExcluded && (st.s === 't' || inRev);
 
-      if (!isMastered && !isTaughtActive && !inNew) {
+      if (!isExcluded && !isMastered && !isTaughtActive && !inNew) {
         hasUntaughtIllegal = true;
         break;
       }
+      if (isExcluded) hasExcludedContrast = true;
       if (isMastered) hasMasteredContrast = true;
       if (isTaughtActive || inNew) activeOrNewCount++;
       if (inNew) hasNewWordPartner = true;
       if (lessonWords.has(w)) connectedToLesson = true;
 
-      const rev = reviewMap.get(w);
-      const lw = (rev && rev.last_wrong) || st.lw || '';
-      const wc = Number(st.wc) || 0;
-      if (wc > maxWrongCount) maxWrongCount = wc;
-      if (lw && lw > latestWrongDate) latestWrongDate = lw;
-      if ((lw && daysBetween(lw, date) <= 14) || listeningFocus.has(w)) recentWrong14d = true;
-      if (focusPool.has(w)) inFocus = true;
-      if (wc >= 2 || (rev && rev.prio <= 2)) longTermWeak = true;
+      if (isTaughtActive || inNew) {
+        const rev = reviewMap.get(w);
+        const lw = (rev && rev.last_wrong) || st.lw || '';
+        const wc = Number(st.wc) || 0;
+        if (wc > maxWrongCount) maxWrongCount = wc;
+        if (lw && lw > latestWrongDate) latestWrongDate = lw;
+        if ((lw && daysBetween(lw, date) <= 14) || listeningFocus.has(w)) recentWrong14d = true;
+        if (focusPool.has(w)) inFocus = true;
+        if (wc >= 2 || (rev && rev.prio <= 2)) longTermWeak = true;
+      }
     }
 
     if (hasUntaughtIllegal || activeOrNewCount === 0) continue;
+    if (hasExcludedContrast && Number(g.value || 0) < 4) continue;
 
     // Retest check: explained 3-7 days ago and not yet retested since
     const exp = explained.get(g.id);
@@ -223,6 +230,7 @@ function rankConfusablePairs(options = {}) {
       reason,
       has_confusion_evidence: hasConfusion,
       mastered_contrast: hasMasteredContrast,
+      excluded_contrast: hasExcludedContrast,
       new_word_partner: hasNewWordPartner,
       connected_to_lesson: connectedToLesson,
       prior_explanations: exp ? exp.count : 0,

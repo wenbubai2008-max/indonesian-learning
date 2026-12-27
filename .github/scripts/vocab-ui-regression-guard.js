@@ -206,7 +206,7 @@ try{
   ok(!controller.includes("['top1000','Top1000'"),'retired Top1000 option must not reappear');
   ok(!controller.includes("['pending-primary','主词库·待学习',libraryCount('pending-primary')]")&&
     !controller.includes("['pending-secondary','第二词库·待学习',libraryCount('pending-secondary')]")&&
-    controller.includes("const NORMAL_KEYS=['master','daily','unknown']"),
+    controller.includes("const NORMAL_KEYS=['personal','master','daily','unknown']"),
     'both exhausted pending banks must be absent from the vocabulary selector');
   ok(controller.includes("if(s==='pending-primary'||s==='pending-secondary')return 'master'"),
     'older pending-bank selections must migrate to the visible master library');

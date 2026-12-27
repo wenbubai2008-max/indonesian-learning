@@ -174,7 +174,7 @@ function loadAllVocab(root = REPO) {
   for (const [k, v] of Object.entries(wkWords)) {
     if (!v || typeof v !== 'object') continue;
     const reasons = Array.isArray(v.reasons) ? v.reasons : [];
-    const excluded = !!(v.dismissed || v.excluded || v.skip_training || v.status === 'dismissed' || v.status === 'excluded' || reasons.includes('dismissed') || reasons.includes('excluded'));
+    const excluded = !!(v.dismissed || v.excluded || v.skip_training || v.status === 'dismissed' || v.status === 'excluded' || reasons.includes('dismissed') || reasons.includes('excluded') || reasons.includes('training_excluded'));
     if (enrichExisting(v.word || k, {
       cn: v.cn,
       en: v.en,
@@ -398,14 +398,14 @@ function buildIndex(options = {}) {
   const today = options.today || new Date().toISOString().slice(0, 10);
 
   const { pool, sourceCounts } = loadAllVocab(root);
-  const allWords = [...pool.values()].filter(r => !r.excluded);
+  const allWords = [...pool.values()];
   allWords.sort((a, b) => a.word.localeCompare(b.word));
 
   // Build deterministic fingerprint for idempotency & incremental detection
   const wordHashes = {};
   const fpLines = [];
   for (const r of allWords) {
-    const h = sha12(`${r.word}|${r.cn}|${r.root}|${r.oral}|${r.formal}`);
+    const h = sha12(`${r.word}|${r.cn}|${r.root}|${r.oral}|${r.formal}|${r.excluded ? 'e' : '0'}`);
     wordHashes[r.word] = h;
     fpLines.push(`${r.word}:${h}`);
   }
@@ -445,7 +445,7 @@ function buildIndex(options = {}) {
   const byKey = new Map();
 
   function addGroup(words, type, coreDiff, value, origin) {
-    const cleanWords = [...new Set(words.map(norm).filter(w => pool.has(w) && !pool.get(w).excluded))];
+    const cleanWords = [...new Set(words.map(norm).filter(w => pool.has(w)))];
     if (cleanWords.length < 2 || cleanWords.length > 3) return;
     const key = pairKey(cleanWords);
     if (BLOCKED_PAIRS.has(key)) return;
@@ -466,7 +466,7 @@ function buildIndex(options = {}) {
   // Keep unchanged groups when running incrementally
   if (mode === 'incremental' && Array.isArray(prev.groups)) {
     for (const g of prev.groups) {
-      if (!g.words.some(w => changedWords.has(w)) && g.words.every(w => pool.has(w) && !pool.get(w).excluded)) {
+      if (!g.words.some(w => changedWords.has(w)) && g.words.every(w => pool.has(w))) {
         byKey.set(pairKey(g.words), g);
       }
     }
@@ -476,7 +476,7 @@ function buildIndex(options = {}) {
 
   // 1. Curated seeds (always verified against actual unified pool!)
   for (const seed of CURATED_SEEDS) {
-    const present = seed.words.filter(w => pool.has(norm(w)) && !pool.get(norm(w)).excluded);
+    const present = seed.words.filter(w => pool.has(norm(w)));
     if (present.length >= 2) {
       rawCandidates[seed.type]++;
       addGroup(present, seed.type, seed.core_diff, seed.value, 'curated_pool_verified');
@@ -490,7 +490,7 @@ function buildIndex(options = {}) {
     const synMap = new Map();
     for (const s of rel.synonyms) {
       const w = norm(s.word);
-      if (!pool.has(w) || pool.get(w).excluded) continue;
+      if (!pool.has(w)) continue;
       for (const tok of cnTokens(s.cn)) {
         if (!synMap.has(tok)) synMap.set(tok, []);
         synMap.get(tok).push({ word: w, cn: s.cn, note: s.note || '' });
@@ -636,7 +636,7 @@ function buildIndex(options = {}) {
     const partnerWord = r.oral || r.formal;
     if (!partnerWord || partnerWord === r.word) continue;
     const p = pool.get(partnerWord);
-    if (!p || p.excluded) continue;
+    if (!p) continue;
     const oralW = r.oral ? partnerWord : r.word;
     const stdW = r.oral ? r.word : partnerWord;
     rawCandidates.oral_standard++;
@@ -657,7 +657,7 @@ function buildIndex(options = {}) {
       if (wordStatus[w]) continue;
       const r = pool.get(w);
       if (!r) continue;
-      const st = r.status === 'mastered' ? 'm' : (r.taught ? 't' : 'u');
+      const st = r.excluded ? 'e' : (r.status === 'mastered' ? 'm' : (r.taught ? 't' : 'u'));
       const entry = { s: st };
       if (r.cn) entry.cn = r.cn.split(/[；;。]/)[0].slice(0, 32);
       if (r.wrong_count > 0) entry.wc = r.wrong_count;
@@ -678,7 +678,7 @@ function buildIndex(options = {}) {
     vocab_fingerprint: vocabFingerprint,
     stats: {
       total_unique_pool: allWords.length,
-      excluded_count: pool.size - allWords.length,
+      excluded_count: allWords.filter(r => r.excluded).length,
       source_counts: sourceCounts,
       raw_candidates: rawCandidates,
       raw_candidates_total: Object.values(rawCandidates).reduce((a, b) => a + b, 0),

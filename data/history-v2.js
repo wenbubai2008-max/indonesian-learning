@@ -309,7 +309,8 @@
       }
       if(!correct&&target&&d.cpKey){
         const wp=window.WeaknessPool,rec=wp&&typeof wp.get==='function'?wp.get(target):null;
-        if(!rec||rec.status!=='mastered'){
+        const isEx=wp&&typeof wp.isExcluded==='function'&&wp.isExcluded(target);
+        if(!isEx&&(!rec||rec.status!=='mastered')){
           rcSignal(d.cpKey,target,{word:target,cn:d.cpCn||'',source:'易混词辨析',source_date:date,session:d.cpSession||'am'});
         }
       }
