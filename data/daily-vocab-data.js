@@ -6614,16 +6614,16 @@ window.DAILY_VOCAB_DB = [
     "cn": "看得清；读得出来；不小心被看到（口语）",
     "en": "readable; can be read; accidentally seen/read",
     "root": "baca",
-    "example": "Tulisan di resinya luntur kena hujan, jadi alamatnya nggak kebaca.",
-    "example_cn": "运单上的字被雨淋花了，所以地址看不清。（nggak = tidak）",
+    "example": "Catatan di layar ini kebaca jelas, jadi aku bisa langsung nyimak penjelasanmu.",
+    "example_cn": "屏幕上的笔记看得清，所以我能直接认真听你解释。（kebaca = terbaca，nyimak = menyimak）",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 5,
+    "times_seen": 6,
     "first_seen": "2026-09-04 08:00",
-    "last_seen": "2026-11-25 08:00",
+    "last_seen": "2026-12-27 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -6633,7 +6633,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-16",
       "2026-10-23",
       "2026-10-25",
-      "2026-11-25"
+      "2026-11-25",
+      "2026-12-27"
     ],
     "root_cn": "读；阅读",
     "lesson_occurrences": [
@@ -6641,7 +6642,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-16 18:00",
       "2026-10-23 18:00",
       "2026-10-25 18:00",
-      "2026-11-25 08:00"
+      "2026-11-25 08:00",
+      "2026-12-27 08:00"
     ]
   },
   {
@@ -20208,16 +20210,16 @@ window.DAILY_VOCAB_DB = [
     "en": "to obey; to comply with",
     "root": "patuh",
     "root_cn": "顺从；遵守",
-    "example": "Semua karyawan agen wajib mematuhi aturan baru: paket harus difoto waktu diserahkan ke penerima.",
-    "example_cn": "代收点的所有员工都必须遵守新规定：包裹交给收件人时要拍照。",
+    "example": "Kami selalu berusaha mematuhi aturan kerja agar semua tugas selesai tepat waktu.",
+    "example_cn": "我们一直努力遵守工作规定，好让所有任务按时完成。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 4,
+    "times_seen": 5,
     "first_seen": "2026-10-08 08:00",
-    "last_seen": "2026-11-25 08:00",
+    "last_seen": "2026-12-27 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -20226,13 +20228,15 @@ window.DAILY_VOCAB_DB = [
       "2026-10-08",
       "2026-10-17",
       "2026-10-24",
-      "2026-11-25"
+      "2026-11-25",
+      "2026-12-27"
     ],
     "lesson_occurrences": [
       "2026-10-08 08:00",
       "2026-10-17 18:00",
       "2026-10-24 18:00",
-      "2026-11-25 08:00"
+      "2026-11-25 08:00",
+      "2026-12-27 08:00"
     ]
   },
   {
@@ -21473,23 +21477,25 @@ window.DAILY_VOCAB_DB = [
     "en": "words spoken; greeting / message",
     "root": "ucap",
     "root_cn": "说出；讲",
-    "example": "Terima kasih atas ucapan selamatnya, Pak.",
-    "example_cn": "谢谢您的祝贺，先生。",
+    "example": "Saat berbicara di acara keluarga, ia menyampaikan ucapan selamat tahun baru dengan singkat.",
+    "example_cn": "在家庭聚会上发言时，他简短地送上了新年祝福。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-11 08:00",
-    "last_seen": "2026-10-11 08:00",
+    "last_seen": "2026-12-27 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-11"
+      "2026-10-11",
+      "2026-12-27"
     ],
     "lesson_occurrences": [
-      "2026-10-11 08:00"
+      "2026-10-11 08:00",
+      "2026-12-27 08:00"
     ]
   },
   {
@@ -21608,23 +21614,27 @@ window.DAILY_VOCAB_DB = [
     "en": "neighbor",
     "root": "tetangga",
     "root_cn": "邻居",
-    "example": "Tetangga sebelah rumahku baru pindah minggu lalu.",
-    "example_cn": "我家隔壁的邻居上周刚搬来。",
+    "example": "Tetangga saya yang separuh baya itu selalu ikut senam di lapangan.",
+    "example_cn": "我那位中年邻居总是去场地参加健身操。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-11 18:00",
-    "last_seen": "2026-10-11 18:00",
+    "last_seen": "2026-12-27 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-11"
+      "2026-10-11",
+      "2026-12-27"
     ],
     "lesson_occurrences": [
-      "2026-10-11 18:00"
+      "2026-10-11 18:00",
+      "2026-12-27 08:00"
     ]
   },
   {
@@ -21978,24 +21988,28 @@ window.DAILY_VOCAB_DB = [
     "en": "to count; to calculate",
     "root": "hitung",
     "root_cn": "数、算",
-    "example": "Rina menghitung setiap gerakan dengan suara lantang.",
-    "example_cn": "Rina 大声数着每一个动作。",
+    "example": "Rina menghitung jumlah tas sebelum menaruhnya di lemari pajangan.",
+    "example_cn": "丽娜先数清包的数量，再把它们放进展示柜里。",
     "categories": [
       "每日学习",
       "18:00",
-      "口语"
+      "口语",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-12 18:00",
-    "last_seen": "2026-10-12 18:00",
+    "last_seen": "2026-12-27 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-12"
+      "2026-10-12",
+      "2026-12-27"
     ],
     "lesson_occurrences": [
-      "2026-10-12 18:00"
+      "2026-10-12 18:00",
+      "2026-12-27 08:00"
     ]
   },
   {
@@ -22883,16 +22897,16 @@ window.DAILY_VOCAB_DB = [
     "en": "handling; treatment",
     "root": "tangan",
     "root_cn": "手",
-    "example": "Penanganan keluhan di toko itu cepat; dalam satu jam masalah saya sudah beres.",
-    "example_cn": "那家店处理投诉很快，一个小时内我的问题就解决了。",
+    "example": "Setelah peristiwa kecil kemarin, penanganan masalahnya cepat, jadi kedua belah pihak puas.",
+    "example_cn": "昨天那件小事之后，问题处理得很快，所以双方都很满意。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 8,
+    "times_seen": 9,
     "first_seen": "2026-10-15 08:00",
-    "last_seen": "2026-11-26 08:00",
+    "last_seen": "2026-12-27 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -22905,7 +22919,8 @@ window.DAILY_VOCAB_DB = [
       "2026-11-15",
       "2026-11-16",
       "2026-11-23",
-      "2026-11-26"
+      "2026-11-26",
+      "2026-12-27"
     ],
     "lesson_occurrences": [
       "2026-10-15 08:00",
@@ -22915,7 +22930,8 @@ window.DAILY_VOCAB_DB = [
       "2026-11-15 18:00",
       "2026-11-16 08:00",
       "2026-11-23 18:00",
-      "2026-11-26 08:00"
+      "2026-11-26 08:00",
+      "2026-12-27 08:00"
     ]
   },
   {
@@ -27552,20 +27568,22 @@ window.DAILY_VOCAB_DB = [
       "18:00",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-27 18:00",
-    "last_seen": "2026-11-02 08:00",
+    "last_seen": "2026-12-27 08:00",
     "sessions": [
       "18:00",
       "08:00"
     ],
     "dates": [
       "2026-10-27",
-      "2026-11-02"
+      "2026-11-02",
+      "2026-12-27"
     ],
     "lesson_occurrences": [
       "2026-10-27 18:00",
-      "2026-11-02 08:00"
+      "2026-11-02 08:00",
+      "2026-12-27 08:00"
     ]
   },
   {
@@ -29309,19 +29327,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "在我奶奶的村子里，大多数居民天亮前就起床下田了。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-01 18:00",
-    "last_seen": "2026-11-01 18:00",
+    "last_seen": "2026-12-27 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-11-01"
+      "2026-11-01",
+      "2026-12-27"
     ],
     "lesson_occurrences": [
-      "2026-11-01 18:00"
+      "2026-11-01 18:00",
+      "2026-12-27 08:00"
     ]
   },
   {
@@ -29359,19 +29381,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "把文章上传到博客之前，再检查一下句号和逗号。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-01 18:00",
-    "last_seen": "2026-11-01 18:00",
+    "last_seen": "2026-12-27 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-11-01"
+      "2026-11-01",
+      "2026-12-27"
     ],
     "lesson_occurrences": [
-      "2026-11-01 18:00"
+      "2026-11-01 18:00",
+      "2026-12-27 08:00"
     ]
   },
   {
@@ -35021,19 +35047,21 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-11-23 08:00",
-    "last_seen": "2026-11-26 08:00",
+    "last_seen": "2026-12-27 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-11-23",
-      "2026-11-26"
+      "2026-11-26",
+      "2026-12-27"
     ],
     "lesson_occurrences": [
       "2026-11-23 08:00",
-      "2026-11-26 08:00"
+      "2026-11-26 08:00",
+      "2026-12-27 08:00"
     ]
   },
   {
@@ -35317,20 +35345,22 @@ window.DAILY_VOCAB_DB = [
       "18:00",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-11-25 18:00",
-    "last_seen": "2026-11-26 08:00",
+    "last_seen": "2026-12-27 08:00",
     "sessions": [
       "18:00",
       "08:00"
     ],
     "dates": [
       "2026-11-25",
-      "2026-11-26"
+      "2026-11-26",
+      "2026-12-27"
     ],
     "lesson_occurrences": [
       "2026-11-25 18:00",
-      "2026-11-26 08:00"
+      "2026-11-26 08:00",
+      "2026-12-27 08:00"
     ]
   },
   {

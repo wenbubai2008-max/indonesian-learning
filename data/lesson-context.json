@@ -3,19 +3,19 @@
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
     "date": "2026-12-27",
-    "session": "am",
-    "time": "08:00",
+    "session": "pm",
+    "time": "18:00",
     "day": 128
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-26T10:35:13.151Z",
-    "lesson_watermark": "2026-12-26 18:00",
-    "index_updated": "2026-12-26",
-    "runtime_hash": "91d18233c8349d0a6503cec45bf60afb1ae00f5ee57edc349419a58bdf3f7232",
-    "index_hash": "94ae74092e8f3655b88e2cafca1316e82383e9be7b512b1e926c87c6b71752dc",
+    "runtime_generated_at": "2026-12-27T00:28:43.466Z",
+    "lesson_watermark": "2026-12-27 08:00",
+    "index_updated": "2026-12-27",
+    "runtime_hash": "f22216b6bf0f87c7ea064f5a9b8e3009c7ce7300bc996460438c3c9e3bdbc47a",
+    "index_hash": "345e5b9de785bf976d0b967d8f56ba28831c3bdca83dfc73c9d8b7e1818ae9e7",
     "rules_hash": "dc4f47fe83c46a59f2414420fb24824d8b544e429dc081876cbe4f48f596cbcf"
   },
   "schema": {
@@ -922,16 +922,6 @@
         "偷"
       ],
       [
-        "ucapan",
-        2,
-        0,
-        "",
-        "2026-11-29T03:38:22.616Z",
-        "所说的话；致辞；祝词",
-        "ucap",
-        "说出；讲"
-      ],
-      [
         "dengan demikian",
         2,
         1,
@@ -942,16 +932,6 @@
         "如此；这样"
       ],
       [
-        "tetangga",
-        3,
-        0,
-        "",
-        "2026-11-29T03:38:31.773Z",
-        "邻居",
-        "tetangga",
-        "邻居"
-      ],
-      [
         "sejuk",
         2,
         0,
@@ -960,16 +940,6 @@
         "凉爽的（让人舒服的凉）",
         "sejuk",
         "凉爽"
-      ],
-      [
-        "menghitung",
-        3,
-        0,
-        "",
-        "2026-11-29T03:39:11.934Z",
-        "数；计算",
-        "hitung",
-        "数、算"
       ],
       [
         "pengumuman",
@@ -2202,36 +2172,6 @@
         "振动；颤动"
       ],
       [
-        "subuh",
-        3,
-        0,
-        "",
-        "2026-12-11T14:24:42.712Z",
-        "黎明；晨礼时分",
-        "subuh",
-        "黎明；晨礼"
-      ],
-      [
-        "titik",
-        3,
-        1,
-        "2026-12-11T14:24:45.330Z",
-        "2026-12-22T13:06:44.548Z",
-        "点；句号；（集合）点",
-        "titik",
-        "点"
-      ],
-      [
-        "tanggung jawab",
-        1,
-        1,
-        "2026-10-27T14:17:21.987Z",
-        "2026-12-06T04:10:32.354Z",
-        "责任",
-        "tanggung",
-        "承担"
-      ],
-      [
         "acara",
         3,
         0,
@@ -2250,6 +2190,66 @@
         "（学校的）届、年级；批次",
         "angkat",
         "抬；举；任命"
+      ],
+      [
+        "diperlukan",
+        3,
+        0,
+        "",
+        "2026-12-11T14:24:26.450Z",
+        "需要的；被需要",
+        "perlu",
+        "需要"
+      ],
+      [
+        "ilmu",
+        3,
+        0,
+        "",
+        "2026-12-11T14:25:05.867Z",
+        "知识；学问；（某一门）学科",
+        "ilmu",
+        "知识；学问"
+      ],
+      [
+        "jenis",
+        3,
+        0,
+        "",
+        "2026-11-14T08:26:29.536Z",
+        "种类 / 类型",
+        "jenis",
+        "种类；类型"
+      ],
+      [
+        "kehadiran",
+        3,
+        0,
+        "",
+        "2026-12-11T14:24:32.103Z",
+        "出席；到场；在场",
+        "hadir",
+        "出席；到场"
+      ],
+      [
+        "menyukai",
+        3,
+        0,
+        "",
+        "2026-12-11T14:24:11.709Z",
+        "喜欢",
+        "suka",
+        "喜欢"
+      ],
+      [
+        "muncul",
+        3,
+        0,
+        "",
+        "2026-11-15T03:32:31.947Z",
+        "出现；冒出来",
+        "muncul",
+        "出现"
       ],
       [
         "resi",
@@ -2300,26 +2300,6 @@
         "收件人；接收者",
         "terima",
         "接受；收到"
-      ],
-      [
-        "ongkir",
-        2,
-        0,
-        "",
-        "",
-        "运费（寄东西的费用）",
-        "kirim",
-        "寄；发送"
-      ],
-      [
-        "pengirim",
-        2,
-        0,
-        "",
-        "",
-        "寄件人；发送者",
-        "kirim",
-        "寄；送"
       ],
       [
         "penyok",
@@ -2650,6 +2630,56 @@
         "隔壁邻居",
         "tetangga + belah",
         "邻居＋侧"
+      ],
+      [
+        "pengembalian deposit",
+        2,
+        0,
+        "",
+        "",
+        "退还押金（也叫 pengembalian uang jaminan）",
+        "kembali + deposit",
+        "返回＋押金"
+      ],
+      [
+        "serah terima kunci",
+        2,
+        0,
+        "",
+        "",
+        "交接钥匙（也可说 penyerahan kunci）",
+        "serah + terima + kunci",
+        "交付＋接收＋钥匙"
+      ],
+      [
+        "tetangga",
+        3,
+        0,
+        "",
+        "2026-11-29T03:38:31.773Z",
+        "邻居",
+        "tetangga",
+        "邻居"
+      ],
+      [
+        "ucapan",
+        2,
+        0,
+        "",
+        "2026-11-29T03:38:22.616Z",
+        "所说的话；致辞；祝词",
+        "ucap",
+        "说出；讲"
+      ],
+      [
+        "menghitung",
+        3,
+        0,
+        "",
+        "2026-11-29T03:39:11.934Z",
+        "数；计算",
+        "hitung",
+        "数、算"
       ]
     ],
     "focus": [
@@ -3101,6 +3131,18 @@
         "badan"
       ],
       "new_words": []
+    },
+    {
+      "date": "2026-12-27",
+      "session": "am",
+      "review_core": [
+        "ongkir",
+        "pengirim",
+        "subuh",
+        "tanggung jawab",
+        "titik"
+      ],
+      "new_words": []
     }
   ],
   "previous_pm": {
@@ -3114,7 +3156,60 @@
       "badan"
     ]
   },
-  "same_day_am": null,
+  "same_day_am": {
+    "date": "2026-12-27",
+    "vocab": [
+      [
+        "penanganan",
+        "处理；应对（过程）",
+        "handling; treatment",
+        "tangan",
+        "手"
+      ],
+      [
+        "kebaca",
+        "看得清；读得出来；不小心被看到（口语）",
+        "readable; legible; accidentally read (informal)",
+        "baca",
+        "读；阅读"
+      ],
+      [
+        "mematuhi",
+        "遵守；服从",
+        "obey; comply with; follow",
+        "patuh",
+        "顺从；遵守"
+      ],
+      [
+        "tetangga",
+        "邻居",
+        "neighbor",
+        "tetangga",
+        "邻居"
+      ],
+      [
+        "ucapan",
+        "所说的话；致辞；祝词",
+        "remark; speech; greeting; wish",
+        "ucap",
+        "说出；讲"
+      ],
+      [
+        "menghitung",
+        "数；计算",
+        "count; calculate",
+        "hitung",
+        "数；算"
+      ]
+    ],
+    "review_vocab": [
+      "ongkir",
+      "pengirim",
+      "subuh",
+      "tanggung jawab",
+      "titik"
+    ]
+  },
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
