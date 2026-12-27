@@ -243,12 +243,12 @@
       '<h4>近 14 天练习</h4><p>练了 '+r.activeDays+' 天，正式作答 '+r.formalTotal+' 次（快速练习、听词、自动训练）。</p>'+strip+'</div></details>';
   }
   function reviewOverviewHTML(data,r){
-    const confirmed=Math.max(0,Number(data.confirmed_mastered)||0),needs=Math.max(0,Number(data.needs_reinforcement)||0);
-    const unverified=Math.max(0,Number(data.unverified)||0),excluded=Math.max(0,Number(data.excluded_from_training)||0);
-    const eligible=confirmed+needs+unverified,percent=eligible?Math.round(confirmed/eligible*1000)/10:null;
+    const confirmed=Math.max(0,Number(data.confirmed_mastered)||0),needs=Math.max(0,Number(data.needs_reinforcement)||0)+Math.max(0,Number(data.unverified)||0);
+    const excluded=Math.max(0,Number(data.excluded_from_training)||0);
+    const eligible=confirmed+needs,percent=eligible?Math.round(confirmed/eligible*1000)/10:null;
     const metric=(n,label,note='',color='')=>'<div><strong'+(color?' style="color:'+color+'"':'')+'>'+esc(n)+'</strong><b>'+esc(label)+'</b>'+(note?'<small>'+esc(note)+'</small>':'')+'</div>';
-    const cards=metric(data.taught_total,'正式学习')+metric(confirmed,'确认掌握','','#25865b')+metric(needs,'待强化','','#a15c00')+metric(unverified,'尚待验证');
-    const progress=eligible?'<div class="vpMasterTrack" role="img" aria-label="确认掌握 '+confirmed+'，待强化 '+needs+'，尚待验证 '+unverified+'">'+[[confirmed,'#42a578'],[needs,'#e5b36b'],[unverified,'#d8dee8']].map(([n,c])=>'<i style="width:'+n/eligible*100+'%;background:'+c+'"></i>').join('')+'</div>':'';
+    const cards=metric(data.taught_total,'正式学习')+metric(confirmed,'确认掌握','','#25865b')+metric(needs,'待强化','','#a15c00');
+    const progress=eligible?'<div class="vpMasterTrack" role="img" aria-label="确认掌握 '+confirmed+'，待强化 '+needs+'">'+[[confirmed,'#42a578'],[needs,'#e5b36b']].map(([n,c])=>'<i style="width:'+n/eligible*100+'%;background:'+c+'"></i>').join('')+'</div>':'';
     const weekly=r&&r.reviewed,ret=weekly&&weekly.retention;
     const accuracy=ret?(ret.enough?ret.rate+'%':'样本不足'):'—';
     const note=ret?(ret.enough?ret.right+'/'+ret.n+' 次正式作答答对':'只有 '+ret.n+' 次有效作答'):'本机报告尚不可用';
