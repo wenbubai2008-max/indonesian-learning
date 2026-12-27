@@ -1,4 +1,5 @@
 window.EXTENSIVE_READING_HISTORY_INDEX=[
+{"id":"er-20261225-pohon-natal-besek-semarang","date":"2026-12-25","title":"Pohon Natal 8 Meter dari Besek Bambu di Kota Lama Semarang","title_cn":"三宝垄老城：用竹编食盒装点的 8 米圣诞树","path":"data/extensive-reading-history/2026-12-25.js"},
 {"id":"er-20261223-sepak-bola-setelah-pensiun","date":"2026-12-23","title":"Setelah Pensiun, Siapa Membantu Mantan Pemain Timnas?","title_cn":"退役后，谁来帮印尼前国脚？","path":"data/extensive-reading-history/2026-12-23.js"},
 {"id":"er-20261221-reza-arap-jam-tonton","date":"2026-12-21","title":"Reza Arap Naik ke Peringkat Dua, Apa Arti Jam Tonton?","title_cn":"Reza Arap 排到第二，观看时长怎么算？","path":"data/extensive-reading-history/2026-12-21.js"},
 {"id":"er-20261219-liburan-museum-vredeburg","date":"2026-12-19","title":"Liburan di Vredeburg: Lihat Pameran atau Ikut Bermain?","title_cn":"在弗雷德堡过假期：看展还是一起玩？","path":"data/extensive-reading-history/2026-12-19.js"},
