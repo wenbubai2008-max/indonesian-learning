@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-27",
-    "session": "pm",
-    "time": "18:00",
-    "day": 128
+    "date": "2026-12-28",
+    "session": "am",
+    "time": "08:00",
+    "day": 129
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-27T10:32:43.599Z",
-    "lesson_watermark": "2026-12-27 08:00",
+    "runtime_generated_at": "2026-12-27T10:35:20.805Z",
+    "lesson_watermark": "2026-12-27 18:00",
     "index_updated": "2026-12-27",
-    "runtime_hash": "bf96478a5a4024679284cd4524a46fbf7aa08059f80eca8e7778bb1b602b64d9",
-    "index_hash": "345e5b9de785bf976d0b967d8f56ba28831c3bdca83dfc73c9d8b7e1818ae9e7",
+    "runtime_hash": "54b0a0e0c73b47466a38e0559703642316705274541bf76887a07eb2198b3a6c",
+    "index_hash": "5ac6212460afa10083cb7d7fafc0ca8b4659962191f2f5cb4bd0368065cfbc05",
     "rules_hash": "189227f4013d65866f25a6e838157440243e8926f9df10877233b66e0aaefd20"
   },
   "schema": {
@@ -48,7 +48,16 @@
     ]
   },
   "candidates": {
-    "new_dont": [],
+    "new_dont": [
+      [
+        "ngajak",
+        "约；邀请一起（口语）"
+      ],
+      [
+        "ketemuan",
+        "见面；碰头（口语）"
+      ]
+    ],
     "new_fuzzy": [],
     "review": [
       [
@@ -2142,16 +2151,6 @@
         "真的；确实"
       ],
       [
-        "bawain",
-        2,
-        0,
-        "",
-        "2026-11-14T08:24:08.569Z",
-        "帮带来、给某人带",
-        "bawa",
-        "带；拿"
-      ],
-      [
         "kegiatan",
         2,
         0,
@@ -2170,26 +2169,6 @@
         "震动；颤动",
         "getar",
         "振动；颤动"
-      ],
-      [
-        "acara",
-        3,
-        0,
-        "",
-        "2026-11-23T04:53:08.311Z",
-        "活动，节目",
-        "acara",
-        "活动；节目"
-      ],
-      [
-        "angkatan",
-        3,
-        0,
-        "",
-        "2026-12-11T14:24:56.749Z",
-        "（学校的）届、年级；批次",
-        "angkat",
-        "抬；举；任命"
       ],
       [
         "diperlukan",
@@ -2252,34 +2231,34 @@
         "出现"
       ],
       [
-        "tetangga",
+        "nilai",
         3,
         0,
         "",
-        "2026-11-29T03:38:31.773Z",
-        "邻居",
-        "tetangga",
-        "邻居"
+        "2026-12-11T14:24:13.714Z",
+        "分数；价值",
+        "nilai",
+        "价值；分数"
       ],
       [
-        "ucapan",
-        2,
-        0,
-        "",
-        "2026-11-29T03:38:22.616Z",
-        "所说的话；致辞；祝词",
-        "ucap",
-        "说出；讲"
-      ],
-      [
-        "menghitung",
+        "pendiam",
         3,
         0,
         "",
-        "2026-11-29T03:39:11.934Z",
-        "数；计算",
-        "hitung",
-        "数、算"
+        "2026-12-11T14:24:17.736Z",
+        "沉默寡言的（人）；不爱说话的",
+        "diam",
+        "安静；不出声"
+      ],
+      [
+        "putuskan",
+        3,
+        0,
+        "",
+        "2026-12-11T14:24:35.859Z",
+        "决定（不带 meN- 的形式）",
+        "putus",
+        "断；断开；分手"
       ]
     ],
     "focus": [
@@ -2560,30 +2539,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-12-20",
-      "session": "am",
-      "review_core": [
-        "menyerahkan",
-        "minat",
-        "ceplas-ceplos",
-        "hadir",
-        "kurir"
-      ],
-      "new_words": []
-    },
-    {
-      "date": "2026-12-20",
-      "session": "pm",
-      "review_core": [
-        "jarang",
-        "divisi",
-        "kebuang",
-        "keras",
-        "lapor"
-      ],
-      "new_words": []
-    },
-    {
       "date": "2026-12-21",
       "session": "am",
       "review_core": [
@@ -2743,73 +2698,32 @@
         "titik"
       ],
       "new_words": []
+    },
+    {
+      "date": "2026-12-27",
+      "session": "pm",
+      "review_core": [
+        "menderita",
+        "laku",
+        "acara",
+        "angkatan",
+        "bawain"
+      ],
+      "new_words": []
     }
   ],
   "previous_pm": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "new_words": [],
     "review_core": [
-      "penerbangan",
-      "terbang",
-      "lancar",
-      "mengapung",
-      "badan"
+      "menderita",
+      "laku",
+      "acara",
+      "angkatan",
+      "bawain"
     ]
   },
-  "same_day_am": {
-    "date": "2026-12-27",
-    "vocab": [
-      [
-        "penanganan",
-        "处理；应对（过程）",
-        "handling; treatment",
-        "tangan",
-        "手"
-      ],
-      [
-        "kebaca",
-        "看得清；读得出来；不小心被看到（口语）",
-        "readable; legible; accidentally read (informal)",
-        "baca",
-        "读；阅读"
-      ],
-      [
-        "mematuhi",
-        "遵守；服从",
-        "obey; comply with; follow",
-        "patuh",
-        "顺从；遵守"
-      ],
-      [
-        "tetangga",
-        "邻居",
-        "neighbor",
-        "tetangga",
-        "邻居"
-      ],
-      [
-        "ucapan",
-        "所说的话；致辞；祝词",
-        "remark; speech; greeting; wish",
-        "ucap",
-        "说出；讲"
-      ],
-      [
-        "menghitung",
-        "数；计算",
-        "count; calculate",
-        "hitung",
-        "数；算"
-      ]
-    ],
-    "review_vocab": [
-      "ongkir",
-      "pengirim",
-      "subuh",
-      "tanggung jawab",
-      "titik"
-    ]
-  },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"

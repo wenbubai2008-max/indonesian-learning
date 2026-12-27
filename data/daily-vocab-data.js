@@ -1957,9 +1957,9 @@ window.DAILY_VOCAB_DB = [
       "原始课程",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-08-29 08:00",
-    "last_seen": "2026-11-01 18:00",
+    "last_seen": "2026-12-27 18:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -1967,14 +1967,16 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-08-29",
       "2026-10-02",
-      "2026-11-01"
+      "2026-11-01",
+      "2026-12-27"
     ],
-    "example": "Kalau besok jadi berkunjung ke rumah Nenek, bawain buah, ya.",
-    "example_cn": "明天要是去奶奶家，记得给她带点水果哦。",
+    "example": "Aku nanti bawain minuman hangat buat tim yang masih di kantor.",
+    "example_cn": "我待会给还在办公室的团队带热饮。（buat = untuk，bawain = membawakan）",
     "lesson_occurrences": [
       "2026-08-29 08:00",
       "2026-10-02 08:00",
-      "2026-11-01 18:00"
+      "2026-11-01 18:00",
+      "2026-12-27 18:00"
     ],
     "root_cn": "带；拿"
   },
@@ -11343,25 +11345,29 @@ window.DAILY_VOCAB_DB = [
     "en": "event; program; show",
     "root": "acara",
     "root_cn": "活动；节目",
-    "example": "Acara kantor akan dimulai jam sembilan.",
-    "example_cn": "公司的活动九点开始。",
+    "example": "Kehadiran semua anggota penting supaya kita bisa mengakhiri acara dengan baik.",
+    "example_cn": "全体成员的到场很重要，这样我们才能好好结束活动。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-16 08:00",
-    "last_seen": "2026-11-02 08:00",
+    "last_seen": "2026-12-27 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
       "2026-09-16",
-      "2026-11-02"
+      "2026-11-02",
+      "2026-12-27"
     ],
     "lesson_occurrences": [
       "2026-09-16 08:00",
-      "2026-11-02 08:00"
+      "2026-11-02 08:00",
+      "2026-12-27 18:00"
     ]
   },
   {
@@ -29406,23 +29412,27 @@ window.DAILY_VOCAB_DB = [
     "en": "class, batch (of the same school year); cohort",
     "root": "angkat",
     "root_cn": "抬；举；任命",
-    "example": "Kami satu angkatan di kampus. Dulu sering berantem, sekarang malah jadi sahabat.",
-    "example_cn": "我们在大学是同一届的。以前常吵架，现在反而成了好朋友。",
+    "example": "Angkatan kami cenderung memilih warna gelap yang enak dipakai seharian.",
+    "example_cn": "我们这一批人倾向于选穿一整天都舒服的深色。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-02 08:00",
-    "last_seen": "2026-11-02 08:00",
+    "last_seen": "2026-12-27 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-11-02"
+      "2026-11-02",
+      "2026-12-27"
     ],
     "lesson_occurrences": [
-      "2026-11-02 08:00"
+      "2026-11-02 08:00",
+      "2026-12-27 18:00"
     ]
   },
   {
@@ -29847,16 +29857,16 @@ window.DAILY_VOCAB_DB = [
     "en": "suffer from",
     "root": "derita",
     "root_cn": "痛苦；苦难",
-    "example": "Ia menderita sakit gigi selama menyelesaikan skripsi.",
-    "example_cn": "写毕业论文那段时间，他一直牙疼。",
+    "example": "Harusnya dia istirahat dulu karena lagi menderita flu berat.",
+    "example_cn": "他还在患重感冒，按理说应该先休息一下。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 4,
+    "times_seen": 5,
     "first_seen": "2026-11-03 08:00",
-    "last_seen": "2026-12-18 08:00",
+    "last_seen": "2026-12-27 18:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -29865,13 +29875,15 @@ window.DAILY_VOCAB_DB = [
       "2026-11-03",
       "2026-11-05",
       "2026-12-15",
-      "2026-12-18"
+      "2026-12-18",
+      "2026-12-27"
     ],
     "lesson_occurrences": [
       "2026-11-03 08:00",
       "2026-11-05 18:00",
       "2026-12-15 18:00",
-      "2026-12-18 08:00"
+      "2026-12-18 08:00",
+      "2026-12-27 18:00"
     ]
   },
   {
@@ -30912,26 +30924,28 @@ window.DAILY_VOCAB_DB = [
     "en": "sell; be in demand",
     "root": "laku",
     "root_cn": "卖得出去；有销路",
-    "example": "Buku gambar di meja depan belum laku. Penjualnya tidak perlu teriak; ia bisa menjelaskan isinya kepada orang yang datang.",
-    "example_cn": "前台的画册还没卖出去。卖家不必大喊，可以向来的人介绍内容。",
+    "example": "Banyak pembeli menyukai model kaus ini, jadi cepat laku.",
+    "example_cn": "很多买家喜欢这款T恤，所以很快就能卖出去。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-11-06 08:00",
-    "last_seen": "2026-11-06 18:00",
+    "last_seen": "2026-12-27 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-11-06"
+      "2026-11-06",
+      "2026-12-27"
     ],
     "lesson_occurrences": [
       "2026-11-06 08:00",
-      "2026-11-06 18:00"
+      "2026-11-06 18:00",
+      "2026-12-27 18:00"
     ]
   },
   {
