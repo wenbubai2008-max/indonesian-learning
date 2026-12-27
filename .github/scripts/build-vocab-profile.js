@@ -14,8 +14,7 @@ for(const k of taught.keys()){
   const s=weak[k];
   if(s&&Array.isArray(s.reasons)&&s.reasons.includes('training_excluded'))excluded++;
   else if(s&&s.status==='mastered')mastered++;
-  else if(s&&s.status==='active')active++;
-  else unverified++;
+  else active++;
 }
 const total=taught.size;
 const primaryMasterTotal=Number(runtime.stats&&runtime.stats.primary_master_unique||0);
@@ -40,7 +39,7 @@ if(phaseOn){
   const gw={};if(gDoc&&gDoc.words)for(const [w,x] of Object.entries(gDoc.words))gw[key(w)]=x;
   phaseGoals={use:0,fast:0,recognize:0,none:0};
   for(const k of taught.keys()){
-    const s=weak[k];if(!s||s.status!=='active'||(Array.isArray(s.reasons)&&s.reasons.includes('training_excluded')))continue;
+    const s=weak[k];if(s&&((Array.isArray(s.reasons)&&s.reasons.includes('training_excluded'))||s.status==='mastered'))continue;
     const g=gw[k];
     if(g&&g.goal==='recognize')phaseGoals.recognize++;
     else if(g&&(g.goal==='use'||g.goal==='unsure')){phaseGoals.use++;if(g.fast===true)phaseGoals.fast++;}
