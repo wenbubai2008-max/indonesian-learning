@@ -85,23 +85,16 @@ t('A1 oral pool is a legal subset (its size is reported by report-learning-healt
  assert.ok(base.oral_new_pool.every(x=>pool.has(key(x[0]))),'oral pool is a subset of new_pool');
 });
 
-// A2. legacy unverified review words: taught words with no weakness record are exposed at priority 5 only,
-// and the A ∩ D totals that the vocab profile checks stay untouched.
-t('A2 legacy unverified words are exposed separately and leave the A∩D totals untouched',()=>{
+// A2. Taught words with no weakness record now default to active (待强化) in review_pool.
+t('A2 taught words without weakness record default to active in review_pool',()=>{
  const taught=new Set(JSON.parse(JSON.stringify(taughtKeys())));
  const weak=rd('data/weakness-sync.json').words,wk=new Set(Object.keys(weak).map(key));
- const active=[...taught].filter(w=>wk.has(w)&&weak[w]&&weak[w].status==='active').length;
- const noRecord=[...taught].filter(w=>!wk.has(w)).length;
- assert.equal(base.stats.review_pool_total_full,active,'review_pool_total_full is still A ∩ D');
- assert.equal(base.stats.legacy_unverified_total_full,noRecord);
- const rows=base.review_pool.filter(r=>r[1]===5);
- assert.equal(rows.length,base.stats.legacy_unverified_exposed);
- assert.ok(rows.length<=10);
- assert.ok(rows.every(r=>taught.has(key(r[0]))&&!wk.has(key(r[0]))),'only taught words without any weakness record');
- assert.ok(base.review_pool.filter(r=>r[1]!==5).every(r=>weak[key(r[0])]&&weak[key(r[0])].status==='active'),'normal rows stay active weak words');
- // Same-day AM rows (2026-10-08) are appended after the legacy rows while the watermark is an 08:00 lesson.
- const sameDay=base.stats.same_day_am_review_exposed||0,core=sameDay?base.review_pool.slice(0,-sameDay):base.review_pool;
- assert.ok(core.findIndex(r=>r[1]===5)>=core.filter(r=>r[1]!==5).length||!rows.length,'legacy rows come after every normal row');
+ const isExcluded=x=>Array.isArray(x&&x.reasons)&&x.reasons.includes('training_excluded');
+ const active=[...taught].filter(w=>!wk.has(w)||(weak[w]&&weak[w].status==='active'&&!isExcluded(weak[w]))).length;
+ assert.equal(base.stats.review_pool_total_full,active,'review_pool_total_full includes taught words without weakness record');
+ assert.equal(base.stats.legacy_unverified_total_full,0);
+ assert.equal(base.stats.legacy_unverified_exposed,0);
+ assert.ok(base.review_pool.every(r=>{const w=key(r[0]);return taught.has(w)&&(!wk.has(w)||(weak[w].status==='active'&&!isExcluded(weak[w])));}),'all review_pool rows are active or taught-no-record');
 });
 
 // A3. recurrence_pool: only pending-review words (A∩D plus remaining legacy), never mastered / new words, minimal rows, disjoint from review_pool.

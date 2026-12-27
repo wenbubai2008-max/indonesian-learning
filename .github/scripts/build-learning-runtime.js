@@ -244,6 +244,15 @@ for(const x of activeMap.values()){
     d.cn||x.cn||(secondaryMeta.get(k)||{}).cn||'',d.root||x.root||(secondaryMeta.get(k)||{}).root||'',d.root_cn||x.root_cn||''
   ]);
 }
+// Taught words without a weakness record (e.g. newly taught theme words) default to active (待强化).
+for(const d of dailyRaw){
+  const k=key(d&&d.word);if(!k||weakMap.has(k))continue;
+  const tm=themeMeta.get(k);
+  reviewFull.push([
+    String(d.word||'').trim(),tm?2:4,0,'','',
+    d.cn||(tm&&tm.cn)||'',d.root||'',d.root_cn||''
+  ]);
+}
 reviewFull.sort((a,b)=>{
   if(a[1]!==b[1])return a[1]-b[1];
   if(a[2]!==b[2])return b[2]-a[2];
@@ -321,24 +330,10 @@ const rotationExposed=reviewFull.filter(x=>!rotationSeen.has(key(x[0])))
   .slice(0,REVIEW_ROTATION_MAX);
 reviewExposed=[...reviewExposed,...rotationExposed];
 
-// Legacy unverified (2026-10-07): taught words with NO weakness record can never be in A ∩ D, so lessons never review them.
-// Expose the stalest few at the lowest priority (5), appended after the normal pool. review_pool_total_full and every
-// A ∩ D count stay untouched (the vocab profile checks them); the ranker allows at most one such word per PM.
-const LEGACY_REVIEW_MAX=10;
-const legacyFull=dailyRaw.filter(x=>{const k=key(x&&x.word);return k&&!weakMap.has(k)&&!themeMeta.has(k)})
-  .sort((a,b)=>String(a.last_seen||'').localeCompare(String(b.last_seen||''))||(Number(a.times_seen||0)-Number(b.times_seen||0))||String(a.word).localeCompare(String(b.word)));
-const legacyExposed=legacyFull.slice(0,LEGACY_REVIEW_MAX).map(x=>[String(x.word).trim(),5,0,'','',x.cn||'',x.root||'',x.root_cn||'']);
-reviewExposed=[...reviewExposed,...legacyExposed];
-// Theme words (2026-11-21): taught theme words with no weakness record are reviewed like ordinary weak words
-// (priority 2, stalest first). They stay outside every A ∩ D count; a weakness record, once synced, takes over.
-const THEME_REVIEW_MAX=40;
-const themeReviewSeen=new Set(reviewExposed.map(x=>key(x[0])));
-const themeReviewExposed=themePool.taughtNoRecord.filter(x=>!themeReviewSeen.has(key(x.word)))
-  .map(x=>({x,d:dailyMeta.get(key(x.word))||{}}))
-  .sort((a,b)=>String(a.d.last_seen||'').localeCompare(String(b.d.last_seen||''))||a.x.word.localeCompare(b.x.word))
-  .slice(0,THEME_REVIEW_MAX)
-  .map(({x,d})=>[x.word,2,0,'','',d.cn||x.cn,d.root||'',d.root_cn||'']);
-reviewExposed=[...reviewExposed,...themeReviewExposed];
+// Taught words without a weakness record are already included directly in reviewFull above.
+const legacyFull=[];
+const legacyExposed=[];
+const themeReviewExposed=[];
 // Same-day AM words (2026-10-08): the PM contract puts today's 08:00 new words into PM application, but they rank below
 // the 60-word cut (most exposed words are priority-1 quick_wrong words), so since 2026-10-04 no PM could use them.
 // When the watermark is an 08:00 lesson, append that lesson's newly taught A ∩ D words. They are application-only:
@@ -364,14 +359,11 @@ if(/ 08:00$/.test(lessonWatermark)){
   }catch(e){throw new Error('Cannot read same-day AM cycle_vocab: '+e.message)}
   reviewExposed=[...reviewExposed,...sameDayAmExposed];
 }
-// Natural-recurrence pool (2026-10-07): every other A ∩ D word (plus the remaining legacy unverified words) in a minimal
-// [word, priority, cn] form, so lessons can weave pending-review words into reading / dialogue / example sentences.
+// Natural-recurrence pool (2026-10-07): every other active taught word in a minimal [word, priority, cn] form,
+// so lessons can weave pending-review words into reading / dialogue / example sentences.
 // It is NOT a review eligibility pool: these words never count as core review or application.
 const recSeen=new Set(reviewExposed.map(x=>key(x[0])));
-const recurrenceFull=[
-  ...reviewFull.filter(x=>!recSeen.has(key(x[0]))).map(x=>[x[0],x[1],String(x[5]||'').slice(0,24)]),
-  ...legacyFull.slice(LEGACY_REVIEW_MAX).map(x=>[String(x.word).trim(),5,String(x.cn||'').slice(0,24)])
-];
+const recurrenceFull=reviewFull.filter(x=>!recSeen.has(key(x[0]))).map(x=>[x[0],x[1],String(x[5]||'').slice(0,24)]);
 const recurrencePool=recurrenceFull.slice(0,500);
 
 const runtime={

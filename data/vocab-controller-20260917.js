@@ -252,7 +252,11 @@
   }
   function ensureLibrarySelect(){const tb=document.querySelector('#vocab .toolbar');if(!tb)return null;let s=$('librarySelect');if(!s){s=document.createElement('select');s.id='librarySelect';tb.insertBefore(s,tb.firstChild)}return s}
   function syncUiMode(){const sec=$('vocab');if(sec){sec.classList.toggle('bipaFinalV7',isBipaKey());sec.classList.remove('bipaStable','bipaSwitching')}ensureGradeSelect()}
-  function personalUnifiedStatus(word,mem,excludedKeys){
+  function dailyWordSet(){
+    if(!Array.isArray(window.DAILY_VOCAB_DB))return new Set();
+    return new Set(window.DAILY_VOCAB_DB.map(x=>norm(x&&x.word)).filter(Boolean));
+  }
+  function personalUnifiedStatus(word,mem,excludedKeys,dailySet){
     const k=norm(word);
     if(excludedKeys.has(k))return 'excluded';
     const rec=window.WeaknessPool?.get?.(word);
@@ -261,13 +265,16 @@
       if(rec.status==='mastered')return 'know';
       if(rec.status==='active')return 'fuzzy';
     }
-    return statusFromMemory(word,'personal',mem);
+    const local=statusFromMemory(word,'personal',mem);
+    if(local)return local;
+    return dailySet&&dailySet.has(k)?'fuzzy':'';
   }
   function computeStats(src=sourceFor(),mem=memoryFor(),excludedKeys=new Set((window.WeaknessPool?.listExcluded?.()||[]).map(x=>norm(x.word)))){
     let known=0,review=0,excluded=0;
+    const dSet=activeKey==='personal'?dailyWordSet():null;
     src.forEach(x=>{
       if(excludedKeys.has(norm(x.word))){excluded++;return;}
-      const s=activeKey==='personal'?personalUnifiedStatus(x.word,mem,excludedKeys):statusFromMemory(x.word,activeKey,mem);
+      const s=activeKey==='personal'?personalUnifiedStatus(x.word,mem,excludedKeys,dSet):statusFromMemory(x.word,activeKey,mem);
       if(s==='excluded'){excluded++;return;}
       if(s==='know')known++;else if(s==='fuzzy'||s==='dont')review++;
     });
@@ -278,13 +285,14 @@
     if($('vocabCount'))$('vocabCount').textContent=s.unchecked;if($('knownCount'))$('knownCount').textContent=s.known;if($('reviewCount'))$('reviewCount').textContent=s.review;
     let suffix='';if(activeView==='known')suffix=' · 查看已掌握';else if(activeView==='review')suffix=' · 查看待掌握';else if(!isPendingKey()&&activeKey!=='unknown')suffix=' · 查看还没测过的词';
     if($('dbStatus'))$('dbStatus').textContent=activeKey==='personal'
-      ? labelFor()+' · '+s.review+' 待强化 · '+s.known+' 已掌握 · '+s.excluded+' 退出训练 · '+s.unchecked+' 待确认 · 共 '+s.total+' 词'+suffix
+      ? labelFor()+' · '+s.review+' 待强化 · '+s.known+' 已掌握 · '+s.excluded+' 退出训练 · 共 '+s.total+' 词'+suffix
       : isPendingKey()?labelFor()+' · '+s.total+' 个合法待学词 · 会了即可移出（同步后下次课程排除）':activeKey==='unknown'?labelFor()+' · '+s.total+' 个词 · 点击「翻卡」看中文、听发音，再标记会了／模糊／不会':labelFor()+' · '+s.unchecked+' 还没测过 · '+s.review+' 待掌握 · '+s.known+' 已掌握 · '+s.excluded+' 已排除 · '+s.total+' 总词'+suffix;
     if($('vocabTag'))$('vocabTag').textContent=labelFor()+' '+s.total+' 词';return s;
   }
   function currentFilterPredicate(x,mem=memoryFor(),excludedKeys=new Set()){
     if(!x||!x.word)return false;if((x.categories||[]).includes('粗口/俚语'))return false;
-    const st=activeKey==='personal'?personalUnifiedStatus(x.word,mem,excludedKeys):statusFromMemory(x.word,activeKey,mem);
+    const dSet=activeKey==='personal'?dailyWordSet():null;
+    const st=activeKey==='personal'?personalUnifiedStatus(x.word,mem,excludedKeys,dSet):statusFromMemory(x.word,activeKey,mem);
     const excluded=excludedKeys.has(norm(x.word))||st==='excluded';
     if(excluded&&activeView!=='excluded')return false;
     if(activeView==='excluded'){if(!excluded)return false}
