@@ -22545,8 +22545,8 @@ window.DAILY_VOCAB_DB = [
     "en": "trader; vendor",
     "root": "dagang",
     "root_cn": "做买卖；经商",
-    "example": "Pedagang kecil itu menjual berbagai tas kain sambil mengangsur motornya.",
-    "example_cn": "那位小商贩卖各种布包，同时分期供摩托车。",
+    "example": "Pedagang kecil itu menjual berbagai tas kain di pasar dan selalu ramah kepada pembeli.",
+    "example_cn": "那位小商贩在市场卖各种布包，对顾客一直很热情。",
     "categories": [
       "每日学习",
       "08:00"
@@ -27861,7 +27861,7 @@ window.DAILY_VOCAB_DB = [
     "root": "karya",
     "root_cn": "作品；工作成果",
     "example": "Dua karyawan toko itu tetap datang pagi meski jalanan sempat macet.",
-    "example_cn": "尽管路上一度堵车，那家店的两名员工还是早上准时到了。",
+    "example_cn": "尽管路上一度堵车，那家店的两名员工还是一早就到了。",
     "categories": [
       "每日学习",
       "18:00",
