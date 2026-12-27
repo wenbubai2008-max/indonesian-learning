@@ -1330,17 +1330,16 @@ try {
 
   // 2026-12-27 (user-approved): full-pool confusable-word index, AM dynamic confusable_pair (replacing fixed output from 2026-12-28),
   // and PM interaction upgrades (learner-spoken shared pattern, intent/keywords practice, collapsed rewrite hints).
-  {
-    const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
+  if(process.env.GUARD_BASELINE_TREE!=='1'){
     const rp=JSON.parse(read('data/review-phase.json'));
-    okNew(rp&&rp.am_confusable&&rp.am_confusable.from==='2026-12-28'&&rp.pm_interact&&rp.pm_interact.from==='2026-12-28','review-phase.json enables am_confusable and pm_interact from 2026-12-28');
+    ok(rp&&rp.am_confusable&&rp.am_confusable.from==='2026-12-28'&&rp.pm_interact&&rp.pm_interact.from==='2026-12-28','review-phase.json enables am_confusable and pm_interact from 2026-12-28');
     const cidx=JSON.parse(read('data/confusable-words-index.json'));
-    okNew(cidx&&cidx.stats&&cidx.stats.total_unique_pool>2500&&cidx.stats.by_type&&cidx.stats.by_type.look_sound>0&&cidx.stats.by_type.near_synonym>0&&cidx.stats.by_type.same_root>0&&cidx.stats.by_type.oral_standard>0,'confusable-words-index.json covers full pool (>2500) and all 4 relation types');
-    okNew(!indexHtml.includes('confusable-words-index.json'),'homepage never loads confusable-words-index.json');
+    ok(cidx&&cidx.stats&&cidx.stats.total_unique_pool>2500&&cidx.stats.by_type&&cidx.stats.by_type.look_sound>0&&cidx.stats.by_type.near_synonym>0&&cidx.stats.by_type.same_root>0&&cidx.stats.by_type.oral_standard>0,'confusable-words-index.json covers full pool (>2500) and all 4 relation types');
+    ok(!indexHtml.includes('confusable-words-index.json'),'homepage never loads confusable-words-index.json');
     const hv=read('data/history-v2.js'),dlt=read('data/daily-light-test.js');
-    okNew(hv.includes('function confusablePairHtml(')&&hv.includes("rec.status!=='mastered'")&&hv.includes('else if(x.output)')&&hv.includes('intent_cn')&&dlt.includes('dailyHintOpen'),'frontend renders confusable_pair without downgrading mastered words, preserves historical output, and supports PM intent/keywords & collapsed hints');
-    try{require('child_process').execFileSync(process.execPath,[rel('.github/scripts/test-confusable-system.js')],{stdio:'pipe'});okNew(true,'confusable index, ranker, AM/PM validator and miniprogram compatibility tests pass')}
-    catch(e){okNew(false,'confusable system tests: '+String(e.stderr||e.message).slice(0,600))}
+    ok(hv.includes('function confusablePairHtml(')&&hv.includes("rec.status!=='mastered'")&&hv.includes('else if(x.output)')&&hv.includes('intent_cn')&&dlt.includes('dailyHintOpen'),'frontend renders confusable_pair without downgrading mastered words, preserves historical output, and supports PM intent/keywords & collapsed hints');
+    try{require('child_process').execFileSync(process.execPath,[rel('.github/scripts/test-confusable-system.js')],{stdio:'pipe'});ok(true,'confusable index, ranker, AM/PM validator and miniprogram compatibility tests pass')}
+    catch(e){ok(false,'confusable system tests: '+String(e.stderr||e.message).slice(0,600))}
   }
 
 } catch (e) {
