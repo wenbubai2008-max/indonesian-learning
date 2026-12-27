@@ -112,7 +112,7 @@ function rankConfusablePairs(options = {}) {
     const w = extractWord(row);
     if (!w) continue;
     const prio = Array.isArray(row) ? Number(row[1]) || 3 : Number(row.priority) || 3;
-    const lw = Array.isArray(row) ? String(row[5] || '') : String(row.last_wrong || '');
+    const lw = Array.isArray(row) ? String(row[3] || '') : String(row.last_wrong || '');
     reviewMap.set(w, { prio, last_wrong: lw });
   }
 

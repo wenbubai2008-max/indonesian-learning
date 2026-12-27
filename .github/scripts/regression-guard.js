@@ -1334,7 +1334,7 @@ try {
     const rp=JSON.parse(read('data/review-phase.json'));
     ok(rp&&rp.am_confusable&&rp.am_confusable.from==='2026-12-28'&&rp.pm_interact&&rp.pm_interact.from==='2026-12-28','review-phase.json enables am_confusable and pm_interact from 2026-12-28');
     const cidx=JSON.parse(read('data/confusable-words-index.json'));
-    ok(cidx&&cidx.stats&&cidx.stats.total_unique_pool>2500&&cidx.stats.by_type&&cidx.stats.by_type.look_sound>0&&cidx.stats.by_type.near_synonym>0&&cidx.stats.by_type.same_root>0&&cidx.stats.by_type.oral_standard>0,'confusable-words-index.json covers full pool (>2500) and all 4 relation types');
+    ok(cidx&&cidx.stats&&cidx.stats.total_unique_pool>1000&&cidx.stats.total_unique_pool<=2000&&cidx.stats.source_counts&&cidx.stats.source_counts.bipa_catalog===undefined&&cidx.stats.by_type&&cidx.stats.by_type.look_sound>0&&cidx.stats.by_type.near_synonym>0&&cidx.stats.by_type.same_root>0&&cidx.stats.by_type.oral_standard>0,'confusable-words-index.json covers bounded primary+secondary+taught pool (no untaught outside sources) and all 4 relation types');
     ok(!indexHtml.includes('confusable-words-index.json'),'homepage never loads confusable-words-index.json');
     const hv=read('data/history-v2.js'),dlt=read('data/daily-light-test.js');
     ok(hv.includes('function confusablePairHtml(')&&hv.includes("rec.status!=='mastered'")&&hv.includes('else if(x.output)')&&hv.includes('intent_cn')&&dlt.includes('dailyHintOpen'),'frontend renders confusable_pair without downgrading mastered words, preserves historical output, and supports PM intent/keywords & collapsed hints');
