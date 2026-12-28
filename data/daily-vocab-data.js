@@ -10598,27 +10598,29 @@ window.DAILY_VOCAB_DB = [
     "en": "activity; activities",
     "root": "giat",
     "root_cn": "积极；活跃；勤奋",
-    "example": "Kegiatan pramuka di sekolah ditunda seminggu karena lapangannya masih becek.",
-    "example_cn": "学校的童军活动延期一周，因为操场还是一片泥泞。",
+    "example": "Setiap pagi, warga mengikuti kegiatan senam dengan gerakan sederhana.",
+    "example_cn": "每天早上，居民们都参加动作简单的健身操活动。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-14 08:00",
-    "last_seen": "2026-11-01 18:00",
+    "last_seen": "2026-12-28 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-09-14",
-      "2026-11-01"
+      "2026-11-01",
+      "2026-12-28"
     ],
     "lesson_occurrences": [
       "2026-09-14 08:00",
-      "2026-11-01 18:00"
+      "2026-11-01 18:00",
+      "2026-12-28 08:00"
     ]
   },
   {
@@ -21820,23 +21822,25 @@ window.DAILY_VOCAB_DB = [
     "en": "cool; refreshingly cool",
     "root": "sejuk",
     "root_cn": "凉爽",
-    "example": "Di daerah pegunungan, udaranya sejuk hampir setiap hari.",
-    "example_cn": "在山区，几乎每天空气都很凉爽。",
+    "example": "Udara pagi di taman ini terasa sejuk dan nyaman.",
+    "example_cn": "这个公园早上的空气感觉凉爽又舒服。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-12 08:00",
-    "last_seen": "2026-10-12 08:00",
+    "last_seen": "2026-12-28 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-12"
+      "2026-10-12",
+      "2026-12-28"
     ],
     "lesson_occurrences": [
-      "2026-10-12 08:00"
+      "2026-10-12 08:00",
+      "2026-12-28 08:00"
     ]
   },
   {
@@ -22392,24 +22396,28 @@ window.DAILY_VOCAB_DB = [
     "en": "to remember; to recall; to take into account",
     "root": "ingat",
     "root_cn": "记得、想起",
-    "example": "Aku sulit mengingat nomor rekening yang panjang.",
-    "example_cn": "我很难记住那么长的账号。",
+    "example": "Aku masih mengingat kisah lucu waktu kita pertama pindah ke sini.",
+    "example_cn": "我还记得我们刚搬来这里时的那个有趣故事。",
     "categories": [
       "每日学习",
       "18:00",
-      "口语"
+      "口语",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-13 18:00",
-    "last_seen": "2026-10-13 18:00",
+    "last_seen": "2026-12-28 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-13"
+      "2026-10-13",
+      "2026-12-28"
     ],
     "lesson_occurrences": [
-      "2026-10-13 18:00"
+      "2026-10-13 18:00",
+      "2026-12-28 08:00"
     ]
   },
   {
@@ -22578,16 +22586,16 @@ window.DAILY_VOCAB_DB = [
     "en": "to apply; to implement",
     "root": "terap",
     "root_cn": "应用；实施（词根少单独使用）",
-    "example": "Sejak bulan ini, agen kami menerapkan aturan baru: barang pecah belah wajib dibungkus bubble wrap.",
-    "example_cn": "从这个月起，我们代收点推行一条新规定：易碎物品必须用气泡膜包好。",
+    "example": "Teman sekantorku agak perfeksionis saat menerapkan aturan kerja baru bulan ini.",
+    "example_cn": "我同事这个月推行新工作规定时有点完美主义。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 5,
+    "times_seen": 6,
     "first_seen": "2026-10-14 08:00",
-    "last_seen": "2026-11-26 08:00",
+    "last_seen": "2026-12-28 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -22597,14 +22605,16 @@ window.DAILY_VOCAB_DB = [
       "2026-10-15",
       "2026-10-21",
       "2026-10-25",
-      "2026-11-26"
+      "2026-11-26",
+      "2026-12-28"
     ],
     "lesson_occurrences": [
       "2026-10-14 08:00",
       "2026-10-15 08:00",
       "2026-10-21 18:00",
       "2026-10-25 18:00",
-      "2026-11-26 08:00"
+      "2026-11-26 08:00",
+      "2026-12-28 08:00"
     ]
   },
   {
@@ -29139,17 +29149,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-01 08:00",
-    "last_seen": "2026-11-01 08:00",
+    "last_seen": "2026-12-28 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-11-01"
+      "2026-11-01",
+      "2026-12-28"
     ],
     "lesson_occurrences": [
-      "2026-11-01 08:00"
+      "2026-11-01 08:00",
+      "2026-12-28 08:00"
     ]
   },
   {
@@ -29362,19 +29374,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "每次有大卡车从家门口经过，窗玻璃都会震动。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-01 18:00",
-    "last_seen": "2026-11-01 18:00",
+    "last_seen": "2026-12-28 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-11-01"
+      "2026-11-01",
+      "2026-12-28"
     ],
     "lesson_occurrences": [
-      "2026-11-01 18:00"
+      "2026-11-01 18:00",
+      "2026-12-28 08:00"
     ]
   },
   {
@@ -29522,17 +29538,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-02 08:00",
-    "last_seen": "2026-11-02 08:00",
+    "last_seen": "2026-12-28 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-11-02"
+      "2026-11-02",
+      "2026-12-28"
     ],
     "lesson_occurrences": [
-      "2026-11-02 08:00"
+      "2026-11-02 08:00",
+      "2026-12-28 08:00"
     ]
   },
   {
@@ -29653,17 +29671,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-02 08:00",
-    "last_seen": "2026-11-02 08:00",
+    "last_seen": "2026-12-28 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-11-02"
+      "2026-11-02",
+      "2026-12-28"
     ],
     "lesson_occurrences": [
-      "2026-11-02 08:00"
+      "2026-11-02 08:00",
+      "2026-12-28 08:00"
     ]
   },
   {
@@ -33467,9 +33487,9 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-11-12 08:00",
-    "last_seen": "2026-12-25 08:00",
+    "last_seen": "2026-12-28 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -33477,12 +33497,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-11-12",
       "2026-12-22",
-      "2026-12-25"
+      "2026-12-25",
+      "2026-12-28"
     ],
     "lesson_occurrences": [
       "2026-11-12 08:00",
       "2026-12-22 18:00",
-      "2026-12-25 08:00"
+      "2026-12-25 08:00",
+      "2026-12-28 08:00"
     ]
   },
   {
@@ -37319,6 +37341,56 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-25 18:00"
+    ]
+  },
+  {
+    "word": "ngajak",
+    "cn": "约；邀请一起（正式：mengajak）",
+    "en": "invite; ask someone to join (informal)",
+    "root": "ajak",
+    "root_cn": "邀请；叫一起",
+    "example": "Bima sering ngajak kami makan malam bareng setelah pulang kerja.",
+    "example_cn": "比马常约我们下班后一起吃晚饭。（bareng = bersama）",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-28 08:00",
+    "last_seen": "2026-12-28 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-28"
+    ],
+    "lesson_occurrences": [
+      "2026-12-28 08:00"
+    ]
+  },
+  {
+    "word": "ketemuan",
+    "cn": "见面；碰头（正式：bertemu）",
+    "en": "meet up (informal)",
+    "root": "temu",
+    "root_cn": "遇见；碰面",
+    "example": "Besok sore kita ketemuan di dekat pintu selatan taman, yuk.",
+    "example_cn": "明天下午我们在公园南门附近碰头吧。（yuk = ayo）",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-28 08:00",
+    "last_seen": "2026-12-28 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-28"
+    ],
+    "lesson_occurrences": [
+      "2026-12-28 08:00"
     ]
   }
 ];
