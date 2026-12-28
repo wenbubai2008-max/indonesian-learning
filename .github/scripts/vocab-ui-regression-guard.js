@@ -206,10 +206,12 @@ try{
   ok(!controller.includes("['top1000','Top1000'"),'retired Top1000 option must not reappear');
   ok(!controller.includes("['pending-primary','主词库·待学习',libraryCount('pending-primary')]")&&
     !controller.includes("['pending-secondary','第二词库·待学习',libraryCount('pending-secondary')]")&&
-    controller.includes("const NORMAL_KEYS=['personal','master','daily','unknown']"),
-    'both exhausted pending banks must be absent from the vocabulary selector');
-  ok(controller.includes("if(s==='pending-primary'||s==='pending-secondary')return 'master'"),
-    'older pending-bank selections must migrate to the visible master library');
+    !controller.includes("['master','主学习词库'")&&
+    !controller.includes("['personal','个人词库（统一）'")&&
+    controller.includes("const NORMAL_KEYS=['daily','unknown']"),
+    'retired pending/master/personal options must be absent from the vocabulary selector');
+  ok(controller.includes("if(s==='personal'||s==='master'||s==='pending-primary'||s==='pending-secondary')return 'daily'"),
+    'older pending/master/personal selections must migrate to the unified daily library');
   ok(controller.includes("if(key==='unknown'&&$('mode'))$('mode').value='flash'")&&
     controller.includes("activeKey==='unknown'?labelFor()")&&
     controller.includes('点击「翻卡」看中文'),

@@ -1,7 +1,13 @@
 {
   "version": 1,
-  "generated_at": "2026-12-28T14:01:02.689Z",
+  "generated_at": "2026-12-28T14:10:23.139Z",
   "source_updated_at": "2026-12-28T13:53:54.579Z",
+  "personal_bank": {
+    "total": 1662,
+    "mastered": 643,
+    "active": 917,
+    "excluded": 102
+  },
   "taught_total": 1332,
   "confirmed_mastered": 313,
   "needs_reinforcement": 917,
@@ -136,6 +142,7 @@
     }
   ],
   "definitions": {
+    "personal_bank": "统一个人词库（主词库+第二词库+每日已学词去重）及三状态统计",
     "taught_total": "已正式进入每日学习词库的去重词数",
     "confirmed_mastered": "已正式学习且统一状态为mastered",
     "needs_reinforcement": "已正式学习且统一状态仍为active",

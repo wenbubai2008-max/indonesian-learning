@@ -2,12 +2,18 @@ const fs=require('fs'),vm=require('vm');
 const {isDeepStrictEqual}=require('util');
 const ctx={window:{}};vm.createContext(ctx);
 vm.runInContext(fs.readFileSync('data/daily-vocab-data.js','utf8'),ctx,{filename:'data/daily-vocab-data.js'});
+for(const mf of ['data/master-vocab-data.js','data/master-vocab-data-2.js','data/master-vocab-data-3.js','data/master-vocab-secondary.js']){
+  if(fs.existsSync(mf))vm.runInContext(fs.readFileSync(mf,'utf8'),ctx,{filename:mf});
+}
 const daily=Array.isArray(ctx.window.DAILY_VOCAB_DB)?ctx.window.DAILY_VOCAB_DB:[];
 const weakDoc=JSON.parse(fs.readFileSync('data/weakness-sync.json','utf8'));
 const runtime=JSON.parse(fs.readFileSync('data/learning-runtime.json','utf8'));
 const key=s=>String(s||'').trim().toLowerCase();
 const taught=new Map();
 for(const x of daily){const k=key(x&&x.word);if(k&&!taught.has(k))taught.set(k,x)}
+const personalSet=new Set(taught.keys());
+for(const x of (ctx.window.MASTER_VOCAB_DB||[])){const k=key(Array.isArray(x)?x[0]:x&&x.word);if(k)personalSet.add(k);}
+for(const x of (ctx.window.SECONDARY_MASTER_VOCAB_DB||ctx.window.MASTER_VOCAB_SECONDARY_DB||[])){const k=key(Array.isArray(x)?x[0]:x&&x.word);if(k)personalSet.add(k);}
 const weak=weakDoc&&weakDoc.words&&typeof weakDoc.words==='object'?weakDoc.words:{};
 let mastered=0,active=0,unverified=0,excluded=0;
 for(const k of taught.keys()){
@@ -16,6 +22,14 @@ for(const k of taught.keys()){
   else if(s&&s.status==='mastered')mastered++;
   else active++;
 }
+let pMastered=0,pActive=0,pExcluded=0;
+for(const k of personalSet){
+  const s=weak[k];
+  if(s&&Array.isArray(s.reasons)&&s.reasons.includes('training_excluded'))pExcluded++;
+  else if(s&&s.status==='mastered')pMastered++;
+  else pActive++;
+}
+const personalBank={total:personalSet.size,mastered:pMastered,active:pActive,excluded:pExcluded};
 const total=taught.size;
 const primaryMasterTotal=Number(runtime.stats&&runtime.stats.primary_master_unique||0);
 const primaryTaughtUnique=Number(runtime.stats&&runtime.stats.primary_taught_unique||0);
@@ -47,7 +61,7 @@ if(phaseOn){
   }
 }
 const focus=(Array.isArray(runtime.focus_pool)?runtime.focus_pool:[]).slice(0,8).map(x=>({word:String(x[0]||''),score:Number(x[1]||0),signals:Array.isArray(x[2])?x[2]:[],wrong_count:Math.max(0,Number(x[3]||0)),last_wrong:String(x[4]||''),last_review:String(x[5]||''),cn:String(x[6]||'')}));
-const out={version:1,generated_at:new Date().toISOString(),source_updated_at:weakDoc.updated_at||'',taught_total:total,confirmed_mastered:mastered,needs_reinforcement:active,excluded_from_training:excluded,unverified,mastery_percent:total?Math.round(mastered/total*1000)/10:0,primary_master_total:primaryMasterTotal,primary_taught_unique:primaryTaughtUnique,primary_unlearned_total:primaryUnlearnedTotal,primary_coverage_percent:primaryCoveragePercent,primary_eligible_new_total:primaryEligibleNewTotal,secondary_eligible_new_total:secondaryEligibleNewTotal,active_master_pool:activeMasterPool,review_phase:{active:phaseOn,activated_at:phaseOn?String(phaseDoc.activated_at):'',goals:phaseGoals},focus_total:Number(runtime.stats&&runtime.stats.focus_pool_total_full||0),focus_words:focus,definitions:{taught_total:'已正式进入每日学习词库的去重词数',confirmed_mastered:'已正式学习且统一状态为mastered',needs_reinforcement:'已正式学习且统一状态仍为active',excluded_from_training:'主动退出所有训练，不属于真实掌握',unverified:'已正式学习但尚无足够统一状态证据',mastery_percent:'confirmed_mastered / taught_total；仅表示已学词中的确认掌握比例',primary_taught_unique:'977主词库中已经正式进入每日学习的去重词数',primary_unlearned_total:'977主词库中尚未正式进入每日学习的词数',primary_coverage_percent:'primary_taught_unique / primary_master_total',primary_eligible_new_total:'977主词库尚未学习词中，当前同时满足新词资格规则的数量',secondary_eligible_new_total:'第二词库中当前符合新词资格且尚未正式学习的数量',active_master_pool:'当前教学使用的词库；secondary_bipa 表示已切换至第二词库，exhausted 表示新词已学完',review_phase:'复习阶段是否已生效（data/review-phase.json），以及待强化词按已确认目标（data/vocab-goals.json）的分布；只用于显示'}};
+const out={version:1,generated_at:new Date().toISOString(),source_updated_at:weakDoc.updated_at||'',personal_bank:personalBank,taught_total:total,confirmed_mastered:mastered,needs_reinforcement:active,excluded_from_training:excluded,unverified,mastery_percent:total?Math.round(mastered/total*1000)/10:0,primary_master_total:primaryMasterTotal,primary_taught_unique:primaryTaughtUnique,primary_unlearned_total:primaryUnlearnedTotal,primary_coverage_percent:primaryCoveragePercent,primary_eligible_new_total:primaryEligibleNewTotal,secondary_eligible_new_total:secondaryEligibleNewTotal,active_master_pool:activeMasterPool,review_phase:{active:phaseOn,activated_at:phaseOn?String(phaseDoc.activated_at):'',goals:phaseGoals},focus_total:Number(runtime.stats&&runtime.stats.focus_pool_total_full||0),focus_words:focus,definitions:{personal_bank:'统一个人词库（主词库+第二词库+每日已学词去重）及三状态统计',taught_total:'已正式进入每日学习词库的去重词数',confirmed_mastered:'已正式学习且统一状态为mastered',needs_reinforcement:'已正式学习且统一状态仍为active',excluded_from_training:'主动退出所有训练，不属于真实掌握',unverified:'已正式学习但尚无足够统一状态证据',mastery_percent:'confirmed_mastered / taught_total；仅表示已学词中的确认掌握比例',primary_taught_unique:'977主词库中已经正式进入每日学习的去重词数',primary_unlearned_total:'977主词库中尚未正式进入每日学习的词数',primary_coverage_percent:'primary_taught_unique / primary_master_total',primary_eligible_new_total:'977主词库尚未学习词中，当前同时满足新词资格规则的数量',secondary_eligible_new_total:'第二词库中当前符合新词资格且尚未正式学习的数量',active_master_pool:'当前教学使用的词库；secondary_bipa 表示已切换至第二词库，exhausted 表示新词已学完',review_phase:'复习阶段是否已生效（data/review-phase.json），以及待强化词按已确认目标（data/vocab-goals.json）的分布；只用于显示'}};
 if(mastered+active+excluded+unverified!==total)throw new Error('Profile partition mismatch');
 // The profile is a derived view; a recovery check alone must not invalidate site caches.
 const oldProfilePath='data/vocab-profile.json';
