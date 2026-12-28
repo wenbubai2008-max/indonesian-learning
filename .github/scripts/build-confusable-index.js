@@ -417,10 +417,41 @@ function buildIndex(options = {}) {
     : 9999;
 
   if (!force && prev && prev.version === SCHEMA_VERSION && prev.vocab_fingerprint === vocabFingerprint && prevDays < RESCAN_DAYS) {
+    const freshStatus = {};
+    for (const g of (prev.groups || [])) {
+      for (const w of (g.words || [])) {
+        if (freshStatus[w]) continue;
+        const r = pool.get(w);
+        if (!r) continue;
+        const st = r.excluded ? 'e' : (r.status === 'mastered' ? 'm' : (r.taught ? 't' : 'u'));
+        const entry = { s: st };
+        if (r.cn) entry.cn = r.cn.split(/[；;。]/)[0].slice(0, 32);
+        if (r.wrong_count > 0) entry.wc = r.wrong_count;
+        if (r.last_wrong) entry.lw = r.last_wrong.slice(0, 10);
+        freshStatus[w] = entry;
+      }
+    }
+    const freshExcluded = allWords.filter(r => r.excluded).length;
+    if (JSON.stringify(freshStatus) === JSON.stringify(prev.word_status || {}) && freshExcluded === Number(prev.stats && prev.stats.excluded_count)) {
+      return {
+        changed: false,
+        mode: 'noop_up_to_date',
+        index: prev
+      };
+    }
+    const updated = Object.assign({}, prev, {
+      generated_at: today,
+      stats: Object.assign({}, prev.stats, { excluded_count: freshExcluded }),
+      word_status: freshStatus
+    });
+    if (!dryRun) {
+      fs.mkdirSync(path.dirname(outPath), { recursive: true });
+      fs.writeFileSync(outPath, JSON.stringify(updated) + '\n', 'utf8');
+    }
     return {
-      changed: false,
-      mode: 'noop_up_to_date',
-      index: prev
+      changed: true,
+      mode: 'status_refresh',
+      index: updated
     };
   }
 

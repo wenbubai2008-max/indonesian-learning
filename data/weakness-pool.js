@@ -310,8 +310,14 @@
     if(Object.keys(d).length)localStorage.setItem(LEGACY_DISMISSED,JSON.stringify(d));else localStorage.removeItem(LEGACY_DISMISSED);
     if(changed)save(pool);return restored;
   }
+  function unifiedStatus(word){
+    const rec=get(word);
+    if(isExcludedRecord(rec))return 'excluded';
+    if(rec&&rec.status==='mastered')return 'mastered';
+    return 'active';
+  }
   function exportActive(){return list('active').map(function(x){return Object.assign({},x);});}
 
-  window.WeaknessPool={KEY:KEY,norm:norm,migrate:migrate,get:get,all:all,isExcluded:isExcluded,exclusionKind:exclusionKind,listExcluded:function(){return all().filter(isExcludedRecord);},updateTrainingBatch:updateTrainingBatch,listActive:function(){return list('active');},listMastered:function(){return list('mastered');},listListeningWeak:listeningWeak,activeMap:activeMap,focusMap:focusMap,isActive:isActive,markUnknown:markUnknown,enrich:enrich,markWeak:markWeak,markMastered:markMastered,markKnown:markKnown,reactivate:reactivate,removeReasons:removeReasons,importRecord:importRecord,importRecords:importRecords,recordPractice:recordPractice,recordLessonWrong:recordLessonWrong,recordListening:recordListening,syncSignals:syncSignals,primaryReason:primaryReason,restoreDismissed:restoreDismissed,exportActive:exportActive};
+  window.WeaknessPool={KEY:KEY,norm:norm,migrate:migrate,get:get,all:all,isExcluded:isExcluded,unifiedStatus:unifiedStatus,exclusionKind:exclusionKind,listExcluded:function(){return all().filter(isExcludedRecord);},updateTrainingBatch:updateTrainingBatch,listActive:function(){return list('active');},listMastered:function(){return list('mastered');},listListeningWeak:listeningWeak,activeMap:activeMap,focusMap:focusMap,isActive:isActive,markUnknown:markUnknown,enrich:enrich,markWeak:markWeak,markMastered:markMastered,markKnown:markKnown,reactivate:reactivate,removeReasons:removeReasons,importRecord:importRecord,importRecords:importRecords,recordPractice:recordPractice,recordLessonWrong:recordLessonWrong,recordListening:recordListening,syncSignals:syncSignals,primaryReason:primaryReason,restoreDismissed:restoreDismissed,exportActive:exportActive};
   migrate();
 })();

@@ -135,7 +135,11 @@
   // 2026-11-16 (user decision): when both banks are used up (runtime active_master_pool 'exhausted') the card says the
   // new words are finished instead of showing a bare 0.
   function pendingPoolStat(data){
-    if(data.active_master_pool==='exhausted')return {label:'新词（现在是复习阶段）',count:'已学完'};
+    if(data.active_master_pool==='exhausted'){
+      const rem=Number(data.eligible_new_total);
+      if(Number.isFinite(rem)&&rem>0)return {label:'当前合法待学新词',count:rem};
+      return {label:'新词（现在是复习阶段）',count:'已学完'};
+    }
     const secondary=data.active_master_pool==='secondary_bipa';
     const count=Number(secondary?data.secondary_eligible_new_total:data.primary_eligible_new_total);
     return {label:secondary?'第二词库当前待学习':'主词库当前待学习',

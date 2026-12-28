@@ -1,15 +1,18 @@
 {
-  "version": 1,
+  "version": 2,
   "master_total": 977,
+  "status_priority": ["excluded", "mastered", "active"],
   "semantics": {
-    "mastered": "已掌握：用户明确会了；不得作为新词或重点复习词。",
-    "active": "待掌握：当前模糊/不会/陌生/答错；是否属于新词或复习词还要看 daily-vocab。",
+    "excluded": "退出训练（training_excluded）：主动排除所有主动训练与常规复习，不得自动重新激活。",
+    "mastered": "已掌握：用户明确会了；不得作为新词、重点复习或专项训练常规候选，课文自然出现或易混词对照不改变掌握状态。",
+    "active": "待强化：模糊/不会/陌生/答错/尚未掌握；未正式教过且符合新词资格时按新词学习，已正式教过时按复习处理。",
     "daily_vocab": "已正式教过：只表示进过每日课程，不等于已经掌握。"
   },
   "selection": {
-    "new_word": "master ∩ active ∩ NOT daily-vocab",
+    "personal_bank": "主词库（977）∪ 第二词库（191）∪ 每日正式学习词汇（daily-vocab）去重集合",
+    "new_word": "active ∩ NOT daily-vocab（含合法主题新词、人工标记陌生词及重新激活的课前已掌握词）",
     "review_word": "active ∩ daily-vocab",
-    "excluded": "mastered",
-    "note": "同一词不得同时进入新词和复习词。模糊/不会但从未正式教过的主词库词，按新词学习；已经正式教过仍 active 的词，按复习处理。"
+    "excluded": "excluded ∪ mastered（不进入主动新词与重点复习）",
+    "note": "同一词不得同时进入新词和复习词。原主词库中课前已掌握但未正式学习的词，若被重新标为 active（待强化），可作为合法新词进入课程一次，教完后纳入 daily-vocab 与常规复习。"
   }
 }

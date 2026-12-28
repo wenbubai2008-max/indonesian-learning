@@ -142,5 +142,15 @@ t('health report section 3d counts declared review words and focus words re-used
   assert.deepStrictEqual(r.rows, [{ date: '2026-10-08', review_words: 1, focus_in_text: 3, dialogue: true }]);
   assert.strictEqual(r.focus_covered_7d, 3);
 });
+t('7-day consecutive extensive reading schedule from 2026-12-25: scheduled days pass, unscheduled days and duplicate days fail', () => {
+  const { isScheduledExtensiveReadingDate } = require('./publish-extensive-reading-candidate');
+  const days = ['2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31'];
+  assert.deepStrictEqual(days.map(d => isScheduledExtensiveReadingDate(d)), [true, false, true, false, true, false, true]);
+  writeCurrent('2026-12-25');
+  fs.writeFileSync(path.join(tmp, 'cand26.json'), JSON.stringify(article({ id: 'er-20261226-x', date: '2026-12-26', source_date: '2026-12-26' })));
+  throwsRelease(() => quiet(() => check(tmp, '2026-12-26', 'cand26.json')), /not a scheduled extensive reading day/);
+  fs.writeFileSync(path.join(tmp, 'cand25.json'), JSON.stringify(article({ id: 'er-20261225-dup', date: '2026-12-25', source_date: '2026-12-25' })));
+  throwsRelease(() => quiet(() => check(tmp, '2026-12-25', 'cand25.json')), /already published/);
+});
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`extensive reading tests: ${passed} passed`);
