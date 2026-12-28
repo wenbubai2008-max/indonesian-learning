@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28T13:53:54.579Z",
+  "updated_at": "2026-12-28T14:59:47.711Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-28T13:53:43.441Z",
+      "updated_at": "2026-12-28T14:59:37.385Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -8496,9 +8496,12 @@
     "pendapat": {
       "word": "pendapat",
       "status": "active",
-      "updated_at": "2026-12-28T02:10:03.454Z",
+      "updated_at": "2026-12-28T14:24:09.719Z",
       "display": "pendapat",
-      "cn": "观点",
+      "cn": "意见；看法",
+      "root": "dapat",
+      "root_cn": "得到；能够",
+      "last_review": "2026-12-28T14:24:09.695Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-28",
       "session": "08:00",
@@ -8507,7 +8510,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 0
+      "right_streak": 1
     },
     "ancaman": {
       "word": "ancaman",
@@ -34202,6 +34205,56 @@
       ],
       "wrong_count": 0,
       "right_streak": 2
+    },
+    "kedai": {
+      "word": "kedai",
+      "status": "active",
+      "updated_at": "2026-12-28T14:10:27.639Z",
+      "display": "kedai",
+      "cn": "店铺",
+      "source": "每日学习阅读",
+      "source_date": "2026-12-28",
+      "session": "19:00",
+      "reasons": [
+        "manual_unknown"
+      ],
+      "wrong_count": 0,
+      "right_streak": 0
+    },
+    "batalin": {
+      "word": "batalin",
+      "status": "active",
+      "updated_at": "2026-12-28T14:24:00.273Z",
+      "display": "batalin",
+      "cn": "取消（约定）（正式：membatalkan）",
+      "root": "batal",
+      "root_cn": "取消；作废",
+      "last_wrong": "2026-12-28T14:20:00.497Z",
+      "last_review": "2026-12-28T14:24:00.248Z",
+      "source": "课程小测",
+      "source_date": "2026-12-28",
+      "session": "18:00",
+      "reasons": [
+        "lesson_wrong"
+      ],
+      "wrong_count": 1,
+      "right_streak": 1
+    },
+    "ketemuan": {
+      "word": "ketemuan",
+      "status": "active",
+      "updated_at": "2026-12-28T14:24:21.819Z",
+      "display": "ketemuan",
+      "cn": "见面；碰头（正式：bertemu）",
+      "root": "temu",
+      "root_cn": "遇见；碰面",
+      "last_wrong": "2026-12-28T14:24:21.793Z",
+      "last_review": "2026-12-28T14:24:21.793Z",
+      "reasons": [
+        "quick_wrong"
+      ],
+      "wrong_count": 1,
+      "right_streak": 0
     }
   }
 }
