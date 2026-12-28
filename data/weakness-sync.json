@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T16:42:27.338Z",
+  "updated_at": "2026-12-28T02:57:36.829Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-27T16:42:16.698Z",
+      "updated_at": "2026-12-28T02:00:18.182Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -6738,13 +6738,13 @@
     "mengenali": {
       "word": "mengenali",
       "status": "active",
-      "updated_at": "2026-12-25T14:23:34.594Z",
+      "updated_at": "2026-12-28T02:56:27.982Z",
       "display": "mengenali",
       "cn": "辨认、识别",
       "root": "kenal",
       "root_cn": "认识；熟悉",
       "last_wrong": "2026-12-24T07:39:23.905Z",
-      "last_review": "2026-12-25T14:23:34.569Z",
+      "last_review": "2026-12-28T02:56:27.952Z",
       "source": "课程自检",
       "source_date": "2026-10-16",
       "session": "18:00",
@@ -6754,7 +6754,7 @@
         "quick_wrong"
       ],
       "wrong_count": 7,
-      "right_streak": 1
+      "right_streak": 2
     },
     "majalah": {
       "word": "majalah",
@@ -8496,10 +8496,15 @@
     "pendapat": {
       "word": "pendapat",
       "status": "active",
-      "updated_at": "2026-10-14T07:00:48.703Z",
+      "updated_at": "2026-12-28T02:10:03.454Z",
       "display": "pendapat",
+      "cn": "观点",
+      "source": "每日学习阅读",
+      "source_date": "2026-12-28",
+      "session": "08:00",
       "reasons": [
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "manual_unknown"
       ],
       "wrong_count": 0,
       "right_streak": 0
@@ -8697,19 +8702,18 @@
     "akal": {
       "word": "akal",
       "status": "active",
-      "updated_at": "2026-12-20T14:12:04.522Z",
+      "updated_at": "2026-12-28T02:56:09.312Z",
       "display": "akal",
       "cn": "智慧",
       "root": "akal",
       "root_cn": "智慧；头脑",
       "last_wrong": "2026-12-15T14:56:30.703Z",
-      "last_review": "2026-12-20T14:12:04.500Z",
+      "last_review": "2026-12-28T02:56:09.264Z",
       "reasons": [
-        "memory_fuzzy",
-        "quick_wrong"
+        "memory_fuzzy"
       ],
       "wrong_count": 2,
-      "right_streak": 2
+      "right_streak": 3
     },
     "kolam": {
       "word": "kolam",
@@ -14098,8 +14102,11 @@
     "kesempatan": {
       "word": "kesempatan",
       "status": "mastered",
-      "updated_at": "2026-10-19T06:06:59.521Z",
+      "updated_at": "2026-12-28T02:11:35.808Z",
       "display": "kesempatan",
+      "cn": "机会；时机",
+      "root": "sempat",
+      "root_cn": "有空；来得及；有机会",
       "last_review": "2026-10-19T06:06:59.459Z",
       "last_mastered": "2026-09-12T14:13:56.569Z",
       "reasons": [],
@@ -20728,22 +20735,21 @@
     "sering": {
       "word": "sering",
       "status": "active",
-      "updated_at": "2026-12-20T14:11:38.619Z",
+      "updated_at": "2026-12-28T02:56:00.018Z",
       "display": "sering",
       "cn": "经常",
       "root": "sering",
       "root_cn": "经常",
       "last_wrong": "2026-12-16T14:47:08.304Z",
-      "last_review": "2026-12-20T14:11:38.596Z",
+      "last_review": "2026-12-28T02:55:59.964Z",
       "last_mastered": "2026-09-12T16:53:06.764Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
-        "bipa_secondary_fuzzy",
-        "quick_wrong"
+        "bipa_secondary_fuzzy"
       ],
       "wrong_count": 1,
-      "right_streak": 2
+      "right_streak": 3
     },
     "kadang": {
       "word": "kadang",
@@ -30203,13 +30209,13 @@
     "saking": {
       "word": "saking",
       "status": "active",
-      "updated_at": "2026-12-25T14:23:46.946Z",
+      "updated_at": "2026-12-28T02:56:31.906Z",
       "display": "saking",
       "cn": "太……以至于；由于非常……",
       "root": "saking",
       "root_cn": "由于太……",
       "last_wrong": "2026-12-24T14:21:59.024Z",
-      "last_review": "2026-12-25T14:23:46.914Z",
+      "last_review": "2026-12-28T02:56:31.884Z",
       "source": "课程小测",
       "source_date": "2026-11-04",
       "session": "08:00",
@@ -30220,7 +30226,7 @@
         "quick_wrong"
       ],
       "wrong_count": 3,
-      "right_streak": 1
+      "right_streak": 2
     },
     "mengintai": {
       "word": "mengintai",
@@ -30533,23 +30539,23 @@
     "menerapkan": {
       "word": "menerapkan",
       "status": "active",
-      "updated_at": "2026-11-29T03:47:08.241Z",
+      "updated_at": "2026-12-28T02:18:40.551Z",
       "display": "menerapkan",
       "cn": "应用；实施；推行",
       "root": "terap",
       "root_cn": "应用；实施（词根少单独使用）",
-      "last_wrong": "2026-10-22T01:57:32.245Z",
-      "last_review": "2026-11-29T03:47:08.174Z",
-      "source": "课程小测",
-      "source_date": "2026-10-21",
-      "session": "18:00",
+      "last_wrong": "2026-12-28T02:18:40.518Z",
+      "last_review": "2026-12-28T02:18:40.518Z",
+      "source": "课程回想",
+      "source_date": "2026-12-28",
+      "session": "08:00",
       "reasons": [
         "bipa_secondary_dont",
         "lesson_wrong",
         "memory_dont"
       ],
-      "wrong_count": 3,
-      "right_streak": 4
+      "wrong_count": 4,
+      "right_streak": 0
     },
     "aset": {
       "word": "aset",
@@ -31996,8 +32002,11 @@
     "menurut": {
       "word": "menurut",
       "status": "mastered",
-      "updated_at": "2026-10-15T04:09:51.014Z",
+      "updated_at": "2026-12-28T02:11:02.309Z",
       "display": "menurut",
+      "cn": "根据；依……看",
+      "root": "turut",
+      "root_cn": "跟随；顺着",
       "last_review": "2026-10-15T04:09:50.971Z",
       "last_mastered": "2026-10-15T04:09:50.971Z",
       "reasons": [],
@@ -34055,18 +34064,16 @@
     "perpanjang sewa": {
       "word": "perpanjang sewa",
       "status": "active",
-      "updated_at": "2026-12-20T14:12:28.323Z",
+      "updated_at": "2026-12-28T02:56:19.968Z",
       "display": "perpanjang sewa",
       "cn": "续租（正式：memperpanjang masa sewa）",
       "root": "panjang + sewa",
       "root_cn": "长＋租赁",
       "last_wrong": "2026-12-16T14:46:20.067Z",
-      "last_review": "2026-12-20T14:12:28.302Z",
-      "reasons": [
-        "quick_wrong"
-      ],
+      "last_review": "2026-12-28T02:56:19.913Z",
+      "reasons": [],
       "wrong_count": 1,
-      "right_streak": 2
+      "right_streak": 3
     },
     "keran": {
       "word": "keran",
@@ -34176,12 +34183,12 @@
     "mengerem": {
       "word": "mengerem",
       "status": "active",
-      "updated_at": "2026-12-25T14:26:56.423Z",
+      "updated_at": "2026-12-28T02:57:26.119Z",
       "display": "mengerem",
       "cn": "刹车；踩刹车；制动",
       "root": "rem",
       "root_cn": "刹车；制动",
-      "last_review": "2026-12-25T14:26:56.398Z",
+      "last_review": "2026-12-28T02:57:26.091Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-25",
       "session": "08:00",
@@ -34189,7 +34196,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 1
+      "right_streak": 2
     }
   }
 }
