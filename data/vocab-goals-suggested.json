@@ -4,13 +4,13 @@
  "note": "阶段一旁路观察：只做统计和建议，不被选词、复习排程、掌握判定或课程生成读取。",
  "counts": {
   "all": {
-   "use": 1183,
+   "use": 1186,
    "recognize": 113,
    "unsure": 33,
    "fast": 137
   },
   "active": {
-   "use": 742,
+   "use": 743,
    "recognize": 97,
    "unsure": 31,
    "fast": 51
@@ -12203,6 +12203,33 @@
    "fast": false,
    "by": "rule",
    "status": "other",
+   "why": [
+    "课程里出现的派生词或常用表达"
+   ]
+  },
+  "wacana": {
+   "goal": "use",
+   "fast": false,
+   "by": "rule",
+   "status": "other",
+   "why": [
+    "课程里出现的派生词或常用表达"
+   ]
+  },
+  "batalin": {
+   "goal": "use",
+   "fast": false,
+   "by": "rule",
+   "status": "other",
+   "why": [
+    "课程里出现的派生词或常用表达"
+   ]
+  },
+  "pendapat": {
+   "goal": "use",
+   "fast": false,
+   "by": "rule",
+   "status": "active",
    "why": [
     "课程里出现的派生词或常用表达"
    ]
