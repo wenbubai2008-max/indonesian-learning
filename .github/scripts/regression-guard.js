@@ -20,6 +20,13 @@ const PLITE = d => (RPH && typeof RPH.pmLite === 'function') ? RPH.pmLite(PHASE,
 const ALITE = d => (RPH && typeof RPH.amLite === 'function') ? RPH.amLite(PHASE, d) : null;
 // 2026-11-17 (§57): from am_zh2id.from a review-phase AM's review-quiz item may be a 中文→选印尼语 item whose target is review_vocab.
 const AZH = d => !!(RPH && typeof RPH.amZh2id === 'function' && RPH.amZh2id(PHASE, d));
+// Fixed AM output is retired on the configured am_confusable date; old pinned trees and earlier lessons keep the old contract.
+const ACONF = d => !!(RPH && typeof RPH.amConfusable === 'function' && RPH.amConfusable(PHASE, d));
+function amOutputCanonical(lesson, d){
+  if(ACONF(d)) return lesson.output === undefined; // confusable_pair is optional; never resurrect output.
+  const output = lesson.output || {};
+  return Boolean(String(output.task || '').trim() && String(output.reference_answer || '').trim() && String(output.reference_cn || '').trim());
+}
 const failures = [];
 const warnings = [];
 const passes = [];
@@ -128,7 +135,7 @@ function validateRecentDailyWindow(){
           ok(realReviewQuiz,`recent AM ${d}: at least one quiz answer is truly in review_vocab`);
         }
         ok(Array.isArray(x.review)&&x.review.length===3,`recent AM ${d}: final review canonical`);
-        ok(Boolean(x.output&&x.output.task&&x.output.reference_answer&&x.output.reference_cn),`recent AM ${d}: output canonical`);
+        ok(amOutputCanonical(x,d),ACONF(d)?`recent AM ${d}: retired output absent`:`recent AM ${d}: output canonical`);
         if(d>='2026-09-26'){
           const prev=new Date(d+'T00:00:00Z');prev.setUTCDate(prev.getUTCDate()-1);const pd=prev.toISOString().slice(0,10);
           const pp='data/daily/'+pd+'-pm.json';
@@ -248,8 +255,7 @@ function validateLatestAm(){
   });
   ok(reviewQuizCount >= 1, `latest AM ${date}: quiz includes at least one review item`);
 
-  const output = am.output || {};
-  ok(Boolean(String(output.task || '').trim() && String(output.reference_answer || '').trim() && String(output.reference_cn || '').trim()), `latest AM ${date}: active output has task + answer + Chinese`);
+  ok(amOutputCanonical(am,date), ACONF(date) ? `latest AM ${date}: retired output absent` : `latest AM ${date}: active output has task + answer + Chinese`);
 
   // Hard freshness/de-dup gates: yesterday's PM new words must never return as today's AM new words.
   const prevDateObj = new Date(date + 'T00:00:00Z');
@@ -1333,6 +1339,13 @@ try {
   if(process.env.GUARD_BASELINE_TREE!=='1'){
     const rp=JSON.parse(read('data/review-phase.json'));
     ok(rp&&rp.am_confusable&&rp.am_confusable.from==='2026-12-28'&&rp.pm_interact&&rp.pm_interact.from==='2026-12-28','review-phase.json enables am_confusable and pm_interact from 2026-12-28');
+    // Boundary regression: neither the historical output requirement nor the new retirement rule may regress.
+    const legacyOutput={task:'task',reference_answer:'answer',reference_cn:'中文'};
+    ok(amOutputCanonical({output:legacyOutput},'2026-12-27')&&!amOutputCanonical({},'2026-12-27')&&
+      !amOutputCanonical({output:{task:'task'}},'2026-12-27')&&amOutputCanonical({},'2026-12-28')&&
+      amOutputCanonical({confusable_pair:{}},'2026-12-28')&&!amOutputCanonical({output:legacyOutput},'2026-12-28')&&
+      !amOutputCanonical({output:null},'2026-12-28')&&amOutputCanonical({},'2026-12-29'),
+      'AM fixed output is required before 2026-12-28 and forbidden from that date; omitted confusable_pair is valid');
     const cidx=JSON.parse(read('data/confusable-words-index.json'));
     ok(cidx&&cidx.stats&&cidx.stats.total_unique_pool>1000&&cidx.stats.total_unique_pool<=2000&&cidx.stats.source_counts&&cidx.stats.source_counts.bipa_catalog===undefined&&cidx.stats.by_type&&cidx.stats.by_type.look_sound>0&&cidx.stats.by_type.near_synonym>0&&cidx.stats.by_type.same_root>0&&cidx.stats.by_type.oral_standard>0,'confusable-words-index.json covers bounded primary+secondary+taught pool (no untaught outside sources) and all 4 relation types');
     ok(!indexHtml.includes('confusable-words-index.json'),'homepage never loads confusable-words-index.json');
