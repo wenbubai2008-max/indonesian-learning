@@ -167,6 +167,13 @@ if(handoff.phase==='secondary'&&unfamiliarNewFull.length){
   newFull=[...unfamiliarNewFull.filter(w=>!existing.has(key(w))),...newFull];
   if(activeMasterPool==='exhausted')activeMasterPool='secondary_bipa';
 }
+// Reactivated pre-mastered primary words (2026-12-28): if any of the 330 pre-mastered primary words
+// are marked back to active (待强化), surface them into new_pool so lessons can teach them once
+// and move them into daily-vocab/review_pool, without reverting master_handoff back to primary.
+if(handoff.phase==='secondary'&&primaryNewFull.length){
+  const existing=new Set(newFull.map(key));
+  newFull=[...primaryNewFull.filter(w=>!existing.has(key(w))),...newFull];
+}
 // Theme new words (2026-11-21, user decision): the next few untaught words of the user-approved theme-week lists
 // (data/theme-words.json) go first, a couple at a time; see theme-word-pool.js. Not part of the 977/BIPA counts.
 const themeDoc=fs.existsSync('data/theme-words.json')?JSON.parse(fs.readFileSync('data/theme-words.json','utf8')):{weeks:[]};
@@ -183,7 +190,7 @@ if(themePool.release.length){
 const newDontFull=[],newFuzzyFull=[],newUnclassifiedFull=[];
 for(const w of newFull){
   let cls=newMemoryClass(weakMap.get(key(w)));
-  if(cls==='unclassified'&&themeReleaseKeys.has(key(w)))cls='dont'; // approved theme words are new to the user
+  if(cls==='unclassified'&&(themeReleaseKeys.has(key(w))||primarySet.has(key(w))))cls='dont'; // approved theme words or reactivated primary words
   if(cls==='dont')newDontFull.push(w);
   else if(cls==='fuzzy')newFuzzyFull.push(w);
   else newUnclassifiedFull.push(w);
