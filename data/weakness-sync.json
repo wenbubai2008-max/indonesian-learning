@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28T02:57:36.829Z",
+  "updated_at": "2026-12-28T04:54:54.733Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -9013,8 +9013,10 @@
     "kendaraan": {
       "word": "kendaraan",
       "status": "mastered",
-      "updated_at": "2026-10-19T06:02:15.639Z",
+      "updated_at": "2026-12-28T04:54:22.048Z",
       "display": "kendaraan",
+      "cn": "车辆；交通工具",
+      "root": "kendara",
       "last_review": "2026-10-19T06:02:15.576Z",
       "last_mastered": "2026-09-12T14:13:49.676Z",
       "reasons": [],
@@ -13043,8 +13045,9 @@
     "mematikan": {
       "word": "mematikan",
       "status": "mastered",
-      "updated_at": "2026-10-14T07:00:54.395Z",
+      "updated_at": "2026-12-28T04:54:44.423Z",
       "display": "mematikan",
+      "cn": "关掉",
       "last_review": "2026-09-12T14:13:54.913Z",
       "last_mastered": "2026-09-12T14:13:54.913Z",
       "reasons": [],
@@ -15419,8 +15422,9 @@
     "pariwisata": {
       "word": "pariwisata",
       "status": "active",
-      "updated_at": "2026-10-14T07:00:58.095Z",
+      "updated_at": "2026-12-28T04:52:16.142Z",
       "display": "pariwisata",
+      "cn": "游客",
       "reasons": [
         "memory_fuzzy"
       ],
