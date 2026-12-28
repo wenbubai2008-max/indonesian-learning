@@ -65,11 +65,42 @@ test('A2: All 4 confusable relation types populated and mechanical junk pairs bl
 });
 
 test('A3: Incremental update & 30-day periodic rescan guard avoids unnecessary full rebuilds', () => {
-  const res = buildIndex({ dryRun: true, force: false });
-  assert.strictEqual(res.mode, 'noop_up_to_date', 'unchanged vocab + fresh timestamp skips rebuild');
-  const forced = buildIndex({ dryRun: true, force: true });
-  assert.strictEqual(forced.mode, 'full_scan', 'force triggers full rebuild');
-  assert.ok(forced.index.vocab_fingerprint && forced.index.vocab_fingerprint.length >= 12);
+  // The live vocabulary can legitimately change during Sync, before the index is rebuilt.
+  // Exercise every maintenance mode against an isolated, deterministic word bank and index.
+  const root = fs.mkdtempSync(path.join(require('os').tmpdir(), 'confusable-maintenance-'));
+  try {
+    const dataDir = path.join(root, 'data');
+    fs.mkdirSync(dataDir, { recursive: true });
+    const bank = path.join(dataDir, 'master-vocab-data.js');
+    const outPath = path.join(dataDir, 'confusable-words-index.json');
+    const today = '2026-12-28';
+    const words = [['mengenai', '关于'], ['mengenali', '辨认'], ['memilih', '选择']];
+    const writeBank = () => fs.writeFileSync(bank, 'window.MASTER = ' + JSON.stringify(words) + ';');
+    writeBank();
+    const initial = buildIndex({ root, outPath, today });
+    assert.strictEqual(initial.mode, 'full_scan', 'no previous index requires a full scan');
+    assert.ok(initial.index.vocab_fingerprint && initial.index.vocab_fingerprint.length >= 12);
+    const before = fs.readFileSync(outPath, 'utf8');
+    const noop = buildIndex({ root, outPath, today });
+    assert.strictEqual(noop.mode, 'noop_up_to_date', 'unchanged vocab + fresh timestamp skips rebuild');
+    assert.strictEqual(noop.changed, false);
+    assert.strictEqual(fs.readFileSync(outPath, 'utf8'), before, 'no-op leaves index byte-for-byte unchanged');
+    words.push(['memilah', '分类']);
+    writeBank();
+    const incremental = buildIndex({ root, outPath, today });
+    assert.strictEqual(incremental.mode, 'incremental', 'a changed word bank triggers incremental update');
+    assert.ok(incremental.index.word_hashes.memilah, 'new word is included in the fingerprint');
+    assert.notStrictEqual(incremental.index.vocab_fingerprint, initial.index.vocab_fingerprint);
+    assert.strictEqual(incremental.index.last_full_scan_at, today, 'incremental update preserves full-scan date');
+    assert.strictEqual(buildIndex({ root, outPath, today, dryRun: true }).mode, 'noop_up_to_date');
+    assert.strictEqual(buildIndex({ root, outPath, today, force: true, dryRun: true }).mode, 'full_scan', 'force triggers full rebuild');
+    assert.strictEqual(buildIndex({ root, outPath, today: '2027-01-26', dryRun: true }).mode, 'noop_up_to_date', '29 days does not force periodic rebuild');
+    const periodic = buildIndex({ root, outPath, today: '2027-01-27', dryRun: true });
+    assert.strictEqual(periodic.mode, 'full_scan', '30 days triggers periodic full rebuild');
+    assert.strictEqual(periodic.index.last_full_scan_at, '2027-01-27');
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test('A4: Daily ranker prioritizes real confusion > 14d fresh errors > 7d focus > long-term weak > unexplained', () => {
