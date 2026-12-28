@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28T04:54:54.733Z",
+  "updated_at": "2026-12-28T13:53:54.579Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -72,7 +72,7 @@
     "nagih": {
       "word": "nagih",
       "status": "active",
-      "updated_at": "2026-12-28T02:00:18.182Z",
+      "updated_at": "2026-12-28T13:53:43.441Z",
       "display": "nagih",
       "cn": "催；催款；讨要欠款（口语）",
       "root": "tagih",
@@ -6481,13 +6481,13 @@
     "menderita": {
       "word": "menderita",
       "status": "active",
-      "updated_at": "2026-12-27T16:42:14.929Z",
+      "updated_at": "2026-12-28T13:45:38.733Z",
       "display": "menderita",
       "cn": "遭受(痛苦)",
       "root": "derita",
       "root_cn": "痛苦；苦难",
       "last_wrong": "2026-12-27T04:46:52.022Z",
-      "last_review": "2026-12-27T04:46:52.022Z",
+      "last_review": "2026-12-28T13:45:38.712Z",
       "source": "课程回想",
       "source_date": "2026-12-15",
       "session": "18:00",
@@ -6497,7 +6497,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 4,
-      "right_streak": 0
+      "right_streak": 1
     },
     "menempel": {
       "word": "menempel",
@@ -20931,18 +20931,18 @@
     "benerin": {
       "word": "benerin",
       "status": "active",
-      "updated_at": "2026-11-28T12:44:14.100Z",
+      "updated_at": "2026-12-28T13:47:29.296Z",
       "display": "benerin",
       "cn": "修好；弄对",
       "root": "benar",
       "root_cn": "正确",
       "last_wrong": "2026-11-15T03:35:10.082Z",
-      "last_review": "2026-11-28T12:44:13.962Z",
+      "last_review": "2026-12-28T13:47:29.268Z",
       "reasons": [
         "memory_dont"
       ],
       "wrong_count": 1,
-      "right_streak": 3
+      "right_streak": 4
     },
     "hilang": {
       "word": "hilang",
@@ -28365,12 +28365,12 @@
     "resepsionis hotel": {
       "word": "resepsionis hotel",
       "status": "active",
-      "updated_at": "2026-11-28T12:44:46.965Z",
+      "updated_at": "2026-12-28T13:48:04.127Z",
       "display": "resepsionis hotel",
       "cn": "酒店前台（接待员）",
       "root": "resepsionis",
       "root_cn": "前台接待员（来自英语 receptionist）",
-      "last_review": "2026-11-28T12:44:46.897Z",
+      "last_review": "2026-12-28T13:48:04.094Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -28378,7 +28378,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "catur": {
       "word": "catur",
@@ -28845,13 +28845,13 @@
     "menegangkan": {
       "word": "menegangkan",
       "status": "active",
-      "updated_at": "2026-12-27T04:47:27.009Z",
+      "updated_at": "2026-12-28T13:45:49.979Z",
       "display": "menegangkan",
       "cn": "令人紧张的；惊险刺激的",
       "root": "tegang",
       "root_cn": "紧张；绷紧",
       "last_wrong": "2026-12-27T04:47:26.984Z",
-      "last_review": "2026-12-27T04:47:26.984Z",
+      "last_review": "2026-12-28T13:45:49.955Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -28861,7 +28861,7 @@
         "quick_wrong"
       ],
       "wrong_count": 3,
-      "right_streak": 0
+      "right_streak": 1
     },
     "mengharukan": {
       "word": "mengharukan",
@@ -28946,22 +28946,21 @@
     "menanyakan": {
       "word": "menanyakan",
       "status": "active",
-      "updated_at": "2026-12-21T07:00:35.809Z",
+      "updated_at": "2026-12-28T13:46:17.332Z",
       "display": "menanyakan",
       "cn": "询问；问及某事",
       "root": "tanya",
       "root_cn": "问",
       "last_wrong": "2026-12-17T07:54:50.147Z",
-      "last_review": "2026-12-21T07:00:35.784Z",
+      "last_review": "2026-12-28T13:46:17.276Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
         "bipa_secondary_fuzzy",
-        "memory_fuzzy",
-        "quick_wrong"
+        "memory_fuzzy"
       ],
       "wrong_count": 2,
-      "right_streak": 2
+      "right_streak": 3
     },
     "menikmati": {
       "word": "menikmati",
@@ -30042,20 +30041,22 @@
     "cerdik": {
       "word": "cerdik",
       "status": "active",
-      "updated_at": "2026-11-28T12:44:42.600Z",
+      "updated_at": "2026-12-28T13:47:46.985Z",
       "display": "cerdik",
       "cn": "机灵；会想巧办法（有时带点狡黠）",
       "root": "cerdik",
       "root_cn": "机灵，有计谋",
-      "last_review": "2026-11-28T12:44:42.534Z",
+      "last_wrong": "2026-12-28T13:47:46.958Z",
+      "last_review": "2026-12-28T13:47:46.958Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
         "bipa_secondary_fuzzy",
-        "memory_fuzzy"
+        "memory_fuzzy",
+        "quick_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 3
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "berbaris": {
       "word": "berbaris",
@@ -31891,13 +31892,13 @@
     "laku": {
       "word": "laku",
       "status": "active",
-      "updated_at": "2026-12-27T04:47:01.800Z",
+      "updated_at": "2026-12-28T13:45:42.459Z",
       "display": "laku",
       "cn": "卖得出去；有销路",
       "root": "laku",
       "root_cn": "卖得出去；有销路",
       "last_wrong": "2026-12-27T04:47:01.775Z",
-      "last_review": "2026-12-27T04:47:01.775Z",
+      "last_review": "2026-12-28T13:45:42.431Z",
       "source": "每日学习阅读",
       "source_date": "2026-10-14",
       "session": "08:00",
@@ -31907,7 +31908,7 @@
         "quick_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 0
+      "right_streak": 1
     },
     "menata": {
       "word": "menata",
@@ -32654,16 +32655,16 @@
     "patungan": {
       "word": "patungan",
       "status": "active",
-      "updated_at": "2026-11-28T12:43:15.218Z",
+      "updated_at": "2026-12-28T13:46:34.674Z",
       "display": "patungan",
       "cn": "一起分摊；凑钱；AA出钱（口语）",
       "root": "patungan",
       "root_cn": "共同凑钱；分摊费用",
       "last_wrong": "2026-11-14T08:24:34.705Z",
-      "last_review": "2026-11-28T12:43:15.079Z",
+      "last_review": "2026-12-28T13:46:34.648Z",
       "reasons": [],
       "wrong_count": 1,
-      "right_streak": 3
+      "right_streak": 4
     },
     "kemahalan": {
       "word": "kemahalan",
@@ -32731,19 +32732,19 @@
     "kepepet": {
       "word": "kepepet",
       "status": "active",
-      "updated_at": "2026-11-28T12:43:37.657Z",
+      "updated_at": "2026-12-28T13:47:12.050Z",
       "display": "kepepet",
       "cn": "被逼到很紧；没什么余地",
       "root": "pepet",
       "root_cn": "逼近；紧逼",
       "last_wrong": "2026-11-14T08:25:55.004Z",
-      "last_review": "2026-11-28T12:43:37.517Z",
+      "last_review": "2026-12-28T13:47:12.018Z",
       "source": "课程小测",
       "source_date": "2026-11-14",
       "session": "18:00",
       "reasons": [],
       "wrong_count": 1,
-      "right_streak": 3
+      "right_streak": 4
     },
     "keduluan": {
       "word": "keduluan",
@@ -32861,16 +32862,16 @@
     "ketiban": {
       "word": "ketiban",
       "status": "active",
-      "updated_at": "2026-11-28T12:44:23.006Z",
+      "updated_at": "2026-12-28T13:47:37.430Z",
       "display": "ketiban",
       "cn": "突然摊上；意外落到自己头上",
       "root": "tiban",
       "root_cn": "落到；压到",
       "last_wrong": "2026-11-15T11:18:12.967Z",
-      "last_review": "2026-11-28T12:44:22.866Z",
+      "last_review": "2026-12-28T13:47:37.403Z",
       "reasons": [],
       "wrong_count": 2,
-      "right_streak": 3
+      "right_streak": 4
     },
     "kecipratan": {
       "word": "kecipratan",
@@ -33147,16 +33148,16 @@
     "ngeles": {
       "word": "ngeles",
       "status": "active",
-      "updated_at": "2026-11-28T12:43:30.876Z",
+      "updated_at": "2026-12-28T13:46:42.110Z",
       "display": "ngeles",
       "cn": "找借口；绕着说；回避真正问题（口语）",
       "root": "ngeles",
       "root_cn": "找借口；回避重点",
       "last_wrong": "2026-11-14T08:25:43.627Z",
-      "last_review": "2026-11-28T12:43:30.733Z",
+      "last_review": "2026-12-28T13:46:42.082Z",
       "reasons": [],
       "wrong_count": 1,
-      "right_streak": 3
+      "right_streak": 4
     },
     "nimpalin": {
       "word": "nimpalin",
