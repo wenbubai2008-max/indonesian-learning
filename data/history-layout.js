@@ -23,7 +23,7 @@
   function labelForDate(d){const r=lessonRows().find(x=>x.date===d);if(!r)return d;const ds=r.additional_days?.length?`Day ${r.day} + Day ${r.additional_days.join(' + Day ')}`:(r.day?`Day ${r.day}`:'');return ds?`${d} · ${ds}`:d}
   function navFor(d,s){
     const dates=s==='pm'?pmDates():amDates();const i=dates.indexOf(d);const prev=i>0?dates[i-1]:null;const next=i>=0&&i<dates.length-1?dates[i+1]:null;
-    return `<div class="historyNav"><button ${!prev?'disabled':''} onclick="${prev?`openDaily('${s}','${prev}')`:''}">← 上一天</button><div class="historyDate"><b>${esc(d)}</b><span>${s==='am'?'08:00 早间课程':'19:00 晚间课程'}</span></div><button ${!next?'disabled':''} onclick="${next?`openDaily('${s}','${next}')`:''}">下一天 →</button></div>`;
+    return `<div class="historyNav"><button ${!prev?'disabled':''} onclick="${prev?`openDaily('${s}','${prev}')`:''}">← 上一天</button><div class="historyDate"><b>${esc(d)}</b><span>${s==='am'?'08:00 早间课程':((String(d||'')>='2026-09-16'?'18:00':'19:00')+' 晚间课程')}</span></div><button ${!next?'disabled':''} onclick="${next?`openDaily('${s}','${next}')`:''}">下一天 →</button></div>`;
   }
   function datePicker(d,s){
     const dates=s==='pm'?pmDates():amDates();
@@ -61,7 +61,7 @@
   window.__legacyDailyRenderer=async function(s,d){
     if(!d || !hasExact(d,s))d=latestDate(s);
     if(!hasExact(d,s)){
-      go('daily');$('dailyTitle').textContent=s==='am'?'08:00 早间学习':'19:00 晚间学习';$('dailyMeta').textContent='暂无课程';$('dailyBody').innerHTML='<div class="empty">目前还没有这个时段的课程记录。</div>';return;
+      go('daily');$('dailyTitle').textContent=s==='am'?'08:00 早间学习':'18:00 晚间学习';$('dailyMeta').textContent='暂无课程';$('dailyBody').innerHTML='<div class="empty">目前还没有这个时段的课程记录。</div>';return;
     }
     if(s!=='am')return originalOpen(s,d);
     go('daily');$('dailyTitle').textContent='08:00 早间学习';$('dailyMeta').textContent=d;$('dailyBody').innerHTML='<div class="loading">加载中…</div>';

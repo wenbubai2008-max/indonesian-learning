@@ -393,5 +393,24 @@ test('A4: Unified status rules — excluded allowed only as high-value contrast 
   assert.strictEqual(high.max_wrong_count, 1, 'excluded partner wrong_count must not inflate group wrong count');
 });
 
+test('A5: Index status_refresh updates word_status when mastery/wrong_count/last_wrong change without vocabFingerprint change', () => {
+  const os = require('os');
+  const tmpIdx = path.join(os.tmpdir(), 'confusable-status-refresh-' + Date.now() + '.json');
+  const first = buildIndex({ root: ROOT, outPath: tmpIdx, force: true, today: '2026-12-28' });
+  assert.strictEqual(first.changed, true);
+  const loaded = JSON.parse(fs.readFileSync(tmpIdx, 'utf8'));
+  const sampleW = Object.keys(loaded.word_status)[0];
+  loaded.word_status[sampleW].wc = 999;
+  fs.writeFileSync(tmpIdx, JSON.stringify(loaded));
+  const second = buildIndex({ root: ROOT, outPath: tmpIdx, force: false, today: '2026-12-28' });
+  assert.strictEqual(second.changed, true);
+  assert.strictEqual(second.mode, 'status_refresh');
+  assert.notStrictEqual(second.index.word_status[sampleW].wc, 999);
+  const third = buildIndex({ root: ROOT, outPath: tmpIdx, force: false, today: '2026-12-28' });
+  assert.strictEqual(third.changed, false);
+  assert.strictEqual(third.mode, 'noop_up_to_date');
+  fs.rmSync(tmpIdx, { force: true });
+});
+
 console.log(`\nConfusable system tests: ${passed} passed`);
 if (process.exitCode) process.exit(process.exitCode);

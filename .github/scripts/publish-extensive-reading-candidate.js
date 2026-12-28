@@ -138,7 +138,17 @@ function reviewWordRegex(w) {
   return new RegExp(`(^|[^a-z])${e}(-?(nya|lah|kah|pun|ku|mu))?([^a-z]|$)`, 'i');
 }
 
+const ER_SCHEDULE_ANCHOR = '2026-12-25';
+function isScheduledExtensiveReadingDate(date) {
+  if (String(date || '') < ER_SCHEDULE_ANCHOR) return true;
+  const diff = dayNumber(date) - dayNumber(ER_SCHEDULE_ANCHOR);
+  return diff >= 0 && diff % 2 === 0;
+}
+
 function failIfAlreadyPublished(oldArticle, expectedDate) {
+  if (!isScheduledExtensiveReadingDate(expectedDate)) {
+    fail(`${expectedDate} is not a scheduled extensive reading day (every 2 days from ${ER_SCHEDULE_ANCHOR})`);
+  }
   // One reading per day. A second release for a date that already has its article would archive and replace it.
   if (oldArticle && oldArticle.date === expectedDate) fail(`a reading for ${expectedDate} is already published (${oldArticle.id}); do not publish a second one`);
 }
@@ -354,4 +364,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { validateArticle, check, ReleaseError };
+module.exports = { validateArticle, check, ReleaseError, isScheduledExtensiveReadingDate };

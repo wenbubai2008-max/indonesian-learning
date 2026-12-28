@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-28T14:10:23.139Z",
+  "generated_at": "2026-12-28T14:46:53.922Z",
   "source_updated_at": "2026-12-28T13:53:54.579Z",
   "personal_bank": {
     "total": 1662,
@@ -20,6 +20,7 @@
   "primary_coverage_percent": 66.2,
   "primary_eligible_new_total": 0,
   "secondary_eligible_new_total": 0,
+  "eligible_new_total": 2,
   "active_master_pool": "exhausted",
   "review_phase": {
     "active": true,
@@ -154,6 +155,7 @@
     "primary_coverage_percent": "primary_taught_unique / primary_master_total",
     "primary_eligible_new_total": "977主词库尚未学习词中，当前同时满足新词资格规则的数量",
     "secondary_eligible_new_total": "第二词库中当前符合新词资格且尚未正式学习的数量",
+    "eligible_new_total": "当前合法待学新词总候选数（含主题新词、陌生词及重新激活词）",
     "active_master_pool": "当前教学使用的词库；secondary_bipa 表示已切换至第二词库，exhausted 表示新词已学完",
     "review_phase": "复习阶段是否已生效（data/review-phase.json），以及待强化词按已确认目标（data/vocab-goals.json）的分布；只用于显示"
   }
