@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-28",
-    "session": "pm",
-    "time": "18:00",
-    "day": 129
+    "date": "2026-12-29",
+    "session": "am",
+    "time": "08:00",
+    "day": 130
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-28T13:49:27.978Z",
-    "lesson_watermark": "2026-12-28 08:00",
+    "runtime_generated_at": "2026-12-28T13:56:17.737Z",
+    "lesson_watermark": "2026-12-28 18:00",
     "index_updated": "2026-12-28",
-    "runtime_hash": "89ec357ed68fb08a65c20564933876f0abdb24c7fb35e08984922154d2e6d5ed",
-    "index_hash": "30946218e48f3f216f0206b355f2d09b872b30c7e5fb7a46fe314b1d46cf14f9",
+    "runtime_hash": "f78e0c41a850e0b402e06be690c6d6c2650494317d45a8a4cc946740e8799004",
+    "index_hash": "0f0b2417cc469e3f6168ce14c3ec61036887ce2f1bef1fe5b353505f4d3de9ba",
     "rules_hash": "189227f4013d65866f25a6e838157440243e8926f9df10877233b66e0aaefd20"
   },
   "schema": {
@@ -50,16 +50,12 @@
   "candidates": {
     "new_dont": [
       [
-        "wacana",
-        "嘴上说说（总约不成的计划）"
+        "undur",
+        "推迟；改期"
       ],
       [
-        "batalin",
-        "取消（约定）"
-      ],
-      [
-        "pendapat",
-        "观点"
+        "nebeng",
+        "搭顺风车；蹭车"
       ]
     ],
     "new_fuzzy": [],
@@ -2195,16 +2191,6 @@
         "断；断开；分手"
       ],
       [
-        "kebablasan",
-        1,
-        1,
-        "2026-10-26T07:19:29.196Z",
-        "2026-11-14T08:26:20.849Z",
-        "过头；超过原本界限；一不小心做过了（口语）",
-        "bablas",
-        "一直冲过去；越过"
-      ],
-      [
         "benci",
         3,
         0,
@@ -2223,16 +2209,6 @@
         "事实",
         "fakta",
         "事实"
-      ],
-      [
-        "kadang",
-        3,
-        0,
-        "",
-        "2026-11-15T03:34:52.058Z",
-        "有时",
-        "kadang",
-        "有时"
       ],
       [
         "sebutan",
@@ -2265,54 +2241,24 @@
         "追上；随后跟上"
       ],
       [
-        "ngajak",
-        2,
-        0,
-        "",
-        "",
-        "约；邀请一起（正式：mengajak）",
-        "ajak",
-        "邀请；叫一起"
-      ],
-      [
-        "ketemuan",
-        2,
-        0,
-        "",
-        "",
-        "见面；碰头（正式：bertemu）",
-        "temu",
-        "遇见；碰面"
-      ],
-      [
-        "kegiatan",
-        2,
-        0,
-        "",
-        "2026-11-15T03:31:33.364Z",
-        "活动；要做的事情",
-        "giat",
-        "积极；活跃；勤奋"
-      ],
-      [
-        "sejuk",
-        2,
-        0,
-        "",
-        "2026-11-29T03:38:50.811Z",
-        "凉爽的（让人舒服的凉）",
-        "sejuk",
-        "凉爽"
-      ],
-      [
-        "mengingat",
+        "modal",
         3,
         0,
         "",
-        "2026-11-29T03:40:04.575Z",
-        "记住；想起；考虑到",
-        "ingat",
-        "记得、想起"
+        "2026-12-12T04:46:03.908Z",
+        "资金；本钱；资本",
+        "modal",
+        "本钱；资本"
+      ],
+      [
+        "nasib",
+        3,
+        0,
+        "",
+        "2026-12-12T04:46:06.142Z",
+        "命运；处境；运气",
+        "nasib",
+        "命运；处境"
       ]
     ],
     "focus": [
@@ -2593,32 +2539,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-12-21",
-      "session": "am",
-      "review_core": [
-        "bangunan",
-        "membangun",
-        "penyimpanan",
-        "mengenali",
-        "canggung"
-      ],
-      "new_words": [
-        "teras"
-      ]
-    },
-    {
-      "date": "2026-12-21",
-      "session": "pm",
-      "review_core": [
-        "pasangan",
-        "pasang",
-        "memilah",
-        "bepergian",
-        "beragam"
-      ],
-      "new_words": []
-    },
-    {
       "date": "2026-12-22",
       "session": "am",
       "review_core": [
@@ -2779,73 +2699,34 @@
         "ngajak",
         "ketemuan"
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "session": "pm",
+      "review_core": [
+        "kadang",
+        "kebablasan"
+      ],
+      "new_words": [
+        "wacana",
+        "batalin",
+        "pendapat"
+      ]
     }
   ],
   "previous_pm": {
-    "date": "2026-12-27",
-    "new_words": [],
-    "review_core": [
-      "menderita",
-      "laku",
-      "acara",
-      "angkatan",
-      "bawain"
-    ]
-  },
-  "same_day_am": {
     "date": "2026-12-28",
-    "vocab": [
-      [
-        "ngajak",
-        "约；邀请一起（正式：mengajak）",
-        "invite; ask someone to join (informal)",
-        "ajak",
-        "邀请；叫一起"
-      ],
-      [
-        "ketemuan",
-        "见面；碰头（正式：bertemu）",
-        "meet up (informal)",
-        "temu",
-        "遇见；碰面"
-      ],
-      [
-        "menerapkan",
-        "应用；实施；推行",
-        "apply; implement",
-        "terap",
-        "应用；实施（词根少单独使用）"
-      ],
-      [
-        "kegiatan",
-        "活动；要做的事情",
-        "activity; undertaking",
-        "giat",
-        "积极；活跃；勤奋"
-      ],
-      [
-        "sejuk",
-        "凉爽的（让人舒服的凉）",
-        "cool and pleasant",
-        "sejuk",
-        "凉爽"
-      ],
-      [
-        "mengingat",
-        "记住；想起；考虑到",
-        "remember; recall; considering",
-        "ingat",
-        "记得；想起"
-      ]
+    "new_words": [
+      "wacana",
+      "batalin",
+      "pendapat"
     ],
-    "review_vocab": [
-      "menegangkan",
-      "bergetar",
-      "diperlukan",
-      "gaya",
-      "ilmu"
+    "review_core": [
+      "kadang",
+      "kebablasan"
     ]
   },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"

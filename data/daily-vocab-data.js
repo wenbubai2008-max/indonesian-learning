@@ -8632,16 +8632,16 @@ window.DAILY_VOCAB_DB = [
     "en": "go too far; overshoot; overdo it",
     "root": "bablas",
     "root_cn": "一直冲过去；越过",
-    "example": "Tadi aku keasyikan ngobrol sama abang ojek, jadi kebablasan dan harus putar balik.",
-    "example_cn": "刚才我光顾着和摩的司机聊天，结果骑过头了，只好掉头回去。",
+    "example": "Maaf telat, tadi aku kebablasan tidur sampai jam delapan.",
+    "example_cn": "抱歉迟到了，刚才我一不小心睡过头到八点。（telat = terlambat）",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-09 08:00",
-    "last_seen": "2026-11-02 18:00",
+    "last_seen": "2026-12-28 18:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -8649,12 +8649,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-09-09",
       "2026-10-26",
-      "2026-11-02"
+      "2026-11-02",
+      "2026-12-28"
     ],
     "lesson_occurrences": [
       "2026-09-09 08:00",
       "2026-10-26 08:00",
-      "2026-11-02 18:00"
+      "2026-11-02 18:00",
+      "2026-12-28 18:00"
     ]
   },
   {
@@ -11477,28 +11479,30 @@ window.DAILY_VOCAB_DB = [
     "en": "sometimes",
     "root": "kadang",
     "root_cn": "有时",
-    "example": "Kadang aku kepikiran pindah ke kawasan yang lebih tenang.",
-    "example_cn": "有时我会想搬到更安静的地区去。",
+    "example": "Kadang mereka berkencan di kafe kecil setelah pulang kerja.",
+    "example_cn": "有时候他们下班后会在小咖啡馆约会。",
     "categories": [
       "每日学习",
       "08:00",
       "口语",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-16 08:00",
-    "last_seen": "2026-11-02 18:00",
+    "last_seen": "2026-12-28 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-09-16",
-      "2026-11-02"
+      "2026-11-02",
+      "2026-12-28"
     ],
     "lesson_occurrences": [
       "2026-09-16 08:00",
-      "2026-11-02 18:00"
+      "2026-11-02 18:00",
+      "2026-12-28 18:00"
     ]
   },
   {
@@ -37391,6 +37395,81 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-28 08:00"
+    ]
+  },
+  {
+    "word": "wacana",
+    "cn": "嘴上说说（总约不成的计划）；议题",
+    "en": "all talk / unrealized plan; discourse",
+    "root": "wacana",
+    "root_cn": "话语；讨论",
+    "example": "Jangan cuma wacana terus, ayo tentuin harinya sekarang!",
+    "example_cn": "别老是光嘴上说说，现在就把日子定下来吧！（tentuin = tentukan）",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-28 18:00",
+    "last_seen": "2026-12-28 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-28"
+    ],
+    "lesson_occurrences": [
+      "2026-12-28 18:00"
+    ]
+  },
+  {
+    "word": "batalin",
+    "cn": "取消（约定）（正式：membatalkan）",
+    "en": "cancel (informal)",
+    "root": "batal",
+    "root_cn": "取消；作废",
+    "example": "Aku paling benci kalau teman mendadak batalin janji tanpa kabar.",
+    "example_cn": "我最讨厌朋友不提前通知就突然取消约定了。（batalin = membatalkan）",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-28 18:00",
+    "last_seen": "2026-12-28 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-28"
+    ],
+    "lesson_occurrences": [
+      "2026-12-28 18:00"
+    ]
+  },
+  {
+    "word": "pendapat",
+    "cn": "意见；看法",
+    "en": "opinion; view",
+    "root": "dapat",
+    "root_cn": "得到；能够",
+    "example": "Menurut pendapat saya, kita perlu membela teman yang jujur.",
+    "example_cn": "依我看，我们需要替诚实的朋友说话。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-28 18:00",
+    "last_seen": "2026-12-28 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-28"
+    ],
+    "lesson_occurrences": [
+      "2026-12-28 18:00"
     ]
   }
 ];

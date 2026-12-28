@@ -805,10 +805,10 @@
     },
     {
       "date": "2026-12-28",
-      "generated_at": "2026-12-28T13:49:34.620Z",
-      "taught_total": 1329,
+      "generated_at": "2026-12-28T13:56:21.527Z",
+      "taught_total": 1332,
       "confirmed_mastered": 313,
-      "needs_reinforcement": 914,
+      "needs_reinforcement": 917,
       "unverified": 0,
       "excluded_from_training": 102
     }
