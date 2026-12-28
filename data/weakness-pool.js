@@ -252,7 +252,7 @@
     const pool=migrate(),mm=mem||{},ps=practice||{};let changed=false;
     Object.keys(mm).forEach(function(raw){
       const st=mm[raw],k=norm(raw);if(st!=='dont'&&st!=='fuzzy')return;
-      const existing=pool[k];if(existing&&existing.status==='mastered'&&existing.last_mastered&&ms(existing.last_mastered)>=ms(existing.last_seen))return;
+      const existing=pool[k];if(existing&&(isExcludedRecord(existing)||(existing.status==='mastered'&&existing.last_mastered&&ms(existing.last_mastered)>=ms(existing.last_seen))))return;
       const before=existing?JSON.parse(JSON.stringify(existing)):null;
       const item=(wordMap||{})[k]||{word:raw};const pair=ensureRecord(pool,item.word||raw,item),x=pair[1];
       x.status='active';setReason(x,st==='dont'?'memory_dont':'memory_fuzzy');
@@ -260,7 +260,7 @@
     });
     Object.keys(ps).forEach(function(k0){
       const p=ps[k0]||{},k=norm(k0);if(!k||!(p.wrong>0)||Number(p.streak||0)>=3)return;
-      const existing=pool[k];if(existing&&existing.status==='mastered'&&ms(existing.last_mastered)>=Number(p.last_wrong||p.last||0))return;
+      const existing=pool[k];if(existing&&(isExcludedRecord(existing)||(existing.status==='mastered'&&ms(existing.last_mastered)>=Number(p.last_wrong||p.last||0))))return;
       const before=existing?JSON.parse(JSON.stringify(existing)):null;
       const item=(wordMap||{})[k]||{word:k};const pair=ensureRecord(pool,item.word||k,item),x=pair[1];x.status='active';setReason(x,'quick_wrong');x.wrong_count=Math.max(x.wrong_count||0,Number(p.wrong||0));x.right_streak=Number(p.streak||0);
       if(p.last_wrong&&Number(p.last_wrong)>ms(x.last_wrong))x.last_wrong=new Date(Number(p.last_wrong)).toISOString();
@@ -310,14 +310,24 @@
     if(Object.keys(d).length)localStorage.setItem(LEGACY_DISMISSED,JSON.stringify(d));else localStorage.removeItem(LEGACY_DISMISSED);
     if(changed)save(pool);return restored;
   }
-  function unifiedStatus(word){
-    const rec=get(word);
+  function unifiedStatusForRecord(rec){
     if(isExcludedRecord(rec))return 'excluded';
     if(rec&&rec.status==='mastered')return 'mastered';
     return 'active';
   }
+  function unifiedStatus(word){
+    return unifiedStatusForRecord(get(word));
+  }
+  function unifiedStatusMap(){
+    const pool=migrate(),out=new Map();
+    Object.keys(pool).forEach(function(k){
+      const rec=pool[k];
+      if(rec&&rec.word)out.set(norm(rec.word),{status:unifiedStatusForRecord(rec),rec:rec});
+    });
+    return out;
+  }
   function exportActive(){return list('active').map(function(x){return Object.assign({},x);});}
 
-  window.WeaknessPool={KEY:KEY,norm:norm,migrate:migrate,get:get,all:all,isExcluded:isExcluded,unifiedStatus:unifiedStatus,exclusionKind:exclusionKind,listExcluded:function(){return all().filter(isExcludedRecord);},updateTrainingBatch:updateTrainingBatch,listActive:function(){return list('active');},listMastered:function(){return list('mastered');},listListeningWeak:listeningWeak,activeMap:activeMap,focusMap:focusMap,isActive:isActive,markUnknown:markUnknown,enrich:enrich,markWeak:markWeak,markMastered:markMastered,markKnown:markKnown,reactivate:reactivate,removeReasons:removeReasons,importRecord:importRecord,importRecords:importRecords,recordPractice:recordPractice,recordLessonWrong:recordLessonWrong,recordListening:recordListening,syncSignals:syncSignals,primaryReason:primaryReason,restoreDismissed:restoreDismissed,exportActive:exportActive};
+  window.WeaknessPool={KEY:KEY,norm:norm,migrate:migrate,get:get,all:all,isExcluded:isExcluded,unifiedStatus:unifiedStatus,unifiedStatusForRecord:unifiedStatusForRecord,unifiedStatusMap:unifiedStatusMap,exclusionKind:exclusionKind,listExcluded:function(){return all().filter(isExcludedRecord);},updateTrainingBatch:updateTrainingBatch,listActive:function(){return list('active');},listMastered:function(){return list('mastered');},listListeningWeak:listeningWeak,activeMap:activeMap,focusMap:focusMap,isActive:isActive,markUnknown:markUnknown,enrich:enrich,markWeak:markWeak,markMastered:markMastered,markKnown:markKnown,reactivate:reactivate,removeReasons:removeReasons,importRecord:importRecord,importRecords:importRecords,recordPractice:recordPractice,recordLessonWrong:recordLessonWrong,recordListening:recordListening,syncSignals:syncSignals,primaryReason:primaryReason,restoreDismissed:restoreDismissed,exportActive:exportActive};
   migrate();
 })();

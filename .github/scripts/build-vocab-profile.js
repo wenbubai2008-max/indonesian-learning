@@ -14,19 +14,20 @@ for(const x of daily){const k=key(x&&x.word);if(k&&!taught.has(k))taught.set(k,x
 const personalSet=new Set(taught.keys());
 for(const x of (ctx.window.MASTER_VOCAB_DB||[])){const k=key(Array.isArray(x)?x[0]:x&&x.word);if(k)personalSet.add(k);}
 for(const x of (ctx.window.SECONDARY_MASTER_VOCAB_DB||ctx.window.MASTER_VOCAB_SECONDARY_DB||[])){const k=key(Array.isArray(x)?x[0]:x&&x.word);if(k)personalSet.add(k);}
+const { unifiedStatusForRecord } = require('./unified-status');
 const weak=weakDoc&&weakDoc.words&&typeof weakDoc.words==='object'?weakDoc.words:{};
 let mastered=0,active=0,unverified=0,excluded=0;
 for(const k of taught.keys()){
-  const s=weak[k];
-  if(s&&Array.isArray(s.reasons)&&s.reasons.includes('training_excluded'))excluded++;
-  else if(s&&s.status==='mastered')mastered++;
+  const st=unifiedStatusForRecord(weak[k]);
+  if(st==='excluded')excluded++;
+  else if(st==='mastered')mastered++;
   else active++;
 }
 let pMastered=0,pActive=0,pExcluded=0;
 for(const k of personalSet){
-  const s=weak[k];
-  if(s&&Array.isArray(s.reasons)&&s.reasons.includes('training_excluded'))pExcluded++;
-  else if(s&&s.status==='mastered')pMastered++;
+  const st=unifiedStatusForRecord(weak[k]);
+  if(st==='excluded')pExcluded++;
+  else if(st==='mastered')pMastered++;
   else pActive++;
 }
 const personalBank={total:personalSet.size,mastered:pMastered,active:pActive,excluded:pExcluded};
@@ -53,7 +54,7 @@ if(phaseOn){
   const gw={};if(gDoc&&gDoc.words)for(const [w,x] of Object.entries(gDoc.words))gw[key(w)]=x;
   phaseGoals={use:0,fast:0,recognize:0,none:0};
   for(const k of taught.keys()){
-    const s=weak[k];if(s&&((Array.isArray(s.reasons)&&s.reasons.includes('training_excluded'))||s.status==='mastered'))continue;
+    if(unifiedStatusForRecord(weak[k])!=='active')continue;
     const g=gw[k];
     if(g&&g.goal==='recognize')phaseGoals.recognize++;
     else if(g&&(g.goal==='use'||g.goal==='unsure')){phaseGoals.use++;if(g.fast===true)phaseGoals.fast++;}

@@ -169,17 +169,17 @@ function loadAllVocab(root = REPO) {
     }
   }
 
+  const { isExcludedRecord, unifiedStatusForRecord } = require('./unified-status');
   const wk = loadJson(path.join(root, 'data/weakness-sync.json'));
   const wkWords = (wk && wk.words) || {};
   for (const [k, v] of Object.entries(wkWords)) {
     if (!v || typeof v !== 'object') continue;
-    const reasons = Array.isArray(v.reasons) ? v.reasons : [];
-    const excluded = !!(v.dismissed || v.excluded || v.skip_training || v.status === 'dismissed' || v.status === 'excluded' || reasons.includes('dismissed') || reasons.includes('excluded') || reasons.includes('training_excluded'));
+    const excluded = isExcludedRecord(v);
     if (enrichExisting(v.word || k, {
       cn: v.cn,
       en: v.en,
       root: v.root,
-      status: v.status || 'active',
+      status: unifiedStatusForRecord(v),
       excluded,
       wrong_count: Number(v.wrong_count) || 0,
       last_wrong: v.last_wrong || ''

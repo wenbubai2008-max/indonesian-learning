@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-28T14:46:53.922Z",
+  "generated_at": "2026-12-28T15:09:00.390Z",
   "source_updated_at": "2026-12-28T13:53:54.579Z",
   "personal_bank": {
     "total": 1662,
@@ -21,7 +21,7 @@
   "primary_eligible_new_total": 0,
   "secondary_eligible_new_total": 0,
   "eligible_new_total": 2,
-  "active_master_pool": "exhausted",
+  "active_master_pool": "unified_personal",
   "review_phase": {
     "active": true,
     "activated_at": "2026-11-16",

@@ -79,15 +79,21 @@ for(const lv of ['A1','A2','B1','B2']){
   }
 }
 
+const { isExcludedRecord, unifiedStatusForRecord } = require('./unified-status');
 const dailySet=new Set(dailyRaw.map(x=>key(x&&x.word)).filter(Boolean));
 const primaryTaughtUnique=master.reduce((n,w)=>n+(dailySet.has(key(w))?1:0),0);
 const primaryUnlearnedTotal=master.length-primaryTaughtUnique;
 const dailyMeta=new Map(dailyRaw.map(x=>[key(x&&x.word),x]).filter(([k])=>k));
 const weakMap=new Map();for(const x of weakWords){const k=key(x&&x.word);if(k)weakMap.set(k,x)}
-const activeMap=new Map([...weakMap].filter(([,x])=>x&&x.status==='active'));
-const isExcluded=x=>Array.isArray(x&&x.reasons)&&x.reasons.includes('training_excluded');
-const masteredCount=[...weakMap.values()].filter(x=>x&&x.status==='mastered'&&!isExcluded(x)).length;
-const secondaryReason=x=>Array.isArray(x&&x.reasons)&&x.reasons.some(r=>r==='bipa_secondary_dont'||r==='bipa_secondary_fuzzy');
+const activeMap=new Map([...weakMap].filter(([,x])=>x&&unifiedStatusForRecord(x)==='active'));
+const isExcluded=isExcludedRecord;
+const masteredCount=[...weakMap.values()].filter(x=>x&&unifiedStatusForRecord(x)==='mastered').length;
+const secondaryReason=x=>{
+  if(!x||typeof x!=='object')return false;
+  const r=Array.isArray(x.reasons)?x.reasons:[];
+  const h=Array.isArray(x.reason_history)?x.reason_history:[];
+  return [...r,...h].some(v=>v==='bipa_secondary_dont'||v==='bipa_secondary_fuzzy');
+};
 const newMemoryClass=x=>{
   const reasons=Array.isArray(x&&x.reasons)?x.reasons:[];
   if(reasons.some(r=>['manual_unknown','seed_unfamiliar','memory_dont','bipa_secondary_dont'].includes(r)))return 'dont';
@@ -95,12 +101,28 @@ const newMemoryClass=x=>{
   return 'unclassified';
 };
 
+// Item 4: Personal bank membership stability — once a secondary word is admitted to master-vocab-secondary.js,
+// never drop it when marked mastered, excluded, restored, or taught.
+const existingSecondaryMap=new Map();
+if(fs.existsSync('data/master-vocab-secondary.js')){
+  try{
+    const sCtx={window:{}};vm.createContext(sCtx);
+    vm.runInContext(fs.readFileSync('data/master-vocab-secondary.js','utf8'),sCtx);
+    for(const item of (sCtx.window.SECONDARY_MASTER_VOCAB_DB||sCtx.window.MASTER_VOCAB_SECONDARY_DB||[])){
+      const k=key(item&&item.word);if(k)existingSecondaryMap.set(k,item);
+    }
+  }catch(e){}
+}
 const secondaryMaster=[];
 for(const meta of secondaryCatalog){
-  const x=activeMap.get(key(meta.word));
-  if(!x||!secondaryReason(x))continue;
-  const reason=x.reasons.includes('bipa_secondary_dont')?'dont':'fuzzy';
-  secondaryMaster.push(Object.assign({},meta,{selection:reason}));
+  const k=key(meta.word);
+  const existing=existingSecondaryMap.get(k);
+  const x=weakMap.get(k);
+  const newlyQualified=!!(x&&unifiedStatusForRecord(x)==='active'&&secondaryReason(x));
+  if(!existing&&!newlyQualified)continue;
+  const rList=[...(Array.isArray(x&&x.reasons)?x.reasons:[]),...(Array.isArray(x&&x.reason_history)?x.reason_history:[])];
+  const reason=rList.includes('bipa_secondary_dont')?'dont':(rList.includes('bipa_secondary_fuzzy')?'fuzzy':(existing&&existing.selection)||'fuzzy');
+  secondaryMaster.push(Object.assign({},existing||{},meta,{selection:reason}));
 }
 fs.writeFileSync('data/master-vocab-secondary.js','window.SECONDARY_MASTER_VOCAB_DB = '+JSON.stringify(secondaryMaster,null,2)+';\n');
 
@@ -109,12 +131,9 @@ const primaryNewFull=master.filter(w=>activeMap.has(key(w))&&!dailySet.has(key(w
 const SAB_RANK={S:0,A:1,B:2};
 const secondaryNewFull=secondaryMaster.filter(x=>activeMap.has(key(x.word))&&!dailySet.has(key(x.word)))
   .map((x,i)=>[x,i]).sort((a,b)=>((SAB_RANK[a[0].sab]??3)-(SAB_RANK[b[0].sab]??3))||a[1]-b[1]).map(([x])=>x.word);
-// Primary phase top-up (2026-10-07): secondary 'dont' words may follow the primary words, so 08:00 keeps a dont supply after primary dont runs out.
-// Primary words always come first; secondary fuzzy words are NOT added before the transition phase.
 const secondaryDontTopup=secondaryNewFull.filter(w=>newMemoryClass(weakMap.get(key(w)))==='dont');
 // User-marked unfamiliar words outside both master libraries are still the user's
 // learning priorities. Keep their identity separate from the 977/BIPA bank counts.
-// Their active + untaught status is checked again on every derived-runtime build.
 const unfamiliarMetaFull=collectUnfamiliar({
   weakWords,dailySet,primarySet,secondarySet:new Set(secondaryMaster.map(x=>key(x.word)))
 });
@@ -123,57 +142,15 @@ const unfamiliarMeta=new Map(unfamiliarMetaFull.map(x=>[key(x.word),x]));
 
 const HANDOFF_FILE='data/master-handoff-state.json';
 const HANDOFF_FILL_TARGET=10;
-function defaultHandoff(){return {version:1,phase:'primary',committed_secondary:false,switched_at:'',updated_at:''}}
+function defaultHandoff(){return {version:1,phase:'unified',committed_secondary:true,switched_at:'',updated_at:''}}
 function readHandoff(){
   if(!fs.existsSync(HANDOFF_FILE))return defaultHandoff();
   try{return Object.assign(defaultHandoff(),JSON.parse(fs.readFileSync(HANDOFF_FILE,'utf8'))||{})}
   catch(e){throw new Error('Invalid master-handoff-state.json: '+e.message)}
 }
-function handoffCore(x){return {version:1,phase:x.phase,committed_secondary:!!x.committed_secondary,switched_at:x.switched_at||''}}
-const oldHandoff=readHandoff();
-let handoff=Object.assign({},oldHandoff),activeMasterPool='exhausted',newFull=[];
+// Historical compat metadata only: new-word eligibility no longer depends on primary/secondary phase switching.
+const handoff=readHandoff();
 
-if(oldHandoff.committed_secondary||oldHandoff.phase==='secondary'){
-  handoff.phase='secondary';handoff.committed_secondary=true;
-  activeMasterPool=secondaryNewFull.length?'secondary_bipa':'exhausted';
-  newFull=secondaryNewFull.slice();
-}else if(primaryNewFull.length>=HANDOFF_FILL_TARGET){
-  handoff.phase='primary';handoff.committed_secondary=false;handoff.switched_at='';
-  activeMasterPool='primary_977';
-  newFull=[...primaryNewFull,...secondaryDontTopup];
-}else if(primaryNewFull.length>0){
-  handoff.phase='transition';handoff.committed_secondary=false;
-  activeMasterPool='primary_to_secondary';
-  newFull=[...primaryNewFull,...secondaryNewFull];
-}else if(secondaryNewFull.length){
-  handoff.phase='secondary';handoff.committed_secondary=true;
-  if(!handoff.switched_at)handoff.switched_at=new Date().toISOString();
-  activeMasterPool='secondary_bipa';
-  newFull=secondaryNewFull.slice();
-}else{
-  handoff.phase='primary_exhausted';handoff.committed_secondary=false;
-  activeMasterPool='exhausted';
-  newFull=[];
-}
-
-if(JSON.stringify(handoffCore(oldHandoff))!==JSON.stringify(handoffCore(handoff)))handoff.updated_at=new Date().toISOString();
-else handoff.updated_at=oldHandoff.updated_at||'';
-fs.writeFileSync(HANDOFF_FILE,JSON.stringify(handoff,null,2)+'\n');
-// The user is already in BIPA secondary phase. Put marked unfamiliar words ahead
-// of the remaining BIPA fuzzy words, so AM dont-first and PM new quotas teach them
-// as ordinary new cards. Earlier primary/transition priorities remain untouched.
-if(handoff.phase==='secondary'&&unfamiliarNewFull.length){
-  const existing=new Set(newFull.map(key));
-  newFull=[...unfamiliarNewFull.filter(w=>!existing.has(key(w))),...newFull];
-  if(activeMasterPool==='exhausted')activeMasterPool='secondary_bipa';
-}
-// Reactivated pre-mastered primary words (2026-12-28): if any of the 330 pre-mastered primary words
-// are marked back to active (待强化), surface them into new_pool so lessons can teach them once
-// and move them into daily-vocab/review_pool, without reverting master_handoff back to primary.
-if(handoff.phase==='secondary'&&primaryNewFull.length){
-  const existing=new Set(newFull.map(key));
-  newFull=[...primaryNewFull.filter(w=>!existing.has(key(w))),...newFull];
-}
 // Theme new words (2026-11-21, user decision): the next few untaught words of the user-approved theme-week lists
 // (data/theme-words.json) go first, a couple at a time; see theme-word-pool.js. Not part of the 977/BIPA counts.
 const themeDoc=fs.existsSync('data/theme-words.json')?JSON.parse(fs.readFileSync('data/theme-words.json','utf8')):{weeks:[]};
@@ -182,10 +159,17 @@ const themePool=collectThemeWords({
 });
 const themeReleaseKeys=new Set(themePool.release.map(x=>key(x.word)));
 const themeMeta=new Map([...themePool.release,...themePool.taughtNoRecord].map(x=>[key(x.word),x]));
-if(themePool.release.length){
-  const existing=new Set(newFull.map(key));
-  newFull=[...themePool.release.map(x=>x.word).filter(w=>!existing.has(key(w))),...newFull];
+
+// Item 1: Unified personal-bank new-word pool (no phase-switching gate).
+// Priority order: theme release > opted-in unfamiliar > active untaught primary (incl. reactivated) > active untaught secondary.
+let newFull=[];
+{
+  const seen=new Set();
+  for(const w of [...themePool.release.map(x=>x.word),...unfamiliarNewFull,...primaryNewFull,...secondaryNewFull]){
+    const k=key(w);if(!k||seen.has(k))continue;seen.add(k);newFull.push(w);
+  }
 }
+const activeMasterPool=newFull.length?(primaryNewFull.length&&!secondaryNewFull.length?'primary_977':(secondaryNewFull.length?'secondary_bipa':'unified_personal')):'exhausted';
 
 const newDontFull=[],newFuzzyFull=[],newUnclassifiedFull=[];
 for(const w of newFull){

@@ -135,11 +135,11 @@
   // 2026-11-16 (user decision): when both banks are used up (runtime active_master_pool 'exhausted') the card says the
   // new words are finished instead of showing a bare 0.
   function pendingPoolStat(data){
-    if(data.active_master_pool==='exhausted'){
-      const rem=Number(data.eligible_new_total);
-      if(Number.isFinite(rem)&&rem>0)return {label:'当前合法待学新词',count:rem};
-      return {label:'新词（现在是复习阶段）',count:'已学完'};
+    if(Number.isFinite(Number(data.eligible_new_total))){
+      const rem=Math.max(0,Number(data.eligible_new_total));
+      return {label:'当前合法待学新词',count:rem};
     }
+    if(data.active_master_pool==='exhausted')return {label:'进入纯复习阶段',count:'已学完'};
     const secondary=data.active_master_pool==='secondary_bipa';
     const count=Number(secondary?data.secondary_eligible_new_total:data.primary_eligible_new_total);
     return {label:secondary?'第二词库当前待学习':'主词库当前待学习',
@@ -262,7 +262,10 @@
     const sign=n=>(n>0?'+':'')+n;
     const delta=weekDelta?'<div class="vpRecentDelta"><span>正式学习净变化 <b>'+esc(sign(weekDelta.taught))+'</b></span><span>待强化净变化 <b>'+esc(sign(weekDelta.needs))+'</b></span></div>':'<p class="vpCoverageNote">网站历史变化暂未取得。</p>';
     const preMastered=Math.max(0,total-(Number(data.taught_total)||0));
-    return '<section class="vpSection" aria-label="累计词汇掌握情况"><div class="vpSectionHeading"><h3>累计词汇掌握情况</h3><span class="vpCountLabel">个人统一词库 · 网站学习记录</span></div><div class="vpDashboardGrid">'+cards+'</div>'+
+    const localPending=(()=>{try{return localStorage.getItem('indo_weak_sync_pending_v1')==='true';}catch(e){return false;}})();
+    const snapDate=data.source_updated_at?String(data.source_updated_at).slice(0,10):'';
+    const syncBadge=localPending?'网站学习记录 · 服务器快照'+(snapDate?'（'+snapDate+'）':'')+' · 本机有待同步更新':'网站学习记录 · 服务器已同步快照'+(snapDate?'（'+snapDate+'）':'');
+    return '<section class="vpSection" aria-label="累计词汇掌握情况"><div class="vpSectionHeading"><h3>累计词汇掌握情况</h3><span class="vpCountLabel">'+esc(syncBadge)+'</span></div><div class="vpDashboardGrid">'+cards+'</div>'+
       '<div class="vpReviewProgressHead"><b>可训练词汇的确认掌握比例</b><strong>'+(percent===null?'—':percent.toFixed(1)+'%')+'</strong></div>'+progress+'<p class="vpCoverageNote">可训练 '+eligible+' 个 · 已退出训练 '+excluded+' 个（含正式上课 '+(Number(data.taught_total)||0)+' 词、课前已掌握 '+preMastered+' 词，保留原有学习记录）。</p></section>'+
       '<section class="vpSection" aria-label="最近7天学习表现"><div class="vpSectionHeading"><h3>最近7天学习表现</h3><span class="vpCountLabel">'+(r?esc(r.weekStart+' 至 '+r.today):'本机报告暂不可用')+'</span></div><div class="vpDashboardGrid">'+
       metric(weekly?weekly.words:'—','课程复习词数',weekly?'共复现 '+weekly.times+' 次':'课程记录')+
@@ -393,6 +396,9 @@
     if(detailVisible())renderDetail();
   }
   window.addEventListener('vocab-coach-updated',refreshCoachView);
+  window.addEventListener('weak-pool-changed',refreshCoachView);
+  window.addEventListener('weakness-sync-completed',e=>{if(e&&e.detail&&e.detail.changed){PROFILE=null;profileRequest=null;if(detailVisible())void loadDetail();}});
+  window.addEventListener('storage',e=>{if(e&&e.key==='indo_weak_pool_v1')refreshCoachView();});
   window.addEventListener('vocab-profile-evidence-updated',refreshCoachView);
   // Install the empty route before history navigation restores a direct hash. No fetch or computation on home.
   ensureDetailPage();
