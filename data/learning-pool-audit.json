@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-28T14:01:02.530Z",
+  "generated_at": "2026-12-28T15:09:00.228Z",
   "lesson_watermark": "2026-12-28 18:00",
   "master_unique": 977,
   "primary_new_pool_total": 0,
   "secondary_master_unique": 191,
   "secondary_new_pool_total": 0,
   "unfamiliar_new_pool_total": 0,
-  "active_master_pool": "exhausted",
+  "active_master_pool": "unified_personal",
   "handoff": {
     "phase": "secondary",
     "committed_secondary": true,

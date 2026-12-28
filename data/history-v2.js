@@ -308,9 +308,10 @@
         localStorage.setItem(CP_STORE,JSON.stringify(log));
       }
       if(!correct&&target&&d.cpKey){
-        const wp=window.WeaknessPool,rec=wp&&typeof wp.get==='function'?wp.get(target):null;
-        const isEx=wp&&typeof wp.isExcluded==='function'&&wp.isExcluded(target);
-        if(!isEx&&(!rec||rec.status!=='mastered')){
+        const wp=window.WeaknessPool;
+        const rec=wp&&typeof wp.get==='function'?wp.get(target):null;
+        const isActive=wp&&typeof wp.unifiedStatusForRecord==='function'?wp.unifiedStatusForRecord(rec)==='active':(!(wp&&typeof wp.isExcluded==='function'&&wp.isExcluded(target))&&(!rec||rec.status!=='mastered'));
+        if(isActive){
           rcSignal(d.cpKey,target,{word:target,cn:d.cpCn||'',source:'易混词辨析',source_date:date,session:d.cpSession||'am'});
         }
       }

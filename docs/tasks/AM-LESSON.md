@@ -22,7 +22,7 @@ node .github/scripts/rank-confusable-pairs.js --date D
 ```
 按 `counts` 与 `review_cycle` 锁定词卡 5–7 张（目标 6，合法新词先教，其余按 `cycle_words` 补足）与 `review_vocab` 4–6 个（与词卡不重）。主题新词与先教后用见 `REVIEW-PHASE.md` 第四节。
 
-- **新词资格（dont-first）**：须属 `runtime.new_pool` 且属 `new_pool_dont` 或 `new_pool_fuzzy`（`unfamiliar_new_pool` 已归入 dont），排除 `new_pool_unclassified`、`mastered` 和昨晚 PM 新词；977 主库 dont 优先，不足再用第二库或 fuzzy。口语新词按 `ORAL_COUNT` / `ORAL_DONT_PRIORITY`（最多 2 个，不足按实数，`is_oral_new` 严按 `runtime.oral_new_pool`）。
+- **新词资格（dont-first）**：须属 `runtime.new_pool` 且属 `new_pool_dont` 或 `new_pool_fuzzy`（已含合法主题新词、`unfamiliar_new_pool`、重新激活词及合法 BIPA 筛选词），排除 `new_pool_unclassified`、`mastered` 和昨晚 PM 新词；`new_pool_dont` 优先，不足再用 `new_pool_fuzzy`。口语新词按 `ORAL_COUNT` / `ORAL_DONT_PRIORITY`（最多 2 个，不足按实数，`is_oral_new` 严按 `runtime.oral_new_pool`）。
 - **复习词与成组**：均须属 `runtime.review_pool`。按 `recommended_review` 锁定，含 1 组 `review_groups` 同词根词（无可用组时可选反义/近义并讲清区别）。共用 `exposure_ledger`、新错间隔、30 天轮换、词卡一周一次与 `natural_recurrence` 见 `COMMON.md` §8；新错最多 2 个（复习 6 个时最多 3 个）；`hard=true` 词须在小测或辨析里换用法考。
 - **复习循环与词卡成组**：`cycle_vocab` 恰好列出非新词卡（`is_oral_new=false`），照 `review_cycle.groups` 相邻排卡（最多 2 组，先同词根后形近；不足 2 组可从 `review_pool` 替换 1 个 `stale` 词配近/反义搭档，不换 `weak` 词）。
 - **动态易混词辨析（`2026-12-28` 起）**：按 `rank-confusable-pairs.js` 输出选择至多 1 组（2 词为主，最多 3 词）。若 `skip_today=true` 或无高价值组合，**直接省略 `confusable_pair`**，不凑组、不恢复旧 `output`。若有 `retest_due`，优先在 `04｜小测` 复用 1 个合法题位换场景复测。

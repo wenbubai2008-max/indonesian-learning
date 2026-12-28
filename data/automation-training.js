@@ -122,7 +122,8 @@
   function loadPlan(){
     const plan=parse(PLAN_KEY,{});
     if(!Array.isArray(plan.words)||!window.WeaknessPool?.all)return plan;
-    const blocked=new Set(window.WeaknessPool.all().filter(x=>x&&x.status==='mastered').map(x=>norm(x.word)));
+    const wp=window.WeaknessPool;
+    const blocked=new Set(wp.all().filter(x=>x&&(typeof wp.unifiedStatusForRecord==='function'?wp.unifiedStatusForRecord(x)!=='active':x.status==='mastered')).map(x=>norm(x.word)));
     if(!blocked.size)return plan;
     const words=plan.words.filter(x=>!blocked.has(norm(x.word)));
     if(words.length===plan.words.length)return plan;

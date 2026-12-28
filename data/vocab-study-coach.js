@@ -30,9 +30,10 @@
         pool.all().forEach(x=>{
           if(!x||!x.word)return;
           const k=norm(x.word);
-          if(Array.isArray(x.reasons)&&x.reasons.includes('training_excluded')){excluded.add(k);return;}
-          if(x.status==='mastered')mastered[k]=x;
-          else if(x.status==='active')weak[k]=x;
+          const st=typeof pool.unifiedStatusForRecord==='function'?pool.unifiedStatusForRecord(x):(Array.isArray(x.reasons)&&x.reasons.includes('training_excluded')?'excluded':(x.status==='mastered'?'mastered':'active'));
+          if(st==='excluded'){excluded.add(k);return;}
+          if(st==='mastered')mastered[k]=x;
+          else if(st==='active')weak[k]=x;
         });
       }else if(pool){
         if(pool.listMastered)pool.listMastered().forEach(x=>{mastered[norm(x.word)]=x});

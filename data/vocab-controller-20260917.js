@@ -258,19 +258,26 @@
   }
   let activeDailyCache=null,activeWeakCache=null;
   function weakRecordMap(){
+    const wp=window.WeaknessPool;
+    if(wp&&typeof wp.unifiedStatusMap==='function'){
+      const out=new Map();
+      wp.unifiedStatusMap().forEach((v,k)=>{if(v&&v.rec)out.set(k,v.rec);});
+      return out;
+    }
     const m=new Map();
-    (window.WeaknessPool?.all?.()||[]).forEach(x=>{if(x&&x.word)m.set(norm(x.word),x)});
+    (wp?.all?.()||[]).forEach(x=>{if(x&&x.word)m.set(norm(x.word),x)});
     return m;
   }
   function personalUnifiedStatus(word,mem,excludedKeys,dailySet,wMap){
     const k=norm(word);
     if(excludedKeys.has(k))return 'excluded';
-    const recs=wMap||activeWeakCache,dSet=dailySet||activeDailyCache;
-    const rec=recs?recs.get(k):window.WeaknessPool?.get?.(word);
+    const recs=wMap||activeWeakCache,dSet=dailySet||activeDailyCache,wp=window.WeaknessPool;
+    const rec=recs?recs.get(k):wp?.get?.(word);
     if(rec){
-      if((rec.reasons||[]).includes('training_excluded'))return 'excluded';
-      if(rec.status==='mastered')return 'know';
-      if(rec.status==='active')return 'fuzzy';
+      const st=wp&&typeof wp.unifiedStatusForRecord==='function'?wp.unifiedStatusForRecord(rec):((rec.reasons||[]).includes('training_excluded')?'excluded':(rec.status==='mastered'?'mastered':'active'));
+      if(st==='excluded')return 'excluded';
+      if(st==='mastered')return 'know';
+      return 'fuzzy';
     }
     const local=statusFromMemory(word,'daily',mem);
     if(local)return local;
@@ -563,14 +570,17 @@
       window.addEventListener('unknown-vocab-changed',()=>{sourceCache.delete('unknown');populateLibraryOptions();if(activeKey==='unknown'&&$('librarySelect')?.value==='unknown'&&$('vocab')?.classList.contains('active'))void setLibrary('unknown')});
       window.addEventListener('master-core-locked',()=>{sourceCache.delete('master');populateLibraryOptions();if(activeKey==='master'&&$('librarySelect')?.value==='master'&&$('vocab')?.classList.contains('active'))void setLibrary('master')});
       // Batched, local-only refresh: no polling or whole-page MutationObserver.
-      window.addEventListener('weak-pool-changed',()=>{
-        if(!pendingCatalog||pendingRefreshQueued)return;
+      const scheduleWeakRefresh=()=>{
+        if(pendingRefreshQueued)return;
         pendingRefreshQueued=true;
         queueMicrotask(()=>{
           pendingRefreshQueued=false;populateLibraryOptions();
-          if(isPendingKey(activeKey)&&$('vocab')?.classList.contains('active'))rebuild(false);
+          if($('vocab')?.classList.contains('active'))rebuild(false);
         });
-      });
+      };
+      window.addEventListener('weak-pool-changed',scheduleWeakRefresh);
+      window.addEventListener('weakness-sync-completed',e=>{if(e&&e.detail&&e.detail.changed)scheduleWeakRefresh();});
+      window.addEventListener('storage',e=>{if(e&&e.key==='indo_weak_pool_v1')scheduleWeakRefresh();});
       document.addEventListener('visibilitychange',()=>{
         if(document.hidden||!isPendingKey(activeKey)||!$('vocab')?.classList.contains('active'))return;
         ensurePendingData(true).then(()=>{

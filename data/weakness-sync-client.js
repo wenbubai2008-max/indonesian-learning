@@ -196,10 +196,11 @@
     try{return await pushTask;}finally{pushTask=null;if(pending&&sentRevision!==revision&&!timer)scheduleSync();}
   }
   async function flush(){await request('/flush',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});setStatus('已立即写入 GitHub');}
+  function emitSyncCompleted(r){try{if(typeof window.dispatchEvent==='function'&&typeof CustomEvent==='function')window.dispatchEvent(new CustomEvent('weakness-sync-completed',{detail:{changed:!!(r&&r.changed)}}));}catch(e){}}
   async function syncNow(doFlush){
     if(!configured()){configure();return;}
     clearTimeout(timer);timer=null;setBusy(true);setStatus('正在同步…');
-    try{await pullRemote();if(await pushState(false)&&doFlush)await flush();}
+    try{const r=await pullRemote();emitSyncCompleted(r);if(await pushState(false)&&doFlush)await flush();}
     catch(e){setStatus('同步失败 · '+e.message);}
     finally{setBusy(false);}
   }
@@ -210,7 +211,7 @@
   async function initialMerge(){
     if(!configured())return;
     setBusy(true);
-    try{await pullRemote();if(await pushState(false)){await flush();setStatus('首次同步完成');}}
+    try{const r=await pullRemote();emitSyncCompleted(r);if(await pushState(false)){await flush();setStatus('首次同步完成');}}
     catch(e){setStatus('配置已保存，但同步失败 · '+e.message);}
     finally{setBusy(false);}
   }
@@ -226,7 +227,7 @@
     if(localStorage.getItem(SHADOW_KEY))detectLocalChanges();else refreshShadow();
     injectUI();
     if(configured()){pending=!!parse(PENDING_KEY,false)||Object.keys(parse(DIRTY_KEY,{})).length>0;
-      pullRemote().then(function(r){setStatus(r.changed?'已合并云端状态':'已连接 · 有变化时后台同步');}).catch(function(){setStatus('同步服务暂时不可用 · 本机学习不受影响');}).finally(function(){if(pending&&!timer)scheduleSync();});}
+      pullRemote().then(function(r){setStatus(r.changed?'已合并云端状态':'已连接 · 有变化时后台同步');emitSyncCompleted(r);}).catch(function(){setStatus('同步服务暂时不可用 · 本机学习不受影响');}).finally(function(){if(pending&&!timer)scheduleSync();});}
   }
   window.WeaknessSync={configure:configure,syncNow:function(){return syncNow(true)},pull:pullRemote,getConfig:cfg,clearConfig:function(){localStorage.removeItem(CFG_KEY);setStatus('未配置 · 本机状态正常保存');}};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
