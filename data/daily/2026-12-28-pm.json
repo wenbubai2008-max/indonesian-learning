@@ -1,0 +1,299 @@
+{
+  "date": "2026-12-28",
+  "session": "pm",
+  "time": "18:00",
+  "day": 129,
+  "title": "18:00 晚课｜Biar Nggak Cuma Wacana · 别再只是嘴上说说",
+  "write_status": "lesson_complete",
+  "new_words": [
+    "wacana",
+    "batalin",
+    "pendapat"
+  ],
+  "vocab": [
+    {
+      "word": "wacana",
+      "display": "wacana",
+      "audio_text": "wacana",
+      "cn": "嘴上说说（总约不成的计划）；议题",
+      "en": "all talk / unrealized plan; discourse",
+      "root": "wacana",
+      "root_cn": "话语；讨论",
+      "formation": "基础名词。口语常说 cuma wacana（光说不练）、wacana doang（只是空谈）。",
+      "example": "Jangan cuma wacana terus, ayo tentuin harinya sekarang!",
+      "example_cn": "别老是光嘴上说说，现在就把日子定下来吧！（tentuin = tentukan）",
+      "synonym_note": "口语聊聚会时 wacana 指迟迟没落地的计划；正式场合指“议题、论述”。",
+      "usage_note": "朋友间调侃总约不成时常说：Rencana kita jangan jadi wacana lagi, ya.",
+      "everyday": "口语常说 cuma wacana（光说不约）；正式指议题、论述。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "batalin",
+      "display": "batalin",
+      "audio_text": "batalin",
+      "cn": "取消（约定）（正式：membatalkan）",
+      "en": "cancel (informal)",
+      "root": "batal",
+      "root_cn": "取消；作废",
+      "formation": "batal＋口语后缀 -in（标准形 membatalkan）。搭配：batalin janji、batalin pesanan。",
+      "example": "Aku paling benci kalau teman mendadak batalin janji tanpa kabar.",
+      "example_cn": "我最讨厌朋友不提前通知就突然取消约定了。（batalin = membatalkan）",
+      "synonym_note": "batalin 带宾语（取消某事）；batal 作谓语表示“某事取消了”（acara batal）。",
+      "usage_note": "跟朋友改约或退单常用 batalin；发正式邮件请改用 membatalkan。",
+      "everyday": "口语说 batalin；正式书面用 membatalkan。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "pendapat",
+      "display": "pendapat",
+      "audio_text": "pendapat",
+      "cn": "意见；看法",
+      "en": "opinion; view",
+      "root": "dapat",
+      "root_cn": "得到；能够",
+      "formation": "peN-＋dapat。常见搭配：menurut pendapat saya（依我看）、tukar pendapat（交换意见）。",
+      "example": "Menurut pendapat saya, kita perlu membela teman yang jujur.",
+      "example_cn": "依我看，我们需要替诚实的朋友说话。",
+      "synonym_note": "pendapat 较中性通用；saran 偏“建议”；masukan 多指“建设性意见”。",
+      "usage_note": "口语问别人看法常说 Gimana pendapat kamu? 或 Menurut kamu gimana?",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "kadang",
+      "display": "kadang",
+      "audio_text": "kadang",
+      "cn": "有时；偶尔",
+      "en": "sometimes",
+      "root": "kadang",
+      "root_cn": "有时",
+      "formation": "基础副词，口语常单独说 kadang，也可说 kadang-kadang（有时）。",
+      "example": "Kadang mereka berkencan di kafe kecil setelah pulang kerja.",
+      "example_cn": "有时候他们下班后会在小咖啡馆约会。",
+      "synonym_note": "kadang / kadang-kadang 偏口语自然；terkadang 语气略偏书面。",
+      "usage_note": "常放在句首或主语后，如 Kadang aku lupa 或 Aku kadang telat.",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "kebablasan",
+      "display": "kebablasan",
+      "audio_text": "kebablasan",
+      "cn": "过头；一不小心做过了（口语）",
+      "en": "go too far; overdo unintentionally (informal)",
+      "root": "bablas",
+      "root_cn": "一直冲过去；越过",
+      "formation": "口语 ke-…-an 框缀＋bablas。搭配：kebablasan tidur（睡过头）、kebablasan ngobrol。",
+      "example": "Maaf telat, tadi aku kebablasan tidur sampai jam delapan.",
+      "example_cn": "抱歉迟到了，刚才我一不小心睡过头到八点。（telat = terlambat）",
+      "synonym_note": "kebablasan 强调“没收住、做过头”；keterlaluan 则偏指人“太过分”。",
+      "usage_note": "睡过头、聊太晚、花超预算都很常说 kebablasan。",
+      "everyday": "口语说 kebablasan；较正式可说 kelewatan 或 keterlaluan。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Malam Jumat ini kamu dan Raka berencana kumpul di kedai kopi dekat kantor untuk menonton trailer film fantasi baru. Namun, rencana teman-teman sering cuma jadi wacana karena jadwal yang berubah mendadak. Sebelum berangkat, Raka memberi kabar baru soal rencana malam ini.",
+    "cn": "这个周五晚上，你和拉卡打算在公司附近的咖啡店碰头，一起看一部新奇幻电影的预告片。不过朋友们的计划常常因为临时改期而只停在嘴上说说。出发前，拉卡发来了关于今晚安排的新消息。"
+  },
+  "dialogue": {
+    "title": "Kumpul Malam Jumat · 周五晚小聚",
+    "lines": [
+      {
+        "speaker": "你",
+        "id": "Raka, nanti malam jadi ketemu di kedai kopi jam tujuh, kan?",
+        "cn": "拉卡，今晚七点在咖啡店见面还作数吧？（ketemu = bertemu，kan = 确认语气词）"
+      },
+      {
+        "speaker": "Raka",
+        "id": "Jadi dong! Aku juga mau dengar pendapat kamu soal tempat makan baru.",
+        "cn": "作数呀！我也想听听你对那家新餐厅的看法。（dong = 肯定语气词，dengar = mendengar）"
+      },
+      {
+        "speaker": "你",
+        "id": "Siap. Jangan sampai rencana ini cuma jadi wacana lagi kayak bulan lalu.",
+        "cn": "好。可别像上个月那样，这个计划又光嘴上说说了。（siap = 好的，kayak = seperti）"
+      },
+      {
+        "speaker": "Raka",
+        "id": "Tenang, kali ini nggak akan kabur. Aku udah janji tegas sama diri sendiri.",
+        "cn": "放心，这次不会开溜的。我已经坚定地给自己立下保证了。（nggak = tidak，udah = sudah，sama = kepada）"
+      },
+      {
+        "speaker": "Raka",
+        "id": "Eh, tapi barusan Dika chat. Katanya dia harus batalin ikut karena lembur mendadak.",
+        "cn": "哎，不过迪卡刚才发消息了。他说因为突然加班，只好取消今晚一起去了。（barusan = baru saja，batalin = membatalkan）"
+      },
+      {
+        "speaker": "你",
+        "id": "Masa sih? Padahal kemarin dia semangat.",
+        "cn": "不会吧？昨天他明明还很有干劲呢。（masa sih = 不会吧）"
+      },
+      {
+        "speaker": "Raka",
+        "id": "Faktanya kerjaan dia banyak. Aku juga kadang suka kebablasan ngobrol sampai lupa waktu.",
+        "cn": "事实是他活儿确实多。我有时候也容易聊过头，聊到忘记时间。（kerjaan = pekerjaan）"
+      },
+      {
+        "speaker": "你",
+        "id": "Gimana kalau kita tetap ketemu jam tujuh, tapi pulangnya jam sembilan aja?",
+        "cn": "我们照常七点见面，不过九点就回去怎么样？（gimana = bagaimana，aja = saja）"
+      },
+      {
+        "speaker": "Raka",
+        "id": "Oke, deal! Nanti aku merayu Dika biar nyusul minggu depan.",
+        "cn": "好，一言为定！待会我去哄劝迪卡，让他下周再跟上聚聚。（biar = supaya）"
+      }
+    ],
+    "twist": 4,
+    "practice": {
+      "role": "你",
+      "lines": [
+        {
+          "speaker": "你",
+          "id": "Raka, malam ini kita tetap jadi kumpul jam tujuh?",
+          "cn": "拉卡，今晚我们还是七点碰头吗？",
+          "intent_cn": "向拉卡确认今晚七点是否照常碰面",
+          "keywords": [
+            "tetap jadi",
+            "kumpul",
+            "jam tujuh"
+          ]
+        },
+        {
+          "speaker": "Raka",
+          "id": "Jadi! Aku juga mau tanya pendapat kamu.",
+          "cn": "照常！我也想问问你的看法。"
+        },
+        {
+          "speaker": "你",
+          "id": "Bagus deh, jangan sampai cuma wacana lagi ya.",
+          "cn": "那太好了，可别又只是嘴上说说哦。（deh = 语气词）",
+          "intent_cn": "提醒对方这次别再只是嘴上说说",
+          "keywords": [
+            "jangan sampai",
+            "wacana",
+            "lagi"
+          ]
+        },
+        {
+          "speaker": "Raka",
+          "id": "Barusan Dika bilang dia terpaksa batalin ikut malam ini.",
+          "cn": "迪卡刚才说他今晚只能取消不来了。"
+        },
+        {
+          "speaker": "你",
+          "id": "Gimana kalau kita pulang jam sembilan biar nggak kebablasan?",
+          "cn": "我们九点回家免得聊过头怎么样？（biar = supaya，nggak = tidak）",
+          "intent_cn": "建议今晚九点结束回家，免得聊太晚过头",
+          "keywords": [
+            "Gimana kalau",
+            "pulang",
+            "kebablasan"
+          ]
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "task": "新情况：Raka 说公司附近突然下大雨，想改约明天下午。请表示同意改期，但说明你三点前有事，建议四点在老地方碰头。",
+      "hints": [
+        "Aku setuju, tapi",
+        "sebelum jam tiga",
+        "Gimana kalau"
+      ],
+      "frame": "Aku setuju, tapi …… sebelum jam tiga. Gimana kalau …… jam empat di ……?",
+      "reference_answer": "Aku setuju, tapi aku masih ada urusan penting sebelum jam tiga. Gimana kalau kita ketemuan jam empat di kedai kopi biasa? Jadi nggak kebablasan sampai malam.",
+      "reference_cn": "我同意，不过我三点前还有重要事情。我们四点在常去的那家咖啡店碰头怎么样？这样也不会拖到太晚。"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Setiap bulan mereka janji mau makan malam bareng, tetapi tidak pernah jadi. Rencana itu cuma menjadi ___.",
+        "options": [
+          "pendapat",
+          "wacana",
+          "jadwal",
+          "alasan"
+        ],
+        "answer_index": 1,
+        "answer": "wacana",
+        "explain": "B 正确：约定一直没落地、只停在嘴上说说，口语叫 cuma wacana。"
+      },
+      {
+        "type": "choice",
+        "prompt": "Surya niatnya makan sedikit saja sebelum tidur, tetapi karena kuenya enak ia malah ___ sampai habis satu kotak.",
+        "options": [
+          "kebablasan",
+          "berhenti",
+          "tenang",
+          "santai"
+        ],
+        "answer_index": 0,
+        "answer": "kebablasan",
+        "explain": "A 正确：本来只想吃一点却没收住吃了一整盒，口语用 kebablasan（做过头）。"
+      },
+      {
+        "type": "fill",
+        "prompt": "填空：Maaf, aku terpaksa ___ rencana makan malam karena hujan deras.（取消）",
+        "answer": "batalin",
+        "explain": "batalin 是口语“取消（约定/订单）”，正式写作 membatalkan。"
+      },
+      {
+        "type": "order",
+        "prompt": "按照中文排列：有时候我不同意他的看法。",
+        "tokens": [
+          "Kadang",
+          "saya",
+          "tidak",
+          "setuju",
+          "dengan",
+          "pendapatnya."
+        ],
+        "answer": "Kadang saya tidak setuju dengan pendapatnya.",
+        "answer_cn": "有时候我不同意他的看法。",
+        "explain": "kadang 放句首，setuju dengan 搭配“同意某人看法”。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "wacana",
+      "batalin",
+      "kebablasan"
+    ],
+    "patterns": [
+      {
+        "pattern": "Gimana kalau …?",
+        "cn": "……怎么样？（口语）",
+        "example": "Gimana kalau kita tetap ketemu jam tujuh, tapi pulangnya jam sembilan aja?",
+        "example_cn": "我们照常七点见面，不过九点就回去怎么样？（aja = saja）",
+        "function": "invite-change"
+      },
+      {
+        "pattern": "Aku setuju, tapi …",
+        "cn": "我同意，不过……",
+        "example": "Aku setuju, tapi aku masih ada urusan penting sebelum jam tiga.",
+        "example_cn": "我同意，不过我三点前还有重要事情。",
+        "function": "agree-disagree"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "friends",
+    "day_role": "core"
+  }
+}
