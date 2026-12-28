@@ -1,0 +1,368 @@
+{
+  "date": "2026-12-28",
+  "session": "am",
+  "time": "08:00",
+  "day": 129,
+  "title": "08:00 早课｜Janji Akhir Tahun di Taman · 年末公园之约",
+  "vocab": [
+    {
+      "word": "ngajak",
+      "display": "ngajak",
+      "audio_text": "ngajak",
+      "cn": "约；邀请一起（正式：mengajak）",
+      "en": "invite; ask someone to join (informal)",
+      "root": "ajak",
+      "root_cn": "邀请；叫一起",
+      "formation": "口语鼻音主动形（来自词根 ajak，标准形 mengajak）。搭配：ngajak makan、ngajak ketemuan、ngajak ngobrol。",
+      "example": "Bima sering ngajak kami makan malam bareng setelah pulang kerja.",
+      "example_cn": "比马常约我们下班后一起吃晚饭。（bareng = bersama）",
+      "synonym_note": "正式写作或邮件用 mengajak；日常聊天几乎都说 ngajak。",
+      "everyday": "日常口语说 ngajak；正式书面用 mengajak。",
+      "is_oral_new": false
+    },
+    {
+      "word": "ketemuan",
+      "display": "ketemuan",
+      "audio_text": "ketemuan",
+      "cn": "见面；碰头（正式：bertemu）",
+      "en": "meet up (informal)",
+      "root": "temu",
+      "root_cn": "遇见；碰面",
+      "formation": "口语形（源自 temu，加 ke-…-an，标准形 bertemu）。搭配：ketemuan di kafe、ketemuan besok sore、batal ketemuan。",
+      "example": "Besok sore kita ketemuan di dekat pintu selatan taman, yuk.",
+      "example_cn": "明天下午我们在公园南门附近碰头吧。（yuk = ayo）",
+      "synonym_note": "ketemuan 专指约好碰头见面，常搭配 di/sama；正式表达用 bertemu 或 berjumpa。",
+      "everyday": "朋友约见面常说 ketemuan；正式场合用 bertemu。",
+      "is_oral_new": false
+    },
+    {
+      "word": "menerapkan",
+      "display": "menerapkan",
+      "audio_text": "menerapkan",
+      "cn": "应用；实施；推行",
+      "en": "apply; implement",
+      "root": "terap",
+      "root_cn": "应用；实施（词根少单独使用）",
+      "formation": "meN- + terap + -kan（t 脱落）。搭配：menerapkan aturan、menerapkan cara baru、menerapkan kebiasaan。",
+      "example": "Teman sekantorku agak perfeksionis saat menerapkan aturan kerja baru bulan ini.",
+      "example_cn": "我同事这个月推行新工作规定时有点完美主义。",
+      "synonym_note": "menerapkan 常搭配 aturan、sistem、cara；说“实行某价格”常用 memberlakukan harga 或 kasih harga。",
+      "is_oral_new": false
+    },
+    {
+      "word": "kegiatan",
+      "display": "kegiatan",
+      "audio_text": "kegiatan",
+      "cn": "活动；要做的事情",
+      "en": "activity; undertaking",
+      "root": "giat",
+      "root_cn": "积极；活跃；勤奋",
+      "formation": "ke- + giat + -an。搭配：kegiatan harian、kegiatan kantor、mengikuti kegiatan。",
+      "example": "Setiap pagi, warga mengikuti kegiatan senam dengan gerakan sederhana.",
+      "example_cn": "每天早上，居民们都参加动作简单的健身操活动。",
+      "synonym_note": "kegiatan 泛指日常事务或集体活动；acara 多指具体的聚会、节目或仪式。",
+      "is_oral_new": false
+    },
+    {
+      "word": "sejuk",
+      "display": "sejuk",
+      "audio_text": "sejuk",
+      "cn": "凉爽的（让人舒服的凉）",
+      "en": "cool and pleasant",
+      "root": "sejuk",
+      "root_cn": "凉爽",
+      "formation": "基础形容词。搭配：udara sejuk、angin sejuk、tempat yang sejuk。",
+      "example": "Udara pagi di taman ini terasa sejuk dan nyaman.",
+      "example_cn": "这个公园早上的空气感觉凉爽又舒服。",
+      "synonym_note": "sejuk 指令人舒服的凉爽，多形容空气或天气；dingin 指冷，程度更强，也可指饮料凉了。",
+      "is_oral_new": false
+    },
+    {
+      "word": "mengingat",
+      "display": "mengingat",
+      "audio_text": "mengingat",
+      "cn": "记住；想起；考虑到",
+      "en": "remember; recall; considering",
+      "root": "ingat",
+      "root_cn": "记得；想起",
+      "formation": "meN- + ingat（词根不变）。搭配：mengingat nama、mengingat pesan、mengingat jadwal。",
+      "example": "Aku masih mengingat kisah lucu waktu kita pertama pindah ke sini.",
+      "example_cn": "我还记得我们刚搬来这里时的那个有趣故事。",
+      "synonym_note": "口语常直接用 ingat（如 aku masih ingat）；mengingat 还可放句首表示“考虑到……”。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "menerapkan",
+    "kegiatan",
+    "sejuk",
+    "mengingat"
+  ],
+  "review_vocab": [
+    "menegangkan",
+    "bergetar",
+    "diperlukan",
+    "gaya",
+    "ilmu"
+  ],
+  "sentences": [
+    {
+      "text": "Gimana kalau kita ketemuan di taman kota yang sejuk besok sore?",
+      "cn": "明天下午我们去凉爽的城市公园碰头怎么样？（gimana = bagaimana）"
+    },
+    {
+      "text": "Aku setuju, tapi sebaiknya kita bawa tikar sendiri biar duduknya nyaman.",
+      "cn": "我同意，不过我们最好自己带张席子，这样坐着舒服。（biar = supaya/agar）"
+    },
+    {
+      "text": "Menurutku, film fiksi ilmiah itu lumayan menegangkan sampai akhir cerita.",
+      "cn": "我觉得那部科幻电影直到结尾都挺令人紧张的。（menurutku = menurut saya，lumayan = cukup）"
+    },
+    {
+      "text": "Ponselku bergetar dua kali waktu aku menyiapkan kegiatan kantor.",
+      "cn": "我准备公司活动的时候，手机震动了两次。"
+    },
+    {
+      "text": "Ilmu komunikasi sangat diperlukan saat kita bekerja dalam tim.",
+      "cn": "我们团队合作的时候非常需要沟通知识。"
+    }
+  ],
+  "reading": {
+    "title": "Janji Akhir Tahun di Taman · 年末公园之约",
+    "text": "Senin pagi menjelang tahun baru, Bima membuka grup obrolan bersama dua teman lamanya, Tia dan Fajar. Ia menulis, “Aku mau ngajak kalian ketemuan sebelum libur habis. Gimana kalau kita nonton film fiksi ilmiah yang menegangkan di mal?”\n\nTidak lama kemudian, ponsel Bima bergetar dua kali. Tia membalas, “Aku setuju, tapi mal akhir tahun biasanya penuh banget. Gimana kalau kita duduk santai di taman kota yang sejuk aja?” Bima merasa ide itu cocok untuk gaya libur mereka yang lebih tenang.\n\nFajar, yang biasanya pendiam, ikut memberi pendapat. Ia menulis bahwa yang diperlukan hanya tikar dan camilan ringan. Menurutnya, rugi kalau mereka melewatkan kesempatan berkumpul minggu ini. Akhirnya, mereka sepakat menerapkan satu aturan sederhana. Semua datang tepat waktu dan langsung memberi kabar kalau jadwal berubah.",
+    "cn": "年末前的周一早上，比马打开了和两位老朋友蒂娅、法贾尔的群聊。他写道：“我想约你们在假期结束前碰个头。我们去商场看那部令人紧张的科幻电影怎么样？”\n\n没过多久，比马的手机震动了两下。蒂娅回复：“我同意，不过年末的商场通常太挤了。我们就在凉爽的城市公园坐着放松一下怎么样？”比马觉得这个主意很适合他们更安静的休假风格。\n\n平时话不多的法贾尔也发表了看法。他写道只需要带张席子和些轻便零食。在他看来，如果这周错过了聚一聚的机会就太亏了。最后，他们一致同意实行一条简单的规则：大家都准时到，如果安排有变就马上通知。"
+  },
+  "story": {
+    "series": "Akhir Tahun Bersama · 年末老友记",
+    "episode": 1,
+    "next_cn": "下集预告：大家按约定去公园碰头，却遇上临时的天气或时间小插曲。"
+  },
+  "quiz": [
+    {
+      "question": "Mengapa Tia menyarankan bertemu di taman kota daripada di mal?",
+      "options": [
+        "Karena tiket film fiksi ilmiah di mal sudah habis.",
+        "Karena pusat perbelanjaan biasanya terlalu ramai menjelang tahun baru.",
+        "Karena Fajar tidak pernah mau menonton film di bioskop.",
+        "Karena taman kota berada tepat di depan rumah Tia."
+      ],
+      "answer_index": 1,
+      "answer": "Karena pusat perbelanjaan biasanya terlalu ramai menjelang tahun baru.",
+      "explain": "B 正确：蒂娅说年末的商场通常人特别多，所以建议改去凉爽的城市公园坐着放松。A 的电影票售罄、C 的法贾尔从不进电影院、D 的公园就在蒂娅家前面，原文均未提及。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "那部科幻电影直到结尾都让人觉得紧张。",
+      "target": "menegangkan",
+      "target_cn": "令人紧张的",
+      "options": [
+        "Film fiksi ilmiah itu terasa menegangkan sampai akhir cerita.",
+        "Film fiksi ilmiah itu terasa membosankan sampai akhir cerita.",
+        "Film fiksi ilmiah itu terasa menegangkan di awal cerita.",
+        "Buku fiksi ilmiah itu terasa menegangkan sampai akhir cerita."
+      ],
+      "answer_index": 0,
+      "answer": "Film fiksi ilmiah itu terasa menegangkan sampai akhir cerita.",
+      "point": "menegangkan（令人紧张的）vs membosankan（无聊的），sampai akhir vs di awal，film vs buku",
+      "explain": "A 正确：menegangkan 表示电影或过程让人紧张、刺激；sampai akhir cerita 是“直到故事结尾”。B 的 membosankan 意思是无聊；C 把“直到结尾”说成“在开头”（di awal）；D 把电影换成书（buku）。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "比马昨天约我们周末在公园碰头。",
+      "target": "ngajak",
+      "target_cn": "约；邀请一起",
+      "options": [
+        "Bima kemarin lupa ngajak kami ketemuan di taman akhir pekan.",
+        "Bima kemarin ngajak kami ketemuan di taman akhir pekan.",
+        "Bima besok ngajak kami ketemuan di taman akhir pekan.",
+        "Bima kemarin ngajak kami ketemuan di kantor akhir pekan."
+      ],
+      "answer_index": 1,
+      "answer": "Bima kemarin ngajak kami ketemuan di taman akhir pekan.",
+      "point": "ngajak（约、邀请）与否定干扰 lupa，时间 kemarin vs besok，地点 taman vs kantor",
+      "explain": "B 正确：kemarin 是昨天，ngajak kami ketemuan 是约我们碰头，di taman 是公园。A 多了 lupa（忘了）；C 把昨天说成明天（besok）；D 把公园说成办公室（kantor）。正式表达 ngajak 可写作 mengajak。"
+    }
+  ],
+  "confusable_pair": {
+    "pair_id": "look_sound:mengenai+mengenali",
+    "relation_type": "look_sound",
+    "mode": "first",
+    "words": [
+      {
+        "word": "mengenali",
+        "cn": "认出；辨认出",
+        "en": "recognize; identify",
+        "root": "kenal",
+        "collocations": [
+          "mengenali suara",
+          "mengenali wajah"
+        ],
+        "core": "凭声音、长相或特征认出是谁、是什么",
+        "id_explain": "Tahu siapa atau apa sesuatu itu dari ciri yang terlihat atau terdengar."
+      },
+      {
+        "word": "mengenai",
+        "cn": "关于；击中",
+        "en": "regarding; about; hit",
+        "root": "kena",
+        "collocations": [
+          "mengenai rencana",
+          "mengenai masalah"
+        ],
+        "core": "中性偏书面的“关于”；本义也可指击中、碰上",
+        "id_explain": "Berarti tentang (agak resmi), atau tepat menyentuh sesuatu."
+      }
+    ],
+    "examples": [
+      {
+        "word": "mengenali",
+        "id": "Bima langsung mengenali suara Tia di telepon.",
+        "cn": "比马在电话里立刻认出了蒂娅的声音。"
+      },
+      {
+        "word": "mengenai",
+        "id": "Mereka berdiskusi mengenai jadwal kumpul minggu ini.",
+        "cn": "他们讨论了关于这周聚会的安排。（口语里 mengenai 也常说 soal 或 tentang）"
+      }
+    ],
+    "memory_tip": "多一个 l 的 mengenali 来自 kenal（认识）＝认出；没有 l 的 mengenai 来自 kena（碰上）＝关于/击中。",
+    "summary_id": "Aku cepat mengenali suaramu saat kita bicara mengenai jadwal besok.",
+    "summary_cn": "我们聊起关于明天的日程时，我很快认出了你的声音。",
+    "checks": [
+      {
+        "question": "Walaupun pakai masker, aku tetap ___ wajahnya di pintu taman.",
+        "options": [
+          "mengenali",
+          "mengenai"
+        ],
+        "answer_index": 0,
+        "target": "mengenali",
+        "explain": "这里表示“认出他的脸”，用源自 kenal（认识）的 mengenali。"
+      },
+      {
+        "question": "Catatan ___ aturan baru sudah dikirim ke grup tadi pagi.",
+        "options": [
+          "mengenali",
+          "mengenai"
+        ],
+        "answer_index": 1,
+        "target": "mengenai",
+        "explain": "这里表示“关于新规定的说明”，用 mengenai（口语也常说 tentang / soal）。"
+      },
+      {
+        "question": "Bola itu tidak sengaja ___ kaca jendela rumah tetangga.",
+        "options": [
+          "mengenali",
+          "mengenai"
+        ],
+        "answer_index": 1,
+        "target": "mengenai",
+        "explain": "这里指球“击中、砸到”窗户，用源自 kena（碰上）的 mengenai。"
+      }
+    ]
+  },
+  "review": [
+    "三秒回想：约/邀请（口语）、见面碰头（口语）、实施/应用、活动、凉爽、记住，各怎么说？",
+    "易混提醒：menegangkan（令人紧张的）常修饰电影、比赛或过程；sejuk 是舒服的凉爽，dingin 程度更冷；kegiatan 偏日常活动，acara 偏具体聚会或节目。",
+    "本周朋友沟通迁移：约人改方案用 Gimana kalau …?，赞同但提不同想法用 Aku setuju, tapi …。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "cn": "令人紧张的；惊险刺激的",
+        "id": "menegangkan"
+      },
+      {
+        "cn": "震动；颤动",
+        "id": "bergetar"
+      },
+      {
+        "cn": "需要的；被需要",
+        "id": "diperlukan"
+      },
+      {
+        "cn": "风格；样式",
+        "id": "gaya"
+      },
+      {
+        "cn": "知识；学问；学科",
+        "id": "ilmu"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "kegiatan",
+            "cn": "活动；事务"
+          },
+          {
+            "id": "acara",
+            "cn": "具体活动；节目；仪式"
+          }
+        ],
+        "note": "kegiatan 偏泛指日常进行的事务或集体活动（kegiatan olahraga）；acara 指具体有时间安排的聚会、节目或活动（acara kantor）。"
+      },
+      {
+        "items": [
+          {
+            "id": "sejuk",
+            "cn": "凉爽（舒服的凉）"
+          },
+          {
+            "id": "dingin",
+            "cn": "冷；凉的"
+          }
+        ],
+        "note": "sejuk 多形容微风、早晨空气或树荫下舒服的凉爽；dingin 表示冷（程度更强），也可形容水或饭菜凉了。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "ngajak",
+      "ketemuan",
+      "menerapkan"
+    ],
+    "patterns": [
+      {
+        "pattern": "Gimana kalau …?",
+        "cn": "……怎么样？（口语）",
+        "example": "Gimana kalau kita ketemuan di taman kota yang sejuk besok sore?",
+        "example_cn": "明天下午我们去凉爽的城市公园碰头怎么样？（gimana = bagaimana）",
+        "function": "invite-change",
+        "extra_examples": [
+          {
+            "id": "Gimana kalau kita pergi naik kereta supaya nggak kena macet?",
+            "cn": "我们坐火车去以免堵车怎么样？（nggak = tidak）"
+          },
+          {
+            "id": "Gimana kalau makan siangnya di warung depan aja?",
+            "cn": "午饭就在前面小店吃怎么样？（aja = saja）"
+          }
+        ]
+      },
+      {
+        "pattern": "Aku setuju, tapi …",
+        "cn": "我同意，不过……",
+        "example": "Aku setuju, tapi sebaiknya kita bawa tikar sendiri biar duduknya nyaman.",
+        "example_cn": "我同意，不过我们最好自己带张席子，这样坐着舒服。（biar = supaya/agar）",
+        "function": "agree-disagree",
+        "extra_examples": [
+          {
+            "id": "Aku setuju, tapi kita perlu cek dulu cuaca sore ini.",
+            "cn": "我同意，不过我们得先看一下今天下午的天气。"
+          },
+          {
+            "id": "Aku setuju, tapi jangan terlalu malam pulangnya, ya.",
+            "cn": "我同意，不过别太晚回去哦。"
+          }
+        ]
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "friends",
+    "day_role": "core"
+  }
+}
