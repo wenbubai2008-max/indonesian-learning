@@ -12,6 +12,7 @@ const crypto=require('node:crypto');
 const path=require('node:path');
 const {collectReviewHistory}=require('./validate-lesson-candidate');
 const RP=require('./review-phase');
+const {lessonDay}=require('./lesson-day');
 const hash=x=>crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const word=x=>String(Array.isArray(x)?x[0]:x||'').trim().toLowerCase();
 const words=x=>Array.isArray(x)?x.map(word).filter(Boolean):[];
@@ -25,7 +26,7 @@ const set=x=>new Set(words(x));
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const stamp=(row,session)=>row.date+' '+(session==='am'?'08:00':row.date<'2026-09-16'?'19:00':'18:00');
 
-function buildLessonContext({index,runtime,rules,load,sourceSha='',reviewPhase}) {
+function buildLessonContext({index,runtime,rules,load,sourceSha='',reviewPhase,requestedDate,requestedSession}) {
  requireIt(index&&Array.isArray(index.dates)&&runtime&&rules&&typeof load==='function','INPUT_INVALID','Requires index, runtime, rules and an actual lesson loader');
  requireIt(runtime.version===4&&runtime.rules_version===4&&rules.version===4&&runtime.stats?.master_unique===977,
    'RULE_RUNTIME_MISMATCH','Require version 4 and 977 primary master words');
@@ -41,8 +42,14 @@ function buildLessonContext({index,runtime,rules,load,sourceSha='',reviewPhase})
  requireIt(watermark&&runtime.lesson_watermark===watermark,'BASELINE_SYNC_STALE','Runtime watermark does not match completed index');
  const m=/^(\d{4}-\d{2}-\d{2}) (08:00|18:00|19:00)$/.exec(watermark);
  requireIt(m&&dateOK(m[1]),'WATERMARK_INVALID','Unexpected lesson watermark');
- const targetSession=m[2]==='08:00'?'pm':'am';
- const targetDate=targetSession==='am'?datePlus(m[1],1):m[1];
+ const normalSession=m[2]==='08:00'?'pm':'am';
+ const normalDate=normalSession==='am'?datePlus(m[1],1):m[1];
+ const explicit=requestedDate!==undefined||requestedSession!==undefined;
+ if(explicit)requireIt(dateOK(requestedDate)&&['am','pm'].includes(requestedSession)&&
+   ((requestedDate===normalDate&&requestedSession===normalSession)||(requestedSession==='am'&&requestedDate>m[1])),
+   'TARGET_INVALID','Only the next session or a later AM after a missed lesson is allowed');
+ const targetSession=explicit?requestedSession:normalSession;
+ const targetDate=explicit?requestedDate:normalDate;
  const phase=reviewPhase===undefined?RP.load(undefined,targetDate):reviewPhase,phaseOn=RP.on(phase,targetDate),phaseCounts=RP.counts(phase,targetDate);
  requireIt(targetDate>='2026-09-16','TARGET_INVALID','Only current 08:00/18:00 contracts are supported');
  const targetRow=rows.find(x=>x.date===targetDate);
@@ -50,8 +57,8 @@ function buildLessonContext({index,runtime,rules,load,sourceSha='',reviewPhase})
  if(targetSession==='pm')
    requireIt(targetRow?.am===true,'AM_PREREQUISITE_MISSING','PM needs completed same-day AM');
  const yesterday=datePlus(targetDate,-1);
- if(targetSession==='am')requireIt(rows.find(x=>x.date===yesterday)?.pm===true&&
-     watermark===yesterday+' 18:00','PREVIOUS_PM_INCOMPLETE','Next AM requires previous PM and synchronized runtime');
+ if(targetSession==='am'&&rows.find(x=>x.date===yesterday)?.pm===true)
+   requireIt(watermark===yesterday+' 18:00','BASELINE_SYNC_STALE','Published previous PM must be synchronized');
  if(targetSession==='pm')requireIt(watermark===targetDate+' 08:00','AM_SYNC_STALE','PM runtime must include today AM');
 
  const newAll=set(runtime.new_pool),dont=set(runtime.new_pool_dont),fuzzy=set(runtime.new_pool_fuzzy),
@@ -99,7 +106,7 @@ function buildLessonContext({index,runtime,rules,load,sourceSha='',reviewPhase})
  if(targetSession==='am'&&prior){
    for(const w of prior.new_words)requireIt(!newAll.has(w),'CROSS_DAY_SYNC_STALE','Previous PM taught new word remains in new_pool: '+w);
  }
- const targetDay=targetRow?.day??((rows.filter(x=>x.date<targetDate).at(-1)?.day||0)+1);
+ const targetDay=lessonDay(index,targetDate);
  requireIt(Number.isInteger(targetDay)&&targetDay>0,'DAY_INVALID','Target day invalid');
  const context={
    version:1,
@@ -137,12 +144,13 @@ function buildLessonContext({index,runtime,rules,load,sourceSha='',reviewPhase})
 }
 function parseArgs(args){const out={};for(let i=0;i<args.length;i++){
   if(args[i]==='--check'){requireIt(!out.check,'ARGUMENT_INVALID','Duplicate --check');out.check=true;continue}
-  requireIt(/^--(?:output|source-sha)$/.test(args[i])&&args[i+1]&&!args[i+1].startsWith('--'),
-    'ARGUMENT_INVALID','Usage: [--output data/lesson-context.json | --check] [--source-sha <pinned-main>]');
+  requireIt(/^--(?:output|source-sha|date|session)$/.test(args[i])&&args[i+1]&&!args[i+1].startsWith('--'),
+    'ARGUMENT_INVALID','Usage: [--output data/lesson-context.json | --check] [--source-sha <pinned-main>] [--date D --session am|pm]');
   requireIt(!Object.hasOwn(out,args[i].slice(2)),'ARGUMENT_INVALID','Duplicate argument: '+args[i]);
   out[args[i].slice(2)]=args[++i];
  }
  requireIt(!(out.check&&out.output),'ARGUMENT_INVALID','--check cannot write --output');
+ requireIt(!(out.date||out.session)||(!out.check&&!out.output&&out.date&&out.session),'ARGUMENT_INVALID','Explicit target is read-only and requires both date and session');
  return out
 }
 if(require.main===module){
@@ -150,7 +158,7 @@ if(require.main===module){
   const args=parseArgs(process.argv.slice(2)),read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
   if(args['source-sha'])requireIt(/^[a-f0-9]{40}$/.test(args['source-sha']),'SOURCE_SHA_INVALID','Expected a 40-character SHA');
   const snapshot=buildLessonContext({index:read('data/daily/index.json'),runtime:read('data/learning-runtime.json'),
-   rules:read('data/learning-pool-rules.json'),load:read,sourceSha:args['source-sha']||''});
+   rules:read('data/learning-pool-rules.json'),load:read,sourceSha:args['source-sha']||'',requestedDate:args.date,requestedSession:args.session});
   const serialized=JSON.stringify(snapshot,null,2)+'\n';
   if(args.output){
    requireIt(args.output==='data/lesson-context.json','OUTPUT_PATH_INVALID','Only the future canonical derived-data path is supported');

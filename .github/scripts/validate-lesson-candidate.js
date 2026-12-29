@@ -5,6 +5,12 @@ const {checkCore,checkPm,checkExposure,config}=require('./review-rotation');
 const {checkFocus}=require('./lesson-focus-rotation');
 const RP=require('./review-phase');
 const TWP=require('./theme-word-pool');
+const {lessonDay}=require('./lesson-day');
+// Allow Indonesian attached possessives/particles, e.g. niatnya, without substring matches.
+const hasMember=(txt,w)=>{
+ const text=' '+String(txt||'').toLowerCase().split(/[^a-z]+/).join(' ')+' ';
+ return ['', 'nya','ku','mu','lah','kah','pun'].some(s=>text.includes(' '+w+s+' '));
+};
 // data/theme-words.json, read once per process; a missing / broken file means no theme-word rule (null).
 let THEME_WORDS_CACHE;
 function loadThemeWords(){if(THEME_WORDS_CACHE===undefined){try{THEME_WORDS_CACHE=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','data','theme-words.json'),'utf8'))}catch(e){THEME_WORDS_CACHE=null}}return THEME_WORDS_CACHE}
@@ -96,6 +102,8 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
   check(lesson.date===date&&lesson.session===session&&lesson.time===time,"IDENTITY_MISMATCH","Lesson date/session/time differs from target");
   check(str(lesson.title)&&lesson.title.startsWith(time),"TITLE_INVALID","Title must start with canonical time");
   check(Number.isInteger(lesson.day)&&lesson.day>0,"DAY_INVALID","Lesson day must be positive integer");
+  const canonicalDay=lessonDay(index,date);
+  if(canonicalDay!==null)check(lesson.day===canonicalDay,"DAY_MISMATCH","Expected index-derived Day "+canonicalDay);
   const newPool=new Set(ws(runtime.new_pool)),dont=new Set(ws(runtime.new_pool_dont)),fuzzy=new Set(ws(runtime.new_pool_fuzzy)),unclassified=new Set(ws(runtime.new_pool_unclassified)),reviewPool=new Set(ws(runtime.review_pool)),oral=new Set(ws(runtime.oral_new_pool)),oralDont=new Set(ws(runtime.oral_new_pool_dont));
   const pool=(w,set,code)=>check(set.has(w),code,"Ineligible word: "+w);
   const vocab=Array.isArray(lesson.vocab)?lesson.vocab:[],vw=vocab.map(v=>word(v));
@@ -134,6 +142,9 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
     else check(range(vocab.length,C.am_cards[0],C.am_cards[1]),"AM_CORE_COUNT","Review phase: "+C.am_cards.join("-")+" word cards");
     const N=P?vocab.length:10; // cards to fill (review phase: whatever the lesson has within its range)
     const prevDate=new Date(Date.parse(date+"T00:00:00Z")-86400000).toISOString().slice(0,10);
+    const previousPublished=index.dates.some(r=>r?.date===prevDate&&r.pm===true);
+    if(!previousPublished)previousPm=undefined;
+    if(previousPublished)check(previousPm?.write_status==="lesson_complete","PREVIOUS_PM_INVALID","Indexed previous PM must be available and complete");
     const prevNew=new Set(previousPm?.write_status==="lesson_complete"?ws(previousPm.new_words):[]);
     if(previousPm){
       check(previousPm.date===prevDate&&previousPm.session==="pm","PREVIOUS_PM_INVALID","Previous PM date/session mismatch");
@@ -198,6 +209,7 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
         check(okObj&&range(cws.length,2,3)&&cwSet.size===cws.length,"AM_CONFUSABLE_INVALID","confusable_pair.words must have 2-3 distinct words");
         check(rawWords.every(x=>x&&typeof x==="object"&&str(x.word)&&str(x.cn)&&str(x.core)),"AM_CONFUSABLE_INVALID","confusable_pair.words items must include {word, cn, core}");
         check(cex.length>=2&&cex.every(x=>x&&str(x.id)&&str(x.cn)),"AM_CONFUSABLE_INVALID","confusable_pair.examples must have at least 2 bilingual {id, cn} sentences");
+        check(cex.every(x=>cws.some(w=>hasMember(x?.id,w))&&(!x?.word||cwSet.has(norm(x.word))&&hasMember(x.id,norm(x.word))))&&cws.every(w=>cex.some(x=>hasMember(x?.id,w))),"AM_CONFUSABLE_INVALID","Examples must use and cover the actual pair members");
         check(str(cp?.memory_tip),"AM_CONFUSABLE_INVALID","confusable_pair.memory_tip (one-sentence Chinese memory logic) required");
         check(range(cchk.length,2,3)&&cchk.every(q=>{
           const stem=q&&(q.question||q.prompt);
@@ -234,7 +246,7 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
       check(Array.isArray(recall)&&range(recall.length,4,12)&&recall.every(pair),"AM_REVIEW_CARDS_INVALID","review_cards.recall: 4-12 {cn,id}");
       if(Array.isArray(recall))recall.filter(pair).forEach(x=>check(today.has(norm(x.id)),"AM_REVIEW_CARDS_ANSWER","recall answer is not one of today's words: "+x.id));
       check(frames===undefined||(Array.isArray(frames)&&frames.length<=6&&frames.every(str)),"AM_REVIEW_CARDS_INVALID","review_cards.frames: up to 6 strings");
-      check(Array.isArray(contrasts)&&range(contrasts.length,1,6)&&contrasts.every(g=>g&&Array.isArray(g.items)&&range(g.items.length,2,3)&&g.items.every(pair)&&str(g.note)),"AM_REVIEW_CARDS_INVALID","review_cards.contrasts: 1-6 groups of 2-3 {id,cn} with a note");
+      check(Array.isArray(contrasts)&&range(contrasts.length,1,6)&&contrasts.every(g=>g&&Array.isArray(g.items)&&range(g.items.length,2,3)&&g.items.every(pair)&&new Set(g.items.map(x=>norm(x.id))).size===g.items.length&&str(g.note)),"AM_REVIEW_CARDS_INVALID","review_cards.contrasts: 1-6 groups of 2-3 {id,cn} with a note");
       if(AS){const rv=new Set(rw),cards=new Set(vocab.map(word));
         check(Array.isArray(recall)&&range(recall.length,2,6)&&recall.every(x=>pair(x)&&rv.has(norm(x.id))&&!cards.has(norm(x.id)))&&frames===undefined&&apply===undefined&&Array.isArray(contrasts)&&range(contrasts.length,1,3),"PHASE_AM_SLIM_REVIEW_CARDS","Review phase: recall 2-6 review_vocab words that are not word cards; no frames, no apply; contrasts 1-3 groups");}
       else check(Array.isArray(apply)&&range(apply.length,1,4)&&apply.every(a=>a&&str(a.word)&&str(a.usage)&&Array.isArray(a.examples)&&range(a.examples.length,1,3)&&a.examples.every(pair)),"AM_REVIEW_CARDS_INVALID","review_cards.apply: 1-4 {word,usage,examples:[{id,cn}]}");
@@ -273,7 +285,7 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
         check(!amWords.has(w),"SAME_DAY_NEW_REPEAT",w);
         if(v.is_oral_new)pool(w,oral,"ORAL_INELIGIBLE");
       }
-      if(g==="review"||g==="application")pool(w,reviewPool,"TAUGHT_ACTIVE_INELIGIBLE");
+      if(g==="review"||g==="application"){pool(w,reviewPool,"TAUGHT_ACTIVE_INELIGIBLE");check(v.is_oral_new===false,"PM_ORAL_FLAG_INVALID",w);}
       if(g==="application"){
         const label=String(v.formation||"")+" "+String(v.usage_note||"");
         const newly=/今天\s*08:00\s*新学/.test(label);
@@ -321,7 +333,7 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
     check(!has(test,"items")&&qs.length===TS.choice+TS.fill+TS.order&&qs.filter(q=>q?.type==="choice").length===TS.choice&&qs.filter(q=>q?.type==="fill").length===TS.fill&&qs.filter(q=>q?.type==="order").length===TS.order,"PM_TEST_SCHEMA","Only "+TS.choice+" choice + "+TS.fill+" fill + "+TS.order+" order in questions");
     qs.filter(q=>q?.type==="choice").forEach((q,i)=>choice(q,i,"prompt"));
     if(PL)qs.forEach((q,i)=>check(String(q?.explain||"").length<=PL.explain_max,"PHASE_PM_LITE_EXPLAIN","Question "+(i+1)+": explain at most "+PL.explain_max+" characters (one or two sentences)"));
-    qs.filter(q=>q?.type==="fill").forEach((q,i)=>check(/^填空\s*[：:]/.test(q.prompt||"")&&/[（(][^（）()]+[）)]/.test(q.prompt||"")&&str(q.answer)&&str(q.explain),"PM_FILL_INVALID","Fill "+(i+1)));
+    qs.filter(q=>q?.type==="fill").forEach((q,i)=>check(/^填空\s*[：:]/.test(q.prompt||"")&&/[（(][^（）()]+[）)]/.test(q.prompt||"")&&(!PL||(String(q.prompt||"").match(/_{2,}/g)||[]).length===1)&&str(q.answer)&&str(q.explain),"PM_FILL_INVALID","Fill "+(i+1)));
     qs.filter(q=>q?.type==="order").forEach(q=>{
       check(/按照中文|根据中文/.test(q.prompt||"")&&range(q.tokens?.length,5,8)&&q.tokens.every(str)&&str(q.answer)&&str(q.answer_cn)&&str(q.explain),"PM_ORDER_INVALID","Order structure");
       if(Array.isArray(q.tokens)&&str(q.answer))check(norm(q.tokens.join(" "))===norm(q.answer),"PM_ORDER_ANSWER_MISMATCH","Reconstruction from tokens");
@@ -454,11 +466,20 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
         const due=new Map(ranked.retest_due.map(g=>[g.id,g]));
         const max=session==='am'?1:2;
         const questions=session==='am'?(lesson.quiz||[]):(lesson.daily_test?.questions||[]);
-        const hasMember=(txt,w)=>(' '+String(txt||'').toLowerCase().split(/[^a-z]+/).join(' ')+' ').includes(' '+w+' ');
-        const actual=(g,q)=>q&&g.words.some(w=>hasMember(q.target||q.answer||q.options?.[q.answer_index],w))&&g.words.filter(w=>hasMember(JSON.stringify(q),w)).length>=2;
-        check(Array.isArray(ids)&&range(ids.length,1,max)&&new Set(ids).size===ids.length&&ids.every(id=>{
-          const g=due.get(id);return !!g&&Array.isArray(questions)&&questions.some(q=>actual(g,q));
-        }),'CONFUSABLE_RETEST_INVALID','Retest IDs must refer to distinct due pairs actually contrasted in existing quiz questions');
+        const actual=(g,q)=>{
+          if(!q||!str(q.question||q.prompt)||!str(q.explain))return false;
+          const choices=Array.isArray(q.options)&&Number.isInteger(q.answer_index)&&q.answer_index>=0&&q.answer_index<q.options.length;
+          const answer=choices?q.options[q.answer_index]:['fill','order'].includes(q.type)?q.answer:null;
+          if(!str(answer))return false;
+          return g.words.some(w=>hasMember(answer,w)&&(!q.target||hasMember(answer,norm(q.target)))&&g.words.some(other=>other!==w&&hasMember(q.explain,other)));
+        };
+        // A distinct genuine quiz item must substantiate each due pair, not metadata or the same item twice.
+        const match=(at,used)=>{
+          if(at===ids.length)return true;
+          const g=due.get(ids[at]);return !!g&&questions.some((q,i)=>!used.has(i)&&actual(g,q)&&match(at+1,new Set([...used,i])));
+        };
+        check(Array.isArray(ids)&&range(ids.length,1,max)&&new Set(ids).size===ids.length&&Array.isArray(questions)&&match(0,new Set()),
+          'CONFUSABLE_RETEST_INVALID','Each due pair needs its own actual correct quiz answer and a contrasting explanation');
       }
     }
   }

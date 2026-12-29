@@ -5,13 +5,13 @@
 ## 一、必读资料与现行开关
 
 - **规则**：`AGENTS.md`、`docs/REGRESSION-GUARD.md`、`data/learning-pool-rules.json`、`docs/LESSON-RECOVERY.md`、`docs/LESSON-JSON-SCHEMA.md`（结构唯一来源）、**`docs/LESSON-QUALITY.md`（教学质量与审稿唯一来源）**、`.github/scripts/validate-lesson-candidate.js`、`.github/scripts/plan-lesson-publication.js`。
-- **数据**：`data/learning-runtime.json`（唯一词汇资格来源）、`data/lesson-context.json`、`data/daily/index.json`、`data/confusable-words-index.json`（经排序脚本读取）、前一天 PM、近 7 天已完成课程、最近一节已发布 AM（只参考结构，不复制内容）。**不得直接读/重算 `weakness-sync.json` 或 `daily-vocab-data.js`**。
+- **数据**：`data/learning-runtime.json`（唯一词汇资格来源）、`data/lesson-context.json`、`data/daily/index.json`、`data/confusable-words-index.json`（经排序脚本读取）、前一天已发布 PM（缺课则无）、近 7 天已完成课程、最近一节已发布 AM（只参考结构，不复制内容）。**不得直接读/重算 `weakness-sync.json` 或 `daily-vocab-data.js`**。
 - **阶段开关**：先运行 `node .github/scripts/review-phase.js --date D --session am`。`active=true` 时读 `docs/tasks/REVIEW-PHASE.md` 并执行下文（`2026-12-28` 起 `am_confusable` 生效，以动态 `confusable_pair` 正式替代固定 `output`）。若明确输出 `active=false`，改读[停用阶段归档](archive/2026-12-10-before-consolidation/AM-LESSON.md)（仅在明确停用阶段时使用，非当前规则）。
 
 ## 二、先恢复，后生成；核对数据基线
 
 - 按 `docs/LESSON-RECOVERY.md` 检查 main/index、当天分支 `lesson-release-D-am`、PR 与运行中工作流；已发布只验收，已有完整原稿/PR 只恢复不重建。
-- 固定同一 main SHA，确认 `rules.version === runtime.version === runtime.rules_version`、`runtime.stats.master_unique=977`、`runtime.lesson_watermark` 等于 index 最新完成课（应为昨晚 18:00）、`lesson-context.target` 指向当天 `am / 08:00` 且来源哈希一致。Sync 未完成时不拿过期词池出课。
+- 固定同一 main SHA，确认 `rules.version === runtime.version === runtime.rules_version`、`runtime.stats.master_unique=977`、`runtime.lesson_watermark` 等于 index 最新完成课（正常为昨晚 18:00；若上一晚未发布，按实际已完成课程水位）、`lesson-context.target` 指向当天 `am / 08:00` 且来源哈希一致。若规范 context 仍指向缺失的旧课，执行 `node .github/scripts/build-lesson-context.js --date D --session am` 只读生成当天 context；不得补造旧课或修改历史 index。Sync 未完成时不拿过期词池出课。
 
 ## 三、先选词与易混词，再写课程（强制顺序）
 
@@ -25,7 +25,7 @@ node .github/scripts/rank-confusable-pairs.js --date D --session am
 - **新词资格（dont-first）**：须属 `runtime.new_pool` 且属 `new_pool_dont` 或 `new_pool_fuzzy`（已含合法主题新词、`unfamiliar_new_pool`、重新激活词及合法 BIPA 筛选词），排除 `new_pool_unclassified`、`mastered` 和昨晚 PM 新词；`new_pool_dont` 优先，不足再用 `new_pool_fuzzy`。口语新词按 `ORAL_COUNT` / `ORAL_DONT_PRIORITY`（最多 2 个，不足按实数，`is_oral_new` 严按 `runtime.oral_new_pool`）。
 - **复习词与成组**：均须属 `runtime.review_pool`。按 `recommended_review` 锁定，含 1 组 `review_groups` 同词根词（无可用组时可选反义/近义并讲清区别）。共用 `exposure_ledger`、新错间隔、30 天轮换、词卡一周一次与 `natural_recurrence` 见 `COMMON.md` §8；新错最多 2 个（复习 6 个时最多 3 个）；`hard=true` 词须在小测或辨析里换用法考。
 - **复习循环与词卡成组**：`cycle_vocab` 恰好列出非新词卡（`is_oral_new=false`），照 `review_cycle.groups` 相邻排卡（最多 2 组，先同词根后形近；不足 2 组可从 `review_pool` 替换 1 个 `stale` 词配近/反义搭档，不换 `weak` 词）。
-- **动态易混词辨析（`2026-12-28` 起）**：按 `rank-confusable-pairs.js` 输出选择至多 1 组（2 词为主，最多 3 词）。若 `skip_today=true` 或无高价值组合，**直接省略 `confusable_pair`**，不凑组、不恢复旧 `output`。若有 `retest_due`，优先在 `04｜小测` 复用 1 个合法题位换场景复测；只有实际完成辨析才记录 `confusable_retest_ids`，在该题答案/target 及辨析解析中体现组合。
+- **动态易混词辨析（`2026-12-28` 起）**：按 `rank-confusable-pairs.js` 输出选择至多 1 组（2 词为主，最多 3 词）。若 `skip_today=true` 或无高价值组合，**直接省略 `confusable_pair`**，不凑组、不恢复旧 `output`。若有 `retest_due`，优先在 `04｜小测` 复用 1 个合法题位换场景复测；只有实际完成辨析才记录 `confusable_retest_ids`，必须在真实正确答案中出现成员，并在解析中对比另一成员；target 不得代替答案。
 - **资格预检（写正文前）**：内部核对所有词的分组、合法池、口语资格、昨晚 PM 排除、冷却与先教后用，全部 PASS 再写正文。
 
 ## 四、现行早课内容规范（字段详表见 `docs/LESSON-JSON-SCHEMA.md`）
@@ -36,7 +36,7 @@ node .github/scripts/rank-confusable-pairs.js --date D --session am
 - **03 本周连载（`story` + `reading`）**：先读本周已发布各集，延续人物、地点与事实，`series` 整周不变，`episode` 顺延不跳号，第 2 集起填 `previously_cn`。110–160 词（软目标 120–140 词、短句均长 8–12 词），`reading.title` 双语。
 - **04 当日小测（`quiz` 3 题）**：1 道读懂本集（印尼语题干）+ 2 道 `kind:"zh2id"`（完整中文题干、4 个印尼语选项、不同 `target` 且 ≥1 来自 `review_vocab`、≥40% 词重合、`PHASE_AM_ZH2ID_*`）。到期 `retest_due` 可复用其中一个合法题位。
 - **05 易混词辨析（`confusable_pair`，`2026-12-28` 起正式替代固定 `output`）**：
-  - 选出合格组合时按排序输出原样填写 `pair_id`、`relation_type`（type）、`mode`，再按 Schema 写 `words`（2–3 词，含中文、英文、必要词根/搭配、核心用法与 A2+–B1 印尼语解释）、同场景 `examples`、一句话 `memory_tip`（可选 `summary_id/cn`）及 2–3 道即时 `checks`（不泄露答案）。控制在 1–2 分钟学完。
+  - 选出合格组合时按排序输出原样填写 `pair_id`、`relation_type`（type）、`mode`，再按 Schema 写 `words`（2–3 词，含中文、英文、必要词根/搭配、核心用法与 A2+–B1 印尼语解释）、同场景 `examples`（每句使用成员，覆盖全部成员）、一句话 `memory_tip`（可选 `summary_id/cn`）及 2–3 道即时 `checks`（不泄露答案）。控制在 1–2 分钟学完。
   - 无合适组合时**完整省略 `confusable_pair`**，页面自动隐藏并保持后续编号连续；**不得写入已取消的 `output` 或占位字段**（`PHASE_AM_OUTPUT_RETIRED`）。
 - **06 课后复盘（`review` + `review_cards`）**：`review` 保留 3 条备用文本；`review_cards` 必填（`recall` 4–6 个不同的非词卡 `review_vocab`、`contrasts` 1–3 组，**不得与 05 重复同一组词**，不写 `frames`/`apply`）。`AM_REVIEW_CARDS_INVALID` 在同一原稿修正，现行课程不得删除必填的 review_cards。历史课程兼容只适用于旧日期。
 - **`lesson_focus`（2026-10-18 晚课起每节必填）**：3 词（真新词优先 → `cycle_vocab` → `review_vocab`，遵守 2026-11-04 独立冷却 `LESSON_FOCUS_COOLDOWN`、`AM_FOCUS_NEW_REQUIRED`、`AM_FOCUS_CYCLE_REQUIRED`）+ 2 句型（≥1 逐字取自本周 `plan.functions`；`example` 必须**逐字取自本课**，`LESSON_FOCUS_PATTERN`）。

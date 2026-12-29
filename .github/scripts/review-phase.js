@@ -23,14 +23,32 @@ function readJson(root,f){try{return JSON.parse(fs.readFileSync(path.join(root,f
 /** A missing pre-activation historical snapshot can legitimately have no switch. Current tasks fail closed. */
 function load(root=REPO,date){
  const p=readJson(root,FILE);
- const valid=p&&typeof p==='object'&&!Array.isArray(p)&&typeof p.active==='boolean'&&(!p.active||(validDate(p.activated_at)&&validDate(p.theme_start_date)&&p.counts&&pair(p.counts.am_cards)&&pair(p.counts.pm_core)));
+ const valid=p&&typeof p==='object'&&!Array.isArray(p)&&typeof p.active==='boolean'&&(!p.active||validActiveConfig(p,date||'2026-12-28'));
  if(valid)return p;
  if(fs.existsSync(path.join(root,FILE))||!date||date>='2026-11-16')throw Error('Invalid or missing review-phase configuration; do not fall back to historical course rules.');
  return {active:false};
 }
 /** True only when the learner switched the phase on and the lesson is on/after the activation date. */
 function on(phase,date){return !!phase&&phase.active===true&&validDate(phase.activated_at)&&validDate(date)&&date>=phase.activated_at}
-const pair=x=>Array.isArray(x)&&x.length===2&&x.every(Number.isInteger)&&x[0]<=x[1];
+const pair=x=>Array.isArray(x)&&x.length===2&&x.every(n=>Number.isInteger(n)&&n>=0)&&x[0]<=x[1];
+const positive=x=>Number.isInteger(x)&&x>0;
+const nonnegative=x=>Number.isInteger(x)&&x>=0;
+const testShape=x=>x&&['choice','fill','order'].every(k=>positive(x[k]));
+function validActiveConfig(p,date){
+ const c=p.counts;
+ if(!validDate(p.activated_at)||!validDate(p.theme_start_date)||new Date(p.theme_start_date+'T00:00:00Z').getUTCDay()!==1||
+   !c||!['am_cards','am_reading','pm_core','pm_new','pm_review','pm_application','pm_dialogue'].every(k=>pair(c[k]))||
+   !positive(c.am_target)||!positive(c.pm_target)||!['am','pm'].every(k=>nonnegative(p.recurrence_min?.[k]))||
+   typeof p.ranking?.skip_goal!=='string'||!Number.isFinite(p.ranking?.fast_bonus))return false;
+ // Effective dates are historical contract boundaries, not duplicate numeric quotas.
+ const required=(key,from,valid=()=>true)=>date<from||(p[key]&&validDate(p[key].from)&&p[key].from<=from&&valid(p[key]));
+ return required('story','2026-11-17',s=>pair(s.reading))&&required('pm_slim','2026-11-17')&&
+  ['am_slim','am_zh2id','pm_practice'].every(k=>required(k,'2026-11-18'))&&
+  required('weekly_test_size','2026-11-29',testShape)&&
+  required('pm_lite','2026-12-02',s=>s.counts&&['pm_core','pm_review','pm_application','pm_dialogue'].every(k=>pair(s.counts[k]))&&positive(s.counts.pm_target)&&pair(s.intro)&&['card_note_max','twist_task_max','explain_max'].every(k=>positive(s[k]))&&testShape(s.test)&&nonnegative(s.recurrence_min)&&(date<'2026-12-03'||validDate(s.am_pattern_from)&&s.am_pattern_from<='2026-12-03'))&&
+  required('am_lite','2026-12-04',s=>['card_note_max','output_task_max','output_sentences'].every(k=>positive(s[k])))&&
+  required('am_confusable','2026-12-28')&&required('pm_interact','2026-12-28');
+}
 /** Date-aware card counts. Old published PM lessons keep their historical 3-4-new contract. */
 function counts(phase,date){
   const out={};for(const k of Object.keys(LEGACY))out[k]=LEGACY[k].slice();
@@ -191,5 +209,5 @@ if(require.main===module){
   if(!config||typeof config.active!=='boolean'||(config.active&&(!validDate(config.activated_at)||!validDate(config.theme_start_date)))){
     console.error('Invalid or missing review-phase configuration; do not fall back to historical course rules.');process.exit(2)
   }
-  console.log(JSON.stringify(describe(a.date,a.session),null,2));
+  try{console.log(JSON.stringify(describe(a.date,a.session),null,2));}catch(e){console.error(e.message);process.exitCode=2;}
 }

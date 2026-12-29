@@ -429,7 +429,7 @@ def quota():
             data = snap.to_dict()
         else:
             data = initial_quota(period)
-            quota_doc_ref(db, period).set(data)
+            # GET is read-only. Only reserve_quota may initialize inside its transaction.
     except Exception:
         return err("storage_unavailable", "额度服务暂时不可用，请稍后重试。", 503)
     return jsonify(quota_view(period, data))
