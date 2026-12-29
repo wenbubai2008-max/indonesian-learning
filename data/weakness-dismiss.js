@@ -13,7 +13,7 @@
 
   function sourceMap(){
     const out={};
-    [].concat(window.DAILY_VOCAB_DB||[],window.EMBEDDED_DB||[],window.UNFAMILIAR_VOCAB_DB||[]).forEach(function(x){
+    [].concat(window.DAILY_VOCAB_DB||[],window.UNFAMILIAR_VOCAB_DB||[]).forEach(function(x){
       if(!x||!x.word)return;
       const k=norm(x.word),old=out[k]||{};
       out[k]=Object.assign({},old,x);
@@ -169,7 +169,7 @@
 
   function quickMeaningMap(){
     const out={};
-    [].concat(window.DAILY_VOCAB_DB||[],window.EMBEDDED_DB||[],window.UNFAMILIAR_VOCAB_DB||[]).forEach(function(x){
+    [].concat(window.DAILY_VOCAB_DB||[],window.UNFAMILIAR_VOCAB_DB||[]).forEach(function(x){
       if(!x||!x.word)return;
       const k=norm(x.word),cn=String(x.cn||x.meaning_cn||x.zh||'').trim();
       if(cn&&!out[k])out[k]=cn;

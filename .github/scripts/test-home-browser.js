@@ -12,7 +12,7 @@ assert(browser,'Chrome/Chromium required for front-end browser acceptance');
 const profile=fs.mkdtempSync(path.join(os.tmpdir(),'indo-home-browser-'));
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const requests=[],bankPending=[],indexPending=[],syncPending=[],lessonPending=[],vocabPending=[];let holdLesson=true,holdVocab=true,holdBank=true,holdIndex=true,holdSync=true,chrome,ws,server,chromeLog='';
-const isBank=p=>p===prefix+'data/vocab-data.js'||p===prefix+'data/daily-vocab-data.js';
+const isBank=p=>p===prefix+'data/daily-vocab-data.js';
 function sendFile(res,file){
  const ext=path.extname(file),mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp'}[ext]||'application/octet-stream';
  try{const bytes=fs.readFileSync(file);res.writeHead(200,{'Content-Type':mime+'; charset=utf-8','Cache-Control':'no-store'});res.end(bytes)}
@@ -134,10 +134,10 @@ async function connect(url){
  assert(requests.filter(p=>p.endsWith('/home-learning-upgrade-v2.js')).length===1,'quick UI requested only on first quick entry');
  assert(requests.filter(p=>p.endsWith('/automation-training.js')).length===1,'quick practice loads its shared distractor provider once');
  assert(!requests.some(p=>p.endsWith('/weakness-paging-roots.js')),'quick practice does not load weakness UI');
- assert.equal(requests.filter(p=>p===prefix+'data/vocab-data.js').length,1,'quick practice fetches old bank once');
+ assert(!requests.includes(prefix+'data/vocab-data.js'),'retired Top1000 base bank is never requested, even by quick practice');
  await click('#quickPractice .navHome');
  const before=requests.filter(isBank).length;
- assert(await evalJS("Promise.all([SiteResources.ensureDailyVocab(),SiteResources.ensureMasterVocab()]).then(([d,m])=>d===DAILY_VOCAB_DB&&m===EMBEDDED_DB&&d.length>0&&m.length>0)"),'real bank APIs return original arrays');
+ assert(await evalJS("SiteResources.ensureDailyVocab().then(d=>d===DAILY_VOCAB_DB&&d.length>0)"),'real bank APIs return original arrays');
  assert.equal(requests.filter(isBank).length,before,'no duplicate bank fetch');
  await click('#openVocabProfile');
  await wait(()=>evalJS("document.getElementById('vocabProfileDetail')?.classList.contains('active')&&typeof window.WordDiagnosisUI==='object'&&document.querySelector('#vpDetailBody')?.innerText.includes('学习总览')"),'profile opens through the shared daily bank');

@@ -7,13 +7,13 @@
   function setupHome(){
     var tag=document.getElementById('vocabTag');
     if(!tag)return;
-    var count=(window.DAILY_VOCAB_DB||[]).length||(window.EMBEDDED_DB||[]).length||0;
+    var count=(window.DAILY_VOCAB_DB||[]).length||0;
     if(window.VocabController&&typeof window.VocabController.updateStats==='function')window.VocabController.updateStats(); // the controller owns this label once loaded
     else if(count)tag.textContent=count+' 个词';
   }
   function ensurePage(id,title,bodyId){if(document.getElementById(id))return;var app=document.querySelector('.app');if(!app)return;var sec=document.createElement('section');sec.id=id;sec.className='page';sec.innerHTML='<button class="back" onclick="go(\'home\')">← 返回首页</button><div class="card"><div class="sectionHead"><h2>'+title+'</h2><span class="pill" id="'+id+'Meta"></span></div><div id="'+bodyId+'"></div></div>';app.appendChild(sec);}
   function setupPages(){ensurePage('quickPractice','快速练习','quickPracticeBody');ensurePage('weakness','弱项强化','weaknessBody');ensurePage('extensive','泛读','extensiveBody');}
-  function allSources(){return [].concat(window.EMBEDDED_DB||[],window.DAILY_VOCAB_DB||[],window.UNFAMILIAR_VOCAB_DB||[]);}
+  function allSources(){return [].concat(window.DAILY_VOCAB_DB||[],window.UNFAMILIAR_VOCAB_DB||[]);}
   function wordMap(){var m={};allSources().forEach(function(x){if(!x||!x.word)return;var k=norm(x.word),old=m[k]||{};m[k]=Object.assign({},old,x);if(!m[k].cn&&old.cn)m[k].cn=old.cn;if(!m[k].example){m[k].example=x.example||((x.contexts||[]).slice(-1)[0])||old.example||'';}if(!m[k].example_cn)m[k].example_cn=x.example_cn||old.example_cn||'';});return m;}
   function practiceState(){try{return JSON.parse(localStorage.getItem('indo_quick_practice_state')||'{}');}catch(e){return {};}}
   function savePracticeState(s){localStorage.setItem('indo_quick_practice_state',JSON.stringify(s));}

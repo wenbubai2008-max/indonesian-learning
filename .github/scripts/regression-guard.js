@@ -651,8 +651,8 @@ try {
           let fixed=null;
           try{fixed=glossaryLine&&JSON.parse(glossaryLine.trim().slice('const COMMON_ID_ZH='.length,-1));}catch(e){}
           ok(!!fixed && Array.isArray(fixed.seperti) && fixed.seperti[0].includes('像') && fixed.seperti[0].includes('如同') && fixed.sepertinya[0].includes('似乎') && fixed.nggak[0].includes('不'), 'common-word glossary fixes seperti and other Indonesian function words');
-          ok(bookPage.includes('selection-translate.js?v=20261219-edge1'), 'bookshelf cache-buster delivers compact popup');
-          ok(lookupJs.includes('void onlineTranslation(info.text,localSeq,box);') && lookupJs.includes('if(!changed())return;') && lookupJs.includes('const exact=glossaryHit(info.text);'), 'book lookup checks local dictionaries first, then auto-translates only active selection on miss');
+          ok(bookPage.includes('selection-translate.js?v=20261229-top1000'), 'bookshelf cache-buster delivers compact popup');
+          ok(lookupJs.includes('void onlineTranslation(info.text,localSeq,box);') && lookupJs.includes('const exact=glossaryHit(info.text);'), 'book lookup checks local dictionaries first, then auto-translates only active selection on miss');
           ok(!!fixed && fixed.sesuatu && fixed.sesuatu[0].includes('某件事') && fixed.sesuatu[0].includes('某个东西'), 'sesuatu has a contextual Chinese local definition');
           ok(lookupJs.includes('翻译失败，请重试') && lookupJs.includes("querySelector('.bsel-retry').addEventListener('click'") && lookupJs.includes('retry.hidden=!!local'), 'minimal popup only shows retry after machine translation failure');
           ok(lookupJs.includes('class="bsel-selected"') && lookupJs.includes('class="bsel-meaning"') && lookupJs.includes('bsel-speak') && lookupJs.includes('bsel-copy') && !lookupJs.includes('bsel-note') && !lookupJs.includes('bsel-device') && !lookupJs.includes('bsel-online'), 'minimal popup removes long labels, instructions, and unnecessary translation buttons');
@@ -662,7 +662,7 @@ try {
           ok(bookPage.includes('id="resumeReading"') && bookPage.includes('id="jumpBookmark"') && bookPage.includes("function schedulePendingJump()") && bookPage.includes("function markManualBookmark("), 'book offers jump back to last paragraph and manual bookmark');
           ok(bookPage.includes("function trackReadingScroll()") && bookPage.includes("function initReadingPositionTracking()") && bookPage.includes("readingScrollArmed=false"), 'book only saves reading position after deliberate scrolling, not first paint or route reset');
           ok(bookPage.includes("className='tiny bookmarkAction'") && bookPage.includes("section.scrollIntoView({behavior:'auto',block:'start'})"), 'book can mark an exact paragraph and return directly to it');
-          ok(!bookPage.includes('MutationObserver') && bookPage.includes('selection-translate.js?v=20261219-edge1'), 'book bookmark implementation preserves existing reader and selection script');
+          ok(!bookPage.includes('MutationObserver') && bookPage.includes('selection-translate.js?v=20261229-top1000'), 'book bookmark implementation preserves existing reader and selection script');
           try{require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'test-book-storage.js')],{stdio:'pipe'});ok(true,'book edits and reading position are acknowledged only after storage, transient unlock errors retain keys, locking cancels pending unlock');}
           catch(e){ok(false,'book storage tests: '+String(e.stderr||e.message).slice(-2000));}
 
@@ -1315,8 +1315,9 @@ try {
     ok(JSON.stringify(profileScripts)===JSON.stringify(expectedProfile)&&expectedProfile.every(f=>!eager.includes('<script src="'+f+'?')),'all five profile scripts are inert on home and retain manifest dependency order');
     ok(eager.includes('id="vocabProfileDetail"')&&eager.includes('id="vpDetailBody"')&&eager.includes('data/site-resource-loader.js?v='),'static profile route and shared loader are available before history restore');
     const bankTemplate=indexHtml.match(/<template id="vocabBankScripts">([\s\S]*?)<\/template>/);
-    const bankFiles=['data/vocab-data.js','data/daily-vocab-data.js','data/daily-vocab-examples.js'];
-    ok(bankFiles.every(f=>bankTemplate?.[1].includes(f+'?')&&!eager.includes('<script src="'+f+'?')),'both full banks and example data must be absent from the eager homepage execution chain');
+    const bankFiles=['data/daily-vocab-data.js','data/daily-vocab-examples.js'];
+    ok(bankFiles.every(f=>bankTemplate?.[1].includes(f+'?')&&!eager.includes('<script src="'+f+'?')),'daily bank and example data must be absent from the eager homepage execution chain');
+    ok(!indexHtml.includes('data/vocab-data.js'),'retired Top1000 base bank (EMBEDDED_DB) must not be referenced by index.html');
     const readingTemplate=indexHtml.match(/<template id="readingModuleScripts">([\s\S]*?)<\/template>/);
     const readingScripts=[...(readingTemplate?.[1]||'').matchAll(/<script\s+src="([^"]+)"><\/script>/g)].map(m=>m[1].split('?')[0]);
     ok(JSON.stringify(readingScripts)===JSON.stringify(['data/reading-sync.js','data/extensive-reading-history-ui.js'])&&readingScripts.every(f=>!eager.includes('<script src="'+f+'?')),'both reading UI scripts are inert until a reading route is opened');

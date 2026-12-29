@@ -25,8 +25,7 @@
     return [].concat(
       Array.isArray(window.DAILY_VOCAB_DB)?window.DAILY_VOCAB_DB:[],
       Array.isArray(window.UNFAMILIAR_VOCAB_DB)?window.UNFAMILIAR_VOCAB_DB:[],
-      Array.isArray(window.MASTER_VOCAB_OBJECTS)?window.MASTER_VOCAB_OBJECTS:[],
-      Array.isArray(window.EMBEDDED_DB)?window.EMBEDDED_DB:[]
+      Array.isArray(window.MASTER_VOCAB_OBJECTS)?window.MASTER_VOCAB_OBJECTS:[]
     );
   }
 

@@ -26,7 +26,7 @@
       document.head.appendChild(s);
     });
   }
-  function learnedMap(){var m={};[].concat(window.EMBEDDED_DB||[],window.DAILY_VOCAB_DB||[]).forEach(function(x){if(x&&x.word)m[norm(x.word)]=1;});return m;}
+  function learnedMap(){var m={};[].concat(window.DAILY_VOCAB_DB||[]).forEach(function(x){if(x&&x.word)m[norm(x.word)]=1;});return m;}
   function mem(){try{return JSON.parse(localStorage.getItem('indo_mem')||'{}');}catch(e){return {};}}
   function shouldHint(h,learned,mm){if(!h||!h.term)return false;var k=norm(h.term);if(mm[h.term]==='dont'||mm[h.term]==='fuzzy')return true;if(mm[h.term]==='know')return false;if(learned[k]&&!h.force)return false;return true;}
   function reEsc(w){return w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}

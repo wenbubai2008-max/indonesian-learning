@@ -7,7 +7,7 @@
       tag=document.createElement('span');
       tag.id='vocabTag';
       tag.className='tag';
-      var n=(window.DAILY_VOCAB_DB||[]).length||(window.EMBEDDED_DB||[]).length||0;
+      var n=(window.DAILY_VOCAB_DB||[]).length||0;
       tag.textContent=n?n+' 个词':'加载中...';
       vocabModule.appendChild(tag);
       return tag;

@@ -1110,3 +1110,11 @@
 
 - 不合并首页脚本、不统一改 defer。课程及词汇页面实际进入时，用原版本 URL 的 script preload 并行发起下载，仍按原 await 依赖顺序执行；仅请求词汇核心时不预取词卡 UI。加载失败可重试，预取不执行代码，不阻塞独立同步或首页。Chromium 扣住首个课程/词卡脚本，确认后续下载已发出且尚未执行，再释放并真实答题/翻卡。
 - 听词首页样式原样保留在 head，训练页 CSS 进入时独立加载且成功后渲染。移除已退役词卡脚本的首页引用（文件保留供历史兼容），三列统计直接由 CSS 保证；旧 sessionCount 节点本来已不存在。增加空 data favicon 避免默认 404。所有课程、选词、学习记录、同步和任务不变。
+
+## 2026-12-29 Top1000 基础词库（EMBEDDED_DB / `data/vocab-data.js`）退出
+
+- 用户决定彻底退出 Top1000：训练、快练、查词、泛读提示、书籍划词翻译、词库入口均不再加载或读取 `EMBEDDED_DB`。
+- `SiteResources.ensureMasterVocab` 已删除；`banksReady()` 只要求个人词库（`DAILY_VOCAB_DB`）。`index.html` 不得再引用 `data/vocab-data.js`（守卫断言）。
+- `data/vocab-data.js` 文件作为历史数据保留，仅供离线脚本 `suggest-vocab-goals.js` 的口语/话题分类读取；不得重新接入前端。
+- 本地存储 `top1000` 记忆键（`memoryFor('top1000')`）属于用户学习记录，未删除、未重置。
+- 书籍划词翻译：本地常用词表未命中后直接在线翻译，不再加载词库脚本。

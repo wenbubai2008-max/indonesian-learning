@@ -34,7 +34,7 @@
   function taughtSet(){return new Set((window.DAILY_VOCAB_DB||[]).map(x=>norm(x&&x.word)).filter(Boolean));}
 
   function mapSignature(){
-    return [(window.DAILY_VOCAB_DB||[]).length,(window.EMBEDDED_DB||[]).length,(window.UNFAMILIAR_VOCAB_DB||[]).length,(window.MASTER_VOCAB_OBJECTS||[]).length].join('|');
+    return [(window.DAILY_VOCAB_DB||[]).length,(window.UNFAMILIAR_VOCAB_DB||[]).length,(window.MASTER_VOCAB_OBJECTS||[]).length].join('|');
   }
 
   function sourceMap(targetKeys=null){
