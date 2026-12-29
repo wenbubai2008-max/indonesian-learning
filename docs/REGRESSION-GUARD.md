@@ -12,7 +12,7 @@
 - 新词池：`M ∩ A − D`
 - 复习池：`A ∩ D`
 - `daily-vocab` = 已正式教过，不等于 mastered
-- mastered 只看 weakness 的 `status=mastered`
+- 基础状态依 `data/learning-state-rules.json`：excluded > mastered > active；已教无记录默认 active
 
 ### 运行时词池
 - 文件：`data/learning-runtime.json`
@@ -39,9 +39,9 @@
 发生过：为了缩短 19:00 提示词，把详细词卡、dialogue、rewrite、中文提示等要求删弱，导致课程退化。
 
 以后：
-- UI、时间、部署问题不得顺手修改 `am_contract` / `pm_contract`
-- PM 详细度不得低于 2026-09-14 标准
-- `formation`、`synonym_note`、`root_cn`、08:00复现标记、阅读、对话、rewrite/application、6题测试+self_check、final review 均属于固定合同
+- UI、时间、部署问题不得顺手修改按日期解析的现行 AM/PM 合同
+- 历史 PM 详细度按当时日期合同；现行课程按 review-phase.js 和 AM/PM 说明书
+- 保留各有效日期的结构要求；后续用户明确取消的 application、self_check、final review 等不能再作为现行发布条件。
 
 ### B. 大文件被连接器截断后误判“不能写”
 发生过：任务读取 `daily-vocab-data.js` 被截断，又因为 update_file 是整文件替换，主动停止甚至暂停任务。
@@ -1129,3 +1129,10 @@
 - 服务器画像是派生快照，显示其更新时间，不把同步成功等同于派生统计已更新；课前已掌握必须按真实状态计数。
 - 反重力是唯一正式生成入口，失败保留原稿并报告，不恢复 Work 或任何备用生成器。任务、时间、配额、冷却、排序、掌握标准、原始记录不改。
 - 测试从隔离源数据重建，不依赖旧提交派生快照。旧源/新源状态组合与零候选均须通过；提交前运行 regression-guard、vocab-ui-regression-guard、test-unified-runtime、test-unified-rectification、test-report-learning-health、test-review-rotation，并验证真实最新课程。
+
+## 2026-12-29 现行任务合同消歧
+
+- 规则入口按 COMMON §4；不再在现行词池规则重复历史 10 卡、3–4 个晚课新词、handoff 状态和已废止的听词资格。历史课程及明确停用阶段仍按原有效日期合同校验。
+- AM/PM 词卡、自然复现及测试的现行数量以 review-phase.js 实际解析和 Validator 为准；守卫校验现行与历史两个日期合同，不要求现行说明书重复旧合同。
+- 泛读本地 check 的复现目标为 12–16 词、至少 4 个 focus，覆盖不足警告（自然度和事实优先）；不把该软目标升级为发布硬条件。
+- 深讲仅历史兼容，不是现行 AM/PM 发布步骤。

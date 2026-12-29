@@ -24,6 +24,17 @@ t('committed switch is on from 2026-11-16 (user 2026-11-14); before that PM keep
   assert.equal(RP.describe('2026-11-15','am').active,false);assert.equal(RP.recurrenceMin(p,'2026-11-15','am'),null);
   assert.equal(RP.describe('2026-11-16','am').active,true);
 });
+t('phase CLI resolves historical PM quizzes, current lite PM and invalid dates without a crash',()=>{
+  const {spawnSync}=require('node:child_process'),script=path.join(__dirname,'review-phase.js');
+  const run=(date,session)=>spawnSync(process.execPath,[script,'--date',date,'--session',session],{encoding:'utf8'});
+  for(const [date,expected] of [['2026-11-29',{choice:4,fill:3,order:2}],['2026-12-29',{choice:2,fill:1,order:1}]]){
+    const r=run(date,'pm');assert.equal(r.status,0,r.stderr);assert.deepEqual(JSON.parse(r.stdout).test,expected);
+  }
+  const current=JSON.parse(run('2026-12-29','am').stdout);
+  assert.deepEqual(current.counts.am_reading,[110,160]);
+  assert.deepEqual(current.counts.pm_review_cycle,current.counts.pm_review);
+  const invalid=run('2026-13-01','pm');assert.equal(invalid.status,2);assert.match(invalid.stderr,/--date YYYY-MM-DD required/);
+});
 t('the guard fallback (older trees without review-phase.js) uses the same old numbers',()=>{
   const g=fs.readFileSync(path.join(__dirname,'regression-guard.js'),'utf8').match(/const OLD_COUNTS = (\{[^\n]+\});/);
   assert.ok(g);assert.deepEqual(Function('return '+g[1])(),RP.counts({active:false},'2026-11-03'));

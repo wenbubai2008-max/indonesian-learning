@@ -42,7 +42,7 @@
 - 未实际运行的检查不得声称通过。“人工预检通过”和“权威 Validator 实际运行通过”要分开说明。
 - 发布后核验说明哪些是直接核验（看到了日志里的标记），哪些是间接核验（Actions 日志因网络限制下载不了，改看 PR merged、main 上的文件、后续 Sync、水位、Pages 状态）。
 - 课程或泛读已发布、但 Pages 尚未确认时，要明确这样说，不能虚报完全成功。
-规则以有效日期、`review-phase.js`、`rank-review-candidates.js`、`data/learning-pool-rules.json` 和 Validator 为准，不自行放宽冲突。结构见 `docs/LESSON-JSON-SCHEMA.md`（只读本时段及共用部分），课程执行见 AM/PM，主题与复习共用见 `REVIEW-PHASE.md`，审稿见 `docs/LESSON-QUALITY.md`，恢复见 `docs/LESSON-RECOVERY.md`。历史/停用合同见原 [归档](archive/2026-12-10-before-consolidation/README.md)。本次压缩前完整说明和按需维护细节见 [2026-12-10 精简前快照](archive/2026-12-10-before-runbook-compaction/README.md)，不是每日额外必读材料。
+规则以有效日期解析结果为准：`learning-state-rules.json` 管词汇基础状态，`data/learning-pool-rules.json` 管合法词池与排序约束，`review-phase.js` 管课程数量及日期合同，`rank-review-candidates.js` 管具体排序，Validator 管发布硬闸门；历史档案不作为当前任务合同，不自行放宽冲突。结构见 `docs/LESSON-JSON-SCHEMA.md`（只读本时段及共用部分），课程执行见 AM/PM，主题与复习共用见 `REVIEW-PHASE.md`，审稿见 `docs/LESSON-QUALITY.md`，恢复见 `docs/LESSON-RECOVERY.md`。历史/停用合同见原 [归档](archive/2026-12-10-before-consolidation/README.md)。本次压缩前完整说明和按需维护细节见 [2026-12-10 精简前快照](archive/2026-12-10-before-runbook-compaction/README.md)，不是每日额外必读材料。
 
 ## 5. 失败处理
 
@@ -78,6 +78,6 @@ V4 备用生成已永久移除。08:30 / 18:05 健康检查与 Sync 只能恢复
 
 - 复习资格与优先级按排序及有效配置，真实新错、冷却、7 天词卡和 30 天轮换不自行放宽；时段配额/例外见对应说明书。
 - **独立重点词冷却（2026-11-04 起）**：按 `data/learning-pool-rules.json` 的 `lesson_focus_rotation`，读取 index 最近 7 天已完成课的 `lesson_focus.words`；72 小时内入选过或 7 天已入选 2 次默认不再入选。仅有时间证据的真实新错（`runtime.review_pool.last_wrong` 晚于最近重点及主动复习，并符合配置时间界限）可按原规则例外；普通旧错/旧 focus 标签不能突破。只在合法候选中替代，替代不足按原规则保留必要重复，不改词池、卡数、自然复现或学习状态。AM 强制新词优先不受旧错挤占；见各时段说明书与 `LESSON_FOCUS_COOLDOWN`。
-- `natural_recurrence.min_required` 是本节自然复现最低数；候选不足时 `check-recurrence.js` 按实际合法候选数检查。名单词优先自然进入实用句、例句、阅读、对话及 output/rewrite 参考答案；本课核心词和仅出现于小测的词不计入。`avoid_in_text` 里的词除非本课核心词，不写进阅读、对话和例句；`overused_in_text` 不刻意重复。具体统计以脚本为准，不为凑数写别扭句子。
+- `natural_recurrence.min_required` 是本节自然复现最低数；候选不足时 `check-recurrence.js` 按实际合法候选数检查。名单词优先自然进入实用句、例句、阅读、对话及晚课 rewrite 参考答案；旧 AM output 只有历史课程才存在；本课核心词和仅出现于小测的词不计入。`avoid_in_text` 里的词除非本课核心词，不写进阅读、对话和例句；`overused_in_text` 不刻意重复。具体统计以脚本为准，不为凑数写别扭句子。
 
 反重力泛读若无法完成，保留原稿和远端发布断点并报告；只允许原稿恢复，不启动其他生成者，不生成第二篇。
