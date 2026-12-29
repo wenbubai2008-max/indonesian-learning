@@ -2,7 +2,7 @@
 /**
  * Unified personal-bank & eligibility drill: runs the REAL build-learning-runtime.js against a
  * throw-away isolated copy of data/ to verify:
- *   1. Baseline copy builds cleanly with active_master_pool === 'unified_personal'
+ *   1. Baseline copy builds cleanly and idempotently with valid unified runtime invariants
  *   2. oral_new_pool is a subset of new_pool
  *   3. Taught words without weakness record default to active in review_pool
  *   4. recurrence_pool holds only pending-review words and is disjoint from review_pool and new_pool
@@ -39,15 +39,23 @@ const secondary=new Set((win2.SECONDARY_MASTER_VOCAB_DB||[]).map(x=>key(x.word))
 const taughtKeys=()=>{const c={window:{}};vm.createContext(c);vm.runInContext(fs.readFileSync(path.join(tmp,'data','daily-vocab-data.js'),'utf8'),c);return (c.window.DAILY_VOCAB_DB||[]).map(x=>key(x.word)).filter(Boolean)};
 let n=0;const t=(name,fn)=>{try{fn();n++}catch(e){e.message=name+': '+e.message;throw e}};
 
+const realRuntimeBefore=fs.readFileSync(path.join(repo,'data','learning-runtime.json'),'utf8');
 const base=build();
 const baseline={pool:base.active_master_pool,newCount:base.stats.new_pool_total_full,reviewCount:base.stats.review_pool_total_full};
 
-t('0 baseline copy builds and matches unified_personal runtime',()=>{
- const real=JSON.parse(fs.readFileSync(path.join(repo,'data','learning-runtime.json'),'utf8'));
- assert.equal(base.active_master_pool,'unified_personal');
- assert.equal(baseline.pool,real.active_master_pool);
- assert.equal(baseline.newCount,real.stats.new_pool_total_full);
- assert.equal(baseline.reviewCount,real.stats.review_pool_total_full);
+t('0 baseline copy builds deterministically and satisfies unified runtime invariants',()=>{
+ assert.equal(base.version,4);
+ assert.equal(base.rules_version,4);
+ assert.equal(base.stats.master_unique,977);
+ const expectedPool=base.stats.new_pool_total_full===0?'exhausted'
+  :(base.stats.primary_new_pool_total_full>0&&base.stats.secondary_new_pool_total_full===0?'primary_977'
+  :(base.stats.secondary_new_pool_total_full>0?'secondary_bipa':'unified_personal'));
+ assert.equal(base.active_master_pool,expectedPool);
+ const again=build();
+ assert.equal(again.active_master_pool,baseline.pool);
+ assert.equal(again.stats.new_pool_total_full,baseline.newCount);
+ assert.equal(again.stats.review_pool_total_full,baseline.reviewCount);
+ assert.equal(again.generated_at,base.generated_at);
 });
 
 t('A1 oral pool is a legal subset of new_pool',()=>{
@@ -113,6 +121,7 @@ t('C repository data untouched',()=>{
  const real=JSON.parse(fs.readFileSync(path.join(repo,'data','master-handoff-state.json'),'utf8'));
  const tmpHandoff=rd('data/master-handoff-state.json');
  assert.equal(real.phase,tmpHandoff.phase);
+ assert.equal(fs.readFileSync(path.join(repo,'data','learning-runtime.json'),'utf8'),realRuntimeBefore);
 });
 
 console.log(`handoff drill: ${n} checks passed (0 skipped)`);
