@@ -953,8 +953,8 @@ try {
       const lesson={date:'2026-12-15',session:'am',time:'08:00',vocab:[{word:'perjanjian sewa',cn:'租赁协议'}],review_vocab:['basah'],review_cards:{recall:[{id:'basah',cn:'湿的'}]}};
       const calls=[],state={r:{},p:[],sig:[]};
       const box={dataset:{zqKey:'2026-12-15-am',zqTarget:'basah',zqCn:'湿的',zqDate:lesson.date,zqSession:lesson.time},querySelector:s=>({textContent:s==='b'?'窗户下面的墙还湿着。':'C. Dinding di bawah jendela masih basah.'})};
-      const btn={closest:()=>box};
-      const root={WeaknessPool:{get:()=>({cn:'旧的错误释义'}),recordLessonWrong:(w,item)=>calls.push({w,item})},dailyFixGrade:()=>{box.dataset.done='1'},dispatchEvent(){},__dailyLessonCache:new Map([['2026-12-15-am',lesson]])};
+      const btn={closest:()=>box,textContent:'B. Dinding sudah kering.'};
+      const root={WeaknessPool:{get:()=>({status:'active',cn:'旧的错误释义'}),unifiedStatusForRecord:r=>r?.status||'active',recordLessonWrong:(w,item)=>calls.push({w,item})},dailyFixGrade:()=>{box.dataset.done='1'},dispatchEvent(){},__dailyLessonCache:new Map([['2026-12-15-am',lesson]])};
       const ctx={window:root,document:{querySelector:()=>({getAttribute:()=>"completeSession('2026-12-15','am')"})},Map,CustomEvent:function(){},lfNorm:w=>String(w||'').toLowerCase(),rcGet:()=>state,rcPut:()=>{},attr:s=>String(s||''),esc2:s=>String(s||''),displayText:s=>s,sentSay:()=>''};
       vm.createContext(ctx);
       vm.runInContext(cut('function rcLessonMeaning(x,w)','function rcSetup(x)')+cut('function rcSignal(key,w,item)','function rcReading(html,R)')+cut('let QZ_CTX=null;','function quizHtml(q,i,list)')+';this.meaning=rcMeaning;this.lessonMeaning=rcLessonMeaning;this.renderQuiz=(q,x)=>{QZ_CTX={lesson:x,key:"2026-12-15-am"};return zhQuizHtml(q,0,x.vocab)};',ctx);
@@ -967,7 +967,14 @@ try {
       ok(calls.length===1&&calls[0].w==='basah'&&calls[0].item.cn==='湿的','explicit wrong choice and repeat callback record one correct target only');
       delete box.dataset.done;delete box.dataset.zqKey;delete box.dataset.zqTarget;
       root.dailyFixGrade(btn,false,'');
-      ok(calls.length===2&&calls[1].w==='basah','ordinary choice retains the generic wrong-answer recorder');
+      ok(calls.length===1,'ordinary comprehension choice without explicit target does not infer a vocabulary error');
+      delete box.dataset.done;delete box.dataset.lessonSignal;box.dataset.quizTarget='basah';
+      root.dailyFixGrade(btn,false,'');
+      ok(calls.length===2&&calls[1].w==='basah','explicit ordinary choice records its target when the incorrect answer lacks it');
+      delete box.dataset.done;delete box.dataset.lessonSignal;btn.textContent='A. Atapnya masih basah.';
+      root.dailyFixGrade(btn,false,'');
+      ok(calls.length===2,'incorrect sentence with correct target does not record a word error');
+      btn.textContent='B. Dinding sudah kering.';
       delete box.dataset.done;box.dataset.cpKey='2026-12-15-am';box.dataset.cpTarget='basah';
       root.dailyFixGrade(btn,false,'');
       ok(calls.length===2,'confusable choice bypasses generic recorder, leaving explicit CP callback as sole writer');
@@ -1187,7 +1194,7 @@ try {
     const rpSw=(()=>{try{return readJSON('data/review-phase.json')}catch(e){return null}})(),rpThemes=(()=>{try{return readJSON('data/themes.json')}catch(e){return null}})();
     const isDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(String(d||''));
     okNew(rpSw&&typeof rpSw.active==='boolean'&&(rpSw.active===false||(isDate(rpSw.activated_at)&&isDate(rpSw.theme_start_date)&&new Date(rpSw.theme_start_date+'T00:00:00Z').getUTCDay()===1)),'review-phase switch: boolean active; when on, activated_at and a Monday theme_start_date');
-    okNew(rpThemes&&Array.isArray(rpThemes.themes)&&rpThemes.themes.length===7&&new Set(rpThemes.themes.map(x=>x&&x.id)).size===7&&rpThemes.themes.every(x=>x&&x.id&&x.cn&&Array.isArray(x.scenes)&&x.scenes.length>=2),'theme table: 7 distinct themes, each with scenes');
+    okNew(rpThemes&&Array.isArray(rpThemes.themes)&&rpThemes.themes.length>=14&&new Set(rpThemes.themes.map(x=>x&&x.id)).size===rpThemes.themes.length&&rpThemes.themes.every(x=>x&&x.id&&x.cn&&Array.isArray(x.scenes)&&x.scenes.length>=2),'theme table: at least 14 distinct themes, each with scenes');
     okNew(rpThemes&&Array.isArray(rpThemes.themes)&&rpThemes.themes.every(x=>Array.isArray(x.functions)&&x.functions.length>=2&&x.functions.length<=3&&new Set(x.functions.map(f=>f&&f.id)).size===x.functions.length&&x.functions.every(f=>f&&f.id&&f.cn&&Array.isArray(f.frames)&&f.frames.length>=2&&f.frames.length<=3&&f.frames.every(fr=>fr&&String(fr.id).includes('…')&&fr.cn))),'theme table: every week has 2-3 communication functions with 2-3 frames each');
     okNew(['本周交流动作','"kind": "challenge"','至少 1 个必须逐字是本周的某个句型'].every(m=>fs.existsSync(rel('docs/tasks/REVIEW-PHASE.md'))&&read('docs/tasks/REVIEW-PHASE.md').includes(m))&&read('.github/scripts/validate-lesson-candidate.js').includes('"PHASE_FUNCTION_MISSING"')&&read('.github/scripts/validate-lesson-candidate.js').includes('"PHASE_WEEKLY_CHALLENGE"'),'weekly functions and the Sunday challenge are written down and checked (only while the phase is on)');
     const rpDoc=fs.existsSync(rel('docs/tasks/REVIEW-PHASE.md'))?read('docs/tasks/REVIEW-PHASE.md'):'';

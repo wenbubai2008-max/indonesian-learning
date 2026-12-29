@@ -17,7 +17,7 @@
     if(it.answer!=null){const a=norm(it.answer),idx=(it.options||[]).findIndex(o=>norm(o)===a);if(idx>=0)return idx;}
     return -1;
   }
-  function choice(it,i){const ai=choiceAnswerIndex(it);return `<div class="dailyFixItem"><b>${i+1}. ${esc(it.prompt||'')}</b><div class="dailyFixChoiceWrap">${(it.options||[]).map((o,j)=>`<button class="dailyFixChoice" data-correct="${j===ai?1:0}" onclick='dailyLightChoice(this,${j===ai},${JSON.stringify(it.explain||'')})'>${String.fromCharCode(65+j)}. ${esc(o)}</button>`).join('')}</div><div class="dailyFixFeedback"></div></div>`}
+  function choice(it,i){const ai=choiceAnswerIndex(it);return `<div class="dailyFixItem" data-quiz-target="${esc(it.target||'')}"><b>${i+1}. ${esc(it.prompt||'')}</b><div class="dailyFixChoiceWrap">${(it.options||[]).map((o,j)=>`<button class="dailyFixChoice" data-correct="${j===ai?1:0}" onclick='dailyLightChoice(this,${j===ai},${JSON.stringify(it.explain||'')})'>${String.fromCharCode(65+j)}. ${esc(o)}</button>`).join('')}</div><div class="dailyFixFeedback"></div></div>`}
 
   const fillHintFallback={
     'aku ___ waktu sebentar buat cek arahnya':'需要',
@@ -38,7 +38,7 @@
     return `填空： ${p}${hint?`（${hint}）`:''}`;
   }
   function fill(it,i){
-    return `<div class="dailyFixItem"><b>${i+1}. ${esc(fillPrompt(it))}</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><input class="dailyLightFill" autocomplete="off" style="flex:1;min-width:180px;border:1px solid #dce3ef;border-radius:10px;padding:9px 11px" placeholder="只补一个词或短词块"><button class="dailyFixToggle" style="margin-top:0" onclick='dailyLightFillCheck(this,${JSON.stringify(it.answer||'')},${JSON.stringify(it.answer_cn||'')})'>检查</button></div><div class="dailyFixFeedback"></div></div>`;
+    return `<div class="dailyFixItem" data-quiz-target="${esc(it.target||'')}"><b>${i+1}. ${esc(fillPrompt(it))}</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><input class="dailyLightFill" autocomplete="off" style="flex:1;min-width:180px;border:1px solid #dce3ef;border-radius:10px;padding:9px 11px" placeholder="只补一个词或短词块"><button class="dailyFixToggle" style="margin-top:0" onclick='dailyLightFillCheck(this,${JSON.stringify(it.answer||'')},${JSON.stringify(it.answer_cn||'')})'>检查</button></div><div class="dailyFixFeedback"></div></div>`;
   }
 
   function shuffleTokens(tokens){

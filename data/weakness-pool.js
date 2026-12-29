@@ -93,7 +93,7 @@
         clearExclusion(x);archiveReasons(x);removeLegacyUnknown(k);
         dismissed[k]={word:x.word,at:Date.now()};
       }
-      changed++;
+      x.updated_at=now;changed++;
     });
     if(changed){
       localStorage.setItem(LEGACY_DISMISSED,JSON.stringify(dismissed));
@@ -118,6 +118,7 @@
     if(pool[k]&&unifiedStatusForRecord(pool[k])!=='active')return false;
     const before=pool[k]?JSON.parse(JSON.stringify(pool[k])):null;
     const pair=ensureRecord(pool,word,item),x=pair[1];if(!x)return false;
+    if(!before)x.updated_at=ms(meta?.last_seen)?new Date(ms(meta.last_seen)).toISOString():'1970-01-01T00:00:00.001Z';
     x.status='active';setReason(x,reason);
     if(meta&&meta.last_seen&&ms(meta.last_seen)>ms(x.last_seen))x.last_seen=meta.last_seen;
     if(meta&&meta.times_seen!==undefined)x.times_seen=Math.max(x.times_seen||0,Number(meta.times_seen||0));
@@ -143,8 +144,9 @@
       const before=pool[k]?JSON.parse(JSON.stringify(pool[k])):null;
       const pair=ensureRecord(pool,d.word||k,{}),x=pair[1];if(!x)return;
       const t=Number(d.at||0);
-      if(!isExcludedRecord(x)&&(!x.last_seen||t>=ms(x.last_seen))){
-        x.status='mastered';
+      const priorAt=before?Math.max(ms(before.updated_at),ms(before.last_seen),ms(before.last_review),ms(before.last_wrong),ms(before.last_mastered)):0;
+      if(!isExcludedRecord(x)&&(!before||t>priorAt)){
+        x.status='mastered';if(t)x.updated_at=new Date(t).toISOString();
         if(!x.last_mastered)x.last_mastered=t?new Date(t).toISOString():nowISO();
         x.mastered_reason=x.mastered_reason||'legacy_dismiss';
         if(!isExcludedRecord(x))archiveReasons(x);
@@ -157,7 +159,7 @@
       const k=norm(k0);if(!k||pool[k])return;
       const pair=ensureRecord(pool,k,{word:k}),x=pair[1];if(!x)return;
       const n=nowISO();
-      x.status='mastered';x.last_mastered=n;x.last_review=n;x.right_streak=Math.max(3,x.right_streak||0);
+      x.status='mastered';x.updated_at='1970-01-01T00:00:00.001Z';x.last_mastered=n;x.last_review=n;x.right_streak=Math.max(3,x.right_streak||0);
       x.mastered_reason='memory_know_backfill';archiveReasons(x);changed=true;
     });
     legacyMigrated=true;legacyMigrating=false;
@@ -172,7 +174,7 @@
   function activate(word,item,reason){
     const pool=migrate(),pair=ensureRecord(pool,word,item),k=pair[0],x=pair[1];if(!x)return null;
     if(isExcludedRecord(x))return x;
-    const n=nowISO();x.status='active';x.last_seen=n;x.times_seen=(x.times_seen||0)+1;x.mastered_reason='';setReason(x,reason||'manual_unknown');clearLegacyDismissed(k);save(pool);return x;
+    const n=nowISO();x.updated_at=n;x.status='active';x.last_seen=n;x.times_seen=(x.times_seen||0)+1;x.mastered_reason='';setReason(x,reason||'manual_unknown');clearLegacyDismissed(k);save(pool);return x;
   }
   function markUnknown(item){
     const x=activate((item||{}).word,item,'manual_unknown');
@@ -190,7 +192,7 @@
   function markMastered(word,reason){
     const pool=migrate(),k=norm(word);if(!k)return null;const pair=ensureRecord(pool,word,{}),x=pair[1];if(!x)return null;
     if(isExcludedRecord(x))return x;
-    const n=nowISO();x.status='mastered';x.last_mastered=n;x.last_review=n;x.right_streak=Math.max(3,x.right_streak||0);x.mastered_reason=reason||'user_mastered';archiveReasons(x);removeLegacyUnknown(k);
+    const n=nowISO();x.updated_at=n;x.status='mastered';x.last_mastered=n;x.last_review=n;x.right_streak=Math.max(3,x.right_streak||0);x.mastered_reason=reason||'user_mastered';archiveReasons(x);removeLegacyUnknown(k);
     const d=parse(LEGACY_DISMISSED);d[k]={word:x.word,at:Date.now()};localStorage.setItem(LEGACY_DISMISSED,JSON.stringify(d));save(pool);window.dispatchEvent(new CustomEvent('unknown-vocab-changed'));return x;
   }
   function markKnown(word,reason){return markMastered(word,reason||'known');}
@@ -202,15 +204,18 @@
     x.reason_history=uniq((x.reason_history||[]).concat(removed));x.reasons=current.filter(r=>!wanted.has(r));
     let becameMastered=false;
     if(masterIfEmpty&&unifiedStatusForRecord(x)==='active'&&!x.reasons.length){
-      const n=nowISO();x.status='mastered';x.last_mastered=n;x.last_review=n;x.right_streak=Math.max(3,x.right_streak||0);x.mastered_reason=masterReason||'reasons_cleared';removeLegacyUnknown(k);
+      const n=nowISO();x.updated_at=n;x.status='mastered';x.last_mastered=n;x.last_review=n;x.right_streak=Math.max(3,x.right_streak||0);x.mastered_reason=masterReason||'reasons_cleared';removeLegacyUnknown(k);
       const d=parse(LEGACY_DISMISSED);d[k]={word:x.word,at:Date.now()};localStorage.setItem(LEGACY_DISMISSED,JSON.stringify(d));becameMastered=true;
     }
     save(pool);if(becameMastered)window.dispatchEvent(new CustomEvent('unknown-vocab-changed'));return x;
   }
   // Applies one cloud record to an already loaded pool. No storage write of the pool and no change event here.
   function applyImportedRecord(pool,record){
+    const previous=pool[norm(record.word)];
+    if(ms(record.updated_at)&&ms(previous?.updated_at)>ms(record.updated_at))return null;
     const pair=ensureRecord(pool,record.word,record),k=pair[0],x=pair[1];if(!x)return null;
     clearExclusion(x);
+    if(ms(record.updated_at))x.updated_at=record.updated_at;
     const status=unifiedStatusForRecord(record);
     x.status=status==='active'?'active':'mastered';
     x.reasons=uniq([...(status==='excluded'?[EXCLUDE]:[]),...(Array.isArray(record.reasons)?record.reasons:[])]);
@@ -244,14 +249,14 @@
     if(isExcludedRecord(pool[k]))return pool[k];
     const pair=ensureRecord(pool,word,item||{}),x=pair[1];if(!x)return null;
     x.status='active';x.mastered_reason='';setReason(x,'lesson_wrong');x.wrong_count=(x.wrong_count||0)+1;x.right_streak=0;
-    x.last_wrong=nowISO();x.last_review=x.last_wrong;x.last_seen=x.last_wrong;clearLegacyDismissed(k);save(pool);return x;
+    x.last_wrong=nowISO();x.updated_at=x.last_wrong;x.last_review=x.last_wrong;x.last_seen=x.last_wrong;clearLegacyDismissed(k);save(pool);return x;
   }
   function recordPractice(word,ok,item){
     const pool=migrate(),k=norm(word);if(!k)return null;
     if(isExcludedRecord(pool[k]))return pool[k];
     let x=pool[k]||null;
     if(!ok){
-      const pair=ensureRecord(pool,word,item||{});x=pair[1];x.status='active';setReason(x,'quick_wrong');x.wrong_count=(x.wrong_count||0)+1;x.right_streak=0;x.last_wrong=nowISO();x.last_review=x.last_wrong;x.last_seen=x.last_wrong;clearLegacyDismissed(k);save(pool);queueExampleTranslation(x);return x;
+      const pair=ensureRecord(pool,word,item||{});x=pair[1];x.status='active';setReason(x,'quick_wrong');x.wrong_count=(x.wrong_count||0)+1;x.right_streak=0;x.last_wrong=nowISO();x.updated_at=x.last_wrong;x.last_review=x.last_wrong;x.last_seen=x.last_wrong;clearLegacyDismissed(k);save(pool);queueExampleTranslation(x);return x;
     }
     if(!x)return null;
     x.last_review=nowISO();x.right_streak=(x.right_streak||0)+1;
@@ -266,17 +271,18 @@
     const pool=migrate(),mm=mem||{},ps=practice||{};let changed=false;
     Object.keys(mm).forEach(function(raw){
       const st=mm[raw],k=norm(raw);if(st!=='dont'&&st!=='fuzzy')return;
-      const existing=pool[k];if(existing&&(isExcludedRecord(existing)||(unifiedStatusForRecord(existing)==='mastered'&&existing.last_mastered&&ms(existing.last_mastered)>=ms(existing.last_seen))))return;
+      const existing=pool[k];if(existing)return; // legacy memory has no timestamp; never overwrite a canonical record
       const before=existing?JSON.parse(JSON.stringify(existing)):null;
       const item=(wordMap||{})[k]||{word:raw};const pair=ensureRecord(pool,item.word||raw,item),x=pair[1];
-      x.status='active';setReason(x,st==='dont'?'memory_dont':'memory_fuzzy');
+      x.status='active';x.updated_at='1970-01-01T00:00:00.001Z';setReason(x,st==='dont'?'memory_dont':'memory_fuzzy');
       if(!same(before,x))changed=true;
     });
     Object.keys(ps).forEach(function(k0){
       const p=ps[k0]||{},k=norm(k0);if(!k||!(p.wrong>0)||Number(p.streak||0)>=3)return;
-      const existing=pool[k];if(existing&&(isExcludedRecord(existing)||(unifiedStatusForRecord(existing)==='mastered'&&ms(existing.last_mastered)>=Number(p.last_wrong||p.last||0))))return;
+      const existing=pool[k],signalAt=ms(p.last_wrong||p.last);
+      if(existing&&(isExcludedRecord(existing)||!signalAt||signalAt<=Math.max(ms(existing.updated_at),ms(existing.last_mastered),ms(existing.last_wrong),ms(existing.last_review),ms(existing.last_seen))))return;
       const before=existing?JSON.parse(JSON.stringify(existing)):null;
-      const item=(wordMap||{})[k]||{word:k};const pair=ensureRecord(pool,item.word||k,item),x=pair[1];x.status='active';setReason(x,'quick_wrong');x.wrong_count=Math.max(x.wrong_count||0,Number(p.wrong||0));x.right_streak=Number(p.streak||0);
+      const item=(wordMap||{})[k]||{word:k};const pair=ensureRecord(pool,item.word||k,item),x=pair[1];x.status='active';if(signalAt)x.updated_at=new Date(signalAt).toISOString();setReason(x,'quick_wrong');x.wrong_count=Math.max(x.wrong_count||0,Number(p.wrong||0));x.right_streak=Number(p.streak||0);
       if(p.last_wrong&&Number(p.last_wrong)>ms(x.last_wrong))x.last_wrong=new Date(Number(p.last_wrong)).toISOString();
       if(!same(before,x))changed=true;
     });
@@ -318,7 +324,7 @@
       const item=d[k0]||{},k=norm(item.word||k0),existing=pool[k];if(!k||isExcludedRecord(existing))return;
       if(wanted.length){const h=existing&&existing.reason_history||[];if(!wanted.some(function(r){return h.includes(r);}))return;}
       const pair=ensureRecord(pool,item.word||k,existing||{}),x=pair[1];if(!x)return;
-      x.status='active';x.last_seen=nowISO();x.times_seen=(x.times_seen||0)+1;x.mastered_reason='';setReason(x,'manual_restore');
+      x.status='active';x.last_seen=nowISO();x.updated_at=x.last_seen;x.times_seen=(x.times_seen||0)+1;x.mastered_reason='';setReason(x,'manual_restore');
       delete d[k0];restored++;changed=true;
     });
     if(Object.keys(d).length)localStorage.setItem(LEGACY_DISMISSED,JSON.stringify(d));else localStorage.removeItem(LEGACY_DISMISSED);

@@ -63,6 +63,62 @@
     {"id": "agree-disagree", "cn": "赞同和反对", "frames": [{"id": "Aku setuju, tapi …", "cn": "我同意，不过……"}, {"id": "Masa sih …?", "cn": "不会吧，……？"}]},
     {"id": "comfort-persuade", "cn": "安慰劝说", "frames": [{"id": "Udah, nggak apa-apa, …", "cn": "好啦，没关系，……"}, {"id": "Mending … daripada …", "cn": "……总比……好（口语）"}]}
    ]
+  },
+  {
+   "id": "restaurant", "cn": "餐馆与点菜", "scenes": ["点菜和提要求", "催菜和换错菜", "买单和打包"],
+   "functions": [
+    {"id": "order-customize", "cn": "点菜提要求", "frames": [{"id": "Saya pesan …, tolong … ya.", "cn": "我点……，麻烦……"}, {"id": "Boleh … tanpa …?", "cn": "可以……不要……吗？"}]},
+    {"id": "check-order", "cn": "催菜核对", "frames": [{"id": "Permisi, … saya sudah … belum?", "cn": "请问，我的……好了吗？"}, {"id": "Maaf, tadi saya pesan …, bukan …", "cn": "抱歉，刚才我点的是……，不是……"}]},
+    {"id": "pay-bill", "cn": "买单打包", "frames": [{"id": "Minta …, sekalian … ya.", "cn": "请给我……，顺便……"}, {"id": "Bisa bayar pakai …?", "cn": "可以用……付款吗？"}]}
+   ]
+  },
+  {
+   "id": "market", "cn": "菜市场与超市", "scenes": ["挑货和称重", "砍价和凑整", "超市找货和结账"],
+   "functions": [
+    {"id": "ask-price-freshness", "cn": "问价挑货", "frames": [{"id": "… ini sekilo berapa, Bu?", "cn": "这个……一公斤多少钱？"}, {"id": "Ada … yang lebih …?", "cn": "有更……的……吗？"}]},
+    {"id": "bargain", "cn": "砍价凑整", "frames": [{"id": "Kalau beli …, bisa … nggak?", "cn": "如果买……，能……吗？"}, {"id": "Kurangin sedikit dong, jadi … aja.", "cn": "便宜一点嘛，就算……吧。（口语）"}]},
+    {"id": "ask-in-store", "cn": "超市询问", "frames": [{"id": "Permisi, … ditaruh di sebelah mana?", "cn": "请问，……放在哪一边？"}, {"id": "Boleh tukar … yang …?", "cn": "可以换一个……的……吗？"}]}
+   ]
+  },
+  {
+   "id": "transport", "cn": "交通与打车", "scenes": ["叫车和确认上车点", "公交地铁问路换乘", "堵车改路和停车费"],
+   "functions": [
+    {"id": "pickup-dropoff", "cn": "上车下车", "frames": [{"id": "Saya tunggu di depan …, ya Pak.", "cn": "我在……前面等您。"}, {"id": "Tolong berhenti di …, sebelah …", "cn": "请在……停一下，……旁边。"}]},
+    {"id": "ask-route", "cn": "问路换乘", "frames": [{"id": "Kalau mau ke …, naik … dari mana?", "cn": "如果要去……，从哪里坐……？"}, {"id": "Dari sini ke …, kira-kira … menit?", "cn": "从这里到……，大概……分钟？"}]},
+    {"id": "adjust-route", "cn": "改路沟通", "frames": [{"id": "Mending lewat … saja, biar nggak …", "cn": "还是走……吧，免得……（口语）"}, {"id": "Nanti biaya … saya yang bayar, Pak.", "cn": "待会儿……费用我来付。"}]}
+   ]
+  },
+  {
+   "id": "travel", "cn": "旅游与酒店", "scenes": ["酒店入住和提要求", "景点买票和包车谈价", "行程延误和改期"],
+   "functions": [
+    {"id": "hotel-request", "cn": "酒店沟通", "frames": [{"id": "Saya sudah pesan kamar atas nama …", "cn": "我用……的名字订了房间。"}, {"id": "Apakah bisa minta … untuk kamar …?", "cn": "可以给……房间要……吗？"}]},
+    {"id": "plan-trip", "cn": "景点包车", "frames": [{"id": "Harga … ini sudah termasuk …?", "cn": "这个……的价格已经包含……了吗？"}, {"id": "Kalau sewa …, rutenya bisa ke …?", "cn": "如果租/包……，路线可以去……吗？"}]},
+    {"id": "handle-change", "cn": "行程变动", "frames": [{"id": "Karena …, rencana kita harus …", "cn": "因为……，我们的计划得……"}, {"id": "Bisa ubah jadwal … ke …?", "cn": "可以把……的时间改到……吗？"}]}
+   ]
+  },
+  {
+   "id": "banking-bills", "cn": "银行、手机与账单", "scenes": ["扫码转账和卡顿处理", "办电话卡和充流量", "水电宽带缴费和报障"],
+   "functions": [
+    {"id": "report-payment-issue", "cn": "说明支付问题", "frames": [{"id": "Tadi saya sudah …, tapi … belum …", "cn": "刚才我已经……了，可是……还没……"}, {"id": "Kenapa … saya nggak bisa …?", "cn": "为什么我的……不能……？"}]},
+    {"id": "topup-service", "cn": "充值办套餐", "frames": [{"id": "Saya mau isi … sebesar …", "cn": "我想充值……，金额……"}, {"id": "Paket … yang cocok untuk … apa ya?", "cn": "适合……的……套餐有哪些？"}]},
+    {"id": "confirm-bill", "cn": "核对账单", "frames": [{"id": "Tagihan … bulan ini totalnya …?", "cn": "这个月……的账单总共是……？"}, {"id": "Kapan … akan aktif lagi?", "cn": "……什么时候能恢复正常？"}]}
+   ]
+  },
+  {
+   "id": "home-services", "cn": "洗衣、家政与维修", "scenes": ["洗衣店交代要求", "交代家政打扫做饭", "家电手机报修问价"],
+   "functions": [
+    {"id": "give-care-instruction", "cn": "交代要求", "frames": [{"id": "Tolong … ini jangan …, ya.", "cn": "麻烦这个……不要……"}, {"id": "Khusus yang …, tolong … dulu.", "cn": "特别是……的，麻烦先……"}]},
+    {"id": "ask-repair-quote", "cn": "问报价时间", "frames": [{"id": "Kalau ganti …, kena biaya berapa?", "cn": "如果换……，要花多少钱？"}, {"id": "Kira-kira … ini bisa selesai hari …?", "cn": "这个……大概星期……能好？"}]},
+    {"id": "check-result", "cn": "验收质保", "frames": [{"id": "Bagian … masih …, bisa dicek lagi?", "cn": "……这部分还是……，能再检查一下吗？"}, {"id": "Setelah diservis, ada garansi …?", "cn": "修完之后，有……保修吗？"}]}
+   ]
+  },
+  {
+   "id": "lifestyle", "cn": "理发、按摩与休闲", "scenes": ["理发说明长度造型", "按摩沟通力度部位", "预约球场健身和改期"],
+   "functions": [
+    {"id": "state-preference", "cn": "表达偏好", "frames": [{"id": "Bagian … tolong … sedikit aja.", "cn": "……这边麻烦稍微……一点就好。"}, {"id": "Jangan terlalu …, nanti …", "cn": "别太……，不然会……"}]},
+    {"id": "adjust-comfort", "cn": "现场微调", "frames": [{"id": "Bisa lebih … sedikit di bagian …?", "cn": "在……这里可以再……一点吗？"}, {"id": "Pas kok, … kayak gini sudah enak.", "cn": "正好，像这样……已经很舒服了。（口语）"}]},
+    {"id": "book-reschedule", "cn": "预约改期", "frames": [{"id": "Untuk hari …, masih ada slot jam …?", "cn": "星期……还有……点的空位吗？"}, {"id": "Saya mau geser jadwal … ke jam …", "cn": "我想把……的时间改到……点。"}]}
+   ]
   }
  ]
 }

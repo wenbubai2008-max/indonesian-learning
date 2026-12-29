@@ -411,13 +411,14 @@
   function batchRows(){
     const records=weakRecordMap(),isDaily=activeKey==='daily',dSet=isDaily?dailyWordSet():null;
     const excludedKeys=new Set([...records.entries()].filter(([,x])=>window.WeaknessPool?.unifiedStatusForRecord(x)==='excluded').map(([k])=>k));
-    const base=batchFilter==='excluded'?[...records.values()].filter(x=>window.WeaknessPool?.unifiedStatusForRecord(x)==='excluded'):sourceFor();
+    const base=sourceFor();
     const mem=memoryFor(),q=batchQuery.trim().toLowerCase();
     return base.filter(x=>{
       const word=String(x.word||''),k=norm(word),record=records.get(k);
       const st=isDaily?personalUnifiedStatus(word,mem,excludedKeys,dSet,records):statusFromMemory(word,activeKey,mem);
       const excluded=excludedKeys.has(k)||st==='excluded';
       if(q&&!([word,x.cn||'',x.en||''].join(' ').toLowerCase().includes(q)))return false;
+      if(batchFilter==='excluded'&&!excluded)return false;
       if(batchFilter==='mastered'&&(excluded||!(isDaily?st==='know':(window.WeaknessPool?.unifiedStatusForRecord(record)==='mastered'||st==='know'))))return false;
       if(batchFilter==='review'&&(excluded||!['fuzzy','dont'].includes(st)))return false;
       return true;
@@ -446,7 +447,7 @@
     panel.innerHTML=
       '<div class="vocabBatchHead"><strong>批量管理</strong><span>仅管理训练资格，不删除词卡或历史记录</span></div>'+
       '<div class="vocabBatchTools"><input id="vocabBatchSearch" aria-label="搜索批量管理词汇" placeholder="搜索词语／中文" value="'+escAttr(batchQuery)+'">'+
-      '<select id="vocabBatchFilter" aria-label="筛选词汇"><option value="all">当前词库全部</option><option value="review">待强化（模糊／不会）</option><option value="mastered">已掌握</option><option value="excluded">退出训练（全部）</option></select></div>'+
+      '<select id="vocabBatchFilter" aria-label="筛选词汇"><option value="all">当前词库全部</option><option value="review">待强化（模糊／不会）</option><option value="mastered">已掌握</option><option value="excluded">退出训练（当前词库）</option></select></div>'+
       '<div class="vocabBatchMeta">共 '+rows.length+' 个词 · 本页 '+page.length+' 个（第 '+(batchPage+1)+'／'+pages+' 页，每页最多 '+BATCH_PAGE_SIZE+' 个）· 已选 '+batchSelected.size+' 个 · 列表可向下滚动</div>'+
       '<div id="vocabBatchList" class="vocabBatchList">'+(page.length?page.map(x=>{
         const word=String(x.word),state=batchStatusLabel(x._batchRecord,statusFromMemory(word,activeKey,mem),x._unifiedState);

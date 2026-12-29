@@ -29,7 +29,7 @@
     localStorage.setItem(DEVICE_KEY,id);return id;
   }
   function pool(){return window.WeaknessPool||null;}
-  function recordTime(x){return newest(x.updated_at,x.last_mastered,x.last_wrong,x.last_review,x.last_seen,x.first_seen)||new Date().toISOString();}
+  function recordTime(x){return iso(x.updated_at)||newest(x.last_mastered,x.last_wrong,x.last_review,x.last_seen,x.first_seen)||new Date().toISOString();}
   function baseRecord(x){
     const status=pool()?.unifiedStatusForRecord?.(x)||x.status||'active';
     const reasons=Array.isArray(x.reasons)?x.reasons:[];
@@ -52,7 +52,7 @@
     const meta=parse(META_KEY,{}),words={},shadow={};
     items.forEach(function(x){
       if(!x||!x.word)return;const k=norm(x.word);if(!k)return;
-      if(!meta[k])meta[k]={updated_at:recordTime(x)};
+      if(!meta[k]||iso(x.updated_at)>iso(meta[k].updated_at))meta[k]={updated_at:recordTime(x)};
       const r=baseRecord(x);r.updated_at=meta[k].updated_at||recordTime(x);words[k]=r;shadow[k]=signature(x);
     });
     save(META_KEY,meta);return {words:words,shadow:shadow,meta:meta};
@@ -62,7 +62,7 @@
     if(applyingRemote||readingPool)return false;
     const p=pool();if(!p)return false;
     const old=parse(SHADOW_KEY,{}),x=currentMaps(),meta=x.meta,now=new Date().toISOString(),dirty=parse(DIRTY_KEY,{});let changed=false;
-    Object.keys(x.shadow).forEach(function(k){if(old[k]!==x.shadow[k]){meta[k]={updated_at:now};dirty[k]=x.shadow[k];changed=true;}});
+    Object.keys(x.shadow).forEach(function(k){if(old[k]!==x.shadow[k]){meta[k]={updated_at:x.words[k].updated_at||now};dirty[k]=x.shadow[k];changed=true;}});
     if(changed)save(DIRTY_KEY,dirty);
     save(META_KEY,meta);save(SHADOW_KEY,x.shadow);return changed;
   }
@@ -129,18 +129,18 @@
     if(!configured()||!navigator.onLine)return {changed:0};
     const data=await request('/state');if(!data||!data.words||typeof data.words!=='object'||Array.isArray(data.words))throw Error('云端状态格式异常');
     detectLocalChanges();const remote=data.words,local=currentMaps(),meta=local.meta;
-    let changed=0,localNewer=0;const batch=[],remoteKeys=new Set();applyingRemote=true;
+    let changed=0,localNewer=0;const batch=[],remoteKeys=new Set(),dirty=parse(DIRTY_KEY,{});applyingRemote=true;
     try{
       Object.keys(remote).forEach(function(k0){
         const r=remote[k0]||{},k=norm(r.word||k0);if(!k)return;remoteKeys.add(k);
         const rt=Date.parse(r.updated_at||0)||0,lt=Date.parse((meta[k]||{}).updated_at||0)||0;
-        if(!Object.prototype.hasOwnProperty.call(local.words,k)||rt>lt){batch.push(Object.assign({},r,{word:r.word||k}));meta[k]={updated_at:new Date(rt).toISOString()};changed++;}
+        if(!Object.prototype.hasOwnProperty.call(local.words,k)||rt>lt){batch.push(Object.assign({},r,{word:r.word||k}));meta[k]={updated_at:new Date(rt).toISOString()};delete dirty[k];changed++;}
         else if(lt>rt)localNewer++;
       });
       Object.keys(local.words).forEach(k=>{if(!remoteKeys.has(k))localNewer++;});
       applyRemoteRecords(batch); // one pool read/write for the whole pull (was one per record)
     }finally{applyingRemote=false;}
-    save(META_KEY,meta);refreshShadow();
+    save(META_KEY,meta);save(DIRTY_KEY,dirty);refreshShadow();
     if(localNewer>0)scheduleSync(1200);
     return {changed:changed,localNewer:localNewer};
   }

@@ -111,13 +111,11 @@ const newMemoryClass=x=>{
 // never drop it when marked mastered, excluded, restored, or taught.
 const existingSecondaryMap=new Map();
 if(fs.existsSync('data/master-vocab-secondary.js')){
-  try{
-    const sCtx={window:{}};vm.createContext(sCtx);
-    vm.runInContext(fs.readFileSync('data/master-vocab-secondary.js','utf8'),sCtx);
-    for(const item of (sCtx.window.SECONDARY_MASTER_VOCAB_DB||sCtx.window.MASTER_VOCAB_SECONDARY_DB||[])){
-      const k=key(item&&item.word);if(k)existingSecondaryMap.set(k,item);
-    }
-  }catch(e){}
+  const sCtx={window:{}};vm.createContext(sCtx);
+  vm.runInContext(fs.readFileSync('data/master-vocab-secondary.js','utf8'),sCtx);
+  const previous=sCtx.window.SECONDARY_MASTER_VOCAB_DB||sCtx.window.MASTER_VOCAB_SECONDARY_DB;
+  if(!Array.isArray(previous)||previous.some(item=>!key(item&&item.word)))throw Error('Invalid previously admitted BIPA bank; refusing destructive rebuild');
+  for(const item of previous)existingSecondaryMap.set(key(item.word),item);
 }
 const secondaryMaster=[];
 for(const meta of secondaryCatalog){
@@ -130,6 +128,9 @@ for(const meta of secondaryCatalog){
   const reason=rList.includes('bipa_secondary_dont')?'dont':(rList.includes('bipa_secondary_fuzzy')?'fuzzy':(existing&&existing.selection)||'fuzzy');
   secondaryMaster.push(Object.assign({},existing||{},meta,{selection:reason}));
 }
+// Catalog corrections or grade changes cannot revoke an existing admission. If now in the
+// primary source, the personal registry still retains it via that source.
+for(const [k,item] of existingSecondaryMap)if(!secondarySeen.has(k)&&!primarySet.has(k))secondaryMaster.push(item);
 fs.writeFileSync('data/master-vocab-secondary.js','window.SECONDARY_MASTER_VOCAB_DB = '+JSON.stringify(secondaryMaster,null,2)+';\n');
 
 // Source admission is distinct from training eligibility. All admitted identities merge here;
