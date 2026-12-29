@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T01:04:10.757Z",
+  "generated_at": "2026-12-29T02:10:56.015Z",
   "lesson_watermark": "2026-12-29 08:00",
   "master_unique": 977,
   "primary_new_pool_total": 0,
@@ -7,14 +7,6 @@
   "secondary_new_pool_total": 0,
   "unfamiliar_new_pool_total": 0,
   "active_master_pool": "unified_personal",
-  "handoff": {
-    "phase": "secondary",
-    "committed_secondary": true,
-    "fill_target": 10,
-    "primary_remaining": 0,
-    "secondary_available": 0,
-    "switched_at": "2026-11-04T00:30:01.637Z"
-  },
   "weak_active_total": 1337,
   "weak_mastered_total": 1069,
   "daily_taught_unique": 1335,
@@ -29,11 +21,11 @@
   "listening_focus_pool_total": 2,
   "oral_new_pool_total": 0,
   "rules": {
-    "new_pool": "combined legal pool; primary first; when primary has 1-9 legal words, expose them first and top up from secondary; split views new_pool_dont/new_pool_fuzzy preserve the same handoff eligibility",
+    "new_pool": "unified legal new pool: approved theme, explicit unfamiliar, active untaught primary, active untaught secondary; no phase gate",
     "review_pool": "weak_active ∩ daily_vocab",
     "focus_pool": "high-priority subset of weak_active ∩ daily_vocab; automation_fail > quick_wrong > listening_wrong > unknown > dont > fuzzy > listening_slow",
-    "listening_focus_pool": "auditory weakness overlay for taught words; may include mastered without changing mastered status",
+    "listening_focus_pool": "auditory weakness overlay for active taught words only",
     "secondary": "BIPA人工筛选不会/模糊；B2仅S；与977重复永久剔除",
-    "unfamiliar": "secondary阶段允许用户主动标记的active+untaught陌生词作为独立补充新词来源；从原有10/5新词名额中学习，不改变977/BIPA词库数量"
+    "unfamiliar": "用户主动标记的active+untaught陌生词作为独立补充新词来源；占既有新词名额，不改变977/BIPA词库数量"
   }
 }

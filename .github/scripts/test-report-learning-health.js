@@ -4,17 +4,15 @@ const assert=require('node:assert/strict');
 const {runway,oralDiagnosis,oralRunway,oralUsage,recurrenceCoverage,reviewGap,commitStats,alerts,buildReport,format,ALERT}=require('./report-learning-health');
 let n=0;const t=(name,fn)=>{try{fn();n++}catch(e){e.message=name+': '+e.message;throw e}};
 const W=(word,status='active')=>[word.toLowerCase(),{word,status}];
-const runtime=(o={})=>({handoff:{phase:'primary',primary_remaining:212,secondary_available:340,...(o.handoff||{})},
- stats:{new_pool_dont_total_full:189,new_pool_fuzzy_total_full:172,oral_new_pool_total_full:33,oral_new_pool_dont_total_full:8,...(o.stats||{})}});
+const runtime=(o={})=>({stats:{primary_new_pool_total_full:212,secondary_new_pool_total_full:340,new_pool_dont_total_full:189,new_pool_fuzzy_total_full:172,oral_new_pool_total_full:33,oral_new_pool_dont_total_full:8,...(o.stats||{})}});
 const lesson=(date,session,extra)=>({date,session,...extra});
 
 t('runway: dont/transition/exhaustion estimates and observed pace',()=>{
  const lessons=[lesson('2026-10-06','am',{vocab:Array(10).fill('x').map((x,i)=>({word:'a'+i}))}),lesson('2026-10-06','pm',{vocab:[{word:'p1',source_group:'new'},{word:'p2',source_group:'new'},{word:'p3',source_group:'new'},{word:'r1',source_group:'review'}]})];
  const r=runway({runtime:runtime(),lessons,today:'2026-10-07'});
  assert.equal(r.observed_new_per_day_14d,13);
- assert.equal(r.est_days_until_dont_exhausted,+(189/11.5).toFixed(1));
- assert.equal(r.est_days_until_transition,+((212-9)/13.5).toFixed(1));
- assert.equal(runway({runtime:runtime({handoff:{primary_remaining:5}}),lessons:[],today:'2026-10-07'}).est_days_until_transition,0);
+ assert.equal(r.est_days_until_all_new_exhausted,+(361/13).toFixed(1));
+ assert.equal(runway({runtime:runtime(),lessons:[],today:'2026-10-07'}).est_days_until_all_new_exhausted,null);
 });
 t('oralDiagnosis: each candidate lands in exactly one bucket',()=>{
  const weak=new Map([W('santai'),W('paham','mastered'),W('ngopi'),W('lama','active')]);
@@ -23,8 +21,8 @@ t('oralDiagnosis: each candidate lands in exactly one bucket',()=>{
  assert.deepEqual(d.buckets,{total:5,taught:1,mastered:1,not_active:1,not_in_primary_or_secondary:1,eligible_new:1});
 });
 t('oralRunway: 3 oral words per day',()=>{
- assert.equal(oralRunway(runtime()).est_days,11);
- assert.equal(oralRunway({stats:{}}).est_days,0);
+ assert.equal(oralRunway(runtime()).eligible_total,33);
+ assert.equal(oralRunway({stats:{}}).eligible_total,0);
 });
 t('reviewGap: buckets by days since last exposure, application excluded, mastered ignored',()=>{
  const weak=new Map([W('a'),W('b'),W('c'),W('d'),W('e'),W('m','mastered')]);
@@ -45,17 +43,15 @@ t('alerts: thresholds trigger and stay quiet when healthy; stale-word count is N
  const healthy={runway:{phase:'primary',est_days_until_dont_exhausted:16,est_days_until_transition:40,est_days_until_all_new_exhausted:41},oral_runway:{est_days:11},review_gap:{buckets:{'31d+':999}}};
  assert.deepEqual(alerts(healthy),[]);
  const bad={runway:{phase:'primary',est_days_until_dont_exhausted:3,est_days_until_transition:15,est_days_until_all_new_exhausted:10},oral_runway:{est_days:2},review_gap:{buckets:{'31d+':0}}};
- assert.equal(alerts(bad).length,3);
+ assert.equal(alerts(bad).length,1);
  assert.ok(!alerts(bad).some(x=>/oral/.test(x)),'oral runway is informational only (2026-10-14)');
- assert.ok(alerts(bad).some(x=>/all new words run out in ~10 days/.test(x)));
+ assert.ok(alerts(bad).some(x=>/Unified new-word supply/.test(x)));
  assert.deepEqual(alerts({...healthy,runway:{phase:'secondary',est_days_until_dont_exhausted:16,est_days_until_transition:0,est_days_until_all_new_exhausted:30}}),[]);
 });
-t('runway: remaining new words across both libraries, secondary phase counts only the second library',()=>{
+t('runway: unified classified candidates and no phase dependence',()=>{
  const p=runway({runtime:runtime(),lessons:[],today:'2026-10-07'});
- assert.equal(p.new_words_left_total,212+340);
- assert.equal(p.est_days_until_all_new_exhausted,+(552/13.5).toFixed(1));
- const s=runway({runtime:runtime({handoff:{phase:'secondary',primary_remaining:0,secondary_available:270}}),lessons:[],today:'2026-10-07'});
- assert.equal(s.new_words_left_total,270);
+ assert.equal(p.new_words_left_total,361);
+ assert.equal(p.est_days_until_all_new_exhausted,null);
 });
 t('oralUsage: counts oral new words per lesson, ignores review/application and old lessons, informational only',()=>{
  const o=(w,oral)=>({word:w,source_group:'new',is_new:true,is_oral_new:oral});

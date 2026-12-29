@@ -1,0 +1,111 @@
+{
+  "master_handoff": {
+    "primary": "977主学习词库",
+    "secondary": "BIPA人工筛选第二主词库",
+    "secondary_file": "data/master-vocab-secondary.js",
+    "state_file": "data/master-handoff-state.json",
+    "transition_condition": "primary_legal_new_pool在1-9之间时进入transition：剩余977词排在最前，并由第二库补足08:00所需10个新词候选",
+    "commit_condition": "primary_legal_new_pool=0时永久提交到secondary_bipa",
+    "permanent_after_commit": true,
+    "secondary_selection": "只收不会/模糊；B2仅S级；去除与977重复词；跨级冲突按dont > fuzzy > know合并",
+    "primary_secondary_dont_topup": "2026-10-07起：primary阶段runtime.new_pool/new_pool_dont在977合法词之后追加第二库dont词（按BIPA等级S>A>B排序，同级保持目录顺序），使08:00在977的dont词用完后仍有dont供给；977词永远排在前面，第二库fuzzy词仍只在transition/secondary阶段进入；阶段切换阈值仍只看977合法新词数量",
+    "lesson_interface": "08:00与18:00仍只读取runtime.new_pool，不需要自行重算词库来源",
+    "review_interface": "两个主词库共用同一个runtime.review_pool与daily-vocab去重逻辑"
+  },
+  "am_contract": {
+    "new_words": "恰好10个真正新词。优先且在数量充足时全部从runtime.new_pool_dont选择；只有在排除跨日重复后合法dont不足10个时，才允许从runtime.new_pool_fuzzy补足。不得主动用fuzzy替代仍可用的dont；不得使用new_pool_unclassified。transition阶段仍遵守977余量优先与第二库补足规则。",
+    "oral_new_words": "在早课10个新词的dont优先配额内，合法口语候选可行时优先2个；先使用oral_new_pool_dont，哪怕只有1个也应优先。仅在合法dont总量不足10、需要fuzzy补足新词配额时，才可使用oral_new_pool_fuzzy；若按该配额可选的口语新词不足2个，不得强行凑数。不得越过新词资格；同一标准语↔口语组不重复占两个新词名额。",
+    "review_recurrence": "约5个，只能来自runtime.review_pool，不占10个新词名额",
+    "sentences": 5,
+    "reading_words": "80-120",
+    "quiz": "3题；至少1题的正确答案必须真实属于review_vocab，不能仅靠题干写“复习”来计数",
+    "active_output": "1个主动输出任务，含自然印尼语参考答案和中文",
+    "final_review": "3个重点",
+    "content_guard": "优先使用当天新词和已教复习词，不额外引入尚未正式教过的新master词",
+    "new_word_memory_policy": "08:00承担真正陌生词的首次深度学习：dont优先独占；dont不足10才用fuzzy补位。写入前校验每个新词属于runtime.new_pool，且除明确补位部分外均属于runtime.new_pool_dont。",
+    "review_vocab_schema": "课程根字段必须命名为 review_vocab；约5个（允许4-6个）非空字符串，全部来自runtime.review_pool，与当天10个vocab新词不重叠。",
+    "root_schema": "课程根级必须同时包含 vocab、review_vocab、sentences、reading、quiz、output、review；vocab=10、sentences=5、quiz=3、review=3；reading含text/cn；output含task/reference_answer/reference_cn。",
+    "cross_day_dedup": "若前一天PM完整，则其new_words不得再次进入当天AM vocab；且前一天PM new_words若仍存在于runtime.new_pool，视为runtime未同步并停止生成。",
+    "review_rotation": "每次读取最近7天index完成的早晚课核心复习历史；前一晚PM重点次晨避免再次核心复习（新真实答错例外）；低曝光、到期词优先。",
+    "lesson_focus": "从2026-11-05起当天新词不少于3个时，今天的重点3词必须全部来自当天AM首次正式学习的vocab，不得使用review_vocab，即使昨晚真实答错也不例外；新词少于3个时，先放全部剩余新词，再选cycle_vocab；仍不足才用review_vocab。仅改变lesson_focus标记，不改变复习词配额或现有弱项排序。",
+    "unknown_priority": "2026-11-05起，当前第二词库阶段若runtime.unfamiliar_new_pool非空，已人工标记、尚未教过的陌生词作为合法dont-first新词进入原有10个vocab，不额外增加词卡；仍须属于runtime.new_pool_dont，质量与正式课程其他新词相同。"
+  },
+  "pm_contract": {
+    "scheduled_time": "18:00",
+    "core_total": "11-14",
+    "new_words": "从2026-11-04起晚课固定5个真正新词（合法候选不足5个时按复习循环全部教完）。只从runtime.new_pool中且属于new_pool_dont或new_pool_fuzzy的词选；不得使用new_pool_unclassified或已教词。默认兼顾fuzzy/dont，某分池不足时由另一分池补齐5个。transition阶段同等条件仍优先使用977主库合法余量。",
+    "review_words": "4-6个，只能来自runtime.review_pool；数量保持不变，不因晚课5个新词而减少复习名额。",
+    "application_words": "2-3个当天08:00课程中出现或近期已教且仍active的词；当天AM vocab或review_vocab均可作为当天复现来源；mastered不得进入应用核心词",
+    "review_priority": [
+      "最近答错或已教后重新标为不会/陌生",
+      "memory_dont",
+      "memory_fuzzy",
+      "其他active"
+    ],
+    "cooling": {
+      "recent_pm_focus": "按review_rotation.exposure_ledger：最近2节已完成课程有主动曝光（含application）的词不占核心名额；前2天连续出现且含主动曝光的词不做连续第3天",
+      "consecutive_pm": "连续两次PM核心出现，最近一次后冷却3天",
+      "override": "新last_wrong必须晚于最近一次正式核心曝光且不晚于runtime.generated_at",
+      "same_day_am": "当天AM.review_vocab不得再占PM核心，AM.vocab可以进入application",
+      "recent_7_days": "7天核心曝光>=3时每课最多保留1个（合法替代充足时）"
+    },
+    "automation_value": "只在资格、记忆优先级、复习到期/冷却状态都相同时作为最后平局排序；优先更高频、更值得主动调用的词",
+    "oral_new_words": "结合当天08:00口语新词数，晚课5个新词中优先约1个合法口语新词；仍须服从合法候选和fuzzy/dont组合，不得为凑比例越界。",
+    "vocab_fields": [
+      "word",
+      "display",
+      "audio_text",
+      "cn",
+      "en",
+      "root",
+      "root_cn",
+      "formation",
+      "example",
+      "example_cn",
+      "synonym_note",
+      "usage_note",
+      "source_group",
+      "is_new",
+      "is_oral_new"
+    ],
+    "vocab_detail": "保持2026-09-14晚课详细度；formation解释构词/派生或2-4个高频搭配；synonym_note至少1组实用辨析；有root必须有root_cn",
+    "same_day_am_mark": "当天AM vocab或review_vocab真实出现且source_group=application时，明确显示‘今天08:00已教’；不得误标其他日期",
+    "reading_words": "80-120并附中文",
+    "dialogue": "必须使用根字段 dialogue={title,lines:[{speaker,id,cn},...]}; lines至少4条；id存放印尼语台词，cn存放逐句中文。禁止把dialogue直接写成数组。",
+    "daily_test": "固定6题：3 choice + 2 fill + 1 order，并有self_check",
+    "choice_schema": "3个choice每题必须有type=choice、prompt、非空options、有效整数answer_index、explain；可额外有answer，但不能只写answer",
+    "fill_style": "沿用2026-09-14：prompt同一行写‘填空：<印尼语句>（目标词中文提示）’，不要另起一行给完整中文",
+    "order_style": "沿用2026-09-14：prompt先给完整中文句子，另有可点击tokens、answer、answer_cn、explain",
+    "self_check_schema": "daily_test.self_check必须为非空字符串数组并在网页显示",
+    "final_review": "必须有最后约5分钟复盘",
+    "final_review_schema": "review必须为对象并包含title与非空steps字符串数组；禁止用items替代steps",
+    "content_guard": "阅读、对话、练习优先使用本晚核心词、当天AM已教词和已教复习词，不为写内容额外塞入尚未正式教过的新master词",
+    "daily_test_container": "唯一标准结构为 daily_test.questions；questions 必须是恰好6题的数组，禁止使用 daily_test.items 或其他字段名替代；daily_test.self_check 必须单独存在。",
+    "daily_test_schema": "daily_test={questions:[3 choice,2 fill,1 order],self_check:[非空字符串...]}; questions.length必须=6。",
+    "focus_words": "4-6个重点复习中优先从runtime.focus_pool选2-3个；不足再从review_pool补。focus_pool只是review_pool的高优先级子集，不新增复习资格。",
+    "listening_overlay": "listening_focus_pool 可用于阅读/对话等非核心自然复现；若词仍为 mastered，不得占用 4–6 个 review 核心词或 2–3 个 application 核心词名额。",
+    "dynamic_core_total": {
+      "default": 12,
+      "medium": 13,
+      "high": 14,
+      "rule": "新词合法候选至少5个时，晚课5个新词＋4-6个复习词＋2-3个应用词，合计11-14张词卡；默认12，按复习压力可使用11、13、14；不得挤占原复习/应用名额。新词不足5个时延续10-12张的复习循环。",
+      "composition": {
+        "11": "5新词 + 4复习 + 2应用",
+        "12": "5新词 + 5复习 + 2应用，或5新词 + 4复习 + 3应用",
+        "13": "5新词 + 5复习 + 3应用，或5新词 + 6复习 + 2应用",
+        "14": "5新词 + 6复习 + 3应用"
+      },
+      "guard": "2026-11-04起当晚合法新词至少5个时固定5新词；4-6复习和2-3应用名额不变；候选少于5个按既有复习循环处理。历史日期照旧3-4新词。"
+    },
+    "new_word_memory_policy": {
+      "default_mix": "默认至少2个fuzzy、1个dont（若该类别合法候选存在）；5个名额的余量在合法fuzzy/dont间灵活补足。",
+      "fuzzy_role": "fuzzy重点做主动回忆、造句、近义辨析和3秒提取，不把‘看着眼熟’当掌握",
+      "dont_role": "dont仍按真正陌生词首次学习，但晚课不承担大量dont输入，主要由08:00处理",
+      "fallback": "任一分池合法候选不足时由另一分池补足到5个；当晚全部合法新词不足5个时，进入复习循环且必须使用全部剩余新词。不得使用unclassified、mastered或已教词。",
+      "after_taught": "一旦正式教过即退出新词逻辑，后续统一由review_pool/focus_pool按真实答错、不会、模糊等信号排序"
+    },
+    "rewrite": "必须有3-4个主动改写/中译印/主动回忆任务；课程根字段必须命名为 rewrite，结构为 rewrite:[{task,reference_answer,reference_cn},...]，可额外保留type；禁止使用根字段 rewrite_application。",
+    "review_rotation": "4-6复习由合法focus与低曝光到期词混合；遵循根级review_rotation。2026-10-08起application计为主动曝光（exposure_ledger）。",
+    "unknown_priority": "2026-11-05起，当前第二词库阶段若runtime.unfamiliar_new_pool非空，优先将其作为合法dont新词纳入晚课固定5个new名额（早课当日已教不得再选）；原有4-6复习、2-3应用不变。已正式学过的陌生词留在review_pool按真实答错和冷却复习。"
+  }
+}

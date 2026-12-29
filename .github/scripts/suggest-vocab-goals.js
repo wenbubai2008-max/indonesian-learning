@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const { unifiedStatusForRecord } = require('./unified-status');
 /**
  * 2026-10-25 (phase 1 of the review-phase plan, observation only): suggest a learning goal for every taught word.
  *   use       — should be producible on demand (daily life / work value)
@@ -53,7 +54,7 @@ function build(src){
     let {goal,fast,why}=rule(k,src);let by='rule';
     const rv=src.review[k];
     if(rv&&['use','recognize','unsure'].includes(rv.goal)){goal=rv.goal;fast=goal==='use'&&!!rv.fast;by='review';if(rv.note)why=[rv.note].concat(why)}
-    const wk=src.weak[k]||{},status=wk.status==='mastered'?'mastered':wk.status==='active'?'active':'other';
+    const wk=src.weak[k]||{},status=unifiedStatusForRecord(wk);
     const errs=Number(wk.wrong_count||0),hard=errs>=3||(wk.reasons||[]).some(x=>x==='lesson_wrong'||x==='automation_fail');
     if(goal==='recognize'&&hard){goal='unsure';by+='+history';why.unshift('答错较多，不建议只要求认识')}
     if(goal!=='use')fast=false;

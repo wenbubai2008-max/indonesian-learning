@@ -69,7 +69,7 @@
   function isUnknown(word){
     const p=weakPool();
     if(p){
-      const x=typeof p.get==='function'?p.get(word):null;if(!x||x.status!=='active')return false;
+      const x=typeof p.get==='function'?p.get(word):null;if(!x||p.unifiedStatusForRecord(x)!=='active')return false;
       const r=x.reasons||[],h=x.reason_history||[];
       if(r.includes('manual_unknown')||r.includes('quick_wrong'))return true;
       return r.includes('manual_restore')&&(h.includes('manual_unknown')||h.includes('quick_wrong'));

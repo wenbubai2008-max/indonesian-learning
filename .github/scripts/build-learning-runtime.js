@@ -131,7 +131,6 @@ const primaryNewFull=master.filter(w=>activeMap.has(key(w))&&!dailySet.has(key(w
 const SAB_RANK={S:0,A:1,B:2};
 const secondaryNewFull=secondaryMaster.filter(x=>activeMap.has(key(x.word))&&!dailySet.has(key(x.word)))
   .map((x,i)=>[x,i]).sort((a,b)=>((SAB_RANK[a[0].sab]??3)-(SAB_RANK[b[0].sab]??3))||a[1]-b[1]).map(([x])=>x.word);
-const secondaryDontTopup=secondaryNewFull.filter(w=>newMemoryClass(weakMap.get(key(w)))==='dont');
 // User-marked unfamiliar words outside both master libraries are still the user's
 // learning priorities. Keep their identity separate from the 977/BIPA bank counts.
 const unfamiliarMetaFull=collectUnfamiliar({
@@ -140,16 +139,6 @@ const unfamiliarMetaFull=collectUnfamiliar({
 const unfamiliarNewFull=unfamiliarMetaFull.map(x=>x.word);
 const unfamiliarMeta=new Map(unfamiliarMetaFull.map(x=>[key(x.word),x]));
 
-const HANDOFF_FILE='data/master-handoff-state.json';
-const HANDOFF_FILL_TARGET=10;
-function defaultHandoff(){return {version:1,phase:'unified',committed_secondary:true,switched_at:'',updated_at:''}}
-function readHandoff(){
-  if(!fs.existsSync(HANDOFF_FILE))return defaultHandoff();
-  try{return Object.assign(defaultHandoff(),JSON.parse(fs.readFileSync(HANDOFF_FILE,'utf8'))||{})}
-  catch(e){throw new Error('Invalid master-handoff-state.json: '+e.message)}
-}
-// Historical compat metadata only: new-word eligibility no longer depends on primary/secondary phase switching.
-const handoff=readHandoff();
 
 // Theme new words (2026-11-21, user decision): the next few untaught words of the user-approved theme-week lists
 // (data/theme-words.json) go first, a couple at a time; see theme-word-pool.js. Not part of the 977/BIPA counts.
@@ -169,7 +158,7 @@ let newFull=[];
     const k=key(w);if(!k||seen.has(k))continue;seen.add(k);newFull.push(w);
   }
 }
-const activeMasterPool=newFull.length?(primaryNewFull.length&&!secondaryNewFull.length?'primary_977':(secondaryNewFull.length?'secondary_bipa':'unified_personal')):'exhausted';
+const activeMasterPool='unified_personal';
 
 const newDontFull=[],newFuzzyFull=[],newUnclassifiedFull=[];
 for(const w of newFull){
@@ -287,7 +276,7 @@ const focusExposed=focusFull.slice(0,30);
 
 const listeningFocusFull=[];
 for(const x of weakMap.values()){
-  const k=key(x&&x.word);if(!k||!dailySet.has(k)||x.status!=='active'||isExcluded(x))continue;
+  const k=key(x&&x.word);if(!k||!dailySet.has(k)||unifiedStatusForRecord(x)!=='active')continue;
   const reasons=Array.isArray(x.reasons)?x.reasons:[];
   const signals=[];let score=0;
   if(reasons.includes('listening_wrong')){score+=40;signals.push('listening_wrong');}
@@ -295,7 +284,7 @@ for(const x of weakMap.values()){
   if(!score)continue;
   const d=dailyMeta.get(k)||{},meta=secondaryMeta.get(k)||{};
   listeningFocusFull.push([
-    String(x.word||'').trim(),score,x.status==='mastered'?'mastered':'active',signals,
+    String(x.word||'').trim(),score,'active',signals,
     d.cn||x.cn||meta.cn||'',d.root||x.root||meta.root||'',d.root_cn||x.root_cn||''
   ]);
 }
@@ -365,14 +354,6 @@ const runtime={
   weakness_updated_at:weakDoc&&weakDoc.updated_at?weakDoc.updated_at:'',
   active_master_pool:activeMasterPool,
   secondary_master_file:'data/master-vocab-secondary.js',
-  handoff:{
-    phase:handoff.phase,
-    committed_secondary:handoff.committed_secondary,
-    fill_target:HANDOFF_FILL_TARGET,
-    primary_remaining:primaryNewFull.length,
-    secondary_available:secondaryNewFull.length,
-    switched_at:handoff.switched_at||''
-  },
   stats:{
     master_unique:master.length,
     primary_master_unique:master.length,
@@ -385,13 +366,12 @@ const runtime={
     primary_unlearned_total:primaryUnlearnedTotal,
     primary_new_pool_total_full:primaryNewFull.length,
     secondary_new_pool_total_full:secondaryNewFull.length,
-    unfamiliar_new_pool_total_full:handoff.phase==='secondary'?unfamiliarNewFull.length:0,
+    unfamiliar_new_pool_total_full:unfamiliarNewFull.length,
     theme_new_eligible_total:themePool.eligible.length,
     theme_new_released:themePool.release.length,
     theme_taught_no_record:themePool.taughtNoRecord.length,
     theme_review_exposed:themeReviewExposed.length,
     new_pool_total_full:newFull.length,
-    new_pool_secondary_dont_topup:handoff.phase==='primary'?secondaryDontTopup.length:0,
     new_pool_exposed:newExposed.length,
     new_pool_dont_total_full:newDontFull.length,
     new_pool_dont_exposed:newDontExposed.length,
@@ -428,7 +408,7 @@ const runtime={
     theme_new:['word','cn','formal','note','theme_id']
   },
   new_pool:newExposed,
-  unfamiliar_new_pool:handoff.phase==='secondary'?unfamiliarNewFull.slice():[],
+  unfamiliar_new_pool:unfamiliarNewFull.slice(),
   theme_new_pool:themePool.release.map(x=>[x.word,x.cn,x.formal,x.note,x.theme_id]),
   new_pool_dont:newDontExposed,
   new_pool_fuzzy:newFuzzyExposed,
@@ -456,26 +436,6 @@ if(fs.existsSync(previousRuntimePath)){
   }
 }
 fs.writeFileSync('data/learning-runtime.json',JSON.stringify(runtime)+'\n');
-// Full, lightweight per-library pending lists for the vocabulary selector.
-// Both lists use the same M ∩ A − D rule as the authoritative runtime builder;
-// they are independent of the current handoff phase, so the primary count can stay 0.
-const pendingFile={
-  version:1,
-  lesson_watermark:runtime.lesson_watermark,
-  weakness_updated_at:runtime.weakness_updated_at,
-  primary:primaryNewFull.map(w=>({
-    word:w,cn:(masterMeta.get(key(w))||{}).cn||'',
-    memory_class:newMemoryClass(weakMap.get(key(w)))
-  })),
-  secondary:secondaryMaster.filter(x=>activeMap.has(key(x.word))&&!dailySet.has(key(x.word))).map(x=>({
-    word:x.word,cn:x.cn||'',en:x.en||'',root:x.root||'',
-    memory_class:newMemoryClass(weakMap.get(key(x.word))),bipa_level:x.bipa_level||''
-  }))
-};
-if(pendingFile.primary.length!==runtime.stats.primary_new_pool_total_full||
-   pendingFile.secondary.length!==runtime.stats.secondary_new_pool_total_full)
-  throw new Error('Pending library and runtime counts diverged');
-fs.writeFileSync('data/pending-vocab.json',JSON.stringify(pendingFile)+'\n');
 const audit={
   generated_at:runtime.generated_at,
   lesson_watermark:runtime.lesson_watermark,
@@ -485,7 +445,6 @@ const audit={
   secondary_new_pool_total:secondaryNewFull.length,
   unfamiliar_new_pool_total:runtime.stats.unfamiliar_new_pool_total_full,
   active_master_pool:activeMasterPool,
-  handoff:runtime.handoff,
   weak_active_total:activeMap.size,
   weak_mastered_total:masteredCount,
   daily_taught_unique:dailySet.size,
@@ -500,13 +459,13 @@ const audit={
   listening_focus_pool_total:runtime.stats.listening_focus_pool_total_full,
   oral_new_pool_total:runtime.stats.oral_new_pool_total_full,
   rules:{
-    new_pool:'combined legal pool; primary first; when primary has 1-9 legal words, expose them first and top up from secondary; split views new_pool_dont/new_pool_fuzzy preserve the same handoff eligibility',
+    new_pool:'unified legal new pool: approved theme, explicit unfamiliar, active untaught primary, active untaught secondary; no phase gate',
     review_pool:'weak_active ∩ daily_vocab',
     focus_pool:'high-priority subset of weak_active ∩ daily_vocab; automation_fail > quick_wrong > listening_wrong > unknown > dont > fuzzy > listening_slow',
-    listening_focus_pool:'auditory weakness overlay for taught words; may include mastered without changing mastered status',
+    listening_focus_pool:'auditory weakness overlay for active taught words only',
     secondary:'BIPA人工筛选不会/模糊；B2仅S；与977重复永久剔除',
-    unfamiliar:'secondary阶段允许用户主动标记的active+untaught陌生词作为独立补充新词来源；从原有10/5新词名额中学习，不改变977/BIPA词库数量'
+    unfamiliar:'用户主动标记的active+untaught陌生词作为独立补充新词来源；占既有新词名额，不改变977/BIPA词库数量'
   }
 };
 fs.writeFileSync('data/learning-pool-audit.json',JSON.stringify(audit,null,2)+'\n');
-console.log(runtime.stats,'active_master_pool='+activeMasterPool,'handoff_phase='+handoff.phase);
+console.log(runtime.stats,'active_master_pool='+activeMasterPool);

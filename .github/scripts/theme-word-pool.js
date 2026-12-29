@@ -1,4 +1,5 @@
 'use strict';
+const { unifiedStatusForRecord } = require('./unified-status');
 // Theme new words (2026-11-21, user decision): each review-phase theme week brings a short, user-approved list of
 // high-frequency words for that scene that the user has not learned yet (data/theme-words.json). They are a small,
 // bounded supplement like the unfamiliar pool, not an expansion of the 977 primary library or the BIPA library.
@@ -33,7 +34,7 @@ function collectThemeWords({doc,dailySet,weakMap,primarySet,secondarySet,lessonW
       if(!validWord(word)||!cn||seen.has(k))continue;
       seen.add(k);
       const weak=weakMap.get(k);
-      if(weak&&weak.status==='mastered')continue;               // already known: never teach or review again
+      if(unifiedStatusForRecord(weak)!=='active')continue;               // already known: never teach or review again
       if(primarySet.has(k)||secondarySet.has(k))continue;      // library words keep their own rules
       const meta={word,cn,formal:String(x.formal||'').trim(),note:String(x.note||'').trim(),theme_id:String(week.theme_id||'')};
       if(dailySet.has(k)){if(!weak)taught.push(meta);continue;}  // taught: review via weakness if it has a record
@@ -69,7 +70,7 @@ function checkDraft(words,{dailySet,weakMap,primarySet,secondarySet,priorSet}){
     if(!validWord(word)||!String(x&&x.cn||'').trim())reasons.push('invalid');
     if(seen.has(k))reasons.push('duplicate_draft');seen.add(k);
     if(dailySet.has(k))reasons.push('already_taught');
-    if(weakMap.get(k)?.status==='mastered')reasons.push('mastered');
+    const status=unifiedStatusForRecord(weakMap.get(k));if(status!=='active')reasons.push(status);
     if(primarySet.has(k))reasons.push('primary_library');
     if(secondarySet.has(k))reasons.push('secondary_library');
     if(priorSet.has(k))reasons.push('prior_theme');

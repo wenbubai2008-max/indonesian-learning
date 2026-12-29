@@ -1,8 +1,9 @@
 'use strict';
+const { unifiedStatusForRecord } = require('./unified-status');
 /**
  * Read-only learning health report. Never writes data, never blocks (always exit 0).
  * Answers three questions with official numbers instead of estimates:
- *  1. pool runway  - how many days until new_pool_dont runs out / primary hands off to secondary
+ *  1. pool runway  - how many days until new_pool_dont runs out
  *  2. oral pool    - why oral_new_pool is empty (where each oral candidate is stuck)
  *  3. review gap   - how long active+taught words have gone without any lesson exposure
  * Usage: node .github/scripts/report-learning-health.js [--json] [--date YYYY-MM-DD]
@@ -11,10 +12,8 @@ const fs=require('fs'),vm=require('vm'),path=require('path');
 const {naturalRecurrence}=require('./review-rotation');
 const key=s=>String(s==null?'':s).trim().toLowerCase();
 const DAY=86400000;
-// Forward-looking contract (AM 10 new; PM 5 new from 2026-11-04). Historical courses are not recounted.
-const PER_DAY={am_new:10,pm_new:5,am_dont:10,pm_dont:1.5,oral:3}; // oral: AM 2 + PM 1 preferred oral new words
 // Alert thresholds (report only; they never block anything).
-const ALERT={dont_days:5,transition_days:20,all_new_days:21};
+const ALERT={all_new_days:21};
 // 2026-10-14 (user decision): colloquial forms are taught with every word card and dialogue (docs/LESSON-QUALITY.md 7b),
 // so the oral-new-word count and the oral candidate runway are informational only and never raise an alert.
 const ORAL_GUIDE={am_max:3,pm_max:2,days:7};
@@ -22,7 +21,7 @@ const ORAL_GUIDE={am_max:3,pm_max:2,days:7};
 function lessonWords(L){
  const s=L.session,out={taught:[],review:[]};
  if(s==='am'){
-  for(const v of L.vocab||[])out.taught.push(typeof v==='string'?v:v&&v.word);
+  const cycles=new Set((L.cycle_vocab||[]).map(key));for(const v of L.vocab||[]){const w=typeof v==='string'?v:v&&v.word;(cycles.has(key(w))?out.review:out.taught).push(w);}
   for(const v of L.review_vocab||[])out.review.push(typeof v==='string'?v:v&&v.word);
  }else{
   for(const v of L.vocab||[]){
@@ -35,31 +34,23 @@ function lessonWords(L){
 }
 
 function runway({runtime,lessons,today}){
- const st=runtime.stats||{},h=runtime.handoff||{};
- const primary=Number(h.primary_remaining||0),dont=Number(st.new_pool_dont_total_full||0),fuzzy=Number(st.new_pool_fuzzy_total_full||0);
- const available=(h.phase==='secondary'?0:primary)+Number(h.secondary_available||0)+Number(st.unfamiliar_new_pool_total_full||0);
- const perDay=PER_DAY.am_new+PER_DAY.pm_new,perDayDont=PER_DAY.am_dont+PER_DAY.pm_dont;
+ const st=runtime.stats||{},dont=Number(st.new_pool_dont_total_full||0),fuzzy=Number(st.new_pool_fuzzy_total_full||0);
  const recent=lessons.filter(l=>l.date<=today&&Date.parse(today)-Date.parse(l.date)<=14*DAY);
  const days=new Set(recent.map(l=>l.date));
  const taught=recent.reduce((n,l)=>n+lessonWords(l).taught.length,0);
+ const perDay=days.size?taught/days.size:0,available=dont+fuzzy;
  return {
-  phase:h.phase||'',primary_remaining:primary,secondary_available:Number(h.secondary_available||0),
-  new_pool_dont:dont,new_pool_fuzzy:fuzzy,
-  observed_new_per_day_14d:days.size?+(taught/days.size).toFixed(1):0,
-  est_days_until_dont_exhausted:+(dont/perDayDont).toFixed(1),
-  est_days_until_transition:primary>=10?+((primary-9)/perDay).toFixed(1):0,
-  est_days_until_primary_exhausted:+(primary/perDay).toFixed(1),
-  // every new word left in the libraries the lessons can still draw from (primary + secondary while not yet committed)
-  new_words_left_total:available,
-  est_days_until_all_new_exhausted:+(available/perDay).toFixed(1),
-  assumptions:'AM 10 new + PM 5 new (including eligible user-marked unfamiliar words); estimate only, ignores cross-day dedup'
+  pool:'unified_personal',primary_remaining:Number(st.primary_new_pool_total_full||0),secondary_available:Number(st.secondary_new_pool_total_full||0),
+  new_pool_dont:dont,new_pool_fuzzy:fuzzy,observed_new_per_day_14d:+perDay.toFixed(1),
+  new_words_left_total:available,est_days_until_all_new_exhausted:perDay>0?+(available/perDay).toFixed(1):null,
+  assumptions:'Estimate from actual recent first-teaching pace; excludes unclassified words and unreleased theme words.'
  };
 }
 
 function oralRunway(runtime){
  const st=runtime.stats||{};
  return {eligible_total:Number(st.oral_new_pool_total_full||0),eligible_dont:Number(st.oral_new_pool_dont_total_full||0),
-  est_days:+(Number(st.oral_new_pool_total_full||0)/PER_DAY.oral).toFixed(1),assumption:'AM 2 + PM 1 oral new words per day'};
+  assumption:'Informational only; depends on actual eligible lesson candidates'};
 }
 
 /** Machine vs human commit mix from commit subjects (e.g. `git log --format=%s`). */
@@ -112,9 +103,7 @@ function readingCoverage({runtime,readings,today}){
 
 function alerts(r){
  const a=[],rw=r.runway;
- if(rw.est_days_until_dont_exhausted<ALERT.dont_days)a.push(`dont pool runs out in ~${rw.est_days_until_dont_exhausted} days (< ${ALERT.dont_days})`);
- if(rw.phase==='primary'&&rw.est_days_until_transition>0&&rw.est_days_until_transition<ALERT.transition_days)a.push(`primary->transition in ~${rw.est_days_until_transition} days`);
- if(rw.est_days_until_all_new_exhausted<ALERT.all_new_days)a.push(`all new words run out in ~${rw.est_days_until_all_new_exhausted} days: after that the review cycle takes over automatically (AM: remaining new words + cycle_vocab; PM: remaining new words + 4-9 reviews). Decide in time whether to add screened second-library words`);
+ if(rw.est_days_until_all_new_exhausted!==null&&rw.est_days_until_all_new_exhausted<ALERT.all_new_days)a.push('Unified new-word supply is small; existing review-cycle rules continue without blocking publication.');
  return a;
 }
 
@@ -127,9 +116,9 @@ function oralDiagnosis({oral,primary,secondary,taught,weak}){
  for(const o of oral){
   const w=o&&o.word,k=key(w);if(!k||seen.has(k))continue;seen.add(k);b.total++;
   if(taught.has(k))note('taught',w);
-  else if(weak.get(k)&&weak.get(k).status==='mastered'&&!(weak.get(k).reasons||[]).includes('training_excluded'))note('mastered',w);
+  else if(unifiedStatusForRecord(weak.get(k))==='mastered')note('mastered',w);
   else if(!prim.has(k)&&!sec.has(k))note('not_in_primary_or_secondary',w);
-  else if(!weak.get(k)||weak.get(k).status!=='active')note('not_active',w);
+  else if(!weak.has(k)||unifiedStatusForRecord(weak.get(k))!=='active')note('not_active',w);
   else note('eligible_new',w);
  }
  return {buckets:b,examples};
@@ -145,11 +134,11 @@ function reviewGap({taught,weak,lessons,today}){
  const b={'0-7d':0,'8-14d':0,'15-30d':0,'31d+':0,no_lesson_record:0};
  let active=0;const stale=[];
  for(const k of taught){
-  const x=weak.get(k);if(!x||x.status!=='active')continue;active++;
+  const x=weak.get(k);if(unifiedStatusForRecord(x)!=='active')continue;active++;
   const d=last.get(k);
   if(!d){b.no_lesson_record++;continue}
   const age=Math.round((Date.parse(today)-Date.parse(d))/DAY);
-  if(age<=7)b['0-7d']++;else if(age<=14)b['8-14d']++;else if(age<=30)b['15-30d']++;else{b['31d+']++;stale.push([x.word,age])}
+  if(age<=7)b['0-7d']++;else if(age<=14)b['8-14d']++;else if(age<=30)b['15-30d']++;else{b['31d+']++;stale.push([x?.word||k,age])}
  }
  stale.sort((a,b)=>b[1]-a[1]);
  return {active_taught:active,buckets:b,stalest:stale.slice(0,10),
@@ -177,18 +166,17 @@ function format(r){
  const L=[`# Learning health report ${r.date}`,''];
  const a=r.runway;
  L.push('## 1. Pool runway',
-  `- phase=${a.phase} primary_remaining=${a.primary_remaining} secondary_available=${a.secondary_available}`,
+  `- pool=${a.pool} primary_remaining=${a.primary_remaining} secondary_available=${a.secondary_available}`,
   `- new_pool_dont=${a.new_pool_dont} new_pool_fuzzy=${a.new_pool_fuzzy}`,
   `- observed new words/day (14d)=${a.observed_new_per_day_14d}`,
-  `- est. days until dont exhausted=${a.est_days_until_dont_exhausted}, until transition (<10 primary left)=${a.est_days_until_transition}, until primary exhausted=${a.est_days_until_primary_exhausted}`,
-  `- all remaining new words (both libraries)=${a.new_words_left_total}, est. days until ALL new words are used up=${a.est_days_until_all_new_exhausted}`,
+  `- all currently eligible classified new words=${a.new_words_left_total}, est. days until ALL new words are used up=${a.est_days_until_all_new_exhausted}`,
   `- (${a.assumptions})`,'');
  const o=r.oral;
  L.push('## 2. Oral candidate pool',...Object.entries(o.buckets).map(([k,v])=>`- ${k}=${v}`));
  for(const [k,v] of Object.entries(o.examples))if(v.length)L.push(`  - ${k} e.g. ${v.join(', ')}`);
- L.push('- (eligible_new counts both libraries; runtime.new_pool exposes secondary fuzzy words only in transition/secondary phase, see runtime pool size below)');
+ L.push('- (eligible_new counts both libraries; runtime.new_pool is unified; both primary and secondary are eligible without a phase gate, see runtime pool size below)');
  const ow=r.oral_runway;
- L.push(`- eligible new oral words=${ow.eligible_total} (dont ${ow.eligible_dont}), est. ${ow.est_days} days (${ow.assumption})`,'');
+ L.push(`- eligible new oral words=${ow.eligible_total} (dont ${ow.eligible_dont}) (${ow.assumption})`,'');
  const g=r.review_gap;
  L.push('## 3. Review gap (active + taught words, days since last lesson exposure)',`- active_taught=${g.active_taught}`,
   ...Object.entries(g.buckets).map(([k,v])=>`- ${k}=${v}`),
