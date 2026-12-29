@@ -2209,9 +2209,9 @@ window.DAILY_VOCAB_DB = [
       "19:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-07 19:00",
-    "last_seen": "2026-11-03 08:00",
+    "last_seen": "2026-12-29 08:00",
     "sessions": [
       "19:00",
       "18:00",
@@ -2220,7 +2220,8 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-09-07",
       "2026-10-29",
-      "2026-11-03"
+      "2026-11-03",
+      "2026-12-29"
     ],
     "root_cn": "追上；随后跟上",
     "example": "Kalian duluan aja, aku nyusul abis nganter adikku ke sekolah.",
@@ -2228,7 +2229,8 @@ window.DAILY_VOCAB_DB = [
     "lesson_occurrences": [
       "2026-09-07 19:00",
       "2026-10-29 18:00",
-      "2026-11-03 08:00"
+      "2026-11-03 08:00",
+      "2026-12-29 08:00"
     ]
   },
   {
@@ -4586,23 +4588,26 @@ window.DAILY_VOCAB_DB = [
       "19:00",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-08-31 19:00",
-    "last_seen": "2026-10-23 08:00",
+    "last_seen": "2026-12-29 08:00",
     "sessions": [
       "19:00",
       "08:00"
     ],
     "dates": [
       "2026-08-31",
-      "2026-10-23"
+      "2026-10-23",
+      "2026-12-29"
     ],
-    "example": "Aku lagi nyatet pengeluaran bulan ini biar nggak kebablasan.",
-    "example_cn": "我正在记这个月的支出，免得花过头。",
+    "example": "Biaya mengangsur motor menjadi pengeluaran rutin terbesarnya setiap bulan.",
+    "example_cn": "分期付摩托车的费用成了他每个月最大的一笔固定开销。",
     "lesson_occurrences": [
       "2026-08-31 19:00",
-      "2026-10-23 08:00"
-    ]
+      "2026-10-23 08:00",
+      "2026-12-29 08:00"
+    ],
+    "root_cn": "出；出去"
   },
   {
     "word": "pemasukan",
@@ -12410,16 +12415,16 @@ window.DAILY_VOCAB_DB = [
     "en": "development; construction",
     "root": "bangun",
     "root_cn": "建；起；醒",
-    "example": "Pembangunan jalan tol di dekat rumahku bikin macet tiap pagi.",
-    "example_cn": "我家附近在修高速公路，每天早上都堵车。（bikin = membuat）",
+    "example": "Pembangunan jalur pejalan kaki menuju pusat kota akhirnya selesai bulan ini.",
+    "example_cn": "通往市中心的人行步道建设终于在这个月完工了。",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 9,
+    "times_seen": 10,
     "first_seen": "2026-09-18 18:00",
-    "last_seen": "2026-11-28 18:00",
+    "last_seen": "2026-12-29 08:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -12433,7 +12438,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-29",
       "2026-11-13",
       "2026-11-18",
-      "2026-11-28"
+      "2026-11-28",
+      "2026-12-29"
     ],
     "lesson_occurrences": [
       "2026-09-18 18:00",
@@ -12444,7 +12450,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-29 08:00",
       "2026-11-13 18:00",
       "2026-11-18 08:00",
-      "2026-11-28 18:00"
+      "2026-11-28 18:00",
+      "2026-12-29 08:00"
     ]
   },
   {
@@ -22314,23 +22321,25 @@ window.DAILY_VOCAB_DB = [
     "en": "announcement; notice",
     "root": "umum",
     "root_cn": "公开的；公众的；一般的",
-    "example": "Ada pengumuman di grup kelas bahwa ujian diundur.",
-    "example_cn": "班级群里有通知，说考试推迟了。",
+    "example": "Inti pengumuman resmi itu mudah kita tangkap dalam sekali baca.",
+    "example_cn": "那则正式通知的核心意思，我们读一遍就能明白。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-13 08:00",
-    "last_seen": "2026-10-13 08:00",
+    "last_seen": "2026-12-29 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-13"
+      "2026-10-13",
+      "2026-12-29"
     ],
     "lesson_occurrences": [
-      "2026-10-13 08:00"
+      "2026-10-13 08:00",
+      "2026-12-29 08:00"
     ]
   },
   {
@@ -22597,9 +22606,9 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 6,
+    "times_seen": 7,
     "first_seen": "2026-10-14 08:00",
-    "last_seen": "2026-12-28 08:00",
+    "last_seen": "2026-12-29 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -22610,7 +22619,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-21",
       "2026-10-25",
       "2026-11-26",
-      "2026-12-28"
+      "2026-12-28",
+      "2026-12-29"
     ],
     "lesson_occurrences": [
       "2026-10-14 08:00",
@@ -22618,7 +22628,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-21 18:00",
       "2026-10-25 18:00",
       "2026-11-26 08:00",
-      "2026-12-28 08:00"
+      "2026-12-28 08:00",
+      "2026-12-29 08:00"
     ]
   },
   {
@@ -28901,17 +28912,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-31 08:00",
-    "last_seen": "2026-10-31 08:00",
+    "last_seen": "2026-12-29 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-31"
+      "2026-10-31",
+      "2026-12-29"
     ],
     "lesson_occurrences": [
-      "2026-10-31 08:00"
+      "2026-10-31 08:00",
+      "2026-12-29 08:00"
     ]
   },
   {
@@ -29570,19 +29583,21 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-11-02 08:00",
-    "last_seen": "2026-11-02 18:00",
+    "last_seen": "2026-12-29 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
-      "2026-11-02"
+      "2026-11-02",
+      "2026-12-29"
     ],
     "lesson_occurrences": [
       "2026-11-02 08:00",
-      "2026-11-02 18:00"
+      "2026-11-02 18:00",
+      "2026-12-29 08:00"
     ]
   },
   {
@@ -29754,19 +29769,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "小时候，“小圆球”这个叫法听起来很可爱，但现在他不喜欢被这样叫了。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-02 18:00",
-    "last_seen": "2026-11-02 18:00",
+    "last_seen": "2026-12-29 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-11-02"
+      "2026-11-02",
+      "2026-12-29"
     ],
     "lesson_occurrences": [
-      "2026-11-02 18:00"
+      "2026-11-02 18:00",
+      "2026-12-29 08:00"
     ]
   },
   {
@@ -37470,6 +37489,81 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-28 18:00"
+    ]
+  },
+  {
+    "word": "undur",
+    "cn": "推迟；把时间往后挪（正式主动：mengundur）",
+    "en": "postpone; push back to a later time",
+    "root": "undur",
+    "root_cn": "后退；推迟",
+    "example": "Karena hujan deras, jadwal kumpul sore ini kita undur satu jam.",
+    "example_cn": "因为下大雨，今天下午碰头的时间我们往后推迟一小时。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-29 08:00",
+    "last_seen": "2026-12-29 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-29"
+    ],
+    "lesson_occurrences": [
+      "2026-12-29 08:00"
+    ]
+  },
+  {
+    "word": "nebeng",
+    "cn": "搭顺风车；顺路蹭车（正式：menumpang）",
+    "en": "hitch a ride; ride along (informal)",
+    "root": "tebeng",
+    "root_cn": "搭便车；依附（口语多用 nebeng）",
+    "example": "Pulang nanti boleh aku nebeng mobilmu sampai dekat stasiun?",
+    "example_cn": "待会儿回去我能搭你的顺风车到车站附近吗？",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-29 08:00",
+    "last_seen": "2026-12-29 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-29"
+    ],
+    "lesson_occurrences": [
+      "2026-12-29 08:00"
+    ]
+  },
+  {
+    "word": "kedai",
+    "cn": "小店；铺子（常指咖啡铺、茶铺或小吃店）",
+    "en": "small shop; stall; coffeehouse",
+    "root": "kedai",
+    "root_cn": "小铺；小店",
+    "example": "Kedai kopi dekat taman itu nyaman, meski masih kekurangan kursi di luar.",
+    "example_cn": "公园附近那家咖啡铺很舒服，虽然外面还缺几把椅子。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-29 08:00",
+    "last_seen": "2026-12-29 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-29"
+    ],
+    "lesson_occurrences": [
+      "2026-12-29 08:00"
     ]
   }
 ];

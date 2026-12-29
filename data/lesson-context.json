@@ -3,19 +3,19 @@
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
     "date": "2026-12-29",
-    "session": "am",
-    "time": "08:00",
+    "session": "pm",
+    "time": "18:00",
     "day": 130
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-29T00:55:27.993Z",
-    "lesson_watermark": "2026-12-28 18:00",
-    "index_updated": "2026-12-28",
-    "runtime_hash": "54c6631654e76bafc3619684e37999cd6cad0ac192e8abfe7750def0852809eb",
-    "index_hash": "0f0b2417cc469e3f6168ce14c3ec61036887ce2f1bef1fe5b353505f4d3de9ba",
+    "runtime_generated_at": "2026-12-29T01:04:10.757Z",
+    "lesson_watermark": "2026-12-29 08:00",
+    "index_updated": "2026-12-29",
+    "runtime_hash": "866e0de496858c53ac6117faf18c7aee2435ac23c96d443b7d3eb4a89465a4c2",
+    "index_hash": "65622c5a55921afaa86fd80c4e6bb4483bd1b6fd17769468189dabe761372f4a",
     "rules_hash": "189227f4013d65866f25a6e838157440243e8926f9df10877233b66e0aaefd20"
   },
   "schema": {
@@ -50,16 +50,12 @@
   "candidates": {
     "new_dont": [
       [
-        "undur",
-        "推迟；改期"
+        "traktir",
+        "请客"
       ],
       [
-        "nebeng",
-        "搭顺风车；蹭车"
-      ],
-      [
-        "kedai",
-        "店铺"
+        "cabut",
+        "先走；闪人（口语）"
       ]
     ],
     "new_fuzzy": [],
@@ -945,16 +941,6 @@
         "如此；这样"
       ],
       [
-        "pengumuman",
-        2,
-        0,
-        "",
-        "2026-11-29T03:39:26.801Z",
-        "通知；公告；宣布",
-        "umum",
-        "公开的；公众的；一般的"
-      ],
-      [
         "perpustakaan",
         2,
         0,
@@ -1473,16 +1459,6 @@
         "展示柜；陈列柜",
         "pajang",
         "陈列；摆出来给人看"
-      ],
-      [
-        "pengeluaran",
-        2,
-        0,
-        "",
-        "2026-11-15T03:31:37.342Z",
-        "支出；花销",
-        "keluar",
-        ""
       ],
       [
         "perfeksionis",
@@ -2035,16 +2011,6 @@
         "员工；职员"
       ],
       [
-        "sebut",
-        3,
-        0,
-        "",
-        "2026-12-09T08:22:46.643Z",
-        "提到；说出（名字）；称作",
-        "sebut",
-        "提到；称呼"
-      ],
-      [
         "terbuka",
         3,
         0,
@@ -2195,16 +2161,6 @@
         "断；断开；分手"
       ],
       [
-        "benci",
-        3,
-        0,
-        "",
-        "2026-12-11T14:25:04.202Z",
-        "讨厌；恨",
-        "benci",
-        "讨厌；恨"
-      ],
-      [
         "fakta",
         3,
         0,
@@ -2215,16 +2171,6 @@
         "事实"
       ],
       [
-        "sebutan",
-        3,
-        0,
-        "",
-        "2026-12-12T04:45:54.437Z",
-        "称呼；叫法",
-        "sebut",
-        "提到；称"
-      ],
-      [
         "tangkap",
         3,
         0,
@@ -2233,16 +2179,6 @@
         "抓；接住；理解（意思）",
         "tangkap",
         "抓；捕"
-      ],
-      [
-        "nyusul",
-        1,
-        1,
-        "2026-10-30T11:14:02.852Z",
-        "2026-11-15T03:33:11.919Z",
-        "随后跟上；晚点再过去会合",
-        "susul",
-        "追上；随后跟上"
       ],
       [
         "modal",
@@ -2263,6 +2199,116 @@
         "命运；处境；运气",
         "nasib",
         "命运；处境"
+      ],
+      [
+        "negara",
+        3,
+        0,
+        "",
+        "2026-12-12T04:46:11.138Z",
+        "国家",
+        "negara",
+        "国家"
+      ],
+      [
+        "ngandelin",
+        3,
+        1,
+        "2026-09-15T04:30:14.684Z",
+        "2026-11-29T03:44:34.941Z",
+        "依赖；指望；靠",
+        "andal",
+        "可靠；可依靠"
+      ],
+      [
+        "ngelarin",
+        3,
+        2,
+        "",
+        "2026-11-29T03:46:29.580Z",
+        "把事情做完；收尾（口语）",
+        "kelar",
+        "完成；结束"
+      ],
+      [
+        "periode",
+        3,
+        0,
+        "",
+        "2026-12-12T04:46:12.947Z",
+        "时期；一段时间",
+        "periode",
+        "时期"
+      ],
+      [
+        "rabu",
+        3,
+        0,
+        "",
+        "2026-12-12T04:45:33.472Z",
+        "星期三",
+        "rabu",
+        "星期三"
+      ],
+      [
+        "ucap",
+        3,
+        0,
+        "",
+        "2026-12-12T04:45:36.884Z",
+        "说；表达（常用于引语）",
+        "ucap",
+        "说；表达"
+      ],
+      [
+        "undur",
+        2,
+        0,
+        "",
+        "",
+        "推迟；把时间往后挪（正式主动：mengundur）",
+        "undur",
+        "后退；推迟"
+      ],
+      [
+        "nebeng",
+        2,
+        0,
+        "",
+        "",
+        "搭顺风车；顺路蹭车（正式：menumpang）",
+        "tebeng",
+        "搭便车；依附（口语多用 nebeng）"
+      ],
+      [
+        "kedai",
+        1,
+        0,
+        "",
+        "",
+        "小店；铺子（常指咖啡铺、茶铺或小吃店）",
+        "kedai",
+        "小铺；小店"
+      ],
+      [
+        "pengeluaran",
+        2,
+        0,
+        "",
+        "2026-11-15T03:31:37.342Z",
+        "支出；花销",
+        "keluar",
+        "出；出去"
+      ],
+      [
+        "pengumuman",
+        2,
+        0,
+        "",
+        "2026-11-29T03:39:26.801Z",
+        "通知；公告；宣布",
+        "umum",
+        "公开的；公众的；一般的"
       ]
     ],
     "focus": [
@@ -2716,6 +2762,22 @@
         "batalin",
         "pendapat"
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "session": "am",
+      "review_core": [
+        "sebut",
+        "sebutan",
+        "menerapkan",
+        "nyusul",
+        "benci"
+      ],
+      "new_words": [
+        "undur",
+        "nebeng",
+        "kedai"
+      ]
     }
   ],
   "previous_pm": {
@@ -2730,7 +2792,60 @@
       "kebablasan"
     ]
   },
-  "same_day_am": null,
+  "same_day_am": {
+    "date": "2026-12-29",
+    "vocab": [
+      [
+        "undur",
+        "推迟；把时间往后挪（正式主动：mengundur）",
+        "postpone; push back to a later time",
+        "undur",
+        "后退；推迟"
+      ],
+      [
+        "nebeng",
+        "搭顺风车；顺路蹭车（正式：menumpang）",
+        "hitch a ride; ride along (informal)",
+        "tebeng",
+        "搭便车；依附（口语多用 nebeng）"
+      ],
+      [
+        "kedai",
+        "小店；铺子（常指咖啡铺、茶铺或小吃店）",
+        "small shop; stall; coffeehouse",
+        "kedai",
+        "小铺；小店"
+      ],
+      [
+        "pembangunan",
+        "建设；建造；发展工程",
+        "construction; development",
+        "bangun",
+        "建；起；醒"
+      ],
+      [
+        "pengeluaran",
+        "支出；花销；开销",
+        "expense; expenditure",
+        "keluar",
+        "出；出去"
+      ],
+      [
+        "pengumuman",
+        "通知；公告；宣布",
+        "announcement; notice",
+        "umum",
+        "公开的；公众的；一般的"
+      ]
+    ],
+    "review_vocab": [
+      "sebut",
+      "sebutan",
+      "menerapkan",
+      "nyusul",
+      "benci"
+    ]
+  },
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
