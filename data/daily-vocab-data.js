@@ -34001,23 +34001,25 @@ window.DAILY_VOCAB_DB = [
     "en": "role",
     "root": "peran",
     "root_cn": "角色",
-    "example": "Peran orang tua sangat penting waktu anak baru masuk sekolah, mulai dari mengantar sampai menemani dia belajar.",
-    "example_cn": "孩子刚上学时，父母的作用非常重要，从接送到陪他学习都是。",
+    "example": "Artikel itu membahas peran penting tidur cukup bagi kesehatan.",
+    "example_cn": "那篇文章讨论了充足睡眠对健康的重要作用。",
     "categories": [
       "每日学习",
       "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-13 18:00",
-    "last_seen": "2026-11-13 18:00",
+    "last_seen": "2026-12-29 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
-      "2026-11-13"
+      "2026-11-13",
+      "2026-12-29"
     ],
     "lesson_occurrences": [
-      "2026-11-13 18:00"
+      "2026-11-13 18:00",
+      "2026-12-29 18:00"
     ]
   },
   {
@@ -34457,23 +34459,25 @@ window.DAILY_VOCAB_DB = [
     "en": "clever; shrewd; resourceful",
     "root": "cerdik",
     "root_cn": "机灵，有计谋",
-    "example": "Dalam dongeng, si Kancil itu cerdik: dia berhasil menipu buaya supaya bisa menyeberang sungai.",
-    "example_cn": "在童话里，小鼷鹿很机灵：它成功骗过了鳄鱼，好过河。",
+    "example": "Cara itu cerdik sekali untuk menyelesaikan masalah tanpa antre lama.",
+    "example_cn": "那个办法很机灵，不用排长队就把问题解决了。",
     "categories": [
       "每日学习",
       "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-14 18:00",
-    "last_seen": "2026-11-14 18:00",
+    "last_seen": "2026-12-29 18:00",
     "sessions": [
       "18:00"
     ],
     "dates": [
-      "2026-11-14"
+      "2026-11-14",
+      "2026-12-29"
     ],
     "lesson_occurrences": [
-      "2026-11-14 18:00"
+      "2026-11-14 18:00",
+      "2026-12-29 18:00"
     ]
   },
   {
@@ -37564,6 +37568,81 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-29 08:00"
+    ]
+  },
+  {
+    "word": "traktir",
+    "cn": "请客；买单（正式：mentraktir）",
+    "en": "treat someone (pay for food/drinks)",
+    "root": "traktir",
+    "root_cn": "请客；款待",
+    "example": "Hari ini aku yang traktir kopi, besok kita patungan makan.",
+    "example_cn": "今天咖啡我请客，明天我们 AA 一起吃饭。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-29 18:00",
+    "last_seen": "2026-12-29 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-29"
+    ],
+    "lesson_occurrences": [
+      "2026-12-29 18:00"
+    ]
+  },
+  {
+    "word": "cabut",
+    "cn": "先走；闪人（口语；正式：pergi lebih dulu）",
+    "en": "head out; leave early (informal)",
+    "root": "cabut",
+    "root_cn": "拔出；离开（口语引申）",
+    "example": "Aku cabut duluan ya, soalnya besok harus masuk kerja pagi.",
+    "example_cn": "我先走一步啊，因为明天一早得去上班。（soalnya = karena）",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-29 18:00",
+    "last_seen": "2026-12-29 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-29"
+    ],
+    "lesson_occurrences": [
+      "2026-12-29 18:00"
+    ]
+  },
+  {
+    "word": "usul",
+    "cn": "提议；建议",
+    "en": "suggestion; proposal",
+    "root": "usul",
+    "root_cn": "提议；建议",
+    "example": "Dia setuju dengan usul itu agar tidak mengecewakan pelanggan.",
+    "example_cn": "他同意那个提议，以免让顾客失望。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-29 18:00",
+    "last_seen": "2026-12-29 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-29"
+    ],
+    "lesson_occurrences": [
+      "2026-12-29 18:00"
     ]
   }
 ];

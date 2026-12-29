@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-29",
-    "session": "pm",
-    "time": "18:00",
-    "day": 130
+    "date": "2026-12-30",
+    "session": "am",
+    "time": "08:00",
+    "day": 131
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-29T09:41:17.665Z",
-    "lesson_watermark": "2026-12-29 08:00",
+    "runtime_generated_at": "2026-12-29T10:35:18.185Z",
+    "lesson_watermark": "2026-12-29 18:00",
     "index_updated": "2026-12-29",
-    "runtime_hash": "b4988ffdb67c81241c78e4b3edea57e1d76aa9c532aea3750dbf3aa1efb62f1a",
-    "index_hash": "65622c5a55921afaa86fd80c4e6bb4483bd1b6fd17769468189dabe761372f4a",
+    "runtime_hash": "f93665c3eea35a6623c60483077f286baf5b5c4434e068899fdce11e35e339c8",
+    "index_hash": "3238d3521e83e0bcb0c9098491b5188f340c80f39bbac2fc91ebc10499eff250",
     "rules_hash": "4306ff46baf652b104f9737559613301cfac40e80a3dc40838fbc8e8fcf41b91"
   },
   "schema": {
@@ -50,12 +50,12 @@
   "candidates": {
     "new_dont": [
       [
-        "cabut",
-        "先走；闪人（口语）"
+        "beda pendapat",
+        "意见不同"
       ],
       [
-        "traktir",
-        "请客"
+        "wajar",
+        "正常；合情合理"
       ],
       [
         "memuji",
@@ -64,10 +64,6 @@
       [
         "reda",
         "消退了"
-      ],
-      [
-        "usul",
-        "建议"
       ]
     ],
     "new_fuzzy": [],
@@ -1713,6 +1709,16 @@
         "界限；边界"
       ],
       [
+        "usul",
+        1,
+        0,
+        "",
+        "",
+        "提议；建议",
+        "usul",
+        "提议；建议"
+      ],
+      [
         "canggung",
         1,
         0,
@@ -2783,6 +2789,16 @@
         "社会保障机构（缩写）"
       ],
       [
+        "cabut",
+        2,
+        0,
+        "",
+        "",
+        "先走；闪人（口语；正式：pergi lebih dulu）",
+        "cabut",
+        "拔出；离开（口语引申）"
+      ],
+      [
         "calo",
         2,
         0,
@@ -3181,6 +3197,16 @@
         "预付电费充值码",
         "token + listrik",
         "充值码＋电"
+      ],
+      [
+        "traktir",
+        2,
+        0,
+        "",
+        "",
+        "请客；买单（正式：mentraktir）",
+        "traktir",
+        "请客；款待"
       ],
       [
         "undur",
@@ -9551,30 +9577,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-12-22",
-      "session": "am",
-      "review_core": [
-        "menata",
-        "menyerahkan",
-        "angkat",
-        "batas",
-        "macam"
-      ],
-      "new_words": []
-    },
-    {
-      "date": "2026-12-22",
-      "session": "pm",
-      "review_core": [
-        "menegangkan",
-        "usahakan",
-        "usaha",
-        "menancap",
-        "asam"
-      ],
-      "new_words": []
-    },
-    {
       "date": "2026-12-23",
       "session": "am",
       "review_core": [
@@ -9740,74 +9742,34 @@
         "nebeng",
         "kedai"
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "session": "pm",
+      "review_core": [
+        "cerdik",
+        "peran"
+      ],
+      "new_words": [
+        "traktir",
+        "cabut",
+        "usul"
+      ]
     }
   ],
   "previous_pm": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "new_words": [
-      "wacana",
-      "batalin",
-      "pendapat"
+      "traktir",
+      "cabut",
+      "usul"
     ],
     "review_core": [
-      "kadang",
-      "kebablasan"
+      "cerdik",
+      "peran"
     ]
   },
-  "same_day_am": {
-    "date": "2026-12-29",
-    "vocab": [
-      [
-        "undur",
-        "推迟；把时间往后挪（正式主动：mengundur）",
-        "postpone; push back to a later time",
-        "undur",
-        "后退；推迟"
-      ],
-      [
-        "nebeng",
-        "搭顺风车；顺路蹭车（正式：menumpang）",
-        "hitch a ride; ride along (informal)",
-        "tebeng",
-        "搭便车；依附（口语多用 nebeng）"
-      ],
-      [
-        "kedai",
-        "小店；铺子（常指咖啡铺、茶铺或小吃店）",
-        "small shop; stall; coffeehouse",
-        "kedai",
-        "小铺；小店"
-      ],
-      [
-        "pembangunan",
-        "建设；建造；发展工程",
-        "construction; development",
-        "bangun",
-        "建；起；醒"
-      ],
-      [
-        "pengeluaran",
-        "支出；花销；开销",
-        "expense; expenditure",
-        "keluar",
-        "出；出去"
-      ],
-      [
-        "pengumuman",
-        "通知；公告；宣布",
-        "announcement; notice",
-        "umum",
-        "公开的；公众的；一般的"
-      ]
-    ],
-    "review_vocab": [
-      "sebut",
-      "sebutan",
-      "menerapkan",
-      "nyusul",
-      "benci"
-    ]
-  },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
