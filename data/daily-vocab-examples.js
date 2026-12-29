@@ -28,7 +28,7 @@
 (function(){
   if(document.querySelector('script[data-weakness-dismiss-loader]'))return;
   const s=document.createElement('script');
-  s.src='data/weakness-dismiss.js?v=20260909-1';
+  s.src='data/weakness-dismiss.js?v=e6e30bbcb41a';
   s.async=false;
   s.setAttribute('data-weakness-dismiss-loader','1');
   document.head.appendChild(s);

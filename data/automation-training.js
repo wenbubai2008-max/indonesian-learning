@@ -17,7 +17,7 @@
   function quickState(){return parse('indo_quick_practice_state',{});}
   function memory(){return parse('indo_mem',{});}
   function weakMap(){try{return window.WeaknessPool?(typeof window.WeaknessPool.focusMap==='function'?window.WeaknessPool.focusMap():(typeof window.WeaknessPool.activeMap==='function'?window.WeaknessPool.activeMap():{})):{};}catch(e){return {};}}
-  function allSources(){return [].concat(window.DAILY_VOCAB_DB||[],window.UNFAMILIAR_VOCAB_DB||[],window.MASTER_VOCAB_OBJECTS||[],window.EMBEDDED_DB||[]);}
+  function allSources(){return [].concat(window.DAILY_VOCAB_DB||[],window.UNFAMILIAR_VOCAB_DB||[],window.MASTER_VOCAB_OBJECTS||[]);}
   function wordMap(){
     const out={};
     allSources().forEach(function(x){

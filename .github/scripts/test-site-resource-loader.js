@@ -6,8 +6,8 @@ const tick=async()=>{for(let i=0;i<30;i++)await Promise.resolve()};
 function harness(startActive=false,inertBanks=false){
   let active=startActive,selected='today',renders=0;
   const pending=new Map(),requests=[],preloads=[],retry={},body={innerHTML:'',querySelector:()=>retry};
-  const root={DAILY_VOCAB_DB:[{word:'satu',cn:'一'}],EMBEDDED_DB:[{word:'dua',cn:'二'}],applyDailyVocabExamples(){},console:{warn(){}},go(id){active=id==='vocabProfileDetail';if(active)root.loadVocabProfileDetail();}};
-  const banks=['daily-vocab-data.js','vocab-data.js','daily-vocab-examples.js'].map(file=>index.match(new RegExp('<script src="(data/'+file.replace('.','\\.')+'\\?[^"]+)"'))[1]);
+  const root={DAILY_VOCAB_DB:[{word:'satu',cn:'一'}],applyDailyVocabExamples(){},console:{warn(){}},go(id){active=id==='vocabProfileDetail';if(active)root.loadVocabProfileDetail();}};
+  const banks=['daily-vocab-data.js','daily-vocab-examples.js'].map(file=>index.match(new RegExp('<script src="(data/'+file.replace('.','\\.')+'\\?[^"]+)"'))[1]);
   function bankTag(q){const file=banks.find(x=>q.includes(x.split('?')[0]+'?'));return file?{getAttribute:()=>file}:null}
   const doc={querySelector(q){return inertBanks?null:bankTag(q)},getElementById(id){
     if(id==='vocabBankScripts'&&inertBanks)return {content:{querySelector:bankTag}};
@@ -53,39 +53,27 @@ function harness(startActive=false,inertBanks=false){
   const pre=harness();pre.root.SiteResources.preloadScripts(['a.js','b.js','a.js']);assert.deepStrictEqual(pre.preloads.map(x=>x.href),['a.js','b.js']);assert.equal(pre.requests.length,0,'preload does not execute');pre.preloads[1].onerror();pre.root.SiteResources.preloadScripts(['b.js']);assert.equal(pre.preloads.length,3,'failed preload can retry');const ordered=pre.root.SiteResources.script('a.js');pre.pending.get('a.js').onload();await ordered;assert(pre.preloads[0].removed);pre.root.SiteResources.preloadScripts(['a.js']);assert.equal(pre.preloads.length,3,'executed script is not preloaded again');
   const d=harness();const generic=d.root.SiteResources.script('data/example.js',()=>false);assert.strictEqual(generic,d.root.SiteResources.script('data/example.js'));d.pending.get('data/example.js').onload();
   await assert.rejects(generic,/模块加载失败/);const again=d.root.SiteResources.script('data/example.js',()=>true);assert.equal(d.requests.length,2);d.pending.get('data/example.js').onload();await again;
-  const e=harness(),api=e.root.SiteResources,daily=e.root.DAILY_VOCAB_DB,master=e.root.EMBEDDED_DB;
-  assert.strictEqual(await api.ensureDailyVocab(),daily);assert.strictEqual(await api.ensureMasterVocab(),master);
+  const e=harness(),api=e.root.SiteResources,daily=e.root.DAILY_VOCAB_DB;
+  assert.strictEqual(await api.ensureDailyVocab(),daily);
+  assert.equal(api.ensureMasterVocab,undefined,'retired Top1000 base bank has no loader API');
   assert.equal(e.requests.length,0,'existing data arrays are returned without network or UI initialization');
-  delete e.root.DAILY_VOCAB_DB;delete e.root.EMBEDDED_DB;
-  const dp=api.ensureDailyVocab(),mp=api.ensureMasterVocab();assert.strictEqual(dp,api.ensureDailyVocab());await tick();
-  assert.deepStrictEqual(e.requests,e.banks.slice(0,2),'daily and master can load independently');
-  e.root.DAILY_VOCAB_DB=daily;e.pending.get(e.banks[0]).onload();assert.strictEqual(await dp,daily);
-  assert.equal(e.root.EMBEDDED_DB,undefined,'daily completion does not wait for master');
-  const failed=assert.rejects(mp,/模块加载失败/);e.pending.get(e.banks[1]).onerror();await failed;
-  const retryMaster=api.ensureMasterVocab();await tick();e.root.EMBEDDED_DB=master;e.pending.get(e.banks[1]).onload();assert.strictEqual(await retryMaster,master);
+  assert(!/data\/vocab-data\.js/.test(index),'index.html must not reference the retired Top1000 bank');
   assert(!e.root.VocabController,'data readiness never installs the vocabulary controller');
-  const inert=harness(false,true);
-  delete inert.root.EMBEDDED_DB;delete inert.root.DAILY_VOCAB_DB;
-  assert.equal(inert.requests.length,0,'inert manifest does not initiate requests');
-  const onlyOld=inert.root.SiteResources.ensureMasterVocab();await tick();
-  assert.deepStrictEqual(inert.requests,[inert.banks[1]],'only the requested bank loads from the inert manifest');
-  inert.root.EMBEDDED_DB=master;inert.pending.get(inert.banks[1]).onload();assert.strictEqual(await onlyOld,master);
-  assert.equal(inert.root.DAILY_VOCAB_DB,undefined,'the other bank remains unloaded');
   const f=harness();delete f.root.DAILY_VOCAB_DB;delete f.root.applyDailyVocabExamples;
-  const recover=f.root.SiteResources.ensureDailyVocab();await tick();f.root.DAILY_VOCAB_DB=daily;f.pending.get(f.banks[0]).onload();await tick();assert.deepStrictEqual(f.requests,[f.banks[0],f.banks[2]]);
-  let applied=0;f.root.applyDailyVocabExamples=()=>applied++;f.pending.get(f.banks[2]).onload();assert.strictEqual(await recover,daily);assert.equal(applied,1);
+  const recover=f.root.SiteResources.ensureDailyVocab();await tick();f.root.DAILY_VOCAB_DB=daily;f.pending.get(f.banks[0]).onload();await tick();assert.deepStrictEqual(f.requests,[f.banks[0],f.banks[1]]);
+  let applied=0;f.root.applyDailyVocabExamples=()=>applied++;f.pending.get(f.banks[1]).onload();assert.strictEqual(await recover,daily);assert.equal(applied,1);
   const independent=e.root.SiteResources.script('data/independent.js',()=>true,true);assert.equal(e.pending.get('data/independent.js').async,true);e.pending.get('data/independent.js').onload();await independent;
   // The actual extensive route must render even if optional vocabulary requests stall or fail.
   {
     const begin=source.indexOf('  const readingDefs='),end=source.indexOf('  // The homepage badge',begin);
     const requests=[],body={innerHTML:'',querySelector:()=>({})},page={classList:{contains:()=>true}};
-    let opened=0,hints=0,failDaily,finishMaster;
+    let opened=0,hints=0,failDaily;
     const root={ExtensiveReadingPage:{open:async()=>{opened++;body.innerHTML='article'},refreshHints:()=>hints++}};
-    const ctx={root,doc:{getElementById:k=>k==='extensive'?page:body},console:{warn(){}},ensureDailyVocab:()=>new Promise((_,r)=>{requests.push('daily');failDaily=r}),ensureMasterVocab:()=>new Promise(r=>{requests.push('master');finishMaster=r})};
+    const ctx={root,doc:{getElementById:k=>k==='extensive'?page:body},console:{warn(){}},ensureDailyVocab:()=>new Promise((_,r)=>{requests.push('daily');failDaily=r})};
     vm.runInNewContext(source.slice(begin,end),ctx);
     await root.openExtensiveV2();
-    assert.equal(opened,1);assert.equal(body.innerHTML,'article');assert.deepStrictEqual(requests,['daily','master']);
-    failDaily(Error('offline'));finishMaster([]);await tick();
+    assert.equal(opened,1);assert.equal(body.innerHTML,'article');assert.deepStrictEqual(requests,['daily']);
+    failDaily(Error('offline'));await tick();
     assert.equal(body.innerHTML,'article','bank failure never replaces the article');assert.equal(hints,1);
   }
   // The quick-practice fallback must reject the same ambiguous candidates as the smart picker.

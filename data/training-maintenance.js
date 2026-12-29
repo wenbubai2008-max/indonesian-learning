@@ -28,7 +28,7 @@
   function stateMap(){try{const x=JSON.parse(localStorage.getItem('indo_automation_training_state_v1')||'');return x&&typeof x==='object'?x:{};}catch(e){return {};}}
   function buildSourceMap(targetKeys=null){
     const out={};
-    [].concat(window.DAILY_VOCAB_DB||[],window.EMBEDDED_DB||[],window.UNFAMILIAR_VOCAB_DB||[],window.MASTER_VOCAB_OBJECTS||[]).forEach(function(x){
+    [].concat(window.DAILY_VOCAB_DB||[],window.UNFAMILIAR_VOCAB_DB||[],window.MASTER_VOCAB_OBJECTS||[]).forEach(function(x){
       if(!x||!x.word)return;
       const k=norm(x.word);if(targetKeys&&!targetKeys.has(k))return;
       const old=out[k]||{};

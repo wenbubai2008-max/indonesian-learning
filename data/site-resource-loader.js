@@ -32,8 +32,7 @@
   // Each bank has its own readiness contract. No data call starts the vocabulary UI.
   // Inert manifests preserve the generated version URL; bank requests are independent.
   const bankDefs={
-    daily:{global:'DAILY_VOCAB_DB',file:'daily-vocab-data.js'},
-    master:{global:'EMBEDDED_DB',file:'vocab-data.js'}
+    daily:{global:'DAILY_VOCAB_DB',file:'daily-vocab-data.js'}
   },bankRequests=new Map();
   function bankSource(file){
     const selector='script[src^="data/'+file+'?"]';
@@ -66,9 +65,8 @@
     bankRequests.set(key,p);return p;
   }
   function ensureDailyVocab(){return ensureBank('daily')}
-  function ensureMasterVocab(){return ensureBank('master')}
-  function banksReady(){return validBank('daily')&&validBank('master')}
-  function ensureTrainingBanks(){return Promise.all([ensureDailyVocab(),ensureMasterVocab(),typeof root.ensureVocabCore==='function'?root.ensureVocabCore():Promise.resolve()])}
+  function banksReady(){return validBank('daily')}
+  function ensureTrainingBanks(){return Promise.all([ensureDailyVocab(),typeof root.ensureVocabCore==='function'?root.ensureVocabCore():Promise.resolve()])}
   const routeTickets=new Map();
   function enterWithBanks(page,bodyId,run,label,ready=ensureTrainingBanks){
     const el=doc.getElementById(page),body=doc.getElementById(bodyId);
@@ -168,7 +166,7 @@
     else{doc.addEventListener('mouseup',()=>setTimeout(handleSelection,0));doc.addEventListener('touchend',()=>setTimeout(handleSelection,80));}
     doc.addEventListener('mousedown',e=>{if(!e.target.closest('.rw-popup'))hideLookup();});doc.addEventListener('scroll',hideLookup,true);
   }
-  root.SiteResources=Object.freeze({script,preloadScripts,ensureDailyVocab,ensureMasterVocab,ensureTrainingBanks,banksReady,enterWithBanks,ensureAutomationModule});
+  root.SiteResources=Object.freeze({script,preloadScripts,ensureDailyVocab,ensureTrainingBanks,banksReady,enterWithBanks,ensureAutomationModule});
   root.openAutomationTraining=()=>openAutomation();
   root.openAutomationTrainingWord=word=>openAutomation(word);
   root.openWeaknessV2=openWeakness;
@@ -246,7 +244,7 @@
       if(!valid())return;
       const article=root[def.api].open();
       // Vocabulary hints are optional: never block the article on either bank.
-      if(def.banks)Promise.allSettled([ensureDailyVocab(),ensureMasterVocab()]).then(()=>{
+      if(def.banks)Promise.allSettled([ensureDailyVocab()]).then(()=>{
         if(valid())root[def.api].refreshHints?.();
       }).catch(e=>console.warn('optional reading hints unavailable',e));
       return await article;

@@ -9,7 +9,7 @@
        */
       window.SiteResources.preloadScripts(["data/bipa-json-loader-20260917.js?v=20260917-level1","data/vocab-controller-20260917.js?v=70142e6def4a"]);
       await load('data/bipa-json-loader-20260917.js?v=20260917-level1');
-      await load('data/vocab-controller-20260917.js?v=930306a562b8');
+      await load('data/vocab-controller-20260917.js?v=e05d5455e955');
       if(!window.VocabController||typeof window.VocabController.init!=='function')throw Error('词汇控制器未就绪');
       await window.VocabController.init();
   }
@@ -18,7 +18,7 @@
     return coreTask;
   }
   async function boot(){
-      window.SiteResources.preloadScripts(["data/bipa-json-loader-20260917.js?v=20260917-level1","data/vocab-controller-20260917.js?v=930306a562b8","data/vocab-unified-renderer-20260917.js?v=20261219-edge1","data/vocab-bipa-toolbar-compact-20260917.js?v=20261014-mobile","data/vocab-unified-ui-guard-20260917.js?v=20260917-level1","data/vocab-flip-content-fix-20260917.js?v=20260917-level1"]);
+      window.SiteResources.preloadScripts(["data/bipa-json-loader-20260917.js?v=20260917-level1","data/vocab-controller-20260917.js?v=e05d5455e955","data/vocab-unified-renderer-20260917.js?v=20261219-edge1","data/vocab-bipa-toolbar-compact-20260917.js?v=20261014-mobile","data/vocab-unified-ui-guard-20260917.js?v=20260917-level1","data/vocab-flip-content-fix-20260917.js?v=20260917-level1"]);
       await ensureVocabCore();
       await load('data/vocab-unified-renderer-20260917.js?v=20261219-edge1');
       await load('data/vocab-bipa-toolbar-compact-20260917.js?v=20261014-mobile');

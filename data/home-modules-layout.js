@@ -1,7 +1,7 @@
 (function(){
   // Fixed tool cards are defined once in index.html; only the existing dynamic count is refreshed.
   function renderHomeModules(){
-    const vt=document.getElementById('vocabTag'),count=(window.DAILY_VOCAB_DB||[]).length||(window.EMBEDDED_DB||[]).length||0;
+    const vt=document.getElementById('vocabTag'),count=(window.DAILY_VOCAB_DB||[]).length||0;
     // The library-aware VocabController owns this label once loaded; re-rendering the card must not replace it.
     if(vt&&window.VocabController&&typeof window.VocabController.updateStats==='function')window.VocabController.updateStats();
     else if(vt&&count)vt.textContent=count+' 个词';

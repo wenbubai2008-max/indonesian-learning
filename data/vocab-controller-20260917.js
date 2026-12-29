@@ -192,7 +192,6 @@
     if(key==='master'){if(sourceCache.has('master'))return sourceCache.get('master');const out=uniqueByWord(window.MASTER_VOCAB_OBJECTS||masterObjects());sourceCache.set('master',out);return out}
     if(key==='daily'){if(!Array.isArray(window.DAILY_VOCAB_DB))return [];if(sourceCache.has('daily'))return sourceCache.get('daily');const out=dailyUnifiedObjects();sourceCache.set('daily',out);return out}
     if(key==='unknown')return uniqueByWord(unknownWords());
-    if(key==='top1000'){if(!Array.isArray(window.EMBEDDED_DB))return [];if(sourceCache.has('top1000'))return sourceCache.get('top1000');const out=uniqueByWord(window.EMBEDDED_DB||[]);sourceCache.set('top1000',out);return out}
     const lv=bipaLevelForKey(key);if(lv)return bipaObjects(lv);
     return [];
   }
