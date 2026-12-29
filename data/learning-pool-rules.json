@@ -98,11 +98,11 @@
     "lesson_task_forbid_direct_daily_vocab_write": true,
     "sync_workflow_is_single_writer": true,
     "lesson_sync_refreshes_runtime_atomically": true,
-    "daily_test_schema_check": "写入前必须校验 daily_test 为对象、daily_test.questions 为唯一题目数组且 length=6、类型计数=3 choice+2 fill+1 order、self_check 为非空字符串数组；若仅有 items 或其他容器字段则校验失败并禁止写入。",
-    "focus_word_check": "in_runtime_focus_pool_or_review_pool",
-    "listening_signal_guard": "listening signals must not downgrade status=mastered by themselves; mastered listening weakness may only enter listening_focus_pool, not review/application core eligibility.",
-    "am_new_word_memory_check": "10个AM新词必须属于runtime.new_pool；若runtime.new_pool_dont在排除跨日重复后>=10，则10个必须全部属于new_pool_dont；只有不足10时允许fuzzy补差额；unclassified命中数必须为0。",
-    "pm_new_word_memory_check": "PM 3-4个新词必须来自new_pool_dont∪new_pool_fuzzy并属于new_pool；默认2 fuzzy + 1-2 dont，候选不足时可互补；unclassified命中数必须为0。",
+    "daily_test_schema_check": "按 current_lesson_contract.resolver 的有效日期与周日规则，由 validator 校验 daily_test.questions 的唯一容器、题型、答案；不另维护数量副本。",
+    "focus_word_check": "lesson_focus words must belong to the lesson and satisfy lesson-focus-rotation.js",
+    "listening_signal_guard": "按 learning-state-rules.json 统一判定基础状态；听词信号不自行降级，已掌握词不得进入核心复习资格。",
+    "am_new_word_memory_check": "按有效日期的 AM 合同决定词卡数；合法 new_pool_dont 优先，fuzzy 补位，unclassified 不得入选；剩余卡位由合法 cycle_vocab 补齐。",
+    "pm_new_word_memory_check": "按有效日期 PM 合同确定新词数及合法 new_pool_dont / new_pool_fuzzy；unclassified 不得入选；同日 AM 核心词不重复上卡。",
     "review_rotation_check": "从2026-09-28起完整核验index最近7天已完成AM/PM核心历史；缺历史阻止发布；同日/前晚重复、连续PM冷却、7天高曝光超额严格依规则，解除需runtime.last_wrong新信号。仅新课生效。"
   },
   "updated_at": "2026-12-29",
@@ -116,7 +116,7 @@
     "history_source": "仅统计index已完成的最近7天AM.review_vocab及PM.vocab.source_group=review；阅读等课文中的自然复现不算重点复习次数。2026-10-08起exposure_ledger生效：PM application与核心复习同样计为一次主动曝光（见exposure_ledger）",
     "eligibility": "只能取runtime.review_pool；focus_pool是高优先子集，不能越过冷却",
     "am_previous_pm": "前一节PM核心词次日AM不再做核心，新真实答错例外",
-    "pm_same_day_am": "同日早课核心词晚课不再做核心，新真实答错例外；AM新词可进application",
+    "pm_same_day_am": "同日早课核心词晚课按冷却与词卡一周一次规则处理；2026-12-02 起无 application 卡，AM 新词在阅读/对话自然复现；较早日期按历史合同。",
     "consecutive_pm": "连续两次PM核心出现后，从最近一次PM起冷却3天，新真实答错例外",
     "overexposure": "最近7天重点出现至少3次、有充足低曝光合法替代时每课最多1个",
     "feedback_override": "仅认runtime.review_pool.last_wrong晚于该词最近一次核心复习并且不晚于runtime.generated_at；旧的答错累计不能解除冷却",
@@ -146,6 +146,8 @@
       "enabled": true,
       "effective_date": "2026-10-08",
       "generator": "Antigravity Automations",
+      "targets": {"review_words": [12, 16], "focus_min": 4, "dialogue_oral": [1, 3]},
+      "schedule": {"from": "2026-12-25", "interval_days": 2},
       "topic_selection": {
         "enabled": true,
         "effective_date": "2026-11-19",
@@ -178,10 +180,10 @@
         ],
         "rule": "跨至少3个主类初选4–6条0–3天内真实印尼新闻；娱乐、经济、社会、科技、体育、趣闻与原有生活新闻同等可选。优先近期没出现的主类；避免连续公共服务、政府公告、设施建设或交通新闻。轻松搞笑或严肃社会经济新闻均可；保留事实核验、对人物的尊重和A2+→B1的表达。多样性目标为软约束，不得为了轮换类别而编造事实、勉强塞入复习词或错过重大新闻。"
       },
-      "rule": "先按 topic_selection 跨主类挑选4–6条0–3天内的真实新闻，再用 node .github/scripts/reading-review.js --date D 取复习词名单（focus_pool > review_pool > 旧词 > recurrence_pool，按距上次在课程或泛读出现的天数排序；最近 2 天泛读刚用过的词降权；3–10 天前只在一篇泛读里出现过的词加分，让同一个弱词隔几天换场景再出现），从中挑 12–16 个能自然放进这条新闻的词（2026-10-15 起，原 8–12），至少 4 个 focus_pool 词（原 3）；写进正文或文末 4–8 行口语小对话（两个普通人聊这条新闻，口语弱词放这里），并在 review_words 中列出。",
+      "rule": "先按 topic_selection 跨主类挑选4–6条0–3天内的真实新闻，再用 node .github/scripts/reading-review.js --date D 取复习词名单（focus_pool > review_pool > 旧词 > recurrence_pool，按距上次在课程或泛读出现的天数排序；最近 2 天泛读刚用过的词降权；3–10 天前只在一篇泛读里出现过的词加分，让同一个弱词隔几天换场景再出现），从中按 targets 选择能自然放进新闻的词，满足 focus_min 的软目标；写进正文或文末 4–8 行口语小对话（两个普通人聊这条新闻，口语弱词放这里），并在 review_words 中列出。",
       "not_counted": "泛读复现只算被动接触：不计入核心复习次数，不改变复习资格、冷却、轮换、配额和 mastered；不得为了塞词歪曲新闻事实或牺牲自然度。",
       "schema": "可选字段 review_words=[{word, cn}]（1–20 个，每个必须真的出现在正文或对话中，可带 -nya/-lah/-kah/-pun/-ku/-mu）；dialogue={title?, lines:[{speaker, text, cn}]}（4–8 行，每行不超过 30 词）。旧文章没有这两个字段，照常显示。",
-      "validator": "publish-extensive-reading-candidate.js：结构错误、提示词 term 不在原文（2026-10-07 曾漏显示 2 个提示）、同一天已发布过泛读，均阻止发布；check 模式另外报告复习词覆盖率（不足 12 个、focus 不足 4 个、没有对话只警告），复习词不在已学未掌握词池里则报错。"
+      "validator": "publish-extensive-reading-candidate.js：结构错误、提示词 term 不在原文（2026-10-07 曾漏显示 2 个提示）、同日或更早日期、已归档日期及非排期日期均阻止发布；check、prepare、validate 使用统一词池资格检查。覆盖不足只警告（targets），不合资格则拒绝发布。"
     },
     "natural_recurrence": {
       "enabled": true,
@@ -210,12 +212,12 @@
       "not_changed": "新词公式 M ∩ A − D、复习公式 A ∩ D 的定义不变；弱项强化页仍只显示 A ∩ D"
     },
     "stale_bonus": "2026-10-07起排序脚本为超过7天未在课程中出现的复习词加分（(天数-7)*0.75，封顶30，只影响排序，不改变资格、冷却或配额；真实新错+100仍然更高）；--compare 1 可对比无加分的旧排序",
-    "executable_ranking": "node .github/scripts/rank-review-candidates.js --date D [--session am|pm] 输出确定性的推荐重点复习与application候选（AM与PM均可）；Validator与排序脚本共用 .github/scripts/review-rotation.js，生成端必须先运行排序脚本再锁定词表",
+    "executable_ranking": "node .github/scripts/rank-review-candidates.js --date D [--session am|pm] 输出确定性的推荐重点复习；application 仅供历史日期合同；Validator与排序脚本共用 .github/scripts/review-rotation.js，生成端必须先运行排序脚本再锁定词表",
     "exposure_ledger": {
       "enabled": true,
       "effective_date": "2026-10-08",
       "why": "2026-10-04至10-07 nggak heran连续3晚做application、第4晚又进review：旧规则只计核心复习，application和课文出现都不计，程序认为它“没复习过”，用户却连续4晚都看到它",
-      "active_exposure": "主动曝光=AM.review_vocab、PM.source_group=review、PM.source_group=application；AM新词vocab不计（早课新词进晚课application是合同要求）。冷却、7天曝光次数、最近4天窗口、真实新错判定都按主动曝光计算：新错必须晚于该词最近一次主动曝光（含application）",
+      "active_exposure": "主动曝光=AM.review_vocab、PM.source_group=review、PM.source_group=application；AM新词vocab不计；历史 PM application 仍计主动曝光，现行 PM 无 application。冷却、7天曝光次数、最近4天窗口、真实新错判定都按主动曝光计算：新错必须晚于该词最近一次主动曝光（含application）",
       "recent_active_lessons": 2,
       "recent_active_rule": "最近2节已完成课程（PM看当天AM和前一晚PM；AM看前一天PM和AM）里有主动曝光的词，本节不再占review或application核心名额；真实新错例外",
       "streak_days": 3,
@@ -237,7 +239,7 @@
       },
       "hard_word_wrong_count": 3,
       "hard_word_rule": "累计答错≥3次的词标为hard_word：复习时换题型（造句/中译印/辨析），并加一句近义辨析或典型搭配讲解，不只重复词卡。软规则",
-      "validator": "AM_EXPOSURE_COOLDOWN / PM_EXPOSURE_COOLDOWN / PM_APPLICATION_EXPOSURE_COOLDOWN：只在合法替代充足时报错，不卡发布；当天AM新词进application不受限",
+      "validator": "AM_EXPOSURE_COOLDOWN / PM_EXPOSURE_COOLDOWN / PM_APPLICATION_EXPOSURE_COOLDOWN：只在合法替代充足时报错，不卡发布；历史日期的 AM 新词进 application 不受限",
       "ranking": "node .github/scripts/rank-review-candidates.js --date D --session am|pm；输出recommended_review、application_candidates、avoid_in_text、fresh_errors_deferred、natural_recurrence"
     },
     "review_sweep": {

@@ -39,7 +39,7 @@ const JARGON_FROM="2026-10-23";
 const CHOICE_LANGUAGE_FROM="2026-12-17";
 const JARGON=/runtime|\b[a-z]+_pool\b|source_group|is_oral_new|\bis_new\b|exposure_ledger|natural_recurrence|review_cycle|cycle_vocab|review_vocab|lesson_focus|validator|（hard）|\(hard\)|hard\s*词|hard=|\bapplication\b/i;
 const JARGON_SKIP=new Set(["en","source_group","session","write_status","date","time","day","group"]);
-const validate=function validate({lesson,index,runtime,rules,expectedDate,expectedSession,sameDayAm,previousPm,reviewHistory,getEligibleReview,focusRequiredFrom,jargonFrom,choiceLanguageFrom,reviewPhase,themes,weekAms,themeWords}) {
+const validate=function validate({lesson,index,runtime,rules,expectedDate,expectedSession,sameDayAm,previousPm,reviewHistory,getEligibleReview,focusRequiredFrom,jargonFrom,choiceLanguageFrom,reviewPhase,themes,weekAms,themeWords,baselineRoot,confusableContext}) {
   const errors=[], add=(code,detail)=>errors.push({code,detail});
   const check=(c,code,detail)=>{if(!c)add(code,detail);return !!c};
   const has=(o,k)=>Object.prototype.hasOwnProperty.call(o||{},k);
@@ -56,7 +56,7 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
   if(!validDate(date)||!["am","pm"].includes(session))return {ok:false,errors:[{code:"TARGET_INVALID",detail:"Explicit date/session required"}]};
   // Review phase (2026-10-25, dormant until the learner switches data/review-phase.json on): P=false keeps every
   // count and rule below exactly as before; C then equals the old hard-coded numbers.
-  const phase=reviewPhase===undefined?RP.load():reviewPhase,P=RP.on(phase,date),C=RP.counts(phase,date);
+  const phase=reviewPhase===undefined?RP.load(baselineRoot,date):reviewPhase,P=RP.on(phase,date),C=RP.counts(phase,date);
   // Weekly serial story (2026-11-16 user decision, REVIEW-PHASE.md 2.1): from story.from on, a review-phase 08:00 lesson's
   // reading is one episode of this week's story. SP=null (off, before story.from, or 18:00) keeps every rule below unchanged.
   // weekAms = this theme week's earlier AM lessons; when the caller does not pass them they are read from data/daily.
@@ -429,6 +429,39 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
       }
     }
   }
+  // IDs are part of the release contract: otherwise future cooldown/retest history can be forged or lost.
+  if(RP.amConfusable(phase,date)&&(lesson.confusable_pair!==undefined||lesson.confusable_retest_ids!==undefined)){
+    const root=baselineRoot||path.resolve(__dirname,'../..');
+    const {rankConfusablePairs}=require('./rank-confusable-pairs');
+    let ranked=confusableContext;
+    if(!ranked){
+      let ci;
+      try{ci=JSON.parse(fs.readFileSync(path.join(root,'data/confusable-words-index.json'),'utf8'))}catch(e){}
+      ranked=ci&&rankConfusablePairs({root,date,session,runtime,index:ci,limit:ci.groups.length,allRetests:true});
+    }
+    check(!!ranked&&ranked.ok,'CONFUSABLE_BASELINE_REQUIRED','Trusted confusable index and ranking required');
+    if(ranked?.ok){
+      const cp=lesson.confusable_pair;
+      if(cp!==undefined){
+        const g=ranked.candidates.find(x=>x.id===cp?.pair_id);
+        const members=ws(cp?.words).sort();
+        check(session==='am'&&!!g&&g.type===cp?.relation_type&&g.mode===cp?.mode&&
+          JSON.stringify(members)===JSON.stringify((g?.words||[]).map(norm).sort()),
+          'CONFUSABLE_ID_INVALID','Use an eligible ranked pair_id, matching relation_type, mode and complete word set');
+      }
+      if(lesson.confusable_retest_ids!==undefined){
+        const ids=lesson.confusable_retest_ids;
+        const due=new Map(ranked.retest_due.map(g=>[g.id,g]));
+        const max=session==='am'?1:2;
+        const questions=session==='am'?(lesson.quiz||[]):(lesson.daily_test?.questions||[]);
+        const hasMember=(txt,w)=>(' '+String(txt||'').toLowerCase().split(/[^a-z]+/).join(' ')+' ').includes(' '+w+' ');
+        const actual=(g,q)=>q&&g.words.some(w=>hasMember(q.target||q.answer||q.options?.[q.answer_index],w))&&g.words.filter(w=>hasMember(JSON.stringify(q),w)).length>=2;
+        check(Array.isArray(ids)&&range(ids.length,1,max)&&new Set(ids).size===ids.length&&ids.every(id=>{
+          const g=due.get(id);return !!g&&Array.isArray(questions)&&questions.some(q=>actual(g,q));
+        }),'CONFUSABLE_RETEST_INVALID','Retest IDs must refer to distinct due pairs actually contrasted in existing quiz questions');
+      }
+    }
+  }
   if(String(date||"")>=(jargonFrom||JARGON_FROM)){
     const seen=[];
     const walk=(o,at)=>{if(typeof o==="string"){const m=o.match(JARGON);if(m)seen.push(at+": "+m[0]);}
@@ -458,7 +491,7 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
     if(session==='pm'){ // executable recent-4-day / focus-mix / application rules (see review-rotation.js)
      const groupWords=g=>ws(vocab.filter(v=>v?.source_group===g));
      const eligibleReview=getEligibleReview?.();
-     for(const e of checkPm({date,runtime,rotation,reviewHistory,eligibleReview,review:groupWords('review'),application:groupWords('application'),newWords:groupWords('new'),amReview:[...amReviewWords]}))add(e.code,e.detail);
+     for(const e of checkPm({date,runtime,rotation,reviewHistory,eligibleReview,pmLite:!!PL,review:groupWords('review'),application:groupWords('application'),newWords:groupWords('new'),amReview:[...amReviewWords]}))add(e.code,e.detail);
     }
     // Exposure ledger (2026-10-08+): application counts as an active exposure; no core slot right after an active
     // exposure or on the third day in a row. Only raised when enough legal alternatives exist (see review-rotation.js).

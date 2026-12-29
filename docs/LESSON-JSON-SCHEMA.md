@@ -11,6 +11,7 @@
 - **`quiz`:** exactly 3 items — 1 story comprehension `{question, options, answer_index, answer, explain}` (Indonesian prompt) + 2 `{kind:"zh2id", question, target, target_cn?, options, answer_index, answer, point, explain}` (Chinese prompt, 4 Indonesian options ≥3 words, ≥40% token overlap, distinct targets with ≥1 in `review_vocab`). A due confusable retest may use one legal slot without adding questions.
 - **`confusable_pair` (optional, replaces `output` from `2026-12-28`):**
   - `{pair_id, relation_type, mode, words, examples, memory_tip, summary_id?, summary_cn?, checks}`
+  - `pair_id`, `relation_type`, `mode` must match the eligible ranking (mode `first` or `refresh`); the full word set must match. Retest IDs must be due and each have a real existing quiz item with a pair word as answer/target and at least two pair words in that item including the contrast explanation. AM at most one, PM at most two.
   - `words`: 2–3 distinct objects `{word, cn, en?, root?, collocations?, core, id_explain?}` (concise A2+/B1 Indonesian explanation when helpful).
   - `examples`: ≥2 same-scene bilingual `{word?, id, cn}` sentences.
   - `memory_tip`: one-sentence Chinese memory logic; optional `summary_id` / `summary_cn`.

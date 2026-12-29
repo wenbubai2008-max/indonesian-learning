@@ -5,7 +5,7 @@
 ## 〇、背景与约束
 
 - 用户在学印尼语（A2+ → B1，目标是实用的日常印尼语，中文是工作语言）。每天 08:00 早课、18:00 晚课由另外两个 Antigravity Automations 定时任务负责，本任务**不要碰课程**。
-- 由 Antigravity Automations 唯一负责泛读任务，按现有两天一次的定时计划约 11:24 开始（12:00 泛读）。用户的要求：**泛读要尽量复用“学过但还没掌握”的词，让同一个弱词隔几天在不同场景里反复出现**，同时仍然是基于真实、近期新闻改写的短文。规则来源：`data/learning-pool-rules.json` 的 `review_rotation.extensive_reading_recurrence`、`docs/REGRESSION-GUARD.md` §12。
+- 由 Antigravity Automations 唯一负责泛读任务，按现有两天一次的定时计划约 11:24 开始（12:00 泛读）。用户的要求：**泛读要尽量复用“学过但还没掌握”的词，让同一个弱词隔几天在不同场景里反复出现**，同时仍然是基于真实、近期新闻改写的短文。规则来源：`data/learning-pool-rules.json` 的 `review_rotation.extensive_reading_recurrence`、`docs/REGRESSION-GUARD.md` §6。
 - 每个计划运行日最多发布一篇。反重力远程自动化只提供每日/每周频率时，保留唯一每日唤醒任务，按距 2026-12-25 的雅加达自然日差判断，非负且为偶数才生成；其他日期直接结束。禁止另建泛读任务、按月内单双日判断或补发非计划日内容。分支 `extensive-reading-D`，候选文件 `data/extensive-reading-candidate.json`。
 - 不得手动修改 `data/extensive-reading-data.js`、`data/extensive-reading-history.js` 或历史归档；不得自行合并 PR。
 
@@ -20,7 +20,7 @@
 
 ## 二、必须先读的资料
 
-`AGENTS.md`、`docs/REGRESSION-GUARD.md`（尤其 H 节和第 12 节）、`data/learning-pool-rules.json` 中 `review_rotation.extensive_reading_recurrence`、`.github/scripts/publish-extensive-reading-candidate.js`、`.github/scripts/fixtures/extensive-reading-sample.json`（新格式参考样稿，只参考结构，不复制内容），以及最近 7 篇泛读的标题和 category（当前文章在 `data/extensive-reading-data.js`，历史索引在 `data/extensive-reading-history.js`）。
+`AGENTS.md`、`docs/REGRESSION-GUARD.md`（尤其 §2.H 和 §6）、`data/learning-pool-rules.json` 中 `review_rotation.extensive_reading_recurrence`、`.github/scripts/publish-extensive-reading-candidate.js`、`.github/scripts/fixtures/extensive-reading-sample.json`（新格式参考样稿，只参考结构，不复制内容），以及最近 7 篇泛读的标题和 category（当前文章在 `data/extensive-reading-data.js`，历史索引在 `data/extensive-reading-history.js`）。
 
 ## 三、选新闻（2026-11-19 起：题材多元、可轻松也可严肃）
 
@@ -34,7 +34,7 @@
 ## 四、复习词（本任务的重点）
 
 1. 运行 `node .github/scripts/reading-review.js --date D --count 40`。输出是按优先级排好的“学过但还没掌握”的词：tier=focus（最弱，最优先）> review > legacy > recurrence；`days_since_any_appearance` 是距上次在课程或泛读里出现的天数；`last_reading` 是它上次出现在哪篇泛读；`second_scene=true` 表示它适合换一个场景第二次出现；`oral=true` 是口语词；`too_recent=true` 的词最近 2 天泛读刚用过，尽量不用。
-2. 从名单靠前的词里挑 **12–16 个**能自然放进这条新闻的词，**至少 4 个 tier=focus**（2026-10-15 起，原 8–12 个、至少 3 个）。优先排序靠前的词；若某词的 `last_reading` 场景和今天相同，尽量换别的词。`oral=true` 的词放进文末对话。
+2. 从名单靠前的词里挑 **12–16 个**能自然放进这条新闻的词，**至少 4 个 tier=focus**（以 learning-pool-rules.json 的 targets 和 ranker 实际输出为准）。优先排序靠前的词；若某词的 `last_reading` 场景和今天相同，尽量换别的词。`oral=true` 的词放进文末对话。
 3. 只能用名单里的词作为复习词（check 模式会核对 runtime 词池）。词形要用对：可以带 -nya/-lah/-kah/-pun/-ku/-mu 后缀，但不要换成别的派生词（例如名单是 mengatur，正文写 diatur 不算）。
 4. **自然度和事实优先**：不得为了塞词歪曲新闻事实、编造数字或写别扭的句子。放不自然的词就换掉，宁可少几个也不要硬凑。
 5. 泛读复现只是被动接触，不计入核心复习、不影响任何复习资格和掌握状态。不要因此去改任何学习数据。

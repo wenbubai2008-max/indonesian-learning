@@ -352,6 +352,15 @@ t('PM focus quota uses the final pool after sweep and weekly card filters',()=>{
  assert.ok(checkPm({...input,reviewHistory:[],eligibleReview:available}).some(e=>e.code==='PM_FOCUS_MIX_LOW'),
   'two genuinely selectable focus words still trigger the minimum');
 });
+t('PM-lite focus minimum applies to two and three cards; historical rule and legal shortage remain unchanged',()=>{
+ const rt=rtL();rt.focus_pool=['a1','a2'].map(w=>[w]);
+ const input={date:'2026-12-29',runtime:rt,rotation,reviewHistory:[],review:['a3','a4'],application:[],newWords:[],amReview:[],eligibleReview:['a1','a2','a3','a4','a5']};
+ assert.ok(!checkPm(input).some(e=>e.code==='PM_FOCUS_MIX_LOW'),'historical four-card threshold');
+ for(const review of [['a3','a4'],['a3','a4','a5']])assert.ok(checkPm({...input,review,pmLite:true}).some(e=>e.code==='PM_FOCUS_MIX_LOW'));
+ assert.ok(!checkPm({...input,pmLite:true,eligibleReview:['a1','a3','a4']}).some(e=>e.code==='PM_FOCUS_MIX_LOW'));
+ const out=rank({date:input.date,runtime:rt,rotation,reviewHistory:[],reviewCount:2,applicationCount:0});
+ assert.deepStrictEqual(out.application_candidates,[]);
+});
 // L14 card once a week (2026-11-20, user decision): a word carded in the last 7 days gets no card now, even with a new
 // wrong answer; it may still be an AM review_vocab word; today's AM new words are no longer PM application cards.
 t('L14 card once a week: no second card within 7 days (errors included); AM review_vocab and text still allowed',()=>{

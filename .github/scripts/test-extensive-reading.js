@@ -68,6 +68,7 @@ t('existing rules unchanged: 160-220 words and 8-15 hints', () => {
 // temp repo for check()
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'er-test-'));
 fs.mkdirSync(path.join(tmp, 'data'), { recursive: true });
+fs.copyFileSync(path.join(__dirname,'../../data/learning-pool-rules.json'),path.join(tmp,'data/learning-pool-rules.json'));
 const runtime = {
   focus_pool: [['heran', 90, [], 1, '', '', '纳闷'], ['menegaskan', 80, [], 1, '', '', '强调'], ['bebas', 70, [], 1, '', '', '免费']],
   review_pool: [['heran', 1, 1, '', '', '纳闷'], ['petugas', 2, 0, '', '', '工作人员'], ['tua', 5, 0, '', '', '老']],
@@ -151,6 +152,43 @@ t('7-day consecutive extensive reading schedule from 2026-12-25: scheduled days 
   throwsRelease(() => quiet(() => check(tmp, '2026-12-26', 'cand26.json')), /not a scheduled extensive reading day/);
   fs.writeFileSync(path.join(tmp, 'cand25.json'), JSON.stringify(article({ id: 'er-20261225-dup', date: '2026-12-25', source_date: '2026-12-25' })));
   throwsRelease(() => quiet(() => check(tmp, '2026-12-25', 'cand25.json')), /already published/);
+});
+t('date identity and ranker configuration agree with the publisher', () => {
+  const cfg=require('./publish-extensive-reading-candidate').readingContract();
+  const r=readingReview({date:'2026-12-29',runtime});
+  assert.strictEqual(r.target.review_words,cfg.targets.review_words.join('-'));
+  assert.strictEqual(r.target.focus_min,cfg.targets.focus_min);
+  throwsRelease(()=>validateArticle(article({id:'er-20261009-x'}),'2026-10-08'),/id date/);
+  throwsRelease(()=>validateArticle(article({id:'er-20260230-x',date:'2026-02-30',source_date:'2026-02-28'}),'2026-02-30'),/YYYY-MM-DD/);
+});
+t('release prepare and validate share pool eligibility, forbid older dates, and resume original candidate after removal', () => {
+  const {prepare,validateFinal}=require('./publish-extensive-reading-candidate');
+  const cp=require('child_process');
+  const git=(...args)=>cp.execFileSync('git',['-C',tmp,...args],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+  git('init','-q');git('config','user.email','test@example.invalid');git('config','user.name','Reading test');
+  writeCurrent('2026-12-27');
+  const candidatePath='data/extensive-reading-candidate.json';
+  const write=a=>fs.writeFileSync(path.join(tmp,candidatePath),JSON.stringify(a));
+  fs.writeFileSync(path.join(tmp,'data/extensive-reading-history.js'),'window.EXTENSIVE_READING_HISTORY_INDEX=[];\n');
+  git('add','data');git('commit','-qm','base');const base=git('rev-parse','HEAD');
+  const valid=article({date:'2026-12-29',id:'er-20261229-x',source_date:'2026-12-29',review_words:[{word:'heran',cn:'纳闷'}]});
+  write({...valid,review_words:[{word:'warga',cn:'居民'}]});
+  throwsRelease(()=>quiet(()=>prepare(tmp,base,'2026-12-29')),/not a learned-but-not-mastered/);
+  write({...valid,date:'2026-12-25',id:'er-20261225-x',source_date:'2026-12-25'});
+  throwsRelease(()=>quiet(()=>prepare(tmp,base,'2026-12-25')),/superseded/);
+  write(valid);git('add',candidatePath);git('commit','-qm','original candidate');
+  const candidateCommit=git('rev-parse','HEAD');
+  quiet(()=>prepare(tmp,base,'2026-12-29'));
+  git('add','-A','data');git('commit','-qm','prepared candidate');
+  quiet(()=>validateFinal(tmp,base,'2026-12-29'));
+  assert.ok(!fs.existsSync(path.join(tmp,candidatePath)));
+  fs.writeFileSync(path.join(tmp,candidatePath),git('show',candidateCommit+':'+candidatePath));
+  quiet(()=>prepare(tmp,base,'2026-12-29'));
+  assert.equal(git('status','--porcelain','--','data'),'','retry exactly recreates prepared commit');
+  const current='data/extensive-reading-data.js';
+  fs.writeFileSync(path.join(tmp,current),'window.EXTENSIVE_READING_DB='+JSON.stringify([{...valid,review_words:[{word:'warga',cn:'居民'}]}])+';\n');
+  git('add',current);git('commit','-qm','tampered');
+  throwsRelease(()=>quiet(()=>validateFinal(tmp,base,'2026-12-29')),/not a learned-but-not-mastered/);
 });
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`extensive reading tests: ${passed} passed`);

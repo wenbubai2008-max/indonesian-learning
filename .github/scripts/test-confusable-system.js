@@ -4,6 +4,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 
 const ROOT = path.resolve(__dirname, '../..');
 const { buildIndex, norm, BLOCKED_PAIRS } = require('./build-confusable-index');
@@ -251,6 +252,17 @@ test('B2: Historical AM lesson (2026-12-26) with output keeps miniprogram compat
   assert.strictEqual(newBuilt.otherFields, '', 'confusable_pair is registered in miniprogram handled fields');
 });
 
+test('same-day AM retest is invisible to AM selection but prevents a second PM retest',()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'confusable-sessions-'));
+ try {
+  fs.mkdirSync(path.join(root,'data/daily'),{recursive:true});
+  fs.writeFileSync(path.join(root,'data/daily/index.json'),JSON.stringify({dates:[{date:'2026-12-25',am:true},{date:'2026-12-29',am:true,pm:true}]}));
+  for(const [name,value] of [['2026-12-25-am',{confusable_pair:{pair_id:'g'}}],['2026-12-29-am',{confusable_retest_ids:['g']}],['2026-12-29-pm',{confusable_retest_ids:['future']}]])fs.writeFileSync(path.join(root,'data/daily',name+'.json'),JSON.stringify(value));
+  const {scanRecentConfusableHistory}=require('./rank-confusable-pairs');
+  const am=scanRecentConfusableHistory(root,'2026-12-29',30,'am'),pm=scanRecentConfusableHistory(root,'2026-12-29',30,'pm');
+  assert.equal(am.retested.has('g'),false);assert.equal(pm.retested.get('g'),'2026-12-29');assert.equal(pm.retested.has('future'),false);
+ } finally{fs.rmSync(root,{recursive:true,force:true})}
+});
 test('B3: Validator rejects retired output on 2026-12-28+ AM and accepts both clean skip and 3-word confusable_pair', () => {
   const baseAm = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/daily/2026-12-26-am.json'), 'utf8'));
   const withRetiredOutput = JSON.parse(JSON.stringify(baseAm));
@@ -335,6 +347,17 @@ test('B3: Validator rejects retired output on 2026-12-28+ AM and accepts both cl
   assert.ok(run(duplicate).errors.some(e=>e.code==='AM_CONFUSABLE_REVIEW_DUPLICATE'),'same teaching must not be repeated in review cards');
   const wrongTarget=JSON.parse(JSON.stringify(with3));wrongTarget.confusable_pair.checks[0].target='kekurangan';
   assert.ok(run(wrongTarget).errors.some(e=>e.code==='AM_CONFUSABLE_INVALID'),'target must match actual correct option');
+  const context={ok:true,candidates:[{id:with3.confusable_pair.pair_id,type:'same_root',mode:'first',words:with3.confusable_pair.words.map(x=>x.word)}],retest_due:[{id:'due',words:['berkurang','mengurangi']}]};
+  const gate=l=>validate({lesson:l,expectedDate:'2026-12-28',expectedSession:'am',rules,runtime,index:dailyIndex,reviewHistory:[],reviewPhase,confusableContext:context});
+  assert.ok(!gate(with3).errors.some(e=>e.code==='CONFUSABLE_ID_INVALID'));
+  const wrongId=JSON.parse(JSON.stringify(with3));wrongId.confusable_pair.pair_id='fake';
+  assert.ok(gate(wrongId).errors.some(e=>e.code==='CONFUSABLE_ID_INVALID'));
+  delete wrongId.confusable_pair.pair_id;assert.ok(gate(wrongId).errors.some(e=>e.code==='CONFUSABLE_ID_INVALID'));
+  const fakeRetest=JSON.parse(JSON.stringify(cleanSkip));fakeRetest.confusable_retest_ids=['due'];
+  assert.ok(gate(fakeRetest).errors.some(e=>e.code==='CONFUSABLE_RETEST_INVALID'));
+  fakeRetest.quiz[0]={target:'mengurangi',answer:'mengurangi',explain:'berkurang 与 mengurangi 的区别'};
+  assert.ok(!gate(fakeRetest).errors.some(e=>e.code==='CONFUSABLE_RETEST_INVALID'));
+  fakeRetest.confusable_retest_ids=['fake'];assert.ok(gate(fakeRetest).errors.some(e=>e.code==='CONFUSABLE_RETEST_INVALID'));
   const duplicateRecall=JSON.parse(JSON.stringify(cleanSkip));
   duplicateRecall.review_cards.recall[1]=duplicateRecall.review_cards.recall[0];
   assert.ok(run(duplicateRecall).errors.some(e=>e.code==='AM_REVIEW_CARDS_INVALID'&&e.detail.includes('distinct')),'duplicate recall words do not count as separate words');

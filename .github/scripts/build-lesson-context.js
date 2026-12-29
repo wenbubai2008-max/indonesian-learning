@@ -43,7 +43,7 @@ function buildLessonContext({index,runtime,rules,load,sourceSha='',reviewPhase})
  requireIt(m&&dateOK(m[1]),'WATERMARK_INVALID','Unexpected lesson watermark');
  const targetSession=m[2]==='08:00'?'pm':'am';
  const targetDate=targetSession==='am'?datePlus(m[1],1):m[1];
- const phase=reviewPhase===undefined?RP.load():reviewPhase,phaseOn=RP.on(phase,targetDate),phaseCounts=RP.counts(phase,targetDate);
+ const phase=reviewPhase===undefined?RP.load(undefined,targetDate):reviewPhase,phaseOn=RP.on(phase,targetDate),phaseCounts=RP.counts(phase,targetDate);
  requireIt(targetDate>='2026-09-16','TARGET_INVALID','Only current 08:00/18:00 contracts are supported');
  const targetRow=rows.find(x=>x.date===targetDate);
  requireIt(!targetRow||targetRow[targetSession]!==true,'ALREADY_PUBLISHED','Target session already complete');

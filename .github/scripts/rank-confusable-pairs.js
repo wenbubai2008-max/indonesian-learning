@@ -51,17 +51,18 @@ function extractWord(entry) {
   return '';
 }
 
-function scanRecentConfusableHistory(root, date, lookbackDays = 30) {
+function scanRecentConfusableHistory(root, date, lookbackDays = 30, session = 'am') {
   const idx = readJson(path.join(root, 'data/daily/index.json'));
   const explained = new Map(); // pairId -> { lastDate, count, words }
   const retested = new Map();  // pairId -> lastDate
   const rows = (idx && Array.isArray(idx.dates)) ? idx.dates : [];
   for (const row of rows) {
     const d = typeof row === 'string' ? row : row && row.date;
-    if (!d || d >= date) continue;
+    if (!d || d > date || (d === date && session !== 'pm')) continue;
     const diff = daysBetween(d, date);
     if (diff < 0 || diff > lookbackDays) continue;
     for (const s of ['am', 'pm']) {
+      if (d === date && s !== 'am') continue;
       if (typeof row === 'object' && !row[s]) continue;
       const lesson = readJson(path.join(root, 'data/daily', `${d}-${s}.json`));
       if (!lesson) continue;
@@ -117,7 +118,7 @@ function rankConfusablePairs(options = {}) {
   }
 
   const wordStatus = index.word_status || {};
-  const { explained, retested } = options.history || scanRecentConfusableHistory(root, date, 30);
+  const { explained, retested } = options.history || scanRecentConfusableHistory(root, date, 30, options.session || 'am');
 
   const eligible = [];
   const cooled = [];
@@ -234,6 +235,7 @@ function rankConfusablePairs(options = {}) {
       new_word_partner: hasNewWordPartner,
       connected_to_lesson: connectedToLesson,
       prior_explanations: exp ? exp.count : 0,
+      mode: exp ? 'refresh' : 'first',
       max_wrong_count: maxWrongCount,
       latest_wrong: latestWrongDate || null
     });
@@ -272,7 +274,7 @@ function rankConfusablePairs(options = {}) {
     skip_today: eligible.length === 0,
     recommended: eligible[0] || null,
     candidates: eligible.slice(0, limit),
-    retest_due: retestDue.slice(0, 5),
+    retest_due: retestDue.slice(0, options.allRetests ? retestDue.length : 5),
     low_candidate_diagnostic: lowCandidateDiagnostic
   };
 }
@@ -285,8 +287,9 @@ if (require.main === module) {
   }
   const lessonWords = args['lesson-words'] ? String(args['lesson-words']).split(',').map(x => x.trim()).filter(Boolean) : [];
   const limit = args.limit ? Number(args.limit) : 10;
-  const res = rankConfusablePairs({ date: args.date, lessonWords, limit });
+  if (args.session && !['am','pm'].includes(args.session)) throw Error('--session must be am or pm');
+  const res = rankConfusablePairs({ date: args.date, session: args.session || 'am', lessonWords, limit });
   console.log(JSON.stringify(res, null, 2));
 }
 
-module.exports = { rankConfusablePairs, COOLDOWN_DAYS, RETEST_MIN_DAYS, RETEST_MAX_DAYS, LOW_CANDIDATE_THRESHOLD };
+module.exports = { rankConfusablePairs, scanRecentConfusableHistory, COOLDOWN_DAYS, RETEST_MIN_DAYS, RETEST_MAX_DAYS, LOW_CANDIDATE_THRESHOLD };

@@ -69,7 +69,7 @@ function sameValue(a, b) {
 }
 
 function validateDate(value, label) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ''))) fail(`${label} must be YYYY-MM-DD`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || '')) || !Number.isFinite(Date.parse(value+'T00:00:00Z')) || new Date(value+'T00:00:00Z').toISOString().slice(0,10)!==value) fail(`${label} must be YYYY-MM-DD`);
 }
 
 function dayNumber(s) {
@@ -87,6 +87,8 @@ function validateArticle(article, expectedDate) {
     if (key !== 'minutes' && !String(article[key] ?? '').trim()) fail(`candidate ${key} is empty`);
   }
   if (!/^er-\d{8}-[a-z0-9-]+$/.test(article.id)) fail('candidate id must match er-YYYYMMDD-slug');
+  validateDate(expectedDate, 'date');
+  if (!article.id.startsWith('er-'+expectedDate.replace(/-/g,'')+'-')) fail('candidate id date must match branch date');
   if (article.date !== expectedDate) fail(`candidate date ${article.date} does not match branch date ${expectedDate}`);
   validateDate(article.source_date, 'source_date');
   const age = dayNumber(article.date) - dayNumber(article.source_date);
@@ -138,19 +140,25 @@ function reviewWordRegex(w) {
   return new RegExp(`(^|[^a-z])${e}(-?(nya|lah|kah|pun|ku|mu))?([^a-z]|$)`, 'i');
 }
 
-const ER_SCHEDULE_ANCHOR = '2026-12-25';
-function isScheduledExtensiveReadingDate(date) {
-  if (String(date || '') < ER_SCHEDULE_ANCHOR) return true;
-  const diff = dayNumber(date) - dayNumber(ER_SCHEDULE_ANCHOR);
-  return diff >= 0 && diff % 2 === 0;
+function readingContract(repo = path.resolve(__dirname, '../..'), baseSha) {
+  const raw = baseSha ? gitShow(repo, baseSha, 'data/learning-pool-rules.json') : readFile(repo, 'data/learning-pool-rules.json');
+  const cfg = raw && JSON.parse(raw).review_rotation?.extensive_reading_recurrence;
+  const t = cfg?.targets, schedule = cfg?.schedule;
+  if (!t || !Array.isArray(t.review_words) || t.review_words.length!==2 || !t.review_words.every(Number.isInteger) ||
+      t.review_words[0]<1 || t.review_words[1]<t.review_words[0] || !Number.isInteger(t.focus_min) || t.focus_min<0 ||
+      !Array.isArray(t.dialogue_oral) || t.dialogue_oral.length!==2 || !schedule || !Number.isInteger(schedule.interval_days) || schedule.interval_days<1) fail('invalid extensive reading contract');
+  validateDate(schedule.from, 'schedule.from');
+  return cfg;
 }
-
-function failIfAlreadyPublished(oldArticle, expectedDate) {
-  if (!isScheduledExtensiveReadingDate(expectedDate)) {
-    fail(`${expectedDate} is not a scheduled extensive reading day (every 2 days from ${ER_SCHEDULE_ANCHOR})`);
-  }
-  // One reading per day. A second release for a date that already has its article would archive and replace it.
-  if (oldArticle && oldArticle.date === expectedDate) fail(`a reading for ${expectedDate} is already published (${oldArticle.id}); do not publish a second one`);
+function isScheduledExtensiveReadingDate(date, cfg = readingContract()) {
+  validateDate(date, 'date');
+  const {from,interval_days}=cfg.schedule;
+  if (date < from) return true;
+  return (dayNumber(date)-dayNumber(from)) % interval_days === 0;
+}
+function failIfAlreadyPublished(oldArticle, expectedDate, cfg) {
+  if (!isScheduledExtensiveReadingDate(expectedDate, cfg)) fail(`${expectedDate} is not a scheduled extensive reading day`);
+  if (oldArticle && oldArticle.date >= expectedDate) fail(`a reading for ${expectedDate} is already published or superseded (${oldArticle.id}); do not replace current reading`);
 }
 
 function parseBase(repo, baseSha) {
@@ -207,7 +215,7 @@ function expectedMeta(oldArticle, archivePath) {
   };
 }
 
-function prepare(repo, baseSha, expectedDate, candidatePath = CANDIDATE_PATH) {
+function prepare(repo, baseSha, expectedDate, candidatePath = CANDIDATE_PATH, eligibilityBase = baseSha) {
   const fullCandidate = path.join(repo, candidatePath);
   if (!fs.existsSync(fullCandidate)) fail(`missing candidate file ${candidatePath}`);
   let article;
@@ -217,10 +225,11 @@ function prepare(repo, baseSha, expectedDate, candidatePath = CANDIDATE_PATH) {
   const { oldArticle, baseIndex, baseIndexSrc } = parseBase(repo, baseSha);
   ensureIndexUnique(baseIndex, 'base history index');
   if (!oldArticle || !oldArticle.id || !oldArticle.date) fail('base current article is malformed');
-  failIfAlreadyPublished(oldArticle, expectedDate);
+  failIfAlreadyPublished(oldArticle, expectedDate, readingContract(repo, baseSha));
   if (oldArticle.id === article.id) fail('new article id must differ from base current article id');
-  if (baseIndex.some(x => x.id === article.id)) fail('new article id already exists in history index');
+  if (baseIndex.some(x => x.id === article.id || x.date === expectedDate)) fail('new article id already exists in history index');
 
+  assertEligible(repo, baseSha, article, eligibilityBase);
   let archivePath = null;
   let finalIndexSrc = baseIndexSrc.endsWith('\n') ? baseIndexSrc : `${baseIndexSrc}\n`;
   const alreadyArchived = baseIndex.find(x => x.id === oldArticle.id);
@@ -245,10 +254,10 @@ function prepare(repo, baseSha, expectedDate, candidatePath = CANDIDATE_PATH) {
   console.log(JSON.stringify({ status: 'prepared', date: expectedDate, words: articleStats.words, archive_path: archivePath, article_id: article.id }));
 }
 
-function validateFinal(repo, baseSha, expectedDate) {
+function validateFinal(repo, baseSha, expectedDate, eligibilityBase = baseSha) {
   const { oldArticle, baseIndex } = parseBase(repo, baseSha);
   ensureIndexUnique(baseIndex, 'base history index');
-  failIfAlreadyPublished(oldArticle, expectedDate);
+  failIfAlreadyPublished(oldArticle, expectedDate, readingContract(repo, baseSha));
   const currentDataSrc = readFile(repo, DATA_PATH);
   const currentIndexSrc = readFile(repo, INDEX_PATH);
   const currentDb = parseWindowAssignment(currentDataSrc, 'EXTENSIVE_READING_DB', `head:${DATA_PATH}`);
@@ -256,6 +265,8 @@ function validateFinal(repo, baseSha, expectedDate) {
   if (!Array.isArray(currentDb) || currentDb.length !== 1) fail(`head ${DATA_PATH} must contain exactly one article`);
   const currentArticle = currentDb[0];
   validateArticle(currentArticle, expectedDate);
+  if (baseIndex.some(x => x.date === expectedDate)) fail('reading date already exists in history index');
+  assertEligible(repo, baseSha, currentArticle, eligibilityBase);
   if (!Array.isArray(currentIndex)) fail(`head ${INDEX_PATH} must be an array`);
   ensureIndexUnique(currentIndex, 'head history index');
   if (currentIndex.some(x => x.id === currentArticle.id)) fail('current article must not already be in history index');
@@ -277,6 +288,8 @@ function validateFinal(repo, baseSha, expectedDate) {
   const archive = parseWindowAssignment(fs.readFileSync(archiveFull, 'utf8'), 'EXTENSIVE_READING_ARCHIVE_ITEM', `head:${archivePath}`);
   if (!sameValue(archive, oldArticle)) fail(`archive ${archivePath} does not exactly match old current article`);
   if (baseOldIndexItem && !sameValue(baseOldIndexItem, headOldIndexItem)) fail(`existing archive metadata changed for ${oldArticle.id}`);
+  const expectedIndex=baseOldIndexItem?baseIndex:[expectedMeta(oldArticle,archivePath),...baseIndex];
+  if (!sameValue(currentIndex,expectedIndex)) fail('history index must be exact previous index plus old current article');
 
   const changed = runGit(repo, ['diff', '--name-only', baseSha, 'HEAD']).split('\n').filter(Boolean);
   const allowedFixed = new Set([DATA_PATH, INDEX_PATH]);
@@ -284,7 +297,7 @@ function validateFinal(repo, baseSha, expectedDate) {
   const unexpected = changed.filter(p => !allowedFixed.has(p) && !p.startsWith(`${HISTORY_DIR}/`));
   if (unexpected.length) fail(`unexpected changed paths: ${unexpected.join(', ')}`);
   if (!changed.includes(DATA_PATH)) fail(`${DATA_PATH} must change`);
-  if (archives.length > 1) fail(`at most one archive file may change; got ${archives.join(', ')}`);
+  if (archives.length > 1 || archives.some(p=>p!==archivePath) || (baseOldIndexItem && archives.length)) fail(`unexpected archive changes: ${archives.join(', ')}`);
   if (fs.existsSync(path.join(repo, CANDIDATE_PATH))) fail(`${CANDIDATE_PATH} must be removed before merge`);
 
   console.log(JSON.stringify({ status: 'validated', date: expectedDate, article_id: currentArticle.id, archive_path: archivePath, changed_paths: changed }));
@@ -301,8 +314,16 @@ function check(repo, expectedDate, candidatePath) {
   catch (error) { fail(`candidate JSON cannot be parsed: ${error.message}`); }
   const stats = validateArticle(article, expectedDate);
   const current = parseWindowAssignment(readFile(repo, DATA_PATH), 'EXTENSIVE_READING_DB', DATA_PATH);
-  if (Array.isArray(current) && current[0]) failIfAlreadyPublished(current[0], expectedDate);
-  const runtime = JSON.parse(readFile(repo, 'data/learning-runtime.json'));
+  if (Array.isArray(current) && current[0]) failIfAlreadyPublished(current[0], expectedDate, readingContract(repo));
+  const {tiers,errors,warnings} = coverage(article, JSON.parse(readFile(repo, 'data/learning-runtime.json')), readingContract(repo));
+  const n = (article.review_words || []).length;
+  const report = { status: errors.length ? 'error' : 'ok', date: expectedDate, words: stats.words, dialogue_lines: stats.dialogue_lines, review_words: n, by_tier: tiers, errors, warnings };
+  console.log(JSON.stringify(report, null, 2));
+  if (errors.length) process.exitCode = 1;
+  return report;
+}
+
+function coverage(article, runtime, cfg) {
   const name = v => String(Array.isArray(v) ? v[0] : (v && v.word) || v || '').trim().toLowerCase();
   const focus = new Set((runtime.focus_pool || []).map(name));
   const review = new Set((runtime.review_pool || []).map(name));
@@ -317,16 +338,22 @@ function check(repo, expectedDate, candidatePath) {
     else errors.push(`review word "${w}" is not a learned-but-not-mastered word (not in focus_pool, review_pool or recurrence_pool)`);
   }
   const n = (article.review_words || []).length;
-  // 2026-10-15 (user decision): 12-16 review words, at least 4 focus words (was 8-12 / 3). Warnings only.
-  if (n < 12) warnings.push(`only ${n} review words (target 12-16)`);
-  if (n > 16) warnings.push(`${n} review words (target 12-16; make sure the text still reads naturally)`);
-  if (tiers.focus.length < 4) warnings.push(`only ${tiers.focus.length} focus_pool words (target at least 4)`);
+  const [min,max]=cfg.targets.review_words, focusMin=cfg.targets.focus_min;
+  if (n < min) warnings.push(`only ${n} review words (target ${min}-${max})`);
+  if (n > max) warnings.push(`${n} review words (target ${min}-${max}; make sure the text still reads naturally)`);
+  if (tiers.focus.length < focusMin) warnings.push(`only ${tiers.focus.length} focus_pool words (target at least ${focusMin})`);
   if (!article.dialogue) warnings.push('no dialogue (target: 4-6 colloquial lines about the story)');
-  const report = { status: errors.length ? 'error' : 'ok', date: expectedDate, words: stats.words, dialogue_lines: stats.dialogue_lines,
-    review_words: n, by_tier: tiers, errors, warnings };
-  console.log(JSON.stringify(report, null, 2));
-  if (errors.length) process.exitCode = 1;
-  return report;
+  return {tiers, errors, warnings};
+}
+
+function assertEligible(repo, baseSha, article, eligibilityBase) {
+  try { runGit(repo, ['merge-base', '--is-ancestor', eligibilityBase, baseSha]); }
+  catch (_) { fail('eligibility baseline must be an ancestor of release base'); }
+  if (!(article.review_words || []).length) return;
+  const raw = gitShow(repo, eligibilityBase, 'data/learning-runtime.json');
+  if (!raw) fail('trusted base missing learning-runtime.json');
+  const {errors} = coverage(article, JSON.parse(raw), readingContract(repo, baseSha));
+  if (errors.length) fail(errors.join('; '));
 }
 
 function usage() {
@@ -354,9 +381,9 @@ function parseArgs(argv) {
 if (require.main === module) {
   try {
     const { mode, opts } = parseArgs(process.argv.slice(2));
-    if (mode === 'prepare') prepare(opts.repo, opts.base, opts.date, opts.candidate || CANDIDATE_PATH);
+    if (mode === 'prepare') prepare(opts.repo, opts.base, opts.date, opts.candidate || CANDIDATE_PATH, opts["eligibility-base"] || opts.base);
     else if (mode === 'check') check(opts.repo, opts.date, opts.candidate);
-    else validateFinal(opts.repo, opts.base, opts.date);
+    else validateFinal(opts.repo, opts.base, opts.date, opts["eligibility-base"] || opts.base);
   } catch (error) {
     if (!(error instanceof ReleaseError)) throw error;
     console.error(`EXTENSIVE_READING_RELEASE_ERROR: ${error.message}`);
@@ -364,4 +391,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { validateArticle, check, ReleaseError, isScheduledExtensiveReadingDate };
+module.exports = { readingContract, validateArticle, check, prepare, validateFinal, ReleaseError, isScheduledExtensiveReadingDate };

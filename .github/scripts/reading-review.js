@@ -15,6 +15,7 @@
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const {lessonText,word,norm}=require('./review-rotation');
 
+const {readingContract}=require('./publish-extensive-reading-candidate');
 const DAY=86400000;
 const TIER_WEIGHT={focus:40,review:20,legacy:10,recurrence:0};
 const UNKNOWN_DAYS=45;
@@ -82,7 +83,7 @@ function oralSet(root){
  * Pure ranking. `lessons` are lesson JSONs ({date, session, ...}); `readings` are extensive-reading articles.
  * Everything dated after `date` is ignored; a reading dated `date` itself is ignored too (it is the one being written).
  */
-function readingReview({date,runtime,lessons=[],readings=[],oral=new Set(),count=40}){
+function readingReview({date,runtime,lessons=[],readings=[],oral=new Set(),count=40,contract=readingContract()}){
  const at=Date.parse(date+'T00:00:00Z');
  const age=d=>Math.round((at-Date.parse(d+'T00:00:00Z'))/DAY);
  const rows=new Map();
@@ -129,10 +130,11 @@ function readingReview({date,runtime,lessons=[],readings=[],oral=new Set(),count
  const focusShown=candidates.filter(x=>x.tier==='focus').length;
  if(focusShown<8)for(const x of scored){if(candidates.filter(y=>y.tier==='focus').length>=8)break;if(x.tier==='focus'&&!candidates.includes(x)&&!x.too_recent)candidates.push(x)}
  const oralExtra=scored.filter(x=>x.oral&&!x.too_recent&&!candidates.includes(x)).slice(0,6);
+ const target=contract.targets;
  return {date,pool_size:rows.size,count:candidates.length,
-  target:{review_words:'8-12',focus_min:3,dialogue_oral:'1-3'},
+  target:{review_words:target.review_words.join('-'),focus_min:target.focus_min,dialogue_oral:target.dialogue_oral.join('-')},
   candidates,oral_for_dialogue:oralExtra,
-  guidance:'Pick 8-12 candidates (at least 3 tier=focus) that fit the chosen news story naturally; earlier entries first. '+
+  guidance:'Pick '+target.review_words.join('-')+' candidates (at least '+target.focus_min+' tier=focus) that fit the chosen news story naturally; earlier entries first. '+
    'Prefer a different scene from last_reading. Put oral=true words in the dialogue. Do not distort facts to fit a word. '+
    'This is passive recurrence: it never counts as core review and never changes eligibility, cooling or mastery.'};
 }
@@ -142,7 +144,7 @@ function main(argv){
  const a=cli(argv);if(!a.date||!/^\d{4}-\d{2}-\d{2}$/.test(a.date))throw Error('--date YYYY-MM-DD required');
  const root=path.resolve(a.root||'.');
  const runtime=JSON.parse(fs.readFileSync(path.join(root,'data/learning-runtime.json'),'utf8'));
- return readingReview({date:a.date,runtime,lessons:loadLessons(root,a.date),readings:loadReadings(root),oral:oralSet(root),count:Number(a.count)||40});
+ return readingReview({date:a.date,runtime,lessons:loadLessons(root,a.date),readings:loadReadings(root),oral:oralSet(root),count:Number(a.count)||40,contract:readingContract(root)});
 }
 if(require.main===module){try{console.log(JSON.stringify(main(process.argv.slice(2)),null,2))}catch(e){console.error(JSON.stringify({ok:false,error:e.message}));process.exitCode=2}}
 module.exports={readingReview,readingText,wordRegex,loadReadings,loadLessons,oralSet,loadWindowVar,main};
