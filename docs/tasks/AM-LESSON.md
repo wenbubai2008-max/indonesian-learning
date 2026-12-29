@@ -6,7 +6,7 @@
 
 - **规则**：`AGENTS.md`、`docs/REGRESSION-GUARD.md`、`data/learning-pool-rules.json`、`docs/LESSON-RECOVERY.md`、`docs/LESSON-JSON-SCHEMA.md`（结构唯一来源）、**`docs/LESSON-QUALITY.md`（教学质量与审稿唯一来源）**、`.github/scripts/validate-lesson-candidate.js`、`.github/scripts/plan-lesson-publication.js`。
 - **数据**：`data/learning-runtime.json`（唯一词汇资格来源）、`data/lesson-context.json`、`data/daily/index.json`、`data/confusable-words-index.json`（经排序脚本读取）、前一天 PM、近 7 天已完成课程、最近一节已发布 AM（只参考结构，不复制内容）。**不得直接读/重算 `weakness-sync.json` 或 `daily-vocab-data.js`**。
-- **阶段开关**：先运行 `node .github/scripts/review-phase.js --date D --session am`。`active=true` 时读 `docs/tasks/REVIEW-PHASE.md` 并执行下文（`2026-12-28` 起 `am_confusable` 生效，以动态 `confusable_pair` 正式替代固定 `output`）。若明确输出 `active=false`，改读[停用阶段归档](archive/2026-12-10-before-consolidation/AM-LESSON.md)（仅停用回退合同：vocab 恰好 10 张、自然复现至少 10 个，非当前规则）。
+- **阶段开关**：先运行 `node .github/scripts/review-phase.js --date D --session am`。`active=true` 时读 `docs/tasks/REVIEW-PHASE.md` 并执行下文（`2026-12-28` 起 `am_confusable` 生效，以动态 `confusable_pair` 正式替代固定 `output`）。若明确输出 `active=false`，改读[停用阶段归档](archive/2026-12-10-before-consolidation/AM-LESSON.md)（仅在明确停用阶段时使用，非当前规则）。
 
 ## 二、先恢复，后生成；核对数据基线
 
@@ -38,7 +38,7 @@ node .github/scripts/rank-confusable-pairs.js --date D
 - **05 易混词辨析（`confusable_pair`，`2026-12-28` 起正式替代固定 `output`）**：
   - 选出合格组合时按 Schema 写 `words`（2–3 词，含中文、英文、必要词根/搭配、核心用法与 A2+–B1 印尼语解释）、同场景 `examples`、一句话 `memory_tip`（可选 `summary_id/cn`）及 2–3 道即时 `checks`（不泄露答案）。控制在 1–2 分钟学完。
   - 无合适组合时**完整省略 `confusable_pair`**，页面自动隐藏并保持后续编号连续；**不得写入已取消的 `output` 或占位字段**（`PHASE_AM_OUTPUT_RETIRED`）。
-- **06 课后复盘（`review` + `review_cards`）**：`review` 保留 3 条备用文本；`review_cards` 必填（`recall` 4–6 个非词卡 `review_vocab`、`contrasts` 1–3 组，**不得与 05 重复同一组词**，不写 `frames`/`apply`）。`AM_REVIEW_CARDS_INVALID` 在原稿修正；仅历史允许缺省日期改一次仍失败才可**删掉整个 review_cards**。
+- **06 课后复盘（`review` + `review_cards`）**：`review` 保留 3 条备用文本；`review_cards` 必填（`recall` 4–6 个不同的非词卡 `review_vocab`、`contrasts` 1–3 组，**不得与 05 重复同一组词**，不写 `frames`/`apply`）。`AM_REVIEW_CARDS_INVALID` 在同一原稿修正，现行课程不得删除必填的 review_cards。历史课程兼容只适用于旧日期。
 - **`lesson_focus`（2026-10-18 晚课起每节必填）**：3 词（真新词优先 → `cycle_vocab` → `review_vocab`，遵守 2026-11-04 独立冷却 `LESSON_FOCUS_COOLDOWN`、`AM_FOCUS_NEW_REQUIRED`、`AM_FOCUS_CYCLE_REQUIRED`）+ 2 句型（≥1 逐字取自本周 `plan.functions`；`example` 必须**逐字取自本课**，`LESSON_FOCUS_PATTERN`）。
 
 ## 五、审稿、校验与发布

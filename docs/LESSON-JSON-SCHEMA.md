@@ -14,9 +14,9 @@
   - `words`: 2–3 distinct objects `{word, cn, en?, root?, collocations?, core, id_explain?}` (concise A2+/B1 Indonesian explanation when helpful).
   - `examples`: ≥2 same-scene bilingual `{word?, id, cn}` sentences.
   - `memory_tip`: one-sentence Chinese memory logic; optional `summary_id` / `summary_cn`.
-  - `checks`: 2–3 instant multiple-choice items `{question, options (2–3), answer_index, target (in words), explain}` with no answer leak in `question`.
+  - `checks`: 2–3 instant multiple-choice items `{question, options (2–3), answer_index, target (the correct option, in words), explain}` with no answer leak in `question`.
   - Historical AM (`< 2026-12-28`) keeps `output: {task, frame, reference_answer, reference_cn}`.
-- **`review`:** 3 nonempty fallback strings. **`review_cards: {recall:[{cn,id}], contrasts:[{items:[{id,cn}], note}]}`:** required in review phase; 4–6 recall items (non-card `review_vocab` only); 1–3 contrast groups (do not repeat the pair already taught in `confusable_pair`); no `frames`/`apply`.
+- **`review`:** 3 nonempty fallback strings. **`review_cards: {recall:[{cn,id}], contrasts:[{items:[{id,cn}], note}]}`:** required in review phase; 4–6 distinct recall items (non-card `review_vocab` only); 1–3 contrast groups (do not repeat the pair already taught in `confusable_pair`); no `frames`/`apply`.
 
 ## PM — 18:00 (current, effective `2026-12-28`)
 

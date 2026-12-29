@@ -32,7 +32,7 @@ node .github/scripts/review-phase.js --date D --session am|pm
 - 主题只决定场景，不决定选哪些词：核心复习词仍由排序脚本按轮换、冷却和错词规则选；主题词靠阅读、对话和例句自然复现。学过的词不会因为换周而退出复习。
 - **主题新词（2026-11-21 用户同意）**：用户确认的 `data/theme-words.json` 只收未学词，用户划掉即删除。上周日晚课发布后 runtime 按列表顺序每节放最多 2 个未教主题词入 `new_pool`（dont）；按合法新词优先/循环规则自动选，不增词卡、不手挑。词卡依据 `runtime.theme_new_pool`（`[word, cn, formal, note, theme_id]`）：
   - 词卡的 `word` 写印尼人平时真说的形式（如 `ongkir`、`resi`、`COD`），`formal` 不为空时在释义或用法里用括号注正式说法（如「运费（正式：ongkos kirim）」）；`note` 是给你的用法提示，可以化用，不要原样整句照抄成内部说明。
-  - 这两个词要在本课阅读 / 对话里自然出现，最好正好落在本周连载的情节里。
+  - 本课已选作正式新词卡的主题词要在本课阅读 / 对话里自然出现；尚未选入词卡的释放词继续等候，不提前出现，最好正好落在本周连载的情节里。
   - **先教后用（2026-12-02 起，`teach_first_from`）**：生成前运行 `node .github/scripts/theme-word-pool.js --date D --session S`；`not_yet_taught` 中除本课正式词卡要教的词，不得出现在任何课程学习文字（包括标题、释义、例句、辨析和参考答案）。旧词须有已完成课程词卡或早于目标课且水位一致的 runtime 旧词复习/自然复现池证据（不含新词池）；已教旧词不因换周重变新词，缺证据仍不得提前使用。需要时换已学说法（如 tempat tinggal 替代 domisili）或延后剧情。`THEME_WORD_NOT_TAUGHT_YET`。完整历史案例见[快照](archive/2026-12-10-before-runbook-compaction/REVIEW-PHASE.md)。
   - 按场景先后排序；每周日上午起草、去重、推送用户确认，用户划掉的词周一早课前删掉，按 [THEME-WORDS.md](THEME-WORDS.md) 的既有独立维护流程。不据此新开任务。教过后照常进复习（无 weakness 记录的主题词 priority 2），不另外处理。
 

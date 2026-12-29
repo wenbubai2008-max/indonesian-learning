@@ -18,7 +18,7 @@ const PM_FIVE_FROM='2026-11-04';
 const PM_FIVE=Object.freeze({pm_core:[11,14],pm_new:[5,5]});
 const ROLES=['core','core','core','variation','variation','transfer','weekly_test']; // Monday .. Sunday of a theme week
 const DAY=86400000;
-const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(String(d||''))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;
+const validDate=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(String(d||'')))return false;const at=new Date(d+'T00:00:00Z');return Number.isFinite(at.getTime())&&at.toISOString().slice(0,10)===d};
 function readJson(root,f){try{return JSON.parse(fs.readFileSync(path.join(root,f),'utf8'))}catch(e){return null}}
 /** The switch file; a missing or broken file means "off". */
 function load(root=REPO){const p=readJson(root,FILE);return p&&typeof p==='object'&&!Array.isArray(p)?p:{active:false}}
@@ -38,6 +38,10 @@ function counts(phase,date){
   const L=pmLite(phase,date);
   if(L){for(const k of Object.keys(LEGACY))if(k.startsWith('pm_')&&pair(L.counts[k]))out[k]=L.counts[k].slice();
     if(Number.isInteger(L.counts.pm_target))out.pm_target=L.counts.pm_target;}
+  const story=storyRule(phase,date);
+  if(story)out.am_reading=story.reading.slice();
+  // Active-phase PM has one review range regardless of remaining new words.
+  out.pm_review_cycle=out.pm_review.slice();
   return out;
 }
 /** Minimum natural recurrence per lesson in the phase; null = keep the rules file value. */
@@ -159,11 +163,6 @@ function describe(date,session,root=REPO){
     ...(session==='pm'?{pm_slim:pmSlim(phase,date),pm_practice:pmPractice(phase,date),pm_lite:pmLite(phase,date),pm_interact:pmInteract(phase,date),test:pmTestShape(phase,date,loadThemes(root))}:{}),
     note:'复习阶段已启用：按 docs/tasks/REVIEW-PHASE.md 出课（数量、结构以本输出为准）。'};
 }
-if(require.main===module){
-  const a={};const v=process.argv.slice(2);for(let i=0;i<v.length;i+=2)a[String(v[i]).replace(/^--/,'')]=v[i+1];
-  if(!validDate(a.date)){console.error('--date YYYY-MM-DD required');process.exit(2)}
-  console.log(JSON.stringify(describe(a.date,a.session),null,2));
-}
 /** 2026-11-22 (user decision, REVIEW-PHASE.md 第四节): from `weekly_test_size.from` on, the Sunday (weekly_test) 18:00
  * test is a real weekly quiz of 9 questions (4 choice + 3 fill + 2 order); every other PM keeps 3 + 2 + 1. */
 const PM_TEST_STD={choice:3,fill:2,order:1};
@@ -177,3 +176,14 @@ function pmTestShape(phase,date,themes){
   return {choice:s.choice,fill:s.fill,order:s.order};
 }
 module.exports={pmTestShape,pmLite,amLite,amConfusable,pmInteract,load,on,counts,recurrenceMin,loadThemes,dayPlan,goals,storyRule,weekStart,weekAms,storyPlan,pmSlim,amSlim,amZh2id,pmPractice,describe,LEGACY,ROLES,PM_FIVE_FROM,PM_FIVE};
+
+if(require.main===module){
+  const a={};const v=process.argv.slice(2);for(let i=0;i<v.length;i+=2)a[String(v[i]).replace(/^--/,'')]=v[i+1];
+  if(!validDate(a.date)){console.error('--date YYYY-MM-DD required');process.exit(2)}
+  if(a.session!==undefined&&!['am','pm'].includes(a.session)){console.error('--session must be am or pm');process.exit(2)}
+  const config=readJson(REPO,FILE);
+  if(!config||typeof config.active!=='boolean'||(config.active&&(!validDate(config.activated_at)||!validDate(config.theme_start_date)))){
+    console.error('Invalid or missing review-phase configuration; do not fall back to historical course rules.');process.exit(2)
+  }
+  console.log(JSON.stringify(describe(a.date,a.session),null,2));
+}

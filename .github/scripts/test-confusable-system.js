@@ -327,6 +327,19 @@ test('B3: Validator rejects retired output on 2026-12-28+ AM and accepts both cl
     reviewPhase,
   });
   assert.ok(res4.errors.some(e => e.code === 'AM_CONFUSABLE_INVALID'), 'confusable_pair with < 2 checks fails');
+  const run = lesson => validate({lesson,expectedDate:'2026-12-28',expectedSession:'am',rules,runtime,index:dailyIndex,reviewHistory:[],reviewPhase});
+  const nullPair=JSON.parse(JSON.stringify(cleanSkip));nullPair.confusable_pair=null;
+  assert.ok(run(nullPair).errors.some(e=>e.code==='AM_CONFUSABLE_INVALID'),'null is not clean omission');
+  const duplicate=JSON.parse(JSON.stringify(with3));
+  duplicate.review_cards.contrasts=[{items:[{id:'berkurang',cn:'减少'},{id:'mengurangi',cn:'减掉'}],note:'重复'}];
+  assert.ok(run(duplicate).errors.some(e=>e.code==='AM_CONFUSABLE_REVIEW_DUPLICATE'),'same teaching must not be repeated in review cards');
+  const wrongTarget=JSON.parse(JSON.stringify(with3));wrongTarget.confusable_pair.checks[0].target='kekurangan';
+  assert.ok(run(wrongTarget).errors.some(e=>e.code==='AM_CONFUSABLE_INVALID'),'target must match actual correct option');
+  const duplicateRecall=JSON.parse(JSON.stringify(cleanSkip));
+  duplicateRecall.review_cards.recall[1]=duplicateRecall.review_cards.recall[0];
+  assert.ok(run(duplicateRecall).errors.some(e=>e.code==='AM_REVIEW_CARDS_INVALID'&&e.detail.includes('distinct')),'duplicate recall words do not count as separate words');
+
+
 });
 
 test('B4: PM 2026-12-28+ enforces learner-role usage of shared AM pattern and accepts hints-only rewrite', () => {

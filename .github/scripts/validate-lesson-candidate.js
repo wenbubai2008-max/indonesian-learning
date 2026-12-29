@@ -188,7 +188,7 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
     quiz.forEach((q,i)=>{const recognition=/词义|意思|含义|形式|哪一个词|哪个词|哪种形式|正确形式|识别/.test(q?.question||"");if(ans[i])check(!String(q.question||"").toLowerCase().includes(ans[i])||recognition,"AM_QUIZ_ANSWER_LEAK","Question "+(i+1)+" leaks answer")});
     if(AC){
       check(lesson.output===undefined,"PHASE_AM_OUTPUT_RETIRED","From "+phase.am_confusable.from+", fixed AM output is replaced by optional confusable_pair; omit output instead of writing placeholders");
-      if(lesson.confusable_pair!==undefined&&lesson.confusable_pair!==null){
+      if(lesson.confusable_pair!==undefined){
         const cp=lesson.confusable_pair,okObj=cp&&typeof cp==="object"&&!Array.isArray(cp);
         const rawWords=okObj&&Array.isArray(cp.words)?cp.words:[];
         const cws=rawWords.map(w=>typeof w==="string"?norm(w):norm(w&&w.word)).filter(Boolean);
@@ -198,14 +198,14 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
         check(okObj&&range(cws.length,2,3)&&cwSet.size===cws.length,"AM_CONFUSABLE_INVALID","confusable_pair.words must have 2-3 distinct words");
         check(rawWords.every(x=>x&&typeof x==="object"&&str(x.word)&&str(x.cn)&&str(x.core)),"AM_CONFUSABLE_INVALID","confusable_pair.words items must include {word, cn, core}");
         check(cex.length>=2&&cex.every(x=>x&&str(x.id)&&str(x.cn)),"AM_CONFUSABLE_INVALID","confusable_pair.examples must have at least 2 bilingual {id, cn} sentences");
-        check(str(cp.memory_tip),"AM_CONFUSABLE_INVALID","confusable_pair.memory_tip (one-sentence Chinese memory logic) required");
+        check(str(cp?.memory_tip),"AM_CONFUSABLE_INVALID","confusable_pair.memory_tip (one-sentence Chinese memory logic) required");
         check(range(cchk.length,2,3)&&cchk.every(q=>{
           const stem=q&&(q.question||q.prompt);
-          if(!q||!str(stem)||!Array.isArray(q.options)||!range(q.options.length,2,3)||!q.options.every(str))return false;
+          if(!q||!str(stem)||!Array.isArray(q.options)||!range(q.options.length,2,3)||!q.options.every(str)||new Set(q.options.map(norm)).size!==q.options.length)return false;
           if(!Number.isInteger(q.answer_index)||q.answer_index<0||q.answer_index>=q.options.length)return false;
           const a=q.options[q.answer_index];
-          const target=q.target||a;
-          return cwSet.has(norm(target))&&str(q.explain)&&!norm(stem).includes(norm(a));
+          const target=q.target;
+          return cwSet.has(norm(target))&&norm(target)===norm(a)&&str(q.explain)&&!norm(stem).includes(norm(a));
         }),"AM_CONFUSABLE_INVALID","confusable_pair.checks: 2-3 items {question (no answer leak), options (2-3), answer_index, target (in words), explain}");
       }
     }else{
@@ -238,6 +238,14 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
       if(AS){const rv=new Set(rw),cards=new Set(vocab.map(word));
         check(Array.isArray(recall)&&range(recall.length,2,6)&&recall.every(x=>pair(x)&&rv.has(norm(x.id))&&!cards.has(norm(x.id)))&&frames===undefined&&apply===undefined&&Array.isArray(contrasts)&&range(contrasts.length,1,3),"PHASE_AM_SLIM_REVIEW_CARDS","Review phase: recall 2-6 review_vocab words that are not word cards; no frames, no apply; contrasts 1-3 groups");}
       else check(Array.isArray(apply)&&range(apply.length,1,4)&&apply.every(a=>a&&str(a.word)&&str(a.usage)&&Array.isArray(a.examples)&&range(a.examples.length,1,3)&&a.examples.every(pair)),"AM_REVIEW_CARDS_INVALID","review_cards.apply: 1-4 {word,usage,examples:[{id,cn}]}");
+      if(AC&&Array.isArray(recall))check(new Set(recall.map(x=>norm(x?.id))).size===recall.length,"AM_REVIEW_CARDS_INVALID","Recall words must be distinct");
+      if(AC&&Array.isArray(lesson.confusable_pair?.words)&&Array.isArray(contrasts)){
+        const taughtPair=new Set(lesson.confusable_pair.words.map(w=>norm(w?.word)).filter(Boolean));
+        for(const g of contrasts){
+          const overlap=new Set((Array.isArray(g?.items)?g.items:[]).map(x=>norm(x?.id)).filter(w=>taughtPair.has(w)));
+          check(overlap.size<2,"AM_CONFUSABLE_REVIEW_DUPLICATE","Do not repeat the confusable_pair teaching in review_cards.contrasts");
+        }
+      }
     }
   } else {
     check(lesson.write_status==="lesson_complete","PM_STATUS_INVALID","PM status incomplete");
