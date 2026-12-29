@@ -7,7 +7,7 @@ const hash=value=>crypto.createHash('sha256').update(JSON.stringify(value)).dige
 const json=value=>JSON.stringify(value,null,2)+'\n';
 const fail=(code,detail)=>({ok:false,errors:[{code,detail}]});
 function plan(input){
- const {lesson,index,runtime,rules,expectedDate:date,expectedSession:session,mainHead,sameDayAm,previousPm,reviewHistory,getEligibleReview}=input||{};
+ const {lesson,index,runtime,rules,expectedDate:date,expectedSession:session,mainHead,sameDayAm,previousPm,reviewHistory,getEligibleReview,baselineRoot,confusableContext}=input||{};
  if(typeof mainHead!=='string'||!/^[a-f0-9]{40}$/i.test(mainHead))return fail('MAIN_HEAD_REQUIRED','Pin the current main commit SHA');
  if(!lesson||!index||!runtime||!rules)return fail('INPUT_INVALID','Missing candidate or baseline');
  const target='data/daily/'+date+'-'+session+'.json';
@@ -18,7 +18,7 @@ function plan(input){
    return {ok:true,status:'already_published',mainHead,target,files:[],candidateHash:hash(lesson)};
   return fail('ALREADY_PUBLISHED','Target already marked complete; no overwrites');
  }
- const gate=validate({lesson,index,runtime,rules,expectedDate:date,expectedSession:session,sameDayAm,previousPm,reviewHistory,getEligibleReview});
+ const gate=validate({lesson,index,runtime,rules,expectedDate:date,expectedSession:session,sameDayAm,previousPm,reviewHistory,getEligibleReview,baselineRoot,confusableContext});
  if(!gate.ok)return {...gate,status:'blocked'};
  const next=JSON.parse(JSON.stringify(index));
  let current=next.dates.find(x=>x&&x.date===date);

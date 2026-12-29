@@ -157,7 +157,7 @@ function checkCore({date,session,runtime,reviewHistory,selected}){
 }
 
 /** Returns validator errors [{code,detail}] for a PM candidate; empty when compliant or when alternatives are insufficient. */
-function checkPm({date,runtime,rotation,reviewHistory,review,application,newWords,amReview,eligibleReview}){
+function checkPm({date,runtime,rotation,reviewHistory,review,application,newWords,amReview,eligibleReview,pmLite=false}){
  const cfg=config(rotation,date),errors=[];
  if(!cfg.recent&&!cfg.focus&&!cfg.appAm)return errors;
  const ctx=analyze({date,session:'pm',runtime,reviewHistory,ledger:cfg.ledger});
@@ -175,9 +175,10 @@ function checkPm({date,runtime,rotation,reviewHistory,review,application,newWord
   const excess=focusSel.length-cfg.focus.max;
   const nonFocusAlts=focusAlternatives.filter(w=>!ctx.focus.has(w));
   if(excess>0&&nonFocusAlts.length>=excess)errors.push({code:'PM_FOCUS_MIX_HIGH',detail:'Use at most '+cfg.focus.max+' focus_pool words among the core reviews when non-focus eligible alternatives exist; selected '+focusSel.length+': '+focusSel.join(', ')});
-  const lack=cfg.focus.min-focusSel.length;
+  const minimum=pmLite?Math.min(cfg.focus.min,review.length):cfg.focus.min;
+  const lack=minimum-focusSel.length;
   const focusAlts=focusAlternatives.filter(w=>ctx.focus.has(w));
-  if(lack>0&&focusAlts.length>=lack&&review.length>=4)errors.push({code:'PM_FOCUS_MIX_LOW',detail:'Use at least '+cfg.focus.min+' focus_pool words when eligible focus alternatives exist; selected '+focusSel.length});
+  if(lack>0&&focusAlts.length>=lack&&(pmLite||review.length>=4))errors.push({code:'PM_FOCUS_MIX_LOW',detail:'Use at least '+minimum+' focus_pool words when eligible focus alternatives exist; selected '+focusSel.length});
  }
  if(cfg.appAm){
   const am=new Set((amReview||[]).map(norm));
@@ -229,7 +230,7 @@ function lastExposureDays(date,longHistory,includeApplication=false){
 const staleBonus=d=>d==null||d<=7?0:Math.min(30,Math.round((d-7)*0.75));
 
 // goalSkip / goalFast / goalBonus: review phase only (review-phase.js goals(); empty while the phase is off = unchanged).
-function rank({date,session='pm',runtime,rotation,reviewHistory,longHistory=null,reviewCount=5,amVocab=[],amReview=[],passiveTexts=[],cycleCount=0,goalSkip=null,goalFast=null,goalBonus=0}){
+function rank({date,session='pm',runtime,rotation,reviewHistory,longHistory=null,reviewCount=5,amVocab=[],amReview=[],passiveTexts=[],cycleCount=0,applicationCount=3,goalSkip=null,goalFast=null,goalBonus=0}){
  const cfg=config(rotation,date),L=cfg.ledger,ctx=analyze({date,session,runtime,reviewHistory,ledger:L,passiveTexts});
  const pmRules=session==='pm'; // recent-4-day cap and focus quota are PM rules
  const recentCfg=pmRules?cfg.recent:null,focusCfg=pmRules?cfg.focus:null;
@@ -278,7 +279,7 @@ function rank({date,session='pm',runtime,rotation,reviewHistory,longHistory=null
  const usableAll=items.filter(x=>!x.blocked&&(x.count<3||x.fresh)&&!(pmRules&&amNew.has(x.word)));
  let usable=usableAll;
  if(SW){
-  const open=usableAll.filter(x=>!x.passed),need=reviewCount+cycleCount+(pmRules?3:0)+2;
+  const open=usableAll.filter(x=>!x.passed),need=reviewCount+cycleCount+(pmRules?applicationCount:0)+2;
   const fill=open.length<need?usableAll.filter(x=>x.passed).sort((a,b)=>b.passed_days-a.passed_days||b.score-a.score||a.word.localeCompare(b.word)).slice(0,need-open.length):[];
   usable=[...open,...fill];sweepInfo.open=open.length;sweepInfo.refilled=fill.map(x=>x.word);
  }
@@ -295,7 +296,7 @@ function rank({date,session='pm',runtime,rotation,reviewHistory,longHistory=null
   for(const x of items){const d=lastCard.get(x.word);if(!d)continue;const days=Math.round((at-Date.parse(d+'T00:00:00Z'))/DAY);
    if(days<CW.days){x.card_recent=true;x.card_days=days;x.reasons.push('card_'+days+'d_ago')}}
   cardInfo.blocked=items.filter(x=>x.card_recent).map(x=>x.word);
-  const open=usable.filter(x=>!x.card_recent),need=(pmRules?reviewCount+3:cycleCount)+2;
+  const open=usable.filter(x=>!x.card_recent),need=(pmRules?reviewCount+applicationCount:cycleCount)+2;
   const fill=open.length<need?usable.filter(x=>x.card_recent).sort((a,b)=>b.card_days-a.card_days||b.score-a.score||a.word.localeCompare(b.word)).slice(0,need-open.length):[];
   cardUsable=[...open,...fill];cardInfo.refilled=fill.map(x=>x.word);
   if(pmRules)usable=cardUsable; // every PM core word is a card; AM review_vocab is not, so the AM pick keeps `usable`
@@ -399,7 +400,7 @@ function rank({date,session='pm',runtime,rotation,reviewHistory,longHistory=null
  if(deferred.length)notes.push('fresh_errors_deferred_to_next_lesson:'+deferred.join(','));
  const amSet=new Set(amVocab.map(norm));
  const appBase=items.filter(x=>!used.has(x.word)&&!x.am_core&&!x.legacy&&!(L&&x.blocked&&!amSet.has(x.word))),appOpen=appBase.filter(x=>!x.card_recent);
- const apps=pmRules?(appOpen.length>=3?appOpen:appBase).sort((a,b)=>(amSet.has(b.word)-amSet.has(a.word))||(!!a.passed-!!b.passed)||b.score-a.score||a.word.localeCompare(b.word))
+ const apps=pmRules&&applicationCount>0?(appOpen.length>=applicationCount?appOpen:appBase).sort((a,b)=>(amSet.has(b.word)-amSet.has(a.word))||(!!a.passed-!!b.passed)||b.score-a.score||a.word.localeCompare(b.word))
   .slice(0,6).map(x=>({word:x.word,from_today_am_vocab:amSet.has(x.word),fresh:x.fresh,hard:x.hard})):[];
  // Words actively used very recently (or on a streak): keep them out of tonight's reading/dialogue/examples too.
  const avoid=L?items.filter(x=>!used.has(x.word)&&!amSet.has(x.word)&&x.blocked_by.some(r=>r.startsWith('active_')||r.startsWith('streak_'))).map(x=>x.word).sort():[];

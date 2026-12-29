@@ -10,7 +10,7 @@ This is a **derived, read-only lesson generation input**. It is not a new vocabu
 - `data/learning-pool-rules.json` (v4);
 - the completed AM/PM lessons required by the existing validator's `collectReviewHistory`.
 
-The single derived output is `data/lesson-context.json`. It contains all exposed eligible dont/fuzzy new words with CN meanings, review/focus/eligible oral candidates, seven-day **core review** history, prior PM new words/core reviews, and the same-day AM taught words when the next target is PM. Reading/application exposure never becomes core-review history. The target date/session/day is inferred from completed index and exact runtime lesson watermark; no selection or translation is invented.
+The single derived output is `data/lesson-context.json`. It contains all exposed eligible dont/fuzzy new words with CN meanings, review/focus/eligible oral candidates, seven-day **core review** history, prior PM new words/core reviews, and the same-day AM taught words when the next target is PM. Passive reading exposure never becomes core-review history. Historical PM application cards count as active exposure under the dated ledger; current PM has no application cards. The target date/session/day is inferred from completed index and exact runtime lesson watermark; no selection or translation is invented.
 
 The `source` section includes the rules and runtime versions, runtime generation timestamp and lesson watermark, master=977, index date, and cryptographic hashes over parsed runtime/index/rules JSON. A live context intentionally **does not claim an older main SHA as its source**, because the new runtime and context are generated in the **same derived-data commit**.
 

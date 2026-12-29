@@ -17,7 +17,7 @@ const script=stepScript('Wait for the lesson, validate and squash-merge the deep
 const ID='2026-10-19-am',LESSON=`data/daily/${ID}.json`,TEACH=`data/teach/${ID}.json`;
 const sh=(cmd,cwd)=>cp.execSync(cmd,{cwd,stdio:['ignore','pipe','pipe']}).toString().trim();
 let passed=0;
-function scenario(label,{onMain=true,teachOnMain=false,extraFile=false,teach=null,merged=false},expect){
+function scenario(label,{onMain=true,teachOnMain=false,extraFile=false,teach=null,merged=false,headDate=ID},expect){
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'teach-release-')),origin=path.join(tmp,'origin.git'),work=path.join(tmp,'work'),bin=path.join(tmp,'bin'),runner=path.join(tmp,'runner');
   try{
     fs.mkdirSync(bin);fs.mkdirSync(runner);
@@ -39,7 +39,7 @@ const fs=require('fs');const a=process.argv.slice(2);fs.appendFileSync(${JSON.st
 if(a.includes('PUT')){console.log(JSON.stringify({merged:true,sha:'m'.repeat(40)}));process.exit(0)}
 console.log(JSON.stringify({state:${JSON.stringify(merged?'closed':'open')},merged:${merged},mergeable:true,head:{sha:${JSON.stringify(head)}}}));`,{mode:0o755});
     fs.writeFileSync(path.join(bin,'sleep'),'#!/bin/sh\nexit 0\n',{mode:0o755});
-    const env={...process.env,PATH:bin+':'+process.env.PATH,GITHUB_REPOSITORY:'o/r',GH_TOKEN:'t',PR_NUMBER:'7',PR_HEAD_REF:'teach-'+ID,PR_HEAD_SHA:head,RUNNER_TEMP:runner,GITHUB_WORKSPACE:work};
+    const env={...process.env,PATH:bin+':'+process.env.PATH,GITHUB_REPOSITORY:'o/r',GH_TOKEN:'t',PR_NUMBER:'7',PR_HEAD_REF:'teach-'+headDate,PR_HEAD_SHA:head,RUNNER_TEMP:runner,GITHUB_WORKSPACE:work};
     const r=cp.spawnSync('bash',['-c',script],{cwd:work,env,encoding:'utf8'});
     const calls=fs.existsSync(log)?fs.readFileSync(log,'utf8'):'';
     expect({code:r.status,out:r.stdout+r.stderr,mergedCall:/PUT/.test(calls),calls,head});
@@ -54,4 +54,5 @@ scenario('invalid teaching data is refused',{teach:{version:1,intro:['x'],items:
 const edited=JSON.parse(fs.readFileSync(path.join(repo,TEACH),'utf8'));edited.title+=' v2';
 scenario('a lesson that already has deep-teach on main is not overwritten',{teachOnMain:true,teach:edited},x=>{assert.notEqual(x.code,0);assert.match(x.out,/Deep-teach already published/);assert(!x.mergedCall)});
 scenario('an already merged PR is a no-op',{merged:true},x=>{assert.equal(x.code,0);assert.match(x.out,/already merged\/closed/);assert(!x.mergedCall)});
+scenario('new date deep-teach is rejected before API or file operations',{headDate:'2026-12-29-am'},x=>{assert.notEqual(x.code,0);assert.match(x.out,/Deep-teach generation cancelled/);assert.equal(x.calls,'')});
 console.log(`Teach release tests passed: ${passed} scenarios.`);

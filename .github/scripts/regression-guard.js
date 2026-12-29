@@ -774,9 +774,17 @@ try {
   const readingOk=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
   readingOk(/function markText\(text,hints,reviewWords\)/.test(extensiveUi) && /class=\\?"erRev\\?"/.test(extensiveUi) && /function dialogueHtml\(x\)/.test(extensiveUi), 'extensive reading marks learned review words and renders the colloquial dialogue');
   const readingPublisher = read('.github/scripts/publish-extensive-reading-candidate.js');
-  readingOk(/function failIfAlreadyPublished\(/.test(readingPublisher) && (readingPublisher.match(/failIfAlreadyPublished\(oldArticle, expectedDate\)/g) || []).length >= 2, 'extensive reading release refuses a second reading for an already-published date');
+  readingOk(/function failIfAlreadyPublished\(/.test(readingPublisher) && (readingPublisher.match(/failIfAlreadyPublished\(oldArticle, expectedDate, readingContract\(/g) || []).length >= 2, 'extensive reading release refuses a second reading for an already-published date');
   readingOk(/does not appear verbatim in the text or dialogue/.test(readingPublisher) && !/require\('\.\//.test(readingPublisher), 'extensive reading validator checks hint terms and stays self-contained for the release job');
 
+  readingOk(readingPublisher.includes('assertEligible(repo, baseSha, article, eligibilityBase)') &&
+    readingPublisher.includes('assertEligible(repo, baseSha, currentArticle, eligibilityBase)') &&
+    readingPublisher.includes('oldArticle.date >= expectedDate') &&
+    read('.github/workflows/sync-daily-vocab.yml').includes('original-extensive-reading.json'),
+    'reading release shares eligibility checks, refuses older dates and recovers only the original candidate');
+  readingOk(read('.github/scripts/reading-review.js').includes('contract.targets')&&
+    read('.github/scripts/reading-review.js').includes('readingContract(root)'),
+    'reading ranker and release share a single target/schedule rule');
   const pronunciation = read('data/pronunciation-fix.js');
   // 2026-12-21: voice chain is Cloud Run voice-service only (Google Cloud TTS);
   // no Edge/Cloudflare TTS, no local speech synthesis, no Google Translate audio fallback.
@@ -1134,7 +1142,7 @@ try {
     okNew(/group: teach-release-/.test(tr)&&!/learning-data-write/.test(tr)&&!/lesson_release|daily-vocab-data|learning-runtime/.test(tr.replace(/#[^\n]*/g,'')),'teach_release has its own concurrency group and touches no learning data');
     okNew(swf.includes("!startsWith(github.head_ref, 'teach-')")&&swf.includes("- 'data/teach/*.json'"),'teach PRs wake the workflow and skip the generic preflight');
     const dtDoc=fs.existsSync(rel('docs/tasks/DEEP-TEACH.md'))?read('docs/tasks/DEEP-TEACH.md'):'';
-    okNew(['teach-D-am','AUTO_PUBLISH_TEACH=1','check-teach.js','shape_ok','不得影响','08:15','18:30','lesson_focus'].every(m=>dtDoc.includes(m))&&read('docs/tasks/COMMON.md').includes('docs/tasks/DEEP-TEACH.md')&&read('docs/tasks/AM-LESSON.md').includes('docs/tasks/DEEP-TEACH.md')&&read('docs/tasks/PM-LESSON.md').includes('docs/tasks/DEEP-TEACH.md'),'historical deep-teach format remains available; current runbooks reference it only as history');
+    okNew(['teach-D-am','check-teach.js','不得影响','历史深讲说明','禁止生成'].every(m=>dtDoc.includes(m))&&fs.existsSync(rel('docs/archive/2026-12-29-before-rule-consolidation/DEEP-TEACH.md'))&&tr.includes('2026-11-11')&&read('docs/tasks/COMMON.md').includes('docs/tasks/DEEP-TEACH.md')&&read('docs/tasks/AM-LESSON.md').includes('docs/tasks/DEEP-TEACH.md')&&read('docs/tasks/PM-LESSON.md').includes('docs/tasks/DEEP-TEACH.md'),'historical deep-teach format remains available; current runbooks reference it only as history');
     // §49 (2026-11-10, user decision): deep-teach is cancelled for both lessons; runbooks must say so.
     okNew(dtDoc.includes('2026-11-10 用户决定：早课、晚课的深讲（带学）全部取消')&&['docs/tasks/COMMON.md','docs/tasks/AM-LESSON.md','docs/tasks/PM-LESSON.md'].every(f=>/深讲[^\n]*2026-11-10[^\n]*取消|2026-11-10[^\n]*深讲[^\n]*取消/.test(read(f))),'deep-teach is cancelled (2026-11-10): DEEP-TEACH, COMMON and both lesson runbooks say not to write it');
     okNew(read('docs/LESSON-QUALITY.md').includes('晚课换场景'),'LESSON-QUALITY keeps the PM different-scene rule');

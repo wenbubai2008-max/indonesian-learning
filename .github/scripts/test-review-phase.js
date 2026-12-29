@@ -16,6 +16,17 @@ let n=0;const t=(name,fn)=>{try{fn();n++;console.log('PASS '+name)}catch(e){e.me
 const index=read('data/daily/index.json'),rules=read('data/learning-pool-rules.json'),baseRuntime=read('data/learning-runtime.json'),themes=read('data/themes.json');
 const ON={version:1,active:true,activated_at:'2026-10-12',theme_start_date:'2026-10-12',counts:read('data/review-phase.json').counts,recurrence_min:{am:6,pm:8},ranking:{skip_goal:'recognize',fast_bonus:8}};
 
+t('missing or malformed current phase fails closed, pre-activation missing snapshot stays historical',()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'phase-config-'));
+ try{
+  assert.deepEqual(RP.load(root,'2026-09-29'),{active:false});
+  assert.throws(()=>RP.load(root,'2026-12-29'),/Invalid or missing/);
+  fs.mkdirSync(path.join(root,'data'));fs.writeFileSync(path.join(root,'data/review-phase.json'),'{');
+  assert.throws(()=>RP.load(root,'2026-12-29'),/Invalid or missing/);
+  fs.writeFileSync(path.join(root,'data/review-phase.json'),JSON.stringify({active:false}));
+  assert.deepEqual(RP.load(root,'2026-12-29'),{active:false});
+ }finally{fs.rmSync(root,{recursive:true,force:true})}
+});
 // ---------- the switch itself ----------
 t('committed switch is on from 2026-11-16 (user 2026-11-14); before that PM keeps historical 3-4 quota and uses five new from Nov 4',()=>{
   const p=RP.load();assert.equal(p.active,true);assert.equal(p.activated_at,'2026-11-16');assert.equal(p.theme_start_date,'2026-11-16');

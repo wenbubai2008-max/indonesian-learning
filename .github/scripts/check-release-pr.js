@@ -38,7 +38,7 @@ function inspect({baseSha,headSha,branch,files,read,baselineRoot}){
      source.index_hash!==sha256(index)||source.rules_hash!==sha256(rules))
     add('CONTEXT_SOURCE_MISMATCH','Context must be built from the exact current baseline sources');
   const result=plan({lesson,index,runtime,rules,expectedDate:date,expectedSession:session,
-    mainHead:baseSha,sameDayAm,previousPm,reviewHistory:history,getEligibleReview:baselineRoot?pmReviewCandidates(date,session,rules,baselineRoot):undefined});
+    mainHead:baseSha,sameDayAm,previousPm,reviewHistory:history,baselineRoot,getEligibleReview:baselineRoot?pmReviewCandidates(date,session,rules,baselineRoot):undefined});
   if(!result.ok||result.status!=='ready')errors.push(...(result.errors||[{code:'PLAN_NOT_READY',detail:result.status}]));
   if(result.ok&&result.status==='ready'&&!equal(next,JSON.parse(result.files[1].content)))
     add('INDEX_TRANSACTION_MISMATCH','Index differs from exact two-file publication plan; historical rows/other session cannot change');

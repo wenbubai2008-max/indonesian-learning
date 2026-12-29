@@ -20,8 +20,14 @@ const ROLES=['core','core','core','variation','variation','transfer','weekly_tes
 const DAY=86400000;
 const validDate=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(String(d||'')))return false;const at=new Date(d+'T00:00:00Z');return Number.isFinite(at.getTime())&&at.toISOString().slice(0,10)===d};
 function readJson(root,f){try{return JSON.parse(fs.readFileSync(path.join(root,f),'utf8'))}catch(e){return null}}
-/** The switch file; a missing or broken file means "off". */
-function load(root=REPO){const p=readJson(root,FILE);return p&&typeof p==='object'&&!Array.isArray(p)?p:{active:false}}
+/** A missing pre-activation historical snapshot can legitimately have no switch. Current tasks fail closed. */
+function load(root=REPO,date){
+ const p=readJson(root,FILE);
+ const valid=p&&typeof p==='object'&&!Array.isArray(p)&&typeof p.active==='boolean'&&(!p.active||(validDate(p.activated_at)&&validDate(p.theme_start_date)&&p.counts&&pair(p.counts.am_cards)&&pair(p.counts.pm_core)));
+ if(valid)return p;
+ if(fs.existsSync(path.join(root,FILE))||!date||date>='2026-11-16')throw Error('Invalid or missing review-phase configuration; do not fall back to historical course rules.');
+ return {active:false};
+}
 /** True only when the learner switched the phase on and the lesson is on/after the activation date. */
 function on(phase,date){return !!phase&&phase.active===true&&validDate(phase.activated_at)&&validDate(date)&&date>=phase.activated_at}
 const pair=x=>Array.isArray(x)&&x.length===2&&x.every(Number.isInteger)&&x[0]<=x[1];
@@ -154,7 +160,7 @@ function amConfusable(phase,date){const s=phase&&phase.am_confusable;return !!(o
  *  practice supports intent_cn/keywords, and rewrite hints/frame are collapsed by default. */
 function pmInteract(phase,date){const s=phase&&phase.pm_interact;return !!(on(phase,date)&&s&&typeof s==='object'&&validDate(s.from)&&String(date)>=s.from)}
 function describe(date,session,root=REPO){
-  const phase=load(root),active=on(phase,date);
+  const phase=load(root,date),active=on(phase,date);
   if(!active)return {date,session:session||null,active:false,note:'复习阶段未启用：按现在的说明书和规则出课，忽略 docs/tasks/REVIEW-PHASE.md。'};
   const plan=dayPlan(phase,date,loadThemes(root));
   return {date,session:session||null,active:true,activated_at:phase.activated_at,counts:counts(phase,date),plan,
