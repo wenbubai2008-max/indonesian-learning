@@ -125,10 +125,15 @@ t('R2 ranking fills cycle slots half weakest, half longest unseen, disjoint from
  assert.deepEqual(none.recommended_review,out.recommended_review,'review_vocab picks unchanged by the cycle');
 });
 // 2026-11-17 (user decision, REVIEW-PHASE.md 2.3): cycle cards come in groups — same root, then look-alike spellings.
+// The real expanded pool can already contain competing groups. A controlled ranking fixture tests the
+// exact contract independently of changing daily learning records.
+const groupRuntime=()=>({...clone(baseRuntime),review_pool:Array.from({length:20},(_,i)=>[String.fromCharCode(97+i)+'fixture',1,10-i/2,'','','',i<2?'fixed_core_pair':'','']),focus_pool:[],recurrence_pool:[]});
+
 t('cycle groups: a same-root partner replaces a stale filler, weak picks stay, members sit together',()=>{
  const R=o=>rank({date:'2026-10-15',session:'am',runtime:o,rotation:rules.review_rotation,reviewHistory:[],longHistory:[],reviewCount:5,cycleCount:6}).review_cycle;
- const base=R(clone(baseRuntime)),A=base.weak[0];assert.ok(A&&base.stale.length,'fixture has weak and stale picks');
- const rt=clone(baseRuntime);const rA=rt.review_pool.find(r=>String(r[0]).toLowerCase()===A);rA[6]='zzroot';
+ const base=R(groupRuntime()),A=base.weak[0];assert.ok(A&&base.stale.length,'fixture has weak and stale picks');
+ const rt=groupRuntime();const rA=rt.review_pool.find(r=>String(r[0]).toLowerCase()===A);rA[6]='zzroot';
+ rt.review_pool.push([A.slice(0,-1)+'z',1,0,'','','','','']);
  rt.review_pool.push(['zzpartner',2,0,'','','','zzroot','']);
  const c=R(rt);
  assert.ok(c.cycle_words.includes('zzpartner'),'partner pulled in');assert.deepEqual(c.weak,base.weak,'weak picks unchanged');
@@ -139,8 +144,8 @@ t('cycle groups: a same-root partner replaces a stale filler, weak picks stay, m
 });
 t('cycle groups: look-alike spellings pair up; unrelated words and multi-word phrases do not',()=>{
  const R=o=>rank({date:'2026-10-15',session:'am',runtime:o,rotation:rules.review_rotation,reviewHistory:[],longHistory:[],reviewCount:5,cycleCount:6}).review_cycle;
- const base=R(clone(baseRuntime)),A=base.weak[0];
- const rt=clone(baseRuntime);rt.review_pool.find(r=>String(r[0]).toLowerCase()===A)[6]='';
+ const base=R(groupRuntime()),A=base.weak[0];
+ const rt=groupRuntime();rt.review_pool.find(r=>String(r[0]).toLowerCase()===A)[6]='';
  const one=A.slice(0,-1)+(A.endsWith('z')?'y':'z'),two=A.slice(0,-2)+'zy';   // one letter apart vs two letters apart
  rt.review_pool.push([two,2,0,'','','','','']);rt.review_pool.push([one,2,0,'','','','','']);rt.review_pool.push(['zz phrase',2,0,'','','','','']);
  const c=R(rt);const g=c.groups.find(g=>g.kind==='look_alike');
