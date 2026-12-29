@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-29T08:00:41.084Z",
+  "updated_at": "2026-12-29T16:01:35.217Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -23408,18 +23408,19 @@
     "bongkar": {
       "word": "bongkar",
       "status": "active",
-      "updated_at": "2026-12-29T04:15:30.779Z",
+      "updated_at": "2026-12-29T15:42:10.578Z",
       "display": "bongkar",
       "cn": "卸货；拆卸",
       "root": "bongkar",
       "root_cn": "拆开；卸下；翻出",
-      "last_wrong": "2026-11-18T14:21:00.441Z",
-      "last_review": "2026-11-29T14:55:46.796Z",
+      "last_wrong": "2026-12-29T15:42:10.578Z",
+      "last_review": "2026-12-29T15:42:10.578Z",
       "reasons": [
-        "memory_dont"
+        "memory_dont",
+        "quick_wrong"
       ],
-      "wrong_count": 1,
-      "right_streak": 3
+      "wrong_count": 2,
+      "right_streak": 0
     },
     "terima": {
       "word": "terima",
@@ -29882,7 +29883,7 @@
       "root": "patok",
       "root_cn": "桩子；界桩",
       "last_wrong": "2026-11-18T14:18:20.561Z",
-      "last_review": "2026-11-29T14:55:40.706Z",
+      "last_review": "2026-12-29T15:42:01.878Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -29890,7 +29891,7 @@
         "memory_fuzzy"
       ],
       "wrong_count": 1,
-      "right_streak": 3
+      "right_streak": 4
     },
     "rempah-rempah": {
       "word": "rempah-rempah",
@@ -30058,7 +30059,7 @@
       "root": "cerdik",
       "root_cn": "机灵，有计谋",
       "last_wrong": "2026-12-28T13:47:46.958Z",
-      "last_review": "2026-12-28T13:47:46.958Z",
+      "last_review": "2026-12-29T15:41:46.355Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -30067,7 +30068,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "berbaris": {
       "word": "berbaris",
@@ -33426,7 +33427,7 @@
       "root": "bunyi",
       "root_cn": "声音；响",
       "last_wrong": "2026-11-20T05:08:23.338Z",
-      "last_review": "2026-11-29T14:55:53.412Z",
+      "last_review": "2026-12-29T15:42:24.645Z",
       "source": "每日学习高频句子",
       "source_date": "2026-11-19",
       "session": "08:00",
@@ -33435,7 +33436,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 3
+      "right_streak": 4
     },
     "pintas": {
       "word": "pintas",
@@ -33497,14 +33498,14 @@
       "updated_at": "2026-11-29T14:55:55.961Z",
       "display": "judi",
       "cn": "赌博",
-      "last_review": "2026-11-29T14:55:55.895Z",
+      "last_review": "2026-12-29T15:42:29.658Z",
       "source": "泛读",
       "source_date": "2026-11-19",
       "reasons": [
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 3
+      "right_streak": 4
     },
     "belah": {
       "word": "belah",
@@ -34263,12 +34264,12 @@
       "root": "temu",
       "root_cn": "遇见；碰面",
       "last_wrong": "2026-12-28T14:24:21.793Z",
-      "last_review": "2026-12-28T14:24:21.793Z",
+      "last_review": "2026-12-29T15:41:49.095Z",
       "reasons": [
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "memuji": {
       "word": "memuji",
@@ -34290,7 +34291,10 @@
       "status": "active",
       "updated_at": "2026-12-29T04:24:04.637Z",
       "display": "usul",
-      "cn": "建议",
+      "cn": "提议；建议",
+      "root": "usul",
+      "root_cn": "提议；建议",
+      "last_review": "2026-12-29T15:41:51.849Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-29",
       "session": "08:00",
@@ -34298,7 +34302,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 0
+      "right_streak": 1
     },
     "reda": {
       "word": "reda",
