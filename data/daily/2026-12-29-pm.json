@@ -1,0 +1,312 @@
+{
+  "date": "2026-12-29",
+  "session": "pm",
+  "time": "18:00",
+  "day": 130,
+  "title": "18:00 晚课｜Traktir Makan, Tapi Harus Cabut Duluan · 说好请客，却得先走",
+  "write_status": "lesson_complete",
+  "new_words": [
+    "traktir",
+    "cabut",
+    "usul"
+  ],
+  "vocab": [
+    {
+      "word": "traktir",
+      "display": "traktir",
+      "audio_text": "traktir",
+      "cn": "请客；买单（正式：mentraktir）",
+      "en": "treat someone (pay for food/drinks)",
+      "root": "traktir",
+      "root_cn": "请客；款待",
+      "formation": "基础动词词根；口语常说 aku yang traktir / traktir kopi，正式主动形为 mentraktir，被动 ditraktir。",
+      "example": "Hari ini aku yang traktir kopi, besok kita patungan makan.",
+      "example_cn": "今天咖啡我请客，明天我们 AA 一起吃饭。",
+      "synonym_note": "traktir 指主动请别人吃喝；patungan 指大家一起 AA 分摊费用。",
+      "usage_note": "发工资或想请朋友吃喝时常说：Nanti aku yang traktir, ya!",
+      "everyday": "日常口语常直接用 traktir；正式表达用 mentraktir。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "cabut",
+      "display": "cabut",
+      "audio_text": "cabut",
+      "cn": "先走；闪人（口语；正式：pergi lebih dulu）",
+      "en": "head out; leave early (informal)",
+      "root": "cabut",
+      "root_cn": "拔出；离开（口语引申）",
+      "formation": "动词词根，原义“拔出”；日常口语常说 cabut duluan（先走一步）、mau cabut（准备走）。",
+      "example": "Aku cabut duluan ya, soalnya besok harus masuk kerja pagi.",
+      "example_cn": "我先走一步啊，因为明天一早得去上班。（soalnya = karena）",
+      "synonym_note": "cabut 是熟人之间的轻松口语；正式场合或对上司告别用 pamit 或 pulang duluan。",
+      "usage_note": "聚会提前离开时常说：Sori, aku cabut duluan, ya.",
+      "everyday": "朋友间口语说 cabut duluan；正式说法用 pergi lebih dulu 或 pamit。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "usul",
+      "display": "usul",
+      "audio_text": "usul",
+      "cn": "提议；建议",
+      "en": "suggestion; proposal",
+      "root": "usul",
+      "root_cn": "提议；建议",
+      "formation": "基础名词/词根；主动形 mengusulkan（提出建议），名词形 usulan。搭配：punya usul、usul bagus。",
+      "example": "Dia setuju dengan usul itu agar tidak mengecewakan pelanggan.",
+      "example_cn": "他同意那个提议，以免让顾客失望。",
+      "synonym_note": "usul 偏具体的方案或提议；saran 偏给别人的劝告或改进建议，日常常可互换。",
+      "usage_note": "聊天征求大家想法时常问：Kamu punya usul nggak?",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "cerdik",
+      "display": "cerdik",
+      "audio_text": "cerdik",
+      "cn": "机灵；会想巧办法（有时带点狡黠）",
+      "en": "clever; resourceful; shrewd",
+      "root": "cerdik",
+      "root_cn": "机灵；有计谋",
+      "formation": "基础形容词。搭配：cara yang cerdik（巧妙的办法）、ide cerdik、orang yang cerdik。",
+      "example": "Cara itu cerdik sekali untuk menyelesaikan masalah tanpa antre lama.",
+      "example_cn": "那个办法很机灵，不用排长队就把问题解决了。",
+      "synonym_note": "cerdik 偏“机灵、会想巧招”，有时略带小聪明；pintar / cerdas 泛指聪明、学习能力强。",
+      "usage_note": "夸朋友想出省事又管用的点子时，可以说：Wah, cerdik banget!",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "peran",
+      "display": "peran",
+      "audio_text": "peran",
+      "cn": "角色；作用",
+      "en": "role; part",
+      "root": "peran",
+      "root_cn": "角色",
+      "formation": "基础名词；衍生 peranan（作用）、berperan（扮演/发挥作用）。搭配：punya peran、bagi peran。",
+      "example": "Artikel itu membahas peran penting tidur cukup bagi kesehatan.",
+      "example_cn": "那篇文章讨论了充足睡眠对健康的重要作用。",
+      "synonym_note": "peran 可指分工角色或影响作用；tugas 指具体分配到的任务事项。",
+      "usage_note": "团队或朋友分工时常说：Kita bagi peran aja biar cepat.",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Malam ini kamu dan Nadia berencana makan bakmi dekat kantor bersama teman kerja. Nadia sedang senang karena baru gajian dan ingin mentraktir semua orang. Sebelum pulang kerja, kalian mengobrol singkat untuk mengatur pesanan makan malam.",
+    "cn": "今晚你和娜迪娅打算和同事一起去公司附近吃鸡肉面。娜迪娅因为刚发工资很高兴，想请大家吃饭。下班前，你们俩简短聊了几句，安排晚餐的点餐。"
+  },
+  "dialogue": {
+    "title": "Rencana Makan Bakmi · 鸡肉面小聚安排",
+    "lines": [
+      {
+        "speaker": "Nadia",
+        "id": "Jam tujuh nanti jadi makan bakmi bareng, kan? Aku yang traktir!",
+        "cn": "一会儿七点一起吃鸡肉面还作数吧？我请客！（bareng = bersama，kan = 确认语气词，traktir = mentraktir）"
+      },
+      {
+        "speaker": "你",
+        "id": "Serius nih? Jangan kamu sendiri, mending kita patungan aja.",
+        "cn": "真的吗？别光让你一个人出，我们不如 AA 分摊吧。（nih = 语气词，mending = lebih baik，patungan = AA/分摊，aja = saja）"
+      },
+      {
+        "speaker": "Nadia",
+        "id": "Nggak apa-apa, mumpung baru gajian. Kamu punya usul mau pesan minuman apa?",
+        "cn": "没关系，趁刚发工资嘛。你有什么建议，想点什么饮料？（nggak = tidak）"
+      },
+      {
+        "speaker": "你",
+        "id": "Sori, aku nggak jadi ikut sampai selesai, soalnya aku ketiban tugas mendadak.",
+        "cn": "抱歉，我没法待到最后了，因为我突然摊上了一个任务。（sori = maaf，soalnya = karena，ketiban = 突然摊上）"
+      },
+      {
+        "speaker": "Nadia",
+        "id": "Masa sih? Kok mendadak? Jangan ngeles, ya!",
+        "cn": "不会吧？怎么这么突然？别找借口啊！（masa sih = 不会吧，kok = 怎么，ngeles = 找借口推脱）"
+      },
+      {
+        "speaker": "你",
+        "id": "Beneran, waktunya udah kepepet. Aku mampir sebentar, terus jam delapan cabut duluan.",
+        "cn": "真的，时间已经很紧了。我过去待一会儿，然后八点先走。（beneran = benar-benar，udah = sudah，kepepet = 时间紧迫，cabut = 离开/闪人，正式：pergi lebih dulu）"
+      },
+      {
+        "speaker": "Nadia",
+        "id": "Ya udah, nasib deh. Kita bagi peran aja: aku cari meja, kamu catat pesanan.",
+        "cn": "行吧，没办法啦。我们分一下工吧：我找位子，你记点单。（ya udah = ya sudah，deh = 语气词）"
+      },
+      {
+        "speaker": "你",
+        "id": "Oke, biar cepat, aku kumpulin pesanan di grup terus kirim duluan.",
+        "cn": "好，为了快一点，我在群里把点单收齐再提前发过去。（biar = supaya，kumpulin = kumpulkan）"
+      },
+      {
+        "speaker": "Nadia",
+        "id": "Wah, cerdik juga! Mending pesan lewat grup daripada nanti antre lama.",
+        "cn": "哇，真机灵！先在群里点单，总比待会儿排长队好。"
+      },
+      {
+        "speaker": "你",
+        "id": "Sip, aku urus dulu!",
+        "cn": "好的，我先弄着！（sip = 好的）"
+      }
+    ],
+    "twist": 3,
+    "practice": {
+      "role": "你",
+      "lines": [
+        {
+          "speaker": "Nadia",
+          "id": "Nanti malam jadi kumpul makan bakmi jam tujuh, kan?",
+          "cn": "今晚七点一起吃鸡肉面还作数吧？"
+        },
+        {
+          "speaker": "你",
+          "id": "Serius nih? Kita patungan aja, jangan kamu sendiri.",
+          "cn": "真的吗？我们 AA 就行，别光让你一个人出。（nih = 语气词，aja = saja）",
+          "intent_cn": "惊讶确认对方请客，并提议大家 AA 分摊",
+          "keywords": [
+            "patungan",
+            "jangan kamu sendiri"
+          ]
+        },
+        {
+          "speaker": "Nadia",
+          "id": "Nggak apa-apa, mumpung gajian. Mau pesan minum apa?",
+          "cn": "没关系，趁刚发工资。你想点什么饮料？"
+        },
+        {
+          "speaker": "你",
+          "id": "Sori, aku nggak jadi ikut lama, soalnya ada tugas kantor mendadak.",
+          "cn": "抱歉，我待不了太久了，因为临时有公司任务。（sori = maaf，soalnya = karena）",
+          "intent_cn": "道歉说明自己待不了太久，交代临时有公司任务",
+          "keywords": [
+            "Sori",
+            "nggak jadi",
+            "soalnya"
+          ]
+        },
+        {
+          "speaker": "Nadia",
+          "id": "Masa sih? Jadi kamu jam berapa pulang?",
+          "cn": "不会吧？那你几点回去？"
+        },
+        {
+          "speaker": "你",
+          "id": "Aku mampir sebentar, jam delapan harus cabut duluan, ya.",
+          "cn": "我过去坐一会儿，八点得先走了啊。",
+          "intent_cn": "告诉对方自己会先过去坐一会儿，八点先走",
+          "keywords": [
+            "mampir sebentar",
+            "cabut duluan"
+          ]
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "prompt_id": "Warung bakminya ternyata tutup malam ini. Mending pindah ke kedai kopi sebelah kantor aja gimana?",
+      "task": "新情况：Nadia 说那家鸡肉面馆今晚休息，想改去公司旁边的咖啡铺。请回应改地点、说明你仍要八点先走，并给出一个具体安排。",
+      "hints": [
+        "Aku setuju",
+        "cabut jam delapan",
+        "usul"
+      ],
+      "frame": "Aku setuju ……, tapi aku tetap …… jam delapan. Usulku, mending …… daripada …….",
+      "reference_answer": "Aku setuju pindah ke kedai kopi sebelah kantor, tapi aku tetap harus cabut jam delapan. Usulku, mending kita pesan makan dulu di grup daripada nanti nunggu lama.",
+      "reference_cn": "我同意换去公司旁边的咖啡铺，不过我还是得八点先走。我的建议是，我们不如先在群里点好餐，总比到时候等太久好。（nunggu = menunggu）"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "target": "traktir",
+        "prompt": "Hari ini Sinta baru gajian dan senang sekali, jadi dia mau ___ makan siang untuk teman-teman kantor.",
+        "options": [
+          "tagih",
+          "traktir",
+          "pinjam",
+          "tolak"
+        ],
+        "answer_index": 1,
+        "answer": "traktir",
+        "explain": "B 正确：发工资后主动请同事吃午饭用 traktir。tagih 是催款，pinjam 是借，tolak 是拒绝。"
+      },
+      {
+        "type": "choice",
+        "target": "cerdik",
+        "prompt": "Tempat parkir mal sudah penuh, tetapi Dimas punya ide yang ___: parkir di stasiun lalu jalan kaki sebentar.",
+        "options": [
+          "cerdik",
+          "ceroboh",
+          "lambat",
+          "bingung"
+        ],
+        "answer_index": 0,
+        "answer": "cerdik",
+        "explain": "A 正确：车位满了改停车站再走过去，是机灵的巧办法，用 cerdik。ceroboh 是粗心，lambat 是慢，bingung 是困惑。"
+      },
+      {
+        "type": "fill",
+        "target": "cabut",
+        "prompt": "填空：Sori ya, aku harus ___ duluan karena ada urusan di rumah.（先走；闪人，口语）",
+        "answer": "cabut",
+        "explain": "cabut 是熟人间轻松的“先走、闪人”，正式告别可用 pamit 或 pulang duluan。"
+      },
+      {
+        "type": "order",
+        "target": "peran",
+        "prompt": "按照中文排列：我觉得他在团队里的作用非常重要。",
+        "tokens": [
+          "Menurutku,",
+          "peran",
+          "dia",
+          "di",
+          "tim",
+          "sangat",
+          "penting."
+        ],
+        "answer": "Menurutku, peran dia di tim sangat penting.",
+        "answer_cn": "我觉得他在团队里的作用非常重要。",
+        "explain": "先说 Menurutku，再用 peran dia 作主语，di tim 放在 sangat penting 前面。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "traktir",
+      "cabut",
+      "usul"
+    ],
+    "patterns": [
+      {
+        "pattern": "Sori, … nggak jadi …, soalnya …",
+        "cn": "抱歉，……去不成/做不成了，因为……（口语）",
+        "example": "Sori, aku nggak jadi ikut sampai selesai, soalnya aku ketiban tugas mendadak.",
+        "example_cn": "抱歉，我没法待到最后了，因为我突然摊上了一个任务。（sori = maaf，soalnya = karena，ketiban = 突然摊上）",
+        "function": "invite-change"
+      },
+      {
+        "pattern": "Mending … daripada …",
+        "cn": "……总比……好；与其……不如……（口语）",
+        "example": "Mending pesan lewat grup daripada nanti antre lama.",
+        "example_cn": "先在群里点单，总比待会儿排长队好。（mending = lebih baik）",
+        "function": "comfort-persuade"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "friends",
+    "day_role": "core"
+  }
+}
