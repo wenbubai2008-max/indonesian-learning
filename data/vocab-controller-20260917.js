@@ -119,6 +119,13 @@
     if(Array.isArray(window.SECONDARY_MASTER_VOCAB_DB)||Array.isArray(window.MASTER_VOCAB_SECONDARY_DB))return;
     await loadScript('data/master-vocab-secondary.js?v=20261228');
   }
+  let additionalAdmissions=[];
+  async function ensureAdditionalAdmissions(){
+    const response=await fetch('data/learning-runtime.json',{cache:'no-cache'});
+    if(!response.ok)throw Error('统一词库索引加载失败');
+    const rt=await response.json();
+    additionalAdmissions=Array.isArray(rt.additional_admissions)?rt.additional_admissions:[];
+  }
   function dailyUnifiedObjects(){
     const byWord=new Map();
     const put=(raw,tag)=>{
@@ -149,6 +156,7 @@
     (Array.isArray(window.DAILY_VOCAB_DB)?window.DAILY_VOCAB_DB:[]).forEach(x=>put(x,'每日学习'));
     (window.MASTER_VOCAB_OBJECTS||masterObjects()).forEach(x=>put(x,'原始词汇来源'));
     (window.SECONDARY_MASTER_VOCAB_DB||window.MASTER_VOCAB_SECONDARY_DB||[]).forEach(x=>put(x,'BIPA 导入'));
+    additionalAdmissions.forEach(x=>put({word:x[0],cn:x[1],categories:[]},(x[2]||[]).includes('theme')?'已批准主题':'主动陌生词'));
     return [...byWord.values()];
   }
   function sourceFor(key=activeKey){
@@ -312,7 +320,7 @@
     key=canonicalKey(key);const mySeq=++switchSeq,lv=bipaLevelForKey(key);
     if((key==='daily'||key==='personal')&&window.SiteResources){
       if($('dbStatus'))$('dbStatus').textContent=labelFor(key)+' · 正在加载…';
-      try{await Promise.all([window.SiteResources.ensureDailyVocab(),ensureSecondaryData()]);}catch(e){
+      try{await Promise.all([window.SiteResources.ensureDailyVocab(),ensureSecondaryData(),ensureAdditionalAdmissions()]);}catch(e){
         if(mySeq===switchSeq){if($('dbStatus'))$('dbStatus').textContent='个人词库加载失败，请重新选择重试';const select=$('librarySelect');if(select)select.value=activeKey;}
         return [];
       }

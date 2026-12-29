@@ -83,10 +83,29 @@ t('A2 taught words without weakness record default to active in review_pool',()=
  assert.ok(base.review_pool.every(r=>{const w=key(r[0]);return taught.has(w)&&(!wk.has(w)||(unifiedStatusForRecord(weak[w])==='active'));}),'all review_pool rows are active or taught-no-record');
 });
 
+t('All three live practice modes and extensive reading share the complete eligible taught set',()=>{
+ const app={localStorage:{getItem:()=>null,setItem:()=>{}},addEventListener:()=>{},dispatchEvent:()=>{}};
+ const weak=rd('data/weakness-sync.json').words;
+ const {unifiedStatusForRecord}=require('./unified-status');
+ app.WeaknessPool={all:()=>Object.entries(weak).map(([word,r])=>({...r,word})),unifiedStatusForRecord};
+ const ctx={window:app,CustomEvent:function(){},Date,Intl};vm.createContext(ctx);
+ vm.runInContext(fs.readFileSync(dailyFile,'utf8'),ctx);
+ vm.runInContext(fs.readFileSync(path.join(repo,'data/vocab-study-coach.js'),'utf8'),ctx);
+ const expected=base.review_pool.map(x=>key(x[0])).sort();
+ const coach=app.VocabStudyCoach;
+ assert.deepEqual(Array.from(coach.baseWords(),x=>key(x.word)).sort(),expected);
+ for(const mode of ['quick','auto','listen']){
+   assert.ok(coach.candidates(mode,Date.now()).every(x=>expected.includes(key(x.word))),mode+' must never score outside the unified eligible set');
+   for(const w of expected)assert.ok(coach.status(mode,w,Date.now()),mode+' must recognize every taught active identity');
+ }
+ assert.equal(require('./reading-review').readingReview({date:'2026-12-30',runtime:base}).pool_size,expected.length);
+});
 t('A3 recurrence_pool holds only pending-review words and never overlaps review_pool',()=>{
  const taught=new Set(taughtKeys()),weak=rd('data/weakness-sync.json').words,wk=Object.fromEntries(Object.keys(weak).map(x=>[key(x),weak[x]]));
  const rows=base.recurrence_pool;
- assert.ok(rows.length<=500);
+ assert.equal(rows.length,0);
+ assert.equal(base.review_pool.length,base.stats.review_pool_total_full);
+ assert.equal(base.new_pool.length,base.stats.new_pool_total_full);
  assert.equal(base.stats.recurrence_pool_exposed,rows.length);
  const inReview=new Set(base.review_pool.map(r=>key(r[0])));
  for(const r of rows){
@@ -99,9 +118,16 @@ t('A3 recurrence_pool holds only pending-review words and never overlaps review_
  }
  const newPool=new Set(base.new_pool.map(key));
  assert.ok(rows.every(r=>!newPool.has(key(r[0]))),'no new word');
- assert.equal(rows.length,Math.min(500,base.stats.recurrence_pool_total_full));
+ assert.equal(rows.length,base.stats.recurrence_pool_total_full);
 });
 
+t('History-only records stay held, and all three modes share full taught-active coverage',()=>{
+ const audit=rd('data/learning-pool-audit.json'),held=audit.historical_unadmitted_active;
+ assert.equal(held.length,base.stats.historical_unadmitted_active);
+ const eligible=new Set([...base.new_pool,...base.review_pool.map(r=>r[0])].map(key));
+ assert.ok(held.every(r=>r[5]==='hold_no_current_admission'&&!eligible.has(key(r[0]))));
+ assert.equal(base.personal_bank.total,base.personal_bank.active+base.personal_bank.mastered+base.personal_bank.excluded);
+});
 t('B reactivated untaught primary and secondary words both enter new_pool without phase gating',()=>{
  const taught=new Set(taughtKeys());
  const pWord=[...primary].find(w=>!taught.has(w));
@@ -117,11 +143,14 @@ t('B reactivated untaught primary and secondary words both enter new_pool withou
  wk.words[sWord]={word:sWord,status:'active',reasons:['bipa_secondary_dont']};
  fs.writeFileSync(wkPath,JSON.stringify(wk));
  const stale=rd('data/learning-runtime.json');assert.ok(!stale.new_pool.map(key).includes(pWord),'stale runtime has not yet seen new marks');
- wk.words.zzfixture={word:'zzfixture',status:'active',cn:'测试词',reasons:['manual_unknown']};fs.writeFileSync(wkPath,JSON.stringify(wk));
+ wk.words.zzfixture={word:'zzfixture',status:'active',cn:'测试词',reasons:['manual_unknown']};
+ wk.words.zzhistory={word:'zzhistory',status:'active',cn:'历史词',reasons:['memory_dont']};fs.writeFileSync(wkPath,JSON.stringify(wk));
  const rt=build();assert.equal(rt.active_master_pool,'unified_personal');assert.ok(rt.unfamiliar_new_pool.includes('zzfixture'));assert.equal(rt.stats.unfamiliar_new_pool_total_full,rt.unfamiliar_new_pool.length);
  const np=new Set(rt.new_pool.map(key));
  assert.ok(np.has(pWord),'reactivated untaught primary word enters new_pool regardless of legacy handoff phase');
  assert.ok(np.has(sWord),'untaught secondary word enters new_pool');
+ assert.ok(!np.has('zzhistory'),'historical memory label alone cannot revive retired corpus');
+ assert.ok(rt.additional_admissions.some(r=>r[0]==='zzfixture'),'user-approved new word enters personal index before teaching');
  markTaught([pWord,sWord]);
  const rt2=build();
  const np2=new Set(rt2.new_pool.map(key));

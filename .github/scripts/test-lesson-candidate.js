@@ -1,5 +1,13 @@
 'use strict';
-const {validate}=require('./validate-lesson-candidate');
+const {validate,quizTargetEligible}=require('./validate-lesson-candidate');
+const assert=require('node:assert/strict');
+const eligibleQuizWords=new Set(['anak-anak','nggak usah','niat','belajar']);
+assert.equal(quizTargetEligible({target:'anak-anak',answer:'Anak-anaknya datang.'},eligibleQuizWords),true);
+assert.equal(quizTargetEligible({target:'nggak usah',answer:'Nggak usah khawatir.'},eligibleQuizWords),true);
+assert.equal(quizTargetEligible({target:'niat',options:['niat','belajar'],answer_index:1},eligibleQuizWords),false);
+assert.equal(quizTargetEligible({target:'mastered',answer:'mastered'},eligibleQuizWords),false);
+assert.equal(quizTargetEligible({target:'niat',answer:'berniat'},eligibleQuizWords),false);
+
 const runTests=function runTests(validate){
  const clone=x=>JSON.parse(JSON.stringify(x)),day="2026-09-28",wctext=Array(85).fill("Saya").join(" ");
  const card=(w)=>({word:w,display:w,audio_text:w,cn:"中文",en:"English",root:w,root_cn:"词根",formation:"派生词形",example:"Saya ingin belajar.",example_cn:"我想学习",synonym_note:"与近义词辨析",usage_note:"练习中",source_group:"review",is_new:false,is_oral_new:false});

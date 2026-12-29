@@ -8,9 +8,19 @@ const TWP=require('./theme-word-pool');
 const {lessonDay}=require('./lesson-day');
 // Allow Indonesian attached possessives/particles, e.g. niatnya, without substring matches.
 const hasMember=(txt,w)=>{
- const text=' '+String(txt||'').toLowerCase().split(/[^a-z]+/).join(' ')+' ';
+ const tokens=v=>String(v||'').toLowerCase().split(/[^a-z]+/).filter(Boolean).join(' ');
+ const text=' '+tokens(txt)+' ';
+ w=tokens(w);if(!w)return false;
  return ['', 'nya','ku','mu','lah','kah','pun'].some(s=>text.includes(' '+w+s+' '));
 };
+// Only a real correct answer may demonstrate a selected vocabulary target.
+function quizTargetEligible(q,allowed){
+ const target=String(q?.target||'').trim().toLowerCase();
+ if(!target||!allowed.has(target))return false;
+ const options=Array.isArray(q?.options)?q.options:[];
+ const answer=options.length&&Number.isInteger(q?.answer_index)?options[q.answer_index]:q?.answer;
+ return typeof answer==='string'&&hasMember(answer,target);
+}
 // data/theme-words.json, read once per process; a missing / broken file means no theme-word rule (null).
 let THEME_WORDS_CACHE;
 function loadThemeWords(){if(THEME_WORDS_CACHE===undefined){try{THEME_WORDS_CACHE=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','data','theme-words.json'),'utf8'))}catch(e){THEME_WORDS_CACHE=null}}return THEME_WORDS_CACHE}
@@ -105,6 +115,7 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
   const canonicalDay=lessonDay(index,date);
   if(canonicalDay!==null)check(lesson.day===canonicalDay,"DAY_MISMATCH","Expected index-derived Day "+canonicalDay);
   const newPool=new Set(ws(runtime.new_pool)),dont=new Set(ws(runtime.new_pool_dont)),fuzzy=new Set(ws(runtime.new_pool_fuzzy)),unclassified=new Set(ws(runtime.new_pool_unclassified)),reviewPool=new Set(ws(runtime.review_pool)),oral=new Set(ws(runtime.oral_new_pool)),oralDont=new Set(ws(runtime.oral_new_pool_dont));
+  const unifiedQuiz=!!runtime.personal_bank&&typeof rules.quiz_target_eligibility_from==="string"&&date>=rules.quiz_target_eligibility_from;
   const pool=(w,set,code)=>check(set.has(w),code,"Ineligible word: "+w);
   const vocab=Array.isArray(lesson.vocab)?lesson.vocab:[],vw=vocab.map(v=>word(v));
   check(vw.length===vocab.length&&vw.every(Boolean)&&new Set(vw).size===vw.length,"CORE_WORDS_INVALID","Core vocab must have non-empty, unique identities");
@@ -217,7 +228,7 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
           if(!Number.isInteger(q.answer_index)||q.answer_index<0||q.answer_index>=q.options.length)return false;
           const a=q.options[q.answer_index];
           const target=q.target;
-          return cwSet.has(norm(target))&&norm(target)===norm(a)&&str(q.explain)&&!norm(stem).includes(norm(a));
+          return cwSet.has(norm(target))&&norm(target)===norm(a)&&str(q.explain)&&!norm(stem).includes(norm(a))&&(!unifiedQuiz||newPool.has(norm(target))||reviewPool.has(norm(target)));
         }),"AM_CONFUSABLE_INVALID","confusable_pair.checks: 2-3 items {question (no answer leak), options (2-3), answer_index, target (in words), explain}");
       }
     }else{
@@ -403,6 +414,31 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
       ww.forEach(w=>{check(weekSet.has(w),"PHASE_WEEKLY_TEST","Weekly test word not in this week's lessons: "+w);check(qtext.includes(w),"PHASE_WEEKLY_TEST","Weekly test word is not tested by any question: "+w)});
     }
   }
+  if(unifiedQuiz&&session==='pm'){
+    const shape=RP.pmTestShape(phase,date,themes);
+    const isWeekly=shape.choice===4&&shape.fill===3&&shape.order===2;
+    const test=lesson.daily_test,questions=Array.isArray(test?.questions)?test.questions:[];
+    const active=new Set([...reviewPool,...newPool]);
+    const own=new Set(vw.filter(w=>active.has(w)));
+    let allowed=own;
+    if(isWeekly){
+      const start=new Date(Date.parse(date+'T00:00:00Z')-6*86400000).toISOString().slice(0,10);
+      const week=new Set([...own]);
+      for(const h of [...(Array.isArray(reviewHistory)?reviewHistory:[]),sameDayAm].filter(Boolean))
+        if(h.date>=start&&h.date<=date)[...ws(h.vocab),...ws(h.review_vocab),...ws(h.cycle_vocab)].forEach(w=>{if(active.has(w))week.add(w)});
+      const wanted=ws(test?.week_words);
+      allowed=new Set(wanted.filter(w=>week.has(w)));
+      for(const w of wanted)check(allowed.has(w),'QUIZ_TARGET_INELIGIBLE','Weekly target is not active and taught this week: '+w);
+      for(const w of wanted)check(questions.some(q=>quizTargetEligible({...q,target:w},allowed)),'QUIZ_TARGET_NOT_TESTED','Weekly target not in genuine correct answer: '+w);
+    }
+    questions.forEach((q,i)=>check(quizTargetEligible(q,allowed),'QUIZ_TARGET_INELIGIBLE','PM question '+(i+1)+' must declare a current eligible target present in its correct answer'));
+  }
+  // An ordinary AM reading comprehension item remains an understanding question; the two vocabulary items
+  // already carry the stricter current-lesson target contract. Any additional explicit target must also be eligible.
+  if(unifiedQuiz&&session==='am'){
+    const own=new Set([...vw,...ws(lesson.review_vocab)].filter(w=>newPool.has(w)||reviewPool.has(w)));
+    (Array.isArray(lesson.quiz)?lesson.quiz:[]).filter(q=>q?.target).forEach((q,i)=>check(quizTargetEligible(q,own),'QUIZ_TARGET_INELIGIBLE','AM vocabulary question must target an active/new word of this lesson'));
+  }
   // Today's focus: chosen from this lesson only; it adds no words and no tasks.
   {
     const lf=lesson.lesson_focus,from=focusRequiredFrom||FOCUS_REQUIRED_FROM;
@@ -471,7 +507,7 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
           const choices=Array.isArray(q.options)&&Number.isInteger(q.answer_index)&&q.answer_index>=0&&q.answer_index<q.options.length;
           const answer=choices?q.options[q.answer_index]:['fill','order'].includes(q.type)?q.answer:null;
           if(!str(answer))return false;
-          return g.words.some(w=>hasMember(answer,w)&&(!q.target||hasMember(answer,norm(q.target)))&&g.words.some(other=>other!==w&&hasMember(q.explain,other)));
+          return g.words.some(w=>hasMember(answer,w)&&(!q.target||hasMember(answer,norm(q.target)))&&(!unifiedQuiz||((reviewPool.has(norm(w))||newPool.has(norm(w)))&&norm(q.target)===norm(w)))&&g.words.some(other=>other!==w&&hasMember(q.explain,other)));
         };
         // A distinct genuine quiz item must substantiate each due pair, not metadata or the same item twice.
         const match=(at,used)=>{
@@ -533,5 +569,5 @@ function pmReviewCandidates(date,session,rules,root=process.cwd()){
  if(session!=='pm'||(!cardWeek&&!sweep))return undefined;
  return ()=>require('./rank-review-candidates').main(['--date',date,'--session',session,'--root',root]).eligible_review;
 }
-module.exports={pmReviewCandidates,validate,collectReviewHistory,FOCUS_REQUIRED_FROM,JARGON_FROM};
+module.exports={quizTargetEligible,pmReviewCandidates,validate,collectReviewHistory,FOCUS_REQUIRED_FROM,JARGON_FROM};
 if(require.main===module){try{const a=cli(process.argv.slice(2));if(!a.candidate||!a.date||!a.session)throw Error('--candidate, --date, --session required');const date=a.date;const prev=new Date(Date.parse(date+'T00:00:00Z')-86400000).toISOString().slice(0,10);const lesson=read(a.candidate),index=read(a.index||'data/daily/index.json'),runtime=read(a.runtime||'data/learning-runtime.json'),rules=read(a.rules||'data/learning-pool-rules.json');const result=validate({lesson,index,runtime,rules,expectedDate:date,expectedSession:a.session,sameDayAm:optional(a['same-day-am']||'data/daily/'+date+'-am.json'),previousPm:optional(a['previous-pm']||'data/daily/'+prev+'-pm.json'),getEligibleReview:pmReviewCandidates(date,a.session,rules),reviewHistory:collectReviewHistory(index,date,a.session,p=>read(p))});result.baselineFingerprint=crypto.createHash('sha256').update(JSON.stringify({index,runtime,rules})).digest('hex');console.log(JSON.stringify(result,null,2));process.exitCode=result.ok?0:1}catch(e){console.error(JSON.stringify({ok:false,errors:[{code:'VALIDATOR_INPUT_ERROR',detail:e.message}]}));process.exitCode=2}}

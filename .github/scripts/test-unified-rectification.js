@@ -289,6 +289,7 @@ test('Item 4: Secondary word membership persists across 纳入→已掌握→待
     ...(ctx.window.SECONDARY_MASTER_VOCAB_DB || []).map(x => String(x.word).toLowerCase()),
     ...(ctx.window.DAILY_VOCAB_DB || []).map(x => String(x.word).toLowerCase()),
   ]);
+  for(const row of JSON.parse(fs.readFileSync(path.join(ROOT,"data/learning-runtime.json"),"utf8")).additional_admissions||[])existing.add(String(row[0]).toLowerCase());
   // Pick a word from bipa-level-a1-gz.js not in existing
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'data/bipa-level-a1-gz.js'), 'utf8'), ctx);
   const zlib = require('zlib');

@@ -74,6 +74,7 @@ function loadAllVocab(root = REPO) {
     seed_vocab: 0,
     bipa_import: 0,
     daily_taught: 0,
+    additional_admission: 0,
     weakness_enriched: 0,
     oral_enriched: 0,
     root_families_enriched: 0
@@ -155,7 +156,11 @@ function loadAllVocab(root = REPO) {
     }
   }
 
-  // Metadata-only enrichment (never adds outside/untaught words to pool)
+  const runtime=loadJson(path.join(root,'data/learning-runtime.json'));
+  for(const row of runtime?.additional_admissions||[]){
+    if(row?.[0]){sourceCounts.additional_admission++;upsert(row[0],{cn:row[1]},'additional_admission');}
+  }
+  // Metadata-only enrichment (never adds unadmitted words to pool)
   for (const item of loadJsArray(path.join(root, 'data/oral-vocab-candidates.js'))) {
     if (item && item.word) {
       if (enrichExisting(item.word, { cn: item.cn, en: item.en, root: item.root, oral: item.oral, register: item.register }, 'oral_enriched')) {

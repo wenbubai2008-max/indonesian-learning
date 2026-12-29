@@ -504,7 +504,12 @@ try {
   ok(Array.isArray(runtime.oral_new_pool), 'runtime.oral_new_pool exists');
   const reviewSet = new Set((runtime.review_pool || []).map(x => norm(Array.isArray(x) ? x[0] : x && x.word)).filter(Boolean));
   const focusWords = (runtime.focus_pool || []).map(x => norm(Array.isArray(x) ? x[0] : x && x.word)).filter(Boolean);
-  const newSet = new Set((runtime.new_pool || []).map(x => norm(Array.isArray(x) ? x[0] : x && x.word)).filter(Boolean));
+  const newSet = new Set((runtime.new_pool || []).map(x => norm(Array.isArray(x) ? x[0] : typeof x==="string"?x:x && x.word)).filter(Boolean));
+  if(process.env.GUARD_BASELINE_TREE!=='1'){
+    ok(reviewSet.size===runtime.stats.review_pool_total_full&&runtime.review_pool.length===reviewSet.size,'complete review eligibility has no fixed candidate cap');
+    ok(newSet.size===runtime.stats.new_pool_total_full,'complete new eligibility has no fixed candidate cap');
+    ok(runtime.personal_bank?.total===runtime.personal_bank?.active+runtime.personal_bank?.mastered+runtime.personal_bank?.excluded,'unified bank states partition admitted identities');
+  }
   ok(focusWords.length <= 30, 'runtime.focus_pool stays small (<=30 exposed)');
   ok(focusWords.every(w => reviewSet.has(w)), 'runtime.focus_pool is a subset of review_pool');
   ok(focusWords.every(w => !newSet.has(w)), 'runtime.focus_pool never overlaps new_pool');
@@ -1139,7 +1144,7 @@ try {
       'historical natural recurrence defaults: AM >= 10, PM >= 15; date-effective phase overrides checked separately');
     // 2026-10-15 (user decision): review window doubled (rotation 160) and same-root review groups.
     const rpr=(rules.review_rotation&&rules.review_rotation.review_pool_rotation)||{},rg=(rules.review_rotation&&rules.review_rotation.review_groups)||{};
-    taskOk(Number(rpr.max)===160&&/const REVIEW_ROTATION_MAX=160;/.test(read('.github/scripts/build-learning-runtime.js')),'review window rotation slots = 160 in rules and runtime builder');
+    if(process.env.GUARD_BASELINE_TREE!=='1')taskOk(rpr.complete_eligibility===true&&runtime.review_pool.length===runtime.stats.review_pool_total_full&&runtime.recurrence_pool.length===0,'all active taught words share one complete review and recurrence eligibility set');
     taskOk(rg.enabled===true&&/review_groups:reviewGroups/.test(read('.github/scripts/review-rotation.js'))&&/evaluateGroup/.test(read('.github/scripts/check-recurrence.js')),'same-root review groups: ranker outputs them and check-recurrence enforces one when available');
   }
 

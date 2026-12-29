@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated_at": "2026-12-29T03:41:02.221Z",
+  "generated_at": "2026-12-29T05:55:16.061Z",
   "source_updated_at": "2026-12-29T00:57:20.389Z",
   "personal_bank": {
-    "total": 1665,
+    "total": 1675,
+    "active": 930,
     "mastered": 643,
-    "active": 920,
     "excluded": 102
   },
   "pre_taught_mastered": 330,
@@ -144,18 +144,18 @@
     }
   ],
   "definitions": {
-    "personal_bank": "统一个人词库（主词库+第二词库+每日已学词去重）及三状态统计",
+    "personal_bank": "唯一派生词汇索引（已学、历史入库、已批准主题、主动陌生词）去重及三状态统计",
     "taught_total": "已正式进入每日学习词库的去重词数",
     "confirmed_mastered": "已正式学习且统一状态为mastered",
     "needs_reinforcement": "已正式学习且统一状态仍为active",
     "excluded_from_training": "主动退出所有训练，不属于真实掌握",
     "unverified": "历史兼容字段，三状态模型下固定为0",
     "mastery_percent": "confirmed_mastered / taught_total；仅表示已学词中的确认掌握比例",
-    "primary_taught_unique": "977主词库中已经正式进入每日学习的去重词数",
-    "primary_unlearned_total": "977主词库中尚未正式进入每日学习的词数",
+    "primary_taught_unique": "原始词汇来源中已经正式进入每日学习的去重词数",
+    "primary_unlearned_total": "原始词汇来源中尚未正式进入每日学习的词数",
     "primary_coverage_percent": "primary_taught_unique / primary_master_total",
-    "primary_eligible_new_total": "977主词库尚未学习词中，当前同时满足新词资格规则的数量",
-    "secondary_eligible_new_total": "第二词库中当前符合新词资格且尚未正式学习的数量",
+    "primary_eligible_new_total": "原始词汇来源尚未学习词中，当前同时满足新词资格规则的数量",
+    "secondary_eligible_new_total": "BIPA导入词中当前符合新词资格且尚未正式学习的数量",
     "eligible_new_total": "当前合法待学新词总候选数（含主题新词、陌生词及重新激活词）",
     "active_master_pool": "统一个人词库，不按来源或待学余量切换",
     "review_phase": "复习阶段是否已生效（data/review-phase.json），以及待强化词按已确认目标（data/vocab-goals.json）的分布；只用于显示"

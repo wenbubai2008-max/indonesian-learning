@@ -45,3 +45,5 @@ node .github/scripts/rank-confusable-pairs.js --date D --session pm
 4. **唯一发布流程**：按 `COMMON.md` §2 与 `docs/LESSON-RECOVERY.md`，在 `lesson-release-YYYY-MM-DD-pm` 只写 `data/daily/D-pm.json`，一次性 push，REST 开/复用唯一 PR（正文独立一行 `AUTO_PUBLISH_LESSON=1`），不自行合并。深讲已于 2026-11-10 取消（`docs/tasks/DEEP-TEACH.md` 仅历史）。
 5. **验收（轮询 ≤40 分钟）**：确认 main 课程与 index、PR merged、`RELEASE_PREFLIGHT`、`LESSON_RELEASE_PUBLISHED`、Sync、`runtime.lesson_watermark="D 18:00"`、`new_words` 退出 `new_pool`、`lesson-context` 指向次日 08:00 及 Pages success 后报告 `VERIFIED_COMPLETE`。
 6. **简洁中文汇报**：标题/Day、新词/复习词及理由、共享句型由学习者实说位置、复现与搭配检查结果、PR/commit/Pages 状态，以及 `docs/LESSON-QUALITY.md` §8 的**全课跨句逻辑检查**与**第二遍教学审稿**两行。
+
+- 从2026-12-29起，普通晚课每道 daily_test.questions 显式写 target（当课有效词），该词必须在真实正确答案中出现；周日 target 属于 week_words，week_words 中每个词须在本周实际学过且仍具备训练资格，并出现在真实正确答案。到期辨析只在有效课内/周内 target 符合时复用题位，不得强凑。

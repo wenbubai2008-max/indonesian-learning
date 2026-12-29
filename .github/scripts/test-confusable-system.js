@@ -40,7 +40,7 @@ test('A1: Confusable pool covers original source, curated BIPA and taught words 
   assert.strictEqual(s.bipa_catalog, undefined, 'untaught bipa_catalog must not be added to pool');
   assert.strictEqual(s.vocab_715, undefined, 'untaught vocab_715 must not be added to pool');
   assert.strictEqual(s.theme_words, undefined, 'untaught theme_words must not be added to pool');
-  assert.ok(indexData.stats.total_unique_pool > 0 && indexData.stats.total_unique_pool <= (s.seed_vocab ?? s.master_977)+(s.bipa_import ?? s.secondary_191)+s.daily_taught, 'deduplicated pool bounded by actual input counts');
+  assert.ok(indexData.stats.total_unique_pool > 0 && indexData.stats.total_unique_pool <= (s.seed_vocab ?? s.master_977)+(s.bipa_import ?? s.secondary_191)+s.daily_taught+(s.additional_admission||0), 'deduplicated pool bounded by actual input counts');
 });
 
 test('A2: All 4 confusable relation types populated and mechanical junk pairs blocked', () => {
