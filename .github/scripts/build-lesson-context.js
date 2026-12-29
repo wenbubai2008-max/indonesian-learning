@@ -28,8 +28,8 @@ const stamp=(row,session)=>row.date+' '+(session==='am'?'08:00':row.date<'2026-0
 
 function buildLessonContext({index,runtime,rules,load,sourceSha='',reviewPhase,requestedDate,requestedSession}) {
  requireIt(index&&Array.isArray(index.dates)&&runtime&&rules&&typeof load==='function','INPUT_INVALID','Requires index, runtime, rules and an actual lesson loader');
- requireIt(runtime.version===4&&runtime.rules_version===4&&rules.version===4&&runtime.stats?.master_unique===977,
-   'RULE_RUNTIME_MISMATCH','Require version 4 and 977 primary master words');
+ requireIt(runtime.version===4&&runtime.rules_version===4&&rules.version===4&&Number.isSafeInteger(runtime.stats?.master_unique)&&runtime.stats.master_unique>0,
+   'RULE_RUNTIME_MISMATCH','Require version 4 and valid source statistics');
  requireIt(Number.isFinite(Date.parse(runtime.generated_at||'')),'RUNTIME_INVALID','Runtime generated_at invalid');
  const rows=[...index.dates].sort((a,b)=>String(a?.date).localeCompare(String(b?.date))),dates=new Set(),stamps=[];
  for(const row of rows){

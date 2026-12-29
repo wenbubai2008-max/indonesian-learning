@@ -43,19 +43,17 @@
     }catch(e){}
     return {items:taught(),mastered,weak,excluded,quick:read('indo_quick_practice_state',{}),listen:read('indo_listen_stats_v1',{}),auto:read('indo_automation_training_state_v1',{}),requests:read(KNOWN_KEY,{}),recall:recallMap()};
   }
+  function baseEligible(word,src){const s=src||snapshot(),k=norm(word);return s.items.has(k)&&!s.mastered[k]&&!(s.excluded?s.excluded.has(k):root.WeaknessPool?.isExcluded?.(word));}
   function status(mode,word,now=Date.now(),src){
-    const s=src||snapshot(),k=norm(word),item=s.items.get(k);if(!item||!['quick','listen','auto'].includes(mode)||s.mastered[k]||(s.excluded?s.excluded.has(k):root.WeaknessPool?.isExcluded?.(word)))return null;
-    const old=s[mode][k]||s[mode][item.word]||{},mastered=s.mastered[k]||null,weak=s.weak[k]||null;
+    const s=src||snapshot(),k=norm(word),item=s.items.get(k);if(!['quick','listen','auto'].includes(mode)||!baseEligible(word,s))return null;
+    const old=s[mode][k]||s[mode][item.word]||{},weak=s.weak[k]||null;
     let last=0,due=0,level=0,stable=false,kind='new',lastResult='',score=0;
     if(mode==='quick'){
       last=time(old.last);level=Number(old.review_level||0);lastResult=old.last_result||'';
       if(last){due=time(old.review_due)||last+(lastResult==='wrong'?15*60000:Number(old.streak)>=3?48*HOUR:Number(old.streak)===2?20*HOUR:6*HOUR);kind='review'}
-      else if(mastered){due=time(mastered.last_mastered)+30*DAY||0;kind='legacy_stable'}
-      const priorMastered=!!mastered&&time(mastered.last_mastered)>0&&time(old.last_wrong)<=time(mastered.last_mastered);
-      if(priorMastered&&level<3){stable=true;kind='legacy_stable';due=Math.max(due,time(mastered.last_mastered)+30*DAY)}
-      else stable=level>=3;
+      stable=level>=3;
       if(level>=3)kind='stable';
-      score=(lastResult==='wrong'?95:0)+(weak&&weak.reasons&&weak.reasons.includes('quick_wrong')?65:0)+(!last&&!mastered?25:0);
+      score=(lastResult==='wrong'?95:0)+(weak&&weak.reasons&&weak.reasons.includes('quick_wrong')?65:0)+(!last?25:0);
     }else if(mode==='listen'){
       last=time(old.last_at);level=Number(old.review_level||0);lastResult=old.last_result||'';
       if(last){due=time(old.review_due)||last+(lastResult==='wrong'?3*HOUR:Number(old.last_replays)>0||Number(old.last_ms)>3000?5*HOUR:8*HOUR);kind='review'}
@@ -64,17 +62,16 @@
     }else{
       last=time(old.last_at);level=Number(old.stage||1);lastResult=old.last_result||'';
       due=time(old.next_due)||last+(lastResult==='fail'?6*HOUR:20*HOUR);
-      stable=old.status==='stable'||!!mastered&&!last;
-      if(mastered&&!last)due=Infinity;
+      stable=old.status==='stable';
       kind=stable?'stable':last?'review':'new';
       const req=s.requests[k];if(req){due=Number(req.due_at)||time(req.requested_at)+DAY;kind='verification'}
-      score=(lastResult==='fail'?110:0)+(old.status==='active'?55:0)+(weak&&weak.reasons&&weak.reasons.includes('automation_fail')?90:0)+(req?130:0)+(!last&&!mastered?22:0);
+      score=(lastResult==='fail'?110:0)+(old.status==='active'?55:0)+(weak&&weak.reasons&&weak.reasons.includes('automation_fail')?90:0)+(req?130:0)+(!last?22:0);
     }
     // Lesson-end recall (self-report, quick/auto only) counts while it is newer than this skill's own last practice:
     // 想不起来 first, 有点慢 next, 马上想到 lowest. Without recall data (before PR 2 / other device) nothing changes.
     const rc=LANE[mode]&&s.recall&&s.recall[k],recall=rc&&['fail','slow','fast'].includes(rc.result)&&time(rc.at)>last?rc.result:'';
     if(recall==='fail')score+=40;else if(recall==='slow')score+=15;else if(recall==='fast')score-=15;
-    const age=ageDays(item.first,now),lane=!!LANE[mode]&&kind==='new'&&!mastered&&age!=null&&age>=1&&age<=LANE_MAX_AGE;
+    const age=ageDays(item.first,now),lane=!!LANE[mode]&&kind==='new'&&age!=null&&age>=1&&age<=LANE_MAX_AGE;
     const lastToday=last>0&&day(last)===day(now);
     const overdue=due&&due!==Infinity?Math.max(0,Math.floor((now-due)/DAY)):0;
     score+=Math.min(110,overdue*3)+(stable?0:18);
@@ -173,13 +170,13 @@
     const req=s.requests[norm(word)];return Object.assign({},x,{events:ev,ability,requested:!!req,skills:Object.fromEntries(rows.map(y=>[y.mode,y])),note:x.mode==='auto'?'检查看中文说与语境应用':x.mode==='listen'?'检查首次听音识别':'检查选择识别'});
   }
   function requestVerification(word,now=Date.now()){
-    const k=norm(word);if(!taught().has(k))return false;const x=read(KNOWN_KEY,{});x[k]={requested_at:new Date(now).toISOString(),due_at:now+DAY};if(!write(KNOWN_KEY,x))return false;
+    const k=norm(word);if(!baseEligible(k))return false;const x=read(KNOWN_KEY,{});x[k]={requested_at:new Date(now).toISOString(),due_at:now+DAY};if(!write(KNOWN_KEY,x))return false;
     try{root.dispatchEvent(new CustomEvent('vocab-coach-updated',{detail:{word:k}}))}catch(e){}return true;
   }
   function clearRequest(word,at){const k=norm(word),all=read(KNOWN_KEY,{});if(!all[k]||time(at)<Number(all[k].due_at))return;delete all[k];write(KNOWN_KEY,all)}
   const eligible=(word,now=Date.now(),mode='auto')=>{const x=status(mode,word,now);return !!x&&x.ready};
   const eligibleSet=(now=Date.now(),mode='auto')=>new Set(candidates(mode,now).map(x=>norm(x.word)));
-  root.VocabStudyCoach={day,status,candidates,statistics,round,markAnswer,detail,eligible,eligibleSet,supplement:(mode,now=Date.now(),max=10)=>candidates(mode,now).slice(0,max),quickSupplement:(now=Date.now(),max=10)=>candidates('quick',now).slice(0,max),pendingSet:()=>new Set(Object.keys(read(KNOWN_KEY,{}))),requestVerification,clearRequest,newWordCoverage,words:()=>[...taught().values()]};
+  root.VocabStudyCoach={day,status,baseEligible,baseWords:()=>{const s=snapshot();return [...s.items.values()].filter(x=>baseEligible(x.word,s))},candidates,statistics,round,markAnswer,detail,eligible,eligibleSet,supplement:(mode,now=Date.now(),max=10)=>candidates(mode,now).slice(0,max),quickSupplement:(now=Date.now(),max=10)=>candidates('quick',now).slice(0,max),pendingSet:()=>new Set(Object.keys(read(KNOWN_KEY,{}))),requestVerification,clearRequest,newWordCoverage,words:()=>[...taught().values()]};
   root.addEventListener('automation-training-updated',e=>{const d=e&&e.detail||{};if(d.word&&d.state)clearRequest(d.word,d.state.last_at)});
   // No homepage daily plan: each explicit training mode retains its own queue and review dates.
 })(window);

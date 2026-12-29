@@ -11,12 +11,8 @@
   function write(key,value){localStorage.setItem(key,JSON.stringify(value));}
   function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
   function ts(v){if(!v)return 0;if(typeof v==='number')return v;const n=Date.parse(String(v).replace(' ','T'));return Number.isFinite(n)?n:0;}
-  function daysSince(v){const t=ts(v);return t?Math.max(0,Math.floor((Date.now()-t)/DAY)):999;}
   function stateMap(){return parse(STATE_KEY,{});}
   function saveState(s){write(STATE_KEY,s);}
-  function quickState(){return parse('indo_quick_practice_state',{});}
-  function memory(){return parse('indo_mem',{});}
-  function weakMap(){try{return window.WeaknessPool?(typeof window.WeaknessPool.focusMap==='function'?window.WeaknessPool.focusMap():(typeof window.WeaknessPool.activeMap==='function'?window.WeaknessPool.activeMap():{})):{};}catch(e){return {};}}
   function allSources(){return [].concat(window.DAILY_VOCAB_DB||[],window.UNFAMILIAR_VOCAB_DB||[],window.MASTER_VOCAB_OBJECTS||[]);}
   function wordMap(){
     const out={};
@@ -57,67 +53,11 @@
     });
     return out;
   }
-  function memState(mm,word){return mm[word]||mm[norm(word)]||'';}
-  function completedLesson(x){
-    const dates=[];
-    (x&&x.dates||[]).forEach(function(d){d=String(d||'').slice(0,10);if(d&&!dates.includes(d))dates.push(d);});
-    [x&&x.first_seen,x&&x.last_seen].forEach(function(v){const d=String(v||'').slice(0,10);if(d&&!dates.includes(d))dates.push(d);});
-    const sessions=(x&&x.sessions||[]).map(String);
-    return dates.some(function(d){
-      if(!sessions.length)return localStorage.getItem('done_'+d+'_am')==='1'||localStorage.getItem('done_'+d+'_pm')==='1';
-      return sessions.some(function(s){const key=/08:00|早间/.test(s)?'am':(/18:00|19:00|晚间/.test(s)?'pm':'');return key&&localStorage.getItem('done_'+d+'_'+key)==='1';});
-    });
-  }
   function candidateList(){
     if(window.VocabStudyCoach){
       return window.VocabStudyCoach.candidates('auto').map(x=>({word:x.word,cn:x.cn,score:x.score,stage:x.stage,reasons:[x.kind==='verification'?'已约好隔天验证':x.kind==='stable'?'长期主动抽查':'看中文说或用法练习'],item:x,last_seen:x.last_at||''}));
     }
-    const now=Date.now(),states=stateMap(),qs=quickState(),mm=memory(),wm=weakMap(),out=[];
-    const eligible=window.VocabStudyCoach?window.VocabStudyCoach.eligibleSet(now):null;
-    dailyWords().forEach(function(x){
-      const k=norm(x.word),p=qs[k]||{},st=states[k]||null,w=wm[k]||null;
-      if(eligible&&!eligible.has(k))return;
-      const age=daysSince(x.last_seen||x.first_seen),m=memState(mm,x.word);
-      const lastWrong=Number(p.last_wrong||((p.last_result==='wrong')?p.last:0)||0),autoLast=Number(st&&st.last_at||0);
-      const hardWrong=!!lastWrong&&(!autoLast||lastWrong>autoLast);
-      const weak=!!w;
-      const weakSignal=w?Math.max(ts(w.last_wrong),ts(w.last_seen),ts(w.last_review)):0;
-      const freshFailure=hardWrong||!!(weakSignal&&(!autoLast||weakSignal>autoLast));
-      const fuzzy=m==='fuzzy',dont=m==='dont';
-      const strong=hardWrong||weak||fuzzy||dont;
-      const learned=completedLesson(x)||!!p.last||!!w||!!m||!!st;
-      if(!learned)return;
-      if(m==='know'&&!strong&&(!st||st.status==='stable'))return;
-      if(st&&st.status==='stable'&&!strong)return;
-      if(age===0&&!strong&&!st)return;
-      if(st&&Number(st.next_due||0)>now&&!freshFailure)return;
-      let score=0,reasons=[];
-      if(hardWrong){score+=24;reasons.push('快速练习刚答错');}
-      if(weak){
-        score+=18;reasons.push('当前弱项');
-        const wr=Array.isArray(w.reasons)?w.reasons:[];
-        if(wr.includes('listening_wrong')){score+=12;reasons.push('听音连续答错');}
-        else if(wr.includes('listening_slow')){score+=6;reasons.push('听音反应慢');}
-      }
-      if(dont){score+=18;reasons.push('标记不会');}
-      else if(fuzzy){score+=13;reasons.push('标记模糊');}
-      if(st){
-        if(st.last_result==='fail'||st.last_result==='hinted'||st.last_result==='slow'){score+=14;reasons.push('自动训练仍不稳');}
-        if(Number(st.next_due||0)<=now){score+=10;reasons.push('到了验证时间');}
-        score+=Math.min(8,Number(st.failures||0)*2);
-      }else{
-        score+=8;reasons.push('已学但尚未验证稳定');
-      }
-      if(age<=3)score+=5;else if(age<=7)score+=3;else if(age<=14)score+=1;
-      score+=Math.min(3,Number(x.times_seen||1));
-      if(Number(p.streak||0)>=3&&!strong)score-=6;
-      if(score<=0)return;
-      let stage=Number(st&&st.stage||1);
-      if(strong&&st&&st.status==='stable')stage=1;
-      out.push({word:x.word,cn:x.cn||'',score:score,stage:Math.max(1,Math.min(4,stage)),reasons:reasons,item:x,last_seen:x.last_seen||x.first_seen||''});
-    });
-    out.sort(function(a,b){return b.score-a.score||ts(b.last_seen)-ts(a.last_seen)||a.word.localeCompare(b.word);});
-    return out;
+    return []; // All scored targets come from the shared scheduler.
   }
   function loadPlan(){
     const plan=parse(PLAN_KEY,{});
@@ -544,7 +484,7 @@
     html+='<div class="autoStages"><span>1 看中文选词</span><span>2 句子选词</span><span>3 点词拼句子</span><span>4 先想再选</span></div>';
     if(!plan.words||!plan.words.length){html+='<div class="empty"><b>当前没有可练的主动词。</b><div style="margin-top:8px">所有该复习的“看中文说”训练已完成；其余词仍按原定日期再练。</div></div>';body.innerHTML=html;return;}
     // Words answered today stay in the round; unanswered ones are kept only while still due (今天已记录 / cooldown rule).
-    const queue=plan.words.filter(function(p){const word=p.word;return !!done[norm(word)]||!coach||coach.eligible(word,Date.now(),'auto');});
+    const queue=plan.words.filter(function(p){const word=p.word;return !!done[norm(word)]||!!coach?.eligible(word,Date.now(),'auto');});
     let cur=queue.find(function(p){return !done[norm(p.word)];}),retry=false;
     if(!cur){const rk=SESSION.retryQueue.find(function(k){return !SESSION.retried[k];});if(rk){cur=queue.find(function(p){return norm(p.word)===rk;})||null;retry=!!cur;if(!cur)SESSION.retried[rk]='skip';}}
     const total=queue.length+SESSION.retryQueue.length,pos=queue.filter(function(p){return done[norm(p.word)];}).length+Object.keys(SESSION.retried).length;
@@ -556,7 +496,7 @@
   }
   function openWord(word){
     const k=norm(word),taught=new Set(dailyWords().map(x=>norm(x.word))),coach=window.VocabStudyCoach;
-    if(!taught.has(k))return false;
+    if(!taught.has(k)||!coach?.baseEligible(k))return false;
     ensurePage();if(typeof window.go==='function')window.go('automationTraining');
     refreshMeta();
     const body=document.getElementById('automationTrainingBody');if(!body)return false;

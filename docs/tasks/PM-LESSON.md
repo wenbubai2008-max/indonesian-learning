@@ -7,7 +7,7 @@
 - **规则**：`AGENTS.md`、`docs/REGRESSION-GUARD.md`、`docs/LESSON-RECOVERY.md`、`docs/LESSON-JSON-SCHEMA.md`（结构唯一来源）、`docs/LESSON-QUALITY.md`（教学质量与审稿唯一来源）、`data/learning-pool-rules.json`、`.github/scripts/validate-lesson-candidate.js`、`.github/scripts/plan-lesson-publication.js`。
 - **数据**：固定同一 main SHA 读取 `data/daily/index.json`、`data/learning-runtime.json`、`data/lesson-context.json`、`data/daily/D-am.json`（当天早课）、前一天 PM、近 7 天已完成课程、最近一节已发布 PM（只参考结构）。**不得直接读/重算 `weakness-sync.json` 或 `daily-vocab-data.js`**。
 - **阶段开关**：运行 `node .github/scripts/review-phase.js --date D --session pm`。`active=true` 时读 `docs/tasks/REVIEW-PHASE.md` 并执行下文（`2026-12-28` 起 `pm_interact` 生效）。若输出 `active=false`，改读[停用阶段归档](archive/2026-12-10-before-consolidation/PM-LESSON.md)（仅在明确停用阶段时使用，非当前要求）。
-- **前置核对**：当天 AM 已发布且 `index.am=true`、`runtime.lesson_watermark` 为当天 08:00、`lesson-context.target` 指向当天 `pm / 18:00` 且来源哈希一致、主词库 977；按 `docs/LESSON-RECOVERY.md` 先查恢复，不重建已存在稿件。
+- **前置核对**：当天 AM 已发布且 `index.am=true`、`runtime.lesson_watermark` 为当天 08:00、`lesson-context.target` 指向当天 `pm / 18:00` 且来源哈希一致、runtime 来源统计有效（动态计算，不限制词库数量）；按 `docs/LESSON-RECOVERY.md` 先查恢复，不重建已存在稿件。
 
 ## 2. 选词与易混词复测检查
 
@@ -45,3 +45,5 @@ node .github/scripts/rank-confusable-pairs.js --date D --session pm
 4. **唯一发布流程**：按 `COMMON.md` §2 与 `docs/LESSON-RECOVERY.md`，在 `lesson-release-YYYY-MM-DD-pm` 只写 `data/daily/D-pm.json`，一次性 push，REST 开/复用唯一 PR（正文独立一行 `AUTO_PUBLISH_LESSON=1`），不自行合并。深讲已于 2026-11-10 取消（`docs/tasks/DEEP-TEACH.md` 仅历史）。
 5. **验收（轮询 ≤40 分钟）**：确认 main 课程与 index、PR merged、`RELEASE_PREFLIGHT`、`LESSON_RELEASE_PUBLISHED`、Sync、`runtime.lesson_watermark="D 18:00"`、`new_words` 退出 `new_pool`、`lesson-context` 指向次日 08:00 及 Pages success 后报告 `VERIFIED_COMPLETE`。
 6. **简洁中文汇报**：标题/Day、新词/复习词及理由、共享句型由学习者实说位置、复现与搭配检查结果、PR/commit/Pages 状态，以及 `docs/LESSON-QUALITY.md` §8 的**全课跨句逻辑检查**与**第二遍教学审稿**两行。
+
+- 从2026-12-29起，普通晚课每道 daily_test.questions 显式写 target（当课有效词），该词必须在真实正确答案中出现；周日 target 属于 week_words，week_words 中每个词须在本周实际学过且仍具备训练资格，并出现在真实正确答案。到期辨析只在有效课内/周内 target 符合时复用题位，不得强凑。

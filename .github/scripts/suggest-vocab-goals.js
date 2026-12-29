@@ -7,7 +7,7 @@ const { unifiedStatusForRecord } = require('./unified-status');
  *   recognize — understanding it when reading or hearing is enough (low frequency, narrow domain)
  *   unsure    — the rules and the review could not decide; listed for the learner
  *   fast      — extra flag on `use` words: everyday expressions worth answering within ~3 seconds
- * Order: rules from the word lists (977 frequency order, topic/stage/register, BIPA level/importance, oral candidates)
+ * Order: rules from the word lists (seed source order, topic/stage/register, BIPA level/importance, oral candidates)
  * → one manual review (data/vocab-goals-review.json, written once by Claude and edited by the learner) → history
  * correction (a word answered wrong 3+ times or wrong in lessons/automatic training is never only `recognize`).
  * OBSERVATION ONLY: nothing that selects words, schedules reviews, judges mastery or generates lessons may read the
@@ -42,7 +42,7 @@ function rule(k,src){
   if(p&&p.stage==='C 扩展'){goal='recognize';why.push('扩展词')}
   if(s&&s.sab==='B'){goal='recognize';why.push('第二词库低重要度（'+s.bipa_level+' / B）')}
   else if(s){why.push('第二词库 '+s.bipa_level+' / '+s.sab)}
-  if(r)why.push('977 主库第 '+r+' 位');
+  if(r)why.push('原始词汇来源第 '+r+' 位');
   if(!p&&!s&&!r)why.push('课程里出现的派生词或常用表达');
   return {goal,fast,why};
 }

@@ -44,42 +44,12 @@
   function localUnknown(){try{return JSON.parse(localStorage.getItem('indo_unknown_words')||'{}');}catch(e){return {};}}
   function mem(){try{return JSON.parse(localStorage.getItem('indo_mem')||'{}');}catch(e){return {};}}
   function taughtSet(){var s=new Set();(window.DAILY_VOCAB_DB||[]).forEach(function(x){if(x&&x.word)s.add(norm(x.word));});return s;}
-  function recentPool(){var now=new Date(),arr=(window.DAILY_VOCAB_DB||[]).filter(function(x){return x&&x.word&&x.cn;});arr.forEach(function(x){var d=(x.last_seen||x.first_seen||'').slice(0,10);var days=999;if(d){var dt=new Date(d+'T00:00:00');days=Math.max(0,Math.floor((now-dt)/86400000));}x.__days=days;});return arr.filter(function(x){return x.__days<=14;});}
-  function quickCooldown(p){
-    if(!p||!Number(p.last||0))return 0;
-    var streak=Number(p.streak||0);
-    if(p.last_result==='wrong')return 15*60*1000;
-    if(streak>=3)return 48*60*60*1000;
-    if(streak===2)return 20*60*60*1000;
-    if(streak===1)return 6*60*60*1000;
-    return 0;
-  }
   function weightedPool(){
     if(window.VocabStudyCoach){
       const map=wordMap();
       return window.VocabStudyCoach.candidates('quick').map(x=>({x:map[norm(x.word)]||{word:x.word,cn:x.cn},w:x.score,due:x.due_at,kind:x.kind})).filter(x=>!!x.x.cn);
     }
-    var pool=recentPool(),ps=practiceState(),mm=mem(),wp=weakPool(),active=wp?(typeof wp.focusMap==='function'?wp.focusMap():wp.activeMap()):localUnknown(),now=Date.now(),seen={};
-    var eligible=window.VocabStudyCoach?window.VocabStudyCoach.eligibleSet(now):null;
-    pool.forEach(function(x){seen[norm(x.word)]=1;});
-    (window.DAILY_VOCAB_DB||[]).forEach(function(raw){
-      if(!raw||!raw.word||!raw.cn)return;var k=norm(raw.word);if(!active[k]||seen[k])return;
-      var x=Object.assign({},raw),d=(x.last_seen||x.first_seen||'').slice(0,10),days=999;
-      if(d){var dt=new Date(d+'T00:00:00');days=Math.max(0,Math.floor((new Date()-dt)/86400000));}
-      x.__days=days;pool.push(x);seen[k]=1;
-    });
-    return pool.map(function(x){
-      var k=norm(x.word),p=ps[k]||{},w=1,last=Number(p.last||0),due=last+quickCooldown(p),weak=active[k]||null,reasons=weak&&Array.isArray(weak.reasons)?weak.reasons:[];
-      if(x.__days<=3)w+=2;else if(x.__days<=7)w+=1;
-      if(mm[x.word]==='fuzzy'||mm[x.word]==='dont')w+=4;
-      if(weak)w+=4;
-      if(reasons.includes('automation_fail'))w+=7;
-      if(reasons.includes('listening_wrong'))w+=6;
-      if(reasons.includes('listening_slow'))w+=3;
-      if((p.wrong||0)>(p.right||0))w+=3;
-      if((p.streak||0)>=3&&!reasons.includes('automation_fail')&&!reasons.includes('listening_wrong')&&!reasons.includes('listening_slow'))w=Math.max(.25,w-2.5);
-      return {x:x,w:w,due:due};
-    }).filter(function(a){return a.due<=now&&(!eligible||eligible.has(norm(a.x.word)));});
+    return []; // Do not create a second scoring pool if the shared scheduler is unavailable.
   }
   function sampleWeighted(items,n){var src=items.slice(),out=[];while(src.length&&out.length<n){var total=src.reduce(function(s,a){return s+a.w;},0),r=Math.random()*total,idx=0;for(;idx<src.length;idx++){r-=src[idx].w;if(r<=0)break;}out.push(src[Math.min(idx,src.length-1)].x);src.splice(Math.min(idx,src.length-1),1);}return out;}
   // Apply the same ambiguity check to both the smart picker and the random fallback.
@@ -103,7 +73,7 @@
     var body=document.getElementById('quickPracticeBody');if(!body)return;
     var pool=weightedPool(),coach=window.VocabStudyCoach,meta=document.getElementById('quickPracticeMeta');
     var wanted=norm(focusWord),target=wanted&&taughtSet().has(wanted)?wordMap()[wanted]:null;
-    if(wanted&&(!target||coach&&!coach.eligible(wanted,Date.now(),'quick'))){body.innerHTML='<div class="empty">这个词尚未到复习时间，或者不在正式学习词库中。系统不会为了凑题重复测试。</div>';return;}
+    if(wanted&&(!target||!coach||!coach.eligible(wanted,Date.now(),'quick'))){body.innerHTML='<div class="empty">这个词尚未到复习时间，或者不在正式学习词库中。系统不会为了凑题重复测试。</div>';return;}
     const stats=coach?coach.statistics('quick'):null;
     if(meta)meta.textContent=stats?'今日已练 '+stats.today+' · 还要复习 '+stats.due+' · 已稳定 '+stats.stable:'到期 '+pool.length+' 词 · 本轮最多10题';
     if(!pool.length&&!target){

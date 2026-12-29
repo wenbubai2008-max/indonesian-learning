@@ -148,9 +148,9 @@ function rankConfusablePairs(options = {}) {
       const st = wordStatus[w] || { s: 'u' };
       const inNew = newPool.has(w);
       const inRev = reviewMap.has(w);
-      const isExcluded = st.s === 'e';
-      const isMastered = !isExcluded && st.s === 'm';
-      const isTaughtActive = !isExcluded && (st.s === 't' || inRev);
+      const isExcluded = !inNew&&!inRev&&st.s === 'e';
+      const isMastered = !inNew&&!inRev&&!isExcluded && st.s === 'm';
+      const isTaughtActive = !isExcluded && (inRev || (!runtime.personal_bank&&st.s === 't'));
 
       if (!isExcluded && !isMastered && !isTaughtActive && !inNew) {
         hasUntaughtIllegal = true;

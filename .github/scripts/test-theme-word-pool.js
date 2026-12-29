@@ -17,9 +17,9 @@ const base={doc,dailySet:new Set(),weakMap,primarySet:new Set(['paket']),seconda
 const at=wm=>collectThemeWords({...base,lessonWatermark:wm});
 t('closed before the previous Sunday PM is published',()=>{assert.deepEqual(at('2026-11-22 08:00').release,[]);assert.deepEqual(at('2026-11-22 08:00').eligible,[])});
 t('opens after the previous Sunday PM; releases exactly per_lesson words in list order',()=>assert.deepEqual(at('2026-11-22 18:00').release.map(x=>x.word),['resi','ongkir']));
-t('skips mastered, library words, garbled and meaning-less entries',()=>assert.deepEqual(at('2026-11-22 18:00').eligible.map(x=>x.word),['resi','ongkir','lacak','tertahan']));
-t('teaching the released words moves the release forward',()=>assert.deepEqual(collectThemeWords({...base,dailySet:new Set(['resi','ongkir']),lessonWatermark:'2026-11-23 08:00'}).release.map(x=>x.word),['lacak','tertahan']));
-t('unfinished words carry over before the next week',()=>assert.deepEqual(collectThemeWords({...base,dailySet:new Set(['resi']),lessonWatermark:'2026-11-29 18:00'}).release.map(x=>x.word),['ongkir','lacak']));
+t('skips mastered, garbled and meaning-less entries, not legal overlapping admissions',()=>assert.deepEqual(at('2026-11-22 18:00').eligible.map(x=>x.word),['resi','ongkir','paket','lacak','kurir','tertahan']));
+t('teaching the released words moves the release forward',()=>assert.deepEqual(collectThemeWords({...base,dailySet:new Set(['resi','ongkir']),lessonWatermark:'2026-11-23 08:00'}).release.map(x=>x.word),['paket','lacak']));
+t('unfinished words carry over before the next week',()=>assert.deepEqual(collectThemeWords({...base,dailySet:new Set(['resi']),lessonWatermark:'2026-11-29 18:00'}).release.map(x=>x.word),['ongkir','paket']));
 t('unapproved weeks never release',()=>assert.ok(!collectThemeWords({...base,dailySet:new Set(['resi','ongkir','lacak','tertahan','ktp']),lessonWatermark:'2026-12-08 08:00'}).eligible.some(x=>x.word==='resep')));
 t('taught words without a weakness record are returned for review; with a record the weakness rules take over',()=>{
   const r=collectThemeWords({...base,dailySet:new Set(['resi','lacak']),lessonWatermark:'2026-11-23 18:00'});

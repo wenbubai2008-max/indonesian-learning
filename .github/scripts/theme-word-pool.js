@@ -2,7 +2,7 @@
 const { unifiedStatusForRecord } = require('./unified-status');
 // Theme new words (2026-11-21, user decision): each review-phase theme week brings a short, user-approved list of
 // high-frequency words for that scene that the user has not learned yet (data/theme-words.json). They are a small,
-// bounded supplement like the unfamiliar pool, not an expansion of the 977 primary library or the BIPA library.
+// bounded supplement like the unfamiliar pool, not an expansion of the original vocabulary source or the BIPA import.
 //
 // - A week's list becomes eligible only after the PM lesson of the day before its start_date is published
 //   (lesson watermark >= "<start-1> 18:00"), so the Sunday PM is validated against the old runtime and the Monday AM
@@ -26,7 +26,7 @@ function readThemeWeeks(doc){
 function collectThemeWords({doc,dailySet,weakMap,primarySet,secondarySet,lessonWatermark}){
   const perLesson=Math.max(0,Math.min(3,Number.isInteger(doc&&doc.per_lesson)?doc.per_lesson:2));
   const wm=String(lessonWatermark||'');
-  const eligible=[],taught=[],seen=new Set();
+  const eligible=[],taught=[],admitted=[],seen=new Set();
   for(const week of readThemeWeeks(doc)){
     const open=wm>=prevDay(week.start_date)+' 18:00';
     for(const x of Array.isArray(week.words)?week.words:[]){
@@ -34,14 +34,14 @@ function collectThemeWords({doc,dailySet,weakMap,primarySet,secondarySet,lessonW
       if(!validWord(word)||!cn||seen.has(k))continue;
       seen.add(k);
       const weak=weakMap.get(k);
-      if(unifiedStatusForRecord(weak)!=='active')continue;               // already known: never teach or review again
-      if(primarySet.has(k)||secondarySet.has(k))continue;      // library words keep their own rules
       const meta={word,cn,formal:String(x.formal||'').trim(),note:String(x.note||'').trim(),theme_id:String(week.theme_id||'')};
+      admitted.push(meta);
+      if(unifiedStatusForRecord(weak)!=='active')continue;
       if(dailySet.has(k)){if(!weak)taught.push(meta);continue;}  // taught: review via weakness if it has a record
       if(open)eligible.push(meta);
     }
   }
-  return {perLesson,eligible,release:eligible.slice(0,perLesson),taughtNoRecord:taught};
+  return {perLesson,eligible,release:eligible.slice(0,perLesson),taughtNoRecord:taught,admitted};
 }
 // 2026-12-02 (user decision, REVIEW-PHASE.md 第四节「先教后用」): the approved theme week that `date` falls in
 // (start_date <= date < start_date + 7), or null. Lessons may only use this week's theme words once they are taught.

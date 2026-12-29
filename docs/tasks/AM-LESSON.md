@@ -11,7 +11,7 @@
 ## 二、先恢复，后生成；核对数据基线
 
 - 按 `docs/LESSON-RECOVERY.md` 检查 main/index、当天分支 `lesson-release-D-am`、PR 与运行中工作流；已发布只验收，已有完整原稿/PR 只恢复不重建。
-- 固定同一 main SHA，确认 `rules.version === runtime.version === runtime.rules_version`、`runtime.stats.master_unique=977`、`runtime.lesson_watermark` 等于 index 最新完成课（正常为昨晚 18:00；若上一晚未发布，按实际已完成课程水位）、`lesson-context.target` 指向当天 `am / 08:00` 且来源哈希一致。若规范 context 仍指向缺失的旧课，执行 `node .github/scripts/build-lesson-context.js --date D --session am` 只读生成当天 context；不得补造旧课或修改历史 index。Sync 未完成时不拿过期词池出课。
+- 固定同一 main SHA，确认 `rules.version === runtime.version === runtime.rules_version`、runtime 来源统计有效（动态计算，不限制词库数量）、`runtime.lesson_watermark` 等于 index 最新完成课（正常为昨晚 18:00；若上一晚未发布，按实际已完成课程水位）、`lesson-context.target` 指向当天 `am / 08:00` 且来源哈希一致。若规范 context 仍指向缺失的旧课，执行 `node .github/scripts/build-lesson-context.js --date D --session am` 只读生成当天 context；不得补造旧课或修改历史 index。Sync 未完成时不拿过期词池出课。
 
 ## 三、先选词与易混词，再写课程（强制顺序）
 
@@ -53,3 +53,5 @@ node .github/scripts/rank-confusable-pairs.js --date D --session am
 4. **唯一发布流程**：按 `COMMON.md` §2 与 `docs/LESSON-RECOVERY.md`，在 `lesson-release-D-am` 只提交 `data/daily/D-am.json`，一次性 push，REST 开/复用唯一 PR（正文独立一行 `AUTO_PUBLISH_LESSON=1`），不自己合并。深讲已于 2026-11-10 取消（`docs/tasks/DEEP-TEACH.md` 仅历史）。
 5. **验收（轮询 ≤40 分钟）**：确认 main 课程与 index、PR merged、`RELEASE_PREFLIGHT`、`LESSON_RELEASE_PUBLISHED`、Sync、`runtime.lesson_watermark="D 08:00"`、新词退出 `new_pool`、`lesson-context.target` 指向当天 18:00 及 Pages success 后报告 `VERIFIED_COMPLETE`。
 6. **简洁中文汇报**：标题、新词/循环词/复习词及选择理由、本次易混词辨析组（或跳过原因）与 `retest_due`、复现与搭配检查结果、PR/Sync/Pages 状态，以及 `docs/LESSON-QUALITY.md` §8 的**全课跨句逻辑检查**与**第二遍教学审稿**两行。
+
+- 统一词汇资格：全部已学 active 词均参与复习排序，原目标、冷却和配额保持；两道词汇小测 target 必须为当节有效词，独立辨析检查的正确 target 必须在当前 new_pool 或 review_pool，已掌握/退出仅辅助对照。

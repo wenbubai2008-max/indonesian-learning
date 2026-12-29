@@ -158,7 +158,7 @@ body>.app>.top #voiceSettingsBtn:focus-visible{outline:2px solid var(--blue);out
     <button type="button" class="module" data-home-module="reading" onclick="openExtensiveV2()"><div>📚</div><h3>泛读</h3><p>真实新闻改写的短文 · 自然复现 · 划词查义。</p><span class="tag">划词查义 · 可加陌生词</span></button>
     <button type="button" class="module" data-home-module="vocab" onclick="go('vocab')"><div>🧠</div><h3>词汇学习</h3><p>按词库学习，结合闪卡、例句和发音。</p><span class="tag" id="vocabTag">词库</span></button>
     <button type="button" class="module" data-home-module="roots" onclick="location.href='root-families/index.html'"><div>🌱</div><h3>词根家族</h3><p>从一个词根，理解同根表达与口语变体。</p><span class="tag" id="rootFamilyTag">词根资料库</span></button>
-    <button type="button" class="module" data-home-module="weak" onclick="openWeaknessV2()"><div>🎯</div><h3>弱项强化</h3><p>只看快练错题与阅读陌生词；掌握另需验证。</p><span class="tag">专项错词</span></button>
+    <button type="button" class="module" data-home-module="weak" onclick="openWeaknessV2()"><div>🎯</div><h3>弱项强化</h3><p>按不会、模糊、错题、听力与输出等信号分类；掌握另需验证。</p><span class="tag">专项强化</span></button>
     <button type="button" class="module" data-home-module="difficulty" id="difficultyModule" onclick="showDifficultyList();go('difficulty')"><div>💡</div><h3>难点解释</h3><p>辨析易混词，理解构词和真实用法。</p><span class="tag">7 个难点</span></button>
     <button type="button" class="module" data-home-module="books" onclick="location.href='books/index.html'"><div>📖</div><h3>双语书籍</h3><p>现代小说 · 逐段印中对照 · 书架阅读。</p><span class="tag">进入书架</span></button>
   </div>
@@ -261,7 +261,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 },{once:true});
 loadArchive();
 </script>
-<template id="vocabBankScripts"><script src="data/daily-vocab-data.js?v=2"></script><script src="data/daily-vocab-examples.js?v=8b1ad008a19e"></script></template>
+<template id="vocabBankScripts"><script src="data/daily-vocab-data.js?v=2"></script><script src="data/daily-vocab-examples.js?v=23f32747dead"></script></template>
 <script src="data/unfamiliar-vocab-data.js?v=7fc35cad-1"></script>
 
 <script src="data/pronunciation-fix.js?v=59e5ac22d72e"></script>
@@ -271,10 +271,10 @@ loadArchive();
 
 <script src="data/unfamiliar-daily-review.js?v=5a71bea3-audit1"></script>
 <script src="data/vocab-profile-evidence.js?v=f11ec230-coach-v3a"></script>
-<script src="data/vocab-study-coach.js?v=690f12231188"></script>
+<script src="data/vocab-study-coach.js?v=6908f24fba65"></script>
 
 <script src="data/training-maintenance.js?v=6c727a965fcd"></script>
-<template id="trainingModuleScripts"><script src="data/home-learning-upgrade-v2.js?v=f537af46b4b1"></script><script src="data/automation-training.js?v=0f093c337ccb"></script><script src="data/weakness-paging-roots.js?v=e6054c42eabc"></script></template>
+<template id="trainingModuleScripts"><script src="data/home-learning-upgrade-v2.js?v=0d046ba0d300"></script><script src="data/automation-training.js?v=9d8ef57364c3"></script><script src="data/weakness-paging-roots.js?v=7d3f35c0c8df"></script></template>
 <script src="data/vocab-dom-compat.js?v=22047aa71fef"></script>
 <script src="data/home-modules-layout.js?v=2a5a263ff29d"></script>
 <!-- Inert script manifest: the normal profile-version injector still updates the exact tag inside the template. -->
@@ -291,13 +291,13 @@ loadArchive();
 </template>
 <template id="lessonModuleScripts"><script src="data/history-layout.js?v=908341b8385e"></script><script src="data/history-v2.js?v=a30d568204f7"></script><script src="data/daily-light-test.js?v=f2df551db564"></script><script src="data/daily-ui-polish.js?v=4dec77f8c63b"></script><script src="data/daily-density-fix.js?v=bb883250-1"></script><script src="data/lesson-answer-signal.js?v=contract-boundary-1"></script><script src="data/lesson-recall-ui.js?v=adcd8fe4-lazyroute1"></script></template>
 <template id="lookupModuleScripts"><script src="data/reading-word-lookup.js?v=730fa935ac1d"></script></template>
-<template id="listeningModuleScripts"><link rel="stylesheet" href="data/listening-word-training.css?v=ffba0e07-route1"><script src="data/listening-word-training.js?v=4e3dd1ce-playback2"></script></template>
+<template id="listeningModuleScripts"><link rel="stylesheet" href="data/listening-word-training.css?v=ffba0e07-route1"><script src="data/listening-word-training.js?v=79325e0dae18"></script></template>
 <script src="data/site-resource-loader.js?v=903a492e6388"></script>
 <script src="data/sync-device-setup.js?v=08ffeedf-1"></script>
 <script src="data/lesson-end-recall.js?v=59399b6b0643"></script>
 <script src="data/training-sync-client.js?v=85440503-compat2"></script>
 
-<script src="data/vocab-memory-feedback.js?v=2a0196cc36b0"></script>
+<script src="data/vocab-memory-feedback.js?v=8d263b2e3723"></script>
 <script>
 /* Lazy lesson extras: old guided mode is paused; only historical teaching content and the one dated mastery test need these scripts. */
 (function(){

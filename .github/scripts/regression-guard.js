@@ -433,7 +433,7 @@ try {
   const runtime = readJSON('data/learning-runtime.json');
 
   ok(rules.version === 4, 'rules.version = 4');
-  ok(rules.master_total === 977, 'master_total = 977');
+  if(process.env.GUARD_BASELINE_TREE!=='1')ok(!('master_total' in rules), 'no fixed vocabulary source size gate');
   ok(rules.new_pool_formula === 'M ∩ A − D', 'new pool formula unchanged');
   ok(rules.review_pool_formula === 'A ∩ D', 'review pool formula unchanged');
   ok(rules.semantics && /不等于已掌握/.test(rules.semantics.daily_vocab || ''), 'daily-vocab still means taught, not mastered');
@@ -489,7 +489,11 @@ try {
 
   ok(runtime.version === 4, 'runtime.version = 4');
   ok(runtime.rules_version === 4, 'runtime.rules_version = 4');
-  ok(runtime.stats && runtime.stats.master_unique === 977, 'runtime master_unique = 977');
+  const seedCtx={window:{}};
+  const seedVm=require('vm');seedVm.createContext(seedCtx);
+  for(const p of ['data/master-vocab-data.js','data/master-vocab-data-2.js','data/master-vocab-data-3.js'])seedVm.runInContext(read(p),seedCtx);
+  const seedSize=new Set((seedCtx.window.MASTER_VOCAB_DB||[]).map(r=>norm(Array.isArray(r)?r[0]:r.word)).filter(Boolean)).size;
+  ok(seedSize>0&&runtime.stats?.master_unique===seedSize&&runtime.stats.primary_master_unique===seedSize,'runtime provenance counts match current deduplicated input');
   const dailyIndexForWatermark=readJSON('data/daily/index.json');
   const expectedWatermark=latestCompletedStamp(dailyIndexForWatermark);
   ok(Boolean(runtime.lesson_watermark), 'runtime lesson_watermark exists');
@@ -500,13 +504,18 @@ try {
   ok(Array.isArray(runtime.oral_new_pool), 'runtime.oral_new_pool exists');
   const reviewSet = new Set((runtime.review_pool || []).map(x => norm(Array.isArray(x) ? x[0] : x && x.word)).filter(Boolean));
   const focusWords = (runtime.focus_pool || []).map(x => norm(Array.isArray(x) ? x[0] : x && x.word)).filter(Boolean);
-  const newSet = new Set((runtime.new_pool || []).map(x => norm(Array.isArray(x) ? x[0] : x && x.word)).filter(Boolean));
+  const newSet = new Set((runtime.new_pool || []).map(x => norm(Array.isArray(x) ? x[0] : typeof x==="string"?x:x && x.word)).filter(Boolean));
+  if(process.env.GUARD_BASELINE_TREE!=='1'){
+    ok(reviewSet.size===runtime.stats.review_pool_total_full&&runtime.review_pool.length===reviewSet.size,'complete review eligibility has no fixed candidate cap');
+    ok(newSet.size===runtime.stats.new_pool_total_full,'complete new eligibility has no fixed candidate cap');
+    ok(runtime.personal_bank?.total===runtime.personal_bank?.active+runtime.personal_bank?.mastered+runtime.personal_bank?.excluded,'unified bank states partition admitted identities');
+  }
   ok(focusWords.length <= 30, 'runtime.focus_pool stays small (<=30 exposed)');
   ok(focusWords.every(w => reviewSet.has(w)), 'runtime.focus_pool is a subset of review_pool');
   ok(focusWords.every(w => !newSet.has(w)), 'runtime.focus_pool never overlaps new_pool');
   ok(Number(runtime.stats.primary_taught_unique)>=0,'runtime primary_taught_unique exists');
   ok(Number(runtime.stats.primary_unlearned_total)>=0,'runtime primary_unlearned_total exists');
-  ok(Number(runtime.stats.primary_taught_unique)+Number(runtime.stats.primary_unlearned_total)===Number(runtime.stats.primary_master_unique),'primary taught + unlearned partitions the 977 main pool');
+  ok(Number(runtime.stats.primary_taught_unique)+Number(runtime.stats.primary_unlearned_total)===Number(runtime.stats.primary_master_unique),'primary taught + unlearned partitions the original source');
 
   const workflowDir = rel('.github/workflows');
   const workflows = fs.readdirSync(workflowDir).filter(x => /\.ya?ml$/i.test(x)).sort();
@@ -1135,7 +1144,7 @@ try {
       'historical natural recurrence defaults: AM >= 10, PM >= 15; date-effective phase overrides checked separately');
     // 2026-10-15 (user decision): review window doubled (rotation 160) and same-root review groups.
     const rpr=(rules.review_rotation&&rules.review_rotation.review_pool_rotation)||{},rg=(rules.review_rotation&&rules.review_rotation.review_groups)||{};
-    taskOk(Number(rpr.max)===160&&/const REVIEW_ROTATION_MAX=160;/.test(read('.github/scripts/build-learning-runtime.js')),'review window rotation slots = 160 in rules and runtime builder');
+    if(process.env.GUARD_BASELINE_TREE!=='1')taskOk(rpr.complete_eligibility===true&&runtime.review_pool.length===runtime.stats.review_pool_total_full&&runtime.recurrence_pool.length===0,'all active taught words share one complete review and recurrence eligibility set');
     taskOk(rg.enabled===true&&/review_groups:reviewGroups/.test(read('.github/scripts/review-rotation.js'))&&/evaluateGroup/.test(read('.github/scripts/check-recurrence.js')),'same-root review groups: ranker outputs them and check-recurrence enforces one when available');
   }
 
@@ -1384,7 +1393,7 @@ try {
       !amOutputCanonical({output:null},'2026-12-28')&&amOutputCanonical({},'2026-12-29'),
       'AM fixed output is required before 2026-12-28 and forbidden from that date; omitted confusable_pair is valid');
     const cidx=JSON.parse(read('data/confusable-words-index.json'));
-    ok(cidx&&cidx.stats&&cidx.stats.total_unique_pool>1000&&cidx.stats.total_unique_pool<=2000&&cidx.stats.source_counts&&cidx.stats.source_counts.bipa_catalog===undefined&&cidx.stats.by_type&&cidx.stats.by_type.look_sound>0&&cidx.stats.by_type.near_synonym>0&&cidx.stats.by_type.same_root>0&&cidx.stats.by_type.oral_standard>0,'confusable-words-index.json covers bounded primary+secondary+taught pool (no untaught outside sources) and all 4 relation types');
+    ok(cidx&&cidx.stats&&cidx.stats.total_unique_pool>0&&cidx.stats.total_unique_pool<=((cidx.stats.source_counts?.seed_vocab??cidx.stats.source_counts?.master_977??0)+(cidx.stats.source_counts?.bipa_import??cidx.stats.source_counts?.secondary_191??0)+(cidx.stats.source_counts?.daily_taught??0))&&cidx.stats.source_counts&&cidx.stats.source_counts.bipa_catalog===undefined&&cidx.stats.by_type&&cidx.stats.by_type.look_sound>0&&cidx.stats.by_type.near_synonym>0&&cidx.stats.by_type.same_root>0&&cidx.stats.by_type.oral_standard>0,'confusable-words-index.json covers deduplicated original source+BIPA+taught pool (no untaught outside sources) and all 4 relation types');
     ok(!indexHtml.includes('confusable-words-index.json'),'homepage never loads confusable-words-index.json');
     const hv=read('data/history-v2.js'),dlt=read('data/daily-light-test.js');
     ok(hv.includes('function confusablePairHtml(')&&hv.includes("rec.status!=='mastered'")&&hv.includes('else if(x.output)')&&hv.includes('intent_cn')&&dlt.includes('dailyHintOpen'),'frontend renders confusable_pair without downgrading mastered words, preserves historical output, and supports PM intent/keywords & collapsed hints');

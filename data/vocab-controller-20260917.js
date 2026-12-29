@@ -6,7 +6,6 @@
   const norm=s=>String(s||'').trim().toLowerCase();
   const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot',"'":'&#39;'}[m]));
   const MASTER_SCRIPTS=['data/master-vocab-data.js?v=20260917-controller1','data/master-vocab-data-2.js?v=20260917-controller1','data/master-vocab-data-3.js?v=20260917-controller1'];
-  const EXPECTED_MASTER_COUNT=977;
   const EXPECTED_BIPA_COUNTS={A1:515,A2:290,B1:204,B2:274};
   const NORMAL_KEYS=['daily','unknown'];
   const BIPA_KEYS=['bipa-a1','bipa-a2','bipa-b1','bipa-b2'];
@@ -44,20 +43,23 @@
     const seen=new Set(),out=[];
     (window.MASTER_VOCAB_DB||[]).forEach(raw=>{
       let x;
-      if(Array.isArray(raw))x={word:String(raw[0]||'').trim(),cn:String(raw[1]||'').trim(),en:'',root:'',root_cn:'',scene:'',note:'',categories:['主学习词库']};
-      else if(raw&&typeof raw==='object'){x=Object.assign({},raw);x.categories=Array.isArray(x.categories)?x.categories.slice():[];if(!x.categories.includes('主学习词库'))x.categories.push('主学习词库');}
+      if(Array.isArray(raw))x={word:String(raw[0]||'').trim(),cn:String(raw[1]||'').trim(),en:'',root:'',root_cn:'',scene:'',note:'',categories:['原始词汇来源']};
+      else if(raw&&typeof raw==='object'){x=Object.assign({},raw);x.categories=Array.isArray(x.categories)?x.categories.slice():[];x.categories=x.categories.map(c=>c==='主学习词库'||c==='主词库'?'原始词汇来源':c);if(!x.categories.includes('原始词汇来源'))x.categories.push('原始词汇来源');}
       else return;
       const k=norm(x.word);if(!k||seen.has(k))return;seen.add(k);out.push(x);
     });
     return out;
   }
   async function ensureMasterData(){
-    let current=masterObjects();
-    if(current.length===EXPECTED_MASTER_COUNT){window.MASTER_VOCAB_OBJECTS=current;sourceCache.set('master',current);return;}
+    // A partial preload is not readiness: load each source once, then derive its size.
     window.MASTER_VOCAB_DB=[];
-    for(const src of MASTER_SCRIPTS){const ok=await loadScript(src);if(!ok)throw new Error('主学习词库加载失败：'+src)}
-    current=masterObjects();
-    if(current.length!==EXPECTED_MASTER_COUNT)throw new Error('主学习词库数量异常：'+current.length+' / '+EXPECTED_MASTER_COUNT);
+    for(const src of MASTER_SCRIPTS){
+      const before=window.MASTER_VOCAB_DB.length,ok=await loadScript(src),rows=window.MASTER_VOCAB_DB;
+      if(!ok||!Array.isArray(rows)||rows.length<=before||rows.slice(before).some(r=>!norm(Array.isArray(r)?r[0]:r?.word)))
+        throw new Error('词汇来源加载失败或内容无效：'+src);
+    }
+    const current=masterObjects();
+    if(!current.length)throw new Error('词汇来源为空');
     window.MASTER_VOCAB_OBJECTS=current;sourceCache.set('master',current);
   }
   function bipaCounts(){
@@ -117,6 +119,13 @@
     if(Array.isArray(window.SECONDARY_MASTER_VOCAB_DB)||Array.isArray(window.MASTER_VOCAB_SECONDARY_DB))return;
     await loadScript('data/master-vocab-secondary.js?v=20261228');
   }
+  let additionalAdmissions=[];
+  async function ensureAdditionalAdmissions(){
+    const response=await fetch('data/learning-runtime.json',{cache:'no-cache'});
+    if(!response.ok)throw Error('统一词库索引加载失败');
+    const rt=await response.json();
+    additionalAdmissions=Array.isArray(rt.additional_admissions)?rt.additional_admissions:[];
+  }
   function dailyUnifiedObjects(){
     const byWord=new Map();
     const put=(raw,tag)=>{
@@ -145,8 +154,9 @@
       }));
     };
     (Array.isArray(window.DAILY_VOCAB_DB)?window.DAILY_VOCAB_DB:[]).forEach(x=>put(x,'每日学习'));
-    (window.MASTER_VOCAB_OBJECTS||masterObjects()).forEach(x=>put(x,'主词库'));
-    (window.SECONDARY_MASTER_VOCAB_DB||window.MASTER_VOCAB_SECONDARY_DB||[]).forEach(x=>put(x,'第二词库'));
+    (window.MASTER_VOCAB_OBJECTS||masterObjects()).forEach(x=>put(x,'原始词汇来源'));
+    (window.SECONDARY_MASTER_VOCAB_DB||window.MASTER_VOCAB_SECONDARY_DB||[]).forEach(x=>put(x,'BIPA 导入'));
+    additionalAdmissions.forEach(x=>put({word:x[0],cn:x[1],categories:[]},(x[2]||[]).includes('theme')?'已批准主题':'主动陌生词'));
     return [...byWord.values()];
   }
   function sourceFor(key=activeKey){
@@ -157,7 +167,7 @@
     return [];
   }
   function labelFor(key=activeKey){
-    if(key==='master')return '主学习词库';if(key==='daily')return '个人词库';if(key==='unknown')return '陌生词汇';
+    if(key==='master')return '原始词汇来源';if(key==='daily')return '个人词库';if(key==='unknown')return '陌生词汇';
     const lv=bipaLevelForKey(key);return lv?'BIPA（'+lv+'）':'当前词库';
   }
   function canonicalKey(v){
@@ -310,7 +320,7 @@
     key=canonicalKey(key);const mySeq=++switchSeq,lv=bipaLevelForKey(key);
     if((key==='daily'||key==='personal')&&window.SiteResources){
       if($('dbStatus'))$('dbStatus').textContent=labelFor(key)+' · 正在加载…';
-      try{await Promise.all([window.SiteResources.ensureDailyVocab(),ensureSecondaryData()]);}catch(e){
+      try{await Promise.all([window.SiteResources.ensureDailyVocab(),ensureSecondaryData(),ensureAdditionalAdmissions()]);}catch(e){
         if(mySeq===switchSeq){if($('dbStatus'))$('dbStatus').textContent='个人词库加载失败，请重新选择重试';const select=$('librarySelect');if(select)select.value=activeKey;}
         return [];
       }
@@ -510,7 +520,7 @@
       const stored=canonicalKey(localStorage.getItem('selected_vocab_library')||$('librarySelect')?.value||'daily');prepareHiddenLibrary(stored);
       window.addEventListener('vocab-bank-ready',()=>{sourceCache.delete('daily');sourceCache.delete('top1000');populateLibraryOptions();if(!$('vocab')?.classList.contains('active')&&$('vocabTag'))$('vocabTag').textContent=labelFor(activeKey)+' '+libraryCount(activeKey)+' 词';});
       window.addEventListener('unknown-vocab-changed',()=>{sourceCache.delete('unknown');populateLibraryOptions();if(activeKey==='unknown'&&$('librarySelect')?.value==='unknown'&&$('vocab')?.classList.contains('active'))void setLibrary('unknown')});
-      window.addEventListener('master-core-locked',()=>{sourceCache.delete('master');populateLibraryOptions();if(activeKey==='master'&&$('librarySelect')?.value==='master'&&$('vocab')?.classList.contains('active'))void setLibrary('master')});
+      window.addEventListener('master-core-locked',()=>{sourceCache.delete('master');sourceCache.delete('daily');populateLibraryOptions();if(activeKey==='master'&&$('librarySelect')?.value==='master'&&$('vocab')?.classList.contains('active'))void setLibrary('master')});
       // Batched, local-only refresh: no polling or whole-page MutationObserver.
       const scheduleWeakRefresh=()=>{
         if(weakRefreshQueued)return;

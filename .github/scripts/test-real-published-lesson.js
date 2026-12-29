@@ -17,7 +17,7 @@ const read=(sha,file)=>JSON.parse(git('show',sha+':'+file));
  const p=plan({lesson,index,runtime,rules,expectedDate:date,expectedSession:session,mainHead:sha,publishedLesson:lesson});
  assert.equal(p.ok,true);assert.equal(p.status,'already_published');assert.deepEqual(p.files,[]);
  assert.equal(runtime.lesson_watermark,date+' '+(session==='am'?'08:00':'18:00'));
- assert.equal(runtime.stats.master_unique,977);
+ assert.ok(Number.isSafeInteger(runtime.stats.master_unique)&&runtime.stats.master_unique>0);
  assert.equal(index.dates.filter(x=>x.date===date).length,1);
  assert.equal(index.dates.find(x=>x.date===date)[session],true);
  const newWords=Array.isArray(lesson.new_words)?lesson.new_words:lesson.vocab.map(v=>v.word);

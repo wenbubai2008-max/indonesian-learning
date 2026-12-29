@@ -1,6 +1,6 @@
 # Single-release lesson publishing and recovery / 单分支课程发布与恢复
 
-Source of truth: `data/learning-pool-rules.json`, Validator, `docs/LESSON-JSON-SCHEMA.md`, COMMON and this recovery protocol. `main` is the only formal source. Preserve 977, mastery/focus/rotation rules, two sessions and the sole Sync daily vocab writer; no backup generator, extra workflow/writer or OpenAI API dependency.
+Source of truth: `data/learning-pool-rules.json`, Validator, `docs/LESSON-JSON-SCHEMA.md`, COMMON and this recovery protocol. `main` is the only formal source. Preserve original vocabulary and learning records, mastery/focus/rotation rules, two sessions and the sole Sync daily vocab writer; no backup generator, extra workflow/writer or OpenAI API dependency.
 
 ## Resume first, then five operations
 
@@ -43,7 +43,7 @@ Status examples: CONTEXT_STALE, FAILED_UNSTAGED_DRAFT, RELEASE_PARTIAL, PREFLIGH
 
 ## Backup lesson generator permanently removed (2026-11-16, user instruction)
 
-Follow COMMON §6. Only scheduled AM/PM tasks generate; no branch-create watcher, failed-PR backup dispatch, override or CI rehearsal. The existing 08:30 / 18:05 Jakarta checks may revalidate and publish **the same saved original** via the canonical planner. `no_original` or `original_invalid` must expose failure evidence, never generate replacement data. After failed PR, dispatch Sync only when original already published; otherwise preserve PR/branch/draft/log/error. The sole Sync writer, index barrier, cron times, 977 and historical `prototype/lesson-engine/` (not a live fallback) stay unchanged.
+Follow COMMON §6. Only scheduled AM/PM tasks generate; no branch-create watcher, failed-PR backup dispatch, override or CI rehearsal. The existing 08:30 / 18:05 Jakarta checks may revalidate and publish **the same saved original** via the canonical planner. `no_original` or `original_invalid` must expose failure evidence, never generate replacement data. After failed PR, dispatch Sync only when original already published; otherwise preserve PR/branch/draft/log/error. The sole Sync writer, index barrier, cron times, original vocabulary source and historical `prototype/lesson-engine/` (not a live fallback) stay unchanged.
 
 
 ## Migration boundary

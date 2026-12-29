@@ -46,24 +46,25 @@
 
   function invalidateSourceMap(){sourceCache=null;sourceCacheSig='';}
 
-  function allowedSource(x){
+  const SIGNAL_GROUPS={
+    dont:['memory_dont','bipa_secondary_dont'],
+    fuzzy:['memory_fuzzy','bipa_secondary_fuzzy'],
+    wrong:['quick_wrong','lesson_wrong'],
+    unknown:['manual_unknown','seed_unfamiliar'],
+    listening:['listening_wrong','listening_slow'],
+    output:['automation_fail']
+  };
+  const GROUP_LABELS={all:'全部薄弱词',dont:'不会',fuzzy:'模糊',wrong:'错题',unknown:'陌生词',listening:'听力弱项',output:'主动输出失败'};
+  let activeFilter='all';
+  function signalGroups(x){
+    const r=x?.reasons||[],h=r.includes('manual_restore')?(x.reason_history||[]):[];
+    return Object.keys(SIGNAL_GROUPS).filter(k=>SIGNAL_GROUPS[k].some(v=>r.includes(v)||h.includes(v)));
+  }
+  function allowedSource(x,taught=taughtSet()){
     const wp=pool();
-    if(!x||(wp&&typeof wp.unifiedStatusForRecord==='function'?wp.unifiedStatusForRecord(x)!=='active':x.status!=='active'))return false;
-    const r=x.reasons||[];
-    if(r.includes('quick_wrong')||r.includes('manual_unknown'))return true;
-    if(r.includes('manual_restore')){
-      const h=x.reason_history||[];
-      return h.includes('quick_wrong')||h.includes('manual_unknown');
-    }
-    return false;
+    return !!x&&taught.has(norm(x.word))&&wp?.unifiedStatusForRecord(x)==='active'&&signalGroups(x).length>0;
   }
-
-  function reasonLabel(x){
-    const r=x&&x.reasons||[],h=x&&x.reason_history||[];
-    if(r.includes('quick_wrong')||h.includes('quick_wrong'))return '快速练习错题';
-    if(r.includes('manual_unknown')||h.includes('manual_unknown'))return '阅读陌生词';
-    return '待强化';
-  }
+  function reasonLabel(x){return signalGroups(x).map(k=>GROUP_LABELS[k]).join(' · ')||'待强化';}
 
   function inferRoot(word,base,x,map){
     const k=norm(word);
@@ -91,7 +92,7 @@
     return {word:word,cn:x.cn||base.cn||'待补释义',root:root&&norm(root)!==norm(word)?root:'',root_cn:root&&norm(root)!==norm(word)?rootCn:'',example:x.example||contexts.slice(-1)[0]||base.example||'',example_cn:x.example_cn||base.example_cn||'',reason:reasonLabel(x)};
   }
 
-  function eligibleRecords(){const wp=pool();if(!wp)return [];const pending=window.VocabStudyCoach&&window.VocabStudyCoach.pendingSet?window.VocabStudyCoach.pendingSet():new Set(),hidden=paused();return wp.listActive().filter(x=>allowedSource(x)&&!pending.has(norm(x.word))&&!hidden[norm(x.word)]);}
+  function eligibleRecords(){const wp=pool();if(!wp)return [];const pending=window.VocabStudyCoach&&window.VocabStudyCoach.pendingSet?window.VocabStudyCoach.pendingSet():new Set(),taught=taughtSet();return wp.listActive().filter(x=>allowedSource(x,taught)&&!pending.has(norm(x.word))&&(activeFilter==='all'||signalGroups(x).includes(activeFilter)));}
 
   function activeMapSnapshot(){
     const out={};eligibleRecords().forEach(function(x){const k=norm(x.word);if(k)out[k]=x;});return out;
@@ -157,6 +158,7 @@
 
   function scheduleDecorate(){clearTimeout(decorateTimer);decorateTimer=setTimeout(refreshVisibleDetails,0);}
 
+  function filterHtml(){return '<label>分类 <select id="weaknessSignalFilter">'+Object.entries(GROUP_LABELS).map(([k,v])=>'<option value="'+k+'"'+(k===activeFilter?' selected':'')+'>'+v+'</option>').join('')+'</select></label>'; }
   function render(){
     const body=document.getElementById('weaknessBody'),page=document.getElementById('weakness');
     if(!body||!page||!page.classList.contains('active')||(window.SiteResources&&!window.SiteResources.banksReady()))return;
@@ -164,9 +166,9 @@
     const active=activeMapSnapshot(),total=remainingTotal(active),totalPages=activePageCount(active);
     if(currentPage>=totalPages)currentPage=totalPages-1;if(currentPage<0)currentPage=0;
     const visible=pageItems(currentPage,active),meta=document.getElementById('weaknessMeta');if(meta)meta.textContent=total+' 个';
-    if(!sessionWords.length||!total){body.innerHTML='<div class="v2-note">本页只显示快速练习错题及阅读陌生词；已约好隔天验证的词暂不重复出现。</div><div class="empty"><b>当前没有需要显示的词 ✓</b></div><div class="weakRestoreWrap"><span>如果之前手动移出了陌生词，可以恢复；已预约的词仍按原定日期验证。</span><button type="button" class="weakRestoreBtn">恢复历史移出与暂存词</button></div>';return;}
-    body.innerHTML='<div class="v2-note">这里只显示快速练习错题和阅读中主动加入的陌生词，并非所有待强化词。已正式学过的词点“会了”只预约次日验证；未正式学过的词只能暂时移出，不会冒充已掌握。</div>'
-      +'<div class="weakRestoreWrap"><span>预约的词暂不在本页重复出现，明天进入统一训练；暂时移出的陌生词可恢复。</span><button type="button" class="weakRestoreBtn">恢复历史移出与暂存词</button></div>'
+    if(!sessionWords.length||!total){body.innerHTML=filterHtml()+'<div class="v2-note">本页显示统一词库中已学且有薄弱信号的词；已约好隔天验证的词暂不重复出现。</div><div class="empty"><b>当前没有需要显示的词 ✓</b></div><div class="weakRestoreWrap"><span>如果之前手动移出了陌生词，可以恢复；已预约的词仍按原定日期验证。</span><button type="button" class="weakRestoreBtn">恢复历史移出与暂存词</button></div>';return;}
+    body.innerHTML=filterHtml()+'<div class="v2-note">这里按同一份已学待强化词库的真实信号分类。点“会了”只预约次日验证，不直接标记掌握。</div>'
+      +'<div class="weakRestoreWrap"><span>预约的词暂不在本页重复出现，明天进入统一训练。</span><button type="button" class="weakRestoreBtn">恢复历史移出与暂存词</button></div>'
       +navHtml(totalPages)+'<div class="v2-weak">'+visible.map(cardHtml).join('')+'</div>'+navHtml(totalPages);
     refreshVisibleDetails();
   }
@@ -192,7 +194,7 @@
     document.head.appendChild(s);
   }
 
-  function openWeak(){window.TrainingMaintenance.enrichQuickHistory();makeSession();render();}
+  function openWeak(){window.TrainingMaintenance.enrichQuickHistory();activeFilter='all';makeSession();render();}
 
   function takeOver(){
     window.WeaknessPage=Object.freeze({open:openWeak});
@@ -203,6 +205,7 @@
   function install(){
     if(!pool()){setTimeout(install,80);return;}
     installStyle();takeOver();
+    document.addEventListener('change',function(e){if(e.target?.id==='weaknessSignalFilter'){activeFilter=Object.hasOwn(GROUP_LABELS,e.target.value)?e.target.value:'all';makeSession();render();}});
     document.addEventListener('click',function(e){
       const done=e.target&&e.target.closest?e.target.closest('#weaknessBody [data-done-word]'):null;if(done){e.preventDefault();dismiss(done.getAttribute('data-done-word')||'');return;}
       const pause=e.target&&e.target.closest?e.target.closest('#weaknessBody [data-pause-word]'):null;if(pause){e.preventDefault();pauseWord(pause.getAttribute('data-pause-word')||'');return;}

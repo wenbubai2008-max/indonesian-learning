@@ -29,11 +29,11 @@ const weakRecords=[
 ];
 let pending=new Set(['tunda']),hidden={baru:true};
 const pageContext={
- pool:()=>({listActive:()=>weakRecords}),paused:()=>hidden,allowedSource:x=>x.status==='active'&&x.reasons.some(r=>['quick_wrong','manual_unknown'].includes(r)),
+ pool:()=>({listActive:()=>weakRecords}),taughtSet:()=>new Set(['tunda','lain']),activeFilter:'all',signalGroups:x=>x.reasons,allowedSource:(x,taught)=>taught.has(x.word)&&x.status==='active'&&x.reasons.some(r=>['quick_wrong','manual_unknown'].includes(r)),
  window:{VocabStudyCoach:{pendingSet:()=>pending}},norm:s=>String(s||'').toLowerCase(),Set
 };
 const visible=vm.runInNewContext(weakPage.slice(eligStart,eligEnd)+"\neligibleRecords()",pageContext);
-assert.deepEqual(Array.from(visible.map(x=>x.word)),['lain'],'Pending verification and paused untaught words are hidden only from this special list');
+assert.deepEqual(Array.from(visible.map(x=>x.word)),['lain'],'Pending verification and untaught words are excluded from this view without changing status');
 const actionStart=weakPage.indexOf('  function dismiss(word){'),actionEnd=weakPage.indexOf('  function pauseWord(word){',actionStart);
 assert.ok(actionStart>0&&actionEnd>actionStart);
 let requested=0,rendered=0;
@@ -135,6 +135,10 @@ const optionalAuto=vm.runInNewContext(automation.slice(ca,cb)+'\ncandidateList()
   norm:s=>String(s||'').toLowerCase()
 });
 assert.equal(optionalAuto.length,1,'Automatic training receives its independent due candidates');
+assert.equal(vm.runInNewContext(automation.slice(ca,cb)+'\ncandidateList()', {window:{}}).length,0,'No independent auto selection if the shared scheduler is unavailable');
+assert.equal(vm.runInNewContext(quick.slice(qw,qend)+'\nweightedPool()', {window:{}}).length,0,'No independent quick selection if the shared scheduler is unavailable');
+assert.equal(vm.runInNewContext(listening.slice(enStart,enEnd)+'\nrootCoachEligible()', {window:{},Set}).size,0,'No independent listening selection if the shared scheduler is unavailable');
+
 const ba=automation.indexOf('  function buildPlan(force){'),bb=automation.indexOf('  function savePlan(plan){',ba);
 assert.ok(ba>0&&bb>ba);
 const oldPlan={date:'2026-09-28',generated_at:1,words:[{word:'tunda',stage:1}],results:{tunda:{at:2,result:'right'}}};

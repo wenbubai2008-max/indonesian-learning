@@ -2,7 +2,7 @@
   if(window.__masterTop1000WeakMergeLoaded)return;
   window.__masterTop1000WeakMergeLoaded=true;
 
-  // 主学习词库只保留人工筛选后的静态核心词库。
+  // 原始词汇来源仅保留人工筛选的词，不作为独立学习阶段。
   // Top1000 中“模糊 / 不会”的词继续留在 weakness-sync / indo_mem 里复习，
   // 不再永久合并进主学习词库，也不再计入 master 总数。
   const LEGACY_MEMBER_KEY='master_top1000_members_v1';
@@ -34,7 +34,7 @@
   function updateOption(total){
     const sel=document.getElementById('librarySelect');
     const opt=sel&&sel.querySelector('option[value="master"]');
-    const label='主学习词库（'+total+'）';
+    const label='原始词汇来源（'+total+'）';
     if(opt&&opt.textContent!==label)opt.textContent=label;
   }
   function apply(){

@@ -92,7 +92,7 @@ try{
   ok(profileEvidence.includes('indo_vocab_profile_longterm_v1')&&profileEvidence.includes('compactSummary(longterm())'),'long-term ability must not depend on 1500 most recent events');
   ok(automation.includes("VocabStudyCoach.candidates('auto')")&&quick.includes("window.VocabStudyCoach.candidates('quick')")&&listenUi.includes("coach.round('listen'"),'all three entrypoints must use their own due queues without taking other module words');
   ok(quick.includes("coach.round('quick'")&&quick.includes('继续下一组')&&quick.includes("coach.markAnswer('quick'"),'quick can continue ten-word rounds and records independent visual results');
-  ok(automation.includes('old.words.length&&(!force||old.words.some')&&automation.includes('今天已记录')&&automation.includes("coach.eligible(word,Date.now(),'auto')"),'automation persists unanswered cards and honors active-only cooldown');
+  ok(automation.includes('old.words.length&&(!force||old.words.some')&&automation.includes('今天已记录')&&automation.includes("!!coach?.eligible(word,Date.now(),'auto')")&&automation.includes("!coach?.baseEligible(k)"),'automation persists unanswered cards and honors active-only cooldown');
   ok(listenUi.includes('state.queue=coach.round')&&listenUi.includes('查看今日剩余听词')&&listenUi.includes("VocabStudyCoach.markAnswer('listen'"),'listening uses stable per-mode batches and records first-hear quality');
   ok(!index.includes('id="vocabCoachHome"')&&profileUi.includes('wordProfileHTML(selectedWord)')&&profileUi.includes('data-coach-start')&&profileUi.includes('网站学习记录')&&profileUi.includes('本机练习记录'),'profile must distinguish remote mastery from local skill progress');
   ok(!index.includes("openVocabProfileDetail('today')")&&index.includes("openVocabProfileDetail('week')")&&profileUi.includes('function loadDetail()')&&!profileUi.includes('function renderHomeCoach(')&&!profileUi.includes('function renderHomeCard('),'home profile is a static entry without extra plan; detailed statistics load on entry only');
@@ -102,7 +102,7 @@ try{
   ok(studyCoach.includes('pendingSet')&&weakPage.includes('coach.requestVerification(word)')&&!weakPage.includes("wp.markMastered(word,'weakness_done')"),'weak-page known button only reserves delayed verification');
   ok(weakPage.includes('PAUSE_KEY')&&weakPage.includes('weakRestoreBtn')&&weakPage.includes('data-pause-word'),'untaught reader words may be paused and restored without fake mastery');
   ok(!weaknessPool.includes("x.mastered_reason='3_correct'"),'three recognition answers must not auto-master the word');
-  ok(listenUi.includes('const allowed=rootCoachEligible(),used=new Set(state.queue.map')&&listenUi.includes('allowed&&!allowed.has(k)')&&!listenUi.includes('state.queue.splice('),'listening contrasts must not inject unreserved scored questions');
+  ok(listenUi.includes('const allowed=rootCoachEligible(),used=new Set(state.queue.map')&&listenUi.includes('||!allowed.has(k)')&&listenUi.includes('return new Set(coach?coach.candidates')&&!listenUi.includes('state.queue.splice('),'listening contrasts must not inject unreserved scored questions');
   ok(automation.includes("st.last_result=result.kind==='self_checked'?'self_checked':'right'"),'stage-three self-assessment must retain its own evidence type');
 
   ok(read('data/site-resource-loader.js').includes('root.openQuickPracticeWordV2=word=>openQuick(word)')&&listenUi.includes('openWord:openWord')&&read('data/site-resource-loader.js').includes('root.openListeningWordTarget=word=>openListening(word)'),'quick and listening practice must support exact-word entry');
@@ -211,7 +211,7 @@ try{
     'unfamiliar entries must retain the shared flip/speech/memory-card learning flow');
   ok(!controller.includes('data/pending-vocab.json')&&!controller.includes('ensurePendingData'),'retired pending selectors never fetch a snapshot');
   ok(controller.includes('updateTrainingBatch')&&controller.includes('weak-pool-changed')&&controller.includes('unifiedStatusForRecord'),'unified library keeps batch exclusion, restore, mastery and live refresh');
-  ok(controller.includes('const EXPECTED_MASTER_COUNT=977'),'controller must pin master count to 977');
+  ok(!controller.includes('EXPECTED_MASTER_COUNT')&&controller.includes('rows.length<=before')&&controller.includes('const current=masterObjects()'),'controller must validate each source and derive the count dynamically');
   ok(controller.includes('const EXPECTED_BIPA_COUNTS={A1:515,A2:290,B1:204,B2:274}'),'controller must pin all BIPA counts');
   ok(controller.includes('const memCache=new Map()'),'controller must cache parsed memory maps');
   ok(controller.includes('const sourceCache=new Map()'),'controller must cache static vocabulary sources');
@@ -275,8 +275,8 @@ try{
   ok(masterCore.includes('if(changed){'),'master-core event must require a real data change');
   new vm.Script(masterCore,{filename:'data/master-top1000-weak-merge.js'});
   {
-    const handlers={},tasks=[],values=new Map(),option={value:'master',textContent:'主学习词库（977）'};
-    const fakeCore=Array.from({length:977},(_,i)=>({word:'core_'+i,categories:[]}));
+    const handlers={},tasks=[],values=new Map(),option={value:'master',textContent:'原始词汇来源（7）'};
+    const fakeCore=Array.from({length:7},(_,i)=>({word:'core_'+i,categories:[]}));
     const emit=ev=>(handlers[ev.type]||[]).slice().forEach(fn=>fn(ev));
     const fakeWindow={MASTER_VOCAB_OBJECTS:fakeCore,addEventListener:(t,fn)=>{(handlers[t]||(handlers[t]=[])).push(fn)},dispatchEvent:emit};
     const fakeDocument={readyState:'complete',getElementById:id=>id==='librarySelect'?{querySelector:q=>q==='option[value="master"]'?option:null}:null};
@@ -288,10 +288,10 @@ try{
     drain();
     for(let i=0;i<20;i++)emit(new CE('vocab-library-ready',{detail:{key:i%2?'master':'bipa-a1'}}));
     drain();
-    ok(changedEvents===0&&option.textContent==='主学习词库（977）','ordinary library switches must not refire master-core events');
+    ok(changedEvents===0&&option.textContent==='原始词汇来源（7）','ordinary library switches must not refire master-core events');
     fakeWindow.MASTER_VOCAB_OBJECTS=[...fakeCore,{word:'legacy_added',categories:['Top1000不会补充']}];
     emit(new CE('master-vocab-ready'));drain();
-    ok(changedEvents===1&&fakeWindow.MASTER_VOCAB_OBJECTS.length===977,'a real legacy master change must refresh exactly once');
+    ok(changedEvents===1&&fakeWindow.MASTER_VOCAB_OBJECTS.length===7,'a real legacy master change must refresh exactly once');
     emit(new CE('master-vocab-ready'));drain();
     ok(changedEvents===1,'a stable master must not dispatch duplicate master-core-locked events');
   }

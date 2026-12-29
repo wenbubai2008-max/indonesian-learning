@@ -24,9 +24,9 @@
 | `indo_weak_sync_config_v1` | 同步服务地址和密钥（**机密**） | 对象：`{endpoint, key}` | `weakness-sync-client.js`（`configure`）、`sync-device-setup.js`（扫码设置） | `weakness-sync-client.js`、`training-sync-client.js`、`sync-device-setup.js`（生成二维码） |
 | `indo_weak_sync_device_v1` | 本设备编号 | 字符串 | `weakness-sync-client.js` | `weakness-sync-client.js`、`training-sync-client.js` |
 | `indo_training_sync_meta_v1` | 三个训练进度的同步进度（已推送到哪个时间、服务端是否支持） | 对象：`{pushed: {quick, listen, auto, recall: 毫秒时间戳}, last_push, last_pull（2026-10-25：最近一次成功拉取，词汇画像观察面板据此判断数据是否完整）, unsupported_until, recall_supported: 服务端 GET /training 是否返回 modes.recall}` | `training-sync-client.js`（`sync-device-setup.js` 也会引用） | 同左 |
-| `indo_weakness_dismissed` | 旧版"已掌握/忽略"记录，现在仍参与弱项池导入时的状态一致化 | 对象：小写单词 → `{word, at: 毫秒时间戳}` | `weakness-dismiss.js`、`weakness-pool.js` | 同左 |
+| `indo_weakness_dismissed` | 旧版"已掌握/忽略"记录，现在仍参与弱项池导入时的状态一致化 | 对象：小写单词 → `{word, at: 毫秒时间戳}` | `weakness-pool.js`、`weakness-paging-roots.js` | 同左 |
 | `indo_weak_manual_pause_v1` | 在"弱项强化"里手动暂停的词 | 对象：小写单词 → `true` | `weakness-paging-roots.js` | 同左 |
-| `indo_unknown_words` | 旧版"陌生词"列表（阅读里点词加入），启动时迁移进弱项池 | 对象：小写单词 → `{word, cn, times_seen, last_seen…}` | `reading-word-lookup.js`、`vocab-controller-20260917.js` | `weakness-pool.js`（迁移）、`home-learning-upgrade-v2.js`、`weakness-dismiss.js` |
+| `indo_unknown_words` | 旧版"陌生词"列表（阅读里点词加入），启动时迁移进弱项池 | 对象：小写单词 → `{word, cn, times_seen, last_seen…}` | `reading-word-lookup.js`、`vocab-controller-20260917.js` | `weakness-pool.js`（迁移）、`home-learning-upgrade-v2.js` |
 
 ## 二、三个训练的进度（会通过训练同步在设备间合并，"最新时间的记录覆盖旧的"）
 
@@ -58,7 +58,7 @@
 
 | 键 | 用途 | 格式 | 写入 | 读取 |
 |---|---|---|---|---|
-| `indo_mem` | 主词库（977）的"认识/模糊/不会"标记 | 对象：单词 → 标记字符串（含 `'know'`） | `vocab-controller-20260917.js` 等词库页 | `automation-training.js`、`home-learning-upgrade-v2.js`、`extensive-reading-history-ui.js`、`weakness-pool.js`（迁移）等 |
+| `indo_mem` | 个人词汇的"认识/模糊/不会"标记 | 对象：单词 → 标记字符串（含 `'know'`） | `vocab-controller-20260917.js` 等词库页 | `automation-training.js`、`home-learning-upgrade-v2.js`、`extensive-reading-history-ui.js`、`weakness-pool.js`（迁移）等 |
 | `indo_bipa_mem_<级别>` | BIPA 各级别（`A1` / `A2` / `B1` / `B2`）的同类标记，**键名由代码拼接**（`'indo_bipa_mem_'+级别`） | 同 `indo_mem` | `vocab-controller-20260917.js` | 同左（仅当次人工标记读取跨级记忆；旧 seed 已归档，不回放） |
 
 注意：文本搜索看不到完整键名，`indo_bipa_mem_A1` 等是运行时拼出来的；上面文件里的 `indo_bipa_mem_` 就是它们的前缀。

@@ -14,7 +14,7 @@ Then follow this mandatory sequence:
 5. **Run the regression guard:** `node .github/scripts/regression-guard.js`.
 6. **Inspect the diff.** Confirm only intended files/lines changed.
 7. **For UI changes:** verify first paint, refresh behavior, card order/size, responsiveness, and that GitHub Pages deployment succeeds.
-8. **For lesson/task changes:** verify 08:00 and 18:00 contracts, runtime.stats.master_unique=977 (original master bank count, not the unified personal bank size), single daily-vocab writer, tasks are not auto-disabled, and the latest real AM/PM JSON—not only the rule text—passes schema validation.
+8. **For lesson/task changes:** verify 08:00 and 18:00 contracts, runtime source statistics derived from actual source words (never a fixed-size gate), single daily-vocab writer, tasks are not auto-disabled, and the latest real AM/PM JSON—not only the rule text—passes schema validation.
 9. **Do not claim “all fixed” while a required workflow/deployment is still pending.** State what is verified and what is still waiting.
 
 ## Never reintroduce these failures

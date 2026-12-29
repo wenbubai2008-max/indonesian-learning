@@ -3,12 +3,18 @@ const {collectUnfamiliar}=require('./unfamiliar-lesson-pool');
 const {collectThemeWords}=require('./theme-word-pool');
 
 const rules=JSON.parse(fs.readFileSync('data/learning-pool-rules.json','utf8'));
-if(Number(rules.master_total)!==977) throw new Error('learning-pool-rules master_total must be 977');
 if(rules.new_pool_formula!=='M ∩ A − D'||rules.review_pool_formula!=='A ∩ D') throw new Error('Unexpected learning-pool formula');
 
 const ctx={window:{}};vm.createContext(ctx);
 for(const p of ['data/master-vocab-data.js','data/master-vocab-data-2.js','data/master-vocab-data-3.js','data/oral-vocab-candidates.js','data/daily-vocab-data.js']){
+  const isSeed=p.startsWith('data/master-vocab-data');
+  const before=isSeed?(ctx.window.MASTER_VOCAB_DB||[]).length:0;
   vm.runInContext(fs.readFileSync(p,'utf8'),ctx,{filename:p});
+  if(isSeed){
+    const rows=ctx.window.MASTER_VOCAB_DB;
+    if(!Array.isArray(rows)||rows.length<=before||rows.slice(before).some(r=>!String((Array.isArray(r)?r[0]:r?.word)||'').trim()))
+      throw new Error('Invalid or empty vocabulary source: '+p);
+  }
 }
 
 const key=s=>String(s||'').trim().toLowerCase();
@@ -40,7 +46,7 @@ for(const item of masterRaw){
   const k=key(w);if(!k||seen.has(k))continue;
   seen.add(k);master.push(String(w).trim());masterMeta.set(k,{cn:String(cn||'').trim()});
 }
-if(master.length!==977) throw new Error(`Master vocabulary count mismatch: ${master.length}`);
+if(!master.length) throw new Error('Vocabulary seed sources are empty');
 const primarySet=new Set(master.map(key));
 
 function loadBipaRaw(){
@@ -126,48 +132,61 @@ for(const meta of secondaryCatalog){
 }
 fs.writeFileSync('data/master-vocab-secondary.js','window.SECONDARY_MASTER_VOCAB_DB = '+JSON.stringify(secondaryMaster,null,2)+';\n');
 
-const primaryNewFull=master.filter(w=>activeMap.has(key(w))&&!dailySet.has(key(w)));
-// Secondary candidates are ordered by BIPA usefulness grade (S > A > B); the sort is stable, so catalogue order breaks ties.
-const SAB_RANK={S:0,A:1,B:2};
-const secondaryNewFull=secondaryMaster.filter(x=>activeMap.has(key(x.word))&&!dailySet.has(key(x.word)))
-  .map((x,i)=>[x,i]).sort((a,b)=>((SAB_RANK[a[0].sab]??3)-(SAB_RANK[b[0].sab]??3))||a[1]-b[1]).map(([x])=>x.word);
-// User-marked unfamiliar words outside both master libraries are still the user's
-// learning priorities. Keep their identity separate from the 977/BIPA bank counts.
-const unfamiliarMetaFull=collectUnfamiliar({
-  weakWords,dailySet,primarySet,secondarySet:new Set(secondaryMaster.map(x=>key(x.word)))
-});
-const unfamiliarNewFull=unfamiliarMetaFull.map(x=>x.word);
-const unfamiliarMeta=new Map(unfamiliarMetaFull.map(x=>[key(x.word),x]));
-
-
-// Theme new words (2026-11-21, user decision): the next few untaught words of the user-approved theme-week lists
-// (data/theme-words.json) go first, a couple at a time; see theme-word-pool.js. Not part of the 977/BIPA counts.
+// Source admission is distinct from training eligibility. All admitted identities merge here;
+// source labels are metadata. No source-specific new-word pool or source-priority ordering.
 const themeDoc=fs.existsSync('data/theme-words.json')?JSON.parse(fs.readFileSync('data/theme-words.json','utf8')):{weeks:[]};
-const themePool=collectThemeWords({
-  doc:themeDoc,dailySet,weakMap,primarySet,secondarySet:new Set(secondaryMaster.map(x=>key(x.word))),lessonWatermark
-});
+const themePool=collectThemeWords({doc:themeDoc,dailySet,weakMap,primarySet,secondarySet:new Set(secondaryMaster.map(x=>key(x.word))),lessonWatermark});
 const themeReleaseKeys=new Set(themePool.release.map(x=>key(x.word)));
-const themeMeta=new Map([...themePool.release,...themePool.taughtNoRecord].map(x=>[key(x.word),x]));
-
-// Item 1: Unified personal-bank new-word pool (no phase-switching gate).
-// Priority order: theme release > opted-in unfamiliar > active untaught primary (incl. reactivated) > active untaught secondary.
-let newFull=[];
-{
-  const seen=new Set();
-  for(const w of [...themePool.release.map(x=>x.word),...unfamiliarNewFull,...primaryNewFull,...secondaryNewFull]){
-    const k=key(w);if(!k||seen.has(k))continue;seen.add(k);newFull.push(w);
-  }
+const themeMeta=new Map(themePool.admitted.map(x=>[key(x.word),x]));
+const unfamiliarAdmissions=collectUnfamiliar({weakWords,dailySet:new Set(),primarySet:new Set(),secondarySet:new Set(),includeInactive:true});
+const unfamiliarMeta=new Map(unfamiliarAdmissions.map(x=>[key(x.word),x]));
+const secondaryMeta=new Map(secondaryMaster.map(x=>[key(x.word),x]));
+const registry=new Map();
+function admit(word,meta,source){
+  const k=key(word);if(!k)return;
+  const old=registry.get(k)||{word:String(word).trim(),cn:'',sources:[],taught:dailySet.has(k),status:unifiedStatusForRecord(weakMap.get(k))};
+  old.cn=old.cn||String(meta?.cn||'').trim();
+  if(!old.sources.includes(source))old.sources.push(source);
+  registry.set(k,old);
 }
+for(const d of dailyRaw)admit(d.word,d,'daily');
+for(const w of master)admit(w,masterMeta.get(key(w)),'seed');
+for(const x of secondaryMaster)admit(x.word,x,'bipa');
+for(const x of themePool.admitted)admit(x.word,x,'theme');
+for(const x of unfamiliarAdmissions)admit(x.word,x,'user_unknown');
+// New eligibility is one predicate. Theme-only admissions wait for the existing release gate.
+// A word independently admitted through a user or existing bank remains eligible on that evidence.
+const newEntries=[...registry.values()].filter(x=>{
+  if(x.taught||x.status!=='active')return false;
+  const k=key(x.word);
+  return themeReleaseKeys.has(k)||x.sources.includes('user_unknown')||
+    (activeMap.has(k)&&(x.sources.includes('seed')||x.sources.includes('bipa')));
+});
+const memoryClass=x=>{
+  const k=key(x.word),cls=newMemoryClass(weakMap.get(k));
+  return cls==='unclassified'&&(themeReleaseKeys.has(k)||x.sources.includes('user_unknown')||activeMap.has(k))?'dont':cls;
+};
+// Keep explicit approved theme release as a pedagogical priority, not a separate vocabulary bank.
+// Within a memory class: released theme, then all other words by normalized identity.
+newEntries.sort((a,b)=>Number(themeReleaseKeys.has(key(b.word)))-Number(themeReleaseKeys.has(key(a.word)))||key(a.word).localeCompare(key(b.word)));
+const newFull=newEntries.map(x=>x.word);
+const primaryNewFull=newEntries.filter(x=>x.sources.includes('seed')).map(x=>x.word);
+const secondaryNewFull=newEntries.filter(x=>x.sources.includes('bipa')).map(x=>x.word);
+const unfamiliarNewFull=newEntries.filter(x=>x.sources.includes('user_unknown')&&!x.sources.includes('seed')&&!x.sources.includes('bipa')).map(x=>x.word);
 const activeMasterPool='unified_personal';
-
-const newDontFull=[],newFuzzyFull=[],newUnclassifiedFull=[];
-for(const w of newFull){
-  let cls=newMemoryClass(weakMap.get(key(w)));
-  if(cls==='unclassified'&&(themeReleaseKeys.has(key(w))||primarySet.has(key(w))))cls='dont'; // approved theme words or reactivated primary words
-  if(cls==='dont')newDontFull.push(w);
-  else if(cls==='fuzzy')newFuzzyFull.push(w);
-  else newUnclassifiedFull.push(w);
-}
+const newDontFull=newEntries.filter(x=>memoryClass(x)==='dont').map(x=>x.word);
+const newFuzzyFull=newEntries.filter(x=>memoryClass(x)==='fuzzy').map(x=>x.word);
+const newUnclassifiedFull=newEntries.filter(x=>memoryClass(x)==='unclassified').map(x=>x.word);
+const personalBank={total:registry.size,active:0,mastered:0,excluded:0};
+for(const x of registry.values())personalBank[x.status]++;
+// Historical weak marks without current admission evidence are explicitly retained for audit,
+// never silently promoted into training (including the retired Top1000).
+const bipaCatalogKeys=new Set(Object.values(bipaRaw).flatMap(rows=>rows.map(r=>key(r[0]))));
+const pendingHistorical=[...activeMap.entries()].filter(([k])=>!registry.has(k)).map(([k,x])=>[
+  x.word,Array.isArray(x.reasons)?x.reasons.join('|'):'',x.source||'',!!String(x.cn||'').trim(),
+  bipaCatalogKeys.has(k), 'hold_no_current_admission'
+]).sort((a,b)=>key(a[0]).localeCompare(key(b[0])));
+const extraAdmissions=[...registry.values()].filter(x=>!x.taught&&!x.sources.includes('seed')&&!x.sources.includes('bipa')).map(x=>[x.word,x.cn,x.sources]);
 const newDontSet=new Set(newDontFull.map(key));
 const newFuzzySet=new Set(newFuzzyFull.map(key));
 
@@ -176,35 +195,15 @@ const oralFull=oralRaw
   .filter(x=>newFullSet.has(key(x&&x.word)))
   .map(x=>[String(x.word||'').trim(),x.register||'',x.oral||'',x.root||'',Number.isFinite(Number(x.rank))?Number(x.rank):999999])
   .sort((a,b)=>((a[1]==='口语'?0:1)-(b[1]==='口语'?0:1))||(a[4]-b[4])||a[0].localeCompare(b[0]));
-let oralExposed=oralFull.slice(0,40);
+const oralExposed=oralFull;
 const oralDontFull=oralFull.filter(x=>newDontSet.has(key(x[0])));
 const oralFuzzyFull=oralFull.filter(x=>newFuzzySet.has(key(x[0])));
-const oralDontExposed=oralDontFull.slice(0,40);
-const oralFuzzyExposed=oralFuzzyFull.slice(0,40);
-{
-  const merged=[],seen=new Set();
-  for(const x of [...oralExposed,...oralDontExposed,...oralFuzzyExposed]){
-    const k=key(x&&x[0]);if(!k||seen.has(k))continue;seen.add(k);merged.push(x);
-  }
-  oralExposed=merged;
-}
-
-const exposeSplit=(base,oral,max=160)=>{
-  const out=[],seen=new Set();
-  for(const w of [...base.slice(0,max),...oral.map(x=>x[0])]){
-    const k=key(w);if(!k||seen.has(k))continue;seen.add(k);out.push(w);
-  }
-  return out;
-};
-const newDontExposed=exposeSplit(newDontFull,oralDontExposed);
-const newFuzzyExposed=exposeSplit(newFuzzyFull,oralFuzzyExposed);
-const newUnclassifiedExposed=newUnclassifiedFull.slice(0,40);
-
-const newExposed=[];const newSeen=new Set();
-for(const w of [...newFull.slice(0,140),...oralExposed.map(x=>x[0]),...newDontExposed,...newFuzzyExposed,...newUnclassifiedExposed]){
-  const k=key(w);if(!k||newSeen.has(k))continue;newSeen.add(k);newExposed.push(w);
-}
-const secondaryMeta=new Map(secondaryMaster.map(x=>[key(x.word),x]));
+const oralDontExposed=oralDontFull;
+const oralFuzzyExposed=oralFuzzyFull;
+const newDontExposed=newDontFull;
+const newFuzzyExposed=newFuzzyFull;
+const newUnclassifiedExposed=newUnclassifiedFull;
+const newExposed=newFull;
 const newMeta=newExposed.map(w=>{
   const k=key(w),meta=themeMeta.get(k)||unfamiliarMeta.get(k)||secondaryMeta.get(k)||masterMeta.get(k)||{};
   return [w,meta.cn||''];
@@ -212,7 +211,7 @@ const newMeta=newExposed.map(w=>{
 
 const reviewFull=[];
 for(const x of activeMap.values()){
-  const k=key(x.word);if(!dailySet.has(k))continue;
+  const k=key(x.word);if(!registry.get(k)?.taught||registry.get(k).status!=='active')continue;
   const reasons=Array.isArray(x.reasons)?x.reasons:[];
   let p=4;
   if(reasons.includes('quick_wrong')||reasons.includes('lesson_wrong')||reasons.includes('manual_unknown'))p=1;
@@ -241,11 +240,11 @@ reviewFull.sort((a,b)=>{
   if(ar!==br)return ar.localeCompare(br);
   return String(a[0]).localeCompare(String(b[0]));
 });
-let reviewExposed=reviewFull.slice(0,60);
+const reviewExposed=reviewFull;
 
 const focusFull=[];
 for(const x of activeMap.values()){
-  const k=key(x.word);if(!dailySet.has(k))continue;
+  const k=key(x.word);if(!registry.get(k)?.taught||registry.get(k).status!=='active')continue;
   const reasons=Array.isArray(x.reasons)?x.reasons:[];
   let score=0,signals=[];
   if(reasons.includes('automation_fail')){score+=50;signals.push('automation_fail');}
@@ -289,62 +288,17 @@ for(const x of weakMap.values()){
   ]);
 }
 listeningFocusFull.sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
-const listeningFocusExposed=listeningFocusFull.slice(0,40);
+const listeningFocusExposed=listeningFocusFull;
 
-const reviewByKey=new Map(reviewFull.map(x=>[key(x[0]),x]));
-const mergedReview=[],mergedSeen=new Set();
-for(const x of [...focusExposed.map(f=>reviewByKey.get(key(f[0]))).filter(Boolean),...reviewExposed]){
-  const k=key(x&&x[0]);if(!k||mergedSeen.has(k))continue;mergedSeen.add(k);mergedReview.push(x);if(mergedReview.length>=60)break;
-}
-reviewExposed=mergedReview;
-// Rotation slots (2026-10-08): the 60 slots above are ~90% priority-1 (quick_wrong) words, so the other ~370 A ∩ D
-// words could never become a core review. Add up to 160 more (40 until 2026-10-15, then doubled at the user's request),
-// the ones that have gone longest without appearing in a lesson (daily-vocab last_seen, oldest first; ties: higher
-// priority, then word). The ranker's stale bonus, cooldowns and quotas then decide; every A ∩ D word eventually rotates
-// in. Counts used by the profile stay unchanged.
-const REVIEW_ROTATION_MAX=160;
-const rotationSeen=new Set(reviewExposed.map(x=>key(x[0])));
-const lastSeenOf=x=>String((dailyMeta.get(key(x[0]))||{}).last_seen||'');
-const rotationExposed=reviewFull.filter(x=>!rotationSeen.has(key(x[0])))
-  .sort((a,b)=>lastSeenOf(a).localeCompare(lastSeenOf(b))||(a[1]-b[1])||String(a[0]).localeCompare(String(b[0])))
-  .slice(0,REVIEW_ROTATION_MAX);
-reviewExposed=[...reviewExposed,...rotationExposed];
-
-// Taught words without a weakness record are already included directly in reviewFull above.
-const legacyFull=[];
-const legacyExposed=[];
-const themeReviewExposed=[];
-// Same-day AM words (2026-10-08): the PM contract puts today's 08:00 new words into PM application, but they rank below
-// the 60-word cut (most exposed words are priority-1 quick_wrong words), so since 2026-10-04 no PM could use them.
-// When the watermark is an 08:00 lesson, append that lesson's newly taught A ∩ D words. They are application-only:
-// the ranker never recommends them as PM core review. review_pool_total_full and all A ∩ D counts stay unchanged.
-const sameDayAmExposed=[];
-if(/ 08:00$/.test(lessonWatermark)){
-  const seenNow=new Set(reviewExposed.map(x=>key(x[0])));
-  const reviewByKeyAll=new Map(reviewFull.map(x=>[key(x[0]),x]));
-  for(const d of dailyRaw){
-    const k=key(d&&d.word);if(!k||seenNow.has(k)||String(d.first_seen||'')!==lessonWatermark)continue;
-    const row=reviewByKeyAll.get(k);if(!row)continue;
-    seenNow.add(k);sameDayAmExposed.push(row);
-  }
-  // Review cycle (2026-10-14): that lesson's cycle_vocab words (old words reviewed at 08:00) are PM application material too.
-  try{
-    const amFile=path.join('data','daily',lessonWatermark.slice(0,10)+'-am.json');
-    if(fs.existsSync(amFile)){
-      for(const w of (JSON.parse(fs.readFileSync(amFile,'utf8')).cycle_vocab||[])){
-        const k=key(w);if(!k||seenNow.has(k))continue;const row=reviewByKeyAll.get(k);if(!row)continue;
-        seenNow.add(k);sameDayAmExposed.push(row);
-      }
-    }
-  }catch(e){throw new Error('Cannot read same-day AM cycle_vocab: '+e.message)}
-  reviewExposed=[...reviewExposed,...sameDayAmExposed];
-}
-// Natural-recurrence pool (2026-10-07): every other active taught word in a minimal [word, priority, cn] form,
-// so lessons can weave pending-review words into reading / dialogue / example sentences.
-// It is NOT a review eligibility pool: these words never count as core review or application.
-const recSeen=new Set(reviewExposed.map(x=>key(x[0])));
-const recurrenceFull=reviewFull.filter(x=>!recSeen.has(key(x[0]))).map(x=>[x[0],x[1],String(x[5]||'').slice(0,24)]);
-const recurrencePool=recurrenceFull.slice(0,500);
+// All taught active words are eligible for ranking; the existing date, goal, cooldown,
+// sweep and card-frequency policies still determine the actual lesson. The focus window
+// remains a priority label, NOT an eligibility boundary. Old recurrence arrays are kept
+// empty for consumers reading historic runtime shapes; review_pool now covers every word.
+const legacyFull=[],legacyExposed=[],themeReviewExposed=[],sameDayAmExposed=[],rotationExposed=[];
+const recurrenceFull=[],recurrencePool=[];
+if(new Set(reviewExposed.map(x=>key(x[0]))).size!==reviewFull.length||
+   reviewFull.length!==[...registry.values()].filter(x=>x.taught&&x.status==='active').length)
+  throw Error('Unified taught-active coverage mismatch');
 
 const runtime={
   version:4,
@@ -354,12 +308,15 @@ const runtime={
   weakness_updated_at:weakDoc&&weakDoc.updated_at?weakDoc.updated_at:'',
   active_master_pool:activeMasterPool,
   secondary_master_file:'data/master-vocab-secondary.js',
+  personal_bank:personalBank,
+  additional_admissions:extraAdmissions,
   stats:{
     master_unique:master.length,
     primary_master_unique:master.length,
     secondary_master_unique:secondaryMaster.length,
     secondary_catalog_unique:secondaryCatalog.length,
     weak_active_total:activeMap.size,
+    historical_unadmitted_active:pendingHistorical.length,
     weak_mastered_total:masteredCount,
     daily_taught_unique:dailySet.size,
     primary_taught_unique:primaryTaughtUnique,
@@ -458,13 +415,15 @@ const audit={
   focus_pool_total:runtime.stats.focus_pool_total_full,
   listening_focus_pool_total:runtime.stats.listening_focus_pool_total_full,
   oral_new_pool_total:runtime.stats.oral_new_pool_total_full,
+  historical_unadmitted_schema:['word','reason','source','has_meaning','in_current_bipa_catalog','disposition'],
+  historical_unadmitted_active:pendingHistorical,
   rules:{
-    new_pool:'unified legal new pool: approved theme, explicit unfamiliar, active untaught primary, active untaught secondary; no phase gate',
-    review_pool:'weak_active ∩ daily_vocab',
+    new_pool:'one admitted vocabulary index; active and untaught; approved theme release and explicit user admission; source labels never rank',
+    review_pool:'all active taught words, no fixed candidate cap; recurrence uses the same set',
     focus_pool:'high-priority subset of weak_active ∩ daily_vocab; automation_fail > quick_wrong > listening_wrong > unknown > dont > fuzzy > listening_slow',
     listening_focus_pool:'auditory weakness overlay for active taught words only',
-    secondary:'BIPA人工筛选不会/模糊；B2仅S；与977重复永久剔除',
-    unfamiliar:'用户主动标记的active+untaught陌生词作为独立补充新词来源；占既有新词名额，不改变977/BIPA词库数量'
+    secondary:'BIPA人工筛选不会/模糊；B2仅S；与原始来源重复的词去重',
+    unfamiliar:'用户主动标记是统一词库的入库证据；不建立独立资格池'
   }
 };
 fs.writeFileSync('data/learning-pool-audit.json',JSON.stringify(audit,null,2)+'\n');

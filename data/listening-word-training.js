@@ -5,7 +5,7 @@
   const DAILY_KEY='indo_listen_daily_v1';
   const SESSION_SIZE=10;
   const FAST_MS=3000;
-  let state={pool:[],queue:[],pos:0,correct:0,fast:0,replays:0,startedAt:0,answered:false,current:null,focus:new Set()},sessionSequence=0,audioSequence=0;
+  let state={pool:[],queue:[],pos:0,correct:0,fast:0,replays:0,startedAt:0,answered:false,current:null},sessionSequence=0,audioSequence=0;
 
   const $=id=>document.getElementById(id);
   const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -37,54 +37,24 @@
     return out;
   }
 
-  async function loadFocus(){
-    try{
-      const r=await fetch('data/learning-runtime.json?v='+Date.now(),{cache:'no-store'});
-      if(!r.ok)throw new Error('HTTP '+r.status);
-      const x=await r.json();
-      const focus=Array.isArray(x.focus_pool)?x.focus_pool:[];
-      state.focus=new Set(focus.map(v=>Array.isArray(v)?String(v[0]||''):String(v&&v.word||'')).filter(Boolean));
-    }catch(e){state.focus=new Set();}
-  }
-
   function shuffle(a){
     const x=a.slice();
     for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}
     return x;
   }
 
-  function candidateScore(item,stats){
-    const s=stats[item.word]||{};
-    let score=0;
-    if(state.focus.has(item.word))score+=1000;
-    if(!s.attempts)score+=360;
-    const attempts=Number(s.attempts)||0, correct=Number(s.correct)||0;
-    if(attempts){
-      const rate=correct/attempts;
-      score+=(1-rate)*260;
-      const avg=Number(s.total_ms||0)/Math.max(1,attempts);
-      if(avg>6000)score+=130; else if(avg>3000)score+=70;
-      if(s.last_result==='wrong')score+=160;
-    }
-    const days=s.last_at?Math.min(60,(Date.now()-new Date(s.last_at).getTime())/86400000):30;
-    score+=Math.max(0,days)*2;
-    score+=Math.random()*45;
-    return score;
-  }
-
   function rootCoachEligible(){
     const coach=window.VocabStudyCoach;
-    return coach?new Set(coach.candidates('listen').map(x=>String(x.word).trim().toLowerCase())):null;
+    return new Set(coach?coach.candidates('listen').map(x=>String(x.word).trim().toLowerCase()):[]);
   }
   function buildQueue(nextBatch){
-    const pool=taughtPool(),stats=allStats(),coach=window.VocabStudyCoach;
+    const pool=taughtPool(),coach=window.VocabStudyCoach;
     state.pool=pool;
     if(coach){
       const map=new Map(pool.map(x=>[x.word.toLowerCase(),x]));
       state.queue=coach.round('listen',Date.now(),!!nextBatch,SESSION_SIZE).map(x=>map.get(x.word.toLowerCase())).filter(Boolean);
     }else{
-      const ranked=pool.map(x=>({item:x,score:candidateScore(x,stats)})).sort((a,b)=>b.score-a.score);
-      state.queue=shuffle(ranked.slice(0,Math.min(80,ranked.length)).map(x=>x.item)).slice(0,SESSION_SIZE);
+      state.queue=[]; // Fail closed; never score a separate listening pool.
     }
     state.pos=0;state.correct=0;state.fast=0;
   }
@@ -119,7 +89,7 @@
     let best=null,bestScore=.34;
     state.pool.forEach(x=>{
       const k=x.word.toLowerCase();
-      if(k===word.toLowerCase()||used.has(k)||allowed&&!allowed.has(k))return;
+      if(k===word.toLowerCase()||used.has(k)||!allowed.has(k))return;
       const s=soundSimilarity(word,x.word);
       if(s>bestScore){bestScore=s;best=x;}
     });
@@ -285,7 +255,7 @@
 
   async function startSession(nextBatch){
     const ticket=++sessionSequence,body=$('listeningWordBody');if(body)body.innerHTML='<div class="loading">正在准备已学词…</div>';
-    await loadFocus();
+    await Promise.resolve();
     if(ticket!==sessionSequence||!$('listeningWords')?.classList.contains('active'))return;
     buildQueue(nextBatch);
     if(!state.queue.length){
@@ -340,9 +310,9 @@
     const ticket=++sessionSequence;
     if(typeof window.go==='function')window.go('listeningWords');
     const coach=window.VocabStudyCoach;
-    if(coach&&!coach.eligible(k,Date.now(),'listen')){const body=$( 'listeningWordBody' );if(body)body.innerHTML='<div class="empty">这个词的听觉复习尚未到期，请按听词专项的日期验证。</div>';return true;}
+    if(!coach||!coach.eligible(k,Date.now(),'listen')){const body=$( 'listeningWordBody' );if(body)body.innerHTML='<div class="empty">这个词的听觉复习尚未到期，请按听词专项的日期验证。</div>';return true;}
     const body=$('listeningWordBody');if(body)body.innerHTML='<div class="loading">正在准备指定词听音…</div>';
-    await loadFocus();if(ticket!==sessionSequence||!$('listeningWords')?.classList.contains('active'))return;state.pool=taughtPool();state.queue=[found];state.pos=0;state.correct=0;state.fast=0;renderQuestion();return true;
+    await Promise.resolve();if(ticket!==sessionSequence||!$('listeningWords')?.classList.contains('active'))return;state.pool=taughtPool();state.queue=[found];state.pos=0;state.correct=0;state.fast=0;renderQuestion();return true;
   }
   function openListeningWords(){
     ++sessionSequence;++audioSequence;

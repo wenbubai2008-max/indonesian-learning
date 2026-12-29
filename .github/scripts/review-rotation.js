@@ -379,11 +379,11 @@ function rank({date,session='pm',runtime,rotation,reviewHistory,longHistory=null
   const lookAlike=(a,b)=>{if(a===b||/\s/.test(a+b)||a[0]!==b[0]||sameRoot(a,b)||Math.min(a.length,b.length)<4)return false;
    if(a.length===b.length&&[...a].sort().join('')===[...b].sort().join(''))return true;return Math.min(a.length,b.length)>=5&&lev(a,b)===1};
   const kindOf=(a,b)=>a===b?null:sameRoot(a,b)?'same_root':lookAlike(a,b)?'look_alike':null;
-  if(chosen.length>=2)for(const anchor of chosen.slice()){
+  if(chosen.length>=2)for(const groupKind of ['same_root','look_alike'])for(const anchor of chosen.slice()){
    if(groupsOut.length>=2)break;if(!chosen.includes(anchor)||inGroup(anchor.word))continue;
-   const mates=chosen.filter(c=>c!==anchor&&!inGroup(c.word)&&kindOf(anchor.word,c.word));
+   const mates=chosen.filter(c=>c!==anchor&&!inGroup(c.word)&&kindOf(anchor.word,c.word)===groupKind);
    if(mates.length){const g=[anchor,...mates].slice(0,3);groupsOut.push({kind:kindOf(anchor.word,mates[0].word),key:rootOf.get(anchor.word)||anchor.word,words:g.map(c=>c.word)});continue}
-   const partner=rest.find(x=>!taken.has(x.word)&&kindOf(anchor.word,x.word)&&!(x.count>=3&&heavy>=1));if(!partner)continue;
+   const partner=rest.find(x=>!taken.has(x.word)&&kindOf(anchor.word,x.word)===groupKind&&!(x.count>=3&&heavy>=1));if(!partner)continue;
    let slot=-1;for(let i=chosen.length-1;i>=0;i--)if(chosen[i].tag==='stale'&&chosen[i]!==anchor&&!inGroup(chosen[i].word)){slot=i;break}
    if(slot<0)continue;
    taken.delete(chosen[slot].word);taken.add(partner.word);if(partner.count>=3)heavy++;
