@@ -157,6 +157,7 @@ jobs:
           node --check .github/scripts/check-release-pr.js
           node --check .github/scripts/test-release-pr.js
           node .github/scripts/test-lesson-candidate.js
+          node .github/scripts/test-review-phase.js
           node .github/scripts/test-publication-plan.js
           node .github/scripts/test-release-pr.js
           node .github/scripts/test-real-published-lesson.js

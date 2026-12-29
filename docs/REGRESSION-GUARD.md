@@ -178,7 +178,7 @@
 改晚课内容时至少检查：
 - `learning-pool-rules.json`
 - `learning-runtime.json`
-- `docs/tasks/PM-LESSON.md`（18点任务说明书；定时任务提示词只做引导，见 §20）
+- `docs/tasks/PM-LESSON.md`（18点任务说明书；定时任务提示词只做引导，见第 6 节）
 - PM 渲染脚本
 - 最新 `data/daily/YYYY-MM-DD-pm.json`
 - `regression-guard.js` 对真实课程文件的检查
@@ -187,7 +187,6 @@
 - `index.html`
 - `data/daily-width-fix.css`
 - `data/home-modules-layout.js`
-- `data/home-modules-stability.js`
 - `data/vocab-dom-compat.js`
 
 ## 4. 每次修改后：固定回归检查
@@ -204,7 +203,7 @@
 
 ### B. 08:00
 - [ ] 运行 review-phase.js --date D --session am，以解析结果和 AM 说明书校验实际词卡、复习、阅读、句子、小测、复盘及 lesson_focus。
-- [ ] 当前 2026-12-28+：可选动态易混词辨析由可信索引及排序确定；旧 output 禁止生成。到期复测必须占真实题位且记录真实 pair_id。
+- [ ] 当前 2026-12-28+：可选动态易混词辨析由可信索引及排序确定；旧 output 禁止生成。到期复测必须占不同的真实题位且记录真实 pair_id；正确答案和解析分别验证组合成员。
 - [ ] 真实最新 AM JSON 通过对应日期合同；历史 output 仍显示。
 
 ### C. 18:00
