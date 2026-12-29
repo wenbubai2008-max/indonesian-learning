@@ -69,10 +69,18 @@
     if(wrong.length<3)shuffle(all.slice()).forEach(add);
     return wrong;
   }
+  function ensureQuickMeaningStyle(){
+    if(document.getElementById('quickMeaningStyle'))return;
+    var s=document.createElement('style');s.id='quickMeaningStyle';
+    s.textContent='.v2-q[data-done="1"] .v2-opts button{min-width:128px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:3px}.quickMeaning{display:block;font-size:12px;line-height:1.35;font-weight:500;color:#6b7280;white-space:normal}.v2-opts .v2-ok .quickMeaning{color:#3f7650}.v2-opts .v2-bad .quickMeaning{color:#a05049}@media(max-width:700px){.v2-q[data-done="1"] .v2-opts button{min-width:0;flex:1 1 45%}}';
+    document.head.appendChild(s);
+  }
   function renderQuick(focusWord,nextBatch){
+    ensureQuickMeaningStyle();
     var body=document.getElementById('quickPracticeBody');if(!body)return;
+    var meanings=wordMap();
     var pool=weightedPool(),coach=window.VocabStudyCoach,meta=document.getElementById('quickPracticeMeta');
-    var wanted=norm(focusWord),target=wanted&&taughtSet().has(wanted)?wordMap()[wanted]:null;
+    var wanted=norm(focusWord),target=wanted&&taughtSet().has(wanted)?meanings[wanted]:null;
     if(wanted&&(!target||!coach||!coach.eligible(wanted,Date.now(),'quick'))){body.innerHTML='<div class="empty">这个词尚未到复习时间，或者不在正式学习词库中。系统不会为了凑题重复测试。</div>';return;}
     const stats=coach?coach.statistics('quick'):null;
     if(meta)meta.textContent=stats?'今日已练 '+stats.today+' · 还要复习 '+stats.due+' · 已稳定 '+stats.stable:'到期 '+pool.length+' 词 · 本轮最多10题';
@@ -80,7 +88,7 @@
       body.innerHTML='<div class="empty"><b>当前没有到期的快速识别词。</b><div style="margin-top:8px">未到期的词保留原定复习日期，不会因为继续点击而重复计分。</div></div>';return;
     }
     const round=coach&&!target?coach.round('quick',Date.now(),!!nextBatch,10):[];
-    const picks=target?[target]:(coach?round.map(x=>wordMap()[norm(x.word)]||{word:x.word,cn:x.cn}):sampleWeighted(pool,Math.min(10,pool.length)));
+    const picks=target?[target]:(coach?round.map(x=>meanings[norm(x.word)]||{word:x.word,cn:x.cn}):sampleWeighted(pool,Math.min(10,pool.length)));
     if(!picks.length){
       body.innerHTML='<div class="empty"><b>本轮已经完成。</b><div style="margin-top:8px">还要复习 '+(stats?stats.due:pool.length)+' 个，可以继续下一组。</div><button class="primary" type="button" id="quickContinueBtn">继续下一组 →</button></div>';
       body.querySelector('#quickContinueBtn').onclick=function(){renderQuick('',true)};return;
@@ -105,10 +113,17 @@
         p.last=now;s[k]=p;savePracticeState(s);
         if(coach)coach.markAnswer('quick',ans,ok,now);
         p=practiceState()[k]||p;
-        var wp=weakPool(),item=(wordMap()[k]||{word:ans});if(wp){wp.recordPractice(ans,ok,item);if(ok&&coach&&p.review_level>=3&&typeof wp.removeReasons==='function')wp.removeReasons(ans,'quick_wrong',false,'visual_recognition_stable');}
+        var wp=weakPool(),item=(meanings[k]||{word:ans});if(wp){wp.recordPractice(ans,ok,item);if(ok&&coach&&p.review_level>=3&&typeof wp.removeReasons==='function')wp.removeReasons(ans,'quick_wrong',false,'visual_recognition_stable');}
         try{window.dispatchEvent(new CustomEvent('quick-practice-updated',{detail:{word:ans,ok:ok,state:p}}));}catch(e){}
         btn.classList.add(ok?'v2-ok':'v2-bad');
-        row.querySelectorAll('.v2-opts button').forEach(function(b){b.disabled=true;if(b.dataset.v===ans)b.classList.add('v2-ok');});
+        row.querySelectorAll('.v2-opts button').forEach(function(b){
+          b.disabled=true;
+          if(b.dataset.v===ans)b.classList.add('v2-ok');
+          if(!b.querySelector('.quickMeaning')){
+            var entry=meanings[norm(b.dataset.v)],cn=String((entry&&(entry.cn||entry.meaning_cn||entry.zh))||'').trim();
+            if(cn){var sp=document.createElement('span');sp.className='quickMeaning';sp.textContent=cn;b.appendChild(sp);}
+          }
+        });
         row.querySelector('.v2-result').textContent=coach?quickResultText(ok,ans,prev,p,now):(ok?'答对了。已记录这次看词认意思的结果，按自身复习周期再次验证。':'正确答案：'+ans+'。已记录识别错题，次日重新验证，并向弱项池提供信号。');
         if(coach){
           const s=coach.statistics('quick'),box=body.querySelector('#quickBatchResult');
