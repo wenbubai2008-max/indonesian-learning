@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-12-28T15:09:00.390Z",
-  "source_updated_at": "2026-12-28T13:53:54.579Z",
+  "generated_at": "2026-12-29T00:55:28.195Z",
+  "source_updated_at": "2026-12-28T14:59:47.711Z",
   "personal_bank": {
     "total": 1662,
     "mastered": 643,
@@ -20,7 +20,7 @@
   "primary_coverage_percent": 66.2,
   "primary_eligible_new_total": 0,
   "secondary_eligible_new_total": 0,
-  "eligible_new_total": 2,
+  "eligible_new_total": 3,
   "active_master_pool": "unified_personal",
   "review_phase": {
     "active": true,
@@ -32,7 +32,7 @@
       "none": 112
     }
   },
-  "focus_total": 857,
+  "focus_total": 859,
   "focus_words": [
     {
       "word": "berlaku sampai",

@@ -10,7 +10,7 @@
    "fast": 137
   },
   "active": {
-   "use": 743,
+   "use": 745,
    "recognize": 97,
    "unsure": 31,
    "fast": 51
@@ -12202,7 +12202,7 @@
    "goal": "use",
    "fast": false,
    "by": "rule",
-   "status": "other",
+   "status": "active",
    "why": [
     "课程里出现的派生词或常用表达"
    ]
@@ -12220,7 +12220,7 @@
    "goal": "use",
    "fast": false,
    "by": "rule",
-   "status": "other",
+   "status": "active",
    "why": [
     "课程里出现的派生词或常用表达"
    ]

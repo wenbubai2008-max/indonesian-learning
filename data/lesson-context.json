@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-28T15:09:00.228Z",
+    "runtime_generated_at": "2026-12-29T00:55:27.993Z",
     "lesson_watermark": "2026-12-28 18:00",
     "index_updated": "2026-12-28",
-    "runtime_hash": "332f8caed394e4ca962efa1bcaa246d872aaefe1d29e107b10b438713875550e",
+    "runtime_hash": "54c6631654e76bafc3619684e37999cd6cad0ac192e8abfe7750def0852809eb",
     "index_hash": "0f0b2417cc469e3f6168ce14c3ec61036887ce2f1bef1fe5b353505f4d3de9ba",
     "rules_hash": "189227f4013d65866f25a6e838157440243e8926f9df10877233b66e0aaefd20"
   },
@@ -56,6 +56,10 @@
       [
         "nebeng",
         "搭顺风车；蹭车"
+      ],
+      [
+        "kedai",
+        "店铺"
       ]
     ],
     "new_fuzzy": [],
