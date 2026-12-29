@@ -18,7 +18,7 @@ node .github/scripts/rank-confusable-pairs.js --date D --session pm
 ```
 按 `counts` 与 `review_cycle` 锁定 **4–6 张词卡（目标 5，0 张 application 卡）**：新词最多 3 个 + 复习词按 `review_target`。优先选口语里真会说的复习词，偏书面词留给早课。
 
-- **新词资格**：属 `runtime.new_pool`（`unfamiliar_new_pool` 已归 dont），排除 `unclassified`、`mastered` 和当天早课新词；合法 fuzzy ≥2 且 dont ≥1 时遵守 `PM_FUZZY_PRIORITY` / `PM_DONT_REQUIRED`。口语新词按 `PM_ORAL_COUNT`（1–2 个，无候选即 0，`is_oral_new` 严按 `runtime.oral_new_pool`）。
+- **新词资格**：属 `runtime.new_pool`（`unfamiliar_new_pool` 已归 dont），排除 `unclassified`、`mastered` 和当天早课新词；合法 fuzzy ≥2 且 dont ≥1 时遵守 `PM_FUZZY_PRIORITY` / `PM_DONT_REQUIRED`。复习卡的 `is_oral_new=false`。口语新词按 `PM_ORAL_COUNT`（1–2 个，无候选即 0，`is_oral_new` 严按 `runtime.oral_new_pool`）。
 - **重点复习**：属 `runtime.review_pool`，优先 `focus_pool` 2–3 个 + 到期低曝光弱词；按 `recommended_review` 含 1 组 `review_groups` 同词根词（无则反/近义并辨析）。遵守 `COMMON.md` §8（`exposure_ledger`、30 天轮换、词卡一周一次、`natural_recurrence`）；当天 `AM.review_vocab` / `AM.cycle_vocab` 不作 PM review；连续两次 PM 主动出现后冷却 3 天；新错最多 2 个（复习 6 个时最多 3 个）；`hard=true` 词换题型考。
 - **来源核对与训练联动**：无应用卡；凡提及“今天08:00新学”或“今天08:00复习过的老词”须回查当天 AM（`cycle_vocab` 是老词）。快速/听词/自动训练反馈已汇总到 `runtime`，不读 localStorage、不改训练规则。
 
@@ -30,7 +30,7 @@ node .github/scripts/rank-confusable-pairs.js --date D --session pm
   - 同主题换场景、换人物，不重演早课故事；所有词卡词必须进主对话（`PHASE_PM_DIALOGUE_WORDS`）；`dialogue.twist` 为非 0 转折下标；长短句交替，安排 2–3 句 3–7 词自然短回应（详 `LESSON-QUALITY.md` §7b）。
   - 藏台词（`PHASE_PM_PRACTICE`）：4–6 行、每行 ≤12 词、≥50% 改写；学习者台词配简短中文交流意图 `intent_cn` 与 1–3 个关键词提示 `keywords`（不泄露整句），鼓励用自己的话说出同一意图。
 - **主动改写（`rewrite`）**：平时 1 道 `kind:"twist"`（周日另加 `kind:"challenge", mode:"retell"` 40–100 词连载复述）。提供对方消息 `prompt_id`（可选）+ 中文目的 `task`（≤120 字）+ 关键词 `hints` 和/或骨架 `frame`（网页默认折叠在「提示」内，与「参考答案」分开）。普通转折软目标 25–35 词、真正改变条件并完成全部意图。
-- **当日小测（`daily_test.questions`）**：平时 2 选择 + 1 填空 + 1 排序；周日 9 题（4 选择 + 3 填空 + 2 排序 + `week_words` 6–12 词）。若 `rank-confusable-pairs.js` 返回 `retest_due`，优先复用 1–2 个现有题位做换场景辨析（不增题），只有实际完成才写 `confusable_retest_ids`，答案/target 是组合词且题目含两词辨析。每题 `explain` ≤90 字。
+- **当日小测（`daily_test.questions`）**：平时 2 选择 + 1 填空 + 1 排序（填空必须有一个下划线空位）；周日 9 题（4 选择 + 3 填空 + 2 排序 + `week_words` 6–12 词）。若 `rank-confusable-pairs.js` 返回 `retest_due`，优先复用 1–2 个现有题位做换场景辨析（不增题），只有实际完成才写 `confusable_retest_ids`，每组对应独立题位，真实正确答案含成员且解析对比另一成员（见 Schema）。每题 `explain` ≤90 字。
 - **`lesson_focus`（2026-10-18 晚课起每节必填）**：3 词（来自本课词卡，遵守 2026-11-04 独立冷却 `LESSON_FOCUS_COOLDOWN`）+ 2 句型（≥1 来自本周 `plan.functions`；≥1 逐字共享当天早课句型 `PHASE_PM_SHARE_AM_PATTERN`；**自 `2026-12-28` 起共享句型必须由学习者扮演的角色在对话、藏台词或改写参考答案中实际说出** `PHASE_PM_LEARNER_PATTERN`；`example` **逐字取自本课**，`LESSON_FOCUS_PATTERN`）。
 
 ## 4. 审稿、校验与发布

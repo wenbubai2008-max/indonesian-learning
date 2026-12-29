@@ -79,6 +79,12 @@ ok('compact compared with runtime + seven days of real lesson payloads',()=>{
   assert(!pm.history_7d.some(x=>x.date==='2026-09-28'&&x.session==='pm'));
   assert(pm.history_7d.some(x=>x.date==='2026-09-28'&&x.session==='am'));
  });
+ ok('a missed PM does not block next AM; no fabricated history',()=>{
+  const am=buildLessonContext(prepare({index:i,runtime:t,requestedDate:'2026-09-29',requestedSession:'am'}));
+  assert.equal(am.target.date,'2026-09-29');assert.equal(am.target.day,39);assert.equal(am.previous_pm,null);
+  assert(!am.history_7d.some(h=>h.date==='2026-09-28'&&h.session==='pm'));
+ });
+ bad('cannot skip to a PM without its AM',prepare({index:i,runtime:t,requestedDate:'2026-09-29',requestedSession:'pm'}),'TARGET_INVALID');
  bad('stale runtime/index combination stops instead of publishing',prepare({index:i}),'BASELINE_SYNC_STALE');
  const missing=clone(i);missing.dates.at(-1).am=false;
  const t2=clone(t);t2.lesson_watermark='2026-09-28 08:00';

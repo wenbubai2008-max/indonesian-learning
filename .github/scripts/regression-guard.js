@@ -932,6 +932,10 @@ try {
     }catch(e){ok(false,'review reading renderer regression: '+e.message)}
   }
 
+  if(process.env.GUARD_BASELINE_TREE!=='1'){
+    try{require('child_process').execFileSync('python3',[rel('voice-service/test_quota.py')],{stdio:'pipe'});ok(true,'quota GET cannot overwrite concurrent reservation');}
+    catch(e){ok(false,'quota race regression: '+(e.stderr||e.message));}
+  }
   // Explicit AM targets have one writer; meanings come from lesson data, never from a question.
   if(process.env.GUARD_BASELINE_TREE!=='1'){
     const hv=read('data/history-v2.js'),sig=read('data/lesson-answer-signal.js'),vm=require('vm');
@@ -955,6 +959,19 @@ try {
       delete box.dataset.done;delete box.dataset.zqKey;delete box.dataset.zqTarget;
       root.dailyFixGrade(btn,false,'');
       ok(calls.length===2&&calls[1].w==='basah','ordinary choice retains the generic wrong-answer recorder');
+      delete box.dataset.done;box.dataset.cpKey='2026-12-15-am';box.dataset.cpTarget='basah';
+      root.dailyFixGrade(btn,false,'');
+      ok(calls.length===2,'confusable choice bypasses generic recorder, leaving explicit CP callback as sole writer');
+      ctx.localStorage={getItem:()=>null,setItem:()=>{}};
+      ctx.dailyFixGrade=(...args)=>root.dailyFixGrade(...args);
+      vm.runInContext(cut('const CP_STORE=','function confusablePairHtml(cp,x)'),ctx);
+      for(const status of ['active','mastered','excluded']){
+        delete box.dataset.done;box.dataset.cpKey='2026-12-15-am-cp-'+status;
+        root.WeaknessPool.get=()=>({status});root.WeaknessPool.unifiedStatusForRecord=r=>r.status;
+        state.sig=[];btn.dataset={cpOpt:'kering'};
+        const before=calls.length;root.cpAnswer(btn,false,'');root.cpAnswer(btn,false,'');
+        ok(calls.length===before+(status==='active'?1:0),'confusable callback tracks exactly one active wrong and never reactivates '+status);
+      }
     }catch(e){ok(false,'lesson signal/meaning regression: '+e.message)}
   }
 

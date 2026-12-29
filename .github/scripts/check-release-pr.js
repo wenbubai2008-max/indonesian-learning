@@ -3,6 +3,7 @@
 /** Read-only PR release gate. Baseline is the exact PR base SHA; candidate is the exact PR head SHA. */
 const fs=require('node:fs'),cp=require('node:child_process'),crypto=require('node:crypto');
 const {plan}=require('./plan-lesson-publication');
+const {buildLessonContext}=require('./build-lesson-context');
 const {collectReviewHistory,pmReviewCandidates}=require('./validate-lesson-candidate');
 const sha256=x=>crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -25,18 +26,26 @@ function inspect({baseSha,headSha,branch,files,read,baselineRoot}){
   context=read(baseSha,'data/lesson-context.json');
   const prev=new Date(Date.parse(date+'T00:00:00Z')-86400000).toISOString().slice(0,10);
   sameDayAm=read(baseSha,'data/daily/'+date+'-am.json',false);
-  previousPm=read(baseSha,'data/daily/'+prev+'-pm.json',false);
+  previousPm=index.dates.some(r=>r.date===prev&&r.pm===true)?read(baseSha,'data/daily/'+prev+'-pm.json'):undefined;
   history=collectReviewHistory(index,date,session,p=>read(baseSha,p));
   if(read(baseSha,path,false)!==undefined)add('OFFICIAL_ALREADY_EXISTS','Refuse overwrite even if index flag is missing');
  }catch(e){add('RELEASE_INPUT_INVALID',String(e.message||e));}
  if(lesson&&index&&next&&runtime&&rules&&context){
-  const target=context.target||{},source=context.source||{};
-  if(target.date!==date||target.session!==session||target.time!==(session==='am'?'08:00':'18:00')||target.day!==lesson.day)add('CONTEXT_TARGET_MISMATCH','Context target must match exact lesson identity/day');
+  let target=context.target||{};const source=context.source||{};
   if(source.rules_version!==4||source.runtime_version!==4||source.master_unique!==977||
      source.runtime_generated_at!==runtime.generated_at||source.lesson_watermark!==runtime.lesson_watermark||
      source.index_updated!==index.updated||source.runtime_hash!==sha256(runtime)||
      source.index_hash!==sha256(index)||source.rules_hash!==sha256(rules))
     add('CONTEXT_SOURCE_MISMATCH','Context must be built from the exact current baseline sources');
+  if(!errors.length&&session==='am'&&target.date<date){
+    try{
+      const inputs={index,runtime,rules,load:p=>read(baseSha,p),reviewPhase:read(baseSha,'data/review-phase.json')};
+      const canonical=buildLessonContext(inputs);
+      if(!equal(canonical.target,target))throw Error('Persisted target is not the canonical next session');
+      target=buildLessonContext({...inputs,requestedDate:date,requestedSession:session}).target;
+    }catch(e){add('CONTEXT_TARGET_MISMATCH',e.message);}
+  }
+  if(target.date!==date||target.session!==session||target.time!==(session==='am'?'08:00':'18:00')||target.day!==lesson.day)add('CONTEXT_TARGET_MISMATCH','Context target must match exact lesson identity/day');
   const result=plan({lesson,index,runtime,rules,expectedDate:date,expectedSession:session,
     mainHead:baseSha,sameDayAm,previousPm,reviewHistory:history,baselineRoot,getEligibleReview:baselineRoot?pmReviewCandidates(date,session,rules,baselineRoot):undefined});
   if(!result.ok||result.status!=='ready')errors.push(...(result.errors||[{code:'PLAN_NOT_READY',detail:result.status}]));

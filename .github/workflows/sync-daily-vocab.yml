@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/sync-daily-vocab.yml'
       - '.github/scripts/validate-lesson-candidate.js'
+      - '.github/scripts/lesson-day.js'
+      - 'voice-service/app.py'
+      - 'voice-service/test_quota.py'
       - '.github/scripts/lesson-focus-rotation.js'
       - '.github/scripts/test-lesson-focus-rotation.js'
       - '.github/scripts/plan-lesson-publication.js'
@@ -63,6 +66,9 @@ on:
       - '.github/scripts/test-release-pr.js'
       - '.github/scripts/plan-lesson-publication.js'
       - '.github/scripts/validate-lesson-candidate.js'
+      - '.github/scripts/lesson-day.js'
+      - 'voice-service/app.py'
+      - 'voice-service/test_quota.py'
       - '.github/scripts/lesson-focus-rotation.js'
       - '.github/scripts/test-lesson-focus-rotation.js'
       - '.github/scripts/regression-guard.js'
@@ -151,6 +157,7 @@ jobs:
           node --check .github/scripts/check-release-pr.js
           node --check .github/scripts/test-release-pr.js
           node .github/scripts/test-lesson-candidate.js
+          node .github/scripts/test-review-phase.js
           node .github/scripts/test-publication-plan.js
           node .github/scripts/test-release-pr.js
           node .github/scripts/test-real-published-lesson.js

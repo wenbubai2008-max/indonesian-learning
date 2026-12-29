@@ -113,11 +113,9 @@
 以后：
 - 不允许只检查 `learning-pool-rules.json` 里的“规则文字正确”
 - `.github/scripts/regression-guard.js` 必须直接读取最新 PM JSON 做实际结构校验
-- 3 个 choice 必须逐题校验 `answer_index` 是有效整数，并且若同时有 `answer`，两者必须指向同一个答案
-- 2 个 fill 必须有同行中文提示、answer、explain
-- 1 个 order 必须有完整中文 prompt、5–8 个 tokens、answer、answer_cn、explain
-- `daily_test.self_check` 必须是非空字符串数组
-- final review 固定 `{title, steps:[...]}`
+- 按 `review-phase.js --date D --session pm` 解析当日题量，逐题验证 choice 的 answer_index、fill 的真实空格及同行中文提示、order 的 tokens 与答案。
+- 历史课程按其有效日期保留旧结构；现行课程不恢复已取消的 self_check、final review。
+- 易混词复测必须由真实正确答案与另一成员的辨析支持；每组对应独立题目，不能用 target 等元数据伪造。辨析例句必须覆盖各成员。
 - 前端保留 legacy fallback 只是容错，不能代替标准 JSON Schema
 
 ### J. 2026-09-25–27 GitHub 写入事故复盘
@@ -180,7 +178,7 @@
 改晚课内容时至少检查：
 - `learning-pool-rules.json`
 - `learning-runtime.json`
-- `docs/tasks/PM-LESSON.md`（18点任务说明书；定时任务提示词只做引导，见 §20）
+- `docs/tasks/PM-LESSON.md`（18点任务说明书；定时任务提示词只做引导，见第 6 节）
 - PM 渲染脚本
 - 最新 `data/daily/YYYY-MM-DD-pm.json`
 - `regression-guard.js` 对真实课程文件的检查
@@ -189,7 +187,6 @@
 - `index.html`
 - `data/daily-width-fix.css`
 - `data/home-modules-layout.js`
-- `data/home-modules-stability.js`
 - `data/vocab-dom-compat.js`
 
 ## 4. 每次修改后：固定回归检查
@@ -206,7 +203,7 @@
 
 ### B. 08:00
 - [ ] 运行 review-phase.js --date D --session am，以解析结果和 AM 说明书校验实际词卡、复习、阅读、句子、小测、复盘及 lesson_focus。
-- [ ] 当前 2026-12-28+：可选动态易混词辨析由可信索引及排序确定；旧 output 禁止生成。到期复测必须占真实题位且记录真实 pair_id。
+- [ ] 当前 2026-12-28+：可选动态易混词辨析由可信索引及排序确定；旧 output 禁止生成。到期复测必须占不同的真实题位且记录真实 pair_id；正确答案和解析分别验证组合成员。
 - [ ] 真实最新 AM JSON 通过对应日期合同；历史 output 仍显示。
 
 ### C. 18:00

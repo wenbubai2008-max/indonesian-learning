@@ -57,7 +57,7 @@
   const choice=function(box,btn,args){
     // Explicit zh2id targets are recorded once by history-v2's zqAfter/rcSignal.
     // Keep inference for legacy questions and PM; never infer a second target.
-    if(args[1]||(box.dataset.zqKey&&box.dataset.zqTarget))return;
+    if(args[1]||box.dataset.cpKey||(box.dataset.zqKey&&box.dataset.zqTarget))return;
     record(box,optionText(box.querySelector('.dailyFixChoice.correct')));
   };
   wrap('dailyFixGrade',choice);

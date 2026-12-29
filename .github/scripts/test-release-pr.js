@@ -46,6 +46,21 @@ function fixture(make){
 function has(report,code){assert.equal(report.ok,false,JSON.stringify(report));assert(report.errors.some(x=>x.code===code),JSON.stringify(report.errors))}
 test('AM valid exact two-file release',()=>assert.equal(fixture(makeAm).check().status,'ready'));
 test('PM valid exact two-file release',()=>assert.equal(fixture(makePm).check().status,'ready'));
+test('missed previous PM permits next AM from exact committed context, not from a stale or forged context',()=>{
+ const f=fixture(makeAm),b=f.state.base,h=f.state.head,idx=b['data/daily/index.json'],rt=b['data/learning-runtime.json'];
+ idx.dates[0].day=37;idx.dates[0].pm=false;idx.dates.pop();idx.updated='2026-09-27';
+ rt.lesson_watermark='2026-09-27 08:00';rt.new_meta=rt.new_pool.map(w=>[w,'中文']);rt.review_pool=rt.review_pool.map(([w])=>[w,0,0,null,null,'中文',w,'词根']);
+ b['data/daily/2026-09-27-am.json']={date:'2026-09-27',session:'am',time:'08:00',vocab:Array.from({length:10},(_,i)=>({word:'old'+i})),review_vocab:[]};
+ b['data/review-phase.json']={active:false};
+ const ctx=require('./build-lesson-context').buildLessonContext({index:idx,runtime:rt,rules:b['data/learning-pool-rules.json'],load:p=>b[p],reviewPhase:{active:false}});
+ b['data/lesson-context.json']=ctx;
+ const x=makeAm();const pp=plan({...x,index:idx,runtime:rt,previousPm:undefined,mainHead:base,reviewHistory:[b['data/daily/2026-09-27-am.json']]});
+ assert.equal(pp.ok,true,JSON.stringify(pp.errors));h['data/daily/index.json']=JSON.parse(pp.files[1].content);
+ assert.equal(f.check().ok,true,JSON.stringify(f.check().errors));
+ b['data/lesson-context.json'].target.day=999;has(f.check(),'CONTEXT_TARGET_MISMATCH');
+ b['data/lesson-context.json']=ctx;ctx.target.day=37;ctx.source.runtime_hash='stale';has(f.check(),'CONTEXT_SOURCE_MISMATCH');
+});
+
 test('partial write (only lesson) cannot merge',()=>{const f=fixture(makeAm);f.state.files=[f.lessonPath];has(f.check(),'RELEASE_FILES_INVALID')});
 test('partial write (only index) cannot merge',()=>{const f=fixture(makeAm);f.state.files=['data/daily/index.json'];has(f.check(),'RELEASE_FILES_INVALID')});
 test('unrelated third path cannot merge',()=>{const f=fixture(makeAm);f.state.files.push('data/daily-vocab-data.js');has(f.check(),'RELEASE_FILES_INVALID')});
@@ -54,6 +69,12 @@ test('unknown word blocked',()=>{const f=fixture(makeAm);f.state.head[f.lessonPa
 test('index historical edit blocked',()=>{const f=fixture(makeAm);f.state.head['data/daily/index.json'].dates[0].pm=false;has(f.check(),'INDEX_TRANSACTION_MISMATCH')});
 test('index counterpart session preserved',()=>{const f=fixture(makePm);f.state.head['data/daily/index.json'].dates.at(-1).am=false;has(f.check(),'INDEX_TRANSACTION_MISMATCH')});
 test('context source stale blocked',()=>{const f=fixture(makeAm);f.state.base['data/lesson-context.json'].source.runtime_hash='x';has(f.check(),'CONTEXT_SOURCE_MISMATCH')});
+test('candidate day cannot be fabricated even if context agrees',()=>{
+ const f=fixture(makeAm);const index=f.state.base['data/daily/index.json'];index.dates.at(-1).day=37;
+ f.state.base['data/lesson-context.json'].source.index_hash=hash(index);
+ f.state.head[f.lessonPath].day=138;f.state.base['data/lesson-context.json'].target.day=138;
+ has(f.check(),'DAY_MISMATCH');
+});
 test('target day mismatch blocked',()=>{const f=fixture(makeAm);f.state.base['data/lesson-context.json'].target.day=99;has(f.check(),'CONTEXT_TARGET_MISMATCH')});
 test('duplicate already-published AM blocked',()=>{const f=fixture(makeAm);f.state.base['data/daily/index.json'].dates.at(-1).am=true;has(f.check(),'ALREADY_PUBLISHED')});
 test('orphan published file is not overwritten',()=>{const f=fixture(makeAm);f.state.base[f.lessonPath]=clone(f.state.head[f.lessonPath]);has(f.check(),'OFFICIAL_ALREADY_EXISTS')});

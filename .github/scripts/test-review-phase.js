@@ -25,6 +25,14 @@ t('missing or malformed current phase fails closed, pre-activation missing snaps
   assert.throws(()=>RP.load(root,'2026-12-29'),/Invalid or missing/);
   fs.writeFileSync(path.join(root,'data/review-phase.json'),JSON.stringify({active:false}));
   assert.deepEqual(RP.load(root,'2026-12-29'),{active:false});
+  const config=read('data/review-phase.json');
+  for(const key of ['pm_lite','am_confusable','pm_interact','weekly_test_size','counts']){
+   const broken=clone(config);delete broken[key];
+   fs.writeFileSync(path.join(root,'data/review-phase.json'),JSON.stringify(broken));
+   assert.throws(()=>RP.load(root,'2026-12-29'),/Invalid or missing/,key);
+  }
+  fs.writeFileSync(path.join(root,'data/review-phase.json'),JSON.stringify(config));
+  assert.equal(RP.load(root,'2026-12-29').active,true);
  }finally{fs.rmSync(root,{recursive:true,force:true})}
 });
 // ---------- the switch itself ----------
@@ -356,6 +364,10 @@ t('lite PM: each lighter rule is enforced',()=>{
   const g=litePm();g.daily_test.questions[0].explain='长'.repeat(91);assert.ok(runPm(g,ONL).has('PHASE_PM_LITE_EXPLAIN'),'explain length');
   const h=litePm();h.review={title:'可选 · 30 秒复述',steps:['说说'],retell_reference:'x',retell_reference_cn:'y'};assert.ok(runPm(h,ONL).has('PHASE_PM_LITE_REVIEW'),'no retell');
   assert.ok(runPm(practicePm(),ONL).has('PM_GROUP_COUNT'),'application cards refused');
+  const missingBlank=litePm();const fill=missingBlank.daily_test.questions.find(q=>q.type==='fill');fill.prompt=fill.prompt.replace(/_{2,}/g,'kata');
+  assert.ok(runPm(missingBlank,ONL).has('PM_FILL_INVALID'),'fill needs a real blank');
+  const falseOral=litePm();falseOral.vocab.find(v=>v.source_group==='review').is_oral_new=true;
+  assert.ok(runPm(falseOral,ONL).has('PM_ORAL_FLAG_INVALID'),'review cannot be flagged oral new');
   const i=litePm();i.daily_test.questions.push(clone(i.daily_test.questions[0]));assert.ok(runPm(i,ONL).has('PM_TEST_SCHEMA'),'2+1+1 test');
 });
 t('lite PM: before pm_lite.from (or without it) the earlier PM contract is unchanged',()=>{

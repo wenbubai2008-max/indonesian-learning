@@ -347,6 +347,10 @@ test('B3: Validator rejects retired output on 2026-12-28+ AM and accepts both cl
   assert.ok(run(duplicate).errors.some(e=>e.code==='AM_CONFUSABLE_REVIEW_DUPLICATE'),'same teaching must not be repeated in review cards');
   const wrongTarget=JSON.parse(JSON.stringify(with3));wrongTarget.confusable_pair.checks[0].target='kekurangan';
   assert.ok(run(wrongTarget).errors.some(e=>e.code==='AM_CONFUSABLE_INVALID'),'target must match actual correct option');
+  const unrelated=JSON.parse(JSON.stringify(with3));unrelated.confusable_pair.examples[0].id='Saya pergi ke pasar.';
+  assert.ok(run(unrelated).errors.some(e=>e.code==='AM_CONFUSABLE_INVALID'),'unrelated examples must fail');
+  const sameWord=JSON.parse(JSON.stringify(cleanSkip));sameWord.review_cards.contrasts=[{items:[{id:'berkurang',cn:'减少'},{id:'berkurang',cn:'减少'}],note:'重复'}];
+  assert.ok(run(sameWord).errors.some(e=>e.code==='AM_REVIEW_CARDS_INVALID'),'same-word contrast must fail');
   const context={ok:true,candidates:[{id:with3.confusable_pair.pair_id,type:'same_root',mode:'first',words:with3.confusable_pair.words.map(x=>x.word)}],retest_due:[{id:'due',words:['berkurang','mengurangi']}]};
   const gate=l=>validate({lesson:l,expectedDate:'2026-12-28',expectedSession:'am',rules,runtime,index:dailyIndex,reviewHistory:[],reviewPhase,confusableContext:context});
   assert.ok(!gate(with3).errors.some(e=>e.code==='CONFUSABLE_ID_INVALID'));
@@ -355,7 +359,9 @@ test('B3: Validator rejects retired output on 2026-12-28+ AM and accepts both cl
   delete wrongId.confusable_pair.pair_id;assert.ok(gate(wrongId).errors.some(e=>e.code==='CONFUSABLE_ID_INVALID'));
   const fakeRetest=JSON.parse(JSON.stringify(cleanSkip));fakeRetest.confusable_retest_ids=['due'];
   assert.ok(gate(fakeRetest).errors.some(e=>e.code==='CONFUSABLE_RETEST_INVALID'));
-  fakeRetest.quiz[0]={target:'mengurangi',answer:'mengurangi',explain:'berkurang 与 mengurangi 的区别'};
+  fakeRetest.quiz[0]={question:'Saya ingin ___ gula.',target:'mengurangi',options:['mengurangi','berkurang','memasak','membeli'],answer_index:2,explain:'berkurang 与 mengurangi 的区别'};
+  assert.ok(gate(fakeRetest).errors.some(e=>e.code==='CONFUSABLE_RETEST_INVALID'),'metadata cannot fabricate a retest');
+  fakeRetest.quiz[0].answer_index=0;
   assert.ok(!gate(fakeRetest).errors.some(e=>e.code==='CONFUSABLE_RETEST_INVALID'));
   fakeRetest.confusable_retest_ids=['fake'];assert.ok(gate(fakeRetest).errors.some(e=>e.code==='CONFUSABLE_RETEST_INVALID'));
   const duplicateRecall=JSON.parse(JSON.stringify(cleanSkip));
@@ -395,6 +401,15 @@ test('B4: PM 2026-12-28+ enforces learner-role usage of shared AM pattern and ac
   });
   assert.ok(resBad.errors.some(e => e.code === 'PHASE_PM_LEARNER_PATTERN'), 'must fail when learner role never speaks shared AM pattern');
   assert.strictEqual(resBad.errors.some(e => e.code === 'PHASE_PM_SLIM_REWRITE'), false, 'hints-only rewrite accepted on 2026-12-28+');
+  const retest=JSON.parse(JSON.stringify(pm28));
+  retest.confusable_retest_ids=['first','second'];
+  const ctx={ok:true,candidates:[],retest_due:[{id:'first',words:['minat','niat']},{id:'second',words:['minat','minta']}]};
+  const gate=l=>validate({lesson:l,expectedDate:'2026-12-28',expectedSession:'pm',sameDayAm:am26,rules,runtime,index:dailyIndex,reviewHistory:[],reviewPhase,confusableContext:ctx});
+  retest.daily_test.questions[0]={type:'choice',prompt:'Apa kata yang tepat?',options:['minat','niat','minta'],answer_index:0,explain:'minat 与 niat、minta 不同'};
+  assert.ok(gate(retest).errors.some(e=>e.code==='CONFUSABLE_RETEST_INVALID'),'one quiz cannot count for two pairs');
+  retest.daily_test.questions[1]={type:'choice',prompt:'Apa kata yang tepat?',options:['minat','minta','niat'],answer_index:1,explain:'minta 与 minat 不同'};
+  assert.ok(!gate(retest).errors.some(e=>e.code==='CONFUSABLE_RETEST_INVALID'),'two genuine quiz slots count');
+
 });
 
 test('A4: Unified status rules — excluded allowed only as high-value contrast with >=1 active word, never triggers retest/wrong', () => {
