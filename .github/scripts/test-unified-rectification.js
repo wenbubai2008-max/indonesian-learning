@@ -421,4 +421,13 @@ test('Explicit BIPA marking: sync selected status without legacy replay or force
  sync({word:'eligible',sab:'S'},'dont');assert.equal(wp.unifiedStatus('eligible'),'active');
  assert(!src.includes('BipaSecondarySeed'));
 });
+
+test('Excluded batch manager matches current library membership and never includes unrelated records',()=>{
+ const src=fs.readFileSync(path.join(ROOT,'data/vocab-controller-20260917.js'),'utf8');
+ const body=src.slice(src.indexOf('  function batchRows()'),src.indexOf('  // UI labels only'));
+ const records=new Map([['in',{word:'in',status:'excluded'}],['outside',{word:'outside',status:'excluded'}]]);
+ const wp={unifiedStatusForRecord:r=>r?.status||'active'};
+ const rows=vm.runInNewContext(body+';batchRows()',{window:{WeaknessPool:wp},weakRecordMap:()=>records,activeKey:'daily',dailyWordSet:()=>new Set(),sourceFor:()=>[{word:'in',cn:'内'},{word:'active'}],batchFilter:'excluded',batchQuery:'',memoryFor:()=>({}),norm:w=>w.toLowerCase(),personalUnifiedStatus:(w,m,excluded)=>excluded.has(w)?'excluded':'fuzzy'});
+ assert.deepEqual(Array.from(rows,x=>x.word),['in']);
+});
 console.log(`\nUnified rectification tests: ${passed} passed, 0 failed, 0 skipped`);

@@ -67,4 +67,19 @@ assert.equal(one.writes.indo_weak_pool_v1,1);assert.equal(one.events(),1);
 // scale: 1500 records in one batch = still one write / one event
 const big=makeEnv({});const many=Array.from({length:1500},(_,i)=>({word:'kata'+i,status:i%3?'active':'mastered',reasons:['memory_dont'],last_mastered:'2026-10-13T00:00:00.000Z'}));
 assert.equal(big.pool.importRecords(many),1500);assert.equal(big.writes.indo_weak_pool_v1,1);assert.equal(big.events(),1);
+
+// Newer canonical state must survive legacy memory, quick errors, dismissed entries, and reload.
+const prev='2026-10-10T00:00:00.000Z',fresh='2026-12-20T00:00:00.000Z';
+const stateSeed={indo_weak_pool_v1:JSON.stringify({
+ known:{word:'known',status:'mastered',reasons:[],last_mastered:prev,last_seen:fresh,updated_at:fresh},
+ active:{word:'active',status:'active',reasons:['memory_dont'],last_seen:prev,last_review:fresh,updated_at:fresh},
+}),indo_weakness_dismissed:JSON.stringify({active:{word:'active',at:Date.parse(prev)}})};
+const stable=makeEnv(stateSeed);stable.pool.syncSignals({}, {known:'dont'}, {known:{wrong:2,streak:0,last_wrong:Date.parse(prev)}});
+assert.equal(stable.pool.unifiedStatus('known'),'mastered');
+assert.equal(stable.pool.unifiedStatus('active'),'active');
+stable.pool.importRecords([{word:'known',status:'active',reasons:['memory_dont'],updated_at:'2026-12-22T00:00:00.000Z'}]);
+assert.equal(stable.pool.get('known').updated_at,'2026-12-22T00:00:00.000Z');
+const reloaded=makeEnv(Object.fromEntries(stable.store));
+assert.equal(reloaded.pool.unifiedStatus('known'),'active');
+assert.equal(reloaded.pool.unifiedStatus('active'),'active');
 console.log('weakness batch import tests passed: same data as per-record import, constant pool writes and events for any batch size');

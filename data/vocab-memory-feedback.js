@@ -7,9 +7,9 @@
        * A1/A2/B1/B2 各自独立压缩；进入 B2 只请求和解压 B2，不加载其他三个级别。
        * 已筛选的 BIPA 导入词已保存到 GitHub，不在页面刷新时重新扫描或生成。
        */
-      window.SiteResources.preloadScripts(["data/bipa-json-loader-20260917.js?v=20260917-level1","data/vocab-controller-20260917.js?v=4759fd35fb24"]);
+      window.SiteResources.preloadScripts(["data/bipa-json-loader-20260917.js?v=20260917-level1","data/vocab-controller-20260917.js?v=9ab67649b549"]);
       await load('data/bipa-json-loader-20260917.js?v=20260917-level1');
-      await load('data/vocab-controller-20260917.js?v=4759fd35fb24');
+      await load('data/vocab-controller-20260917.js?v=9ab67649b549');
       if(!window.VocabController||typeof window.VocabController.init!=='function')throw Error('词汇控制器未就绪');
       await window.VocabController.init();
   }
@@ -18,7 +18,7 @@
     return coreTask;
   }
   async function boot(){
-      window.SiteResources.preloadScripts(["data/bipa-json-loader-20260917.js?v=20260917-level1","data/vocab-controller-20260917.js?v=4759fd35fb24","data/vocab-unified-renderer-20260917.js?v=20261219-edge1","data/vocab-bipa-toolbar-compact-20260917.js?v=20261014-mobile","data/vocab-unified-ui-guard-20260917.js?v=20260917-level1","data/vocab-flip-content-fix-20260917.js?v=20260917-level1"]);
+      window.SiteResources.preloadScripts(["data/bipa-json-loader-20260917.js?v=20260917-level1","data/vocab-controller-20260917.js?v=9ab67649b549","data/vocab-unified-renderer-20260917.js?v=20261219-edge1","data/vocab-bipa-toolbar-compact-20260917.js?v=20261014-mobile","data/vocab-unified-ui-guard-20260917.js?v=20260917-level1","data/vocab-flip-content-fix-20260917.js?v=20260917-level1"]);
       await ensureVocabCore();
       await load('data/vocab-unified-renderer-20260917.js?v=20261219-edge1');
       await load('data/vocab-bipa-toolbar-compact-20260917.js?v=20261014-mobile');
@@ -52,7 +52,7 @@
   // The original vocabulary source also loads only when vocabulary/metadata consumers ask for it.
   // The presentation is not loaded until the vocabulary route is entered.
   function start(){
-    window.SiteResources.script('data/weakness-sync-client.js?v=fe8b82d3e432',()=>typeof window.WeaknessSync?.pull==='function',true).catch(e=>console.warn('[weakness sync boot]',e));
+    window.SiteResources.script('data/weakness-sync-client.js?v=f9ca37598d7f',()=>typeof window.WeaknessSync?.pull==='function',true).catch(e=>console.warn('[weakness sync boot]',e));
     // No vocabulary controller or bank requests on the homepage.
   }
   if(document.readyState==='complete')setTimeout(start,40);else window.addEventListener('load',function(){setTimeout(start,40)},{once:true});

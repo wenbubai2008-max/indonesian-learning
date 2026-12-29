@@ -161,6 +161,16 @@ assert.equal(pick(lessonAm,'menerapkannya','Toko ___ sistem baru.').word,'menera
 assert.equal(pick(lessonAm,'Entahlah, khas sekali','Pilih ___'),null,'Two candidates and no unique blank records nothing');
 assert.equal(pick(lessonAm,'Entahlah, khas sekali','Pilih: entahlah ___').word,'khas','The core word missing from the question is the blank');
 assert.equal(pick(lessonAm,'中文意思','khas 是什么意思？').word,'khas','A Chinese-answer question falls back to the single Indonesian word in the prompt');
+const attribute=signalCtx.window.LessonAnswerSignal.attributable, current={...lessonAm,date:'2026-12-29'};
+assert.equal(attribute(current,'Saya menerapkan aturan','Apa yang dilakukan?','Tidak tahu','','choice'),null,'comprehension answer is not lexical evidence');
+assert.equal(attribute(current,'Saya menerapkan aturan','','Saya menerapkan cara lain','menerapkan','choice'),null,'wrong distractor preserves target word');
+assert.equal(attribute(current,'Saya menerapkan aturan','','Saya melupakan aturan','menerapkan','choice').word,'menerapkan');
+assert.equal(attribute(current,'menerapkannya','','','menerapkan','fill').word,'menerapkan');
+assert.equal(attribute(current,'menerapkannya','','menerapkan','menerapkan','fill'),null,'clitic mistake alone is not evidence of forgetting the word');
+assert.equal(attribute(current,'Saya menerapkan aturan','','aturan menerapkan saya','menerapkan','order'),null);
+assert.equal(attribute(current,'Saya tahu','','tidak','menerapkan','choice'),null,'target must appear in answer');
+assert.equal(attribute({...current,daily_test:{week_words:['tunda']}},'tunda','','batal','tunda','choice').word,'tunda','weekly target can be from earlier lesson');
+
 
 // 2026-10-16 PR 3: automatic-training progress line (display only; reads the state, never writes it).
 {

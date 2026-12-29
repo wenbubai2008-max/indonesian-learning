@@ -75,7 +75,10 @@
     const states=stateMap();
     Object.keys(states).forEach(function(k){
       const st=states[k];if(!st||st.status!=='stable')return;
-      const x=wp.get(st.word||k);if(x&&wp.unifiedStatusForRecord(x)==='active')certifyStable(wp,st.word||k);
+      const x=wp.get(st.word||k);
+      const ts=v=>typeof v==='number'?v:(Date.parse(v||'')||0);
+      const verified=ts(st.last_at);
+      if(x&&verified&&wp.unifiedStatusForRecord(x)==='active'&&verified>=Math.max(ts(x.updated_at),ts(x.last_seen),ts(x.last_wrong),ts(x.last_review),ts(x.last_mastered)))certifyStable(wp,st.word||k);
     });
   }
   function boot(){if(!pool()){setTimeout(boot,80);return;}initialQuickSync();}

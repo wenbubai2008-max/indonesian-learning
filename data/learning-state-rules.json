@@ -1,7 +1,10 @@
 {
   "version": 2,
-  "master_total": 977,
-  "status_priority": ["excluded", "mastered", "active"],
+  "status_priority": [
+    "excluded",
+    "mastered",
+    "active"
+  ],
   "semantics": {
     "excluded": "退出训练（training_excluded）：主动排除所有主动训练与常规复习，不得自动重新激活。",
     "mastered": "已掌握：用户明确会了；不得作为新词、重点复习或专项训练常规候选，课文自然出现或易混词对照不改变掌握状态。",
@@ -9,10 +12,10 @@
     "daily_vocab": "已正式教过：只表示进过每日课程，不等于已经掌握。"
   },
   "selection": {
-    "personal_bank": "主词库（977）∪ 第二词库（191）∪ 每日正式学习词汇（daily-vocab）去重集合",
-    "new_word": "active ∩ NOT daily-vocab（含合法主题新词、人工标记陌生词及重新激活的课前已掌握词）",
-    "review_word": "active ∩ daily-vocab",
+    "personal_bank": "原始词汇来源 ∪ 历史已入库 BIPA ∪ 每日正式学习词汇（daily-vocab）∪ 已批准主题 ∪ 有明确入库证据的主动陌生词，按规范词形去重；数量动态统计，状态变化不删除成员",
+    "new_word": "M ∩ A − D：已具备首次教学资格（主题仍按释放规则）、active、未正式教过；历史无入库证据弱项不自动加入",
+    "review_word": "A ∩ D：全部已正式教过且 active 的词",
     "excluded": "excluded ∪ mastered（不进入主动新词与重点复习）",
-    "note": "同一词不得同时进入新词和复习词。原主词库中课前已掌握但未正式学习的词，若被重新标为 active（待强化），可作为合法新词进入课程一次，教完后纳入 daily-vocab 与常规复习。"
+    "note": "入库、训练状态、教学资格互相独立；同一词不得同时进入新词和复习词。原始来源中课前已掌握的词显式重新激活后可按统一资格首次教学。"
   }
 }

@@ -56,6 +56,19 @@ t('0 baseline copy builds deterministically and satisfies unified runtime invari
  assert.equal(again.generated_at,base.generated_at);
 });
 
+
+t('Previously admitted BIPA survives catalog drift and corrupt input fails closed',()=>{
+ const file=path.join(tmp,'data','master-vocab-secondary.js'),original=fs.readFileSync(file,'utf8');
+ try{
+  fs.appendFileSync(file,'\nwindow.SECONDARY_MASTER_VOCAB_DB.push({word:"zzadmittedfixture",cn:"测试",selection:"dont"});');
+  const rt=build(),next=fs.readFileSync(file,'utf8');
+  assert(next.includes('zzadmittedfixture'),'historical membership survived absent catalog entry');
+  assert.equal(rt.personal_bank.total,base.personal_bank.total+1);
+  fs.writeFileSync(file,'window.SECONDARY_MASTER_VOCAB_DB = null;');
+  assert.throws(build,/Invalid previously admitted BIPA bank/);
+  assert.equal(fs.readFileSync(file,'utf8'),'window.SECONDARY_MASTER_VOCAB_DB = null;','no destructive replacement');
+ }finally{fs.writeFileSync(file,original);build();}
+});
 t('Variable source size is allowed; missing or empty source still fails closed',()=>{
  const file=path.join(tmp,'data','master-vocab-data-3.js'),original=fs.readFileSync(file,'utf8');
  try{
