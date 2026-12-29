@@ -2,7 +2,7 @@
 const { unifiedStatusForRecord } = require('./unified-status');
 // Explicit user-marked unfamiliar vocabulary that is not already in an active master
 // bank can be first-taught in regular lessons. This is a small, bounded supplement,
-// not an expansion of the 977 primary library or the curated BIPA secondary library.
+// not an expansion of the original vocabulary source or the curated BIPA import.
 const key=s=>String(s||'').trim().toLowerCase();
 const reasons=x=>Array.isArray(x&&x.reasons)?x.reasons:[];
 function collectUnfamiliar({weakWords,dailySet,primarySet,secondarySet}){

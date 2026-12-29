@@ -46,7 +46,7 @@ const baseline={pool:base.active_master_pool,newCount:base.stats.new_pool_total_
 t('0 baseline copy builds deterministically and satisfies unified runtime invariants',()=>{
  assert.equal(base.version,4);
  assert.equal(base.rules_version,4);
- assert.equal(base.stats.master_unique,977);
+ assert.equal(base.stats.master_unique,primary.size);
  assert.equal(base.active_master_pool,'unified_personal');
  assert.ok(!('handoff' in base));
  const again=build();
@@ -56,6 +56,17 @@ t('0 baseline copy builds deterministically and satisfies unified runtime invari
  assert.equal(again.generated_at,base.generated_at);
 });
 
+t('Variable source size is allowed; missing or empty source still fails closed',()=>{
+ const file=path.join(tmp,'data','master-vocab-data-3.js'),original=fs.readFileSync(file,'utf8');
+ try{
+  fs.appendFileSync(file,'\nwindow.MASTER_VOCAB_DB.push(["zznewsourcefixture","测试"]);\n');
+  assert.equal(build().stats.master_unique,primary.size+1);
+  fs.writeFileSync(file,original+'\nwindow.MASTER_VOCAB_DB.pop();\n');
+  assert.equal(build().stats.master_unique,primary.size-1);
+  fs.writeFileSync(file,'// empty source');
+  assert.throws(build,/Invalid or empty vocabulary source/);
+ }finally{fs.writeFileSync(file,original);build()}
+});
 t('A1 oral pool is a legal subset of new_pool',()=>{
  const pool=new Set(base.new_pool.map(key));
  assert.ok(base.oral_new_pool.every(x=>pool.has(key(x[0]))),'oral pool is a subset of new_pool');

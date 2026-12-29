@@ -81,7 +81,7 @@ async function connect(url){
  await wait(()=>indexPending.length,'index starts independently');
  await delay(2200);
  assert.equal(requests.filter(isBank).length,0,'cold homepage must make zero requests for both complete banks');
- assert(!requests.some(p=>/\/master-vocab-data(?:-2|-3)?\.js$/.test(p)),'cold homepage does not fetch 977 master bank either');
+ assert(!requests.some(p=>/\/master-vocab-data(?:-2|-3)?\.js$/.test(p)),'cold homepage does not fetch original vocabulary source either');
  assert(!requests.some(p=>/\/(automation-training|weakness-paging-roots)\.js$/.test(p)),'no automatic/weakness UI on the cold homepage');
  const deferredUI=p=>/\/(history-layout|history-v2|daily-light-test|daily-ui-polish|daily-density-fix|lesson-answer-signal|lesson-recall-ui|home-learning-upgrade-v2|reading-word-lookup)\.js$/.test(p);
  assert(!requests.some(deferredUI),'cold homepage does not request course, quick or lookup presentation');

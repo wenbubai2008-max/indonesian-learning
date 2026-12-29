@@ -11,7 +11,7 @@
 ## 二、先恢复，后生成；核对数据基线
 
 - 按 `docs/LESSON-RECOVERY.md` 检查 main/index、当天分支 `lesson-release-D-am`、PR 与运行中工作流；已发布只验收，已有完整原稿/PR 只恢复不重建。
-- 固定同一 main SHA，确认 `rules.version === runtime.version === runtime.rules_version`、`runtime.stats.master_unique=977`、`runtime.lesson_watermark` 等于 index 最新完成课（正常为昨晚 18:00；若上一晚未发布，按实际已完成课程水位）、`lesson-context.target` 指向当天 `am / 08:00` 且来源哈希一致。若规范 context 仍指向缺失的旧课，执行 `node .github/scripts/build-lesson-context.js --date D --session am` 只读生成当天 context；不得补造旧课或修改历史 index。Sync 未完成时不拿过期词池出课。
+- 固定同一 main SHA，确认 `rules.version === runtime.version === runtime.rules_version`、runtime 来源统计有效（动态计算，不限制词库数量）、`runtime.lesson_watermark` 等于 index 最新完成课（正常为昨晚 18:00；若上一晚未发布，按实际已完成课程水位）、`lesson-context.target` 指向当天 `am / 08:00` 且来源哈希一致。若规范 context 仍指向缺失的旧课，执行 `node .github/scripts/build-lesson-context.js --date D --session am` 只读生成当天 context；不得补造旧课或修改历史 index。Sync 未完成时不拿过期词池出课。
 
 ## 三、先选词与易混词，再写课程（强制顺序）
 

@@ -21,7 +21,7 @@ function bad(name,args,code){ok(name,()=>assert.throws(()=>buildLessonContext(ar
 const now=buildLessonContext(prepare()),target=now.target;
 ok('immutable real 2026-09-28 post-PM main is the sole source',()=>{
  assert.equal(target.date,'2026-09-29');assert.equal(target.session,'am');
- assert.equal(now.source.main_sha,sha);assert.equal(now.source.master_unique,977);
+ assert.equal(now.source.main_sha,sha);assert.equal(now.source.master_unique,runtime.stats.master_unique);
  assert.equal(now.source.lesson_watermark,runtime.lesson_watermark);
  assert.equal(now.source.runtime_generated_at,runtime.generated_at);
  assert.equal(now.source.rules_version,4);
@@ -90,7 +90,11 @@ ok('compact compared with runtime + seven days of real lesson payloads',()=>{
  const t2=clone(t);t2.lesson_watermark='2026-09-28 08:00';
  bad('missing completed lesson record conflicts with runtime watermark',prepare({index:missing,runtime:t2}),'BASELINE_SYNC_STALE');
 }
-{const t=clone(runtime);t.stats.master_unique=976;bad('977 invariant is mandatory',prepare({runtime:t}),'RULE_RUNTIME_MISMATCH')}
+for(const count of [runtime.stats.master_unique-1,runtime.stats.master_unique+1]){
+ const t=clone(runtime);t.stats.master_unique=count;
+ ok('variable source count '+count+' does not block context',()=>assert.equal(buildLessonContext(prepare({runtime:t})).source.master_unique,count));
+}
+{const t=clone(runtime);t.stats.master_unique=-1;bad('invalid source statistic fails closed',prepare({runtime:t}),'RULE_RUNTIME_MISMATCH')}
 {const t=clone(runtime);t.lesson_watermark='2026-09-28 08:00';bad('baseline watermark mismatch stops context',prepare({runtime:t}),'BASELINE_SYNC_STALE')}
 {const t=clone(runtime);t.new_pool_fuzzy.push(t.new_pool_dont[0]);bad('overlapping dont/fuzzy stops context',prepare({runtime:t}),'POOL_PARTITION_INVALID')}
 {const t=clone(runtime);t.new_meta=t.new_meta.filter(x=>x[0]!==t.new_pool_dont[0]);bad('missing meaning stops rather than creating an incomplete word card',prepare({runtime:t}),'NEW_META_MISSING')}

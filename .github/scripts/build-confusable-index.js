@@ -4,8 +4,8 @@
  * Confusable-word relation index builder.
  *
  * Pool scope (strictly bounded per user decision 2026-12-27):
- *   1. Primary master bank (977): data/master-vocab-data*.js
- *   2. Secondary master bank (191): data/master-vocab-secondary.js
+ *   1. Original vocabulary sources: data/master-vocab-data*.js
+ *   2. Curated BIPA import: data/master-vocab-secondary.js
  *   3. Formally taught daily words (incl. review-phase newly added theme/unfamiliar words): data/daily-vocab-data.js
  *
  * Metadata-only enrichment (never adds outside/untaught words):
@@ -71,8 +71,8 @@ function loadJson(filePath) {
 function loadAllVocab(root = REPO) {
   const pool = new Map();
   const sourceCounts = {
-    master_977: 0,
-    secondary_191: 0,
+    seed_vocab: 0,
+    bipa_import: 0,
     daily_taught: 0,
     weakness_enriched: 0,
     oral_enriched: 0,
@@ -126,24 +126,24 @@ function loadAllVocab(root = REPO) {
     return true;
   }
 
-  // 1. Primary master bank (977)
+  // 1. Original vocabulary sources
   for (const f of ['data/master-vocab-data.js', 'data/master-vocab-data-2.js', 'data/master-vocab-data-3.js']) {
     const arr = loadJsArray(path.join(root, f));
     for (const item of arr) {
       const w = Array.isArray(item) ? item[0] : item && item.word;
       const cn = Array.isArray(item) ? item[1] : item && item.cn;
       if (w) {
-        sourceCounts.master_977++;
-        upsert(w, { cn }, 'master_977');
+        sourceCounts.seed_vocab++;
+        upsert(w, { cn }, 'seed_vocab');
       }
     }
   }
 
-  // 2. Secondary master bank (191)
+  // 2. Curated BIPA import
   for (const item of loadJsArray(path.join(root, 'data/master-vocab-secondary.js'))) {
     if (item && item.word) {
-      sourceCounts.secondary_191++;
-      upsert(item.word, { cn: item.cn, en: item.en, root: item.root }, 'secondary_191');
+      sourceCounts.bipa_import++;
+      upsert(item.word, { cn: item.cn, en: item.en, root: item.root }, 'bipa_import');
     }
   }
 
@@ -432,7 +432,7 @@ function buildIndex(options = {}) {
       }
     }
     const freshExcluded = allWords.filter(r => r.excluded).length;
-    if (JSON.stringify(freshStatus) === JSON.stringify(prev.word_status || {}) && freshExcluded === Number(prev.stats && prev.stats.excluded_count)) {
+    if (JSON.stringify(freshStatus) === JSON.stringify(prev.word_status || {}) && freshExcluded === Number(prev.stats && prev.stats.excluded_count) && JSON.stringify(sourceCounts) === JSON.stringify(prev.stats?.source_counts)) {
       return {
         changed: false,
         mode: 'noop_up_to_date',
@@ -441,7 +441,7 @@ function buildIndex(options = {}) {
     }
     const updated = Object.assign({}, prev, {
       generated_at: today,
-      stats: Object.assign({}, prev.stats, { excluded_count: freshExcluded }),
+      stats: Object.assign({}, prev.stats, { excluded_count: freshExcluded, source_counts: sourceCounts }),
       word_status: freshStatus
     });
     if (!dryRun) {
@@ -610,8 +610,8 @@ function buildIndex(options = {}) {
         // - Skip simple suffix-only morphological pairs (e.g. -a/-i or -an)
         if ((a.word + 's' === b.word) || (b.word + 's' === a.word)) continue;
         // - Require at least one word in core/taught/oral/theme pool (high everyday relevance)
-        const highRelA = a.taught || a.sources.has('master_977') || a.sources.has('oral_242') || a.sources.has('theme_words');
-        const highRelB = b.taught || b.sources.has('master_977') || b.sources.has('oral_242') || b.sources.has('theme_words');
+        const highRelA = a.taught || a.sources.has('seed_vocab') || a.sources.has('oral_242') || a.sources.has('theme_words');
+        const highRelB = b.taught || b.sources.has('seed_vocab') || b.sources.has('oral_242') || b.sources.has('theme_words');
         if (!highRelA || !highRelB) continue;
         // - Require distinct meanings
         const ta = new Set(cnTokens(a.cn));
@@ -635,7 +635,7 @@ function buildIndex(options = {}) {
   const glossBuckets = new Map();
   for (const r of allWords) {
     if (!r.cn) continue;
-    const highRel = r.taught || r.sources.has('master_977') || r.sources.has('oral_242') || r.sources.has('theme_words');
+    const highRel = r.taught || r.sources.has('seed_vocab') || r.sources.has('oral_242') || r.sources.has('theme_words');
     if (!highRel) continue;
     for (const tok of cnTokens(r.cn)) {
       if (!CORE_GLOSS_SEEDS.has(tok)) continue;

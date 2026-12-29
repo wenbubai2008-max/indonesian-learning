@@ -140,11 +140,11 @@
     if(meta)meta.textContent=remainingTotal()+' 个';
 
     if(!sessionItems.length){
-      body.innerHTML='<div class="v2-note">这里现在只显示两类词：快速练习答错的词，以及阅读中你主动加入的陌生词。977词库里单纯标记为“不会 / 模糊”的词不在这里展示。</div><div class="empty"><b>目前没有这两类待强化词 ✓</b></div>';
+      body.innerHTML='<div class="v2-note">这里现在只显示两类词：快速练习答错的词，以及阅读中你主动加入的陌生词。仅标记为“不会 / 模糊”的词不在这里展示。</div><div class="empty"><b>目前没有这两类待强化词 ✓</b></div>';
       return;
     }
 
-    body.innerHTML='<div class="v2-note">这里只强化两类词：① 快速练习答错；② 阅读中主动加入的陌生词。977词库里单纯标记为“不会 / 模糊”的词继续保留在原学习体系中，但不在这里展示。每页最多 30 个，右上角数字表示所有页面当前剩余总数。</div>'
+    body.innerHTML='<div class="v2-note">这里只强化两类词：① 快速练习答错；② 阅读中主动加入的陌生词。仅标记为“不会 / 模糊”的词继续保留在原学习体系中，但不在这里展示。每页最多 30 个，右上角数字表示所有页面当前剩余总数。</div>'
       +'<div class="weakRestoreWrap"><span>点“会了”后，总数会立即减 1；以后再次答错仍可重新进入。</span><button type="button" class="weakRestoreBtn">恢复已移出</button></div>'
       +navHtml(totalPages)
       +'<div class="v2-weak">'+page.map(cardHtml).join('')+'</div>'

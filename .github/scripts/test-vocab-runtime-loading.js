@@ -16,7 +16,32 @@ function harness(){
  function startup(){events.load();timers.shift()()}
  return{window,calls,preloads,finish,startup,status,box,retry,setActive:v=>active=v,inits:()=>inits}
 }
+// Execute the actual controller loader in a browser-like script harness without
+// starting the rest of its UI. Each source is independently loaded and validated.
+function controllerHarness(parts){
+ const controller=fs.readFileSync(path.join(ROOT,'data/vocab-controller-20260917.js'),'utf8')
+   .replace('  function bipaCounts(){','  window.testLoadSeedSources=ensureMasterData;\n  function bipaCounts(){');
+ let part=0;
+ const window={MASTER_VOCAB_DB:[['partial-old','旧']],addEventListener(){}};
+ const document={readyState:'loading',createElement(){return {}},head:{appendChild(script){
+   const chunk=parts[part++%parts.length];
+   if(chunk===null){script.onerror();return}
+   window.MASTER_VOCAB_DB=window.MASTER_VOCAB_DB.concat(chunk);script.onload();
+ }}};
+ vm.runInNewContext(controller,{window,document});
+ return window;
+}
 (async()=>{
+ const small=controllerHarness([[['satu','一']],[['dua','二']],[['tiga','三']]]);
+ await small.testLoadSeedSources();assert.equal(small.MASTER_VOCAB_OBJECTS.length,3);
+ assert(!small.MASTER_VOCAB_OBJECTS.some(x=>x.word==='partial-old'));
+ const larger=controllerHarness([[['satu','一'],['empat','四']],[['dua','二'],['Satu','一']],[['tiga','三'],['lima','五']]]);
+ await larger.testLoadSeedSources();assert.equal(larger.MASTER_VOCAB_OBJECTS.length,5,'variable counts and normalized duplicates');
+ const partial=controllerHarness([[['satu','一']],[],[['tiga','三']]]);
+ await assert.rejects(partial.testLoadSeedSources(),/加载失败或内容无效/);
+ assert.equal(partial.MASTER_VOCAB_OBJECTS,undefined,'do not publish a partial source');
+ const missing=controllerHarness([[['satu','一']],null,[['tiga','三']]]);
+ await assert.rejects(missing.testLoadSeedSources(),/加载失败或内容无效/);
  const a=harness();assert.equal(a.calls.length,0);assert.equal(a.preloads.length,0);a.startup();
  assert.equal(a.calls.length,1);assert(a.calls[0].includes('weakness-sync-client'));
  const core=a.window.ensureVocabCore();assert.strictEqual(core,a.window.ensureVocabCore());assert.equal(a.preloads.length,2);assert(!a.preloads.some(x=>ui.some(f=>x.includes(f))));a.finish('bipa-json-loader',false);

@@ -83,7 +83,7 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
   // 2026-12-27 (user decision): from pm_interact.from, learner uses shared AM pattern, practice supports intent/keywords, rewrite hints/frame collapsed.
   const PI=session==="pm"&&typeof RP.pmInteract==="function"&&RP.pmInteract(phase,date);
   const SP=session==="am"&&RP.storyRule(phase,date)?RP.storyPlan(phase,date,weekAms===undefined?RP.weekAms(phase,date):weekAms):null;
-  check(rules.version===4&&runtime.version===4&&runtime.rules_version===4&&runtime.stats?.master_unique===977,"RULE_RUNTIME_MISMATCH","Rules/runtime v4, 977 primary master required");
+  check(rules.version===4&&runtime.version===4&&runtime.rules_version===4&&Number.isSafeInteger(runtime.stats?.master_unique)&&runtime.stats.master_unique>0,"RULE_RUNTIME_MISMATCH","Rules/runtime v4 and valid source statistics required");
   check(Number.isFinite(Date.parse(runtime.generated_at||"")),"RUNTIME_INVALID","Runtime generated_at invalid");
   const seen=new Set(),stamps=[];
   for(const row of index.dates){

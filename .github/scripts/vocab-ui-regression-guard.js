@@ -211,7 +211,7 @@ try{
     'unfamiliar entries must retain the shared flip/speech/memory-card learning flow');
   ok(!controller.includes('data/pending-vocab.json')&&!controller.includes('ensurePendingData'),'retired pending selectors never fetch a snapshot');
   ok(controller.includes('updateTrainingBatch')&&controller.includes('weak-pool-changed')&&controller.includes('unifiedStatusForRecord'),'unified library keeps batch exclusion, restore, mastery and live refresh');
-  ok(controller.includes('const EXPECTED_MASTER_COUNT=977'),'controller must pin master count to 977');
+  ok(!controller.includes('EXPECTED_MASTER_COUNT')&&controller.includes('rows.length<=before')&&controller.includes('const current=masterObjects()'),'controller must validate each source and derive the count dynamically');
   ok(controller.includes('const EXPECTED_BIPA_COUNTS={A1:515,A2:290,B1:204,B2:274}'),'controller must pin all BIPA counts');
   ok(controller.includes('const memCache=new Map()'),'controller must cache parsed memory maps');
   ok(controller.includes('const sourceCache=new Map()'),'controller must cache static vocabulary sources');
@@ -275,8 +275,8 @@ try{
   ok(masterCore.includes('if(changed){'),'master-core event must require a real data change');
   new vm.Script(masterCore,{filename:'data/master-top1000-weak-merge.js'});
   {
-    const handlers={},tasks=[],values=new Map(),option={value:'master',textContent:'主学习词库（977）'};
-    const fakeCore=Array.from({length:977},(_,i)=>({word:'core_'+i,categories:[]}));
+    const handlers={},tasks=[],values=new Map(),option={value:'master',textContent:'原始词汇来源（7）'};
+    const fakeCore=Array.from({length:7},(_,i)=>({word:'core_'+i,categories:[]}));
     const emit=ev=>(handlers[ev.type]||[]).slice().forEach(fn=>fn(ev));
     const fakeWindow={MASTER_VOCAB_OBJECTS:fakeCore,addEventListener:(t,fn)=>{(handlers[t]||(handlers[t]=[])).push(fn)},dispatchEvent:emit};
     const fakeDocument={readyState:'complete',getElementById:id=>id==='librarySelect'?{querySelector:q=>q==='option[value="master"]'?option:null}:null};
@@ -288,10 +288,10 @@ try{
     drain();
     for(let i=0;i<20;i++)emit(new CE('vocab-library-ready',{detail:{key:i%2?'master':'bipa-a1'}}));
     drain();
-    ok(changedEvents===0&&option.textContent==='主学习词库（977）','ordinary library switches must not refire master-core events');
+    ok(changedEvents===0&&option.textContent==='原始词汇来源（7）','ordinary library switches must not refire master-core events');
     fakeWindow.MASTER_VOCAB_OBJECTS=[...fakeCore,{word:'legacy_added',categories:['Top1000不会补充']}];
     emit(new CE('master-vocab-ready'));drain();
-    ok(changedEvents===1&&fakeWindow.MASTER_VOCAB_OBJECTS.length===977,'a real legacy master change must refresh exactly once');
+    ok(changedEvents===1&&fakeWindow.MASTER_VOCAB_OBJECTS.length===7,'a real legacy master change must refresh exactly once');
     emit(new CE('master-vocab-ready'));drain();
     ok(changedEvents===1,'a stable master must not dispatch duplicate master-core-locked events');
   }

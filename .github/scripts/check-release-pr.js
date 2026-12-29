@@ -32,7 +32,7 @@ function inspect({baseSha,headSha,branch,files,read,baselineRoot}){
  }catch(e){add('RELEASE_INPUT_INVALID',String(e.message||e));}
  if(lesson&&index&&next&&runtime&&rules&&context){
   let target=context.target||{};const source=context.source||{};
-  if(source.rules_version!==4||source.runtime_version!==4||source.master_unique!==977||
+  if(source.rules_version!==4||source.runtime_version!==4||source.master_unique!==runtime.stats?.master_unique||
      source.runtime_generated_at!==runtime.generated_at||source.lesson_watermark!==runtime.lesson_watermark||
      source.index_updated!==index.updated||source.runtime_hash!==sha256(runtime)||
      source.index_hash!==sha256(index)||source.rules_hash!==sha256(rules))

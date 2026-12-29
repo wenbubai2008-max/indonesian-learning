@@ -3,12 +3,18 @@ const {collectUnfamiliar}=require('./unfamiliar-lesson-pool');
 const {collectThemeWords}=require('./theme-word-pool');
 
 const rules=JSON.parse(fs.readFileSync('data/learning-pool-rules.json','utf8'));
-if(Number(rules.master_total)!==977) throw new Error('learning-pool-rules master_total must be 977');
 if(rules.new_pool_formula!=='M ∩ A − D'||rules.review_pool_formula!=='A ∩ D') throw new Error('Unexpected learning-pool formula');
 
 const ctx={window:{}};vm.createContext(ctx);
 for(const p of ['data/master-vocab-data.js','data/master-vocab-data-2.js','data/master-vocab-data-3.js','data/oral-vocab-candidates.js','data/daily-vocab-data.js']){
+  const isSeed=p.startsWith('data/master-vocab-data');
+  const before=isSeed?(ctx.window.MASTER_VOCAB_DB||[]).length:0;
   vm.runInContext(fs.readFileSync(p,'utf8'),ctx,{filename:p});
+  if(isSeed){
+    const rows=ctx.window.MASTER_VOCAB_DB;
+    if(!Array.isArray(rows)||rows.length<=before||rows.slice(before).some(r=>!String((Array.isArray(r)?r[0]:r?.word)||'').trim()))
+      throw new Error('Invalid or empty vocabulary source: '+p);
+  }
 }
 
 const key=s=>String(s||'').trim().toLowerCase();
@@ -40,7 +46,7 @@ for(const item of masterRaw){
   const k=key(w);if(!k||seen.has(k))continue;
   seen.add(k);master.push(String(w).trim());masterMeta.set(k,{cn:String(cn||'').trim()});
 }
-if(master.length!==977) throw new Error(`Master vocabulary count mismatch: ${master.length}`);
+if(!master.length) throw new Error('Vocabulary seed sources are empty');
 const primarySet=new Set(master.map(key));
 
 function loadBipaRaw(){
@@ -132,7 +138,7 @@ const SAB_RANK={S:0,A:1,B:2};
 const secondaryNewFull=secondaryMaster.filter(x=>activeMap.has(key(x.word))&&!dailySet.has(key(x.word)))
   .map((x,i)=>[x,i]).sort((a,b)=>((SAB_RANK[a[0].sab]??3)-(SAB_RANK[b[0].sab]??3))||a[1]-b[1]).map(([x])=>x.word);
 // User-marked unfamiliar words outside both master libraries are still the user's
-// learning priorities. Keep their identity separate from the 977/BIPA bank counts.
+// learning priorities. Keep their identity separate from the seed/BIPA source counts.
 const unfamiliarMetaFull=collectUnfamiliar({
   weakWords,dailySet,primarySet,secondarySet:new Set(secondaryMaster.map(x=>key(x.word)))
 });
@@ -141,7 +147,7 @@ const unfamiliarMeta=new Map(unfamiliarMetaFull.map(x=>[key(x.word),x]));
 
 
 // Theme new words (2026-11-21, user decision): the next few untaught words of the user-approved theme-week lists
-// (data/theme-words.json) go first, a couple at a time; see theme-word-pool.js. Not part of the 977/BIPA counts.
+// (data/theme-words.json) go first, a couple at a time; see theme-word-pool.js. Not part of the seed/BIPA source counts.
 const themeDoc=fs.existsSync('data/theme-words.json')?JSON.parse(fs.readFileSync('data/theme-words.json','utf8')):{weeks:[]};
 const themePool=collectThemeWords({
   doc:themeDoc,dailySet,weakMap,primarySet,secondarySet:new Set(secondaryMaster.map(x=>key(x.word))),lessonWatermark
@@ -463,8 +469,8 @@ const audit={
     review_pool:'weak_active ∩ daily_vocab',
     focus_pool:'high-priority subset of weak_active ∩ daily_vocab; automation_fail > quick_wrong > listening_wrong > unknown > dont > fuzzy > listening_slow',
     listening_focus_pool:'auditory weakness overlay for active taught words only',
-    secondary:'BIPA人工筛选不会/模糊；B2仅S；与977重复永久剔除',
-    unfamiliar:'用户主动标记的active+untaught陌生词作为独立补充新词来源；占既有新词名额，不改变977/BIPA词库数量'
+    secondary:'BIPA人工筛选不会/模糊；B2仅S；与原始来源重复的词去重',
+    unfamiliar:'用户主动标记的active+untaught陌生词作为独立补充新词来源；占既有新词名额，不改变来源词表'
   }
 };
 fs.writeFileSync('data/learning-pool-audit.json',JSON.stringify(audit,null,2)+'\n');

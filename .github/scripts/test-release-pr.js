@@ -24,7 +24,7 @@ function fixture(make){
   }
  }
  const ctx={target:{date,session,time:session==='am'?'08:00':'18:00',day:x.lesson.day},
-  source:{rules_version:4,runtime_version:4,master_unique:977,
+  source:{rules_version:4,runtime_version:4,master_unique:x.runtime.stats.master_unique,
    runtime_generated_at:x.runtime.generated_at,lesson_watermark:x.runtime.lesson_watermark,index_updated:x.index.updated,
    runtime_hash:hash(x.runtime),index_hash:hash(x.index),rules_hash:hash(x.rules)}};
  sources['data/lesson-context.json']=ctx;
@@ -46,6 +46,7 @@ function fixture(make){
 function has(report,code){assert.equal(report.ok,false,JSON.stringify(report));assert(report.errors.some(x=>x.code===code),JSON.stringify(report.errors))}
 test('AM valid exact two-file release',()=>assert.equal(fixture(makeAm).check().status,'ready'));
 test('PM valid exact two-file release',()=>assert.equal(fixture(makePm).check().status,'ready'));
+test('context source count must match runtime metadata, not a fixed number',()=>{const f=fixture(makeAm);f.state.base['data/lesson-context.json'].source.master_unique++;has(f.check(),'CONTEXT_SOURCE_MISMATCH')});
 test('missed previous PM permits next AM from exact committed context, not from a stale or forged context',()=>{
  const f=fixture(makeAm),b=f.state.base,h=f.state.head,idx=b['data/daily/index.json'],rt=b['data/learning-runtime.json'];
  idx.dates[0].day=37;idx.dates[0].pm=false;idx.dates.pop();idx.updated='2026-09-27';

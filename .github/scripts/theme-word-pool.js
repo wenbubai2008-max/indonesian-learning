@@ -2,7 +2,7 @@
 const { unifiedStatusForRecord } = require('./unified-status');
 // Theme new words (2026-11-21, user decision): each review-phase theme week brings a short, user-approved list of
 // high-frequency words for that scene that the user has not learned yet (data/theme-words.json). They are a small,
-// bounded supplement like the unfamiliar pool, not an expansion of the 977 primary library or the BIPA library.
+// bounded supplement like the unfamiliar pool, not an expansion of the original vocabulary source or the BIPA import.
 //
 // - A week's list becomes eligible only after the PM lesson of the day before its start_date is published
 //   (lesson watermark >= "<start-1> 18:00"), so the Sunday PM is validated against the old runtime and the Monday AM

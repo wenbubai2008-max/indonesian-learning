@@ -1,6 +1,5 @@
 {
   "version": 4,
-  "master_total": 977,
   "oral_candidate_total": 242,
   "new_pool_formula": "M ∩ A − D",
   "review_pool_formula": "A ∩ D",
@@ -19,7 +18,7 @@
     "am_cycle_fallback": "若当日合法新词不足3个，全部剩余新词必须入选重点，剩余位置先从当节cycle_vocab里选；cycle_vocab也不足时才用review_vocab。新词为0时三个重点选循环复习词，不能因此卡住复习阶段。"
   },
   "symbols": {
-    "M": "合法统一新词来源：主题释放词、主动陌生词、977主库和已筛BIPA第二库；按来源顺序去重，不按阶段门控。",
+    "M": "合法统一新词来源：主题释放词、主动陌生词、原始词汇来源和已筛BIPA导入词；按来源顺序去重，不按阶段门控。",
     "A": "统一状态为active（待强化）",
     "D": "daily-vocab（已正式教过）",
     "K": "统一状态为mastered（已掌握），退出训练优先"
@@ -28,7 +27,7 @@
     "daily_vocab": "记录已正式教过/出现过，不等于已掌握",
     "mastered_source": "统一状态按 learning-state-rules.json：excluded > mastered > active；已教无记录默认 active。",
     "runtime": "派生索引，不是源数据",
-    "secondary_master": "第二主词库只收人工筛选为不会/模糊的BIPA词；A1/A2/B1按已筛结果，B2暂只收已筛S级；与977完全重复的词永久剔除；跨级重复词先汇总判断，状态按dont > fuzzy > know保守合并",
+    "secondary_master": "BIPA导入词只收人工筛选为不会/模糊的BIPA词；A1/A2/B1按已筛结果，B2暂只收已筛S级；与原始来源重复的词按词去重；跨级重复词先汇总判断，状态按dont > fuzzy > know保守合并",
     "focus_pool": "当前最需要跨模块反复复现的已学未掌握词；只从已正式教过且仍active的词中产生，mastered永不进入",
     "listening_weakness": "听词训练是独立能力维度：连续听错或连续反应慢可形成 listening_wrong / listening_slow 信号；显式 mastered 不因此自动降级。",
     "new_word_memory_split": "未正式教过且active的新词按weakness原因拆为dont/fuzzy：dont优先级高于fuzzy；manual_unknown、seed_unfamiliar、memory_dont、bipa_secondary_dont归dont，memory_fuzzy、bipa_secondary_fuzzy归fuzzy。课程只读取runtime派生出的分池，不直接读取weakness源文件。"
@@ -44,8 +43,8 @@
     "focus_pool": "focus_pool是小型跨模块重点弱词窗口，供自动训练、快速练习、18:00复习和泛读自然复现使用；模块不得自行重算完整词库",
     "listening_focus_pool": "仅收统一状态为active且已正式教过的听觉弱项；掌握词可以保留独立听觉信号，但不进入常规专项训练。",
     "new_word_split": "learning-runtime额外暴露 new_pool_dont、new_pool_fuzzy、new_pool_unclassified，以及 oral_new_pool_dont、oral_new_pool_fuzzy；new_pool仍保留为兼容用合法总池。课程按时段使用分池，资格仍受M∩A−D与统一状态约束。",
-    "unfamiliar_lesson_pool": "将已同步到weakness且仍active、标记manual_unknown或seed_unfamiliar、尚未正式教过、不在977或已选BIPA第二库、未排除训练、具有中文释义的阅读陌生词，作为用户优先新词补充来源放到runtime.new_pool/new_pool_dont最前，并用runtime.unfamiliar_new_pool单独列明。不改变977主库和BIPA第二库原始数量，也不改变new/review配额。正式教过立即退出补充新词池、进入A∩D复习池；mastered/排除/未同步的词不进入。",
-    "theme_word_pool": "主题新词（2026-11-21用户同意）：data/theme-words.json里用户确认过的主题周词表，只收没学过、不在977/BIPA词库、未掌握的词；上周日18:00晚课发布后（lesson_watermark≥开始日前一天18:00）才生效，每次只把下per_lesson（2）个未教词放进new_pool并归为dont，占原有词卡名额、不加量；runtime.theme_new_pool给出这几个词的cn/正式说法/备注。正式教过后默认进入待强化（review_pool）；mastered/退出训练后不再主动安排。"
+    "unfamiliar_lesson_pool": "将已同步到weakness且仍active、标记manual_unknown或seed_unfamiliar、尚未正式教过、不在原始词汇来源或已选BIPA导入词中、未排除训练、具有中文释义的阅读陌生词，作为用户优先新词补充来源放到runtime.new_pool/new_pool_dont最前，并用runtime.unfamiliar_new_pool单独列明。不修改原始词汇来源及BIPA导入词表，也不改变new/review配额。正式教过立即退出补充新词池、进入A∩D复习池；mastered/排除/未同步的词不进入。",
+    "theme_word_pool": "主题新词（2026-11-21用户同意）：data/theme-words.json里用户确认过的主题周词表，只收没学过、不在原始词汇来源或已筛BIPA导入词中、未掌握的词；上周日18:00晚课发布后（lesson_watermark≥开始日前一天18:00）才生效，每次只把下per_lesson（2）个未教词放进new_pool并归为dont，占原有词卡名额、不加量；runtime.theme_new_pool给出这几个词的cn/正式说法/备注。正式教过后默认进入待强化（review_pool）；mastered/退出训练后不再主动安排。"
   },
   "rules": [
     "K不进入新词、重点复习或PM应用复现核心词",
@@ -55,8 +54,8 @@
     "runtime.focus_pool只从A∩D生成，是review_pool的高优先级子集；不得包含未教词或mastered",
     "自动训练失败通过统一weak状态写入automation_fail信号；各模块只读取focus_pool或统一weak状态，不直接互相改数据",
     "快速练习、18:00和泛读可优先复现focus_pool，但不得挤占新词硬名额，也不得把被动阅读复现直接视为mastered",
-    "第二主词库仅由人工筛选为不会/模糊的BIPA词生成；A1/A2/B1按已筛结果，B2暂只收已筛S级；与977完全重复词永久剔除；跨级重复判断按dont > fuzzy > know合并",
-    "两套主词库之外且active但未教过的词：符合主题释放或主动陌生词资格的进入统一新池，其余暂存；未正式教过的词不进入弱项强化",
+    "BIPA导入词仅由人工筛选为不会/模糊的BIPA词生成；A1/A2/B1按已筛结果，B2暂只收已筛S级；与原始来源完全重复的词按词去重；跨级重复判断按dont > fuzzy > know合并",
+    "上述两类词汇来源之外且active但未教过的词：符合主题释放或主动陌生词资格的进入统一新池，其余暂存；未正式教过的词不进入弱项强化",
     "口语候选来自oral-vocab-candidates.js；候选定义为register=口语或oral字段非空",
     "口语新词优先级按 AM/PM 现行选词合同与 Validator 的 ORAL_COUNT / PM_ORAL_COUNT 执行；仅在实际合法新词名额和口语候选内选，不为固定比例扩大词卡数",
     "口语名额优先选择register=口语的口语本体；oral字段非空但register不是口语的词仅作为次选，用于学习标准语↔口语对应",
@@ -70,9 +69,9 @@
     "复习写入前逐词校验：每个重点复习词必须存在于runtime.review_pool",
     "新词集合与复习集合交集必须为0；mastered命中数必须为0",
     "课程任务写入顺序固定为：读取runtime/context快照→从合法窗口选词→生成课程→写入前校验→在当天唯一lesson-release分支只写AM/PM课程JSON→回读确认→创建或复用带AUTO_PUBLISH_LESSON=1的PR；课程任务本身不写index、main、daily-vocab、runtime或context",
-    "课程JSON写入并回读后，课程生成任务不得直接修改data/daily/index.json；现有sync-daily-vocab.yml的lesson_release job必须基于最新main运行plan-lesson-publication.js生成精确index，在同一release PR完成权威校验并以lesson+index单个squash提交进入main。merge后显式workflow_dispatch同一sync-daily-vocab.yml，由其唯一sync writer重建daily-vocab、runtime、context、第二词库和audit；发布或同步失败均不得生成第二课程候选",
+    "课程JSON写入并回读后，课程生成任务不得直接修改data/daily/index.json；现有sync-daily-vocab.yml的lesson_release job必须基于最新main运行plan-lesson-publication.js生成精确index，在同一release PR完成权威校验并以lesson+index单个squash提交进入main。merge后显式workflow_dispatch同一sync-daily-vocab.yml，由其唯一sync writer重建daily-vocab、runtime、context、BIPA导入词表和audit；发布或同步失败均不得生成第二课程候选",
     "08:00的review_vocab属于正式复现记录：sync-daily-vocab必须把已存在于daily-vocab的词按date+session精确纳入times_seen、dates、sessions、first_seen、last_seen；最新完成AM的review_vocab若不在daily-vocab中视为一致性异常并停止，历史旧课的遗留缺口只记录警告并跳过，绝不当作新词追加",
-    "weakness-sync、主词库、口语候选、主题词表或规则本身变化时，由build-learning-runtime.yml调用同一个共享build-learning-runtime.js单独刷新runtime",
+    "weakness-sync、原始词汇来源、口语候选、主题词表或规则本身变化时，由build-learning-runtime.yml调用同一个共享build-learning-runtime.js单独刷新runtime",
     "PM中只有is_new=true、source_group=new或new_words明确列出的词允许作为缺失词追加到daily-vocab；review/application只允许更新已存在词的复现记录，若缺失应视为一致性异常而非当作新词追加",
     "daily-vocab只表示已正式教过，不代表mastered；掌握状态不得由是否进入daily-vocab推断",
     "写入后复核由同步链负责：新课程JSON存在、daily-vocab同步成功、runtime在同一同步链中重建；失败不得自动关闭08:00或18:00任务",

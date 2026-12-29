@@ -8,7 +8,7 @@
 
 ### 学习规则
 - 权威规则：`data/learning-pool-rules.json`
-- 主词库总数：977
+- 原始词汇来源计数：动态去重统计，不作为资格门槛
 - 新词池：`M ∩ A − D`
 - 复习池：`A ∩ D`
 - `daily-vocab` = 已正式教过，不等于 mastered
@@ -195,7 +195,7 @@
 - [ ] `rules.version == 4`
 - [ ] `runtime.version == 4`
 - [ ] `runtime.rules_version == 4`
-- [ ] `runtime.stats.master_unique == 977`
+- [ ] `runtime.stats.master_unique` 等于实际原始来源去重词数，非固定值
 - [ ] 新词公式仍是 `M ∩ A − D`
 - [ ] 复习公式仍是 `A ∩ D`
 - [ ] mastered 不进入 new / focus review / PM application
@@ -275,7 +275,7 @@
 | 教学质量 / 跨句逻辑 | LESSON-QUALITY.md、check-recurrence.js、check-collocations.js |
 | 真实 UI / 历史兼容 | regression-guard.js、vocab-ui-regression-guard.js、现有模块测试；历史决定见归档 |
 
-- 统一个人词库是唯一训练模型，977 是原始主库计数；已教没有弱项记录默认 active；旧 Top1000 不进入学习/训练/快速练习，保留明确的离线查词用途，不删除历史记录。
+- 统一个人词库是唯一训练模型，原始来源计数只作统计，不影响新词资格；已教没有弱项记录默认 active；旧 Top1000 不进入学习/训练/快速练习，保留明确的离线查词用途，不删除历史记录。
 - 熟悉度、掌握、退出分别依正式规则；答错、听词及被动课文曝光不能私自改状态，不能把短期复习通过等同于掌握。
 - 30 天轮换、7 天词卡、重点词冷却、真实新错间隔及三次跨日验证不因清理规则而改变；历史 application 曝光保留，现行 PM 不再为 application 预留卡位。
 - 泛读目标读同一配置，覆盖不足只警告；不合资格的词、无效日期、重复日期、较旧稿覆盖当前、越权路径均拒绝。原稿发布断点可恢复，不写第二篇。
