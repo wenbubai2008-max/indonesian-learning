@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generated_at": "2026-12-29T05:55:16.061Z",
-  "source_updated_at": "2026-12-29T00:57:20.389Z",
+  "generated_at": "2026-12-29T09:41:17.869Z",
+  "source_updated_at": "2026-12-29T08:00:41.084Z",
   "personal_bank": {
-    "total": 1675,
-    "active": 930,
+    "total": 1678,
+    "active": 933,
     "mastered": 643,
     "excluded": 102
   },
@@ -21,7 +21,7 @@
   "primary_coverage_percent": 66.2,
   "primary_eligible_new_total": 0,
   "secondary_eligible_new_total": 0,
-  "eligible_new_total": 2,
+  "eligible_new_total": 5,
   "active_master_pool": "unified_personal",
   "review_phase": {
     "active": true,
