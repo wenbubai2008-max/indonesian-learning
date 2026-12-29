@@ -1,0 +1,370 @@
+{
+  "date": "2026-12-29",
+  "session": "am",
+  "time": "08:00",
+  "day": 130,
+  "title": "08:00 早课｜Hujan Mendadak, Pindah ke Kedai · 突遇阵雨，改约小铺",
+  "vocab": [
+    {
+      "word": "undur",
+      "display": "undur",
+      "audio_text": "undur",
+      "cn": "推迟；把时间往后挪（正式主动：mengundur）",
+      "en": "postpone; push back to a later time",
+      "root": "undur",
+      "root_cn": "后退；推迟",
+      "formation": "基础词根；口语常说 kita undur ke… 或被动 diundur（被推迟），正式主动形为 mengundur。搭配：undur jadwal、diundur satu jam。",
+      "example": "Karena hujan deras, jadwal kumpul sore ini kita undur satu jam.",
+      "example_cn": "因为下大雨，今天下午碰头的时间我们往后推迟一小时。",
+      "synonym_note": "undur/mengundur 强调把原定时间往后挪（常接 ke + 新时间）；menunda 泛指暂时推迟或搁置，在改期场景两者常可互换。",
+      "everyday": "口语常说 kita undur / diundur；正式主动写 mengundur。",
+      "is_oral_new": false
+    },
+    {
+      "word": "nebeng",
+      "display": "nebeng",
+      "audio_text": "nebeng",
+      "cn": "搭顺风车；顺路蹭车（正式：menumpang）",
+      "en": "hitch a ride; ride along (informal)",
+      "root": "tebeng",
+      "root_cn": "搭便车；依附（口语多用 nebeng）",
+      "formation": "口语鼻音形（源自词根 tebeng，口语常用 nebeng，正式对应 menumpang）。搭配：nebeng mobil、nebeng sampai stasiun、ikut nebeng。",
+      "example": "Pulang nanti boleh aku nebeng mobilmu sampai dekat stasiun?",
+      "example_cn": "待会儿回去我能搭你的顺风车到车站附近吗？",
+      "synonym_note": "nebeng 是熟人朋友间很自然的口语“蹭车、搭便车”；正式场合或付费乘坐交通工具用 menumpang。",
+      "everyday": "日常口语说 nebeng；正式表达用 menumpang。",
+      "is_oral_new": false
+    },
+    {
+      "word": "kedai",
+      "display": "kedai",
+      "audio_text": "kedai",
+      "cn": "小店；铺子（常指咖啡铺、茶铺或小吃店）",
+      "en": "small shop; stall; coffeehouse",
+      "root": "kedai",
+      "root_cn": "小铺；小店",
+      "formation": "基础名词。高频搭配：kedai kopi（咖啡铺）、kedai teh（茶铺）、kedai makan kecil。",
+      "example": "Kedai kopi dekat taman itu nyaman, meski masih kekurangan kursi di luar.",
+      "example_cn": "公园附近那家咖啡铺很舒服，虽然外面还缺几把椅子。",
+      "synonym_note": "kedai 多指传统或亲切的小铺（尤其 kedai kopi）；warung 更偏街边家常饭铺或杂货摊；kafe 偏现代咖啡馆，日常在咖啡店名里常互见。",
+      "is_oral_new": false
+    },
+    {
+      "word": "pembangunan",
+      "display": "pembangunan",
+      "audio_text": "pembangunan",
+      "cn": "建设；建造；发展工程",
+      "en": "construction; development",
+      "root": "bangun",
+      "root_cn": "建；起；醒",
+      "formation": "peN- + bangun + -an（b 前用 pem-，表过程或工程）。搭配：pembangunan jalan、pembangunan jembatan、proyek pembangunan。",
+      "example": "Pembangunan jalur pejalan kaki menuju pusat kota akhirnya selesai bulan ini.",
+      "example_cn": "通往市中心的人行步道建设终于在这个月完工了。",
+      "synonym_note": "pembangunan 指工程建设或基础设施发展过程；bangunan（bangun + -an）指建好的具体“建筑物、房屋”。",
+      "is_oral_new": false
+    },
+    {
+      "word": "pengeluaran",
+      "display": "pengeluaran",
+      "audio_text": "pengeluaran",
+      "cn": "支出；花销；开销",
+      "en": "expense; expenditure",
+      "root": "keluar",
+      "root_cn": "出；出去",
+      "formation": "peN- + keluar + -an（k 脱落变 ng，指“花出去的钱”）。搭配：pengeluaran bulanan、mencatat pengeluaran、menghemat pengeluaran。",
+      "example": "Biaya mengangsur motor menjadi pengeluaran rutin terbesarnya setiap bulan.",
+      "example_cn": "分期付摩托车的费用成了他每个月最大的一笔固定开销。",
+      "synonym_note": "pengeluaran 泛指个人或家庭的各项花销支出；biaya 多指某件事所需的具体费用（如 biaya parkir 停车费）。",
+      "is_oral_new": false
+    },
+    {
+      "word": "pengumuman",
+      "display": "pengumuman",
+      "audio_text": "pengumuman",
+      "cn": "通知；公告；宣布",
+      "en": "announcement; notice",
+      "root": "umum",
+      "root_cn": "公开的；公众的；一般的",
+      "formation": "peN- + umum + -an（元音前用 peng-，来自 mengumumkan 宣布）。搭配：papan pengumuman、pengumuman resmi、membaca pengumuman。",
+      "example": "Inti pengumuman resmi itu mudah kita tangkap dalam sekali baca.",
+      "example_cn": "那则正式通知的核心意思，我们读一遍就能明白。",
+      "synonym_note": "pengumuman 指面向众人公开发布的通知或公告；kabar 偏日常消息或近况。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "pembangunan",
+    "pengeluaran",
+    "pengumuman"
+  ],
+  "review_vocab": [
+    "sebut",
+    "sebutan",
+    "menerapkan",
+    "nyusul",
+    "benci"
+  ],
+  "sentences": [
+    {
+      "text": "Sori, aku nggak jadi berangkat jam tiga, soalnya hujan deras banget.",
+      "cn": "抱歉，我三点出发不成了，因为雨下得太大了。（sori = maaf，nggak = tidak，soalnya = karena）"
+    },
+    {
+      "text": "Mending acaranya kita undur setengah jam daripada teman-teman kehujanan di jalan.",
+      "cn": "我们不如把聚会推迟半小时，总比朋友们在路上淋雨好。（mending = lebih baik）"
+    },
+    {
+      "text": "Kalau nebeng mobil teman, aku ikut bayar parkir biar dia nggak nombok.",
+      "cn": "搭朋友顺风车时，我会一起付停车费，免得他自己贴钱。（biar = supaya，nombok = 自己垫钱补差额）"
+    },
+    {
+      "text": "Aku paling benci kalau ada orang langsung menuduh tanpa bukti jelas.",
+      "cn": "我最讨厌有人在没有明确证据的情况下直接指责别人。"
+    },
+    {
+      "text": "Jangan pernah sebut kata sandi akun pribadimu di grup obrolan umum.",
+      "cn": "千万不要在公共群聊里说出你个人账号的密码。"
+    }
+  ],
+  "reading": {
+    "title": "Hujan Mendadak, Pindah ke Kedai · 突遇阵雨，改约小铺",
+    "text": "Selasa sore, hujan deras mendadak turun setengah jam sebelum waktu berkumpul. Tia yang sudah tiba di dekat taman membaca papan pengumuman di gerbang. Area rumput ditutup sementara karena ada pembangunan saluran air di sisi utara.\n\nKarena sepakat menerapkan aturan saling memberi kabar, Tia segera mengirim pesan ke grup. Ia menulis, “Sori, kita nggak jadi duduk di taman, soalnya rumputnya basah. Mending kumpulnya kita undur setengah jam dan pindah ke kedai kopi seberang taman daripada batal.”\n\nBima memuji usul Tia yang cerdik. Kedai kecil itu memang punya sebutan akrab “Markas Lama” sejak masa kuliah mereka. Fajar segera membalas, “Aku nyusul sebentar lagi, ya. Bima, boleh aku nebeng mobilmu dari depan stasiun?” Menjelang pukul setengah lima, hujan berangsur reda saat mobil Bima tiba di depan kedai.",
+    "cn": "周二下午，距离约好的碰头时间还有半小时，突然下起了大雨。已经到了公园附近的蒂娅看了看大门口的通知牌：由于北侧正在修排水渠，草坪区域暂时关闭。\n\n因为大家约好实行互相通知的规则，蒂娅立刻往群里发了消息。她写道：“抱歉，我们没法在公园坐了，因为草地湿了。不如把碰头时间推迟半小时，改去公园对面的咖啡铺，总比取消好。”\n\n比马称赞蒂娅这个主意很机灵。那家小铺从他们上大学起就一直有个亲切的叫法——“老据点”。法贾尔马上回复：“我晚一小会儿跟上啊。比马，我能从车站门口搭你的顺风车吗？”快到四点半，比马的车抵达咖啡铺门前时，雨渐渐小了下来。"
+  },
+  "story": {
+    "series": "Akhir Tahun Bersama · 年末老友记",
+    "episode": 2,
+    "previously_cn": "上集回顾：比马约老友蒂娅和法贾尔聚会，三人商量后避开拥挤的商场，约定带席子和零食去城市公园碰头，并说好安排有变就立刻通知。",
+    "next_cn": "下集预告：三人在熟悉的咖啡铺坐下叙旧，聊到跨年夜怎么安排时又冒出了新点子。"
+  },
+  "quiz": [
+    {
+      "question": "Mengapa Tia mengajak teman-temannya pindah ke kedai kopi di seberang taman?",
+      "options": [
+        "Karena Bima lupa membawa tikar dan camilan dari rumahnya.",
+        "Karena Fajar tidak bisa naik kereta menuju pintu utara taman.",
+        "Karena turun hujan deras dan halaman rumput taman sedang ditutup.",
+        "Karena kedai kopi itu sedang membagikan minuman hangat secara gratis."
+      ],
+      "answer_index": 2,
+      "answer": "Karena turun hujan deras dan halaman rumput taman sedang ditutup.",
+      "explain": "C 正确：突然下起大雨，加上公园草坪因北侧修排水渠暂时关闭，蒂娅便提议改去公园对面的咖啡铺。A 的忘带席子、B 的坐不了火车、D 的免费派送热饮均与原文不符。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "从下周起，那家小铺开始实行新的营业时间。",
+      "target": "menerapkan",
+      "target_cn": "应用；实施；推行",
+      "options": [
+        "Mulai minggu depan, kedai itu menolak jadwal buka yang baru.",
+        "Mulai minggu lalu, kedai itu menerapkan jadwal buka yang baru.",
+        "Mulai minggu depan, kedai itu menerapkan jadwal buka yang baru.",
+        "Mulai minggu depan, kedai itu menerapkan jadwal buka yang lama."
+      ],
+      "answer_index": 2,
+      "answer": "Mulai minggu depan, kedai itu menerapkan jadwal buka yang baru.",
+      "point": "menerapkan（实行、推行）vs menolak（拒绝），minggu depan vs minggu lalu，baru vs lama",
+      "explain": "C 正确：mulai minggu depan 是“从下周起”，menerapkan jadwal buka yang baru 表示“实行新的营业时间”。A 的 menolak 意思是拒绝；B 把下周说成了上周（minggu lalu）；D 把新的说成了旧的（lama）。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "因为下大雨，我们把今天下午的聚会往后推迟一小时。",
+      "target": "undur",
+      "target_cn": "推迟；把时间往后挪",
+      "options": [
+        "Karena hujan deras, acara kumpul sore ini kita batalin begitu saja.",
+        "Karena hujan deras, acara kumpul sore ini kita undur satu jam.",
+        "Karena cuaca cerah, acara kumpul sore ini kita undur satu jam.",
+        "Karena hujan deras, acara kumpul pagi besok kita undur satu jam."
+      ],
+      "answer_index": 1,
+      "answer": "Karena hujan deras, acara kumpul sore ini kita undur satu jam.",
+      "point": "kita undur satu jam（往后推迟一小时）vs batalin（取消），hujan deras vs cuaca cerah，sore ini vs pagi besok",
+      "explain": "B 正确：kita undur satu jam 是日常口语很自然的“我们往后推迟一小时”，正式主动可写作 mengundur。A 说成了直接取消（batalin）；C 把下大雨说成天气晴朗（cuaca cerah）；D 把今天下午说成明天早上（pagi besok）。"
+    }
+  ],
+  "confusable_pair": {
+    "pair_id": "near_synonym:minat+niat",
+    "relation_type": "near_synonym",
+    "mode": "first",
+    "words": [
+      {
+        "word": "minat",
+        "cn": "兴趣；对某事的喜好或关注",
+        "en": "interest",
+        "root": "minat",
+        "collocations": [
+          "punya minat",
+          "minat baca",
+          "menarik minat"
+        ],
+        "core": "对某个领域、话题或活动“感兴趣、有喜好”（常搭配 punya minat / berminat）",
+        "id_explain": "Rasa tertarik atau suka pada suatu bidang atau kegiatan."
+      },
+      {
+        "word": "niat",
+        "cn": "打算；初衷；心意",
+        "en": "intention; plan in mind",
+        "root": "niat",
+        "collocations": [
+          "niatnya mau…",
+          "ada niat",
+          "niat baik"
+        ],
+        "core": "心里“打算去做某事”的念头或好意（口语常说 niatnya… 表示“本来打算……”）",
+        "id_explain": "Maksud atau rencana di dalam hati untuk melakukan sesuatu."
+      }
+    ],
+    "examples": [
+      {
+        "word": "minat",
+        "id": "Fajar punya minat besar pada fotografi jalanan sejak masa kuliah.",
+        "cn": "法贾尔从大学起就对街头摄影有浓厚的兴趣。"
+      },
+      {
+        "word": "niat",
+        "id": "Niatnya Fajar mau memotret taman sore ini, tapi hujan turun deras.",
+        "cn": "法贾尔本来打算今天下午拍公园，但雨下得很大。（niatnya = 本来打算）"
+      }
+    ],
+    "memory_tip": "minat 看“喜好”（对什么领域感兴趣）；niat 看“念头”（心里打算做什么，口语 niatnya = 本来打算）。",
+    "summary_id": "Meski punya minat fotografi, sore ini ia belum ada niat keluar saat hujan.",
+    "summary_cn": "虽然对摄影有兴趣，但今天下午下雨，他还没有出门的打算。",
+    "checks": [
+      {
+        "question": "Sejak dulu Tia memang punya ___ pada musik jazz, jadi ia sering datang ke konser.",
+        "options": [
+          "minat",
+          "niat"
+        ],
+        "answer_index": 0,
+        "target": "minat",
+        "explain": "表示对爵士乐长期“有兴趣、有喜好”，用 punya minat。"
+      },
+      {
+        "question": "Awalnya Bima sudah ada ___ mengajak teman-teman duduk di taman, tetapi hujan turun.",
+        "options": [
+          "minat",
+          "niat"
+        ],
+        "answer_index": 1,
+        "target": "niat",
+        "explain": "ada niat + 动词表示心里“有去做某事的打算”，这里指本来打算约朋友坐公园。"
+      },
+      {
+        "question": "Karena punya ___ baik membantu teman, Bima mau menjemput Fajar di depan stasiun.",
+        "options": [
+          "minat",
+          "niat"
+        ],
+        "answer_index": 1,
+        "target": "niat",
+        "explain": "niat baik 是固定搭配，表示“好意、好心”。"
+      }
+    ]
+  },
+  "review": [
+    "三秒回想：推迟时间（口语/词根）、搭顺风车（口语）、小铺/咖啡铺、建设工程、花销支出、通知公告，各怎么说？",
+    "易混提醒：minat 是兴趣喜好，niat 是心里的打算（niatnya = 本来打算）；sebut 是提及/说出动作，sebutan 是称呼外号；pembangunan 指建设工程，bangunan 指具体建筑物。",
+    "本周朋友改约与劝说迁移：临时去不成用 Sori, … nggak jadi …, soalnya …；劝人换个更划算方案用 Mending … daripada …。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "cn": "提到；说出（名字或信息）",
+        "id": "sebut"
+      },
+      {
+        "cn": "称呼；叫法；外号",
+        "id": "sebutan"
+      },
+      {
+        "cn": "应用；实施；推行",
+        "id": "menerapkan"
+      },
+      {
+        "cn": "随后跟上；晚点过去会合（口语）",
+        "id": "nyusul"
+      },
+      {
+        "cn": "讨厌；痛恨",
+        "id": "benci"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "sebut",
+            "cn": "提到；说出（动作词根/祈使）"
+          },
+          {
+            "id": "sebutan",
+            "cn": "称呼；叫法（名词）"
+          }
+        ],
+        "note": "sebut 是动词词根（正式主动形 menyebut，祈使或口语常直接用 sebut，如 jangan sebut）；加 -an 变成名词 sebutan，指人或地方的“称呼、外号”。"
+      },
+      {
+        "items": [
+          {
+            "id": "pembangunan",
+            "cn": "建设；建造工程（过程）"
+          },
+          {
+            "id": "bangunan",
+            "cn": "建筑物；楼房（具体物体）"
+          }
+        ],
+        "note": "两者同源 bangun：peN-…-an 构成的 pembangunan 指正在推进的“建设工程或发展过程”；只加 -an 的 bangunan 指建好的具体“建筑物、房屋”。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "undur",
+      "nebeng",
+      "kedai"
+    ],
+    "patterns": [
+      {
+        "pattern": "Sori, … nggak jadi …, soalnya …",
+        "cn": "抱歉，……去不成/做不成了，因为……（口语）",
+        "example": "Sori, aku nggak jadi berangkat jam tiga, soalnya hujan deras banget.",
+        "example_cn": "抱歉，我三点出发不成了，因为雨下得太大了。（sori = maaf，nggak = tidak，soalnya = karena）",
+        "function": "invite-change",
+        "extra_examples": [
+          {
+            "id": "Sori, kita nggak jadi makan di luar, soalnya tamu kantor baru datang.",
+            "cn": "抱歉，我们没法在外面吃饭了，因为公司的客人刚到。"
+          },
+          {
+            "id": "Sori, aku nggak jadi ikut nonton malam ini, soalnya masih ada kerjaan.",
+            "cn": "抱歉，我今晚去不成看电影了，因为手头还有活儿。（kerjaan = pekerjaan）"
+          }
+        ]
+      },
+      {
+        "pattern": "Mending … daripada …",
+        "cn": "……总比……好；与其……不如……（口语）",
+        "example": "Mending acaranya kita undur setengah jam daripada teman-teman kehujanan di jalan.",
+        "example_cn": "我们不如把聚会推迟半小时，总比朋友们在路上淋雨好。（mending = lebih baik）",
+        "function": "comfort-persuade",
+        "extra_examples": [
+          {
+            "id": "Mending berangkat lebih pagi daripada kena macet di jalan utama.",
+            "cn": "早点出发总比在主干道上堵车好。"
+          },
+          {
+            "id": "Mending kita pesan makan di kedai dekat sini daripada antre lama di mal.",
+            "cn": "我们不如在这附近的小铺点餐，总比在商场排长队好。"
+          }
+        ]
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "friends",
+    "day_role": "core"
+  }
+}
