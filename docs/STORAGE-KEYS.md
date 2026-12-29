@@ -59,7 +59,7 @@
 | 键 | 用途 | 格式 | 写入 | 读取 |
 |---|---|---|---|---|
 | `indo_mem` | 主词库（977）的"认识/模糊/不会"标记 | 对象：单词 → 标记字符串（含 `'know'`） | `vocab-controller-20260917.js` 等词库页 | `automation-training.js`、`home-learning-upgrade-v2.js`、`extensive-reading-history-ui.js`、`weakness-pool.js`（迁移）等 |
-| `indo_bipa_mem_<级别>` | BIPA 各级别（`A1` / `A2` / `B1` / `B2`）的同类标记，**键名由代码拼接**（`'indo_bipa_mem_'+级别`） | 同 `indo_mem` | `vocab-controller-20260917.js` | 同左、`bipa-secondary-seed-20260917.js` |
+| `indo_bipa_mem_<级别>` | BIPA 各级别（`A1` / `A2` / `B1` / `B2`）的同类标记，**键名由代码拼接**（`'indo_bipa_mem_'+级别`） | 同 `indo_mem` | `vocab-controller-20260917.js` | 同左（仅当次人工标记读取跨级记忆；旧 seed 已归档，不回放） |
 
 注意：文本搜索看不到完整键名，`indo_bipa_mem_A1` 等是运行时拼出来的；上面文件里的 `indo_bipa_mem_` 就是它们的前缀。
 

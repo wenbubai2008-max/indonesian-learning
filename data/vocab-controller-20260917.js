@@ -27,7 +27,7 @@
   const meaningAttempts=new Set();
   const memCache=new Map();
   const sourceCache=new Map();
-  let pendingCatalog=null,pendingPromise=null,pendingError='',pendingUndo=null,pendingRefreshQueued=false;
+  let weakRefreshQueued=false;
 
   function uniqueByWord(arr){
     const seen=new Set(),out=[];
@@ -79,44 +79,6 @@
     sourceCache.delete('bipa-'+lv.toLowerCase());
   }
 
-
-  function isPendingKey(key=activeKey){return key==='pending-primary'||key==='pending-secondary'}
-  async function ensurePendingData(force=false){
-    if(pendingCatalog&&!force)return pendingCatalog;
-    if(pendingPromise)return pendingPromise;
-    pendingPromise=(async()=>{
-      const r=await fetch('data/pending-vocab.json?v='+Date.now(),{cache:'no-store'});
-      if(!r.ok)throw new Error('HTTP '+r.status);
-      const doc=await r.json();
-      if(!doc||doc.version!==1||!Array.isArray(doc.primary)||!Array.isArray(doc.secondary))throw new Error('待学习清单格式错误');
-      for(const rows of [doc.primary,doc.secondary]){
-        const keys=new Set();
-        for(const x of rows){
-          if(!x||!String(x.word||'').trim()||keys.has(norm(x.word)))throw new Error('待学习清单包含空词或重复词');
-          keys.add(norm(x.word));
-        }
-      }
-      pendingCatalog=doc;pendingError='';return doc;
-    })();
-    try{return await pendingPromise}
-    catch(e){pendingError=e&&e.message||'读取失败';throw e}
-    finally{pendingPromise=null}
-  }
-  // The server snapshot gives the complete M ∩ A − D list, not the truncated
-  // lesson runtime window. Local/cloud mastered edits hide immediately here.
-  function pendingRows(key){
-    if(!pendingCatalog)return [];
-    const wp=window.WeaknessPool,states=new Map(),mem=normalMem();
-    if(wp&&typeof wp.all==='function')wp.all().forEach(x=>{if(x&&x.word)states.set(norm(x.word),x.status)});
-    const source=key==='pending-primary'?pendingCatalog.primary:pendingCatalog.secondary;
-    return source.filter(x=>{
-      const st=states.get(norm(x.word));
-      return st?st!=='mastered':statusFromMemory(x.word,key,mem)!=='know';
-    }).map(x=>Object.assign({},x,{
-      categories:[key==='pending-primary'?'主词库待学习':'第二词库待学习'],
-      note:x.memory_class==='dont'?'当前状态：明确不会':x.memory_class==='fuzzy'?'当前状态：模糊':'当前待学习'
-    }));
-  }
 
   function localUnknownMap(){try{return JSON.parse(localStorage.getItem('indo_unknown_words')||'{}')}catch(e){return {}}}
   function missingMeaning(v){const s=String(v||'').trim();return !s||['暂无释义','暂未查到释义','查询中文释义…','查询中文释义...'].includes(s)}
@@ -188,7 +150,6 @@
     return [...byWord.values()];
   }
   function sourceFor(key=activeKey){
-    if(isPendingKey(key))return pendingRows(key);
     if(key==='master'){if(sourceCache.has('master'))return sourceCache.get('master');const out=uniqueByWord(window.MASTER_VOCAB_OBJECTS||masterObjects());sourceCache.set('master',out);return out}
     if(key==='daily'){if(!Array.isArray(window.DAILY_VOCAB_DB))return [];if(sourceCache.has('daily'))return sourceCache.get('daily');const out=dailyUnifiedObjects();sourceCache.set('daily',out);return out}
     if(key==='unknown')return uniqueByWord(unknownWords());
@@ -196,7 +157,7 @@
     return [];
   }
   function labelFor(key=activeKey){
-    if(key==='master')return '主学习词库';if(key==='pending-primary')return '主词库·待学习';if(key==='pending-secondary')return '第二词库·待学习';if(key==='daily')return '个人词库';if(key==='unknown')return '陌生词汇';
+    if(key==='master')return '主学习词库';if(key==='daily')return '个人词库';if(key==='unknown')return '陌生词汇';
     const lv=bipaLevelForKey(key);return lv?'BIPA（'+lv+'）':'当前词库';
   }
   function canonicalKey(v){
@@ -226,7 +187,7 @@
     cat.innerHTML='<option value="">'+(isBipaKey()?'全部主题':'全部分类')+'</option>'+values.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
     if(values.includes(cur))cat.value=cur;
   }
-  function libraryCount(key){if(key==='daily'&&!Array.isArray(window.DAILY_VOCAB_DB))return '按需加载';if(isPendingKey(key)&&!pendingCatalog)return pendingError?'暂不可用':'读取中';const lv=bipaLevelForKey(key);if(lv&&!bipaReady(lv))return EXPECTED_BIPA_COUNTS[lv]||0;return sourceFor(key).length}
+  function libraryCount(key){if(key==='daily'&&!Array.isArray(window.DAILY_VOCAB_DB))return '按需加载';const lv=bipaLevelForKey(key);if(lv&&!bipaReady(lv))return EXPECTED_BIPA_COUNTS[lv]||0;return sourceFor(key).length}
   function populateLibraryOptions(){
     const select=$('librarySelect');if(!select)return;
     const cur=canonicalKey(select.value||localStorage.getItem('selected_vocab_library')||activeKey);
@@ -273,14 +234,12 @@
     const recs=wMap||activeWeakCache,dSet=dailySet||activeDailyCache,wp=window.WeaknessPool;
     const rec=recs?recs.get(k):wp?.get?.(word);
     if(rec){
-      const st=wp&&typeof wp.unifiedStatusForRecord==='function'?wp.unifiedStatusForRecord(rec):((rec.reasons||[]).includes('training_excluded')?'excluded':(rec.status==='mastered'?'mastered':'active'));
+      const st=wp.unifiedStatusForRecord(rec);
       if(st==='excluded')return 'excluded';
       if(st==='mastered')return 'know';
       return 'fuzzy';
     }
-    const local=statusFromMemory(word,'daily',mem);
-    if(local)return local;
-    return dSet&&dSet.has(k)?'fuzzy':'know';
+    return 'fuzzy';
   }
   function computeStats(src=sourceFor(),mem=memoryFor(),excludedKeys=new Set((window.WeaknessPool?.listExcluded?.()||[]).map(x=>norm(x.word)))){
     let known=0,review=0,excluded=0;
@@ -309,10 +268,10 @@
       const rBtn=rEl.closest('button'),rSpan=rBtn&&rBtn.querySelector('span');
       if(rSpan)rSpan.textContent=isDaily?'待强化':'待掌握';
     }
-    let suffix='';if(activeView==='known')suffix=' · 查看已掌握';else if(activeView==='review')suffix=isDaily?' · 查看待强化':' · 查看待掌握';else if(activeView==='excluded')suffix=' · 查看退出训练';else if(!isPendingKey()&&activeKey!=='unknown')suffix=' · 查看还没测过的词';
+    let suffix='';if(activeView==='known')suffix=' · 查看已掌握';else if(activeView==='review')suffix=isDaily?' · 查看待强化':' · 查看待掌握';else if(activeView==='excluded')suffix=' · 查看退出训练';else if(activeKey!=='unknown')suffix=' · 查看还没测过的词';
     if($('dbStatus'))$('dbStatus').textContent=isDaily
       ? labelFor()+' · '+s.review+' 待强化 · '+s.known+' 已掌握 · '+s.excluded+' 退出训练 · 共 '+s.total+' 词'+suffix
-      : isPendingKey()?labelFor()+' · '+s.total+' 个合法待学词 · 会了即可移出（同步后下次课程排除）':activeKey==='unknown'?labelFor()+' · '+s.total+' 个词 · 点击「翻卡」看中文、听发音，再标记会了／模糊／不会':labelFor()+' · '+s.unchecked+' 还没测过 · '+s.review+' 待掌握 · '+s.known+' 已掌握 · '+s.excluded+' 已排除 · '+s.total+' 总词'+suffix;
+      : activeKey==='unknown'?labelFor()+' · '+s.total+' 个词 · 点击「翻卡」看中文、听发音，再标记会了／模糊／不会':labelFor()+' · '+s.unchecked+' 还没测过 · '+s.review+' 待掌握 · '+s.known+' 已掌握 · '+s.excluded+' 已排除 · '+s.total+' 总词'+suffix;
     if($('vocabTag'))$('vocabTag').textContent=labelFor()+' '+s.total+' 词';return s;
   }
   function currentFilterPredicate(x,mem=memoryFor(),excludedKeys=new Set()){
@@ -322,38 +281,14 @@
     const excluded=excludedKeys.has(norm(x.word))||st==='excluded';
     if(excluded&&activeView!=='excluded')return false;
     if(activeView==='excluded'){if(!excluded)return false}
-    else if(activeView==='known'){if(st!=='know')return false}else if(activeView==='review'){if(st!=='fuzzy'&&st!=='dont')return false}else if(st&&!isPendingKey())return false;
+    else if(activeView==='known'){if(st!=='know')return false}else if(activeView==='review'){if(st!=='fuzzy'&&st!=='dont')return false}else if(st)return false;
     const q=String($('search')?.value||'').trim().toLowerCase(),cat=String($('cat')?.value||''),sab=isBipaKey()?String($('sabFilterStable')?.value||''):'';
     if(cat){if(isBipaKey()){if(String(x.theme||'')!==cat)return false}else if(!(x.categories||[]).includes(cat))return false}
     if(sab&&String(x.sab||'').toUpperCase()!==sab)return false;
     if(q&&!([x.word,x.cn,x.en,x.root,x.theme,x.example,x.example_cn,x.scene,x.scene_cn,x.note].join(' ').toLowerCase().includes(q)))return false;return true;
   }
-  function renderPendingUndo(){
-    let bar=$('pendingUndoBar');
-    if(!isPendingKey()||!pendingUndo){if(bar)bar.remove();return}
-    if(!bar){bar=document.createElement('div');bar.id='pendingUndoBar';const box=$('vocabBox');if(box)box.insertAdjacentElement('afterend',bar)}
-    if(!bar)return;
-    bar.style.cssText='margin:12px 0;padding:11px 14px;border:1px solid #dce3ef;border-radius:12px;background:#f8faff;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:12px';
-    bar.textContent='已将 '+pendingUndo.word+' 标为会了（尚需云端同步）';
-    const undo=document.createElement('button');undo.type='button';undo.textContent='撤销';undo.style.cssText='padding:7px 12px;border:1px solid #dce3ef;border-radius:8px;background:white;cursor:pointer';
-    undo.onclick=()=>{
-      const u=pendingUndo;if(!u)return;pendingUndo=null;
-      const m=memoryFor(u.library),k=norm(u.word);
-      if(u.oldWord===undefined)delete m[u.word];else m[u.word]=u.oldWord;
-      if(u.oldNorm===undefined)delete m[k];else m[k]=u.oldNorm;
-      persistMemory(u.library,m);
-      const p=window.WeaknessPool;
-      if(p){
-        if(u.oldRecord&&typeof p.importRecord==='function')p.importRecord(Object.assign({},u.oldRecord,{word:u.word,status:'active'}));
-        else if(typeof p.markWeak==='function')p.markWeak(u.word,u.item,u.item.memory_class==='dont'?'memory_dont':'memory_fuzzy');
-      }
-      populateLibraryOptions();rebuild(false);
-    };
-    bar.appendChild(undo);
-  }
   function renderCurrent(){
     if(window.__VOCAB_UNIFIED_RENDERER_20260917__&&typeof window.renderVocab==='function')window.renderVocab();
-    renderPendingUndo();
   }
   function rebuild(reset=false){
     const src=sourceFor(),mem=memoryFor();
@@ -382,17 +317,6 @@
       if(mySeq!==switchSeq)return [];
       sourceCache.delete('daily');populateLibraryOptions();
     }
-    if(isPendingKey(key)){
-      if($('dbStatus'))$('dbStatus').textContent=labelFor(key)+' · 正在更新完整待学习清单…';
-      try{await ensurePendingData(true)}catch(e){
-        if(mySeq!==switchSeq)return [];
-        const s=$('librarySelect');if(s)s.value=activeKey;
-        if($('dbStatus'))$('dbStatus').textContent=labelFor(key)+' · 读取失败：'+pendingError+'（请重试）';
-        return [];
-      }
-      if(mySeq!==switchSeq)return [];
-      populateLibraryOptions();
-    }
     if(lv&&!bipaReady(lv)){
       if($('dbStatus'))$('dbStatus').textContent=labelFor(key)+' · 正在加载…';
       try{await ensureBipaData(lv)}
@@ -404,7 +328,7 @@
       }
       if(mySeq!==switchSeq)return [];
     }
-    saveProgress();activeKey=key;batchSelected.clear();batchPage=0;if(!isPendingKey(key))pendingUndo=null;activeView=defaultViewFor(key);localStorage.removeItem('vocab_view_mode');
+    saveProgress();activeKey=key;batchSelected.clear();batchPage=0;activeView=defaultViewFor(key);localStorage.removeItem('vocab_view_mode');
     const select=$('librarySelect');if(select&&select.value!==key)select.value=key;localStorage.setItem('selected_vocab_library',key);
     if($('search'))$('search').value='';
     // The unfamiliar library is a dedicated vocabulary-card practice entry.
@@ -415,33 +339,53 @@
     activeDailyCache=isDaily?dailyWordSet():null;activeWeakCache=isDaily?weakRecordMap():null;
     try{
       try{DB=src.slice()}catch(e){}
-      const out=activeView?src.filter(x=>currentFilterPredicate(x,mem,excludedKeys)):src.filter(x=>!excludedKeys.has(norm(x.word))&&(isPendingKey(key)||!statusFromMemory(x.word,activeKey,mem))&&!(x.categories||[]).includes('粗口/俚语')); // a default view (daily → 待掌握) opens on its own filter
+      const out=activeView?src.filter(x=>currentFilterPredicate(x,mem,excludedKeys)):src.filter(x=>!excludedKeys.has(norm(x.word))&&!statusFromMemory(x.word,activeKey,mem)&&!(x.categories||[]).includes('粗口/俚语')); // a default view (daily → 待掌握) opens on its own filter
       try{FILTER=out;idx=opts.restore===false?0:restoreIndex(out)}catch(e){}
       updateStats(src,mem,excludedKeys);renderCurrent();renderBatch();window.dispatchEvent(new CustomEvent('vocab-library-ready',{detail:{key,total:src.length}}));return out;
     }finally{activeDailyCache=null;activeWeakCache=null;}
   }
   function move(delta){const a=Array.isArray(FILTER)?FILTER:[];if(!a.length)return;try{idx=(Number(idx||0)+delta+a.length)%a.length}catch(e){}saveProgress();renderCurrent()}
   function syncWeakness(item,v){
-    if(isBipaKey()||!item||!item.word)return;const p=window.WeaknessPool;if(!p)return;
-    if(v==='know'){const reason=isPendingKey()?'manual_preknown':'vocab_known';if(typeof p.markMastered==='function')p.markMastered(item.word,reason);else if(typeof p.markKnown==='function')p.markKnown(item.word,reason)}
-    else if(v==='fuzzy'&&typeof p.markWeak==='function')p.markWeak(item.word,item,'memory_fuzzy');else if(v==='dont'&&typeof p.markWeak==='function')p.markWeak(item.word,item,'memory_dont');
+    if(!item||!item.word)return;const p=window.WeaknessPool;if(!p||p.isExcluded?.(item.word))return;
+    const lv=bipaLevelForKey(),k=norm(item.word);
+    if(lv){
+      const primary=masterObjects().some(x=>norm(x.word)===k);
+      if(!primary&&lv==='B2'&&String(item.sab||'').toUpperCase()!=='S')return;
+      // Explicit assessments only; do not replay cached BIPA marks on startup or on cloud sync.
+      // Merge the user's screening marks across levels (dont > fuzzy > know).
+      const explicit=v,rank={know:1,fuzzy:2,dont:3};
+      for(const level of ['A1','A2','B1','B2']){
+        if(level===lv)continue;
+        if(level==='B2'&&!((window.BIPA_VOCAB_RAW?.B2||[]).some(r=>norm(r[0])===k&&String(r[8]||'').toUpperCase()==='S')))continue;
+        const mem=memoryFor('bipa-'+level.toLowerCase()),other=mem[k];
+        if(rank[other]>rank[v])v=other;
+      }
+      // A stale cross-level mark is never evidence to reactivate a synced mastered word.
+      if(explicit==='know'&&p.unifiedStatusForRecord(p.get?.(item.word))==='mastered')return;
+      if(v==='know'){
+        if(primary)p.markMastered?.(item.word,'bipa_known');
+        else if(p.get?.(item.word))p.removeReasons?.(item.word,['bipa_secondary_dont','bipa_secondary_fuzzy'],true,'bipa_secondary_known');
+      }else{
+        p.removeReasons?.(item.word,['bipa_secondary_dont','bipa_secondary_fuzzy'],false);
+        p.markWeak?.(item.word,item,primary?'memory_'+v:'bipa_secondary_'+v);
+      }
+      return;
+    }
+    if(v==='know')p.markMastered?.(item.word,'vocab_known');
+    else p.markWeak?.(item.word,item,'memory_'+v);
   }
   function mark(v){
     if(!['know','fuzzy','dont'].includes(v))return;const x=currentItem();if(!x||!x.word)return;
-    const m=memoryFor(),k=norm(x.word),lv=bipaLevelForKey(),pending=isPendingKey();
-    if(pending&&v==='know'){
-      const old=window.WeaknessPool?.get?.(x.word)||null;
-      pendingUndo={word:x.word,item:x,library:activeKey,oldWord:m[x.word],oldNorm:m[k],oldRecord:old?JSON.parse(JSON.stringify(old)):null};
-    }
+    const m=memoryFor(),k=norm(x.word),lv=bipaLevelForKey();
+    if(window.WeaknessPool?.isExcluded?.(x.word))return;
     if(lv)m[k]=v;else{m[x.word]=v;m[k]=v}
     persistMemory(activeKey,m);syncWeakness(x,v);
     if(lv)window.dispatchEvent(new CustomEvent('bipa-memory-changed',{detail:{level:lv,word:x.word,status:v}}));
-    if(pending)populateLibraryOptions();
     rebuild(false);
   }
   function emptyMessage(){
     const q=String($('search')?.value||'').trim(),cat=String($('cat')?.value||''),sab=String($('sabFilterStable')?.value||'');
-    if(q||cat||sab)return '没有匹配词汇';if(activeView==='known')return '当前词库还没有标记“会了”的词。';if(activeView==='review')return '当前词库没有“模糊 / 不会”的词。';if(isPendingKey())return '此词库待学词已经清零 ✓';return '当前词库的词都测过了 ✓';
+    if(q||cat||sab)return '没有匹配词汇';if(activeView==='known')return '当前词库还没有标记“会了”的词。';if(activeView==='review')return '当前词库没有“模糊 / 不会”的词。';return '当前词库的词都测过了 ✓';
   }
   function speak(text){
     if(typeof window.speak==='function'&&window.speak!==speak)return window.speak(text);
@@ -456,28 +400,28 @@
   }
   function batchRows(){
     const records=weakRecordMap(),isDaily=activeKey==='daily',dSet=isDaily?dailyWordSet():null;
-    const excludedKeys=new Set([...records.entries()].filter(([,x])=>(x.reasons||[]).includes('training_excluded')).map(([k])=>k));
-    const base=batchFilter==='excluded'?[...records.values()].filter(x=>(x.reasons||[]).includes('training_excluded')):sourceFor();
+    const excludedKeys=new Set([...records.entries()].filter(([,x])=>window.WeaknessPool?.unifiedStatusForRecord(x)==='excluded').map(([k])=>k));
+    const base=batchFilter==='excluded'?[...records.values()].filter(x=>window.WeaknessPool?.unifiedStatusForRecord(x)==='excluded'):sourceFor();
     const mem=memoryFor(),q=batchQuery.trim().toLowerCase();
     return base.filter(x=>{
       const word=String(x.word||''),k=norm(word),record=records.get(k);
       const st=isDaily?personalUnifiedStatus(word,mem,excludedKeys,dSet,records):statusFromMemory(word,activeKey,mem);
       const excluded=excludedKeys.has(k)||st==='excluded';
       if(q&&!([word,x.cn||'',x.en||''].join(' ').toLowerCase().includes(q)))return false;
-      if(batchFilter==='mastered'&&(excluded||!(isDaily?st==='know':(record?.status==='mastered'||st==='know'))))return false;
+      if(batchFilter==='mastered'&&(excluded||!(isDaily?st==='know':(window.WeaknessPool?.unifiedStatusForRecord(record)==='mastered'||st==='know'))))return false;
       if(batchFilter==='review'&&(excluded||!['fuzzy','dont'].includes(st)))return false;
       return true;
     }).map(x=>Object.assign({},x,{_batchRecord:records.get(norm(x.word))||null,_unifiedState:isDaily?personalUnifiedStatus(x.word,mem,excludedKeys,dSet,records):null}));
   }
   // UI labels only: legacy local "know" is distinct from synced mastered.
   function batchStatusLabel(record,localStatus,unifiedState){
-    if((record?.reasons||[]).includes('training_excluded')||unifiedState==='excluded')return '已排除';
-    if(unifiedState==='know'||record?.status==='mastered')return '已掌握';
+    if(window.WeaknessPool?.unifiedStatusForRecord(record)==='excluded'||unifiedState==='excluded')return '已排除';
+    if(unifiedState==='know'||window.WeaknessPool?.unifiedStatusForRecord(record)==='mastered')return '已掌握';
     if(unifiedState==='fuzzy'||unifiedState==='dont')return '待强化';
     if(localStatus==='know')return '本地标记会了';
     if(localStatus==='fuzzy')return '模糊';
     if(localStatus==='dont')return '不会';
-    if(record?.status==='active')return '待强化';
+    if(record&&window.WeaknessPool?.unifiedStatusForRecord(record)==='active')return '待强化';
     return '未标记';
   }
   function renderBatch(){
@@ -562,7 +506,6 @@
     if(initPromise)return initPromise;
     initPromise=(async function(){
       if(installed)return true;ensureLibrarySelect();await ensureMasterData();
-      try{await ensurePendingData()}catch(e){console.warn('[pending vocab]',e)}
       populateLibraryOptions();bindControls();installOwnership();
       const stored=canonicalKey(localStorage.getItem('selected_vocab_library')||$('librarySelect')?.value||'daily');prepareHiddenLibrary(stored);
       window.addEventListener('vocab-bank-ready',()=>{sourceCache.delete('daily');sourceCache.delete('top1000');populateLibraryOptions();if(!$('vocab')?.classList.contains('active')&&$('vocabTag'))$('vocabTag').textContent=labelFor(activeKey)+' '+libraryCount(activeKey)+' 词';});
@@ -570,22 +513,16 @@
       window.addEventListener('master-core-locked',()=>{sourceCache.delete('master');populateLibraryOptions();if(activeKey==='master'&&$('librarySelect')?.value==='master'&&$('vocab')?.classList.contains('active'))void setLibrary('master')});
       // Batched, local-only refresh: no polling or whole-page MutationObserver.
       const scheduleWeakRefresh=()=>{
-        if(pendingRefreshQueued)return;
-        pendingRefreshQueued=true;
+        if(weakRefreshQueued)return;
+        weakRefreshQueued=true;
         queueMicrotask(()=>{
-          pendingRefreshQueued=false;populateLibraryOptions();
+          weakRefreshQueued=false;populateLibraryOptions();
           if($('vocab')?.classList.contains('active'))rebuild(false);
         });
       };
       window.addEventListener('weak-pool-changed',scheduleWeakRefresh);
       window.addEventListener('weakness-sync-completed',e=>{if(e&&e.detail&&e.detail.changed)scheduleWeakRefresh();});
       window.addEventListener('storage',e=>{if(e&&e.key==='indo_weak_pool_v1')scheduleWeakRefresh();});
-      document.addEventListener('visibilitychange',()=>{
-        if(document.hidden||!isPendingKey(activeKey)||!$('vocab')?.classList.contains('active'))return;
-        ensurePendingData(true).then(()=>{
-          populateLibraryOptions();rebuild(false);
-        }).catch(e=>{if($('dbStatus'))$('dbStatus').textContent='待学习清单刷新失败：'+(e&&e.message||'网络错误')});
-      });
       window.addEventListener('beforeunload',saveProgress);dataReady=true;installed=true;window.dispatchEvent(new CustomEvent('vocab-controller-ready',{detail:{key:activeKey}}));return true;
     })().catch(e=>{initPromise=null;installed=false;dataReady=false;throw e});return initPromise;
   }

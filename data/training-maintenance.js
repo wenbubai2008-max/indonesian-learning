@@ -67,7 +67,7 @@
     if(!wp||typeof wp.removeReasons!=='function')return;
     wp.removeReasons(word,STABLE_CLEARS,true,'automation_stable');
     const x=typeof wp.get==='function'?wp.get(word):null;
-    if(x&&x.status==='active'&&!(x.reasons||[]).length&&typeof wp.markMastered==='function')wp.markMastered(word,'automation_stable');
+    if(x&&wp.unifiedStatusForRecord(x)==='active'&&!(x.reasons||[]).length&&typeof wp.markMastered==='function')wp.markMastered(word,'automation_stable');
   }
   // Words that already reached stable before the fix: apply the same certification once they are loaded.
   function backfillStable(){
@@ -75,7 +75,7 @@
     const states=stateMap();
     Object.keys(states).forEach(function(k){
       const st=states[k];if(!st||st.status!=='stable')return;
-      const x=wp.get(st.word||k);if(x&&x.status==='active')certifyStable(wp,st.word||k);
+      const x=wp.get(st.word||k);if(x&&wp.unifiedStatusForRecord(x)==='active')certifyStable(wp,st.word||k);
     });
   }
   function boot(){if(!pool()){setTimeout(boot,80);return;}initialQuickSync();}

@@ -25,7 +25,7 @@
   }
 
   function allowedSource(x){
-    if(!x||x.status!=='active')return false;
+    if(!x||window.WeaknessPool.unifiedStatusForRecord(x)!=='active')return false;
     const r=x.reasons||[];
     if(r.includes('quick_wrong')||r.includes('manual_unknown'))return true;
     if(r.includes('manual_restore')){

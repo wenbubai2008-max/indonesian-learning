@@ -21,7 +21,7 @@ on:
       - '.github/scripts/test-real-published-lesson.js'
       - '.github/scripts/check-release-pr.js'
       - '.github/scripts/test-release-pr.js'
-      # index.json is the completion trigger/barrier. ChatGPT writes only the lesson candidate
+      # index.json is the completion trigger/barrier. Antigravity writes only the lesson candidate
       # on a named release branch; lesson_release generates index and squash-merges both atomically.
       - 'data/daily/index.json'
       # Lesson files also trigger reconciliation. index.json remains the barrier:
@@ -31,6 +31,31 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - '.github/scripts/build-learning-runtime.js'
+      - '.github/scripts/build-vocab-profile.js'
+      - '.github/scripts/unified-status.js'
+      - '.github/scripts/theme-word-pool.js'
+      - '.github/scripts/unfamiliar-lesson-pool.js'
+      - '.github/scripts/test-unified-runtime.js'
+      - '.github/scripts/test-unified-rectification.js'
+      - '.github/scripts/test-report-learning-health.js'
+      - '.github/scripts/test-review-rotation.js'
+      - '.github/scripts/report-learning-health.js'
+      - '.github/scripts/suggest-vocab-goals.js'
+      - '.github/scripts/vocab-ui-regression-guard.js'
+      - 'data/learning-state-rules.json'
+      - 'data/weakness-pool.js'
+      - 'data/weakness-sync-client.js'
+      - 'cloudflare/weakness-sync-worker.js'
+      - 'data/vocab-*'
+      - 'data/history-v2.js'
+      - 'data/word-diagnosis.js'
+      - 'data/training-maintenance.js'
+      - 'data/reading-word-lookup.js'
+      - 'data/lesson-end-recall.js'
+      - 'data/weakness-dismiss.js'
+      - 'docs/tasks/COMMON.md'
+      - 'docs/REGRESSION-GUARD.md'
       - '.github/workflows/sync-daily-vocab.yml'
       - '.github/scripts/check-release-pr.js'
       - '.github/scripts/test-release-pr.js'
@@ -40,6 +65,7 @@ on:
       - '.github/scripts/test-lesson-focus-rotation.js'
       - '.github/scripts/regression-guard.js'
       - 'data/learning-pool-rules.json'
+      - 'archive/legacy-word-pool-2026-12-29/historical-contract.json'
       - 'docs/tasks/AM-LESSON.md'
       - 'docs/tasks/PM-LESSON.md'
       - '.github/scripts/recover-missing-lesson.js'
@@ -64,7 +90,7 @@ on:
       - 'data/teach/*.json'
   schedule:
     # The existing two daily checks run at 08:30 and 18:05 in Jakarta.
-    # AM waits 30 minutes so the Claude 08:00 lesson (started 07:30) has time to publish.
+    # AM waits 30 minutes so the Antigravity 08:00 lesson has time to publish.
     # These checks may resume an already-saved original draft but never generate a replacement.
     - cron: '30 1 * * *'
     - cron: '5 11 * * *'
@@ -132,6 +158,18 @@ jobs:
           node --check .github/scripts/reading-review.js
           node --check data/extensive-reading-history-ui.js
           node .github/scripts/test-extensive-reading.js
+          # Maintenance PRs validate rebuilt derived views from the candidate sources, not outdated generated files.
+          # Named lesson/reading/teach releases use their existing gated jobs.
+          if [ -f .github/scripts/test-unified-runtime.js ]; then
+            node .github/scripts/build-learning-runtime.js
+            node .github/scripts/build-lesson-context.js --output data/lesson-context.json
+            node .github/scripts/build-vocab-profile.js
+            node .github/scripts/test-unified-runtime.js
+            node .github/scripts/test-unified-rectification.js
+            node .github/scripts/test-report-learning-health.js
+            node .github/scripts/test-review-rotation.js
+            node .github/scripts/vocab-ui-regression-guard.js
+          fi
           # A workflow/guard change must also pass regression on the proposed PR tree;
           # testing only pinned main can miss a stale hard-coded schedule assertion.
           node .github/scripts/regression-guard.js
@@ -1325,7 +1363,7 @@ jobs:
           node .github/scripts/regression-guard.js
           node .github/scripts/vocab-ui-regression-guard.js
           incident_phase='prepare_commit'; incident_category='git_write'
-          git add data/daily-vocab-data.js data/learning-runtime.json data/lesson-context.json data/pending-vocab.json index.html data/vocab-profile.json data/vocab-profile-history.json data/master-vocab-secondary.js data/master-handoff-state.json data/learning-pool-audit.json
+          git add data/daily-vocab-data.js data/learning-runtime.json data/lesson-context.json index.html data/vocab-profile.json data/vocab-profile-history.json data/master-vocab-secondary.js data/learning-pool-audit.json
           if git diff --cached --quiet; then
             git fetch origin main
             if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then

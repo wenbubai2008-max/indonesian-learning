@@ -37,7 +37,9 @@
   const norm=w=>String(w||'').trim().toLowerCase();
   const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
   // WeaknessPool marks "不再训练" words as status=mastered + reasons[training_excluded]; they are skipped, never diagnosed as mastered or forgotten.
-  const isExcluded=w=>!!w&&Array.isArray(w.reasons)&&w.reasons.includes('training_excluded');
+  const unifiedStatus=w=>(typeof window!=='undefined'?window.WeaknessPool?.unifiedStatusForRecord?.(w):undefined)||
+    (w&&(w.excluded===true||w.dismissed===true||w.skip_training===true||['excluded','dismissed'].includes(w.status)||(w.reasons||[]).some(r=>['training_excluded','excluded','dismissed'].includes(r)))?'excluded':w?.status==='mastered'?'mastered':'active');
+  const isExcluded=w=>unifiedStatus(w)==='excluded';
 
   function quickLayer(q,weak){
     const right=num(q.right),wrong=num(q.wrong),n=right+wrong,lastWrong=q.last_result==='wrong';
@@ -86,7 +88,7 @@
     if(isExcluded(weak))return {word,type:'excluded',label:LABEL.excluded,secondary:[],confidence:null,evidence:[],records:0,days:0,untested:[],layers:{recognition:'unknown',listening:'unknown',production:'unknown'},next:Object.assign({verify_at:null},NEXT.excluded)};
     const q=quickLayer(obj(input&&input.quick),weak),l=listenLayer(obj(input&&input.listen)),a=autoLayer(obj(input&&input.auto)),r=recallLayer(obj(input&&input.recall));
     const lastMastered=ts(weak.last_mastered),lastWrong=ts(weak.last_wrong);
-    const forgotten=!!(weak.status!=='mastered'&&lastMastered&&lastWrong&&lastWrong>lastMastered);
+    const forgotten=!!(unifiedStatus(weak)!=='mastered'&&lastMastered&&lastWrong&&lastWrong>lastMastered);
     const total=q.n+l.n+a.n;
     const days=new Set([...q.days,...l.days,...a.days,...r.days,lastWrong,lastMastered].filter(Boolean).map(jkt));
     const evidence=[q.ev,l.ev,a.ev,r.ev].filter(Boolean);
@@ -154,7 +156,7 @@
     });
     // Words that once failed (wrong_count >= 1) and are mastered now, mastered within the last 30 days — evidence that practice worked.
     Object.keys(snap.weak).forEach(k=>{
-      const w=snap.weak[k];if(!w||w.status!=='mastered'||isExcluded(w)||num(w.wrong_count)<1)return;
+      const w=snap.weak[k];if(!w||unifiedStatus(w)!=='mastered'||num(w.wrong_count)<1)return;
       if(opts.taught&&!opts.taught.has(k))return;
       const t=ts(w.last_mastered);if(t&&now-t<=30*86400000&&t<=now)out.recovered_30d++;
     });

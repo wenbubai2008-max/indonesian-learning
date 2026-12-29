@@ -22,7 +22,7 @@ The search covered every repository HTML/JS entry point, script loaders, dynamic
 | `data/home-modules-stability.js` | Delete | No-op marker only; references are historical documentation, guard, and an existing workflow path filter. The workflow is unchanged. |
 | `data/bipa-gz-01.js` through `data/bipa-gz-08.js` | Keep | `build-bipa-level-chunks.js` constructs all eight filenames and decodes their combined payload. They are build inputs, even though most have no literal references. |
 | `data/bipa-level-a1-gz.js`, `-a2-`, `-b1-`, `-b2-` | Keep | `bipa-json-loader-20260917.js` constructs the level path; runtime lazy loading depends on them. |
-| `data/bipa-secondary-seed-20260917.js` | Keep | Consumed by runtime builders and protected by the UI guard. Absence of a direct HTML reference does not make it unused. |
+| `data/bipa-secondary-seed-20260917.js` | Archived 2026-12-29 | No active loader or builder consumes it. Explicit BIPA card marking now updates the shared state; the historical script is retained in archive, never replayed. |
 | `data/master-vocab-secondary.js` | Keep | Consumed by runtime builders and lesson context; outside this cleanup scope. |
 | `data/oral-vocab-candidates.js` | Keep | Consumed by runtime/planner tooling and governed by learning rules. |
 | `data/vocab-review-ui.js` | Keep for now | It still enforces the three-column stats contract. It is not completely inert; moving that behavior belongs to the later style stage and requires visual verification. |

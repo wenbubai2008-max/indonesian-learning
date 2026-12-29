@@ -438,7 +438,15 @@ try {
   ok(rules.review_pool_formula === 'A ∩ D', 'review pool formula unchanged');
   ok(rules.semantics && /不等于已掌握/.test(rules.semantics.daily_vocab || ''), 'daily-vocab still means taught, not mastered');
 
-  const am = rules.am_contract || {};
+  const legacy=rules.current_lesson_contract?readJSON(rules.current_lesson_contract.legacy_contract_file):rules;
+  const am = legacy.am_contract || {};
+  if(process.env.GUARD_BASELINE_TREE!=='1'){
+    const state=readJSON('data/learning-state-rules.json'),phase=readJSON('data/review-phase.json');
+    ok(JSON.stringify(state.status_priority)===JSON.stringify(['excluded','mastered','active'])&&rules.status_rules_file==='data/learning-state-rules.json','canonical three-state priority');
+    ok(!rules.master_handoff&&runtime.active_master_pool==='unified_personal'&&!runtime.handoff&&runtime.stats.unfamiliar_new_pool_total_full===runtime.unfamiliar_new_pool.length,'unified pool with exact unfamiliar count and no stage gate');
+    ok(rules.current_lesson_contract.rule_file==='data/review-phase.json'&&phase.counts.am_cards.join(',')==='5,7'&&phase.counts.am_target===6&&phase.pm_lite.counts.pm_core.join(',')==='4,6'&&phase.pm_lite.counts.pm_application.join(',')==='0,0'&&phase.counts.pm_new.join(',')==='0,3'&&phase.pm_lite.test.choice===2&&phase.pm_lite.test.fill===1&&phase.pm_lite.test.order===1&&phase.weekly_test_size.choice===4&&phase.weekly_test_size.fill===3&&phase.weekly_test_size.order===2,'current dated review-phase cards, new words, application and quiz sizes unchanged');
+    ok(phase.am_confusable.from==='2026-12-28'&&phase.pm_interact.from==='2026-12-28','current lesson interaction dates unchanged');
+  }
   ok(/10/.test(String(am.new_words || '')), 'AM keeps exactly 10 new words');
   ok(/80-120/.test(String(am.reading_words || '')), 'AM reading stays 80-120 words');
   ok(Number(am.sentences) === 5, 'AM keeps 5 sentences');
@@ -449,7 +457,7 @@ try {
   ok(/vocab/.test(String(am.root_schema || '')) && /review_vocab/.test(String(am.root_schema || '')) && /quiz/.test(String(am.root_schema || '')), 'AM root schema is protected');
   ok(/前一天PM/.test(String(am.cross_day_dedup || '')) && /runtime\.new_pool/.test(String(am.cross_day_dedup || '')), 'AM cross-day freshness/de-dup contract is protected');
 
-  const pm = rules.pm_contract || {};
+  const pm = legacy.pm_contract || {};
   ok(pm.scheduled_time === '18:00', 'PM scheduled_time = 18:00');
   // The release preflight also runs this newer guard on a pinned old main tree:
   // its old PM contract must not be required to contain future 2026-11-04 quotas.
@@ -871,7 +879,7 @@ try {
     okNew57(rp57.am_zh2id&&rp57.am_zh2id.from==='2026-11-18'&&['PHASE_AM_ZH2ID_COUNT','PHASE_AM_ZH2ID_INVALID','PHASE_AM_ZH2ID_EASY'].every(c=>vl57.includes(c))&&hv57.includes('function zhQuizHtml(')&&hv57.includes('window.zqAfter=')&&hv57.includes("q.kind==='zh2id'"),'AM quiz 中文→选印尼语 items: dated rule, validator codes and recall-first rendering');}
     // §53 (2026-11-16, user decision): in the review phase the profile reports review, not new words.
     const okNew51=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
-    okNew51(ui.includes('function reviewWeeklyHTML(r)')&&(ui.includes('本周课程复习到的词')||ui.includes('课程复习词数'))&&ui.includes("data.active_master_pool==='exhausted'")&&ui.includes('if(!reviewOn(data))out.push([\'新词数量先不自动调整\'')&&read('data/ability-observation.js').includes('复习目标已生效')&&read('.github/scripts/build-vocab-profile.js').includes('review_phase:{active:phaseOn'),'profile switches to review-phase wording: new words finished, weekly review numbers, goals in force');
+    okNew51(ui.includes('function reviewWeeklyHTML(r)')&&(ui.includes('本周课程复习到的词')||ui.includes('课程复习词数'))&&ui.includes('data.eligible_new_total')&&!ui.includes("data.active_master_pool==='exhausted'")&&ui.includes('if(!reviewOn(data))out.push([\'新词数量先不自动调整\'')&&read('data/ability-observation.js').includes('复习目标已生效')&&read('.github/scripts/build-vocab-profile.js').includes('review_phase:{active:phaseOn'),'profile uses unified count, weekly review numbers, goals in force');
   }
 
   // 2026-11-16 (REGRESSION-GUARD §50): weekly serial story in review-phase AM, sentence audio, 会了 on review-cycle cards.
@@ -1050,7 +1058,7 @@ try {
     const vl=read('.github/scripts/validate-lesson-candidate.js'),hv=read('data/history-v2.js'),rc=read('data/lesson-end-recall.js');
     okNew(vl.includes('const FOCUS_REQUIRED_FROM="2026-10-18 18:00";')&&vl.includes('"LESSON_FOCUS_MISSING"')&&vl.includes('"LESSON_FOCUS_WORD"')&&vl.includes('"LESSON_FOCUS_PATTERN"'),'validator requires lesson_focus from 2026-10-19 with words and pattern examples taken from the lesson');
     okNew(/function focusData\(x\)/.test(hv)&&hv.includes('const f=focusData(x);if(f){h+=focusCardHtml(x,f);rememberFocus(x,f);}'),'lesson page shows 今天的重点 only when the lesson carries lesson_focus');
-    okNew(/function focusSet\(\)/.test(rc)&&rc.includes("const mastered=masteredSet(),yesterday=shift(date,-1);")&&rc.includes('if(todayResult(word,now))return false;'),'focus words only reorder lesson-end recall; eligibility and first-attempt-wins unchanged');
+    okNew(/function focusSet\(\)/.test(rc)&&(rc.includes("const mastered=blockedSet(),yesterday=shift(date,-1);")||process.env.GUARD_BASELINE_TREE==='1'&&rc.includes("const mastered=masteredSet(),yesterday=shift(date,-1);"))&&rc.includes('if(todayResult(word,now))return false;'),'focus words only reorder lesson-end recall; eligibility and first-attempt-wins unchanged');
   }
 
   // 2026-10-16 (REGRESSION-GUARD §29): optional structured review cards; the page falls back to the three strings.

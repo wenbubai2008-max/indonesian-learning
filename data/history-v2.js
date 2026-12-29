@@ -181,14 +181,14 @@
   const attr=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
   function vcKnownBtn(w){
     const wp=window.WeaknessPool;if(!VC_KNOWN||!VC_KNOWN.has(lfNorm(w))||!wp||typeof wp.get!=='function')return '';
-    const r=wp.get(w),on=!!(r&&r.status==='mastered');
+    const r=wp.get(w),state=wp.unifiedStatusForRecord(r);if(state==='excluded')return '';const on=state==='mastered';
     return `<button type="button" class="vcKnown${on?' on':''}" data-vc-known="${attr(w)}" aria-pressed="${on}" title="${on?'点一下放回复习':'已经会了，不再复习'}">${on?'✓ 已会':'会了'}</button>`;
   }
   if(!window.__vcKnownBound){window.__vcKnownBound=true;
     document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vc-known]');if(!b)return;e.stopPropagation();
       const wp=window.WeaknessPool,w=b.dataset.vcKnown;if(!wp||!w)return;
-      try{const r=wp.get(w),was=!!(r&&r.status==='mastered');if(was)wp.reactivate(w);else wp.markMastered(w,'lesson_known');
-        const on=!was;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));b.textContent=on?'✓ 已会':'会了';b.title=on?'点一下放回复习':'已经会了，不再复习';}catch(err){}
+      try{const state=wp.unifiedStatusForRecord(wp.get(w));if(state==='excluded')return;const was=state==='mastered';if(was)wp.reactivate(w);else wp.markMastered(w,'lesson_known');
+        const on=wp.unifiedStatusForRecord(wp.get(w))==='mastered';b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));b.textContent=on?'✓ 已会':'会了';b.title=on?'点一下放回复习':'已经会了，不再复习';}catch(err){}
     });}
   // 2026-11-16 (user-approved, REGRESSION-GUARD §51) "先想，后看": in review-phase lessons (x.phase), old-word cards show only
   // the Indonesian word until 看答案, then 记得 / 模糊 / 忘了; the reading's Chinese is folded and the lesson's old words are

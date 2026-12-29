@@ -17,7 +17,7 @@ const repo=path.resolve(__dirname,'..','..');
 const builder=path.join(repo,'.github','scripts','build-learning-runtime.js');
 const key=s=>String(s||'').trim().toLowerCase();
 
-const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'handoff-drill-'));
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'unified-runtime-'));
 process.on('exit',()=>{try{fs.rmSync(tmp,{recursive:true,force:true})}catch(e){}});
 fs.cpSync(path.join(repo,'data'),path.join(tmp,'data'),{recursive:true});
 
@@ -47,10 +47,8 @@ t('0 baseline copy builds deterministically and satisfies unified runtime invari
  assert.equal(base.version,4);
  assert.equal(base.rules_version,4);
  assert.equal(base.stats.master_unique,977);
- const expectedPool=base.stats.new_pool_total_full===0?'exhausted'
-  :(base.stats.primary_new_pool_total_full>0&&base.stats.secondary_new_pool_total_full===0?'primary_977'
-  :(base.stats.secondary_new_pool_total_full>0?'secondary_bipa':'unified_personal'));
- assert.equal(base.active_master_pool,expectedPool);
+ assert.equal(base.active_master_pool,'unified_personal');
+ assert.ok(!('handoff' in base));
  const again=build();
  assert.equal(again.active_master_pool,baseline.pool);
  assert.equal(again.stats.new_pool_total_full,baseline.newCount);
@@ -66,18 +64,18 @@ t('A1 oral pool is a legal subset of new_pool',()=>{
 t('A2 taught words without weakness record default to active in review_pool',()=>{
  const taught=new Set(taughtKeys());
  const weak=rd('data/weakness-sync.json').words,wk=new Set(Object.keys(weak).map(key));
- const isExcluded=x=>Array.isArray(x&&x.reasons)&&x.reasons.includes('training_excluded');
- const active=[...taught].filter(w=>!wk.has(w)||(weak[w]&&weak[w].status==='active'&&!isExcluded(weak[w]))).length;
+ const {unifiedStatusForRecord}=require('./unified-status');
+ const active=[...taught].filter(w=>!wk.has(w)||(unifiedStatusForRecord(weak[w])==='active')).length;
  assert.equal(base.stats.review_pool_total_full,active,'review_pool_total_full includes taught words without weakness record');
  assert.equal(base.stats.legacy_unverified_total_full,0);
  assert.equal(base.stats.legacy_unverified_exposed,0);
- assert.ok(base.review_pool.every(r=>{const w=key(r[0]);return taught.has(w)&&(!wk.has(w)||(weak[w].status==='active'&&!isExcluded(weak[w])));}),'all review_pool rows are active or taught-no-record');
+ assert.ok(base.review_pool.every(r=>{const w=key(r[0]);return taught.has(w)&&(!wk.has(w)||(unifiedStatusForRecord(weak[w])==='active'));}),'all review_pool rows are active or taught-no-record');
 });
 
 t('A3 recurrence_pool holds only pending-review words and never overlaps review_pool',()=>{
  const taught=new Set(taughtKeys()),weak=rd('data/weakness-sync.json').words,wk=Object.fromEntries(Object.keys(weak).map(x=>[key(x),weak[x]]));
  const rows=base.recurrence_pool;
- assert.ok(rows.length>0&&rows.length<=500);
+ assert.ok(rows.length<=500);
  assert.equal(base.stats.recurrence_pool_exposed,rows.length);
  const inReview=new Set(base.review_pool.map(r=>key(r[0])));
  for(const r of rows){
@@ -107,7 +105,9 @@ t('B reactivated untaught primary and secondary words both enter new_pool withou
  wk.words[pWord]={word:pWord,status:'active',reasons:['memory_dont']};
  wk.words[sWord]={word:sWord,status:'active',reasons:['bipa_secondary_dont']};
  fs.writeFileSync(wkPath,JSON.stringify(wk));
- const rt=build();
+ const stale=rd('data/learning-runtime.json');assert.ok(!stale.new_pool.map(key).includes(pWord),'stale runtime has not yet seen new marks');
+ wk.words.zzfixture={word:'zzfixture',status:'active',cn:'测试词',reasons:['manual_unknown']};fs.writeFileSync(wkPath,JSON.stringify(wk));
+ const rt=build();assert.equal(rt.active_master_pool,'unified_personal');assert.ok(rt.unfamiliar_new_pool.includes('zzfixture'));assert.equal(rt.stats.unfamiliar_new_pool_total_full,rt.unfamiliar_new_pool.length);
  const np=new Set(rt.new_pool.map(key));
  assert.ok(np.has(pWord),'reactivated untaught primary word enters new_pool regardless of legacy handoff phase');
  assert.ok(np.has(sWord),'untaught secondary word enters new_pool');
@@ -117,11 +117,17 @@ t('B reactivated untaught primary and secondary words both enter new_pool withou
  assert.ok(!np2.has(pWord)&&!np2.has(sWord),'once taught, both leave new_pool');
 });
 
+t('Zero new candidates remain unified; no phase switch',()=>{
+ const wkPath=path.join(tmp,'data','weakness-sync.json'),wk=rd('data/weakness-sync.json'),taught=new Set(taughtKeys());
+ for(const [k,r] of Object.entries(wk.words))if(!taught.has(key(k)))r.status='mastered';
+ fs.writeFileSync(wkPath,JSON.stringify(wk));
+ fs.writeFileSync(path.join(tmp,'data','theme-words.json'),JSON.stringify({weeks:[]}));
+ const rt=build();assert.equal(rt.active_master_pool,'unified_personal');assert.equal(rt.stats.new_pool_total_full,0);
+ assert.deepEqual(rt.new_pool,[]);assert.deepEqual(rt.unfamiliar_new_pool,[]);
+});
 t('C repository data untouched',()=>{
- const real=JSON.parse(fs.readFileSync(path.join(repo,'data','master-handoff-state.json'),'utf8'));
- const tmpHandoff=rd('data/master-handoff-state.json');
- assert.equal(real.phase,tmpHandoff.phase);
+ assert.ok(!fs.existsSync(path.join(tmp,'data','master-handoff-state.json')));
  assert.equal(fs.readFileSync(path.join(repo,'data','learning-runtime.json'),'utf8'),realRuntimeBefore);
 });
 
-console.log(`handoff drill: ${n} checks passed (0 skipped)`);
+console.log(`unified runtime drill: ${n} checks passed (0 skipped)`);

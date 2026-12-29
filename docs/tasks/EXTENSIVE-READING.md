@@ -5,7 +5,7 @@
 ## 〇、背景与约束
 
 - 用户在学印尼语（A2+ → B1，目标是实用的日常印尼语，中文是工作语言）。每天 08:00 早课、18:00 晚课由另外两个 Antigravity Automations 定时任务负责，本任务**不要碰课程**。
-- 由 Antigravity Automations 接替原 ChatGPT Work（2026-11-03 起接替原 Claude）泛读任务，按现有两天一次的定时计划约 11:24 开始（12:00 泛读）。用户的要求：**泛读要尽量复用“学过但还没掌握”的词，让同一个弱词隔几天在不同场景里反复出现**，同时仍然是基于真实、近期新闻改写的短文。规则来源：`data/learning-pool-rules.json` 的 `review_rotation.extensive_reading_recurrence`、`docs/REGRESSION-GUARD.md` §12。
+- 由 Antigravity Automations 唯一负责泛读任务，按现有两天一次的定时计划约 11:24 开始（12:00 泛读）。用户的要求：**泛读要尽量复用“学过但还没掌握”的词，让同一个弱词隔几天在不同场景里反复出现**，同时仍然是基于真实、近期新闻改写的短文。规则来源：`data/learning-pool-rules.json` 的 `review_rotation.extensive_reading_recurrence`、`docs/REGRESSION-GUARD.md` §12。
 - 每个计划运行日最多发布一篇。反重力远程自动化只提供每日/每周频率时，保留唯一每日唤醒任务，按距 2026-12-25 的雅加达自然日差判断，非负且为偶数才生成；其他日期直接结束。禁止另建泛读任务、按月内单双日判断或补发非计划日内容。分支 `extensive-reading-D`，候选文件 `data/extensive-reading-candidate.json`。
 - 不得手动修改 `data/extensive-reading-data.js`、`data/extensive-reading-history.js` 或历史归档；不得自行合并 PR。
 

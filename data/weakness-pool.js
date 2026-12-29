@@ -42,8 +42,17 @@
   }
   const EXCLUDE='training_excluded';
   const exclusionFlags=['training_excluded','training_excluded_easy','training_excluded_rare','training_excluded_was_mastered'];
-  function isExcludedRecord(x){return !!x&&Array.isArray(x.reasons)&&x.reasons.includes(EXCLUDE);}
-  function exclusionKind(x){return isExcludedRecord(x)?(x.reasons.includes('training_excluded_easy')?'easy':'rare'):'';}
+  function isExcludedRecord(x){
+    if(!x||typeof x!=='object')return false;
+    if(x.excluded===true||x.dismissed===true||x.skip_training===true)return true;
+    if(x.status==='excluded'||x.status==='dismissed')return true;
+    return (Array.isArray(x.reasons)?x.reasons:[]).some(r=>r===EXCLUDE||r==='excluded'||r==='dismissed');
+  }
+  function clearExclusion(x){
+    delete x.excluded;delete x.dismissed;delete x.skip_training;
+    x.reasons=(x.reasons||[]).filter(r=>!exclusionFlags.includes(r)&&r!=='excluded'&&r!=='dismissed');
+  }
+  function exclusionKind(x){return isExcludedRecord(x)?((x.reasons||[]).includes('training_excluded_easy')?'easy':'rare'):'';}
   function isExcluded(word){
     const k=norm(word);if(!k)return false;
     if(!excludedLookup){
@@ -68,19 +77,20 @@
       const now=nowISO(),wasExcluded=isExcludedRecord(x);
       if(action==='exclude'){
         if(wasExcluded&&exclusionKind(x)===(kind==='easy'?'easy':'rare'))return;
-        const previouslyMastered=wasExcluded?x.reasons.includes('training_excluded_was_mastered'):x.status==='mastered';
+        const previouslyMastered=wasExcluded?x.reasons.includes('training_excluded_was_mastered'):unifiedStatusForRecord(x)==='mastered';
+        clearExclusion(x);
         x.reasons=uniq([EXCLUDE,kind==='easy'?'training_excluded_easy':'training_excluded_rare',...(previouslyMastered?['training_excluded_was_mastered']:[]),...(x.reasons||[]).filter(r=>!exclusionFlags.includes(r))]);
         x.status='mastered';if(!previouslyMastered)x.last_mastered=now;x.last_review=now;if(!previouslyMastered)x.mastered_reason='';removeLegacyUnknown(k);
         dismissed[k]={word:x.word,at:Date.now()};
       }else if(action==='restore'){
         const previousMastered=x.reasons.includes('training_excluded_was_mastered');
-        x.reasons=x.reasons.filter(r=>!exclusionFlags.includes(r));
+        clearExclusion(x);
         x.status=previousMastered?'mastered':'active';x.last_review=now;
         if(!previousMastered){delete x.last_mastered;x.mastered_reason='';delete dismissed[k];}
       }else{
         x.status='mastered';x.last_mastered=now;x.last_review=now;
         x.right_streak=Math.max(3,x.right_streak||0);x.mastered_reason='user_mastered';
-        x.reasons=x.reasons.filter(r=>!exclusionFlags.includes(r));archiveReasons(x);removeLegacyUnknown(k);
+        clearExclusion(x);archiveReasons(x);removeLegacyUnknown(k);
         dismissed[k]={word:x.word,at:Date.now()};
       }
       changed++;
@@ -105,7 +115,7 @@
 
   function mergeCandidate(pool,word,item,reason,meta){
     const k=norm(word||(item||{}).word);if(!k)return false;
-    if(pool[k]&&pool[k].status==='mastered')return false;
+    if(pool[k]&&unifiedStatusForRecord(pool[k])!=='active')return false;
     const before=pool[k]?JSON.parse(JSON.stringify(pool[k])):null;
     const pair=ensureRecord(pool,word,item),x=pair[1];if(!x)return false;
     x.status='active';setReason(x,reason);
@@ -133,7 +143,7 @@
       const before=pool[k]?JSON.parse(JSON.stringify(pool[k])):null;
       const pair=ensureRecord(pool,d.word||k,{}),x=pair[1];if(!x)return;
       const t=Number(d.at||0);
-      if(!x.last_seen||t>=ms(x.last_seen)){
+      if(!isExcludedRecord(x)&&(!x.last_seen||t>=ms(x.last_seen))){
         x.status='mastered';
         if(!x.last_mastered)x.last_mastered=t?new Date(t).toISOString():nowISO();
         x.mastered_reason=x.mastered_reason||'legacy_dismiss';
@@ -156,8 +166,8 @@
 
   function get(word){const pool=migrate(),k=norm(word);return pool[k]||null;}
   function all(){return Object.values(migrate());}
-  function list(status){return all().filter(function(x){return x.status===status&&!isExcludedRecord(x);});}
-  function isActive(word){const x=get(word);return !!x&&x.status==='active';}
+  function list(status){return all().filter(function(x){return unifiedStatusForRecord(x)===status;});}
+  function isActive(word){const x=get(word);return !!x&&unifiedStatusForRecord(x)==='active';}
 
   function activate(word,item,reason){
     const pool=migrate(),pair=ensureRecord(pool,word,item),k=pair[0],x=pair[1];if(!x)return null;
@@ -166,7 +176,7 @@
   }
   function markUnknown(item){
     const x=activate((item||{}).word,item,'manual_unknown');
-    if(x){
+    if(x&&unifiedStatusForRecord(x)==='active'){
       const u=parse(LEGACY_UNKNOWN),k=norm(x.word);u[k]=Object.assign({},u[k]||{},x,{status:undefined,reasons:undefined,reason_history:undefined,wrong_count:undefined,right_streak:undefined,last_wrong:undefined,last_review:undefined,last_mastered:undefined,mastered_reason:undefined});
       Object.keys(u[k]).forEach(function(a){if(u[k][a]===undefined)delete u[k][a];});localStorage.setItem(LEGACY_UNKNOWN,JSON.stringify(u));window.dispatchEvent(new CustomEvent('unknown-vocab-changed'));
       queueExampleTranslation(x);
@@ -179,6 +189,7 @@
   function markWeak(word,item,reason){return activate(word,item,reason||'weak');}
   function markMastered(word,reason){
     const pool=migrate(),k=norm(word);if(!k)return null;const pair=ensureRecord(pool,word,{}),x=pair[1];if(!x)return null;
+    if(isExcludedRecord(x))return x;
     const n=nowISO();x.status='mastered';x.last_mastered=n;x.last_review=n;x.right_streak=Math.max(3,x.right_streak||0);x.mastered_reason=reason||'user_mastered';archiveReasons(x);removeLegacyUnknown(k);
     const d=parse(LEGACY_DISMISSED);d[k]={word:x.word,at:Date.now()};localStorage.setItem(LEGACY_DISMISSED,JSON.stringify(d));save(pool);window.dispatchEvent(new CustomEvent('unknown-vocab-changed'));return x;
   }
@@ -190,7 +201,7 @@
     const current=Array.isArray(x.reasons)?x.reasons:[],removed=current.filter(r=>wanted.has(r));if(!removed.length)return x;
     x.reason_history=uniq((x.reason_history||[]).concat(removed));x.reasons=current.filter(r=>!wanted.has(r));
     let becameMastered=false;
-    if(masterIfEmpty&&x.status==='active'&&!x.reasons.length){
+    if(masterIfEmpty&&unifiedStatusForRecord(x)==='active'&&!x.reasons.length){
       const n=nowISO();x.status='mastered';x.last_mastered=n;x.last_review=n;x.right_streak=Math.max(3,x.right_streak||0);x.mastered_reason=masterReason||'reasons_cleared';removeLegacyUnknown(k);
       const d=parse(LEGACY_DISMISSED);d[k]={word:x.word,at:Date.now()};localStorage.setItem(LEGACY_DISMISSED,JSON.stringify(d));becameMastered=true;
     }
@@ -199,8 +210,11 @@
   // Applies one cloud record to an already loaded pool. No storage write of the pool and no change event here.
   function applyImportedRecord(pool,record){
     const pair=ensureRecord(pool,record.word,record),k=pair[0],x=pair[1];if(!x)return null;
-    x.status=record.status==='mastered'?'mastered':'active';
-    x.reasons=uniq(Array.isArray(record.reasons)?record.reasons:[]);
+    clearExclusion(x);
+    const status=unifiedStatusForRecord(record);
+    x.status=status==='active'?'active':'mastered';
+    x.reasons=uniq([...(status==='excluded'?[EXCLUDE]:[]),...(Array.isArray(record.reasons)?record.reasons:[])]);
+    x.reason_history=uniq([...(x.reason_history||[]),...(Array.isArray(record.reason_history)?record.reason_history:[])]);
     x.wrong_count=Math.max(0,Number(record.wrong_count||0));x.right_streak=Math.max(0,Number(record.right_streak||0));
     ['last_wrong','last_review','last_mastered'].forEach(function(a){if(record[a])x[a]=record[a];else if(a==='last_mastered'&&x.status!=='mastered')delete x[a];});
     if(x.status==='mastered'){
@@ -244,7 +258,7 @@
     const hardReasons=(x.reasons||[]).filter(function(r){return r!=='quick_wrong';});
     // Recognition practice alone cannot certify mastery. Keep the streak as evidence,
     // but require explicit/manual mastery or independent delayed active verification.
-    if(x.status==='active'&&x.right_streak>=3&&!hardReasons.length)x.mastered_reason='';
+    if(unifiedStatusForRecord(x)==='active'&&x.right_streak>=3&&!hardReasons.length)x.mastered_reason='';
     save(pool);return x;
   }
 
@@ -252,7 +266,7 @@
     const pool=migrate(),mm=mem||{},ps=practice||{};let changed=false;
     Object.keys(mm).forEach(function(raw){
       const st=mm[raw],k=norm(raw);if(st!=='dont'&&st!=='fuzzy')return;
-      const existing=pool[k];if(existing&&(isExcludedRecord(existing)||(existing.status==='mastered'&&existing.last_mastered&&ms(existing.last_mastered)>=ms(existing.last_seen))))return;
+      const existing=pool[k];if(existing&&(isExcludedRecord(existing)||(unifiedStatusForRecord(existing)==='mastered'&&existing.last_mastered&&ms(existing.last_mastered)>=ms(existing.last_seen))))return;
       const before=existing?JSON.parse(JSON.stringify(existing)):null;
       const item=(wordMap||{})[k]||{word:raw};const pair=ensureRecord(pool,item.word||raw,item),x=pair[1];
       x.status='active';setReason(x,st==='dont'?'memory_dont':'memory_fuzzy');
@@ -260,7 +274,7 @@
     });
     Object.keys(ps).forEach(function(k0){
       const p=ps[k0]||{},k=norm(k0);if(!k||!(p.wrong>0)||Number(p.streak||0)>=3)return;
-      const existing=pool[k];if(existing&&(isExcludedRecord(existing)||(existing.status==='mastered'&&ms(existing.last_mastered)>=Number(p.last_wrong||p.last||0))))return;
+      const existing=pool[k];if(existing&&(isExcludedRecord(existing)||(unifiedStatusForRecord(existing)==='mastered'&&ms(existing.last_mastered)>=Number(p.last_wrong||p.last||0))))return;
       const before=existing?JSON.parse(JSON.stringify(existing)):null;
       const item=(wordMap||{})[k]||{word:k};const pair=ensureRecord(pool,item.word||k,item),x=pair[1];x.status='active';setReason(x,'quick_wrong');x.wrong_count=Math.max(x.wrong_count||0,Number(p.wrong||0));x.right_streak=Number(p.streak||0);
       if(p.last_wrong&&Number(p.last_wrong)>ms(x.last_wrong))x.last_wrong=new Date(Number(p.last_wrong)).toISOString();
@@ -283,8 +297,8 @@
   }
   function activeMap(){const out={};list('active').forEach(function(x){out[norm(x.word)]=x;});return out;}
   function hasListeningReason(x){const r=x&&x.reasons||[];return r.includes('listening_wrong')||r.includes('listening_slow');}
-  function listeningWeak(){return all().filter(function(x){return x.status==='active'&&hasListeningReason(x);});}
-  function focusMap(){const out={};all().forEach(function(x){if(x&&x.word&&x.status==='active')out[norm(x.word)]=x;});return out;}
+  function listeningWeak(){return all().filter(function(x){return unifiedStatusForRecord(x)==='active'&&hasListeningReason(x);});}
+  function focusMap(){const out={};all().forEach(function(x){if(x&&x.word&&unifiedStatusForRecord(x)==='active')out[norm(x.word)]=x;});return out;}
   function recordListening(word,item,signal){
     const allowed=new Set(['listening_wrong','listening_slow','clear_listening']);if(!allowed.has(signal))return get(word);
     const pool=migrate(),k=norm(word||(item||{}).word);if(!k)return null;const existing=pool[k]||null;
@@ -293,7 +307,7 @@
       if(!existing)return null;const before=(existing.reasons||[]).slice();existing.reason_history=uniq((existing.reason_history||[]).concat(before.filter(function(r){return r==='listening_wrong'||r==='listening_slow';})));existing.reasons=before.filter(function(r){return r!=='listening_wrong'&&r!=='listening_slow';});
       if(!same(before,existing.reasons))save(pool);return existing;
     }
-    const wasMastered=!!(existing&&existing.status==='mastered'),pair=ensureRecord(pool,word,item||{}),x=pair[1];if(!x)return null;
+    const wasMastered=!!(existing&&unifiedStatusForRecord(existing)==='mastered'),pair=ensureRecord(pool,word,item||{}),x=pair[1];if(!x)return null;
     if(wasMastered)x.status='mastered';else x.status='active';setReason(x,signal);x.last_review=nowISO();x.last_seen=x.last_review;x.times_seen=(x.times_seen||0)+1;
     if(!wasMastered){x.mastered_reason='';clearLegacyDismissed(k);}save(pool);return x;
   }
@@ -301,7 +315,7 @@
     const d=parse(LEGACY_DISMISSED),pool=migrate(),wanted=Array.isArray(onlyReasons)?onlyReasons.filter(Boolean):[];
     let restored=0,changed=false;
     Object.keys(d).forEach(function(k0){
-      const item=d[k0]||{},k=norm(item.word||k0),existing=pool[k];if(!k)return;
+      const item=d[k0]||{},k=norm(item.word||k0),existing=pool[k];if(!k||isExcludedRecord(existing))return;
       if(wanted.length){const h=existing&&existing.reason_history||[];if(!wanted.some(function(r){return h.includes(r);}))return;}
       const pair=ensureRecord(pool,item.word||k,existing||{}),x=pair[1];if(!x)return;
       x.status='active';x.last_seen=nowISO();x.times_seen=(x.times_seen||0)+1;x.mastered_reason='';setReason(x,'manual_restore');

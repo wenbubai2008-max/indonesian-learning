@@ -31,9 +31,12 @@
   function pool(){return window.WeaknessPool||null;}
   function recordTime(x){return newest(x.updated_at,x.last_mastered,x.last_wrong,x.last_review,x.last_seen,x.first_seen)||new Date().toISOString();}
   function baseRecord(x){
+    const status=pool()?.unifiedStatusForRecord?.(x)||x.status||'active';
+    const reasons=Array.isArray(x.reasons)?x.reasons:[];
+    const flags=status==='excluded'?['training_excluded',...reasons.filter(r=>r.startsWith('training_excluded_'))]:[];
     return {
       word:x.word||'',display:x.display||'',cn:x.cn||'',root:x.root||'',root_cn:x.root_cn||'',
-      status:x.status||'active',reasons:Array.isArray(x.reasons)?x.reasons.slice(0,8):[],
+      status:status==='active'?'active':'mastered',reasons:[...new Set([...flags,...reasons])].slice(0,8),...(Array.isArray(x.reason_history)&&x.reason_history.length?{reason_history:x.reason_history.slice(-32)}:{}),
       wrong_count:Number(x.wrong_count||0),right_streak:Number(x.right_streak||0),
       last_wrong:iso(x.last_wrong),last_review:iso(x.last_review),last_mastered:iso(x.last_mastered),
       source:x.source||'',source_date:x.source_date||'',session:x.session||''

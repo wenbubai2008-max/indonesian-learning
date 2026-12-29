@@ -8,14 +8,21 @@ on:
       - 'data/master-vocab-data.js'
       - 'data/master-vocab-data-2.js'
       - 'data/master-vocab-data-3.js'
-      - 'data/master-handoff-state.json'
       - 'data/oral-vocab-candidates.js'
       - 'data/learning-pool-rules.json'
+      - 'archive/legacy-word-pool-2026-12-29/historical-contract.json'
+      - 'data/reading-word-lookup.js'
+      - 'data/training-maintenance.js'
+      - 'data/weakness-dismiss.js'
+      - '.github/scripts/test-review-rotation.js'
+      - '.github/scripts/test-report-learning-health.js'
+      - '.github/scripts/test-unified-rectification.js'
+      - '.github/scripts/unified-status.js'
+      - 'data/learning-state-rules.json'
       - 'data/bipa-gz-*.js'
       - 'data/bipa-level-*-gz.js'
       - 'data/bipa-level-manifest.json'
       - 'data/bipa-json-loader-20260917.js'
-      - 'data/bipa-secondary-seed-20260917.js'
       - '.github/scripts/build-bipa-level-chunks.js'
       - '.github/scripts/build-learning-runtime.js'
       - '.github/scripts/unfamiliar-lesson-pool.js'
@@ -33,7 +40,7 @@ on:
       - '.github/scripts/test-cross-module-training.js'
       - '.github/scripts/test-weakness-batch-import.js'
       - 'data/weakness-sync-client.js'
-      - '.github/scripts/test-handoff-drill.js'
+      - '.github/scripts/test-unified-runtime.js'
       - '.github/scripts/test-training-sync.js'
       - '.github/scripts/test-lesson-end-recall.js'
       - '.github/scripts/test-weekly-memory-report.js'
@@ -196,8 +203,9 @@ jobs:
           node .github/scripts/test-cross-module-training.js
           node --check .github/scripts/test-weakness-batch-import.js
           node .github/scripts/test-weakness-batch-import.js
-          node --check .github/scripts/test-handoff-drill.js
-          node .github/scripts/test-handoff-drill.js
+          node --check .github/scripts/test-unified-runtime.js
+          # This test copies source data to a temporary directory; it never compares with a stale checked-in runtime.
+          node .github/scripts/test-unified-runtime.js
           node --check .github/scripts/unfamiliar-lesson-pool.js
           node --check .github/scripts/test-unfamiliar-lesson-pool.js
           node .github/scripts/test-unfamiliar-lesson-pool.js
@@ -232,7 +240,6 @@ jobs:
           node --check .github/scripts/build-vocab-profile.js
           node --check .github/scripts/write-vocab-profile-snapshot.js
           node --check .github/scripts/test-vocab-profile-snapshot.js
-          node .github/scripts/test-vocab-profile-snapshot.js
           node --check .github/scripts/inject-vocab-profile.js
           node --check data/bipa-json-loader-20260917.js
           node --check data/bipa-level-a1-gz.js
@@ -244,6 +251,10 @@ jobs:
           node .github/scripts/build-lesson-context.js --output data/lesson-context.json
           node .github/scripts/build-lesson-context.js --check
           node .github/scripts/build-vocab-profile.js
+          node .github/scripts/test-vocab-profile-snapshot.js
+          node .github/scripts/test-unified-rectification.js
+          node .github/scripts/test-report-learning-health.js
+          node .github/scripts/test-review-rotation.js
           node .github/scripts/write-vocab-profile-snapshot.js
           # 2026-10-25 phase-1 observation: goal suggestions (read by nothing that schedules or generates).
           node .github/scripts/suggest-vocab-goals.js
@@ -257,7 +268,7 @@ jobs:
               continue
             fi
             incident_phase='prepare_commit'; incident_category='git_write'
-            git add index.html data/learning-runtime.json data/lesson-context.json data/pending-vocab.json data/vocab-profile.json data/vocab-profile-history.json data/master-vocab-secondary.js data/master-handoff-state.json data/learning-pool-audit.json data/bipa-level-a1-gz.js data/bipa-level-a2-gz.js data/bipa-level-b1-gz.js data/bipa-level-b2-gz.js data/bipa-level-manifest.json data/vocab-goals-suggested.json data/confusable-words-index.json
+            git add index.html data/learning-runtime.json data/lesson-context.json data/vocab-profile.json data/vocab-profile-history.json data/master-vocab-secondary.js data/learning-pool-audit.json data/bipa-level-a1-gz.js data/bipa-level-a2-gz.js data/bipa-level-b1-gz.js data/bipa-level-b2-gz.js data/bipa-level-manifest.json data/vocab-goals-suggested.json data/confusable-words-index.json
             if git diff --cached --quiet; then
               echo 'Build already current; no empty commit.'
               exit 0

@@ -51,7 +51,7 @@ function loadWeaknessPool(initialPool = {}) {
 // ------------------------------------------------------------
 // Item 2: 6 canonical status records — 0 diff frontend vs backend
 // ------------------------------------------------------------
-test('Item 2: 6 test records produce identical status in frontend WeaknessPool and backend unified-status.js', () => {
+test('Item 2: all exclusion encodings produce identical status in frontend WeaknessPool and backend unified-status.js', () => {
   const { wp } = loadWeaknessPool();
   const cases = [
     ['明确已掌握', { word: 'w1', status: 'mastered', reasons: ['vocab_known'] }, 'mastered'],
@@ -59,6 +59,12 @@ test('Item 2: 6 test records produce identical status in frontend WeaknessPool a
     ['不会', { word: 'w3', status: 'active', reasons: ['memory_dont'] }, 'active'],
     ['已正式学习但暂无弱项记录', null, 'active'],
     ['已退出训练且底层仍保存mastered', { word: 'w5', status: 'mastered', reasons: ['training_excluded', 'training_excluded_rare'] }, 'excluded'],
+    ['alternate excluded flag', {status:'mastered',excluded:true}, 'excluded'],
+    ['alternate dismissed flag', {status:'active',dismissed:true}, 'excluded'],
+    ['alternate skip flag', {status:'active',skip_training:true}, 'excluded'],
+    ['explicit excluded status', {status:'excluded'}, 'excluded'],
+    ['explicit dismissed status', {status:'dismissed'}, 'excluded'],
+    ['alternate exclusion reason', {status:'active',reasons:['excluded']}, 'excluded'],
     ['已掌握后重新标记不会', { word: 'w6', status: 'active', reasons: ['memory_dont'], reason_history: ['vocab_known'] }, 'active'],
   ];
   for (const [label, rec, expected] of cases) {
@@ -88,7 +94,7 @@ function makeIsolatedRepo(mutator) {
   for (const f of [
     'data/master-vocab-data.js', 'data/master-vocab-data-2.js', 'data/master-vocab-data-3.js',
     'data/master-vocab-secondary.js', 'data/daily-vocab-data.js', 'data/weakness-sync.json',
-    'data/oral-vocab-candidates.js', 'data/learning-pool-rules.json', 'data/master-handoff-state.json',
+    'data/oral-vocab-candidates.js', 'data/learning-pool-rules.json',
     'data/theme-words.json', 'data/review-phase.json', 'data/vocab-goals.json',
     'data/daily/index.json',
   ]) {
@@ -298,7 +304,7 @@ test('Item 4: Secondary word membership persists across 纳入→已掌握→待
     for (const f of ['.github/scripts/unified-status.js', '.github/scripts/build-learning-runtime.js', '.github/scripts/build-vocab-profile.js', '.github/scripts/unfamiliar-lesson-pool.js', '.github/scripts/theme-word-pool.js', '.github/scripts/review-phase.js']) {
       fs.copyFileSync(path.join(ROOT, f), path.join(tmp, f));
     }
-    for (const f of ['data/master-vocab-data.js', 'data/master-vocab-data-2.js', 'data/master-vocab-data-3.js', 'data/master-vocab-secondary.js', 'data/daily-vocab-data.js', 'data/weakness-sync.json', 'data/oral-vocab-candidates.js', 'data/learning-pool-rules.json', 'data/master-handoff-state.json', 'data/theme-words.json', 'data/review-phase.json', 'data/vocab-goals.json', 'data/daily/index.json']) {
+    for (const f of ['data/master-vocab-data.js', 'data/master-vocab-data-2.js', 'data/master-vocab-data-3.js', 'data/master-vocab-secondary.js', 'data/daily-vocab-data.js', 'data/weakness-sync.json', 'data/oral-vocab-candidates.js', 'data/learning-pool-rules.json', 'data/theme-words.json', 'data/review-phase.json', 'data/vocab-goals.json', 'data/daily/index.json']) {
       fs.copyFileSync(path.join(ROOT, f), path.join(tmp, f));
     }
     for (let i = 1; i <= 8; i++) {
@@ -306,6 +312,7 @@ test('Item 4: Secondary word membership persists across 纳入→已掌握→待
       if (fs.existsSync(path.join(ROOT, p))) fs.copyFileSync(path.join(ROOT, p), path.join(tmp, p));
     }
 
+    const baselinePersonalTotal=existing.size+1;
     const rebuildAndCheck = (expectedStatus, shouldBeNew, shouldBeReview) => {
       cp.execFileSync(process.execPath, [path.join(tmp, '.github/scripts/build-learning-runtime.js')], { cwd: tmp, stdio: 'pipe' });
       cp.execFileSync(process.execPath, [path.join(tmp, '.github/scripts/build-vocab-profile.js')], { cwd: tmp, stdio: 'pipe' });
@@ -315,8 +322,8 @@ test('Item 4: Secondary word membership persists across 纳入→已掌握→待
       vm.runInContext(fs.readFileSync(path.join(tmp, 'data/master-vocab-secondary.js'), 'utf8'), sCtx);
       const secArr = sCtx.window.SECONDARY_MASTER_VOCAB_DB || [];
       assert(secArr.some(x => x.word.toLowerCase() === sk), `${expectedStatus}: secondary word must stay in master-vocab-secondary.js`);
-      assert.strictEqual(vp.personal_bank.total, 1663, `${expectedStatus}: personal bank total must remain 1663`);
-      assert.strictEqual(vp.personal_bank.mastered + vp.personal_bank.active + vp.personal_bank.excluded, 1663);
+      assert.strictEqual(vp.personal_bank.total, baselinePersonalTotal, `${expectedStatus}: personal bank total stable`);
+      assert.strictEqual(vp.personal_bank.mastered + vp.personal_bank.active + vp.personal_bank.excluded, baselinePersonalTotal);
       assert.strictEqual(rt.new_pool.map(x => x.toLowerCase()).includes(sk), shouldBeNew, `${expectedStatus}: new_pool check`);
       const inRev = [...rt.review_pool, ...rt.recurrence_pool].some(r => String(r[0]).toLowerCase() === sk);
       assert.strictEqual(inRev, shouldBeReview, `${expectedStatus}: review_pool check`);
@@ -355,12 +362,12 @@ test('Item 5: pendingPoolStat reads eligible_new_total accurately across all 6 n
   const m = uiSrc.match(/  function pendingPoolStat\(data\)\{([\s\S]*?)\n  \}/);
   assert(m, 'pendingPoolStat exists');
   const pending = vm.runInNewContext('(function(data){' + m[1] + '\n})');
-  assert.strictEqual(pending({ active_master_pool: 'primary_977', eligible_new_total: 5 }).count, 5);
-  assert.strictEqual(pending({ active_master_pool: 'secondary_bipa', eligible_new_total: 4 }).count, 4);
-  assert.strictEqual(pending({ active_master_pool: 'exhausted', eligible_new_total: 2 }).count, 2); // theme words
+  assert.strictEqual(pending({ active_master_pool: 'unified_personal', eligible_new_total: 5 }).count, 5);
+  assert.strictEqual(pending({ active_master_pool: 'unified_personal', eligible_new_total: 4 }).count, 4);
+  assert.strictEqual(pending({ active_master_pool: 'unified_personal', eligible_new_total: 2 }).count, 2); // theme words
   assert.strictEqual(pending({ active_master_pool: 'unified_personal', eligible_new_total: 3 }).count, 3); // unfamiliar
   assert.strictEqual(pending({ active_master_pool: 'unified_personal', eligible_new_total: 9 }).count, 9); // mixed
-  assert.strictEqual(pending({ active_master_pool: 'exhausted', eligible_new_total: 0 }).count, 0); // zero
+  assert.strictEqual(pending({ active_master_pool: 'unified_personal', eligible_new_total: 0 }).count, 0); // zero
 });
 
 test('Item 5.7-5.10: State changes (mastered / active / excluded) and cross-device sync trigger immediate refresh & pending-sync badge', () => {
@@ -389,4 +396,28 @@ test('Item 5.7-5.10: State changes (mastered / active / excluded) and cross-devi
   assert(store.get('indo_weak_pool_v1').includes('kata1'));
 });
 
+test('Excluded records never re-enter via legacy unknown, ordinary mastery or restoreDismissed',()=>{
+ const {wp,store}=loadWeaknessPool({blocked:{word:'blocked',status:'active',excluded:true,reasons:['memory_dont']}});
+ wp.markUnknown({word:'blocked',cn:'测试'});wp.markMastered('blocked');wp.recordLessonWrong('blocked');wp.recordPractice('blocked',false);wp.restoreDismissed();
+ assert.equal(wp.unifiedStatus('blocked'),'excluded');
+ assert(!JSON.parse(store.get('indo_unknown_words')||'{}').blocked);
+ wp.updateTrainingBatch(['blocked'],'restore');
+ assert.equal(wp.unifiedStatus('blocked'),'active');
+ wp.importRecords([{word:'blocked',status:'dismissed',reason_history:['bipa_secondary_dont']}]);
+ assert.equal(wp.unifiedStatus('blocked'),'excluded');
+ assert(wp.get('blocked').reason_history.includes('bipa_secondary_dont'));
+});
+test('Explicit BIPA marking: sync selected status without legacy replay or forced BIPA loads',()=>{
+ const {wp,win}=loadWeaknessPool({known:{word:'known',status:'mastered',reasons:[]}});
+ const src=fs.readFileSync(path.join(ROOT,'data/vocab-controller-20260917.js'),'utf8');
+ const body=src.slice(src.indexOf('  function syncWeakness('),src.indexOf('  function mark(v)'));
+ let level='A1';
+ const memory={'bipa-a2':{known:'dont',newword:'dont'}};
+ const sync=vm.runInNewContext(body+';syncWeakness',{window:win,norm:w=>w.toLowerCase(),bipaLevelForKey:()=>level,masterObjects:()=>[],memoryFor:key=>memory[key]||{}});
+ sync({word:'known'},'know');assert.equal(wp.unifiedStatus('known'),'mastered');
+ sync({word:'newword',cn:'新词'},'fuzzy');assert(wp.get('newword').reasons.includes('bipa_secondary_dont'));
+ level='B2';sync({word:'ineligible',sab:'A'},'dont');assert.equal(wp.get('ineligible'),null);
+ sync({word:'eligible',sab:'S'},'dont');assert.equal(wp.unifiedStatus('eligible'),'active');
+ assert(!src.includes('BipaSecondarySeed'));
+});
 console.log(`\nUnified rectification tests: ${passed} passed, 0 failed, 0 skipped`);

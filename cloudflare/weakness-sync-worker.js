@@ -31,9 +31,13 @@ function iso(v){if(!v)return '';const n=typeof v==='number'?v:Date.parse(v);retu
 function norm(s){return String(s||'').trim().toLowerCase();}
 function pick(x,k,max){const v=x&&x[k];if(v===undefined||v===null)return undefined;if(Array.isArray(v))return v.slice(0,max||8).map(a=>String(a).slice(0,120));return String(v).slice(0,max||500);}
 function cleanRecord(r,key){
-  const out={word:pick(r,'word',120)||key,status:r&&r.status==='mastered'?'mastered':'active',updated_at:iso(r&&r.updated_at)||new Date().toISOString()};
+  const reasons=Array.isArray(r&&r.reasons)?r.reasons.map(x=>String(x).slice(0,80)):[];
+  const excluded=!!r&&(r.excluded===true||r.dismissed===true||r.skip_training===true||['excluded','dismissed'].includes(r.status)||reasons.some(x=>['training_excluded','excluded','dismissed'].includes(x)));
+  const flags=excluded?['training_excluded',...reasons.filter(x=>x.startsWith('training_excluded_'))]:[];
+  const out={word:pick(r,'word',120)||key,status:excluded||r&&r.status==='mastered'?'mastered':'active',updated_at:iso(r&&r.updated_at)||new Date().toISOString()};
   ['display','cn','root','root_cn','last_wrong','last_review','last_mastered','source','source_date','session'].forEach(k=>{const v=pick(r,k,k==='cn'?300:160);if(v!==undefined&&v!=='')out[k]=v;});
-  if(Array.isArray(r&&r.reasons))out.reasons=r.reasons.slice(0,8).map(x=>String(x).slice(0,80));
+  if(excluded||Array.isArray(r&&r.reasons))out.reasons=[...new Set([...flags,...reasons])].slice(0,8);
+  if(Array.isArray(r&&r.reason_history))out.reason_history=r.reason_history.slice(-32).map(x=>String(x).slice(0,80));
   out.wrong_count=Math.max(0,Math.min(9999,Number(r&&r.wrong_count||0)));
   out.right_streak=Math.max(0,Math.min(9999,Number(r&&r.right_streak||0)));
   return out;

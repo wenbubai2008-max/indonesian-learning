@@ -113,28 +113,17 @@ try{
   ok(profileUi.includes('ensureDetailPage();')&&profileUi.includes('window.loadVocabProfileDetail=loadDetail'),'profile installs its empty detail route and exposes on-demand initialization');
   ok(!profileUi.includes('DAILY_VOCAB_DB')&&!profileUi.includes('WeaknessPool'),'profile homepage must not recompute full vocab databases');
   ok(profileUi.includes('openVocabProfileDetail'),'profile summary must expose a clickable detail entry');
-  ok(profileUi.includes('主词库当前待学习')&&profileUi.includes('第二词库当前待学习')&&
-    profileUi.includes('primary_eligible_new_total')&&profileUi.includes('secondary_eligible_new_total')&&
-    profileUi.includes("data.active_master_pool==='secondary_bipa'")&&
-    !profileUi.includes('尚未正式学习 '+"'+data.primary_unlearned_total+'"),
-    'profile displays eligible new words for the active primary/secondary pool, never ineligible primary leftovers');
+  ok(profileUi.includes('当前合法待学新词')&&profileUi.includes('eligible_new_total')&&!profileUi.includes("data.active_master_pool==="),'profile counts the united eligible new pool independent of source');
   const poolStat=profileUi.match(/  function pendingPoolStat\(data\)\{([\s\S]*?)\n  \}/);
   ok(!!poolStat,'current vocabulary bank display helper exists');
   if(poolStat){
     try{
       const pending=vm.runInNewContext('(function(data){'+poolStat[1]+'\n})');
-      const first=pending({active_master_pool:'primary',primary_eligible_new_total:9,secondary_eligible_new_total:167});
-      const second=pending({active_master_pool:'secondary_bipa',primary_eligible_new_total:0,secondary_eligible_new_total:167});
-      const exhausted=pending({active_master_pool:'secondary_bipa',primary_eligible_new_total:0,secondary_eligible_new_total:0});
-      ok(first.label==='主词库当前待学习'&&first.count===9,'profile primary display uses primary remainder');
-      ok(second.label==='第二词库当前待学习'&&second.count===167,'profile after handoff uses secondary remainder');
-      ok(exhausted.count===0,'secondary bank exhaustion still displays accurate zero');
-      const done=pending({active_master_pool:'exhausted',primary_eligible_new_total:0,secondary_eligible_new_total:0});
-      ok(done.count==='已学完'&&/复习阶段/.test(done.label),'both banks used up: profile says the new words are finished (2026-11-16)');
+      for(const count of [0,2,5,9,167]){const value=pending({active_master_pool:'unified_personal',eligible_new_total:count});ok(value.label==='当前合法待学新词'&&value.count===count,'unified eligible count '+count);}
     }catch(e){ok(false,'profile active-bank display contract: '+e.message)}
   }
   const profile=JSON.parse(read('data/vocab-profile.json')),runtime=JSON.parse(read('data/learning-runtime.json'));
-  ok(profile.active_master_pool===runtime.active_master_pool &&
+  ok(profile.active_master_pool==='unified_personal' &&runtime.active_master_pool==='unified_personal'&&profile.eligible_new_total===runtime.stats.new_pool_total_full &&
     profile.primary_eligible_new_total===runtime.stats.primary_new_pool_total_full &&
     profile.secondary_eligible_new_total===runtime.stats.secondary_new_pool_total_full,
     'built profile must copy active pool and both complete eligible new-word counts directly from runtime');
@@ -220,8 +209,8 @@ try{
     unified.includes('vocabUnifiedFlip')&&unified.includes('vocabUnifiedMark')&&
     unified.includes("onclick=\"vocabUnifiedFlip()\""),
     'unfamiliar entries must retain the shared flip/speech/memory-card learning flow');
-  ok(controller.includes('data/pending-vocab.json')&&controller.includes('async function ensurePendingData')&&controller.includes('function pendingRows'),'pending libraries must read the complete generated snapshot');
-  ok(controller.includes("manual_preknown")&&controller.includes("pendingUndo=")&&controller.includes('weak-pool-changed'),'pending manually known state must sync and support undo/live counts');
+  ok(!controller.includes('data/pending-vocab.json')&&!controller.includes('ensurePendingData'),'retired pending selectors never fetch a snapshot');
+  ok(controller.includes('updateTrainingBatch')&&controller.includes('weak-pool-changed')&&controller.includes('unifiedStatusForRecord'),'unified library keeps batch exclusion, restore, mastery and live refresh');
   ok(controller.includes('const EXPECTED_MASTER_COUNT=977'),'controller must pin master count to 977');
   ok(controller.includes('const EXPECTED_BIPA_COUNTS={A1:515,A2:290,B1:204,B2:274}'),'controller must pin all BIPA counts');
   ok(controller.includes('const memCache=new Map()'),'controller must cache parsed memory maps');
@@ -250,7 +239,7 @@ try{
   const labelEnd=controller.indexOf('  function renderBatch(){',labelStart);
   ok(labelStart>0&&labelEnd>labelStart,'batch status label helper exists');
   if(labelStart>0&&labelEnd>labelStart){
-    const label=vm.runInNewContext(controller.slice(labelStart,labelEnd)+';batchStatusLabel',{});
+    const label=vm.runInNewContext(controller.slice(labelStart,labelEnd)+';batchStatusLabel',{window:{WeaknessPool:require('./unified-status')}});
     ok(label({status:'mastered',reasons:[]},'know')==='已掌握','authoritative mastered label is retained');
     ok(label({status:'active',reasons:['memory_fuzzy']},'know')==='本地标记会了','legacy local know is not falsely labeled mastered');
     ok(label({status:'mastered',reasons:['training_excluded']},'know')==='已排除','excluded words are not labeled mastered');
