@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-30T00:28:06.508Z",
+    "runtime_generated_at": "2026-12-30T03:41:13.417Z",
     "lesson_watermark": "2026-12-30 08:00",
     "index_updated": "2026-12-30",
-    "runtime_hash": "01caa5c6f8714c5331ba4503388918fd7b4522ffc11eb984e2b85b65beadd92c",
+    "runtime_hash": "442317de8c405334183b29c59fca7bb31dd0e7a1be0788cf36b19b6359555213",
     "index_hash": "4c8151a9e953326e9f5b30fdf15e5d9347a8ebf4a53a70221459c81f657d4c60",
     "rules_hash": "043cf6c574751514a54238d4bad8ea44dea804c51ebe4a32cc3a805cfd8fd7a2"
   },
@@ -1711,16 +1711,6 @@
         "界限；边界"
       ],
       [
-        "memuji",
-        1,
-        0,
-        "",
-        "",
-        "称赞；表扬",
-        "puji",
-        "称赞；赞美"
-      ],
-      [
         "reda",
         1,
         0,
@@ -2219,6 +2209,16 @@
         "赌博",
         "judi",
         "赌博"
+      ],
+      [
+        "memuji",
+        1,
+        0,
+        "",
+        "2026-12-30T01:12:40.697Z",
+        "称赞；表扬",
+        "puji",
+        "称赞；赞美"
       ],
       [
         "niat",
