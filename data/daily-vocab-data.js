@@ -4047,9 +4047,9 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-08-29 19:00",
-    "last_seen": "2026-11-27 18:00",
+    "last_seen": "2026-12-30 08:00",
     "sessions": [
       "19:00",
       "08:00",
@@ -4058,14 +4058,16 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-08-29",
       "2026-10-15",
-      "2026-11-27"
+      "2026-11-27",
+      "2026-12-30"
     ],
     "example": "Harusnya film fantasi itu tayang minggu ini, tapi jadwalnya diundur sampai bulan depan.",
     "example_cn": "那部奇幻片按理这周就该上映了，可是排期推迟到了下个月。",
     "lesson_occurrences": [
       "2026-08-29 19:00",
       "2026-10-15 08:00",
-      "2026-11-27 18:00"
+      "2026-11-27 18:00",
+      "2026-12-30 08:00"
     ],
     "root_cn": "必须；应该"
   },
@@ -4267,22 +4269,24 @@ window.DAILY_VOCAB_DB = [
       "原始课程",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-08-30 19:00",
-    "last_seen": "2026-11-16 08:00",
+    "last_seen": "2026-12-30 08:00",
     "sessions": [
       "19:00",
       "08:00"
     ],
     "dates": [
       "2026-08-30",
-      "2026-11-16"
+      "2026-11-16",
+      "2026-12-30"
     ],
     "example": "Menurut keterangan di foto, satu bungkus seharusnya berisi 250 gram, bukan 200 gram.",
     "example_cn": "按照照片上的说明，一包本该装 250 克，而不是 200 克。",
     "lesson_occurrences": [
       "2026-08-30 19:00",
-      "2026-11-16 08:00"
+      "2026-11-16 08:00",
+      "2026-12-30 08:00"
     ],
     "root_cn": "必须"
   },
@@ -14804,9 +14808,9 @@ window.DAILY_VOCAB_DB = [
       "18:00",
       "08:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-24 18:00",
-    "last_seen": "2026-11-18 08:00",
+    "last_seen": "2026-12-30 08:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -14814,12 +14818,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-09-24",
       "2026-11-17",
-      "2026-11-18"
+      "2026-11-18",
+      "2026-12-30"
     ],
     "lesson_occurrences": [
       "2026-09-24 18:00",
       "2026-11-17 18:00",
-      "2026-11-18 08:00"
+      "2026-11-18 08:00",
+      "2026-12-30 08:00"
     ]
   },
   {
@@ -19445,27 +19451,29 @@ window.DAILY_VOCAB_DB = [
     "en": "to unpack; to take apart; to unload",
     "root": "bongkar",
     "root_cn": "拆开；卸下；翻出",
-    "example": "Begitu paketnya sampai, aku langsung bongkar dan coba sepatunya.",
-    "example_cn": "包裹一到，我就马上拆开并试了鞋子。",
+    "example": "Ibu lagi bongkar kardus lama di gudang rumah.",
+    "example_cn": "妈妈正在家里储藏间拆旧纸箱。（lagi = sedang）",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-05 18:00",
-    "last_seen": "2026-11-19 08:00",
+    "last_seen": "2026-12-30 08:00",
     "sessions": [
       "18:00",
       "08:00"
     ],
     "dates": [
       "2026-10-05",
-      "2026-11-19"
+      "2026-11-19",
+      "2026-12-30"
     ],
     "lesson_occurrences": [
       "2026-10-05 18:00",
-      "2026-11-19 08:00"
+      "2026-11-19 08:00",
+      "2026-12-30 08:00"
     ]
   },
   {
@@ -22296,23 +22304,25 @@ window.DAILY_VOCAB_DB = [
     "en": "library",
     "root": "pustaka",
     "root_cn": "书；典籍",
-    "example": "Sabtu pagi saya biasa belajar di perpustakaan dekat rumah.",
-    "example_cn": "周六早上我常在家附近的图书馆学习。",
+    "example": "Selama periode ujian, perpustakaan kampus buka lebih pagi.",
+    "example_cn": "考试期间，大学图书馆比平时开门更早。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-13 08:00",
-    "last_seen": "2026-10-13 08:00",
+    "last_seen": "2026-12-30 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-13"
+      "2026-10-13",
+      "2026-12-30"
     ],
     "lesson_occurrences": [
-      "2026-10-13 08:00"
+      "2026-10-13 08:00",
+      "2026-12-30 08:00"
     ]
   },
   {
@@ -34701,17 +34711,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-15 08:00",
-    "last_seen": "2026-11-15 08:00",
+    "last_seen": "2026-12-30 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-11-15"
+      "2026-11-15",
+      "2026-12-30"
     ],
     "lesson_occurrences": [
-      "2026-11-15 08:00"
+      "2026-11-15 08:00",
+      "2026-12-30 08:00"
     ]
   },
   {
@@ -34774,19 +34786,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "摔跤是体育运动，不是暴力：有规则，有裁判，两位运动员还要互相尊重。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-15 18:00",
-    "last_seen": "2026-11-15 18:00",
+    "last_seen": "2026-12-30 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-11-15"
+      "2026-11-15",
+      "2026-12-30"
     ],
     "lesson_occurrences": [
-      "2026-11-15 18:00"
+      "2026-11-15 18:00",
+      "2026-12-30 08:00"
     ]
   },
   {
@@ -37643,6 +37659,106 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-29 18:00"
+    ]
+  },
+  {
+    "word": "beda pendapat",
+    "cn": "意见不同（正式：berbeda pendapat）",
+    "en": "differ in opinion; disagree",
+    "root": "pendapat",
+    "root_cn": "意见；看法",
+    "example": "Walaupun teman dekat, kami kadang beda pendapat soal rencana liburan.",
+    "example_cn": "虽然是好朋友，我们有时候在休假计划上意见不同。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-30 08:00",
+    "last_seen": "2026-12-30 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-30"
+    ],
+    "lesson_occurrences": [
+      "2026-12-30 08:00"
+    ]
+  },
+  {
+    "word": "wajar",
+    "cn": "正常；合情合理",
+    "en": "natural; reasonable; understandable",
+    "root": "wajar",
+    "root_cn": "正常；合理",
+    "example": "Merasa gugup sebelum bicara di depan banyak orang itu hal yang wajar.",
+    "example_cn": "在很多人面前说话前感到紧张，是很正常的事。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-30 08:00",
+    "last_seen": "2026-12-30 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-30"
+    ],
+    "lesson_occurrences": [
+      "2026-12-30 08:00"
+    ]
+  },
+  {
+    "word": "memuji",
+    "cn": "称赞；表扬",
+    "en": "praise; compliment",
+    "root": "puji",
+    "root_cn": "称赞；赞美",
+    "example": "Atasan itu memuji bawahannya karena hasil kerja mereka rapi.",
+    "example_cn": "那位上司表扬了他的下属，因为他们的工作成果很有条理。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-30 08:00",
+    "last_seen": "2026-12-30 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-30"
+    ],
+    "lesson_occurrences": [
+      "2026-12-30 08:00"
+    ]
+  },
+  {
+    "word": "reda",
+    "cn": "消退；减弱；平息",
+    "en": "subside; ease; calm down",
+    "root": "reda",
+    "root_cn": "减弱；平息",
+    "example": "Hujan deras akhirnya reda menjelang pukul lima sore.",
+    "example_cn": "快到下午五点时，大雨终于渐渐小了下来。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-30 08:00",
+    "last_seen": "2026-12-30 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-30"
+    ],
+    "lesson_occurrences": [
+      "2026-12-30 08:00"
     ]
   }
 ];
