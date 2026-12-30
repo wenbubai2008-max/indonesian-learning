@@ -1,0 +1,313 @@
+{
+  "date": "2026-12-30",
+  "session": "pm",
+  "time": "18:00",
+  "day": 131,
+  "title": "18:00 晚课｜Bukan Lebay, Ternyata Demam Tinggi · 不是夸张，原来真发高烧",
+  "write_status": "lesson_complete",
+  "new_words": [
+    "lebay",
+    "salut"
+  ],
+  "vocab": [
+    {
+      "word": "lebay",
+      "display": "lebay",
+      "audio_text": "lebay",
+      "cn": "太夸张；小题大做（口语；正式：berlebihan）",
+      "en": "dramatic; over the top (informal)",
+      "root": "lebay",
+      "root_cn": "夸张（口语词）",
+      "formation": "雅加达日常口语形容词。搭配：jangan lebay（别夸张）、lebay banget（太夸张了）。",
+      "example": "Ah, dia memang lebay, cuma batuk sedikit aja bilangnya parah.",
+      "example_cn": "哎呀，他确实太夸张了，只是咳了一点就说得很严重。（aja = saja）",
+      "synonym_note": "lebay 是朋友间调侃用的口语；正式或书面场合常用 berlebihan。",
+      "usage_note": "觉得朋友反应太大时，可以笑着说：Ah, kamu lebay banget!",
+      "everyday": "日常口语说 lebay；正式表达用 berlebihan。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "salut",
+      "display": "salut",
+      "audio_text": "salut",
+      "cn": "佩服；点赞（正式：kagum）",
+      "en": "admire; respect; hats off",
+      "root": "salut",
+      "root_cn": "敬佩；致敬",
+      "formation": "基础形容词/感叹用法。搭配：salut sama kamu、salut dengan semangatnya。",
+      "example": "Aku salut sama dia, nggak gengsi minta maaf duluan.",
+      "example_cn": "我佩服他，不会死要面子，会主动先道歉。（sama = kepada，nggak = tidak）",
+      "synonym_note": "salut 偏口语、带有竖大拇指点赞的语气；kagum 更正式，也常用来赞叹风景或才华。",
+      "usage_note": "夸朋友坚持下来或做事体贴时常说：Aku salut sama kamu!",
+      "everyday": "朋友间常说 salut sama …；偏正式用 kagum pada …。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "lonjong",
+      "display": "lonjong",
+      "audio_text": "lonjong",
+      "cn": "椭圆形的；长圆形的",
+      "en": "oval; oblong",
+      "root": "lonjong",
+      "root_cn": "椭圆；长圆",
+      "formation": "基础形容词，放在名词后。搭配：semangka lonjong、piring lonjong、bentuknya lonjong。",
+      "example": "Aku cari piring lonjong, tapi di toko itu stok habis.",
+      "example_cn": "我在找椭圆形的盘子，不过那家店没货了。",
+      "synonym_note": "lonjong 指长圆形、椭圆形（如长圆西瓜、椭圆盘）；bulat 指正圆或球形（如圆桌、篮球）。",
+      "usage_note": "买水果、挑餐具时常用：mau yang bulat atau yang lonjong?",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "menyerang",
+      "display": "menyerang",
+      "audio_text": "menyerang",
+      "cn": "攻击；袭击；（疾病）侵袭",
+      "en": "attack; strike; hit (of illness)",
+      "root": "serang",
+      "root_cn": "攻击",
+      "formation": "meN- + serang（s 脱落变 ny）。搭配：flu menyerang、kram menyerang、tim mulai menyerang。",
+      "example": "Waktu kram menyerang, dia berhenti lalu melakukan pendinginan sebentar.",
+      "example_cn": "抽筋突然发作时，他停下来做了会儿放松整理。",
+      "synonym_note": "menyerang 是主动发起攻击或病痛突然袭来；bertahan 是防守、抵御或坚持住。",
+      "usage_note": "日常说感冒、胃痛或抽筋突然发作，常说 flu/maag/kram menyerang。",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "sering",
+      "display": "sering",
+      "audio_text": "sering",
+      "cn": "经常；频繁地",
+      "en": "often; frequently",
+      "root": "sering",
+      "root_cn": "经常",
+      "formation": "频率副词，放在动词前。搭配：sering begadang、sering ketemu、sering lupa。",
+      "example": "Ibu sering jalan santai di jalur datar dekat taman.",
+      "example_cn": "妈妈经常在公园附近的平坦步道上慢走。",
+      "synonym_note": "sering 表示频率高；kadang 表示偶尔、有时；jarang 表示很少。",
+      "usage_note": "口语强调“太频繁了”常说 sering banget；问频率说 seberapa sering?",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Malam ini kamu dan Wulan berencana mampir ke rumah Tito karena teman kalian itu baru terkena flu. Sepulang kerja, kamu sudah di toko buah untuk membeli buah segar. Sebelum membayar, kalian mengobrol lewat pesan singkat soal kondisi Tito.",
+    "cn": "今晚你和乌兰打算顺道去蒂托家探望，因为你们这位朋友刚得了感冒。下班后，你已经到了水果店准备买点新鲜水果。结账前，你们发消息简单聊了几句蒂托的情况。"
+  },
+  "dialogue": {
+    "title": "Beli Buah untuk Tito · 给蒂托买水果",
+    "lines": [
+      {
+        "speaker": "你",
+        "id": "Wulan, di sini ada semangka bulat sama yang lonjong. Ambil yang mana?",
+        "cn": "乌兰，这里有圆西瓜和长圆西瓜。买哪种好？（sama = dan）"
+      },
+      {
+        "speaker": "Wulan",
+        "id": "Yang lonjong aja. Eh, Tito chat bilangnya hampir pingsan gara-gara flu ringan.",
+        "cn": "买长圆的吧。哎，蒂托发消息说因为一点小感冒都快晕过去了。（aja = saja，bilangnya = katanya）"
+      },
+      {
+        "speaker": "你",
+        "id": "Ah, dia lebay banget! Lagian dia sering begadang, wajar flu gampang menyerang.",
+        "cn": "哎呀，他也太夸张了！再说他经常熬夜，感冒容易找上门也正常。（lebay = berlebihan，lagian = lagi pula）"
+      },
+      {
+        "speaker": "Wulan",
+        "id": "Bener juga. Aku salut sama kamu, habis kerja masih mau beliin dia buah.",
+        "cn": "说得也对。我佩服你，下班后还愿意给他买水果。（bener = benar，sama = kepada，beliin = belikan）"
+      },
+      {
+        "speaker": "Wulan",
+        "id": "Eh, tunggu! Tito barusan nelpon, katanya demamnya tinggi dan dokter nyuruh istirahat total.",
+        "cn": "哎，等等！蒂托刚才打电话说他发高烧了，医生让他彻底休息。（barusan = baru saja，nelpon = menelepon，nyuruh = menyuruh）"
+      },
+      {
+        "speaker": "你",
+        "id": "Loh, serius demam tinggi?",
+        "cn": "啊，真的发高烧了？（loh = 惊讶语气词）"
+      },
+      {
+        "speaker": "Wulan",
+        "id": "Iya, takutnya dia kecewa. Padahal dia yang nagih janji kumpul kita dari kemarin.",
+        "cn": "是啊，怕他失望。明明从昨天起就是他在催着我们兑现聚会的约定。（nagih = menagih）"
+      },
+      {
+        "speaker": "你",
+        "id": "Udah, nggak apa-apa, yang penting Tito bisa istirahat dulu malam ini.",
+        "cn": "好啦，没关系，最重要的是蒂托今晚能先好好休息。（udah = sudah，nggak = tidak）"
+      },
+      {
+        "speaker": "Wulan",
+        "id": "Terus buahnya gimana?",
+        "cn": "那水果怎么办？（gimana = bagaimana）"
+      },
+      {
+        "speaker": "你",
+        "id": "Gimana kalau kita titip buahnya ke orang rumahnya, terus jenguk pas udah enakan?",
+        "cn": "要不我们把水果托付给他家里人，等他好一点再去探望怎么样？（gimana = bagaimana，jenguk = menjenguk，pas = saat，udah = sudah，enakan = 好一点）"
+      }
+    ],
+    "twist": 4,
+    "practice": {
+      "role": "你",
+      "lines": [
+        {
+          "speaker": "Wulan",
+          "id": "Di toko itu, semangka bulat atau lonjong yang lebih manis?",
+          "cn": "那家店里，圆西瓜还是长圆西瓜更甜？"
+        },
+        {
+          "speaker": "你",
+          "id": "Kayaknya yang lonjong deh. Gimana kondisi Tito sekarang?",
+          "cn": "好像是长圆的吧。蒂托现在情况怎么样？（kayaknya = sepertinya，deh = 语气词，gimana = bagaimana）",
+          "intent_cn": "选长圆形西瓜，并顺便问蒂托现在的情况",
+          "keywords": [
+            "lonjong",
+            "kondisi",
+            "sekarang"
+          ]
+        },
+        {
+          "speaker": "Wulan",
+          "id": "Tito barusan nelpon, demamnya tinggi, jadi nggak boleh dikunjungi dulu.",
+          "cn": "蒂托刚才打电话说发高烧了，所以暂时不能去探望。（barusan = baru saja，nelpon = menelepon，nggak = tidak）"
+        },
+        {
+          "speaker": "你",
+          "id": "Loh, kirain cuma flu biasa! Dia pasti kecewa ya.",
+          "cn": "啊，我还以为只是普通感冒呢！他肯定挺失望吧。（loh = 惊讶语气词，kirain = mengira）",
+          "intent_cn": "表示惊讶，说原以为只是普通感冒，担心对方会失望",
+          "keywords": [
+            "Loh",
+            "flu biasa",
+            "kecewa"
+          ]
+        },
+        {
+          "speaker": "Wulan",
+          "id": "Iya nih, tapi dokter nyuruh dia istirahat total dulu.",
+          "cn": "是呀，不过医生让他先彻底休息。（nih = 语气词，nyuruh = menyuruh）"
+        },
+        {
+          "speaker": "你",
+          "id": "Udah, nggak apa-apa, kita titip buahnya dulu terus jenguk besok-besok.",
+          "cn": "好啦，没关系，我们先托送水果，改天再去探望。（udah = sudah，nggak = tidak，jenguk = menjenguk）",
+          "intent_cn": "安慰对方没关系，提议先托送水果、改天再探望",
+          "keywords": [
+            "Udah, nggak apa-apa",
+            "titip buahnya",
+            "jenguk"
+          ]
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "prompt_id": "Tito barusan chat lagi. Katanya tenggorokannya lagi sakit jadi belum bisa makan buah, tapi dia kepengin bubur hangat. Jadi gimana nih?",
+      "task": "新情况：Tito 发消息说喉咙痛暂时不能吃水果，想喝热粥。请回复：同意改买热粥、问对方要买几份和什么口味，并说明等他好一点再去探望。",
+      "hints": [
+        "ganti beli bubur hangat",
+        "porsi",
+        "pas dia udah enakan"
+      ],
+      "frame": "Udah, nggak apa-apa, kita …… aja. Menurutmu perlu beli ……? Nanti kita …….",
+      "reference_answer": "Udah, nggak apa-apa, kita ganti beli bubur hangat aja. Menurutmu perlu beli berapa porsi dan rasa apa? Nanti kita titip ke orang rumahnya, terus jenguk pas dia udah enakan.",
+      "reference_cn": "好啦，没关系，我们改买热粥吧。你觉得要买几份、什么口味？待会儿我们托付给他家里人，等他好一点再去探望。（udah = sudah，nggak = tidak，aja = saja，pas = saat，enakan = 好一点）"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "target": "lebay",
+        "prompt": "Reno hanya terlambat lima menit, tetapi teman kantornya langsung panik seperti ada masalah besar. Reaksi teman itu terlalu ___.",
+        "options": [
+          "sabar",
+          "lebay",
+          "tenang",
+          "hemat"
+        ],
+        "answer_index": 1,
+        "answer": "lebay",
+        "explain": "B 正确：只晚到五分钟就反应过度，口语用 lebay（太夸张）。sabar 是有耐心，tenang 是冷静，hemat 是节俭。"
+      },
+      {
+        "type": "choice",
+        "target": "menyerang",
+        "prompt": "Di musim hujan seperti sekarang, penyakit flu sering ___ orang yang kurang tidur.",
+        "options": [
+          "menolong",
+          "menyerang",
+          "menjaga",
+          "mengantar"
+        ],
+        "answer_index": 1,
+        "answer": "menyerang",
+        "explain": "B 正确：感冒、疾病侵袭常用 menyerang。menolong 是帮助，menjaga 是照看，mengantar 是接送。"
+      },
+      {
+        "type": "fill",
+        "target": "lonjong",
+        "prompt": "填空：Di pasar ini ada semangka bulat dan ada juga yang bentuknya ___.（椭圆形的；长圆形的）",
+        "answer": "lonjong",
+        "explain": "lonjong 指椭圆形或长圆形（如椭圆西瓜、椭圆盘子）；圆形则用 bulat。"
+      },
+      {
+        "type": "order",
+        "target": "salut",
+        "prompt": "按照中文排列：我非常佩服你朋友的工作干劲。",
+        "tokens": [
+          "Aku",
+          "salut",
+          "banget",
+          "sama",
+          "semangat",
+          "kerja",
+          "temanmu."
+        ],
+        "answer": "Aku salut banget sama semangat kerja temanmu.",
+        "answer_cn": "我非常佩服你朋友的工作干劲。",
+        "explain": "salut banget 表示非常佩服，后面用 sama 引出对象 semangat kerja temanmu。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "lebay",
+      "salut",
+      "menyerang"
+    ],
+    "patterns": [
+      {
+        "pattern": "Udah, nggak apa-apa, …",
+        "cn": "好啦，没关系，……",
+        "example": "Udah, nggak apa-apa, yang penting Tito bisa istirahat dulu malam ini.",
+        "example_cn": "好啦，没关系，最重要的是蒂托今晚能先好好休息。（udah = sudah，nggak = tidak）",
+        "function": "comfort-persuade"
+      },
+      {
+        "pattern": "Gimana kalau …?",
+        "cn": "……怎么样？（口语）",
+        "example": "Gimana kalau kita titip buahnya ke orang rumahnya, terus jenguk pas udah enakan?",
+        "example_cn": "要不我们把水果托付给他家里人，等他好一点再去探望怎么样？（gimana = bagaimana，jenguk = menjenguk，pas = saat，udah = sudah，enakan = 好一点）",
+        "function": "invite-change"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "friends",
+    "day_role": "core"
+  }
+}
