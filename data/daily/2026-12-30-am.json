@@ -1,0 +1,369 @@
+{
+  "date": "2026-12-30",
+  "session": "am",
+  "time": "08:00",
+  "day": 131,
+  "title": "08:00 早课｜Beda Pendapat soal Malam Tahun Baru · 跨年夜安排有分歧",
+  "vocab": [
+    {
+      "word": "beda pendapat",
+      "display": "beda pendapat",
+      "audio_text": "beda pendapat",
+      "cn": "意见不同（正式：berbeda pendapat）",
+      "en": "differ in opinion; disagree",
+      "root": "pendapat",
+      "root_cn": "意见；看法",
+      "formation": "口语常用搭配（完整标准形 berbeda pendapat）。搭配：beda pendapat soal…、sering beda pendapat。",
+      "example": "Walaupun teman dekat, kami kadang beda pendapat soal rencana liburan.",
+      "example_cn": "虽然是好朋友，我们有时候在休假计划上意见不同。",
+      "synonym_note": "日常聊天多说 beda pendapat；正式场合或书面常用 berbeda pendapat。",
+      "everyday": "日常口语说 beda pendapat；正式表达用 berbeda pendapat。",
+      "is_oral_new": false
+    },
+    {
+      "word": "wajar",
+      "display": "wajar",
+      "audio_text": "wajar",
+      "cn": "正常；合情合理",
+      "en": "natural; reasonable; understandable",
+      "root": "wajar",
+      "root_cn": "正常；合理",
+      "formation": "基础形容词。搭配：hal yang wajar、wajar kalau…、sangat wajar。",
+      "example": "Merasa gugup sebelum bicara di depan banyak orang itu hal yang wajar.",
+      "example_cn": "在很多人面前说话前感到紧张，是很正常的事。",
+      "synonym_note": "wajar 强调“合情合理、可以理解”；biasa 泛指“普通、常见”。",
+      "is_oral_new": false
+    },
+    {
+      "word": "memuji",
+      "display": "memuji",
+      "audio_text": "memuji",
+      "cn": "称赞；表扬",
+      "en": "praise; compliment",
+      "root": "puji",
+      "root_cn": "称赞；赞美",
+      "formation": "meN- + puji（p 脱落变 m）。搭配：memuji ide、memuji hasil kerja、memuji teman。",
+      "example": "Atasan itu memuji bawahannya karena hasil kerja mereka rapi.",
+      "example_cn": "那位上司表扬了他的下属，因为他们的工作成果很有条理。",
+      "synonym_note": "memuji 指口头夸奖、赞扬；menghargai 强调珍视或认可对方的付出与价值。",
+      "is_oral_new": false
+    },
+    {
+      "word": "reda",
+      "display": "reda",
+      "audio_text": "reda",
+      "cn": "消退；减弱；平息",
+      "en": "subside; ease; calm down",
+      "root": "reda",
+      "root_cn": "减弱；平息",
+      "formation": "基础形容词，常用于雨势、情绪或疼痛。搭配：hujan reda、marahnya reda、rasa sakit reda。",
+      "example": "Hujan deras akhirnya reda menjelang pukul lima sore.",
+      "example_cn": "快到下午五点时，大雨终于渐渐小了下来。",
+      "synonym_note": "reda 指程度减弱、渐渐平息（如雨变小、气消了）；berhenti 指完全停下来。",
+      "is_oral_new": false
+    },
+    {
+      "word": "bongkar",
+      "display": "bongkar",
+      "audio_text": "bongkar",
+      "cn": "拆开；卸下；翻出来（正式：membongkar）",
+      "en": "unpack; dismantle; dig through",
+      "root": "bongkar",
+      "root_cn": "拆开；卸下；翻出",
+      "formation": "基础动词词根；正式主动形 membongkar。搭配：bongkar kotak、bongkar barang、bongkar lemari。",
+      "example": "Ibu lagi bongkar kardus lama di gudang rumah.",
+      "example_cn": "妈妈正在家里储藏间拆旧纸箱。（lagi = sedang）",
+      "synonym_note": "bongkar 强调拆开包装、结构或翻出里面东西；membuka 只是普通的“打开”。",
+      "everyday": "口语常直接用 bongkar；正式主动形用 membongkar。",
+      "is_oral_new": false
+    },
+    {
+      "word": "perpustakaan",
+      "display": "perpustakaan",
+      "audio_text": "perpustakaan",
+      "cn": "图书馆",
+      "en": "library",
+      "root": "pustaka",
+      "root_cn": "书；典籍",
+      "formation": "per- + pustaka + -an（表场所）。搭配：perpustakaan kota、ke perpustakaan、meminjam buku di perpustakaan。",
+      "example": "Selama periode ujian, perpustakaan kampus buka lebih pagi.",
+      "example_cn": "考试期间，大学图书馆比平时开门更早。",
+      "synonym_note": "perpustakaan 是借书看书的图书馆；toko buku 是买书的书店。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "bongkar",
+    "perpustakaan"
+  ],
+  "review_vocab": [
+    "seharusnya",
+    "harusnya",
+    "gulat",
+    "kucir",
+    "tepat waktu"
+  ],
+  "sentences": [
+    {
+      "text": "Masa sih kamu mau nonton gulat di TV malam tahun baru?",
+      "cn": "不会吧，跨年夜你想在电视上看摔跤吗？（masa sih = 不会吧）"
+    },
+    {
+      "text": "Udah, nggak apa-apa, beda pendapat sama teman itu hal yang wajar.",
+      "cn": "好啦，没关系，跟朋友意见不同是挺正常的事。（udah = sudah，nggak = tidak，sama = dengan）"
+    },
+    {
+      "text": "Harusnya kita bongkar kotak lama itu kemarin biar cepat selesai.",
+      "cn": "我们本来应该昨天就把那个旧箱子拆开的，好早点弄完。（harusnya = seharusnya，biar = supaya/agar）"
+    },
+    {
+      "text": "Sebelum pergi ke perpustakaan, Dina merapikan kucir rambut adiknya.",
+      "cn": "去图书馆之前，迪娜把妹妹的辫子理整齐了。"
+    },
+    {
+      "text": "Seharusnya dia memuji timnya karena semua tugas selesai tepat waktu.",
+      "cn": "他本应该表扬团队的，因为所有任务都准时完成了。"
+    }
+  ],
+  "reading": {
+    "title": "Beda Pendapat soal Malam Tahun Baru · 跨年夜安排有分歧",
+    "text": "Hujan mulai reda ketika ketiga teman lama itu duduk di dalam kedai kopi \"Markas Lama\". Di luar, seorang pegawai sedang menyapu teras yang masih basah.\n\nSambil minum kopi hangat, mereka membahas rencana malam tahun baru minggu ini. Awalnya, mereka sempat beda pendapat. Bima ingin menonton penampilan musik di alun-alun kota. Sebaliknya, Tia lebih memilih makan malam santai di rumah, sebab ia pernah mengalami macet panjang tahun lalu.\n\n\"Wajar saja kalau pilihan kita berbeda,\" ucap Fajar pelan. Ia lalu mengusulkan jalan tengah: memasak bersama lebih awal, kemudian melihat kondisi cuaca sebelum memutuskan keluar. Tia langsung memuji ide itu karena praktis dan hemat. Bima tersenyum dan menepuk bahu Fajar. \"Setuju! Seharusnya kita datang tepat waktu nanti, supaya tidak kemalaman,\" tambah Bima sambil tertawa kecil.",
+    "cn": "三位老朋友坐进“老据点”咖啡铺里时，雨开始小了下来。门外，一名店员正在扫还湿着的露台。\n\n三人一边喝热咖啡，一边聊起这周跨年夜的安排。一开始，他们意见不太一样。比马想去城市广场看音乐演出；蒂娅则更想在家轻松吃顿晚饭，因为她去年经历过长时间堵车。\n\n“我们选择不同很正常，”法贾尔轻声说。接着他提出了一个折中办法：早点一起做饭，再看天气情况决定要不要出门。蒂娅马上称赞这个主意既实用又省钱。比马笑着拍了拍法贾尔的肩膀：“同意！到时候我们应该准时到，免得弄太晚。”说完比马轻声笑了起来。"
+  },
+  "story": {
+    "series": "Akhir Tahun Bersama · 年末老友记",
+    "episode": 3,
+    "previously_cn": "上集回顾：三人原定去城市公园聚会，却因突发大雨且草坪施工关闭，临时改约在公园对面熟悉的“老据点”咖啡铺。比马顺路去车站接上法贾尔，抵达咖啡铺时雨渐渐小了下来。",
+    "next_cn": "下集预告：三人开始分工准备跨年夜的晚餐，在买菜和约定时间时又遇到新的小状况。"
+  },
+  "quiz": [
+    {
+      "question": "Mengapa Tia kurang tertarik merayakan malam tahun baru di alun-alun kota?",
+      "options": [
+        "Karena ia tidak suka mendengarkan penampilan musik di luar ruangan.",
+        "Karena ia punya pengalaman buruk terjebak kemacetan panjang tahun lalu.",
+        "Karena harga tiket masuk ke alun-alun kota dinilai terlalu mahal.",
+        "Karena Fajar sudah berjanji akan memasak makan malam di rumah Bima."
+      ],
+      "answer_index": 1,
+      "answer": "Karena ia punya pengalaman buruk terjebak kemacetan panjang tahun lalu.",
+      "explain": "B 正确：蒂娅更想在家吃晚饭，因为她去年经历过长时间堵车。A 的不喜欢户外演出、C 的门票太贵、D 的法贾尔已答应在比马家做饭，原文均未提及。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "他们昨晚在电视上看了那场精彩的摔跤比赛。",
+      "target": "gulat",
+      "target_cn": "摔跤（运动）；扭打",
+      "options": [
+        "Mereka menonton pertandingan bola yang seru di TV tadi malam.",
+        "Mereka menonton pertandingan gulat yang membosankan di TV tadi malam.",
+        "Mereka menonton pertandingan gulat yang seru di TV tadi malam.",
+        "Mereka menonton pertandingan gulat yang seru di TV besok malam."
+      ],
+      "answer_index": 2,
+      "answer": "Mereka menonton pertandingan gulat yang seru di TV tadi malam.",
+      "point": "gulat（摔跤）vs bola（球赛），seru（精彩）vs membosankan（无聊），tadi malam vs besok malam",
+      "explain": "C 正确：pertandingan gulat 是摔跤比赛，seru 是精彩，tadi malam 是昨晚。A 换成了球赛（bola）；B 把精彩说成无聊（membosankan）；D 把昨晚说成明晚（besok malam）。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "雨已经开始小了，所以我们现在可以出门了。",
+      "target": "reda",
+      "target_cn": "消退；减弱；平息",
+      "options": [
+        "Hujannya sudah mulai reda, jadi kita bisa keluar sekarang.",
+        "Hujannya sudah mulai deras, jadi kita bisa keluar sekarang.",
+        "Hujannya belum mulai reda, jadi kita bisa keluar sekarang.",
+        "Hujannya sudah mulai reda, jadi kita tidak bisa keluar sekarang."
+      ],
+      "answer_index": 0,
+      "answer": "Hujannya sudah mulai reda, jadi kita bisa keluar sekarang.",
+      "point": "reda（减弱、小下来）vs deras（下大），sudah vs belum，bisa keluar vs tidak bisa keluar",
+      "explain": "A 正确：sudah mulai reda 表示“已经开始小了、平息了”，jadi kita bisa keluar sekarang 是“所以我们现在可以出门了”。B 的 deras 是雨下大；C 的 belum 是还没；D 的 tidak bisa keluar 是不能出门。"
+    }
+  ],
+  "confusable_pair": {
+    "pair_id": "near_synonym:mengenal+mengenali",
+    "relation_type": "near_synonym",
+    "mode": "first",
+    "words": [
+      {
+        "word": "mengenal",
+        "cn": "认识；了解（人、地方或事物）",
+        "en": "know; be acquainted with; be familiar with",
+        "root": "kenal",
+        "collocations": [
+          "mengenal baik",
+          "mengenal kota ini",
+          "saling mengenal"
+        ],
+        "core": "知道或熟悉某人、某地或某事物（强调“认识、了解”）",
+        "id_explain": "Tahu atau akrab dengan seseorang, tempat, atau sesuatu."
+      },
+      {
+        "word": "mengenali",
+        "cn": "认出；辨认出（凭特征认出来）",
+        "en": "recognize; identify",
+        "root": "kenal",
+        "collocations": [
+          "mengenali wajah",
+          "mengenali suara",
+          "mengenali tanda"
+        ],
+        "core": "凭声音、长相或特征识别出具体是谁、是什么（强调“辨认出”）",
+        "id_explain": "Tahu siapa atau apa seseorang dari suara, wajah, atau cirinya."
+      }
+    ],
+    "examples": [
+      {
+        "word": "mengenal",
+        "id": "Bima sudah lama mengenal pemilik kedai kopi itu.",
+        "cn": "比马认识那家咖啡铺的老板很久了。"
+      },
+      {
+        "word": "mengenali",
+        "id": "Meski ramai, Tia langsung mengenali suara Fajar dari arah pintu.",
+        "cn": "虽然人很多，蒂娅还是一下子从门口方向听出了法贾尔的声音。"
+      }
+    ],
+    "memory_tip": "两个词同源 kenal（认识）：不加 -i 的 mengenal 是“认识、了解”；加了 -i 的 mengenali 是凭特征“认出、辨认出”。",
+    "summary_id": "Aku sudah lama mengenal Tia, jadi langsung mengenali suaranya di telepon.",
+    "summary_cn": "我认识蒂娅很久了，所以在电话里一下子就认出了她的声音。",
+    "checks": [
+      {
+        "question": "Saya baru pindah ke Jakarta bulan lalu, jadi belum begitu ___ daerah ini.",
+        "options": [
+          "mengenal",
+          "mengenali"
+        ],
+        "answer_index": 0,
+        "target": "mengenal",
+        "explain": "这里指“了解、熟悉这一带”，表示长期的认知关系，用 mengenal。"
+      },
+      {
+        "question": "Walaupun sudah lima tahun tidak bertemu, aku masih ___ suaramu.",
+        "options": [
+          "mengenal",
+          "mengenali"
+        ],
+        "answer_index": 1,
+        "target": "mengenali",
+        "explain": "这里指凭声音“认出、辨认出”对方，用 mengenali。"
+      },
+      {
+        "question": "Dari cara dia tertawa, semua orang langsung ___ siapa yang baru datang.",
+        "options": [
+          "mengenal",
+          "mengenali"
+        ],
+        "answer_index": 1,
+        "target": "mengenali",
+        "explain": "根据笑声这一特征“辨认出”刚来的人是谁，用 mengenali。"
+      }
+    ]
+  },
+  "review": [
+    "三秒回想：意见不同、正常合理、称赞表扬、雨势/情绪消退、拆开翻出、图书馆，各怎么说？",
+    "易混提醒：mengenal 是认识/了解，mengenali 是凭特征认出；seharusnya 与 harusnya 同义（后者偏口语）；reda 指逐渐减弱平息，berhenti 指完全停下来。",
+    "本周朋友沟通迁移：听到意外说法用 Masa sih …?，安慰对方没关系用 Udah, nggak apa-apa, …。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "cn": "本应该；按理说（偏标准）",
+        "id": "seharusnya"
+      },
+      {
+        "cn": "按理说；本来应该（口语）",
+        "id": "harusnya"
+      },
+      {
+        "cn": "摔跤（运动）；扭打",
+        "id": "gulat"
+      },
+      {
+        "cn": "扎起来的辫子；扎辫子",
+        "id": "kucir"
+      },
+      {
+        "cn": "准时",
+        "id": "tepat waktu"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "seharusnya",
+            "cn": "本应该；按理说（标准）"
+          },
+          {
+            "id": "harusnya",
+            "cn": "本来应该；照理（口语）"
+          }
+        ],
+        "note": "两者同源于 harus（必须），都表示“按理说应该”，语义相同；seharusnya 偏正式和标准表达，harusnya 是日常口语里更省力的说法。"
+      },
+      {
+        "items": [
+          {
+            "id": "reda",
+            "cn": "消退；减弱；平息"
+          },
+          {
+            "id": "berhenti",
+            "cn": "完全停止；停下"
+          }
+        ],
+        "note": "reda 多用于雨势、风声、情绪或疼痛“渐渐变弱、平息”，不一定归零；berhenti 强调动作或下雨“彻底停下来”。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "beda pendapat",
+      "wajar",
+      "memuji"
+    ],
+    "patterns": [
+      {
+        "pattern": "Masa sih …?",
+        "cn": "不会吧，……？",
+        "example": "Masa sih kamu mau nonton gulat di TV malam tahun baru?",
+        "example_cn": "不会吧，跨年夜你想在电视上看摔跤吗？（masa sih = 不会吧）",
+        "function": "agree-disagree",
+        "extra_examples": [
+          {
+            "id": "Masa sih toko itu tutup sebelum jam lima sore?",
+            "cn": "不会吧，那家店下午五点前就关门了？"
+          },
+          {
+            "id": "Masa sih dia lupa jadwal kumpul kita hari ini?",
+            "cn": "不会吧，他忘了我们今天的聚会时间？"
+          }
+        ]
+      },
+      {
+        "pattern": "Udah, nggak apa-apa, …",
+        "cn": "好啦，没关系，……",
+        "example": "Udah, nggak apa-apa, beda pendapat sama teman itu hal yang wajar.",
+        "example_cn": "好啦，没关系，跟朋友意见不同是挺正常的事。（udah = sudah，nggak = tidak，sama = dengan）",
+        "function": "comfort-persuade",
+        "extra_examples": [
+          {
+            "id": "Udah, nggak apa-apa, nanti kita coba lagi bareng.",
+            "cn": "好啦，没关系，待会儿我们再一起试一次。（bareng = bersama）"
+          },
+          {
+            "id": "Udah, nggak apa-apa, telat sedikit juga masih sempat.",
+            "cn": "好啦，没关系，晚一点点也还来得及。"
+          }
+        ]
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "friends",
+    "day_role": "core"
+  }
+}
