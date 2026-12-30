@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-29T16:01:35.217Z",
+  "updated_at": "2026-12-30T01:19:53.318Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -2568,6 +2568,7 @@
       "status": "mastered",
       "updated_at": "2026-12-29T04:15:30.779Z",
       "display": "memasak",
+      "cn": "烹饪",
       "last_review": "2026-10-03T02:31:31.170Z",
       "last_mastered": "2026-10-03T02:31:31.170Z",
       "reasons": [],
@@ -10536,6 +10537,7 @@
       "status": "mastered",
       "updated_at": "2026-10-14T07:00:50.759Z",
       "display": "awal",
+      "cn": "开始",
       "last_review": "2026-09-12T14:13:51.336Z",
       "last_mastered": "2026-09-12T14:13:51.336Z",
       "reasons": [],
@@ -34276,7 +34278,10 @@
       "status": "active",
       "updated_at": "2026-12-29T04:23:57.723Z",
       "display": "memuji",
-      "cn": "称赞",
+      "cn": "称赞；表扬",
+      "root": "puji",
+      "root_cn": "称赞；赞美",
+      "last_review": "2026-12-30T01:12:40.697Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-29",
       "session": "08:00",
@@ -34284,7 +34289,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 0
+      "right_streak": 1
     },
     "usul": {
       "word": "usul",
@@ -34309,7 +34314,9 @@
       "status": "active",
       "updated_at": "2026-12-29T04:26:03.285Z",
       "display": "reda",
-      "cn": "消退了",
+      "cn": "消退；减弱；平息",
+      "root": "reda",
+      "root_cn": "减弱；平息",
       "source": "每日学习阅读",
       "source_date": "2026-12-29",
       "session": "08:00",
