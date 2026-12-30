@@ -823,10 +823,10 @@
     },
     {
       "date": "2026-12-30",
-      "generated_at": "2026-12-30T00:28:13.260Z",
-      "taught_total": 1342,
+      "generated_at": "2026-12-30T10:35:29.458Z",
+      "taught_total": 1344,
       "confirmed_mastered": 313,
-      "needs_reinforcement": 927,
+      "needs_reinforcement": 929,
       "unverified": 0,
       "excluded_from_training": 102
     }

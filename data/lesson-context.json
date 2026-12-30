@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-30",
-    "session": "pm",
-    "time": "18:00",
-    "day": 131
+    "date": "2026-12-31",
+    "session": "am",
+    "time": "08:00",
+    "day": 132
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-30T03:41:13.417Z",
-    "lesson_watermark": "2026-12-30 08:00",
+    "runtime_generated_at": "2026-12-30T10:35:22.909Z",
+    "lesson_watermark": "2026-12-30 18:00",
     "index_updated": "2026-12-30",
-    "runtime_hash": "442317de8c405334183b29c59fca7bb31dd0e7a1be0788cf36b19b6359555213",
-    "index_hash": "4c8151a9e953326e9f5b30fdf15e5d9347a8ebf4a53a70221459c81f657d4c60",
+    "runtime_hash": "0b3c9112ce4dcbb9cad19c74a944c967f030314d9e27f58962ff9ad2b2b44b58",
+    "index_hash": "d7d74547fd969bb16016797b2863eaa80872acd34364dec35643b00313fecb44",
     "rules_hash": "043cf6c574751514a54238d4bad8ea44dea804c51ebe4a32cc3a805cfd8fd7a2"
   },
   "schema": {
@@ -50,12 +50,12 @@
   "candidates": {
     "new_dont": [
       [
-        "lebay",
-        "太夸张；小题大做（口语）"
+        "kasihan",
+        "真可怜；心疼"
       ],
       [
-        "salut",
-        "佩服；点赞"
+        "mikirin",
+        "一直想着；操心（口语）"
       ]
     ],
     "new_fuzzy": [],
@@ -2951,6 +2951,16 @@
         "检查；控制"
       ],
       [
+        "lebay",
+        2,
+        0,
+        "",
+        "",
+        "太夸张；小题大做（口语；正式：berlebihan）",
+        "lebay",
+        "夸张（口语词）"
+      ],
+      [
         "legalisir",
         2,
         0,
@@ -3129,6 +3139,16 @@
         "排水管道堵塞",
         "saluran + mampet",
         "管道＋堵住"
+      ],
+      [
+        "salut",
+        2,
+        0,
+        "",
+        "",
+        "佩服；点赞（正式：kagum）",
+        "salut",
+        "敬佩；致敬"
       ],
       [
         "serah terima kunci",
@@ -9609,30 +9629,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-12-23",
-      "session": "am",
-      "review_core": [
-        "penyimpanan",
-        "ganjel",
-        "berani",
-        "bertanggung jawab",
-        "daun"
-      ],
-      "new_words": []
-    },
-    {
-      "date": "2026-12-23",
-      "session": "pm",
-      "review_core": [
-        "mengukur",
-        "ukur",
-        "intinya",
-        "menekan",
-        "buang"
-      ],
-      "new_words": []
-    },
-    {
       "date": "2026-12-24",
       "session": "am",
       "review_core": [
@@ -9804,74 +9800,34 @@
         "memuji",
         "reda"
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "session": "pm",
+      "review_core": [
+        "lonjong",
+        "menyerang",
+        "sering"
+      ],
+      "new_words": [
+        "lebay",
+        "salut"
+      ]
     }
   ],
   "previous_pm": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "new_words": [
-      "traktir",
-      "cabut",
-      "usul"
+      "lebay",
+      "salut"
     ],
     "review_core": [
-      "cerdik",
-      "peran"
+      "lonjong",
+      "menyerang",
+      "sering"
     ]
   },
-  "same_day_am": {
-    "date": "2026-12-30",
-    "vocab": [
-      [
-        "beda pendapat",
-        "意见不同（正式：berbeda pendapat）",
-        "differ in opinion; disagree",
-        "pendapat",
-        "意见；看法"
-      ],
-      [
-        "wajar",
-        "正常；合情合理",
-        "natural; reasonable; understandable",
-        "wajar",
-        "正常；合理"
-      ],
-      [
-        "memuji",
-        "称赞；表扬",
-        "praise; compliment",
-        "puji",
-        "称赞；赞美"
-      ],
-      [
-        "reda",
-        "消退；减弱；平息",
-        "subside; ease; calm down",
-        "reda",
-        "减弱；平息"
-      ],
-      [
-        "bongkar",
-        "拆开；卸下；翻出来（正式：membongkar）",
-        "unpack; dismantle; dig through",
-        "bongkar",
-        "拆开；卸下；翻出"
-      ],
-      [
-        "perpustakaan",
-        "图书馆",
-        "library",
-        "pustaka",
-        "书；典籍"
-      ]
-    ],
-    "review_vocab": [
-      "seharusnya",
-      "harusnya",
-      "gulat",
-      "kucir",
-      "tepat waktu"
-    ]
-  },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"

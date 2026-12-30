@@ -31426,23 +31426,27 @@ window.DAILY_VOCAB_DB = [
     "en": "often",
     "root": "sering",
     "root_cn": "经常",
-    "example": "Kucing itu sering berjemur di halaman setelah pagi mulai hangat.",
-    "example_cn": "早晨暖和起来后，那只猫经常在院子里晒太阳。",
+    "example": "Ibu sering jalan santai di jalur datar dekat taman.",
+    "example_cn": "妈妈经常在公园附近的平坦步道上慢走。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-07 08:00",
-    "last_seen": "2026-11-07 08:00",
+    "last_seen": "2026-12-30 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-11-07"
+      "2026-11-07",
+      "2026-12-30"
     ],
     "lesson_occurrences": [
-      "2026-11-07 08:00"
+      "2026-11-07 08:00",
+      "2026-12-30 18:00"
     ]
   },
   {
@@ -34599,23 +34603,27 @@ window.DAILY_VOCAB_DB = [
     "en": "to attack",
     "root": "serang",
     "root_cn": "攻击",
-    "example": "Harimau biasanya menyerang mangsanya dari belakang secara diam-diam.",
-    "example_cn": "老虎通常悄悄地从背后攻击猎物。",
+    "example": "Waktu kram menyerang, dia berhenti lalu melakukan pendinginan sebentar.",
+    "example_cn": "抽筋突然发作时，他停下来做了会儿放松整理。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-15 08:00",
-    "last_seen": "2026-11-15 08:00",
+    "last_seen": "2026-12-30 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-11-15"
+      "2026-11-15",
+      "2026-12-30"
     ],
     "lesson_occurrences": [
-      "2026-11-15 08:00"
+      "2026-11-15 08:00",
+      "2026-12-30 18:00"
     ]
   },
   {
@@ -34732,23 +34740,27 @@ window.DAILY_VOCAB_DB = [
     "en": "oval",
     "root": "lonjong",
     "root_cn": "椭圆",
-    "example": "Meja makan yang kami beli bentuknya lonjong; sebelum beli, kami ukur dulu ruangannya.",
-    "example_cn": "我们买的餐桌是椭圆形的；买之前，我们先量了房间。",
+    "example": "Aku cari piring lonjong, tapi di toko itu stok habis.",
+    "example_cn": "我在找椭圆形的盘子，不过那家店没货了。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-15 08:00",
-    "last_seen": "2026-11-15 08:00",
+    "last_seen": "2026-12-30 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
-      "2026-11-15"
+      "2026-11-15",
+      "2026-12-30"
     ],
     "lesson_occurrences": [
-      "2026-11-15 08:00"
+      "2026-11-15 08:00",
+      "2026-12-30 18:00"
     ]
   },
   {
@@ -37759,6 +37771,56 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-30 08:00"
+    ]
+  },
+  {
+    "word": "lebay",
+    "cn": "太夸张；小题大做（口语；正式：berlebihan）",
+    "en": "dramatic; over the top (informal)",
+    "root": "lebay",
+    "root_cn": "夸张（口语词）",
+    "example": "Ah, dia memang lebay, cuma batuk sedikit aja bilangnya parah.",
+    "example_cn": "哎呀，他确实太夸张了，只是咳了一点就说得很严重。（aja = saja）",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-30 18:00",
+    "last_seen": "2026-12-30 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-30"
+    ],
+    "lesson_occurrences": [
+      "2026-12-30 18:00"
+    ]
+  },
+  {
+    "word": "salut",
+    "cn": "佩服；点赞（正式：kagum）",
+    "en": "admire; respect; hats off",
+    "root": "salut",
+    "root_cn": "敬佩；致敬",
+    "example": "Aku salut sama dia, nggak gengsi minta maaf duluan.",
+    "example_cn": "我佩服他，不会死要面子，会主动先道歉。（sama = kepada，nggak = tidak）",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-30 18:00",
+    "last_seen": "2026-12-30 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-30"
+    ],
+    "lesson_occurrences": [
+      "2026-12-30 18:00"
     ]
   }
 ];
