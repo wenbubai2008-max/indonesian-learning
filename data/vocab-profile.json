@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-12-30T10:35:29.411Z",
-  "source_updated_at": "2026-12-30T01:19:53.318Z",
+  "generated_at": "2026-12-30T14:01:09.356Z",
+  "source_updated_at": "2026-12-30T13:38:33.394Z",
   "personal_bank": {
     "total": 1678,
     "active": 933,
@@ -48,20 +48,6 @@
       "last_wrong": "2026-11-16T13:36:25.155Z",
       "last_review": "2026-12-02T08:53:02.926Z",
       "cn": "有效期至"
-    },
-    {
-      "word": "minat",
-      "score": 132,
-      "signals": [
-        "quick_wrong",
-        "lesson_wrong",
-        "unknown",
-        "fuzzy"
-      ],
-      "wrong_count": 5,
-      "last_wrong": "2026-12-20T13:40:50.439Z",
-      "last_review": "2026-12-23T02:21:13.266Z",
-      "cn": "兴趣；对某事的意愿或关注"
     },
     {
       "word": "menata",
@@ -141,6 +127,19 @@
       "last_wrong": "2026-11-07T13:06:53.821Z",
       "last_review": "2026-11-12T04:09:19.861Z",
       "cn": "顾不过来；管不过来"
+    },
+    {
+      "word": "pembangunan",
+      "score": 118,
+      "signals": [
+        "automation_fail",
+        "lesson_wrong",
+        "dont"
+      ],
+      "wrong_count": 2,
+      "last_wrong": "2026-10-28T15:40:31.426Z",
+      "last_review": "2026-11-15T03:34:21.955Z",
+      "cn": "建设；发展；建造过程"
     }
   ],
   "definitions": {
