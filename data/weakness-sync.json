@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-30T01:19:53.318Z",
+  "updated_at": "2026-12-30T13:38:33.394Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -27520,7 +27520,7 @@
       "root": "kucir",
       "root_cn": "扎辫子",
       "last_wrong": "2026-12-29T04:59:48.212Z",
-      "last_review": "2026-12-29T04:59:48.212Z",
+      "last_review": "2026-12-30T13:37:39.051Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -27529,7 +27529,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "sawo matang": {
       "word": "sawo matang",
@@ -27672,7 +27672,7 @@
       "root": "lonjong",
       "root_cn": "椭圆",
       "last_wrong": "2026-12-29T05:00:09.930Z",
-      "last_review": "2026-12-29T05:00:09.930Z",
+      "last_review": "2026-12-30T13:37:41.429Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -27681,7 +27681,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "bulat": {
       "word": "bulat",
@@ -28417,7 +28417,7 @@
       "root": "gulat",
       "root_cn": "摔跤；扭打",
       "last_wrong": "2026-12-29T05:01:01.844Z",
-      "last_review": "2026-12-29T05:01:01.844Z",
+      "last_review": "2026-12-30T13:37:48.051Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -28426,7 +28426,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "panahan": {
       "word": "panahan",
@@ -28703,7 +28703,7 @@
       "root": "suci",
       "root_cn": "神圣；洁净",
       "last_wrong": "2026-12-29T05:01:11.127Z",
-      "last_review": "2026-12-29T05:01:11.127Z",
+      "last_review": "2026-12-30T13:37:52.031Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -28712,7 +28712,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "keramat": {
       "word": "keramat",
@@ -29981,13 +29981,13 @@
     "keterangan": {
       "word": "keterangan",
       "status": "active",
-      "updated_at": "2026-12-23T02:21:25.341Z",
+      "updated_at": "2026-12-30T13:38:03.677Z",
       "display": "keterangan",
       "cn": "说明；信息；注释",
       "root": "terang",
       "root_cn": "明亮；清楚",
-      "last_wrong": "2026-12-19T04:14:15.186Z",
-      "last_review": "2026-12-23T02:21:25.299Z",
+      "last_wrong": "2026-12-30T13:38:03.677Z",
+      "last_review": "2026-12-30T13:38:03.677Z",
       "source": "每日学习阅读",
       "source_date": "2026-11-30",
       "session": "08:00",
@@ -29997,8 +29997,8 @@
         "manual_unknown",
         "quick_wrong"
       ],
-      "wrong_count": 1,
-      "right_streak": 2
+      "wrong_count": 2,
+      "right_streak": 0
     },
     "penyimpanan": {
       "word": "penyimpanan",
@@ -30899,7 +30899,7 @@
       "root": "serang",
       "root_cn": "攻击",
       "last_wrong": "2026-12-29T05:00:26.746Z",
-      "last_review": "2026-12-29T05:00:26.746Z",
+      "last_review": "2026-12-30T13:37:46.032Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -30908,7 +30908,7 @@
         "quick_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 0
+      "right_streak": 1
     },
     "penanganan": {
       "word": "penanganan",
@@ -33331,18 +33331,17 @@
       "root": "minat",
       "root_cn": "兴趣；意愿",
       "last_wrong": "2026-12-20T13:40:50.439Z",
-      "last_review": "2026-12-23T02:21:13.266Z",
+      "last_review": "2026-12-30T13:37:56.433Z",
       "source": "泛读",
       "source_date": "2026-11-05",
       "session": "08:00",
       "reasons": [
         "manual_unknown",
         "lesson_wrong",
-        "memory_fuzzy",
-        "quick_wrong"
+        "memory_fuzzy"
       ],
       "wrong_count": 5,
-      "right_streak": 2
+      "right_streak": 3
     },
     "mahir": {
       "word": "mahir",
@@ -34120,7 +34119,7 @@
       "cn": "管理者；负责组织的人",
       "root": "urus",
       "root_cn": "处理；管理",
-      "last_review": "2026-12-23T02:21:55.853Z",
+      "last_review": "2026-12-30T13:38:10.620Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-19",
       "session": "08:00",
@@ -34128,25 +34127,27 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 2
+      "right_streak": 3
     },
     "barulah": {
       "word": "barulah",
       "status": "active",
-      "updated_at": "2026-12-23T02:21:42.832Z",
+      "updated_at": "2026-12-30T13:38:22.840Z",
       "display": "barulah",
       "cn": "这才；然后才",
       "root": "baru",
       "root_cn": "才；新",
-      "last_review": "2026-12-23T02:21:42.779Z",
+      "last_wrong": "2026-12-30T13:38:22.840Z",
+      "last_review": "2026-12-30T13:38:22.840Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-19",
       "session": "08:00",
       "reasons": [
-        "manual_unknown"
+        "manual_unknown",
+        "quick_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 2
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "pemandu": {
       "word": "pemandu",
@@ -34156,7 +34157,7 @@
       "cn": "向导；引导者",
       "root": "pandu",
       "root_cn": "引导",
-      "last_review": "2026-12-23T02:21:46.047Z",
+      "last_review": "2026-12-30T13:38:16.434Z",
       "source": "每日学习高频句子",
       "source_date": "2026-12-19",
       "session": "08:00",
@@ -34164,7 +34165,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 2
+      "right_streak": 3
     },
     "teras": {
       "word": "teras",
@@ -34317,6 +34318,7 @@
       "cn": "消退；减弱；平息",
       "root": "reda",
       "root_cn": "减弱；平息",
+      "last_review": "2026-12-30T13:37:12.832Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-29",
       "session": "08:00",
@@ -34324,7 +34326,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 0
+      "right_streak": 1
     }
   }
 }
