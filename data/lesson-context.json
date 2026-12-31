@@ -3,19 +3,19 @@
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
     "date": "2026-12-31",
-    "session": "am",
-    "time": "08:00",
+    "session": "pm",
+    "time": "18:00",
     "day": 132
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-30T14:01:09.140Z",
-    "lesson_watermark": "2026-12-30 18:00",
-    "index_updated": "2026-12-30",
-    "runtime_hash": "6bff37fc7f97d363becfbbab4b57ebf6678f94ece64924232ffa7a2157e4be63",
-    "index_hash": "d7d74547fd969bb16016797b2863eaa80872acd34364dec35643b00313fecb44",
+    "runtime_generated_at": "2026-12-31T00:28:17.900Z",
+    "lesson_watermark": "2026-12-31 08:00",
+    "index_updated": "2026-12-31",
+    "runtime_hash": "1cb56338273abbfbf3e14c93432f6a98bfbd857cc350bdf973fcb3ffb9f18c35",
+    "index_hash": "a8adb09f4f953e3f9f1d2f5ec607a9cde1827dda0d6dd5677c6822fb53150779",
     "rules_hash": "043cf6c574751514a54238d4bad8ea44dea804c51ebe4a32cc3a805cfd8fd7a2"
   },
   "schema": {
@@ -50,12 +50,12 @@
   "candidates": {
     "new_dont": [
       [
-        "kasihan",
-        "真可怜；心疼"
+        "ngalah",
+        "让步；退一步（口语）"
       ],
       [
-        "mikirin",
-        "一直想着；操心（口语）"
+        "plong",
+        "心里舒坦了；松了口气"
       ]
     ],
     "new_fuzzy": [],
@@ -2911,6 +2911,16 @@
         "复印（外来词）"
       ],
       [
+        "kasihan",
+        2,
+        0,
+        "",
+        "",
+        "真可怜；心疼",
+        "kasih",
+        "爱；怜爱"
+      ],
+      [
         "kelurahan",
         2,
         0,
@@ -3009,6 +3019,16 @@
         "发冷发热；浑身不舒服",
         "meriang",
         "发冷发热"
+      ],
+      [
+        "mikirin",
+        2,
+        0,
+        "",
+        "",
+        "一直想着；操心（口语；正式：memikirkan）",
+        "pikir",
+        "想；思考"
       ],
       [
         "nebeng",
@@ -9812,6 +9832,21 @@
         "lebay",
         "salut"
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "session": "am",
+      "review_core": [
+        "keterangan",
+        "terang",
+        "suci",
+        "benerin",
+        "gampang"
+      ],
+      "new_words": [
+        "kasihan",
+        "mikirin"
+      ]
     }
   ],
   "previous_pm": {
@@ -9826,7 +9861,60 @@
       "sering"
     ]
   },
-  "same_day_am": null,
+  "same_day_am": {
+    "date": "2026-12-31",
+    "vocab": [
+      [
+        "kasihan",
+        "真可怜；心疼",
+        "what a pity; feel sorry for",
+        "kasih",
+        "爱；怜爱"
+      ],
+      [
+        "mikirin",
+        "一直想着；操心（口语；正式：memikirkan）",
+        "keep thinking about; worry about (informal)",
+        "pikir",
+        "想；思考"
+      ],
+      [
+        "barulah",
+        "这才；然后才",
+        "only then; not until then",
+        "baru",
+        "才；新"
+      ],
+      [
+        "berbagai",
+        "各种；多种多样的",
+        "various; all kinds of",
+        "bagai",
+        "种类；方式"
+      ],
+      [
+        "seberang",
+        "对面；彼岸",
+        "across; opposite side",
+        "seberang",
+        "对面；另一边"
+      ],
+      [
+        "peralatan",
+        "设备；用具（成套的）",
+        "equipment; tools; gear",
+        "alat",
+        "工具；器具"
+      ]
+    ],
+    "review_vocab": [
+      "keterangan",
+      "terang",
+      "suci",
+      "benerin",
+      "gampang"
+    ]
+  },
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"

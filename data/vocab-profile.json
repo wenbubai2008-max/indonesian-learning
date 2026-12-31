@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-30T14:01:09.356Z",
+  "generated_at": "2026-12-31T00:28:24.533Z",
   "source_updated_at": "2026-12-30T13:38:33.394Z",
   "personal_bank": {
     "total": 1678,
@@ -9,9 +9,9 @@
     "excluded": 102
   },
   "pre_taught_mastered": 330,
-  "taught_total": 1344,
+  "taught_total": 1346,
   "confirmed_mastered": 313,
-  "needs_reinforcement": 929,
+  "needs_reinforcement": 931,
   "excluded_from_training": 102,
   "unverified": 0,
   "mastery_percent": 23.3,
@@ -30,7 +30,7 @@
       "use": 706,
       "fast": 51,
       "recognize": 99,
-      "none": 124
+      "none": 126
     }
   },
   "focus_total": 863,

@@ -10578,16 +10578,16 @@ window.DAILY_VOCAB_DB = [
     "en": "various; a variety of",
     "root": "bagai",
     "root_cn": "种类；方式",
-    "example": "Tim menyiapkan berbagai contoh balasan; dengan demikian, staf baru lebih mudah memilih kalimat yang sopan.",
-    "example_cn": "团队准备了各种回复范例；这样一来，新员工就更容易选出礼貌的句子。",
+    "example": "Warga ikut berpartisipasi dalam berbagai kegiatan di taman kota.",
+    "example_cn": "居民们一起参加了城市公园里的各种活动。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-14 08:00",
-    "last_seen": "2026-12-24 18:00",
+    "last_seen": "2026-12-31 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -10595,12 +10595,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-09-14",
       "2026-10-31",
-      "2026-12-24"
+      "2026-12-24",
+      "2026-12-31"
     ],
     "lesson_occurrences": [
       "2026-09-14 08:00",
       "2026-10-31 08:00",
-      "2026-12-24 18:00"
+      "2026-12-24 18:00",
+      "2026-12-31 08:00"
     ]
   },
   {
@@ -11527,21 +11529,23 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "口语"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-16 08:00",
-    "last_seen": "2026-11-16 08:00",
+    "last_seen": "2026-12-31 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-09-16",
       "2026-11-02",
-      "2026-11-16"
+      "2026-11-16",
+      "2026-12-31"
     ],
     "lesson_occurrences": [
       "2026-09-16 08:00",
       "2026-11-02 08:00",
-      "2026-11-16 08:00"
+      "2026-11-16 08:00",
+      "2026-12-31 08:00"
     ]
   },
   {
@@ -13177,19 +13181,21 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "口语"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-20 08:00",
-    "last_seen": "2026-11-06 08:00",
+    "last_seen": "2026-12-31 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-09-20",
-      "2026-11-06"
+      "2026-11-06",
+      "2026-12-31"
     ],
     "lesson_occurrences": [
       "2026-09-20 08:00",
-      "2026-11-06 08:00"
+      "2026-11-06 08:00",
+      "2026-12-31 08:00"
     ]
   },
   {
@@ -22220,23 +22226,25 @@ window.DAILY_VOCAB_DB = [
     "en": "the other side; opposite",
     "root": "seberang",
     "root_cn": "对面；另一边",
-    "example": "Toko roti itu ada di seberang jalan, tepat di depan halte.",
-    "example_cn": "那家面包店在马路对面，正对着车站。",
+    "example": "Museum kecil di seberang jalan itu menyimpan banyak sejarah kota.",
+    "example_cn": "马路对面那座小博物馆保存着许多城市历史。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-13 08:00",
-    "last_seen": "2026-10-13 08:00",
+    "last_seen": "2026-12-31 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-13"
+      "2026-10-13",
+      "2026-12-31"
     ],
     "lesson_occurrences": [
-      "2026-10-13 08:00"
+      "2026-10-13 08:00",
+      "2026-12-31 08:00"
     ]
   },
   {
@@ -22557,23 +22565,25 @@ window.DAILY_VOCAB_DB = [
     "en": "equipment; set of tools",
     "root": "alat",
     "root_cn": "工具；器具",
-    "example": "Semua peralatan masak sudah saya bawa ke dapur umum.",
-    "example_cn": "所有炊具我都已经带到公共厨房了。",
+    "example": "Semua peralatan olahraga di gudang itu membantu melatih kekuatan kaki.",
+    "example_cn": "储藏间里的所有运动器材都有助于锻炼腿部力量。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-14 08:00",
-    "last_seen": "2026-10-14 08:00",
+    "last_seen": "2026-12-31 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-14"
+      "2026-10-14",
+      "2026-12-31"
     ],
     "lesson_occurrences": [
-      "2026-10-14 08:00"
+      "2026-10-14 08:00",
+      "2026-12-31 08:00"
     ]
   },
   {
@@ -27882,17 +27892,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-28 08:00",
-    "last_seen": "2026-10-28 08:00",
+    "last_seen": "2026-12-31 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-28"
+      "2026-10-28",
+      "2026-12-31"
     ],
     "lesson_occurrences": [
-      "2026-10-28 08:00"
+      "2026-10-28 08:00",
+      "2026-12-31 08:00"
     ]
   },
   {
@@ -32239,17 +32251,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-09 08:00",
-    "last_seen": "2026-11-09 08:00",
+    "last_seen": "2026-12-31 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-11-09"
+      "2026-11-09",
+      "2026-12-31"
     ],
     "lesson_occurrences": [
-      "2026-11-09 08:00"
+      "2026-11-09 08:00",
+      "2026-12-31 08:00"
     ]
   },
   {
@@ -34852,19 +34866,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "百沙基寺是巴厘岛印度教徒的圣地，所以游客必须围上纱笼布，举止要得体。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-11-15 18:00",
-    "last_seen": "2026-11-15 18:00",
+    "last_seen": "2026-12-31 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-11-15"
+      "2026-11-15",
+      "2026-12-31"
     ],
     "lesson_occurrences": [
-      "2026-11-15 18:00"
+      "2026-11-15 18:00",
+      "2026-12-31 08:00"
     ]
   },
   {
@@ -37279,23 +37297,27 @@ window.DAILY_VOCAB_DB = [
     "en": "only then",
     "root": "baru",
     "root_cn": "才；新",
-    "example": "Setelah semua peserta datang, barulah pemandu membuka pintu.",
-    "example_cn": "所有参加者都到齐后，导游才开门。",
+    "example": "Setelah bekerja sebulan penuh, barulah dia menerima pendapatan pertamanya.",
+    "example_cn": "整整工作了一个月后，他才拿到第一笔收入。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-12-19 18:00",
-    "last_seen": "2026-12-19 18:00",
+    "last_seen": "2026-12-31 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-12-19"
+      "2026-12-19",
+      "2026-12-31"
     ],
     "lesson_occurrences": [
-      "2026-12-19 18:00"
+      "2026-12-19 18:00",
+      "2026-12-31 08:00"
     ]
   },
   {
@@ -37821,6 +37843,56 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-30 18:00"
+    ]
+  },
+  {
+    "word": "kasihan",
+    "cn": "真可怜；心疼",
+    "en": "what a pity; feel sorry for",
+    "root": "kasih",
+    "root_cn": "爱；怜爱",
+    "example": "Kasihan warga di desa itu karena rumah mereka terkena bencana alam.",
+    "example_cn": "真心疼那个村子的居民，因为他们的房子遭遇了自然灾害。",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-31 08:00",
+    "last_seen": "2026-12-31 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-31"
+    ],
+    "lesson_occurrences": [
+      "2026-12-31 08:00"
+    ]
+  },
+  {
+    "word": "mikirin",
+    "cn": "一直想着；操心（口语；正式：memikirkan）",
+    "en": "keep thinking about; worry about (informal)",
+    "root": "pikir",
+    "root_cn": "想；思考",
+    "example": "Udah, jangan mikirin masalah itu terus, nanti kamu susah tidur.",
+    "example_cn": "好啦，别老想着那个问题了，不然你待会儿不好睡。（udah = sudah）",
+    "categories": [
+      "每日学习",
+      "08:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-31 08:00",
+    "last_seen": "2026-12-31 08:00",
+    "sessions": [
+      "08:00"
+    ],
+    "dates": [
+      "2026-12-31"
+    ],
+    "lesson_occurrences": [
+      "2026-12-31 08:00"
     ]
   }
 ];
