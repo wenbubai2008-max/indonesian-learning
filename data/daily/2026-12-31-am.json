@@ -1,0 +1,370 @@
+{
+  "date": "2026-12-31",
+  "session": "am",
+  "time": "08:00",
+  "day": 132,
+  "title": "08:00 早课｜Belanja Malam Tahun Baru · 跨年夜采购小插曲",
+  "vocab": [
+    {
+      "word": "kasihan",
+      "display": "kasihan",
+      "audio_text": "kasihan",
+      "cn": "真可怜；心疼",
+      "en": "what a pity; feel sorry for",
+      "root": "kasih",
+      "root_cn": "爱；怜爱",
+      "formation": "源自词根 kasih（爱、怜爱）+ -an。常用搭配：kasihan dia、merasa kasihan、kasihan banget。",
+      "example": "Kasihan warga di desa itu karena rumah mereka terkena bencana alam.",
+      "example_cn": "真心疼那个村子的居民，因为他们的房子遭遇了自然灾害。",
+      "synonym_note": "kasihan 侧重替对方难过、心疼，语气亲近；iba 偏书面语的同情怜悯。",
+      "is_oral_new": false
+    },
+    {
+      "word": "mikirin",
+      "display": "mikirin",
+      "audio_text": "mikirin",
+      "cn": "一直想着；操心（口语；正式：memikirkan）",
+      "en": "keep thinking about; worry about (informal)",
+      "root": "pikir",
+      "root_cn": "想；思考",
+      "formation": "口语主动形（源自词根 pikir，正式主动形 memikirkan，口语被动 dipikirin）。搭配：mikirin kerjaan、jangan mikirin terus。",
+      "example": "Udah, jangan mikirin masalah itu terus, nanti kamu susah tidur.",
+      "example_cn": "好啦，别老想着那个问题了，不然你待会儿不好睡。（udah = sudah）",
+      "synonym_note": "日常聊天常说 mikirin（老想着、操心）；正式书面用 memikirkan。",
+      "everyday": "日常口语说 mikirin；正式书面用 memikirkan。",
+      "is_oral_new": false
+    },
+    {
+      "word": "barulah",
+      "display": "barulah",
+      "audio_text": "barulah",
+      "cn": "这才；然后才",
+      "en": "only then; not until then",
+      "root": "baru",
+      "root_cn": "才；新",
+      "formation": "baru + 强调后缀 -lah，常放在两个动作衔接处。搭配：setelah selesai, barulah…、barulah mengerti。",
+      "example": "Setelah bekerja sebulan penuh, barulah dia menerima pendapatan pertamanya.",
+      "example_cn": "整整工作了一个月后，他才拿到第一笔收入。",
+      "synonym_note": "barulah 比单用 baru 更强调“直到那时才……”，多见于书面或讲故事。",
+      "is_oral_new": false
+    },
+    {
+      "word": "berbagai",
+      "display": "berbagai",
+      "audio_text": "berbagai",
+      "cn": "各种；多种多样的",
+      "en": "various; all kinds of",
+      "root": "bagai",
+      "root_cn": "种类；方式",
+      "formation": "ber- + bagai，后接复数或集合含义的名词。搭配：berbagai cara、berbagai jenis、berbagai kegiatan。",
+      "example": "Warga ikut berpartisipasi dalam berbagai kegiatan di taman kota.",
+      "example_cn": "居民们一起参加了城市公园里的各种活动。",
+      "synonym_note": "berbagai 与 bermacam-macam 意思相近，前者稍简洁；前面不加 banyak。",
+      "is_oral_new": false
+    },
+    {
+      "word": "seberang",
+      "display": "seberang",
+      "audio_text": "seberang",
+      "cn": "对面；彼岸",
+      "en": "across; opposite side",
+      "root": "seberang",
+      "root_cn": "对面；另一边",
+      "formation": "基础名词/方位词。搭配：di seberang jalan、seberang rumah、menyeberang jalan（过马路）。",
+      "example": "Museum kecil di seberang jalan itu menyimpan banyak sejarah kota.",
+      "example_cn": "马路对面那座小博物馆保存着许多城市历史。",
+      "synonym_note": "seberang 指隔着马路、河等对面的位置；di depan 只是“在前面”，不一定隔着路。",
+      "is_oral_new": false
+    },
+    {
+      "word": "peralatan",
+      "display": "peralatan",
+      "audio_text": "peralatan",
+      "cn": "设备；用具（成套的）",
+      "en": "equipment; tools; gear",
+      "root": "alat",
+      "root_cn": "工具；器具",
+      "formation": "per- + alat + -an（表成套器具或设备）。搭配：peralatan masak、peralatan kantor、peralatan olahraga。",
+      "example": "Semua peralatan olahraga di gudang itu membantu melatih kekuatan kaki.",
+      "example_cn": "储藏间里的所有运动器材都有助于锻炼腿部力量。",
+      "synonym_note": "peralatan 指成套或总称的设备、用具；alat 多指单件具体工具。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "barulah",
+    "berbagai",
+    "seberang",
+    "peralatan"
+  ],
+  "review_vocab": [
+    "keterangan",
+    "terang",
+    "suci",
+    "benerin",
+    "gampang"
+  ],
+  "sentences": [
+    {
+      "text": "Sori, aku nggak jadi ikut belanja pagi ini, soalnya masih harus benerin laporan.",
+      "cn": "抱歉，我今天早上没法一起去买东西了，因为还得修改报告。（sori = maaf，nggak = tidak，soalnya = karena，benerin = memperbaiki）"
+    },
+    {
+      "text": "Mending kita masak bareng di rumah daripada antre lama di luar.",
+      "cn": "我们不如在家一起做饭，总比在外面排长队好。（mending = lebih baik，bareng = bersama）"
+    },
+    {
+      "text": "Tolong cek keterangan di invoice ini, angkanya belum begitu jelas.",
+      "cn": "请核对一下这张发票上的说明，数字还不太清楚。"
+    },
+    {
+      "text": "Niat yang suci dan jujur membuat kehidupan terasa lebih tenang.",
+      "cn": "纯洁而真诚的心意会让生活感觉更平静。"
+    },
+    {
+      "text": "Soal masak itu gampang kok, kamu nggak usah mikirin itu dulu.",
+      "cn": "做饭的事很简单啦，你先不用操心这个。（kok = 语气词，nggak = tidak，mikirin = memikirkan）"
+    }
+  ],
+  "reading": {
+    "title": "Belanja Malam Tahun Baru · 跨年夜采购小插曲",
+    "text": "Kamis pagi di hari terakhir tahun ini, Tia, Bima, dan Fajar membagi tugas. Mereka sepakat memasak di rumah Tia nanti malam. Bima dan Tia pergi ke pasar di seberang kompleks. Di sana mereka membeli bahan dan berbagai peralatan masak sederhana.\n\nSaat memilih sayur, pesan Fajar masuk ke grup. Ia menulis, \"Sori, aku nggak jadi ikut belanja pagi ini, soalnya masih harus benerin laporan di kantor.\" Tia merasa kasihan. Ia membalas, \"Jangan mikirin belanjaan dulu, fokus kerja dulu aja. Makanan malam ini gampang dimasak, kok.\"\n\nDi dekat pintu pasar, seorang penjual memberi keterangan bahwa beberapa toko tutup lebih awal sore nanti. Setelah semua barang dibayar, barulah Bima dan Tia pulang. Hujan semalam sudah berhenti dan langit tampak terang. Mereka berjalan sambil membawa dua tas belanja besar.",
+    "cn": "今年最后一天的周四早上，蒂娅、比马和法贾尔分好了工。他们说好今晚在蒂娅家做饭。比马和蒂娅去了小区对面的市场，在那里买了食材和各种简单的炊具。\n\n正在挑菜时，法贾尔往群里发了消息。他写道：“抱歉，我今天早上没法一起去买东西了，因为还得在公司修改报告。”蒂娅感到心疼。她回复说：“别先想着买菜的事啦，先专心工作吧。今晚的饭菜挺容易做的。”\n\n在市场门口附近，一名卖家说明今天下午有几家店会提前关门。等所有东西结完账，比马和蒂娅才动身回家。昨晚的雨已经停了，天色看起来很明亮。他们提着两个大购物袋往回走。"
+  },
+  "story": {
+    "series": "Akhir Tahun Bersama · 年末老友记",
+    "episode": 4,
+    "previously_cn": "上集回顾：雨渐渐小了下来，三人在“老据点”咖啡铺聊起跨年夜安排。一开始比马想去广场看演出，蒂娅想在家轻松吃晚饭，法贾尔提议先早点一起做饭，再看天气决定要不要出门。",
+    "next_cn": "下集预告：跨年夜晚餐终于开始准备，三人一边忙碌一边聊起这一年的趣事和新年计划。"
+  },
+  "quiz": [
+    {
+      "question": "Mengapa Fajar tidak bisa ikut berbelanja bersama Tia dan Bima pagi itu?",
+      "options": [
+        "Karena ia harus menemani keluarganya di stasiun pada pagi hari.",
+        "Karena ia masih harus menyelesaikan perbaikan laporan di kantornya.",
+        "Karena jalan di sekitar kompleksnya ditutup akibat hujan deras.",
+        "Karena ia sudah membeli semua bahan masakan di pasar semalam."
+      ],
+      "answer_index": 1,
+      "answer": "Karena ia masih harus menyelesaikan perbaikan laporan di kantornya.",
+      "explain": "B 正确：法贾尔在群里说自己还在公司修改报告，所以早上没法一起去买菜。A 的去车站陪家人、C 的道路因大雨封闭、D 的昨晚已买好食材，原文均未提及。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "店里的卖家给出了说明，说今天下午商店会提前关门。",
+      "target": "keterangan",
+      "target_cn": "说明；信息；注释",
+      "options": [
+        "Penjual di toko memberi keterangan bahwa toko tutup lebih awal sore ini.",
+        "Pembeli di toko memberi keterangan bahwa toko tutup lebih awal sore ini.",
+        "Penjual di toko memberi keterangan bahwa toko buka lebih awal sore ini.",
+        "Penjual di toko memberi alasan bahwa toko tutup lebih awal sore ini."
+      ],
+      "answer_index": 0,
+      "answer": "Penjual di toko memberi keterangan bahwa toko tutup lebih awal sore ini.",
+      "point": "keterangan（说明、信息）vs alasan（理由），penjual vs pembeli，tutup vs buka",
+      "explain": "A 正确：penjual 是卖家，memberi keterangan 是“给出说明”，tutup lebih awal sore ini 是“今天下午提前关门”。B 换成了买家（pembeli）；C 把关门说成开门（buka）；D 的 alasan 是理由，不是说明。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "真心疼他，这周他每天都要加班到很晚。",
+      "target": "kasihan",
+      "target_cn": "真可怜；心疼",
+      "options": [
+        "Hebat dia, minggu ini harus lembur terus sampai larut malam.",
+        "Kasihan dia, minggu lalu harus lembur terus sampai larut malam.",
+        "Kasihan dia, minggu ini harus lembur terus sampai larut malam.",
+        "Kasihan dia, minggu ini bisa pulang cepat tanpa lembur malam."
+      ],
+      "answer_index": 2,
+      "answer": "Kasihan dia, minggu ini harus lembur terus sampai larut malam.",
+      "point": "kasihan（真可怜、心疼）vs hebat（厉害），minggu ini vs minggu lalu，lembur terus vs pulang cepat",
+      "explain": "C 正确：kasihan dia 是“真心疼他/真可怜”，minggu ini 是“这周”，lembur terus sampai larut malam 是“一直加班到很晚”。A 的 hebat 是称赞他厉害；B 把这周说成了上周；D 说成了能早回家不用加班。"
+    }
+  ],
+  "confusable_pair": {
+    "pair_id": "near_synonym:menimpa+pukul",
+    "relation_type": "near_synonym",
+    "mode": "first",
+    "words": [
+      {
+        "word": "pukul",
+        "cn": "主动打；击打；敲（正式主动：memukul；也可表几点钟）",
+        "en": "hit; strike; beat (also: o'clock)",
+        "root": "pukul",
+        "collocations": [
+          "pukul meja",
+          "memukul bola",
+          "pukul tujuh"
+        ],
+        "core": "人或物主动挥动去敲、打；作时间词时表示“几点钟”",
+        "id_explain": "Mengenai sesuatu dengan sengaja memakai tangan atau alat; juga berarti jam."
+      },
+      {
+        "word": "menimpa",
+        "cn": "掉下来砸到；压到；（不幸）降临到",
+        "en": "fall onto; crush; befall",
+        "root": "timpa",
+        "collocations": [
+          "menimpa atap",
+          "menimpa mobil",
+          "musibah menimpa"
+        ],
+        "core": "重物从上方落下压住、砸到；也常指灾祸或倒霉事落到某人头上",
+        "id_explain": "Jatuh dari atas dan mengenai sesuatu, atau terjadi pada seseorang (biasanya musibah)."
+      }
+    ],
+    "examples": [
+      {
+        "word": "pukul",
+        "id": "Jangan pukul pintu kayu itu terlalu keras, nanti tetangga kaget.",
+        "cn": "别那么用力拍那扇木门，免得吓到邻居。"
+      },
+      {
+        "word": "menimpa",
+        "id": "Saat angin kencang semalam, cabang pohon jatuh menimpa atap rumah mereka.",
+        "cn": "昨晚刮大风时，树枝掉下来砸到了他们家的屋顶。"
+      }
+    ],
+    "memory_tip": "pukul 是主动挥手“打、敲”（正式主动形 memukul）；menimpa 是东西从上方掉下来“砸到、压到”，或倒霉事落到头上。",
+    "summary_id": "Jangan pukul rak itu keras-keras, nanti kotak besar di atasnya jatuh menimpa kursi.",
+    "summary_cn": "别那么用力敲那个架子，免得上面的大箱子掉下来砸到椅子。",
+    "checks": [
+      {
+        "question": "Jangan ___ meja itu saat kamu marah, nanti gelasnya jatuh.",
+        "options": [
+          "pukul",
+          "menimpa"
+        ],
+        "answer_index": 0,
+        "target": "pukul",
+        "explain": "这里表示主动拍打、捶桌子，用 pukul（正式主动形 memukul）。"
+      },
+      {
+        "question": "Papan besar di pinggir jalan jatuh lalu ___ sebuah mobil yang parkir.",
+        "options": [
+          "pukul",
+          "menimpa"
+        ],
+        "answer_index": 1,
+        "target": "menimpa",
+        "explain": "大牌子从上方掉下来砸中停着的车，用 menimpa。"
+      },
+      {
+        "question": "Musibah banjir minggu lalu ___ banyak warga di dekat sungai.",
+        "options": [
+          "pukul",
+          "menimpa"
+        ],
+        "answer_index": 1,
+        "target": "menimpa",
+        "explain": "灾难、不幸“降临到”某人头上，搭配用 menimpa。"
+      }
+    ]
+  },
+  "review": [
+    "三秒回想：真可怜/心疼、一直想着（口语）、这才/然后才、各种、对面、成套设备/用具，各怎么说？",
+    "易混提醒：pukul 是主动敲打（也可表几点钟），menimpa 是从上方落下砸到或遭遇不幸；keterangan 是说明信息，terang 是明亮清楚。",
+    "本周朋友沟通迁移：临时去不成用 Sori, … nggak jadi …, soalnya …；劝人换个更好做法用 Mending … daripada …。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "cn": "说明；信息；注释",
+        "id": "keterangan"
+      },
+      {
+        "cn": "明亮的；（天）亮的；清楚的",
+        "id": "terang"
+      },
+      {
+        "cn": "神圣的；（心意）纯洁的",
+        "id": "suci"
+      },
+      {
+        "cn": "修好；弄对（口语）",
+        "id": "benerin"
+      },
+      {
+        "cn": "容易（口语）",
+        "id": "gampang"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "keterangan",
+            "cn": "说明；信息；注释（名词）"
+          },
+          {
+            "id": "terang",
+            "cn": "明亮的；清楚的（形容词）"
+          }
+        ],
+        "note": "两者同源于 terang（亮、清楚）：加 ke-…-an 变成名词 keterangan，指给出的说明或信息；单用 terang 常形容光线明亮或意思清楚。"
+      },
+      {
+        "items": [
+          {
+            "id": "gampang",
+            "cn": "容易（偏口语）"
+          },
+          {
+            "id": "mudah",
+            "cn": "容易（标准/通用）"
+          }
+        ],
+        "note": "两者意思相同；日常聊天常说 gampang（如 gampang banget），正式写作、说明或书面语多用 mudah。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "kasihan",
+      "mikirin",
+      "barulah"
+    ],
+    "patterns": [
+      {
+        "pattern": "Sori, … nggak jadi …, soalnya …",
+        "cn": "抱歉，……去不成……了，因为……（口语）",
+        "example": "Sori, aku nggak jadi ikut belanja pagi ini, soalnya masih harus benerin laporan.",
+        "example_cn": "抱歉，我今天早上没法一起去买东西了，因为还得修改报告。（sori = maaf，nggak = tidak，soalnya = karena，benerin = memperbaiki）",
+        "function": "invite-change",
+        "extra_examples": [
+          {
+            "id": "Sori, aku nggak jadi mampir ke rumahmu, soalnya ban motorku bocor.",
+            "cn": "抱歉，我去不成你家了，因为我的摩托车胎爆了。（sori = maaf，nggak = tidak）"
+          },
+          {
+            "id": "Sori, kami nggak jadi ketemu sore ini, soalnya hujan turun deras banget.",
+            "cn": "抱歉，我们今天下午碰不成面了，因为雨下得特别大。"
+          }
+        ]
+      },
+      {
+        "pattern": "Mending … daripada …",
+        "cn": "……总比……好（口语）",
+        "example": "Mending kita masak bareng di rumah daripada antre lama di luar.",
+        "example_cn": "我们不如在家一起做饭，总比在外面排长队好。（mending = lebih baik，bareng = bersama）",
+        "function": "comfort-persuade",
+        "extra_examples": [
+          {
+            "id": "Mending tidur lebih awal daripada begadang nonton acara yang biasa aja.",
+            "cn": "早点睡总比熬夜看一般的节目好。（mending = lebih baik，aja = saja）"
+          },
+          {
+            "id": "Mending kita naik kereta aja daripada kejebak macet di jalan tol.",
+            "cn": "我们不如坐火车去，总比在高速公路上堵车好。（kejebak = terjebak）"
+          }
+        ]
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "friends",
+    "day_role": "variation"
+  }
+}
