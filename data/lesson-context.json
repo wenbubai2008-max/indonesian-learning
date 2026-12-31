@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2026-12-31",
-    "session": "pm",
-    "time": "18:00",
-    "day": 132
+    "date": "2027-01-01",
+    "session": "am",
+    "time": "08:00",
+    "day": 133
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-31T03:41:04.281Z",
-    "lesson_watermark": "2026-12-31 08:00",
+    "runtime_generated_at": "2026-12-31T10:34:17.781Z",
+    "lesson_watermark": "2026-12-31 18:00",
     "index_updated": "2026-12-31",
-    "runtime_hash": "a94c570a0da71a34992f63eec059ab623963409008d026e2981e504fbde6a44a",
-    "index_hash": "a8adb09f4f953e3f9f1d2f5ec607a9cde1827dda0d6dd5677c6822fb53150779",
+    "runtime_hash": "98bd9018bc5b2ac022ced0b34a19af280077b9695c264f4b37ce843457fe9796",
+    "index_hash": "63113010e69a72b9d43502953912a34f024a893a1b0f51a74ce7025566652548",
     "rules_hash": "043cf6c574751514a54238d4bad8ea44dea804c51ebe4a32cc3a805cfd8fd7a2"
   },
   "schema": {
@@ -48,16 +48,7 @@
     ]
   },
   "candidates": {
-    "new_dont": [
-      [
-        "ngalah",
-        "让步；退一步（口语）"
-      ],
-      [
-        "plong",
-        "心里舒坦了；松了口气"
-      ]
-    ],
+    "new_dont": [],
     "new_fuzzy": [],
     "review": [
       [
@@ -3051,6 +3042,16 @@
         "邀请；叫一起"
       ],
       [
+        "ngalah",
+        2,
+        0,
+        "",
+        "",
+        "让步；退一步（口语；正式：mengalah）",
+        "kalah",
+        "输；落败"
+      ],
+      [
         "ongkir",
         2,
         0,
@@ -3109,6 +3110,16 @@
         "压瘪；凹陷（硬的东西被压、被撞后凹进去）",
         "penyok",
         "凹陷；瘪"
+      ],
+      [
+        "plong",
+        2,
+        0,
+        "",
+        "",
+        "心里舒坦了；松了口气（口语；正式：lega）",
+        "plong",
+        "畅快；释怀（口语）"
       ],
       [
         "poli",
@@ -9648,32 +9659,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-12-24",
-      "session": "am",
-      "review_core": [
-        "unduh",
-        "mengunduh",
-        "menancap",
-        "usahakan",
-        "jaringan"
-      ],
-      "new_words": [
-        "tuang"
-      ]
-    },
-    {
-      "date": "2026-12-24",
-      "session": "pm",
-      "review_core": [
-        "mengenali",
-        "saat",
-        "arti",
-        "berbagai",
-        "halus"
-      ],
-      "new_words": []
-    },
-    {
       "date": "2026-12-25",
       "session": "am",
       "review_core": [
@@ -9847,74 +9832,34 @@
         "kasihan",
         "mikirin"
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "session": "pm",
+      "review_core": [
+        "menegangkan",
+        "halus",
+        "kaget"
+      ],
+      "new_words": [
+        "ngalah",
+        "plong"
+      ]
     }
   ],
   "previous_pm": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "new_words": [
-      "lebay",
-      "salut"
+      "ngalah",
+      "plong"
     ],
     "review_core": [
-      "lonjong",
-      "menyerang",
-      "sering"
+      "menegangkan",
+      "halus",
+      "kaget"
     ]
   },
-  "same_day_am": {
-    "date": "2026-12-31",
-    "vocab": [
-      [
-        "kasihan",
-        "真可怜；心疼",
-        "what a pity; feel sorry for",
-        "kasih",
-        "爱；怜爱"
-      ],
-      [
-        "mikirin",
-        "一直想着；操心（口语；正式：memikirkan）",
-        "keep thinking about; worry about (informal)",
-        "pikir",
-        "想；思考"
-      ],
-      [
-        "barulah",
-        "这才；然后才",
-        "only then; not until then",
-        "baru",
-        "才；新"
-      ],
-      [
-        "berbagai",
-        "各种；多种多样的",
-        "various; all kinds of",
-        "bagai",
-        "种类；方式"
-      ],
-      [
-        "seberang",
-        "对面；彼岸",
-        "across; opposite side",
-        "seberang",
-        "对面；另一边"
-      ],
-      [
-        "peralatan",
-        "设备；用具（成套的）",
-        "equipment; tools; gear",
-        "alat",
-        "工具；器具"
-      ]
-    ],
-    "review_vocab": [
-      "keterangan",
-      "terang",
-      "suci",
-      "benerin",
-      "gampang"
-    ]
-  },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"

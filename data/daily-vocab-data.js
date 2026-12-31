@@ -12048,28 +12048,30 @@ window.DAILY_VOCAB_DB = [
     "en": "surprised; startled",
     "root": "kaget",
     "root_cn": "吃惊；受惊",
-    "example": "Aku sempat kaget waktu jadwalnya tiba-tiba berubah.",
-    "example_cn": "时间突然改变时，我一度吓了一跳。",
+    "example": "Aku kaget pas dengar kabar itu di grup teman.",
+    "example_cn": "我在朋友群里听到那个消息时吓了一跳。（pas = saat，dengar = mendengar）",
     "categories": [
       "每日学习",
       "18:00",
       "口语",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-17 18:00",
-    "last_seen": "2026-11-04 08:00",
+    "last_seen": "2026-12-31 18:00",
     "sessions": [
       "18:00",
       "08:00"
     ],
     "dates": [
       "2026-09-17",
-      "2026-11-04"
+      "2026-11-04",
+      "2026-12-31"
     ],
     "lesson_occurrences": [
       "2026-09-17 18:00",
-      "2026-11-04 08:00"
+      "2026-11-04 08:00",
+      "2026-12-31 18:00"
     ]
   },
   {
@@ -28571,27 +28573,29 @@ window.DAILY_VOCAB_DB = [
     "en": "smooth; fine; refined, polite",
     "root": "halus",
     "root_cn": "细；滑",
-    "example": "Gunakan nada yang halus supaya pesanmu tidak membuat orang lain tersinggung.",
-    "example_cn": "请用委婉一点的语气，免得你的消息让别人觉得被冒犯。",
+    "example": "Dengan cara bicara yang halus, dia mudah mendapatkan dukungan teman.",
+    "example_cn": "靠着委婉温和的说话方式，他很容易得到朋友们的支持。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-30 08:00",
-    "last_seen": "2026-12-24 18:00",
+    "last_seen": "2026-12-31 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-10-30",
-      "2026-12-24"
+      "2026-12-24",
+      "2026-12-31"
     ],
     "lesson_occurrences": [
       "2026-10-30 08:00",
-      "2026-12-24 18:00"
+      "2026-12-24 18:00",
+      "2026-12-31 18:00"
     ]
   },
   {
@@ -33531,16 +33535,16 @@ window.DAILY_VOCAB_DB = [
     "en": "tense; nerve-racking; thrilling",
     "root": "tegang",
     "root_cn": "紧张；绷紧",
-    "example": "Musiknya menegangkan, jadi penonton menunggu sesuatu yang buruk terjadi.",
-    "example_cn": "音乐让人紧张，观众就等着看会不会出事。",
+    "example": "Pertandingan tadi menegangkan banget, pemain lawan lincah dan susah dijaga.",
+    "example_cn": "刚才那场比赛真让人紧张，对方球员很灵活，很难防住。（banget = sangat）",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 4,
+    "times_seen": 5,
     "first_seen": "2026-11-12 08:00",
-    "last_seen": "2026-12-28 08:00",
+    "last_seen": "2026-12-31 18:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -33549,13 +33553,15 @@ window.DAILY_VOCAB_DB = [
       "2026-11-12",
       "2026-12-22",
       "2026-12-25",
-      "2026-12-28"
+      "2026-12-28",
+      "2026-12-31"
     ],
     "lesson_occurrences": [
       "2026-11-12 08:00",
       "2026-12-22 18:00",
       "2026-12-25 08:00",
-      "2026-12-28 08:00"
+      "2026-12-28 08:00",
+      "2026-12-31 18:00"
     ]
   },
   {
@@ -37893,6 +37899,56 @@ window.DAILY_VOCAB_DB = [
     ],
     "lesson_occurrences": [
       "2026-12-31 08:00"
+    ]
+  },
+  {
+    "word": "ngalah",
+    "cn": "让步；退一步（口语；正式：mengalah）",
+    "en": "give in; back down; yield (informal)",
+    "root": "kalah",
+    "root_cn": "输；落败",
+    "example": "Aku pilih ngalah dulu biar obrolan kita nggak makin panjang.",
+    "example_cn": "我选择先退一步，免得我们越说越长、没完没了。（biar = supaya，nggak = tidak，makin = semakin）",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-31 18:00",
+    "last_seen": "2026-12-31 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-31"
+    ],
+    "lesson_occurrences": [
+      "2026-12-31 18:00"
+    ]
+  },
+  {
+    "word": "plong",
+    "cn": "心里舒坦了；松了口气（口语；正式：lega）",
+    "en": "relieved; unburdened (informal)",
+    "root": "plong",
+    "root_cn": "畅快；释怀（口语）",
+    "example": "Setelah masalah itu beres, rasanya jadi lebih plong.",
+    "example_cn": "那个问题解决之后，感觉心里舒坦多了。",
+    "categories": [
+      "每日学习",
+      "18:00"
+    ],
+    "times_seen": 1,
+    "first_seen": "2026-12-31 18:00",
+    "last_seen": "2026-12-31 18:00",
+    "sessions": [
+      "18:00"
+    ],
+    "dates": [
+      "2026-12-31"
+    ],
+    "lesson_occurrences": [
+      "2026-12-31 18:00"
     ]
   }
 ];
