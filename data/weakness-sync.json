@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-30T13:38:33.394Z",
+  "updated_at": "2026-12-31T02:24:06.704Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -6482,13 +6482,13 @@
     "menderita": {
       "word": "menderita",
       "status": "active",
-      "updated_at": "2026-12-29T04:15:30.779Z",
+      "updated_at": "2026-12-31T02:21:17.405Z",
       "display": "menderita",
-      "cn": "遭受(痛苦)",
+      "cn": "患有；遭受痛苦",
       "root": "derita",
       "root_cn": "痛苦；苦难",
-      "last_wrong": "2026-12-27T04:46:52.022Z",
-      "last_review": "2026-12-28T13:45:38.712Z",
+      "last_wrong": "2026-12-31T02:21:17.405Z",
+      "last_review": "2026-12-31T02:21:17.405Z",
       "source": "课程回想",
       "source_date": "2026-12-15",
       "session": "18:00",
@@ -6497,8 +6497,8 @@
         "quick_wrong",
         "lesson_wrong"
       ],
-      "wrong_count": 4,
-      "right_streak": 1
+      "wrong_count": 5,
+      "right_streak": 0
     },
     "menempel": {
       "word": "menempel",
@@ -8497,21 +8497,23 @@
     "pendapat": {
       "word": "pendapat",
       "status": "active",
-      "updated_at": "2026-12-28T14:24:09.719Z",
+      "updated_at": "2026-12-31T02:23:42.660Z",
       "display": "pendapat",
       "cn": "意见；看法",
       "root": "dapat",
       "root_cn": "得到；能够",
-      "last_review": "2026-12-28T14:24:09.695Z",
+      "last_wrong": "2026-12-31T02:23:42.660Z",
+      "last_review": "2026-12-31T02:23:42.660Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-28",
       "session": "08:00",
       "reasons": [
         "memory_fuzzy",
-        "manual_unknown"
+        "manual_unknown",
+        "quick_wrong"
       ],
-      "wrong_count": 0,
-      "right_streak": 1
+      "wrong_count": 1,
+      "right_streak": 0
     },
     "ancaman": {
       "word": "ancaman",
@@ -13064,6 +13066,7 @@
       "status": "mastered",
       "updated_at": "2026-10-14T07:00:54.415Z",
       "display": "membagi",
+      "cn": "分开 / 除以",
       "last_review": "2026-09-12T14:13:54.930Z",
       "last_mastered": "2026-09-12T14:13:54.930Z",
       "reasons": [],
@@ -23416,13 +23419,13 @@
       "root": "bongkar",
       "root_cn": "拆开；卸下；翻出",
       "last_wrong": "2026-12-29T15:42:10.578Z",
-      "last_review": "2026-12-29T15:42:10.578Z",
+      "last_review": "2026-12-31T02:21:01.600Z",
       "reasons": [
         "memory_dont",
         "quick_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 0
+      "right_streak": 1
     },
     "terima": {
       "word": "terima",
@@ -28859,13 +28862,13 @@
     "menegangkan": {
       "word": "menegangkan",
       "status": "active",
-      "updated_at": "2026-12-28T13:45:49.979Z",
+      "updated_at": "2026-12-31T02:22:20.119Z",
       "display": "menegangkan",
       "cn": "令人紧张的；惊险刺激的",
       "root": "tegang",
       "root_cn": "紧张；绷紧",
-      "last_wrong": "2026-12-27T04:47:26.984Z",
-      "last_review": "2026-12-28T13:45:49.955Z",
+      "last_wrong": "2026-12-31T02:22:20.119Z",
+      "last_review": "2026-12-31T02:22:20.119Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
@@ -28874,8 +28877,8 @@
         "automation_fail",
         "quick_wrong"
       ],
-      "wrong_count": 3,
-      "right_streak": 1
+      "wrong_count": 4,
+      "right_streak": 0
     },
     "mengharukan": {
       "word": "mengharukan",
@@ -31915,7 +31918,7 @@
       "root": "laku",
       "root_cn": "卖得出去；有销路",
       "last_wrong": "2026-12-27T04:47:01.775Z",
-      "last_review": "2026-12-28T13:45:42.431Z",
+      "last_review": "2026-12-31T02:21:50.462Z",
       "source": "每日学习阅读",
       "source_date": "2026-10-14",
       "session": "08:00",
@@ -31925,7 +31928,7 @@
         "quick_wrong"
       ],
       "wrong_count": 2,
-      "right_streak": 1
+      "right_streak": 2
     },
     "menata": {
       "word": "menata",
@@ -34175,7 +34178,7 @@
       "cn": "门廊；露台",
       "root": "teras",
       "root_cn": "门廊",
-      "last_review": "2026-12-23T14:15:53.785Z",
+      "last_review": "2026-12-31T02:23:38.537Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-20",
       "session": "08:00",
@@ -34183,7 +34186,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 2
+      "right_streak": 3
     },
     "tuang": {
       "word": "tuang",
@@ -34248,7 +34251,7 @@
       "root": "batal",
       "root_cn": "取消；作废",
       "last_wrong": "2026-12-28T14:20:00.497Z",
-      "last_review": "2026-12-28T14:24:00.248Z",
+      "last_review": "2026-12-31T02:23:56.393Z",
       "source": "课程小测",
       "source_date": "2026-12-28",
       "session": "18:00",
@@ -34256,7 +34259,7 @@
         "lesson_wrong"
       ],
       "wrong_count": 1,
-      "right_streak": 1
+      "right_streak": 2
     },
     "ketemuan": {
       "word": "ketemuan",
