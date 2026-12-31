@@ -1,0 +1,312 @@
+{
+  "date": "2026-12-31",
+  "session": "pm",
+  "time": "18:00",
+  "day": 132,
+  "title": "18:00 晚课｜Dari Grup Menegangkan Jadi Plong · 群聊紧张变舒坦",
+  "write_status": "lesson_complete",
+  "new_words": [
+    "ngalah",
+    "plong"
+  ],
+  "vocab": [
+    {
+      "word": "ngalah",
+      "display": "ngalah",
+      "audio_text": "ngalah",
+      "cn": "让步；退一步（口语；正式：mengalah）",
+      "en": "give in; back down; yield (informal)",
+      "root": "kalah",
+      "root_cn": "输；落败",
+      "formation": "口语鼻音形（词根 kalah，标准主动 mengalah，口语说 ngalah）。搭配：ngalah dulu、mau ngalah、nggak mau ngalah。",
+      "example": "Aku pilih ngalah dulu biar obrolan kita nggak makin panjang.",
+      "example_cn": "我选择先退一步，免得我们越说越长、没完没了。（biar = supaya，nggak = tidak，makin = semakin）",
+      "synonym_note": "ngalah 是日常轻松口语，常指主动让一步避免争执；正式或书面表达用 mengalah。",
+      "usage_note": "劝朋友别计较时常说：Udah, ngalah dulu aja biar cepat beres.",
+      "everyday": "日常聊天常说 ngalah；正式书面用 mengalah。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "plong",
+      "display": "plong",
+      "audio_text": "plong",
+      "cn": "心里舒坦了；松了口气（口语；正式：lega）",
+      "en": "relieved; unburdened (informal)",
+      "root": "plong",
+      "root_cn": "畅快；释怀（口语）",
+      "formation": "口语形容词，形容压在心头的事解决后轻松舒坦。搭配：rasanya plong、jadi plong banget、hati plong。",
+      "example": "Setelah masalah itu beres, rasanya jadi lebih plong.",
+      "example_cn": "那个问题解决之后，感觉心里舒坦多了。",
+      "synonym_note": "plong 语气很口语、更有“通畅痛快”的感觉；lega 通用且较中性，日常和正式场合都可以用。",
+      "usage_note": "终于把话说开后常说：Sekarang rasanya plong banget!",
+      "everyday": "口语常说 plong（心里痛快舒坦）；正式或通用用 lega。",
+      "source_group": "new",
+      "is_new": true,
+      "is_oral_new": false
+    },
+    {
+      "word": "menegangkan",
+      "display": "menegangkan",
+      "audio_text": "menegangkan",
+      "cn": "令人紧张的；惊险刺激的",
+      "en": "tense; nerve-racking; suspenseful",
+      "root": "tegang",
+      "root_cn": "紧张；绷紧",
+      "formation": "meN- + tegang + -kan（形容事物令人紧张）。搭配：suasana menegangkan、adegan menegangkan、momen menegangkan。",
+      "example": "Pertandingan tadi menegangkan banget, pemain lawan lincah dan susah dijaga.",
+      "example_cn": "刚才那场比赛真让人紧张，对方球员很灵活，很难防住。（banget = sangat）",
+      "synonym_note": "menegangkan 形容局面、气氛或电影“令人紧张”；tegang 形容人感到紧张或关系绷着；反义常用 santai。",
+      "usage_note": "形容群聊、比赛或电影氛围让人屏住呼吸时说：Suasananya menegangkan banget.",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "halus",
+      "display": "halus",
+      "audio_text": "halus",
+      "cn": "细腻的；光滑的；（说话、语气）委婉温和",
+      "en": "smooth; fine; gentle/tactful (in speech)",
+      "root": "halus",
+      "root_cn": "细；滑；温和",
+      "formation": "基础形容词，既形容质地细腻光滑，也形容语气委婉。搭配：cara yang halus、bahasanya halus、kulit halus。",
+      "example": "Dengan cara bicara yang halus, dia mudah mendapatkan dukungan teman.",
+      "example_cn": "靠着委婉温和的说话方式，他很容易得到朋友们的支持。",
+      "synonym_note": "halus 既可指质地细滑，也可指说话委婉得体；lembut 多指声音或质感柔和，形容语气温和时两者常可互换。",
+      "usage_note": "提醒对方委婉开口时可以说：Coba sampaikan dengan cara yang halus.",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "kaget",
+      "display": "kaget",
+      "audio_text": "kaget",
+      "cn": "吓一跳；吃惊",
+      "en": "surprised; startled; shocked",
+      "root": "kaget",
+      "root_cn": "吃惊；受惊",
+      "formation": "常用口语/通用形容词，表达突然受惊或感到意外。搭配：kaget banget、bikin kaget、nggak usah kaget。",
+      "example": "Aku kaget pas dengar kabar itu di grup teman.",
+      "example_cn": "我在朋友群里听到那个消息时吓了一跳。（pas = saat，dengar = mendengar）",
+      "synonym_note": "kaget 偏日常口语的“突然吓一跳、没想到”；terkejut 意思相近，多用于书面语或偏正式叙述。",
+      "usage_note": "突然听到意外消息时常说：Wah, aku kaget banget!",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Sore ini kamu dan Dina ngobrol sebelum acara kumpul akhir tahun grup bulu tangkis kalian. Tadi siang di grup, obrolan sempat panas karena Yoga cuma mau kafe yang cukup mahal. Sebelum berangkat bareng, kalian membahas situasinya agar malam ini tetap enak.",
+    "cn": "今天下午，在你们羽毛球小组的年末聚会前，你和迪娜聊了起来。今天中午在群里，因为约加只想要那家挺贵的咖啡馆，聊天一度有点火药味。一起出发前，你们聊了下情况，好让今晚过得舒坦。"
+  },
+  "dialogue": {
+    "title": "Obrolan Sebelum Berangkat · 出发前聊几句",
+    "lines": [
+      {
+        "speaker": "Dina",
+        "id": "Eh, baca chat grup tadi siang nggak? Suasananya langsung menegangkan banget ya.",
+        "cn": "哎，你看了中午群里的聊天吗？气氛一下子变得特别紧张啊。（nggak = tidak，banget = sangat）"
+      },
+      {
+        "speaker": "你",
+        "id": "Iya, aku juga kaget! Kirain Yoga cuma ngeduluin maunya sendiri.",
+        "cn": "是啊，我也吓了一跳！我还以为约加只顾着先按自己的想法来呢。（kirain = mengira，ngeduluin = mendahulukan）"
+      },
+      {
+        "speaker": "Dina",
+        "id": "Mungkin tadi obrolannya udah kelewat panas, tapi kita perlu cari jalan tengah.",
+        "cn": "可能刚才聊得有点过于激烈了，但我们得找个折中办法。（udah = sudah，kelewat = terlalu/过于）"
+      },
+      {
+        "speaker": "你",
+        "id": "Aku setuju, tapi kita harus ngomong pakai cara yang halus biar dia nggak tersinggung.",
+        "cn": "我同意，不过我们得用委婉点的方式说，免得冒犯他。（ngomong = berbicara，pakai = memakai，biar = supaya，nggak = tidak）"
+      },
+      {
+        "speaker": "Dina",
+        "id": "Eh, bentar! Yoga barusan chat aku, katanya dia mau ngalah soal tempat.",
+        "cn": "哎，等一下！约加刚才给我发消息，说他愿意在地点这事上让步。（bentar = sebentar，barusan = baru saja，ngalah = mengalah）"
+      },
+      {
+        "speaker": "你",
+        "id": "Masa sih? Kok tiba-tiba?",
+        "cn": "不会吧？怎么这么突然？（masa sih = 不会吧，kok = 怎么）"
+      },
+      {
+        "speaker": "Dina",
+        "id": "Dia lagi capek kejar target akhir tahun, jadi nadanya tadi agak kaku.",
+        "cn": "他最近赶年底指标累坏了，所以刚才说话语气有点生硬。（lagi = sedang）"
+      },
+      {
+        "speaker": "你",
+        "id": "Wah, akhirnya plong juga!",
+        "cn": "哇，心里终于舒坦了！（plong = lega）"
+      },
+      {
+        "speaker": "Dina",
+        "id": "Iya, suasana grup juga mulai membaik setelah dia minta maaf.",
+        "cn": "是啊，他道歉之后，群里的气氛也开始好转了。"
+      },
+      {
+        "speaker": "你",
+        "id": "Mending kita pilih warung biasa aja daripada menghabiskan banyak uang di kafe mahal.",
+        "cn": "我们不如选一家普通小馆子，总比在贵咖啡馆花掉很多钱好。（mending = lebih baik，aja = saja）"
+      }
+    ],
+    "twist": 4,
+    "practice": {
+      "role": "你",
+      "lines": [
+        {
+          "speaker": "Dina",
+          "id": "Kamu udah lihat chat grup? Tadi suasananya menegangkan banget.",
+          "cn": "你看到群聊了吗？刚才气氛特别紧张。（udah = sudah，banget = sangat）"
+        },
+        {
+          "speaker": "你",
+          "id": "Udah, kaget juga. Tapi kita ajak ngobrol baik-baik aja.",
+          "cn": "看了，我也吓一跳。不过我们好好跟他说就行。（udah = sudah，ngobrol = mengobrol，aja = saja）",
+          "intent_cn": "说已经看了而且挺吃惊，提议好好沟通",
+          "keywords": [
+            "kaget",
+            "ajak ngobrol",
+            "baik-baik"
+          ]
+        },
+        {
+          "speaker": "Dina",
+          "id": "Barusan Yoga chat aku. Katanya dia mau ngalah soal kafe itu.",
+          "cn": "刚才约加给我发消息了。他说那家咖啡馆的事他愿意让步。（barusan = baru saja，ngalah = mengalah）"
+        },
+        {
+          "speaker": "你",
+          "id": "Masa sih? Tadinya aku kira dia nggak mau mundur.",
+          "cn": "不会吧？我还以为他不肯退让呢。（masa sih = 不会吧，nggak = tidak）",
+          "intent_cn": "表示意外，说原本以为对方不会退让",
+          "keywords": [
+            "Masa sih?",
+            "kira",
+            "mundur"
+          ]
+        },
+        {
+          "speaker": "Dina",
+          "id": "Dia ternyata lagi capek kejar target kantor, jadi salah nada.",
+          "cn": "原来他最近赶公司指标太累了，所以刚才语气没把握好。（lagi = sedang）"
+        },
+        {
+          "speaker": "你",
+          "id": "Syukurlah, jadi plong! Mending ke warung biasa daripada kafe mahal.",
+          "cn": "谢天谢地，心里舒坦了！不如去普通小馆子，总比贵咖啡馆强。（plong = lega，mending = lebih baik）",
+          "intent_cn": "表达松了口气，提议去普通小馆子而不是贵咖啡馆",
+          "keywords": [
+            "plong",
+            "Mending",
+            "daripada"
+          ]
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "prompt_id": "Eh, ada update lagi. Warung biasa yang kita mau ternyata penuh malam ini karena ramai banget. Terus Yoga nawarin pesan makanan ke rumahku aja. Gimana menurutmu?",
+      "task": "新情况：普通小馆子今晚客满，约加提议改点外卖去迪娜家聚。请回应：同意改去迪娜家点外卖、提醒先委婉问其他朋友，并说这样比排队更轻松舒坦。",
+      "hints": [
+        "Aku setuju",
+        "cara yang halus",
+        "Mending santai"
+      ],
+      "frame": "Aku setuju …… aja. Tapi kita …… dulu. Mending …… daripada …….",
+      "reference_answer": "Aku setuju pesan makanan ke rumahmu aja. Tapi kita tanya teman lain pakai cara yang halus dulu. Mending santai di rumah daripada capek antre lama, jadi semua bisa plong.",
+      "reference_cn": "我同意点外卖去你家就好。不过我们先用委婉的方式问问其他朋友。在家轻松待着总比累着排长队好，这样大家都能舒舒坦坦的。（aja = saja，pakai = memakai，mending = lebih baik，plong = lega）"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "target": "ngalah",
+        "prompt": "Maya dan kakaknya berbeda pendapat soal tempat makan keluarga. Agar tidak ribut lebih lama, Maya memilih ___ dulu.",
+        "options": [
+          "marah",
+          "protes",
+          "ngalah",
+          "lupa"
+        ],
+        "answer_index": 2,
+        "answer": "ngalah",
+        "explain": "C 正确：为了不再吵下去而主动退一步用 ngalah（正式 mengalah）。其余三项分别是生气、抗议、忘记。"
+      },
+      {
+        "type": "choice",
+        "target": "halus",
+        "prompt": "Kalau ingin mengingatkan teman tentang kesalahannya, sebaiknya kita bicara dengan cara yang ___ supaya dia tidak tersinggung.",
+        "options": [
+          "kasar",
+          "halus",
+          "keras",
+          "cepat"
+        ],
+        "answer_index": 1,
+        "answer": "halus",
+        "explain": "B 正确：劝朋友免得冒犯他，用 cara yang halus（委婉温和的方式）。kasar 粗鲁，keras 强硬，cepat 快。"
+      },
+      {
+        "type": "fill",
+        "target": "plong",
+        "prompt": "填空：Setelah semua kesalahpahaman dijelaskan, hatiku terasa jauh lebih ___.（心里舒坦了；松了口气，口语）",
+        "answer": "plong",
+        "explain": "plong 是口语形容词，表示心头重担放下后的舒坦感；正式或通用可用 lega。"
+      },
+      {
+        "type": "order",
+        "target": "menegangkan",
+        "prompt": "按照中文排列：刚才群里的气氛非常令人紧张。",
+        "tokens": [
+          "Suasana",
+          "di",
+          "grup",
+          "tadi",
+          "sangat",
+          "menegangkan."
+        ],
+        "answer": "Suasana di grup tadi sangat menegangkan.",
+        "answer_cn": "刚才群里的气氛非常令人紧张。",
+        "explain": "menegangkan 形容气氛“令人紧张”，不同于人感到紧张的 tegang；sangat 放在其前修饰。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "ngalah",
+      "plong",
+      "menegangkan"
+    ],
+    "patterns": [
+      {
+        "pattern": "Mending … daripada …",
+        "cn": "……总比……好（口语）",
+        "example": "Mending kita pilih warung biasa aja daripada menghabiskan banyak uang di kafe mahal.",
+        "example_cn": "我们不如选一家普通小馆子，总比在贵咖啡馆花掉很多钱好。（mending = lebih baik，aja = saja）",
+        "function": "comfort-persuade"
+      },
+      {
+        "pattern": "Aku setuju, tapi …",
+        "cn": "我同意，不过……",
+        "example": "Aku setuju, tapi kita harus ngomong pakai cara yang halus biar dia nggak tersinggung.",
+        "example_cn": "我同意，不过我们得用委婉点的方式说，免得冒犯他。（ngomong = berbicara，pakai = memakai，biar = supaya，nggak = tidak）",
+        "function": "agree-disagree"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "friends",
+    "day_role": "variation"
+  }
+}
