@@ -1,0 +1,384 @@
+{
+  "date": "2027-01-01",
+  "session": "am",
+  "time": "08:00",
+  "day": 133,
+  "title": "08:00 早课｜Makan Malam Tahun Baru · 跨年夜晚餐聊新年",
+  "vocab": [
+    {
+      "word": "tabrak",
+      "display": "tabrak",
+      "audio_text": "tabrak",
+      "cn": "撞；撞上",
+      "en": "hit; crash into; bump into",
+      "root": "tabrak",
+      "root_cn": "撞",
+      "formation": "基础动词词根，口语常直接作主动动词。搭配：tabrak pagar、tabrak motor、tabrak dari belakang。",
+      "example": "Jangan lari-lari di lorong sempit itu, nanti kamu tabrak meja atau kursi.",
+      "example_cn": "别在那个窄走廊里跑来跑去，待会儿会撞到桌子或椅子。",
+      "synonym_note": "日常口语常直接说 tabrak（撞）；正式或完整主动句多用 menabrak，被动说 ditabrak。",
+      "is_oral_new": false
+    },
+    {
+      "word": "menabrak",
+      "display": "menabrak",
+      "audio_text": "menabrak",
+      "cn": "撞；撞上（标准主动形）",
+      "en": "crash into; hit (standard active)",
+      "root": "tabrak",
+      "root_cn": "撞",
+      "formation": "标准主动形（meN- + tabrak，词首 t 脱落）。搭配：menabrak pohon、menabrak pagar、menabrak mobil lain。",
+      "example": "Kemarin ada kecelakaan kecil saat sebuah motor menabrak pagar rumah warga.",
+      "example_cn": "昨天发生了一起小事故，一辆摩托车撞到了居民家的围栏。",
+      "synonym_note": "与 tabrak 同源同义：menabrak 多用于书面、新闻和完整叙述；tabrak 更常见于口语或短指令。",
+      "is_oral_new": false
+    },
+    {
+      "word": "menunjukkan",
+      "display": "menunjukkan",
+      "audio_text": "menunjukkan",
+      "cn": "指出；显示；表明",
+      "en": "show; point out; indicate",
+      "root": "tunjuk",
+      "root_cn": "指；指出",
+      "formation": "meN- + tunjuk + -kan（词首 t 脱落，表指出、显示）。搭配：menunjukkan jalan、menunjukkan bukti、menunjukkan hasil。",
+      "example": "Peta wisata itu menunjukkan lokasi patung bersejarah di dekat stasiun.",
+      "example_cn": "那张旅游地图标出了车站附近那座历史雕像的位置。",
+      "synonym_note": "menunjukkan 接被展示或指明的事物（指路、出示证据）；menunjuk 侧重用手指向或任命某人。",
+      "is_oral_new": false
+    },
+    {
+      "word": "dimaksudkan",
+      "display": "dimaksudkan",
+      "audio_text": "dimaksudkan",
+      "cn": "意在；旨在；（被）打算用来……",
+      "en": "intended to; meant for",
+      "root": "maksud",
+      "root_cn": "意思；目的",
+      "formation": "di- + maksud + -kan（被动形，意为旨在、本意用来）。搭配：dimaksudkan untuk、dimaksudkan agar、dimaksudkan sebagai。",
+      "example": "Pesan singkat itu dimaksudkan agar semua peserta datang tepat waktu ke acara.",
+      "example_cn": "那条简短的消息本意是让所有参加者准时到达活动现场。",
+      "synonym_note": "dimaksudkan 强调设计意图或本意目的；dimaksud 多指所说的某人或某事（如 yang dimaksud）。",
+      "is_oral_new": false
+    },
+    {
+      "word": "renyah",
+      "display": "renyah",
+      "audio_text": "renyah",
+      "cn": "酥脆（炸物、饼干等）",
+      "en": "crispy; crunchy",
+      "root": "renyah",
+      "root_cn": "酥脆",
+      "formation": "常用形容词，专指食物口感酥脆。搭配：keripik renyah、ayam goreng renyah、masih renyah。",
+      "example": "Ibu membeli dua bungkus keripik pisang yang sangat renyah untuk tamu.",
+      "example_cn": "妈妈给客人买了两包非常酥脆的香蕉脆片。",
+      "synonym_note": "renyah 专门形容炸物、饼干等咬起来酥脆；勿与拼写相近的 rendah（低的）混淆。",
+      "is_oral_new": false
+    },
+    {
+      "word": "rendah",
+      "display": "rendah",
+      "audio_text": "rendah",
+      "cn": "低的；（数值、程度、地位）低",
+      "en": "low",
+      "root": "rendah",
+      "root_cn": "低",
+      "formation": "基础形容词，形容高度、价格、声音或程度低。搭配：harga rendah、suara rendah、risiko rendah。",
+      "example": "Harga tiket kereta pagi itu lebih rendah dibandingkan jadwal siang.",
+      "example_cn": "早班火车的票价比午间班次更低。",
+      "synonym_note": "rendah 表示数值、位置或声音低；反义常用 tinggi（高的），与 renyah（酥脆）仅拼写相近。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "tabrak",
+    "menabrak",
+    "menunjukkan",
+    "dimaksudkan",
+    "renyah",
+    "rendah"
+  ],
+  "review_vocab": [
+    "ketemuan",
+    "ditemukan",
+    "batalin",
+    "berarti",
+    "ketika"
+  ],
+  "sentences": [
+    {
+      "text": "Gimana kalau kita ketemuan lagi hari Minggu sore di kafe dekat taman?",
+      "cn": "星期天下午我们再去公园附近的咖啡馆碰头怎么样？（gimana = bagaimana，ketemuan = bertemu）"
+    },
+    {
+      "text": "Masa sih harga makanan di sana lebih rendah dari perkiraan kita?",
+      "cn": "不会吧，那里的饭菜价格比我们预计的更低吗？（masa sih = 不会吧）"
+    },
+    {
+      "text": "Kunci yang hilang itu akhirnya ditemukan oleh petugas di dekat meja kasir.",
+      "cn": "那把丢了的钥匙最后被工作人员在收银台附近找到了。"
+    },
+    {
+      "text": "Kalau kamu batalin janji mendadak, itu berarti temanmu harus menunggu sendirian.",
+      "cn": "如果你临时取消约定，那就意味着你的朋友得一个人等。（batalin = membatalkan）"
+    },
+    {
+      "text": "Ketika dia menjelaskan aturan itu, aku belum nangkep apa yang dimaksudkan.",
+      "cn": "他解释那条规则的时候，我还没听懂本来的意思。（nangkep = menangkap/听懂）"
+    }
+  ],
+  "reading": {
+    "title": "Makan Malam Tahun Baru · 跨年夜晚餐聊新年",
+    "text": "Malam itu di rumah Tia, ketiga teman lama akhirnya berkumpul lengkap. Fajar baru tiba dari kantor sambil membawa dua bungkus keripik singkong yang renyah. Tia langsung membuka satu bungkus untuk dinikmati bersama di meja makan.\n\nSambil makan malam sederhana, mereka tertawa mengingat kejadian lucu sepanjang tahun. Bima membuka foto lama mereka di ponsel. Ia baru sadar sudah ada satu helai uban di rambutnya. Bima sendiri bercanda, berharap tahun depan ia sudah tidak jomblo lagi.\n\nKetika obrolan beralih ke rencana tahun baru, Tia menunjukkan daftar tempat makan baru. \"Gimana kalau kita ketemuan sebulan sekali, bukan cuma akhir tahun?\" tanya Tia. Fajar menyahut, \"Masa sih kita semua sempat rutin setiap bulan?\" Tia menjelaskan bahwa rencana itu dimaksudkan agar mereka tetap akrab. Menjelang tengah malam, mereka menyambut tahun baru dengan tepuk tangan dan tawa bersama.",
+    "cn": "那天晚上在蒂娅家，三位老朋友终于到齐聚在了一起。法贾尔刚从公司赶来，还带了两包酥脆的木薯脆片。蒂娅立刻打开一包，大家在餐桌上一块儿享用。\n\n三人一边吃着简单的晚餐，一边笑着回想这一年里的趣事。比马打开了手机里他们的老照片，这才发觉自己头发里已经有一根白发了。比马自己开玩笑说，希望明年自己不再单身。\n\n当聊天转到新年计划时，蒂娅给他们看了一份新餐厅清单。“我们每个月碰头一次怎么样，不要只在年底聚？”蒂娅问道。法贾尔接话：“不会吧，我们大家每个月都能规律地抽得出空吗？”蒂娅解释说，这个计划本意是让大家保持亲近。快到午夜时，他们用掌声和笑声一起迎接了新的一年。"
+  },
+  "story": {
+    "series": "Akhir Tahun Bersama · 年末老友记",
+    "episode": 5,
+    "previously_cn": "上集回顾：周四早上蒂娅和比马去小区对面的市场采购跨年夜晚餐食材和炊具。法贾尔因为还要在公司改报告没能同行，蒂娅安慰他先专心工作。买完东西后雨已经停了，两人提着两大袋菜回家。",
+    "next_cn": "下集预告：新年假期里，三人把这一周常用的约人、劝说和回应说法用到一次全新的周末临时邀约中。"
+  },
+  "quiz": [
+    {
+      "question": "Rencana apa yang diusulkan Tia agar ketiga teman itu tetap akrab di tahun baru?",
+      "options": [
+        "Membuka usaha kafe kecil bersama di dekat kantor Fajar.",
+        "Mengatur jadwal makan bersama setiap bulan di tempat yang berbeda.",
+        "Mengundang semua rekan kantor Tia untuk pesta minggu depan.",
+        "Berlibur ke luar kota bersama sebelum masa liburan selesai."
+      ],
+      "answer_index": 1,
+      "answer": "Mengatur jadwal makan bersama setiap bulan di tempat yang berbeda.",
+      "explain": "B 正确：蒂娅拿出新餐厅清单，提议大家每个月碰头一次，不只是年底聚会，好让大家保持亲近。A 的一起开咖啡馆、C 的请同事来派对、D 的假期结束前去外地旅游，原文均未提及。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "星期天下午我们在公园附近的咖啡馆碰头怎么样？",
+      "target": "ketemuan",
+      "target_cn": "见面；碰头（口语）",
+      "options": [
+        "Gimana kalau kita ketemuan di kafe dekat taman hari Minggu pagi?",
+        "Gimana kalau kita ketemuan di kafe jauh dari taman hari Minggu sore?",
+        "Gimana kalau kita ketemuan di kafe dekat taman hari Minggu sore?",
+        "Gimana kalau kita berpisah di kafe dekat taman hari Minggu sore?"
+      ],
+      "answer_index": 2,
+      "answer": "Gimana kalau kita ketemuan di kafe dekat taman hari Minggu sore?",
+      "point": "ketemuan（碰头）vs berpisah（分开），dekat vs jauh dari，sore vs pagi",
+      "explain": "C 正确：Gimana kalau… 表示“……怎么样？”，ketemuan 是日常“碰头、见面”，dekat taman 是“公园附近”，hari Minggu sore 是“星期天下午”。A 把下午换成早上；B 把附近换成离得远；D 的 berpisah 是分开。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "那张收据显示了昨天那次活动的总费用。",
+      "target": "menunjukkan",
+      "target_cn": "指出；显示；表明",
+      "options": [
+        "Struk itu menutupi total biaya untuk kegiatan kemarin.",
+        "Struk itu menunjukkan total biaya untuk kegiatan kemarin.",
+        "Struk itu menunjukkan total biaya untuk kegiatan besok.",
+        "Struk itu menunjukkan sisa dana untuk kegiatan kemarin."
+      ],
+      "answer_index": 1,
+      "answer": "Struk itu menunjukkan total biaya untuk kegiatan kemarin.",
+      "point": "menunjukkan（显示、表明）vs menutupi（掩盖），total biaya vs sisa dana，kemarin vs besok",
+      "explain": "B 正确：struk 是收据，menunjukkan 在这里指“显示、表明”，total biaya 是总费用，kegiatan kemarin 是昨天的活动。A 的 menutupi 是掩盖；C 把昨天换成明天；D 的 sisa dana 是剩余经费。"
+    }
+  ],
+  "confusable_pair": {
+    "pair_id": "same_root:dipatok+patokan",
+    "relation_type": "same_root",
+    "mode": "first",
+    "words": [
+      {
+        "word": "dipatok",
+        "cn": "被定为；被固定死（价格、目标）",
+        "en": "be fixed; be set (price, target)",
+        "root": "patok",
+        "collocations": [
+          "harga dipatok",
+          "dipatok tinggi",
+          "target dipatok"
+        ],
+        "core": "被动动词，表示价格、目标或时间被明确固定死，通常不再随便改动",
+        "id_explain": "Sudah ditentukan atau ditetapkan dengan pasti, biasanya soal harga atau target."
+      },
+      {
+        "word": "patokan",
+        "cn": "参照物；地标；参考标准",
+        "en": "landmark; reference point; benchmark",
+        "root": "patok",
+        "collocations": [
+          "jadi patokan",
+          "sebagai patokan",
+          "patokan jalan"
+        ],
+        "core": "名词，表示找路时的地标参照物，或估算、判断时的参考标准",
+        "id_explain": "Tanda atau ukuran yang dipakai sebagai dasar untuk mencari tempat atau menilai sesuatu."
+      }
+    ],
+    "examples": [
+      {
+        "word": "dipatok",
+        "id": "Harga paket makan di tempat itu sudah dipatok jelas di daftar menu.",
+        "cn": "那家店的套餐价格已经在菜单上明确固定好了。"
+      },
+      {
+        "word": "patokan",
+        "id": "Anggaran dua ratus ribu itu cukup sebagai patokan saat kita memesan makanan.",
+        "cn": "二十万盾的预算足够当作我们点餐时的参考标准了。"
+      }
+    ],
+    "memory_tip": "词根 patok 是“桩子”：加被动前缀 di- 的 dipatok 是“被钉死/定死（价格或目标）”；加名词后缀 -an 的 patokan 是“立在那儿当基准的地标或参考标准”。",
+    "summary_id": "Harga paket makan sudah dipatok jelas di menu, jadi angka ini cukup sebagai patokan kita.",
+    "summary_cn": "套餐价格已经在菜单上定得很清楚了，所以这个数字足够当作我们的参考标准。",
+    "checks": [
+      {
+        "question": "Harga sewa kamar kos ini sudah ___ pemilik sejak awal tahun.",
+        "options": [
+          "dipatok",
+          "patokan"
+        ],
+        "answer_index": 0,
+        "target": "dipatok",
+        "explain": "这里需要被动动词，表示房租已经“被房东定好”，用 dipatok。"
+      },
+      {
+        "question": "Gunakan minimarket biru di sudut jalan sebagai ___ waktu kamu mencari rumahku.",
+        "options": [
+          "dipatok",
+          "patokan"
+        ],
+        "answer_index": 1,
+        "target": "patokan",
+        "explain": "这里指找路时用来参考的“地标、参照物”，是名词，用 patokan。"
+      },
+      {
+        "question": "Jangan pakai jadwal lama itu sebagai ___, karena jam bukanya sudah berubah.",
+        "options": [
+          "dipatok",
+          "patokan"
+        ],
+        "answer_index": 1,
+        "target": "patokan",
+        "explain": "sebagai 后接名词，表示不要把旧时间表当作“参考标准”，用 patokan。"
+      }
+    ]
+  },
+  "review": [
+    "三秒回想：撞（口语/正式）、指出/显示、旨在/本意是、酥脆、低，以及碰头、被发现、取消（口语）、意味着、当……时候，各怎么说？",
+    "易混提醒：dipatok（被定死的价格/目标）是被动动词，patokan（地标参照物/参考标准）是名词；renyah 是酥脆，rendah 是低。",
+    "本周朋友沟通迁移：提议新安排用 Gimana kalau …?；对提议或说法感到意外用 Masa sih …?。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "cn": "见面；碰头（口语）",
+        "id": "ketemuan"
+      },
+      {
+        "cn": "被发现；被找到",
+        "id": "ditemukan"
+      },
+      {
+        "cn": "取消（约定）（口语）",
+        "id": "batalin"
+      },
+      {
+        "cn": "意味着；也就是说",
+        "id": "berarti"
+      },
+      {
+        "cn": "当……时候",
+        "id": "ketika"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "tabrak",
+            "cn": "撞；撞上（词根/口语常用）"
+          },
+          {
+            "id": "menabrak",
+            "cn": "撞；撞上（标准主动形）"
+          }
+        ],
+        "note": "同源于 tabrak：meN- + tabrak 时词首 t 脱落形成 menabrak，多用于新闻、书面和完整句子；日常聊天或提醒时常直接用 tabrak。"
+      },
+      {
+        "items": [
+          {
+            "id": "renyah",
+            "cn": "酥脆（食物口感）"
+          },
+          {
+            "id": "rendah",
+            "cn": "低的（价格、高度、声音）"
+          }
+        ],
+        "note": "两词拼写相近，但词义完全不同：renyah 形容炸物或饼干酥脆（keripik renyah），rendah 形容价格、位置或声音低（harga rendah）。"
+      },
+      {
+        "items": [
+          {
+            "id": "ketemuan",
+            "cn": "约见面；碰头（日常口语）"
+          },
+          {
+            "id": "bertemu",
+            "cn": "见面；遇见（通用/较正式）"
+          }
+        ],
+        "note": "意思相近：朋友聊天约见面常说 ketemuan（常接 sama）；工作、邮件或正式叙述多用 bertemu（常接 dengan）。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "tabrak",
+      "menunjukkan",
+      "dimaksudkan"
+    ],
+    "patterns": [
+      {
+        "pattern": "Gimana kalau …?",
+        "cn": "……怎么样？（口语）",
+        "example": "Gimana kalau kita ketemuan lagi hari Minggu sore di kafe dekat taman?",
+        "example_cn": "星期天下午我们再去公园附近的咖啡馆碰头怎么样？（gimana = bagaimana，ketemuan = bertemu）",
+        "function": "invite-change",
+        "extra_examples": [
+          {
+            "id": "Gimana kalau kita pesan makanan aja biar nggak usah antre di luar?",
+            "cn": "我们点外卖怎么样，这样不用在外面排队？（aja = saja，biar = supaya，nggak = tidak）"
+          },
+          {
+            "id": "Gimana kalau rapatnya kita pindah ke besok pagi jam sembilan?",
+            "cn": "我们把会议改到明天早上九点怎么样？"
+          }
+        ]
+      },
+      {
+        "pattern": "Masa sih …?",
+        "cn": "不会吧，……？",
+        "example": "Masa sih harga makanan di sana lebih rendah dari perkiraan kita?",
+        "example_cn": "不会吧，那里的饭菜价格比我们预计的更低吗？（masa sih = 不会吧）",
+        "function": "agree-disagree",
+        "extra_examples": [
+          {
+            "id": "Masa sih toko itu sudah tutup padahal belum jam delapan malam?",
+            "cn": "不会吧，还不到晚上八点那家店就已经关门了？"
+          },
+          {
+            "id": "Masa sih dia lupa janjinya sendiri padahal baru tadi pagi kita bahas?",
+            "cn": "不会吧，明明今天早上我们才聊过，他把自己的约定给忘了？"
+          }
+        ]
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "friends",
+    "day_role": "variation"
+  }
+}
