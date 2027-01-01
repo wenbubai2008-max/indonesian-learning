@@ -11,10 +11,10 @@
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2027-01-01T10:34:18.759Z",
+    "runtime_generated_at": "2027-01-01T14:01:18.211Z",
     "lesson_watermark": "2027-01-01 18:00",
     "index_updated": "2027-01-01",
-    "runtime_hash": "70d2adc7feef02c0b4132fdd6ddcaf7b04e8a26772da7eb029e5ee4d8621c05f",
+    "runtime_hash": "a07cc59c09dc8af17f26aab69f6e08ac4651572329c3dfe8eb5e72a7da20ab73",
     "index_hash": "c78da1211a5874954f45cda934994140272a8c02f337029362f8141fee62bb5f",
     "rules_hash": "043cf6c574751514a54238d4bad8ea44dea804c51ebe4a32cc3a805cfd8fd7a2"
   },
@@ -110,6 +110,16 @@
         "喊叫",
         "teriak",
         "喊叫"
+      ],
+      [
+        "patokan",
+        1,
+        4,
+        "2027-01-01T12:00:02.702Z",
+        "2027-01-01T12:00:02.702Z",
+        "参照物；地标（报地址、认路用）；（另义）标准、参考",
+        "patok",
+        "桩子；标桩"
       ],
       [
         "menegangkan",
@@ -260,16 +270,6 @@
         "存放；储存（这件事或方式）",
         "simpan",
         "保存；收起"
-      ],
-      [
-        "patokan",
-        1,
-        3,
-        "2026-12-20T14:11:08.561Z",
-        "2026-12-24T07:38:12.827Z",
-        "参照物；地标（报地址、认路用）；（另义）标准、参考",
-        "patok",
-        "桩子；标桩"
       ],
       [
         "dinas",
