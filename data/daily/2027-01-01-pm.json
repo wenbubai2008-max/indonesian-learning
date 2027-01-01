@@ -1,0 +1,310 @@
+{
+  "date": "2027-01-01",
+  "session": "pm",
+  "time": "18:00",
+  "day": 133,
+  "title": "18:00 晚课｜Biar Rencana Piknik Teratur · 让野餐安排井井有条",
+  "write_status": "lesson_complete",
+  "new_words": [],
+  "vocab": [
+    {
+      "word": "teratur",
+      "display": "teratur",
+      "audio_text": "teratur",
+      "cn": "有规律的；有条理的",
+      "en": "regular; orderly; well-organized",
+      "root": "atur",
+      "root_cn": "安排；整理",
+      "formation": "ter- + atur（前缀 ter- 遇元音开头保留 r），形容时间、安排或作息有条理。搭配：jadwal teratur、makan teratur、hidup teratur。",
+      "example": "Sejak hidup lebih teratur, dia jarang meninggalkan barang penting di rumah.",
+      "example_cn": "自从生活更有条理后，他很少把重要东西落在家里。",
+      "synonym_note": "teratur 偏时间、节奏或安排有规律；rapi 多指物品摆放或衣着整齐。",
+      "usage_note": "形容作息或日程安排井井有条时常说：Jadwalnya sekarang lebih teratur.",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "pengaturan",
+      "display": "pengaturan",
+      "audio_text": "pengaturan",
+      "cn": "设置；安排；管理",
+      "en": "settings; arrangement; management",
+      "root": "atur",
+      "root_cn": "安排；整理",
+      "formation": "peN- + atur + -an（词根元音开头用 peng-），名词指设置、安排或管理。搭配：pengaturan grup、pengaturan ponsel、ubah pengaturan。",
+      "example": "Buka pengaturan aplikasi untuk melihat estimasi waktu tiba paket.",
+      "example_cn": "打开应用设置，查看包裹预计送达时间。",
+      "synonym_note": "与动词 mengatur（安排、管理）同源：pengaturan 是名词（设置选项/安排方式），mengatur 是动词动作。",
+      "usage_note": "提醒朋友调整群聊或手机选项时说：Coba cek pengaturan grup dulu.",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "menyebar",
+      "display": "menyebar",
+      "audio_text": "menyebar",
+      "cn": "扩散；传播",
+      "en": "spread; circulate",
+      "root": "sebar",
+      "root_cn": "散开；散布",
+      "formation": "meN- + sebar（词首 s 鼻音化变 ny-），指消息、影响自行扩散。搭配：kabar menyebar、info menyebar cepat、menyebar di grup。",
+      "example": "Jangan langsung curiga kalau kabar itu cepat menyebar di grup.",
+      "example_cn": "如果那个消息在群里传得很快，别马上起疑心。",
+      "synonym_note": "menyebar 多指消息自行传开（不及物）；带宾语表示“传播某消息”时常用 menyebarkan（如 menyebarkan kabar）。",
+      "usage_note": "形容消息一下传开时说：Kabarnya udah menyebar ke seluruh grup.",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "pokoknya",
+      "display": "pokoknya",
+      "audio_text": "pokoknya",
+      "cn": "总之；反正；不管怎样",
+      "en": "anyway; in short; the main thing is",
+      "root": "pokok",
+      "root_cn": "要点；主要部分",
+      "formation": "pokok（要点）+ -nya，口语副词，表示“总之、反正、不管怎样”。搭配：pokoknya harus、pokoknya datang dulu、pokoknya yang penting。",
+      "example": "Pokoknya simpan foto resi ini sampai paketnya tiba di rumah.",
+      "example_cn": "反正把这张运单照片留好，直到包裹送到家里。",
+      "synonym_note": "pokoknya 语气干脆，多用于日常口语拍板或强调重点；偏正式书面表达多用 pada intinya 或 yang terpenting。",
+      "usage_note": "结束纠结、直接拍板时常说：Pokoknya yang penting semua udah jelas.",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "sekadar",
+      "display": "sekadar",
+      "audio_text": "sekadar",
+      "cn": "只是；仅仅；不过是",
+      "en": "just; merely; only",
+      "root": "kadar",
+      "root_cn": "程度；分量",
+      "formation": "se- + kadar（程度、分量），表示“只是、仅仅、不过是”。标准拼写 sekadar。搭配：sekadar tanya、sekadar info、sekadar candaan。",
+      "example": "Saya mampir sekadar mengantar kue, habis ini saya pamit dulu.",
+      "example_cn": "我顺路过来只是送一下蛋糕，之后我就先告辞了。（habis ini = 之后/接下来）",
+      "synonym_note": "sekadar 偏中性克制，带“仅作参考/不过如此”之意；日常口语中常与 cuma 互换，cuma 更随意。",
+      "everyday": "日常口语常用 cuma，也常见口语拼写 sekedar；正式及标准拼写为 sekadar。",
+      "usage_note": "说明不是正式决定时常说：Tadi itu sekadar tanya aja.",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Sore ini di hari libur tahun baru, kamu dan Raka ngopi di warung dekat taman. Kemarin malam, muncul pesan soal rencana piknik akhir pekan yang bikin grup teman jadi bingung. Kalian ngobrol sebentar supaya acara akhir pekan nanti berjalan lancar.",
+    "cn": "今天下午是新年假期，你和拉卡在公园旁的小店喝咖啡。昨晚，朋友群里出现一条关于周末野餐计划的消息，让群里一阵糊涂。你们聊了一会儿，好让周末的活动顺利进行。"
+  },
+  "dialogue": {
+    "title": "Salah Paham di Grup Piknik · 野餐群里的小误会",
+    "lines": [
+      {
+        "speaker": "Raka",
+        "id": "Eh, aku pusing nih lihat grup piknik. Rencananya jadi nggak teratur lagi.",
+        "cn": "哎，我看野餐群看得头疼。计划又变得没条理了。（nih = ini，nggak = tidak）"
+      },
+      {
+        "speaker": "你",
+        "id": "Lho, kenapa emangnya?",
+        "cn": "咦，到底怎么了？（lho = 哎呀/咦，emangnya = memangnya）"
+      },
+      {
+        "speaker": "Raka",
+        "id": "Kabar jadwal geser ke jam tujuh udah menyebar. Aku belum kunci pengaturan grup soalnya.",
+        "cn": "时间改到七点的消息已经传开了。因为我还没把群设置锁好。（udah = sudah，soalnya = karena）"
+      },
+      {
+        "speaker": "你",
+        "id": "Tadi aku takut rencana kita jadi hancur! Emang siapa yang kirim?",
+        "cn": "刚才我还怕我们的计划要黄了呢！到底是谁发的？（emang = memang，kirim = mengirim）"
+      },
+      {
+        "speaker": "Raka",
+        "id": "Eh, bentar! Barusan Hadi chat aku, katanya pesan itu cuma sekadar candaan.",
+        "cn": "哎，等一下！刚才哈迪给我发消息了，说那条消息只是开玩笑。（bentar = sebentar，barusan = baru saja，chat = mengirim pesan，cuma = hanya）"
+      },
+      {
+        "speaker": "你",
+        "id": "Hah? Serius cuma candaan?",
+        "cn": "啊？真的只是开玩笑？（hah = 啊/什么）"
+      },
+      {
+        "speaker": "Raka",
+        "id": "Iya, dia udah jelasin di grup juga. Jadi kita kumpul dekat bundaran taman jam sebelas.",
+        "cn": "是啊，他也在群里解释过了。所以我们十一点在公园环岛附近集合。（iya = ya，jelasin = menjelaskan）"
+      },
+      {
+        "speaker": "你",
+        "id": "Udah, nggak apa-apa, pokoknya semua udah jelas sekarang.",
+        "cn": "好啦，没关系，反正现在一切都清楚了。"
+      },
+      {
+        "speaker": "Raka",
+        "id": "Setuju, biar nggak ada yang bingung lagi nanti.",
+        "cn": "同意，免得之后又有人犯糊涂。（biar = supaya）"
+      },
+      {
+        "speaker": "你",
+        "id": "Gimana kalau kita rapikan pengaturan grup sekarang supaya pesan penting nggak ketumpuk?",
+        "cn": "我们现在把群设置整理一下怎么样，这样重要消息不会被聊天埋没？（gimana = bagaimana，ketumpuk = tertumpuk）"
+      }
+    ],
+    "twist": 4,
+    "practice": {
+      "role": "你",
+      "lines": [
+        {
+          "speaker": "Raka",
+          "id": "Aku bingung nih, jadwal piknik di grup jadi nggak teratur.",
+          "cn": "我正发愁呢，群里的野餐安排变得没条理了。（nih = ini，nggak = tidak）"
+        },
+        {
+          "speaker": "你",
+          "id": "Lho, memang ada pesan baru di grup?",
+          "cn": "咦，群里真有新消息吗？（lho = 哎呀/咦）",
+          "intent_cn": "惊讶地问群里是不是发了新消息",
+          "keywords": [
+            "Lho",
+            "pesan baru",
+            "grup"
+          ]
+        },
+        {
+          "speaker": "Raka",
+          "id": "Kabar geser ke jam tujuh udah menyebar. Pengaturan grup belum dikunci.",
+          "cn": "改到七点的消息已经传开了。群设置还没锁。（udah = sudah）"
+        },
+        {
+          "speaker": "你",
+          "id": "Wah, serius? Padahal rencana awal kita udah jelas banget.",
+          "cn": "哇，真的吗？明明我们原本的计划已经很清楚了。（udah = sudah，banget = sangat）",
+          "intent_cn": "表示吃惊，说原本的计划已经很清楚了",
+          "keywords": [
+            "serius",
+            "rencana awal",
+            "jelas"
+          ]
+        },
+        {
+          "speaker": "Raka",
+          "id": "Ternyata pesan Hadi tadi cuma sekadar candaan.",
+          "cn": "原来哈迪刚才的消息只是开玩笑。（cuma = hanya）"
+        },
+        {
+          "speaker": "你",
+          "id": "Udah, nggak apa-apa. Gimana kalau kita kunci pengaturan grup sekarang?",
+          "cn": "好啦，没关系。我们现在把群设置锁好怎么样？（udah = sudah，nggak = tidak，gimana = bagaimana）",
+          "intent_cn": "安慰对方没关系，提议现在就把群设置锁好",
+          "keywords": [
+            "nggak apa-apa",
+            "Gimana kalau",
+            "pengaturan grup"
+          ]
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "prompt_id": "Eh, ada kabar baru nih. Tadi pas aku cek cuaca, besok hujan deras sekitar jam sebelas. Menurutku acara piknik di taman mending ditunda dulu. Gimana menurutmu?",
+      "task": "新情况：明天十一点预计下大雨，Raka觉得公园野餐最好推迟。请回应：安慰他没关系、提议改去公园附近的室内咖啡馆，并提醒把群设置锁好免得误会再传开。",
+      "hints": [
+        "Udah, nggak apa-apa",
+        "Gimana kalau",
+        "pengaturan grup"
+      ],
+      "frame": "Udah, nggak apa-apa, ……. Gimana kalau ……? Pokoknya …… biar …….",
+      "reference_answer": "Udah, nggak apa-apa, cuaca memang susah ditebak. Gimana kalau kita pindah ke dalam kafe dekat taman aja? Pokoknya kita kunci pengaturan grup sekarang biar info salah nggak menyebar lagi.",
+      "reference_cn": "好啦，没关系，天气确实很难猜。我们改去公园附近的咖啡馆里面怎么样？反正我们现在就把群设置锁好，免得错误信息再传开。（udah = sudah，nggak = tidak，gimana = bagaimana，aja = saja，biar = supaya）"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "target": "teratur",
+        "prompt": "Jadwal belajar dan istirahat Dito sekarang sangat ___, jadi dia tidak pernah telat masuk kerja lagi.",
+        "options": [
+          "teratur",
+          "berantakan",
+          "mendadak",
+          "sepi"
+        ],
+        "answer_index": 0,
+        "answer": "teratur",
+        "explain": "A 正确：不再迟到说明作息“有规律、有条理”，用 teratur。berantakan 杂乱，mendadak 突然，sepi 冷清。"
+      },
+      {
+        "type": "choice",
+        "target": "pengaturan",
+        "prompt": "Kalau notifikasi grup terlalu berisik, silakan buka bagian ___ di ponselmu untuk mematikannya.",
+        "options": [
+          "mengatur",
+          "pengaturan",
+          "teratur",
+          "diatur"
+        ],
+        "answer_index": 1,
+        "answer": "pengaturan",
+        "explain": "B 正确：bagian 后需接名词“设置”，用 pengaturan。mengatur 是主动动词，teratur 是形容词，diatur 是被动动词。"
+      },
+      {
+        "type": "fill",
+        "target": "sekadar",
+        "prompt": "填空：Pesan tadi bukan pengumuman resmi, tapi ___ candaan di grup.（只是；仅仅；不过是）",
+        "answer": "sekadar",
+        "explain": "sekadar（标准拼写，词根 kadar）意为“只是、仅仅”，常搭 candaan/tanya/info。口语里有时拼作 sekedar。"
+      },
+      {
+        "type": "order",
+        "target": "pokoknya",
+        "prompt": "按照中文排列：反正明天上午我们得早些到。",
+        "tokens": [
+          "Pokoknya",
+          "besok",
+          "pagi",
+          "kita",
+          "harus",
+          "datang",
+          "lebih",
+          "awal."
+        ],
+        "answer": "Pokoknya besok pagi kita harus datang lebih awal.",
+        "answer_cn": "反正明天上午我们得早些到。",
+        "explain": "pokoknya 放句首表“反正/总之”拍板强调，后接时间 besok pagi 和主谓 harus datang lebih awal。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "pengaturan",
+      "menyebar",
+      "pokoknya"
+    ],
+    "patterns": [
+      {
+        "pattern": "Gimana kalau …?",
+        "cn": "……怎么样？（口语）",
+        "example": "Gimana kalau kita rapikan pengaturan grup sekarang supaya pesan penting nggak ketumpuk?",
+        "example_cn": "我们现在把群设置整理一下怎么样，这样重要消息不会被聊天埋没？（gimana = bagaimana，nggak = tidak，ketumpuk = tertumpuk）",
+        "function": "invite-change"
+      },
+      {
+        "pattern": "Udah, nggak apa-apa, …",
+        "cn": "好啦，没关系，……",
+        "example": "Udah, nggak apa-apa, pokoknya semua udah jelas sekarang.",
+        "example_cn": "好啦，没关系，反正现在一切都清楚了。",
+        "function": "comfort-persuade"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "friends",
+    "day_role": "variation"
+  }
+}
