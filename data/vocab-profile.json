@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2027-01-01T14:01:18.367Z",
-  "source_updated_at": "2027-01-01T12:00:13.231Z",
+  "generated_at": "2027-01-01T14:06:27.688Z",
+  "source_updated_at": "2027-01-01T14:05:37.360Z",
   "personal_bank": {
     "total": 1678,
     "active": 933,
@@ -33,7 +33,7 @@
       "none": 128
     }
   },
-  "focus_total": 863,
+  "focus_total": 864,
   "focus_words": [
     {
       "word": "berlaku sampai",
@@ -51,16 +51,16 @@
     },
     {
       "word": "menata",
-      "score": 130,
+      "score": 132,
       "signals": [
         "quick_wrong",
         "lesson_wrong",
         "unknown",
         "fuzzy"
       ],
-      "wrong_count": 4,
-      "last_wrong": "2026-12-20T14:10:39.828Z",
-      "last_review": "2026-12-24T07:38:57.988Z",
+      "wrong_count": 5,
+      "last_wrong": "2027-01-01T14:04:03.575Z",
+      "last_review": "2027-01-01T14:04:03.575Z",
       "cn": "整理摆放；布置；安排"
     },
     {
