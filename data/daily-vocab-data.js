@@ -5338,9 +5338,9 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 4,
+    "times_seen": 5,
     "first_seen": "2026-09-01 19:00",
-    "last_seen": "2026-11-17 08:00",
+    "last_seen": "2027-01-01 08:00",
     "sessions": [
       "19:00",
       "08:00",
@@ -5350,7 +5350,8 @@ window.DAILY_VOCAB_DB = [
       "2026-09-01",
       "2026-09-30",
       "2026-10-03",
-      "2026-11-17"
+      "2026-11-17",
+      "2027-01-01"
     ],
     "example": "Stok barunya baru datang minggu depan, berarti kita harus menunggu beberapa hari lagi.",
     "example_cn": "新库存下周才到，也就是说我们还得再等几天。",
@@ -5358,7 +5359,8 @@ window.DAILY_VOCAB_DB = [
       "2026-09-01 19:00",
       "2026-09-30 08:00",
       "2026-10-03 18:00",
-      "2026-11-17 08:00"
+      "2026-11-17 08:00",
+      "2027-01-01 08:00"
     ],
     "root_cn": "意思；含义"
   },
@@ -11761,16 +11763,16 @@ window.DAILY_VOCAB_DB = [
     "en": "show; indicate",
     "root": "tunjuk",
     "root_cn": "指；指出",
-    "example": "Foto dari drone menunjukkan banyak sampah plastik mengapung di sepanjang sungai.",
-    "example_cn": "无人机拍的照片显示，整条河上漂着很多塑料垃圾。",
+    "example": "Peta wisata itu menunjukkan lokasi patung bersejarah di dekat stasiun.",
+    "example_cn": "那张旅游地图标出了车站附近那座历史雕像的位置。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 16,
+    "times_seen": 17,
     "first_seen": "2026-09-17 08:00",
-    "last_seen": "2026-12-01 18:00",
+    "last_seen": "2027-01-01 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -11789,7 +11791,8 @@ window.DAILY_VOCAB_DB = [
       "2026-11-12",
       "2026-11-13",
       "2026-11-20",
-      "2026-12-01"
+      "2026-12-01",
+      "2027-01-01"
     ],
     "lesson_occurrences": [
       "2026-09-17 08:00",
@@ -11807,7 +11810,8 @@ window.DAILY_VOCAB_DB = [
       "2026-11-13 08:00",
       "2026-11-13 18:00",
       "2026-11-20 08:00",
-      "2026-12-01 18:00"
+      "2026-12-01 18:00",
+      "2027-01-01 08:00"
     ]
   },
   {
@@ -14393,25 +14397,29 @@ window.DAILY_VOCAB_DB = [
     "en": "hit; crash into",
     "root": "tabrak",
     "root_cn": "撞；碰撞",
-    "example": "Sesudah menyetir delapan jam, sopir itu mengantuk, dan mobilnya hampir menabrak pembatas jalan.",
-    "example_cn": "开了八个小时车之后，司机犯困了，车差点撞上道路护栏。",
+    "example": "Kemarin ada kecelakaan kecil saat sebuah motor menabrak pagar rumah warga.",
+    "example_cn": "昨天发生了一起小事故，一辆摩托车撞到了居民家的围栏。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-21 18:00",
-    "last_seen": "2026-11-14 18:00",
+    "last_seen": "2027-01-01 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
       "2026-09-21",
-      "2026-11-14"
+      "2026-11-14",
+      "2027-01-01"
     ],
     "lesson_occurrences": [
       "2026-09-21 18:00",
-      "2026-11-14 18:00"
+      "2026-11-14 18:00",
+      "2027-01-01 08:00"
     ]
   },
   {
@@ -15157,20 +15165,22 @@ window.DAILY_VOCAB_DB = [
       "口语",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-25 18:00",
-    "last_seen": "2026-11-11 08:00",
+    "last_seen": "2027-01-01 08:00",
     "sessions": [
       "18:00",
       "08:00"
     ],
     "dates": [
       "2026-09-25",
-      "2026-11-11"
+      "2026-11-11",
+      "2027-01-01"
     ],
     "lesson_occurrences": [
       "2026-09-25 18:00",
-      "2026-11-11 08:00"
+      "2026-11-11 08:00",
+      "2027-01-01 08:00"
     ]
   },
   {
@@ -17890,20 +17900,22 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-02 08:00",
-    "last_seen": "2026-11-20 18:00",
+    "last_seen": "2027-01-01 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-10-02",
-      "2026-11-20"
+      "2026-11-20",
+      "2027-01-01"
     ],
     "lesson_occurrences": [
       "2026-10-02 08:00",
-      "2026-11-20 18:00"
+      "2026-11-20 18:00",
+      "2027-01-01 08:00"
     ]
   },
   {
@@ -19939,25 +19951,27 @@ window.DAILY_VOCAB_DB = [
     "en": "to crash into; to hit",
     "root": "tabrak",
     "root_cn": "撞",
-    "example": "“Pelan-pelan, Mas, jangan sampai tabrak sepeda di dekat gerbang!” kata tukang parkir.",
-    "example_cn": "“慢一点，哥们，别撞到门口附近的自行车！”看车场的大叔说。",
+    "example": "Jangan lari-lari di lorong sempit itu, nanti kamu tabrak meja atau kursi.",
+    "example_cn": "别在那个窄走廊里跑来跑去，待会儿会撞到桌子或椅子。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-07 08:00",
-    "last_seen": "2026-12-25 08:00",
+    "last_seen": "2027-01-01 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-10-07",
-      "2026-12-25"
+      "2026-12-25",
+      "2027-01-01"
     ],
     "lesson_occurrences": [
       "2026-10-07 08:00",
-      "2026-12-25 08:00"
+      "2026-12-25 08:00",
+      "2027-01-01 08:00"
     ]
   },
   {
@@ -23638,25 +23652,27 @@ window.DAILY_VOCAB_DB = [
     "word": "renyah",
     "cn": "酥脆（炸物、饼干等）",
     "en": "crispy; crunchy",
-    "root": "",
-    "root_cn": "",
-    "example": "Pisang gorengnya renyah di luar, lembut di dalam. Mantap!",
-    "example_cn": "这炸香蕉外酥里软。太棒了！（mantap 是口语的称赞）",
+    "root": "renyah",
+    "root_cn": "酥脆",
+    "example": "Ibu membeli dua bungkus keripik pisang yang sangat renyah untuk tamu.",
+    "example_cn": "妈妈给客人买了两包非常酥脆的香蕉脆片。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-17 08:00",
-    "last_seen": "2026-10-17 08:00",
+    "last_seen": "2027-01-01 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-17"
+      "2026-10-17",
+      "2027-01-01"
     ],
     "lesson_occurrences": [
-      "2026-10-17 08:00"
+      "2026-10-17 08:00",
+      "2027-01-01 08:00"
     ]
   },
   {
@@ -24545,16 +24561,16 @@ window.DAILY_VOCAB_DB = [
     "en": "to be intended (to / for)",
     "root": "maksud",
     "root_cn": "意思；目的",
-    "example": "Taman kecil di depan bangunan baru itu dimaksudkan untuk tempat anak-anak bermain.",
-    "example_cn": "那栋新楼前面的小花园，本来是给孩子们玩耍的地方。",
+    "example": "Pesan singkat itu dimaksudkan agar semua peserta datang tepat waktu ke acara.",
+    "example_cn": "那条简短的消息本意是让所有参加者准时到达活动现场。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 7,
+    "times_seen": 8,
     "first_seen": "2026-10-19 08:00",
-    "last_seen": "2026-12-01 18:00",
+    "last_seen": "2027-01-01 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -24566,7 +24582,8 @@ window.DAILY_VOCAB_DB = [
       "2026-11-09",
       "2026-11-16",
       "2026-11-19",
-      "2026-12-01"
+      "2026-12-01",
+      "2027-01-01"
     ],
     "lesson_occurrences": [
       "2026-10-19 08:00",
@@ -24575,7 +24592,8 @@ window.DAILY_VOCAB_DB = [
       "2026-11-09 18:00",
       "2026-11-16 08:00",
       "2026-11-19 08:00",
-      "2026-12-01 18:00"
+      "2026-12-01 18:00",
+      "2027-01-01 08:00"
     ]
   },
   {
@@ -28691,23 +28709,27 @@ window.DAILY_VOCAB_DB = [
     "en": "low",
     "root": "rendah",
     "root_cn": "低",
-    "example": "Gaji di bidang ini memang masih rendah, tapi pengalamannya sangat berharga.",
-    "example_cn": "这个领域的工资确实还偏低，但经验很宝贵。",
+    "example": "Harga tiket kereta pagi itu lebih rendah dibandingkan jadwal siang.",
+    "example_cn": "早班火车的票价比午间班次更低。",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-30 18:00",
-    "last_seen": "2026-10-30 18:00",
+    "last_seen": "2027-01-01 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-10-30"
+      "2026-10-30",
+      "2027-01-01"
     ],
     "lesson_occurrences": [
-      "2026-10-30 18:00"
+      "2026-10-30 18:00",
+      "2027-01-01 08:00"
     ]
   },
   {
@@ -37463,17 +37485,19 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-12-28 08:00",
-    "last_seen": "2026-12-28 08:00",
+    "last_seen": "2027-01-01 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-12-28"
+      "2026-12-28",
+      "2027-01-01"
     ],
     "lesson_occurrences": [
-      "2026-12-28 08:00"
+      "2026-12-28 08:00",
+      "2027-01-01 08:00"
     ]
   },
   {
@@ -37511,19 +37535,23 @@ window.DAILY_VOCAB_DB = [
     "example_cn": "我最讨厌朋友不提前通知就突然取消约定了。（batalin = membatalkan）",
     "categories": [
       "每日学习",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-12-28 18:00",
-    "last_seen": "2026-12-28 18:00",
+    "last_seen": "2027-01-01 08:00",
     "sessions": [
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
-      "2026-12-28"
+      "2026-12-28",
+      "2027-01-01"
     ],
     "lesson_occurrences": [
-      "2026-12-28 18:00"
+      "2026-12-28 18:00",
+      "2027-01-01 08:00"
     ]
   },
   {

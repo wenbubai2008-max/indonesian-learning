@@ -3,19 +3,19 @@
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
     "date": "2027-01-01",
-    "session": "am",
-    "time": "08:00",
+    "session": "pm",
+    "time": "18:00",
     "day": 133
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2026-12-31T10:34:17.781Z",
-    "lesson_watermark": "2026-12-31 18:00",
-    "index_updated": "2026-12-31",
-    "runtime_hash": "98bd9018bc5b2ac022ced0b34a19af280077b9695c264f4b37ce843457fe9796",
-    "index_hash": "63113010e69a72b9d43502953912a34f024a893a1b0f51a74ce7025566652548",
+    "runtime_generated_at": "2027-01-01T00:28:16.526Z",
+    "lesson_watermark": "2027-01-01 08:00",
+    "index_updated": "2027-01-01",
+    "runtime_hash": "7a7f82e77f40488d7ad34c8c2de4296b14ad9a26ebbda98c96e5926ae05a02d3",
+    "index_hash": "685657154be0abb1049dc581f627f806a6e1d8644bfe4d6e35db530f0967817c",
     "rules_hash": "043cf6c574751514a54238d4bad8ea44dea804c51ebe4a32cc3a805cfd8fd7a2"
   },
   "schema": {
@@ -5498,8 +5498,8 @@
         "",
         "2026-11-29T03:44:12.077Z",
         "酥脆（炸物、饼干等）",
-        "",
-        ""
+        "renyah",
+        "酥脆"
       ],
       [
         "tepung",
@@ -9845,6 +9845,18 @@
         "ngalah",
         "plong"
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "session": "am",
+      "review_core": [
+        "ketemuan",
+        "ditemukan",
+        "batalin",
+        "berarti",
+        "ketika"
+      ],
+      "new_words": []
     }
   ],
   "previous_pm": {
@@ -9859,7 +9871,60 @@
       "kaget"
     ]
   },
-  "same_day_am": null,
+  "same_day_am": {
+    "date": "2027-01-01",
+    "vocab": [
+      [
+        "tabrak",
+        "撞；撞上",
+        "hit; crash into; bump into",
+        "tabrak",
+        "撞"
+      ],
+      [
+        "menabrak",
+        "撞；撞上（标准主动形）",
+        "crash into; hit (standard active)",
+        "tabrak",
+        "撞"
+      ],
+      [
+        "menunjukkan",
+        "指出；显示；表明",
+        "show; point out; indicate",
+        "tunjuk",
+        "指；指出"
+      ],
+      [
+        "dimaksudkan",
+        "意在；旨在；（被）打算用来……",
+        "intended to; meant for",
+        "maksud",
+        "意思；目的"
+      ],
+      [
+        "renyah",
+        "酥脆（炸物、饼干等）",
+        "crispy; crunchy",
+        "renyah",
+        "酥脆"
+      ],
+      [
+        "rendah",
+        "低的；（数值、程度、地位）低",
+        "low",
+        "rendah",
+        "低"
+      ]
+    ],
+    "review_vocab": [
+      "ketemuan",
+      "ditemukan",
+      "batalin",
+      "berarti",
+      "ketika"
+    ]
+  },
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"
