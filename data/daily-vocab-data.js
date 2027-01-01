@@ -7508,9 +7508,9 @@ window.DAILY_VOCAB_DB = [
       "18:00",
       "08:00"
     ],
-    "times_seen": 4,
+    "times_seen": 5,
     "first_seen": "2026-09-06 19:00",
-    "last_seen": "2026-11-10 08:00",
+    "last_seen": "2027-01-01 18:00",
     "sessions": [
       "19:00",
       "18:00",
@@ -7520,15 +7520,17 @@ window.DAILY_VOCAB_DB = [
       "2026-09-06",
       "2026-10-02",
       "2026-10-04",
-      "2026-11-10"
+      "2026-11-10",
+      "2027-01-01"
     ],
-    "example": "Aku sekadar bertanya, bukan mau membeli.",
-    "example_cn": "我只是问问，不是要买。",
+    "example": "Saya mampir sekadar mengantar kue, habis ini saya pamit dulu.",
+    "example_cn": "我顺路过来只是送一下蛋糕，之后我就先告辞了。（habis ini = 之后/接下来）",
     "lesson_occurrences": [
       "2026-09-06 19:00",
       "2026-10-02 18:00",
       "2026-10-04 18:00",
-      "2026-11-10 08:00"
+      "2026-11-10 08:00",
+      "2027-01-01 18:00"
     ]
   },
   {
@@ -10411,16 +10413,16 @@ window.DAILY_VOCAB_DB = [
     "en": "anyway; basically; the main thing is",
     "root": "pokok",
     "root_cn": "要点；主要部分",
-    "example": "Mau naik ojek atau taksi, terserah kamu. Pokoknya jam tujuh kamu harus udah sampai di stasiun.",
-    "example_cn": "坐摩的还是打车随你。反正七点你得到车站。（udah = sudah）",
+    "example": "Pokoknya simpan foto resi ini sampai paketnya tiba di rumah.",
+    "example_cn": "反正把这张运单照片留好，直到包裹送到家里。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-13 08:00",
-    "last_seen": "2026-11-16 18:00",
+    "last_seen": "2027-01-01 18:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -10428,12 +10430,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-09-13",
       "2026-10-02",
-      "2026-11-16"
+      "2026-11-16",
+      "2027-01-01"
     ],
     "lesson_occurrences": [
       "2026-09-13 08:00",
       "2026-10-02 18:00",
-      "2026-11-16 18:00"
+      "2026-11-16 18:00",
+      "2027-01-01 18:00"
     ]
   },
   {
@@ -22096,16 +22100,16 @@ window.DAILY_VOCAB_DB = [
     "en": "regular; orderly",
     "root": "atur",
     "root_cn": "安排、整理",
-    "example": "Sejak olahraga teratur tiga kali seminggu, Pak Hasan tidak lagi cepat capek waktu naik tangga.",
-    "example_cn": "自从每周有规律地运动三次，哈山先生爬楼梯时不再那么快就累了。",
+    "example": "Sejak hidup lebih teratur, dia jarang meninggalkan barang penting di rumah.",
+    "example_cn": "自从生活更有条理后，他很少把重要东西落在家里。",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 6,
+    "times_seen": 7,
     "first_seen": "2026-10-12 18:00",
-    "last_seen": "2026-11-17 18:00",
+    "last_seen": "2027-01-01 18:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -22115,7 +22119,8 @@ window.DAILY_VOCAB_DB = [
       "2026-10-27",
       "2026-11-01",
       "2026-11-15",
-      "2026-11-17"
+      "2026-11-17",
+      "2027-01-01"
     ],
     "lesson_occurrences": [
       "2026-10-12 18:00",
@@ -22123,7 +22128,8 @@ window.DAILY_VOCAB_DB = [
       "2026-11-01 08:00",
       "2026-11-01 18:00",
       "2026-11-15 08:00",
-      "2026-11-17 18:00"
+      "2026-11-17 18:00",
+      "2027-01-01 18:00"
     ]
   },
   {
@@ -32129,16 +32135,16 @@ window.DAILY_VOCAB_DB = [
     "en": "to spread",
     "root": "sebar",
     "root_cn": "散开；散布",
-    "example": "Apinya cepat menyebar karena angin sedang kencang, tapi petugas damkar berhasil menanganinya.",
-    "example_cn": "因为风正大，火很快蔓延开了，但消防员成功控制住了火势。",
+    "example": "Jangan langsung curiga kalau kabar itu cepat menyebar di grup.",
+    "example_cn": "如果那个消息在群里传得很快，别马上起疑心。",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-11-08 18:00",
-    "last_seen": "2026-11-10 18:00",
+    "last_seen": "2027-01-01 18:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -32146,12 +32152,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-11-08",
       "2026-11-09",
-      "2026-11-10"
+      "2026-11-10",
+      "2027-01-01"
     ],
     "lesson_occurrences": [
       "2026-11-08 18:00",
       "2026-11-09 08:00",
-      "2026-11-10 18:00"
+      "2026-11-10 18:00",
+      "2027-01-01 18:00"
     ]
   },
   {
@@ -33970,16 +33978,16 @@ window.DAILY_VOCAB_DB = [
     "en": "settings; arrangement; regulation",
     "root": "atur",
     "root_cn": "安排；整理",
-    "example": "Kalau notifikasinya mengganggu, atur saja di menu Pengaturan HP-mu, bagian Notifikasi.",
-    "example_cn": "如果通知太烦，就到你手机“设置”菜单里的“通知”那一栏调一下。",
+    "example": "Buka pengaturan aplikasi untuk melihat estimasi waktu tiba paket.",
+    "example_cn": "打开应用设置，查看包裹预计送达时间。",
     "categories": [
       "每日学习",
       "08:00",
       "18:00"
     ],
-    "times_seen": 5,
+    "times_seen": 6,
     "first_seen": "2026-11-13 08:00",
-    "last_seen": "2026-11-18 08:00",
+    "last_seen": "2027-01-01 18:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -33988,14 +33996,16 @@ window.DAILY_VOCAB_DB = [
       "2026-11-13",
       "2026-11-15",
       "2026-11-17",
-      "2026-11-18"
+      "2026-11-18",
+      "2027-01-01"
     ],
     "lesson_occurrences": [
       "2026-11-13 08:00",
       "2026-11-13 18:00",
       "2026-11-15 08:00",
       "2026-11-17 18:00",
-      "2026-11-18 08:00"
+      "2026-11-18 08:00",
+      "2027-01-01 18:00"
     ]
   },
   {
