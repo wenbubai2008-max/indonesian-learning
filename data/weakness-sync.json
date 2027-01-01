@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-31T02:24:06.704Z",
+  "updated_at": "2027-01-01T12:00:13.231Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -3009,6 +3009,9 @@
       "status": "active",
       "updated_at": "2026-11-29T03:40:04.642Z",
       "display": "mengingat",
+      "cn": "记住；想起；考虑到",
+      "root": "ingat",
+      "root_cn": "记得、想起",
       "last_review": "2026-11-29T03:40:04.575Z",
       "reasons": [
         "memory_fuzzy"
@@ -6484,7 +6487,7 @@
       "status": "active",
       "updated_at": "2026-12-31T02:21:17.405Z",
       "display": "menderita",
-      "cn": "患有；遭受痛苦",
+      "cn": "遭受(痛苦)",
       "root": "derita",
       "root_cn": "痛苦；苦难",
       "last_wrong": "2026-12-31T02:21:17.405Z",
@@ -33789,18 +33792,22 @@
     "patokan": {
       "word": "patokan",
       "status": "active",
-      "updated_at": "2026-12-24T07:38:12.876Z",
+      "updated_at": "2027-01-01T12:00:02.702Z",
       "display": "patokan",
-      "cn": "参照物；地标（报地址、认路用）；（另义）标准、参考",
+      "cn": "参照物；地标；参考标准",
       "root": "patok",
       "root_cn": "桩子；标桩",
-      "last_wrong": "2026-12-20T14:11:08.561Z",
-      "last_review": "2026-12-24T07:38:12.827Z",
+      "last_wrong": "2027-01-01T12:00:02.702Z",
+      "last_review": "2027-01-01T12:00:02.702Z",
+      "source": "易混词辨析",
+      "source_date": "2027-01-01",
+      "session": "08:00",
       "reasons": [
-        "quick_wrong"
+        "quick_wrong",
+        "lesson_wrong"
       ],
-      "wrong_count": 3,
-      "right_streak": 2
+      "wrong_count": 4,
+      "right_streak": 0
     },
     "asuransi": {
       "word": "asuransi",
