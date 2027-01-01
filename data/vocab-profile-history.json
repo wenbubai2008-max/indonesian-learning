@@ -847,6 +847,15 @@
       "needs_reinforcement": 933,
       "unverified": 0,
       "excluded_from_training": 102
+    },
+    {
+      "date": "2027-01-02",
+      "generated_at": "2027-01-01T18:48:50.149Z",
+      "taught_total": 1348,
+      "confirmed_mastered": 313,
+      "needs_reinforcement": 933,
+      "unverified": 0,
+      "excluded_from_training": 102
     }
   ]
 }
