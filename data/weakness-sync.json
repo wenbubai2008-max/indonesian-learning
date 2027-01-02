@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2027-01-01T14:05:37.360Z",
+  "updated_at": "2027-01-02T01:54:26.386Z",
   "words": {
     "tunda": {
       "word": "tunda",
@@ -516,9 +516,9 @@
       "root_cn": "程度；分量",
       "last_wrong": "2027-01-01T14:00:47.679Z",
       "last_review": "2027-01-01T14:00:47.679Z",
-      "source": "课程回想",
-      "source_date": "2027-01-01",
-      "session": "18:00",
+      "source": "每日学习阅读",
+      "source_date": "2026-11-03",
+      "session": "19:00",
       "reasons": [
         "memory_dont",
         "manual_unknown",
@@ -9334,6 +9334,8 @@
       "status": "mastered",
       "updated_at": "2026-10-24T03:49:26.171Z",
       "display": "macet",
+      "cn": "堵车；交通拥堵",
+      "root": "macet",
       "last_review": "2026-10-24T03:49:26.112Z",
       "last_mastered": "2026-09-12T14:13:49.992Z",
       "reasons": [
@@ -15529,16 +15531,15 @@
       "root": "tenggara",
       "root_cn": "东南",
       "last_wrong": "2026-12-22T13:08:35.800Z",
-      "last_review": "2026-12-25T14:26:48.943Z",
+      "last_review": "2027-01-02T01:54:15.343Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
         "memory_fuzzy",
-        "bipa_secondary_fuzzy",
-        "quick_wrong"
+        "bipa_secondary_fuzzy"
       ],
       "wrong_count": 1,
-      "right_streak": 2
+      "right_streak": 3
     },
     "perdagangan": {
       "word": "perdagangan",
@@ -27507,16 +27508,15 @@
       "root": "sanggul",
       "root_cn": "发髻",
       "last_wrong": "2026-12-22T02:42:26.535Z",
-      "last_review": "2026-12-25T14:26:43.483Z",
+      "last_review": "2027-01-02T01:54:09.702Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
         "bipa_secondary_fuzzy",
-        "memory_fuzzy",
-        "quick_wrong"
+        "memory_fuzzy"
       ],
       "wrong_count": 2,
-      "right_streak": 2
+      "right_streak": 3
     },
     "kucir": {
       "word": "kucir",
@@ -30016,16 +30016,15 @@
       "root": "simpan",
       "root_cn": "保存；收起",
       "last_wrong": "2026-12-22T02:42:01.389Z",
-      "last_review": "2026-12-25T14:26:29.184Z",
+      "last_review": "2027-01-02T01:53:59.634Z",
       "source": "BIPA secondary selection",
       "source_date": "2026-09-17",
       "reasons": [
         "bipa_secondary_fuzzy",
-        "memory_fuzzy",
-        "quick_wrong"
+        "memory_fuzzy"
       ],
       "wrong_count": 3,
-      "right_streak": 2
+      "right_streak": 3
     },
     "ditipu": {
       "word": "ditipu",
@@ -30304,18 +30303,17 @@
       "root": "tancap",
       "root_cn": "插、扎",
       "last_wrong": "2026-12-22T12:54:23.722Z",
-      "last_review": "2026-12-25T14:26:33.167Z",
+      "last_review": "2027-01-02T01:54:06.231Z",
       "source": "课程回想",
       "source_date": "2026-12-22",
       "session": "18:00",
       "reasons": [
         "bipa_secondary_fuzzy",
         "memory_fuzzy",
-        "quick_wrong",
         "lesson_wrong"
       ],
       "wrong_count": 3,
-      "right_streak": 2
+      "right_streak": 3
     },
     "paku": {
       "word": "paku",
@@ -34308,7 +34306,7 @@
       "cn": "提议；建议",
       "root": "usul",
       "root_cn": "提议；建议",
-      "last_review": "2026-12-29T15:41:51.849Z",
+      "last_review": "2027-01-01T14:05:37.423Z",
       "source": "每日学习阅读",
       "source_date": "2026-12-29",
       "session": "08:00",
@@ -34316,7 +34314,7 @@
         "manual_unknown"
       ],
       "wrong_count": 0,
-      "right_streak": 1
+      "right_streak": 2
     },
     "reda": {
       "word": "reda",
