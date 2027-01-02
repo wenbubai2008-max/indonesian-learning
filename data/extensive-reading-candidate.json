@@ -1,0 +1,62 @@
+{
+  "id": "er-20270102-sampah-tahun-baru-jakarta",
+  "date": "2027-01-02",
+  "title": "Usai Pesta Tahun Baru, Jakarta Angkut 102,4 Ton Sampah Sebelum Subuh",
+  "title_cn": "跨年狂欢过后：雅加达在黎明前清运 102.4 吨垃圾",
+  "category": "社会热点 · 节后清理与公共意识",
+  "level": "A2+ → B1",
+  "minutes": 4,
+  "source_name": "ANTARA News",
+  "source_date": "2027-01-01",
+  "source_url": "https://www.antaranews.com/berita/5945851/dki-jakarta-kumpulkan-1024-ton-sampah-malam-tahun-baru",
+  "source_urls": [
+    "https://megapolitan.kompas.com/read/2027/01/02/08164351/pesta-semalam-sampah-segunung-potret-berulang-tahun-baru-di-jakarta",
+    "https://www.cnnindonesia.com/nasional/20270101092129-20-1445116/1024-ton-sampah-diangkut-usai-perayaan-tahun-baru-2027-di-jakarta"
+  ],
+  "text": "Perayaan malam Tahun Baru 2027 di Jakarta kembali meninggalkan pemandangan yang berulang setiap tahun. Usai acara selesai, sejumlah ruas jalan utama di pusat kota sempat tampak berantakan. Botol, kardus, serta karpet dan ambal alas duduk berserakan di sekitar Bundaran HI, Jalan MH Thamrin, hingga Jalan Jenderal Sudirman.\n\nDinas Lingkungan Hidup DKI Jakarta mencatat 102,4 ton sampah dengan volume 465 meter kubik dari enam kawasan utama perayaan. Dalam penanganan sampah tersebut, sebanyak 2.350 petugas dikerahkan dalam beberapa kelompok dari lima wilayah kota, UPS Badan Air, serta Kepulauan Seribu.\n\nOperasi kebersihan itu dimulai sejak Kamis malam dan dilakukan melalui perpaduan penyapuan mekanis dan manual. Sebanyak 28 mobil penyapu jalan membersihkan badan jalan, sementara petugas menyisir trotoar dan sudut sempit dengan sapu lidi. Petugas sif malam baru bisa bekerja maksimal setelah kerumunan mulai bubar pada dini hari.\n\nSebelum matahari terbit pada Jumat pagi, kawasan tersebut sudah kembali bersih dan nyaman dilalui. Kepala Dinas Lingkungan Hidup Dudi Gardesi mengapresiasi ribuan petugas yang tetap bekerja pada malam pergantian tahun. Ia berharap tahun 2027 yang bertepatan dengan lima abad Jakarta bukan sekadar waktu untuk merayakan, melainkan juga momentum untuk memperkuat rasa memiliki dan tanggung jawab bersama. Alangkah baiknya jika warga tidak mengabaikan kebersihan saat berkumpul di ruang publik.",
+  "cn": "2027年雅加达跨年夜庆祝活动再次留下了年年重演的一幕。活动结束后，市中心多条主干道一度显得乱七八糟。在 Bundaran HI、MH Thamrin 路直至 Jenderal Sudirman 路一带，塑料瓶、纸箱以及用来铺地坐的地毯和垫子散落各处。\n\n雅加达省环境局记录显示，六个主要庆祝区域共产生 102.4 吨垃圾，体积达 465 立方米。在此次垃圾清理工作中，相关部门共调派了 2,350 名工作人员，分成若干小组，来自五个行政市、水域垃圾管理单位（UPS Badan Air）以及千岛县。\n\n清理行动从周四晚上开始，结合了机械清扫和人工清扫两种方式。28 辆道路清扫车负责清理机动车道，工作人员则拿着椰叶筋扫帚逐处清理人行道和狭窄角落。夜班人员直到凌晨人群开始散去后，才得以全面展开清理。\n\n在周五早晨太阳升起之前，这些区域已经恢复整洁，方便市民通行。环境局局长 Dudi Gardesi 向在跨年夜依然坚守岗位的数千名工作人员表示赞赏。他表示，希望恰逢雅加达建城五百周年的 2027 年，不仅是欢庆的一年，也是增强市民对城市的归属感与共同责任感的契机。如果大家在公共空间聚会时不忽视环境卫生，那就更好了。",
+  "hints": [
+    {"term": "ruas jalan", "cn": "路段；街道区段"},
+    {"term": "ambal", "cn": "地毯；铺地垫子（印尼常用语）"},
+    {"term": "alas duduk", "cn": "坐垫；铺在地上坐的东西"},
+    {"term": "berserakan", "cn": "散落一地；到处都是", "root": "serak", "formation": "ber- + serak + -an"},
+    {"term": "dikerahkan", "cn": "被调动；被派往现场", "root": "kerah", "formation": "di- + kerah + -kan"},
+    {"term": "UPS Badan Air", "cn": "水域垃圾管理单位（Unit Pengelola Sampah Badan Air 的简称）"},
+    {"term": "penyapuan", "cn": "清扫；打扫（过程）", "root": "sapu", "formation": "peN- + sapu + -an（s 脱落并鼻音化为 peny-）"},
+    {"term": "menyisir", "cn": "逐处排查清理（原意为“梳理”）", "root": "sisir", "formation": "meN- + sisir（s 脱落并鼻音化为 meny-）"},
+    {"term": "trotoar", "cn": "人行道"},
+    {"term": "sapu lidi", "cn": "椰叶筋扫帚（印尼传统硬扫帚，常用来扫街）"},
+    {"term": "kerumunan", "cn": "人群；聚集的人群", "root": "kerumun", "formation": "kerumun + -an"},
+    {"term": "mengapresiasi", "cn": "赞赏；肯定并感谢", "root": "apresiasi", "formation": "meN- + apresiasi"},
+    {"term": "pergantian tahun", "cn": "跨年；新旧年交替"},
+    {"term": "sembarangan", "cn": "随手乱扔；不讲规矩地", "root": "sembarang", "formation": "sembarang + -an"}
+  ],
+  "review_words": [
+    {"word": "penanganan", "cn": "处理；应对（过程）"},
+    {"word": "perpaduan", "cn": "结合；搭配；融合"},
+    {"word": "alangkah", "cn": "多么……啊（alangkah baiknya：……该多好）"},
+    {"word": "nyinggung", "cn": "提到；谈及（口语）"},
+    {"word": "nggak kepegang", "cn": "顾不过来；处理不过来（口语）"},
+    {"word": "mengharukan", "cn": "令人感动的"},
+    {"word": "berantakan", "cn": "乱七八糟；凌乱"},
+    {"word": "saking", "cn": "太……以至于（口语）"},
+    {"word": "sekadar", "cn": "只是；仅仅"},
+    {"word": "mengabaikan", "cn": "忽视；不理会"},
+    {"word": "kelompok", "cn": "小组；群体"},
+    {"word": "seandainya", "cn": "假如；要是"},
+    {"word": "ngeluh", "cn": "抱怨；发牢骚（口语）"},
+    {"word": "terkejut", "cn": "惊讶；吃惊"},
+    {"word": "nyusahin", "cn": "给别人添麻烦（口语）"}
+  ],
+  "dialogue": {
+    "title": "两个朋友聊起跨年夜后的雅加达",
+    "lines": [
+      {"speaker": "A", "text": "Aku terkejut pas baca berita, petugas di Jakarta ngangkut 102,4 ton sampah habis malam Tahun Baru!", "cn": "我看到新闻吓了一跳，跨年夜后雅加达工作人员清运了 102.4 吨垃圾！（pas = ketika；ngangkut = mengangkut；habis = setelah）"},
+      {"speaker": "B", "text": "Iya, tadi temenku juga nyinggung soal itu. Saking ramainya, sekitar Bundaran HI sama Jalan Thamrin penuh sampah.", "cn": "对，刚才我朋友也提到这事。人太多了，Bundaran HI 和 Thamrin 路一带全是垃圾。（temenku = temanku；sama = dan）"},
+      {"speaker": "A", "text": "Wah, kalau nggak ada 2.350 petugas yang kerja semalaman, pasti nggak kepegang deh.", "cn": "哇，要是没有 2,350 名工作人员连夜干活，肯定处理不过来吧。（nggak = tidak；deh 为口语语气词）"},
+      {"speaker": "B", "text": "Bener. Mereka tetap kerja pas malam Tahun Baru biar pagi udah bersih. Jujur, itu mengharukan sih.", "cn": "没错。跨年夜他们还在坚持工作，这样早上就能变干净。说真的，挺让人感动的。（bener = benar；biar = agar；udah = sudah）"},
+      {"speaker": "A", "text": "Kadang orang cuma ngeluh jalan kotor, padahal buang sampah sembarangan tuh nyusahin petugas banget.", "cn": "有时候大家只顾着抱怨街道脏，其实乱扔垃圾真的特别给工作人员添麻烦。（tuh = itu；banget = sangat）"},
+      {"speaker": "B", "text": "Seandainya semua orang mau bawa kantong sampah sendiri, kerja petugas pasti jauh lebih ringan ya.", "cn": "要是大家都愿意自带垃圾袋，工作人员的工作肯定会轻松很多啊。"}
+    ]
+  }
+}
