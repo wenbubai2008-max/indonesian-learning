@@ -133,13 +133,13 @@ body>.app>.top #voiceSettingsBtn:focus-visible{outline:2px solid var(--blue);out
     <div class="slots">
       <div class="slot">
         <div class="slotHead"><span class="slotTime">08:00</span><span id="amStatus" class="status" aria-live="polite">正在检查</span><button id="amStatusRetry" type="button" class="statusRetry" hidden onclick="loadArchive()">重试</button></div>
-        <p>连载故事 · 词汇 · 句子 · 小测 · 输出</p>
+        <p>短文 · 词汇 · 核心表达 · 辨析 · 复习</p>
         <button id="amEntry" type="button" onclick="openHomeLesson('am')">打开早间学习 →</button>
 
       </div>
       <div class="slot">
         <div class="slotHead"><span class="slotTime">18:00</span><span id="pmStatus" class="status" aria-live="polite">正在检查</span><button id="pmStatusRetry" type="button" class="statusRetry" hidden onclick="loadArchive()">重试</button></div>
-        <p>词汇 · 情景对话 · 改写 · 小测</p>
+        <p>对话 · 藏台词 · 地道表达 · 辨析 · 测试</p>
         <button id="pmEntry" type="button" onclick="openHomeLesson('pm')">打开晚间学习 →</button>
       </div>
     </div>
@@ -289,7 +289,7 @@ loadArchive();
 <script src="data/reading-sync.js?v=21a33646-entry1"></script>
 <script src="data/extensive-reading-history-ui.js?v=3e450966c892"></script>
 </template>
-<template id="lessonModuleScripts"><script src="data/history-layout.js?v=908341b8385e"></script><script src="data/history-v2.js?v=fb72bb975e16"></script><script src="data/daily-light-test.js?v=402a7879cf58"></script><script src="data/daily-ui-polish.js?v=4dec77f8c63b"></script><script src="data/daily-density-fix.js?v=846ebc88b385"></script><script src="data/lesson-answer-signal.js?v=5ec01e57748c"></script><script src="data/lesson-recall-ui.js?v=adcd8fe4-lazyroute1"></script></template>
+<template id="lessonModuleScripts"><script src="data/history-layout.js?v=908341b8385e"></script><script src="data/history-v2.js?v=9ec0c423f28a"></script><script src="data/daily-light-test.js?v=402a7879cf58"></script><script src="data/daily-ui-polish.js?v=4dec77f8c63b"></script><script src="data/daily-density-fix.js?v=846ebc88b385"></script><script src="data/lesson-answer-signal.js?v=5ec01e57748c"></script><script src="data/lesson-recall-ui.js?v=adcd8fe4-lazyroute1"></script></template>
 <template id="lookupModuleScripts"><script src="data/reading-word-lookup.js?v=730fa935ac1d"></script></template>
 <template id="listeningModuleScripts"><link rel="stylesheet" href="data/listening-word-training.css?v=ffba0e07-route1"><script src="data/listening-word-training.js?v=79325e0dae18"></script></template>
 <script src="data/site-resource-loader.js?v=903a492e6388"></script>

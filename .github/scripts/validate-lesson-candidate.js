@@ -236,7 +236,13 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
       // Q3: vocab / collocation / context (fill or short choice options, valid distinct target)
       if(quiz[2]){
         const q3=quiz[2],isFill=q3.type==="fill",isChoice=Array.isArray(q3.options)&&q3.options.length>=2;
-        check((isFill||isChoice)&&str(q3.target)&&taught.has(norm(q3.target))&&str(q3.explain),"V2_AM_QUIZ_SHAPE","Q3 must be a valid vocab/collocation/context item (fill or choice) with target and explain");
+        if(isFill){
+          const stem=String(q3.question||q3.prompt||"");
+          const blanks=(stem.match(/_{2,}/g)||[]).length;
+          check(str(stem)&&blanks===1&&str(q3.answer)&&str(q3.explain)&&str(q3.target)&&taught.has(norm(q3.target))&&hasMember(q3.answer,norm(q3.target)),"V2_AM_QUIZ_SHAPE","Q3 fill must have non-empty prompt with exactly one ___ blank, non-empty answer, explain, and eligible target matching answer");
+        }else{
+          check(isChoice&&str(q3.target)&&taught.has(norm(q3.target))&&str(q3.explain),"V2_AM_QUIZ_SHAPE","Q3 must be a valid vocab/collocation/context item (fill or choice) with target and explain");
+        }
       }
       if(quiz[1]&&quiz[2]&&str(quiz[1].target)&&str(quiz[2].target)){
         const t1=norm(quiz[1].target),t2=norm(quiz[2].target);
@@ -574,7 +580,9 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
     }
   }
   // IDs are part of the release contract: otherwise future cooldown/retest history can be forged or lost.
-  if((RP.amConfusable(phase,date)||V2)&&(lesson.confusable_pair!==undefined||lesson.confusable_retest_ids!==undefined)){
+  if(RP.amConfusable(phase,date)||V2||lesson.confusable_pair!==undefined||lesson.confusable_retest_ids!==undefined||lesson.confusable_skip_reason!==undefined){
+    const shouldCheck=V2||lesson.confusable_pair!==undefined||lesson.confusable_retest_ids!==undefined||lesson.confusable_skip_reason!==undefined;
+    if(shouldCheck&&(RP.amConfusable(phase,date)||V2)){
     const root=baselineRoot||path.resolve(__dirname,'../..');
     const {rankConfusablePairs}=require('./rank-confusable-pairs');
     let ranked=confusableContext;
@@ -586,6 +594,18 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
     check(!!ranked&&ranked.ok,'CONFUSABLE_BASELINE_REQUIRED','Trusted confusable index and ranking required');
     if(ranked?.ok){
       const cp=lesson.confusable_pair;
+      if(V2){
+        if(cp!==undefined){
+          check(lesson.confusable_skip_reason===undefined,'CONFUSABLE_SKIP_REASON_INVALID','Do not set confusable_skip_reason when confusable_pair is present');
+        }else{
+          const sr=lesson.confusable_skip_reason;
+          if(!ranked.skip_today){
+            check(false,'CONFUSABLE_REQUIRED_OR_REASON','Eligible confusable pair candidates exist ('+ranked.eligible_total+'); include confusable_pair instead of skipping'+(str(sr)?' (got skip_reason: '+sr+')':''));
+          }else{
+            check(str(sr)&&sr===ranked.skip_reason,'CONFUSABLE_SKIP_REASON_INVALID','Missing or invalid confusable_skip_reason; expected '+String(ranked.skip_reason));
+          }
+        }
+      }
       if(cp!==undefined){
         const g=ranked.candidates.find(x=>x.id===cp?.pair_id);
         const members=ws(cp?.words).sort();
@@ -629,6 +649,7 @@ const validate=function validate({lesson,index,runtime,rules,expectedDate,expect
         check(Array.isArray(ids)&&range(ids.length,1,max)&&new Set(ids).size===ids.length&&Array.isArray(questions)&&match(0,new Set()),
           'CONFUSABLE_RETEST_INVALID','Each due pair needs its own actual correct quiz answer and a contrasting explanation (and must not repeat same-day AM retest)');
       }
+    }
     }
   }
   if(String(date||"")>=(jargonFrom||JARGON_FROM)){

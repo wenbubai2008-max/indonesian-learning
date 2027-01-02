@@ -1,6 +1,8 @@
 # Lesson-generation JSON shape / 课程生成结构检查表
 
-**Single structural source:** `.github/scripts/validate-lesson-candidate.js`, date-effective `review-phase.js`, `data/learning-pool-rules.json`. Run phase CLI; copy keys only (never words, dates or answers) from the newest same-session published lesson. Review phase active `2026-11-16`; AM lite `2026-12-04`, PM lite `2026-12-02`, **AM `confusable_pair` (retiring fixed `output`) & PM `pm_interact` effective `2026-12-28`**. Historical/off contracts: [archived schema](tasks/archive/2026-12-10-before-consolidation/LESSON-JSON-SCHEMA.md).
+> **2027-01-03 及以后以 `curriculum_v2`（见文末章节及 `data/review-phase.json#curriculum_v2`）为准**：早课 85–100 词短文/2–3 段、取消固定 5 句 `sentences`、2 个核心表达、3 题小测印词 ≤85、可选 AM 填空 Q3；晚课 15–25 词背景、`natural_expressions` 替代日常 `twist`、2 词快速易混词且与同日 AM 不重。`2027-01-02` 及以前仍按下方历史合同。
+
+**Single structural source:** `.github/scripts/validate-lesson-candidate.js`, date-effective `review-phase.js`, `data/learning-pool-rules.json`. Run phase CLI; copy keys only (never words, dates or answers) from the newest same-session published lesson. Review phase active `2026-11-16`; AM lite `2026-12-04`, PM lite `2026-12-02`, AM `confusable_pair` (retiring fixed `output`) & PM `pm_interact` effective `2026-12-28`, **`curriculum_v2` effective `2027-01-03`**. Historical/off contracts: [archived schema](tasks/archive/2026-12-10-before-consolidation/LESSON-JSON-SCHEMA.md).
 
 ## AM — 08:00 (current, effective `2026-12-28`)
 
