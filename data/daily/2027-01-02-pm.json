@@ -1,0 +1,309 @@
+{
+  "date": "2027-01-02",
+  "session": "pm",
+  "time": "18:00",
+  "day": 134,
+  "title": "18:00 晚课｜Murah Belum Tentu Untung · 便宜不一定划算",
+  "write_status": "lesson_complete",
+  "new_words": [],
+  "vocab": [
+    {
+      "word": "rugi",
+      "display": "rugi",
+      "audio_text": "rugi",
+      "cn": "亏；吃亏；划不来",
+      "en": "suffer a loss; lose out; not worth it",
+      "root": "rugi",
+      "root_cn": "亏损；吃亏",
+      "formation": "基础词，作动词或形容词表“亏了、吃亏、划不来”。搭配：rugi besar、rugi waktu、merugi。",
+      "example": "Kalau beli barang mahal tanpa garansi, kita bisa rugi besar.",
+      "example_cn": "如果买了没有保修的贵东西，我们可能会亏大钱。",
+      "synonym_note": "rugi 侧重亏本或划不来（动词/形容词）；kerugian 是同根名词，指具体的“损失”。",
+      "usage_note": "吐槽买贵或白跑一趟常说：Duh, rugi banget beli di situ.",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "kerugian",
+      "display": "kerugian",
+      "audio_text": "kerugian",
+      "cn": "损失；亏损（名词）",
+      "en": "loss; damage (financial/practical)",
+      "root": "rugi",
+      "root_cn": "亏损；吃亏",
+      "formation": "ke- + rugi + -an，名词指损失或亏损。搭配：kerugian besar、mengganti kerugian、menanggung kerugian。",
+      "example": "Kalau mengabaikan kerusakan kecil, kerugian kita bisa makin besar.",
+      "example_cn": "如果忽视小毛病，我们的损失可能会越来越大。",
+      "synonym_note": "与 rugi 同源：kerugian 作名词（损失数额或后果）；rugi 多作动词或形容词，但也见于固定搭配 ganti rugi（赔偿）。",
+      "usage_note": "讨论钱财或项目损失时说：Kita harus hitung dulu kemungkinan kerugiannya.",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "nggak heran",
+      "display": "nggak heran",
+      "audio_text": "nggak heran",
+      "cn": "难怪；不奇怪",
+      "en": "no wonder; not surprising",
+      "root": "heran",
+      "root_cn": "惊讶；觉得奇怪",
+      "formation": "nggak（不，口语）+ heran（惊讶），意为“不奇怪、难怪”。搭配：nggak heran sih、nggak heran kalau。",
+      "example": "Antreannya panjang banget, nggak heran orang malas nunggu di luar.",
+      "example_cn": "队排得长极了，难怪大家懒得在外面等。（banget = sangat，nunggu = menunggu）",
+      "synonym_note": "口语常用 nggak heran（标准形 tidak heran）；表示同样含义的常见口语还有 wajar aja（很正常）。",
+      "usage_note": "听完原因恍然大悟时说：Oh, nggak heran sih dia telat.",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "nyampe",
+      "display": "nyampe",
+      "audio_text": "nyampe",
+      "cn": "到达（口语）",
+      "en": "arrive; reach (informal)",
+      "root": "sampai",
+      "root_cn": "到达；直到",
+      "formation": "sampai 的口语形（词首 s 鼻音化为 ny-，尾音 ai 口语常读作 -e），表“到达”。搭配：baru nyampe、udah nyampe rumah、nyampe kantor。",
+      "example": "Aku baru nyampe rumah sepuluh menit lalu karena jalanan padat.",
+      "example_cn": "因为路上车多，我十分钟前才刚到家。（nyampe = sampai）",
+      "synonym_note": "日常口语常用 nyampe（有时也写作 nyampek）；正式书面表达用 sampai 或 tiba。",
+      "usage_note": "给朋友报平安常说：Udah nyampe nih, aman ya.",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    },
+    {
+      "word": "percuma",
+      "display": "percuma",
+      "audio_text": "percuma",
+      "cn": "白费；没用",
+      "en": "useless; in vain; no point",
+      "root": "percuma",
+      "root_cn": "白费；徒劳",
+      "formation": "副词/形容词，指做了也没用、白费力气。搭配：percuma aja、percuma kalau、usaha percuma。",
+      "example": "Percuma datang pagi kalau loketnya baru buka jam sembilan.",
+      "example_cn": "如果窗口九点才开，早到也白费。",
+      "synonym_note": "percuma 侧重“做了没效果、白费”；sia-sia 语义相近，偏书面或带惋惜语气。",
+      "usage_note": "劝朋友别白费力气时说：Percuma nunggu kalau belum ada kabar.",
+      "source_group": "review",
+      "is_new": false,
+      "is_oral_new": false
+    }
+  ],
+  "reading": {
+    "intro": true,
+    "text": "Sabtu sore, kamu dan Bagas mengobrol sambil minum teh di kedai kecil dekat rumah. Semua detail laptop bekas itu terlihat cocok, kecuali satu hal: penjualnya tidak memberi garansi resmi. Kalian membicarakan risikonya bersama supaya Bagas tidak salah pilih sebelum membayar.",
+    "cn": "周六下午，你和巴加斯在家附近的小店里一边喝茶一边聊天。那台二手笔记本的各方面细节看起来都挺合适，除了一点：卖家不提供官方保修。你们一起聊了聊其中的风险，免得巴加斯付钱前选错。"
+  },
+  "dialogue": {
+    "title": "Laptop Bekas Tanpa Garansi · 没有保修的二手电脑",
+    "lines": [
+      {
+        "speaker": "Bagas",
+        "id": "Laptop bekas ini cocok buat kerja habis resign, harganya juga murah banget.",
+        "cn": "这台二手笔记本很适合辞职后工作用，价格也便宜得很。（buat = untuk，habis = setelah，banget = sangat）"
+      },
+      {
+        "speaker": "你",
+        "id": "Aku setuju, tapi jangan buru-buru soal garansi, ya.",
+        "cn": "我同意，不过保修这件事别着急啊。"
+      },
+      {
+        "speaker": "Bagas",
+        "id": "Nggak heran sih murah. Penjualnya mau jual cepat, katanya besok juga udah nyampe.",
+        "cn": "难怪便宜呢。卖家想赶紧卖掉，说明天就能送到。（nggak = tidak，sih = 语气词，udah = sudah，nyampe = sampai）"
+      },
+      {
+        "speaker": "你",
+        "id": "Masa sih secepat itu?",
+        "cn": "不会吧，真有那么快？"
+      },
+      {
+        "speaker": "Bagas",
+        "id": "Eh, bentar! Temanku yang pernah beli barusan chat, katanya kirimannya dulu tertahan lama di gudang.",
+        "cn": "哎，等一下！之前买过的朋友刚给我发消息，说他那单当时在仓库卡了好久。（bentar = sebentar，barusan = baru saja，chat = mengirim pesan）"
+      },
+      {
+        "speaker": "你",
+        "id": "Wah, jangan deh! Bahaya banget.",
+        "cn": "哇，别买啦！太危险了。（deh = 语气词）"
+      },
+      {
+        "speaker": "Bagas",
+        "id": "Iya, aku nggak nyangka ternyata begini. Kalau nanti bermasalah, aku sendiri yang rugi.",
+        "cn": "是啊，我没料到会是这样。要是以后出问题，吃亏的是我自己。（iya = ya，nyangka = menyangka）"
+      },
+      {
+        "speaker": "你",
+        "id": "Percuma beli murah kalau tanpa garansi. Mending cari di toko resmi daripada ambil risiko.",
+        "cn": "没有保修的话买便宜了也是白费。不如去正规店找，总比冒险强。（mending = lebih baik）"
+      },
+      {
+        "speaker": "Bagas",
+        "id": "Bener juga. Kalau sampai ketipu, kerugiannya malahan jauh lebih besar.",
+        "cn": "说得也对。万一被骗了，损失反而大得多。（bener = benar，ketipu = tertipu，malahan = 反而）"
+      },
+      {
+        "speaker": "你",
+        "id": "Sip, besok kita cek bareng aja.",
+        "cn": "行，明天我们一起去看看吧。（sip = oke，bareng = bersama，aja = saja）"
+      }
+    ],
+    "twist": 4,
+    "practice": {
+      "role": "你",
+      "lines": [
+        {
+          "speaker": "Bagas",
+          "id": "Laptop bekas ini murah banget, pas buat kerja habis resign.",
+          "cn": "这台二手电脑便宜得很，正适合辞职后工作用。（banget = sangat，buat = untuk，habis = setelah）"
+        },
+        {
+          "speaker": "你",
+          "id": "Aku setuju, tapi cek dulu soal garansinya, ya.",
+          "cn": "我同意，不过先确认一下保修问题啊。",
+          "intent_cn": "先表示同意，再提醒对方先确认保修问题",
+          "keywords": [
+            "Aku setuju, tapi",
+            "cek dulu",
+            "garansinya"
+          ]
+        },
+        {
+          "speaker": "Bagas",
+          "id": "Nggak heran murah, katanya besok pagi udah nyampe.",
+          "cn": "难怪便宜，说明天早上就能到。（nggak = tidak，udah = sudah，nyampe = sampai）"
+        },
+        {
+          "speaker": "你",
+          "id": "Serius? Coba tanya teman yang pernah beli di situ.",
+          "cn": "真的吗？先问问在那里买过的朋友吧。",
+          "intent_cn": "表示怀疑，建议先问问曾经在那里买过的朋友",
+          "keywords": [
+            "Serius",
+            "tanya teman",
+            "pernah beli"
+          ]
+        },
+        {
+          "speaker": "Bagas",
+          "id": "Waduh, ternyata kirimannya dulu tertahan lama di gudang.",
+          "cn": "哎呀，原来他那单当时在仓库卡了好久。（waduh = 哎呀/糟了）"
+        },
+        {
+          "speaker": "你",
+          "id": "Percuma murah kalau rugi. Mending cari yang resmi.",
+          "cn": "如果吃亏，便宜了也没用。不如找正规的。",
+          "intent_cn": "点明太便宜反而可能吃亏，劝他不如找正规渠道",
+          "keywords": [
+            "Percuma",
+            "rugi",
+            "Mending"
+          ]
+        }
+      ]
+    }
+  },
+  "rewrite": [
+    {
+      "kind": "twist",
+      "prompt_id": "Eh, ada info baru nih. Penjualnya barusan nawarin diskon tambahan lagi, terus bilang barang bisa dikirim malam ini kalau aku langsung bayar penuh sekarang. Gimana ya?",
+      "task": "新情况：卖家突然加码降价，还催Bagas立刻付全款就能今晚发货。请回应：劝他别急着转账忽视风险、不如去正规店买有保修的，免得省小钱却损失更大。",
+      "hints": [
+        "Mending … daripada …",
+        "garansi",
+        "percuma"
+      ],
+      "frame": "Jangan buru-buru transfer, ……. Mending …… daripada ……. Percuma …….",
+      "reference_answer": "Jangan buru-buru transfer, nggak heran dia nawarin diskon besar. Mending beli di toko resmi yang ada garansi daripada mengabaikan risiko. Percuma hemat sedikit kalau nanti kerugiannya jauh lebih besar.",
+      "reference_cn": "别急着转账，难怪他开出大折扣。不如去有保修的正规店买，总比忽视风险强。要是以后损失大得多，省那一点钱也是白费。（nggak = tidak，nawarin = menawarkan，mending = lebih baik）"
+    }
+  ],
+  "daily_test": {
+    "questions": [
+      {
+        "type": "choice",
+        "target": "kerugian",
+        "prompt": "Akibat paket itu rusak di jalan, pihak toko wajib menanggung seluruh ___ pelanggan.",
+        "options": [
+          "rugi",
+          "kerugian",
+          "merugi",
+          "dirugikan"
+        ],
+        "answer_index": 1,
+        "answer": "kerugian",
+        "explain": "B 正确：seluruh 后需接名词“损失”，用 kerugian。rugi 多作动词或形容词，merugi 为不及物动词，dirugikan 为被动动词。"
+      },
+      {
+        "type": "choice",
+        "target": "percuma",
+        "prompt": "Dito sudah antre dua jam di depan loket, padahal pendaftarannya ternyata sudah ditutup sejak kemarin. Temannya bilang usaha itu benar-benar ___.",
+        "options": [
+          "percuma",
+          "lancar",
+          "cocok",
+          "aman"
+        ],
+        "answer_index": 0,
+        "answer": "percuma",
+        "explain": "A 正确：排了两小时队但报名昨天已关闭，说明努力“白费、没用”，用 percuma。lancar 顺利，cocok 合适，aman 安全。"
+      },
+      {
+        "type": "fill",
+        "target": "nyampe",
+        "prompt": "填空：Aku baru ___ rumah sepuluh menit lalu karena jalanan tadi padat banget.（到达；口语）",
+        "answer": "nyampe",
+        "explain": "nyampe 是 sampai 的常用口语形式，表“到达”，常说 baru nyampe 或 udah nyampe rumah。"
+      },
+      {
+        "type": "order",
+        "target": "nggak heran",
+        "prompt": "按照中文排列：难怪这家小店每天傍晚都很热闹。",
+        "tokens": [
+          "Nggak",
+          "heran",
+          "kedai",
+          "kecil",
+          "ini",
+          "ramai",
+          "tiap",
+          "sore."
+        ],
+        "answer": "Nggak heran kedai kecil ini ramai tiap sore.",
+        "answer_cn": "难怪这家小店每天傍晚都很热闹。",
+        "explain": "nggak heran 放句首表“难怪”，后接主语 kedai kecil ini 与谓语 ramai tiap sore。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "kerugian",
+      "nggak heran",
+      "percuma"
+    ],
+    "patterns": [
+      {
+        "pattern": "Aku setuju, tapi …",
+        "cn": "我同意，不过……",
+        "example": "Aku setuju, tapi jangan buru-buru soal garansi, ya.",
+        "example_cn": "我同意，不过保修这件事别着急啊。",
+        "function": "agree-disagree"
+      },
+      {
+        "pattern": "Mending … daripada …",
+        "cn": "……总比……好（口语）",
+        "example": "Percuma beli murah kalau tanpa garansi. Mending cari di toko resmi daripada ambil risiko.",
+        "example_cn": "没有保修的话买便宜了也是白费。不如去正规店找，总比冒险强。（mending = lebih baik）",
+        "function": "comfort-persuade"
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "friends",
+    "day_role": "transfer"
+  }
+}
