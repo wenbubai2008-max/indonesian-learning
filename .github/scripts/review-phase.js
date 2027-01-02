@@ -47,7 +47,8 @@ function validActiveConfig(p,date){
   required('weekly_test_size','2026-11-29',testShape)&&
   required('pm_lite','2026-12-02',s=>s.counts&&['pm_core','pm_review','pm_application','pm_dialogue'].every(k=>pair(s.counts[k]))&&positive(s.counts.pm_target)&&pair(s.intro)&&['card_note_max','twist_task_max','explain_max'].every(k=>positive(s[k]))&&testShape(s.test)&&nonnegative(s.recurrence_min)&&(date<'2026-12-03'||validDate(s.am_pattern_from)&&s.am_pattern_from<='2026-12-03'))&&
   required('am_lite','2026-12-04',s=>['card_note_max','output_task_max','output_sentences'].every(k=>positive(s[k])))&&
-  required('am_confusable','2026-12-28')&&required('pm_interact','2026-12-28');
+  required('am_confusable','2026-12-28')&&required('pm_interact','2026-12-28')&&
+  required('curriculum_v2','2027-01-03',s=>pair(s.am_reading)&&pair(s.am_paragraphs)&&positive(s.am_patterns)&&pair(s.am_pattern_examples)&&pair(s.am_quiz_word_target)&&positive(s.am_quiz_word_max)&&pair(s.pm_intro)&&pair(s.pm_dialogue)&&pair(s.pm_practice)&&positive(s.pm_practice_word_max)&&pair(s.pm_expression_options)&&positive(s.pm_expression_word_max)&&pair(s.confusable_am_words)&&pair(s.confusable_pm_words));
 }
 /** Date-aware card counts. Old published PM lessons keep their historical 3-4-new contract. */
 function counts(phase,date){
@@ -64,6 +65,13 @@ function counts(phase,date){
     if(Number.isInteger(L.counts.pm_target))out.pm_target=L.counts.pm_target;}
   const story=storyRule(phase,date);
   if(story)out.am_reading=story.reading.slice();
+  const V2=curriculumV2(phase,date);
+  if(V2){
+    out.am_reading=V2.am_reading.slice();
+    if(positive(V2.am_cards_target))out.am_target=V2.am_cards_target;
+    if(positive(V2.pm_cards_target))out.pm_target=V2.pm_cards_target;
+    if(pair(V2.pm_dialogue))out.pm_dialogue=V2.pm_dialogue.slice();
+  }
   // Active-phase PM has one review range regardless of remaining new words.
   out.pm_review_cycle=out.pm_review.slice();
   return out;
@@ -177,14 +185,59 @@ function amConfusable(phase,date){const s=phase&&phase.am_confusable;return !!(o
 /** 2026-12-27 (user decision): from `pm_interact.from` on, shared AM pattern must be used by the learner's role,
  *  practice supports intent_cn/keywords, and rewrite hints/frame are collapsed by default. */
 function pmInteract(phase,date){const s=phase&&phase.pm_interact;return !!(on(phase,date)&&s&&typeof s==='object'&&validDate(s.from)&&String(date)>=s.from)}
+/** 2027-01-02 (curriculum upgrade): date-effective single source of truth for the new 5-module AM/PM structure.
+ *  Effective from `curriculum_v2.from` (first full ungenerated Jakarta day after deploy: 2027-01-03). */
+function curriculumV2(phase,date){
+  const s=phase&&phase.curriculum_v2;
+  if(!(on(phase,date)&&s&&typeof s==='object'&&!Array.isArray(s)&&validDate(s.from)&&String(date)>=s.from))return null;
+  return {
+    from:s.from,
+    am_reading:pair(s.am_reading)?s.am_reading.slice():[85,100],
+    am_paragraphs:pair(s.am_paragraphs)?s.am_paragraphs.slice():[2,3],
+    am_patterns:positive(s.am_patterns)?s.am_patterns:2,
+    am_pattern_examples:pair(s.am_pattern_examples)?s.am_pattern_examples.slice():[1,2],
+    am_quiz_word_target:pair(s.am_quiz_word_target)?s.am_quiz_word_target.slice():[55,75],
+    am_quiz_word_max:positive(s.am_quiz_word_max)?s.am_quiz_word_max:85,
+    am_review_target:positive(s.am_review_target)?s.am_review_target:5,
+    am_cards_target:positive(s.am_cards_target)?s.am_cards_target:6,
+    pm_intro:pair(s.pm_intro)?s.pm_intro.slice():[15,25],
+    pm_dialogue:pair(s.pm_dialogue)?s.pm_dialogue.slice():[8,10],
+    pm_practice:pair(s.pm_practice)?s.pm_practice.slice():[4,6],
+    pm_practice_word_max:positive(s.pm_practice_word_max)?s.pm_practice_word_max:12,
+    pm_expression_options:pair(s.pm_expression_options)?s.pm_expression_options.slice():[2,3],
+    pm_expression_word_max:positive(s.pm_expression_word_max)?s.pm_expression_word_max:18,
+    pm_cards_target:positive(s.pm_cards_target)?s.pm_cards_target:5,
+    confusable_am_words:pair(s.confusable_am_words)?s.confusable_am_words.slice():[2,3],
+    confusable_pm_words:pair(s.confusable_pm_words)?s.confusable_pm_words.slice():[2,2]
+  };
+}
+/** Shared Indonesian word counter: counts Latin-script word tokens, ignoring Han/Chinese, punctuation, blanks, and standalone numbers. */
+function countIndonesianWords(text){
+  const s=String(text||'').replace(/[\u3400-\u9fff\u3000-\u303f\uff00-\uffef]+/g,' ').replace(/_{2,}|……/g,' ');
+  const m=s.match(/[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[-'][A-Za-zÀ-ÖØ-öø-ÿ]+)*/g);
+  return m?m.length:0;
+}
+/** Shared AM quiz Indonesian word counter: stems + all options only (excludes Chinese, explain, point, target, feedback). */
+function countQuizIndonesianWords(quiz){
+  if(!Array.isArray(quiz))return 0;
+  let total=0;
+  for(const q of quiz){
+    if(!q||typeof q!=='object')continue;
+    total+=countIndonesianWords(q.question||q.prompt||'');
+    if(Array.isArray(q.options)){
+      for(const o of q.options)total+=countIndonesianWords(o);
+    }
+  }
+  return total;
+}
 function describe(date,session,root=REPO){
   const phase=load(root,date),active=on(phase,date);
   if(!active)return {date,session:session||null,active:false,note:'复习阶段未启用：按现在的说明书和规则出课，忽略 docs/tasks/REVIEW-PHASE.md。'};
   const plan=dayPlan(phase,date,loadThemes(root));
   return {date,session:session||null,active:true,activated_at:phase.activated_at,counts:counts(phase,date),plan,
     recurrence_min:session?recurrenceMin(phase,date,session):phase.recurrence_min||null,
-    ...(session==='am'?{story:storyPlan(phase,date,weekAms(phase,date,root)),am_slim:amSlim(phase,date),am_zh2id:amZh2id(phase,date),am_lite:amLite(phase,date),am_confusable:amConfusable(phase,date)}:{}),
-    ...(session==='pm'?{pm_slim:pmSlim(phase,date),pm_practice:pmPractice(phase,date),pm_lite:pmLite(phase,date),pm_interact:pmInteract(phase,date),test:pmTestShape(phase,date,loadThemes(root))}:{}),
+    ...(session==='am'?{story:storyPlan(phase,date,weekAms(phase,date,root)),am_slim:amSlim(phase,date),am_zh2id:amZh2id(phase,date),am_lite:amLite(phase,date),am_confusable:amConfusable(phase,date),curriculum_v2:curriculumV2(phase,date)}:{}),
+    ...(session==='pm'?{pm_slim:pmSlim(phase,date),pm_practice:pmPractice(phase,date),pm_lite:pmLite(phase,date),pm_interact:pmInteract(phase,date),curriculum_v2:curriculumV2(phase,date),test:pmTestShape(phase,date,loadThemes(root))}:{}),
     note:'复习阶段已启用：按 docs/tasks/REVIEW-PHASE.md 出课（数量、结构以本输出为准）。'};
 }
 /** 2026-11-22 (user decision, REVIEW-PHASE.md 第四节): from `weekly_test_size.from` on, the Sunday (weekly_test) 18:00
@@ -199,7 +252,7 @@ function pmTestShape(phase,date,themes){
   if(!plan||plan.day_role!=='weekly_test')return STD;
   return {choice:s.choice,fill:s.fill,order:s.order};
 }
-module.exports={pmTestShape,pmLite,amLite,amConfusable,pmInteract,load,on,counts,recurrenceMin,loadThemes,dayPlan,goals,storyRule,weekStart,weekAms,storyPlan,pmSlim,amSlim,amZh2id,pmPractice,describe,LEGACY,ROLES,PM_FIVE_FROM,PM_FIVE};
+module.exports={pmTestShape,pmLite,amLite,amConfusable,pmInteract,curriculumV2,countIndonesianWords,countQuizIndonesianWords,load,on,counts,recurrenceMin,loadThemes,dayPlan,goals,storyRule,weekStart,weekAms,storyPlan,pmSlim,amSlim,amZh2id,pmPractice,describe,LEGACY,ROLES,PM_FIVE_FROM,PM_FIVE};
 
 if(require.main===module){
   const a={};const v=process.argv.slice(2);for(let i=0;i<v.length;i+=2)a[String(v[i]).replace(/^--/,'')]=v[i+1];

@@ -164,7 +164,7 @@
       if(!isCurrent())return;
       const body=document.getElementById('dailyBody');if(!body)return;
       const done=body.lastElementChild;
-      if(Array.isArray(x.rewrite)&&x.rewrite.length&&!body.querySelector('.dailyRewritePatch')){
+      if(Array.isArray(x.rewrite)&&x.rewrite.some(r=>!(r&&r.kind==='challenge'))&&!x.natural_expressions&&!body.querySelector('.dailyRewritePatch')){
         const wrap=document.createElement('div');wrap.innerHTML=rewriteHtml(x);const node=wrap.firstElementChild;if(node){if(done)body.insertBefore(node,done);else body.appendChild(node)}
       }
       if(Array.isArray(x.rewrite)&&x.rewrite.some(r=>r&&r.kind==='challenge')&&!body.querySelector('.dailyChallengePatch')){

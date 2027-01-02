@@ -903,7 +903,7 @@ try {
   {
     const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
     const vl=read('.github/scripts/validate-lesson-candidate.js'),hv=read('data/history-v2.js'),rp=JSON.parse(read('data/review-phase.json'));
-    okNew(vl.includes('"PHASE_AM_STORY_EPISODE"')&&vl.includes('"PHASE_AM_STORY_SERIES"')&&vl.includes('const rd=SP?SP.reading:'),'validator checks the weekly story episode, series and episode length');
+    okNew(vl.includes('"PHASE_AM_STORY_EPISODE"')&&vl.includes('"PHASE_AM_STORY_SERIES"')&&(vl.includes('const rd=SP?SP.reading:')||vl.includes('const rd=V2?(session==="am"?V2.am_reading:V2.pm_intro):SP?SP.reading:')),'validator checks the weekly story episode, series and episode length');
     okNew(rp.story&&rp.story.from==='2026-11-17'&&Array.isArray(rp.story.reading),'review phase carries the weekly story rule from 2026-11-17');
     okNew(/function storyOf\(x\)/.test(hv)&&hv.includes("if(x.reading&&!st)h+=sec(")&&hv.includes('const sentSay=')&&hv.includes('data-vc-known=')&&hv.includes("wp.markMastered(w,'lesson_known')")&&hv.includes('VC_KNOWN=new Set((x.phase?[]:Array.isArray(x.cycle_vocab)?x.cycle_vocab:[]).map(lfNorm));'),'page: story first, sentence audio, historical 会了 retained but hidden in review-phase cards');
   }
@@ -1055,7 +1055,7 @@ try {
     const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
     const lk=read('data/reading-word-lookup.js')+read('data/site-resource-loader.js'),hv=read('data/history-v2.js');
     okNew(lk.includes("const LOOKUP_SCOPE='.rl-text,.dailyFixReading,#daily .reading,#daily .dfSentId'")&&(lk.match(/node\.closest\(LOOKUP_SCOPE\)/g)||[]).length===2&&lk.includes("replace(/🔊/g,' ')"),'lookup: one scope list (reading + .dfSentId) for the gate and the example sentence; 🔊 kept out of the example');
-    okNew((hv.match(/class="dailyFixId dfSentId"/g)||[]).length===2&&/data\/reading-word-lookup\.js\?v=[^"']+/.test(indexHtml),'page: 高频句子 and 情景对话 lines carry .dfSentId; lookup script cache-busted');
+    okNew((hv.match(/class="dailyFixId dfSentId"/g)||[]).length>=2&&/data\/reading-word-lookup\.js\?v=[^"']+/.test(indexHtml),'page: 高频句子 and 情景对话 lines carry .dfSentId; lookup script cache-busted');
   }
 
   // 2026-11-19 (REGRESSION-GUARD §59): 加入陌生词 records with a machine meaning take the curated lesson/master meaning.
@@ -1098,7 +1098,7 @@ try {
     const okNew=process.env.GUARD_BASELINE_TREE==='1'?()=>{}:ok;
     const vl=read('.github/scripts/validate-lesson-candidate.js'),hv=read('data/history-v2.js'),rc=read('data/lesson-end-recall.js');
     okNew(vl.includes('const FOCUS_REQUIRED_FROM="2026-10-18 18:00";')&&vl.includes('"LESSON_FOCUS_MISSING"')&&vl.includes('"LESSON_FOCUS_WORD"')&&vl.includes('"LESSON_FOCUS_PATTERN"'),'validator requires lesson_focus from 2026-10-19 with words and pattern examples taken from the lesson');
-    okNew(/function focusData\(x\)/.test(hv)&&hv.includes('const f=focusData(x);if(f){h+=focusCardHtml(x,f);rememberFocus(x,f);}'),'lesson page shows 今天的重点 only when the lesson carries lesson_focus');
+    okNew(/function focusData\(x\)/.test(hv)&&hv.includes('focusCardHtml(x,f)')&&hv.includes('rememberFocus(x,f)'),'lesson page shows 今天的重点 only when the lesson carries lesson_focus');
     okNew(/function focusSet\(\)/.test(rc)&&(rc.includes("const mastered=blockedSet(),yesterday=shift(date,-1);")||process.env.GUARD_BASELINE_TREE==='1'&&rc.includes("const mastered=masteredSet(),yesterday=shift(date,-1);"))&&rc.includes('if(todayResult(word,now))return false;'),'focus words only reorder lesson-end recall; eligibility and first-attempt-wins unchanged');
   }
 
@@ -1406,6 +1406,17 @@ try {
     ok(hv.includes('function confusablePairHtml(')&&hv.includes("rec.status!=='mastered'")&&hv.includes('else if(x.output)')&&hv.includes('intent_cn')&&dlt.includes('dailyHintOpen'),'frontend renders confusable_pair without downgrading mastered words, preserves historical output, and supports PM intent/keywords & collapsed hints');
     try{require('child_process').execFileSync(process.execPath,[rel('.github/scripts/test-confusable-system.js')],{stdio:'pipe'});ok(true,'confusable index, ranker, AM/PM validator and miniprogram compatibility tests pass')}
     catch(e){ok(false,'confusable system tests: '+String(e.stderr||e.message).slice(0,600))}
+  }
+
+  // 2027-01-02 (curriculum upgrade): date-effective curriculum_v2 (from 2027-01-03) 5-module AM/PM structure,
+  // natural_expressions replacing daily twist, PM quick confusable pair with same-day AM dedup, and 14-day simulation.
+  if(process.env.GUARD_BASELINE_TREE!=='1'){
+    const rp=JSON.parse(read('data/review-phase.json'));
+    ok(rp&&rp.curriculum_v2&&rp.curriculum_v2.from==='2027-01-03','review-phase.json enables curriculum_v2 from 2027-01-03');
+    const hv=read('data/history-v2.js'),dlt=read('data/daily-light-test.js');
+    ok(hv.includes('function v2Card(')&&hv.includes('function v2CoreExpressionsHtml(')&&hv.includes('function naturalExpressionsHtml(')&&hv.includes('function confusablePairQuickHtml(')&&dlt.includes('!x.natural_expressions'),'frontend renders V2 5-module AM/PM layout and suppresses retired twist rewrite on natural_expressions lessons');
+    try{require('child_process').execFileSync(process.execPath,[rel('.github/scripts/test-curriculum-v2.js')],{stdio:'pipe'});ok(true,'curriculum_v2 date boundary, confusable ledger, 14-day simulation, negative tests and history readability pass')}
+    catch(e){ok(false,'curriculum_v2 tests: '+String(e.stderr||e.message).slice(0,600))}
   }
 
 } catch (e) {

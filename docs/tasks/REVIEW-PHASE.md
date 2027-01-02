@@ -14,11 +14,11 @@ node .github/scripts/review-phase.js --date D --session am|pm
 
 ## 二、早课
 
-现行合同（含 `2026-12-28` 起以动态 `confusable_pair` 替换固定 `output`）见 [AM-LESSON.md](AM-LESSON.md) 与 [LESSON-JSON-SCHEMA.md](../LESSON-JSON-SCHEMA.md)，日常说法见质量 §7e。
+现行合同（含 `2026-12-28` 起以动态 `confusable_pair` 替换固定 `output`，以及 `2027-01-03` 起 `curriculum_v2` 五模块早课）见 [AM-LESSON.md](AM-LESSON.md) 与 [LESSON-JSON-SCHEMA.md](../LESSON-JSON-SCHEMA.md)，日常说法见质量 §7e。
 
 ## 三、晚课
 
-现行合同（含 `2026-12-28` 起学习者角色实说共享句型、藏台词意图/关键词提示与折叠提示改写）见 [PM-LESSON.md](PM-LESSON.md) 与 [LESSON-JSON-SCHEMA.md](../LESSON-JSON-SCHEMA.md)。
+现行合同（含 `2026-12-28` 起学习者角色实说共享句型、藏台词意图/关键词提示，以及 `2027-01-03` 起 `curriculum_v2` 五模块晚课与 `natural_expressions` 地道表达）见 [PM-LESSON.md](PM-LESSON.md) 与 [LESSON-JSON-SCHEMA.md](../LESSON-JSON-SCHEMA.md)。
 
 ## 四、主题周
 

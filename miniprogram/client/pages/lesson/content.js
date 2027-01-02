@@ -217,7 +217,15 @@ function evening(sections, lesson, model, sameDayAm) {
   section(sections, text(dialogue.title) || '情景对话', list(dialogue.lines || dialogue)
     .filter(Boolean).map(line =>
       relatedSentence(line.id || line.text || text(line), line.cn, highlights, text(line.speaker))));
-  section(sections, '主动改写 · 应用练习', list(lesson.rewrite).filter(Boolean).map(reference), { check: true });
+  if (lesson.natural_expressions && Array.isArray(lesson.natural_expressions.options)) {
+    const ne = lesson.natural_expressions;
+    const neBlocks = [block((ne.speaker ? ne.speaker + ': ' : '') + text(ne.original_id), text(ne.original_cn) + (ne.context_cn ? '｜' + text(ne.context_cn) : ''))]
+      .concat(ne.options.map(o => block('[' + text(o.label) + '] ' + text(o.id), text(o.cn) + (o.note ? '｜' + text(o.note) : ''))));
+    section(sections, '地道表达', neBlocks);
+  } else if (list(lesson.rewrite).some(r => !(r && r.kind === 'challenge'))) {
+    section(sections, '主动改写 · 应用练习', list(lesson.rewrite).filter(Boolean).map(reference), { check: true });
+  }
+  if (lesson.confusable_pair) section(sections, '易混词辨析', confusablePair(lesson.confusable_pair));
 
   const test = lesson.daily_test || {};
   const questions = list(test.items).length ? list(test.items) : list(test.questions);
@@ -241,7 +249,7 @@ function buildLesson(lesson, session, sameDayAm) {
   const isMorning = session === 'am';
   const handled = commonFields.concat(isMorning ?
     ['story', 'review_vocab', 'sentences', 'quiz', 'output', 'confusable_pair', 'review_cards'] :
-    ['dialogue', 'rewrite', 'daily_test']);
+    ['dialogue', 'rewrite', 'natural_expressions', 'confusable_pair', 'confusable_skip_reason', 'daily_test']);
   const vocab = list(lesson.vocab).filter(Boolean);
   const lessonFocus = lesson.lesson_focus || {};
   const words = list(lessonFocus.words).filter(word => typeof word === 'string' && word.trim());
