@@ -1,5 +1,7 @@
 # 复习阶段共用规则（2026-11-16 起已启用）
 
+> **现行生效规则**：`2027-01-03` 及以后早晚课结构以 `data/review-phase.json#curriculum_v2` 及 [AM-LESSON.md](AM-LESSON.md) / [PM-LESSON.md](PM-LESSON.md) 的 `curriculum_v2` 章节为准；`2027-01-02` 及以前保持历史合同。
+
 开关是 `data/review-phase.json` 的 `active`，以日期和脚本输出为准。本文件只负责共用主题、选词和启停；现行课程完整结构分别见 AM-LESSON.md / PM-LESSON.md。历史版本见 [归档](archive/2026-12-10-before-consolidation/README.md)。
 
 ## 一、先看开关（每节课都要做，必须实际运行）

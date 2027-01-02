@@ -199,7 +199,7 @@ function morning(sections, lesson, model) {
   section(sections, '高频句子', list(lesson.sentences).filter(Boolean).map(item =>
     relatedSentence(item.id || item.text || text(item), item.cn, highlights)));
   if (reading && !serial) section(sections, readingTitle(reading), [readingBlock(reading, fold)]);
-  section(sections, '小测', list(lesson.quiz).filter(Boolean).map(item => exercise(item, true)));
+  section(sections, '小测', list(lesson.quiz).filter(Boolean).map(item => exercise(item, item.type !== 'fill')));
   if (lesson.confusable_pair) section(sections, '易混词辨析', confusablePair(lesson.confusable_pair));
   else if (lesson.output) section(sections, '主动输出', [reference(lesson.output)]);
   const cards = reviewCards(lesson.review_cards || {});

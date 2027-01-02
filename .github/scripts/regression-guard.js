@@ -1316,7 +1316,7 @@ try {
     okNew(lq.includes('读懂本集的理解题不能靠“挑最长的、挑照抄原文的”猜对'),'lesson quality checklist forbids longest / copied-text answers in reading questions');
     okNew(auto.includes('pickDistractors:pickDistractors}')&&quick.includes('window.AutomationTraining.pickDistractors')&&quick.includes('sameRoot&&sh>=1'),
       'quick practice uses the automation distractor picker and skips near-synonyms');
-    okNew(idx.includes('<p>连载故事 · 词汇 · 句子 · 小测 · 输出</p>')&&idx.includes('<p>词汇 · 情景对话 · 改写 · 小测</p>'),'home lesson cards describe the current AM / PM sections');
+    okNew(idx.includes('<p>短文 · 词汇 · 核心表达 · 辨析 · 复习</p>')&&idx.includes('<p>对话 · 藏台词 · 地道表达 · 辨析 · 测试</p>'),'home lesson cards describe the current AM / PM sections');
     okNew(!/主动提取|延迟验证|跨日验证|视觉识别|剩余到期|到期词/.test(idx+quick+auto+read('data/vocab-profile-ui.js')+coach+read('data/listening-word-training.js'))&&idx.includes('<span>还没测过</span>'),
       'visible training wording is plain (no 主动提取 / 跨日验证 / 到期词 jargon)');
     okNew(ren.includes('<details class="vocabUnifiedMoreBox"><summary>更多</summary>')&&ren.includes('vocabUnifiedMark(\\\'know\\\')'),'word card shows 会了/模糊/不会 and keeps 不再训练 under 更多');
@@ -1412,10 +1412,12 @@ try {
   // natural_expressions replacing daily twist, PM quick confusable pair with same-day AM dedup, and 14-day simulation.
   if(process.env.GUARD_BASELINE_TREE!=='1'){
     const rp=JSON.parse(read('data/review-phase.json'));
-    ok(rp&&rp.curriculum_v2&&rp.curriculum_v2.from==='2027-01-03','review-phase.json enables curriculum_v2 from 2027-01-03');
     const hv=read('data/history-v2.js'),dlt=read('data/daily-light-test.js');
-    ok(hv.includes('function v2Card(')&&hv.includes('function v2CoreExpressionsHtml(')&&hv.includes('function naturalExpressionsHtml(')&&hv.includes('function confusablePairQuickHtml(')&&dlt.includes('!x.natural_expressions'),'frontend renders V2 5-module AM/PM layout and suppresses retired twist rewrite on natural_expressions lessons');
-    try{require('child_process').execFileSync(process.execPath,[rel('.github/scripts/test-curriculum-v2.js')],{stdio:'pipe'});ok(true,'curriculum_v2 date boundary, confusable ledger, 14-day simulation, negative tests and history readability pass')}
+    const v2FromMatch=hv.match(/const V2_FROM='(\d{4}-\d{2}-\d{2})'/);
+    ok(rp&&rp.curriculum_v2&&rp.curriculum_v2.from==='2027-01-03'&&v2FromMatch&&v2FromMatch[1]===rp.curriculum_v2.from,'review-phase.json enables curriculum_v2 from 2027-01-03 and frontend V2_FROM matches config');
+    ok(hv.includes('function v2Card(')&&hv.includes('function fillQuizHtml(')&&hv.includes('window.amFillCheck=')&&hv.includes('b.dataset.label||')&&hv.includes('function v2CoreExpressionsHtml(')&&hv.includes('function naturalExpressionsHtml(')&&hv.includes('function confusablePairQuickHtml(')&&dlt.includes('!x.natural_expressions'),'frontend renders V2 5-module AM/PM layout, AM fill input, preserves V2 toggle label, and suppresses retired twist rewrite');
+    ok(indexHtml.includes('短文 · 词汇 · 核心表达 · 辨析 · 复习')&&indexHtml.includes('对话 · 藏台词 · 地道表达 · 辨析 · 测试'),'homepage AM/PM descriptions match curriculum_v2 5-module structure');
+    try{require('child_process').execFileSync(process.execPath,[rel('.github/scripts/test-curriculum-v2.js')],{stdio:'pipe'});ok(true,'curriculum_v2 date boundary, AM fill, confusable skip-reason, ledger, negative tests and history readability pass')}
     catch(e){ok(false,'curriculum_v2 tests: '+String(e.stderr||e.message).slice(0,600))}
   }
 

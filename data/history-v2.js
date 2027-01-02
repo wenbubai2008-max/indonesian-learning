@@ -280,7 +280,7 @@
     Object.values(rows).forEach(r=>{if(r.length<2||r.some(c=>{const d=c.querySelector('.vcDetail');return d&&!d.hidden}))return;const h=Math.max(...r.map(c=>c.offsetHeight));r.forEach(c=>c.style.minHeight=h+'px')})})}
   window.vcEvenRows=vcEvenRows;
   if(!window.__vcBound){window.__vcBound=true;
-    document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vc-more]');if(!b)return;const d=b.nextElementSibling;if(!d)return;d.hidden=!d.hidden;b.textContent=d.hidden?'展开 搭配 · 同词根 · 辨析 · 用法 ▼':'收起 ▲';vcEvenRows()});
+    document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vc-more]');if(!b)return;const d=b.nextElementSibling;if(!d)return;d.hidden=!d.hidden;b.textContent=d.hidden?(b.dataset.label||'展开 搭配 · 同词根 · 辨析 · 用法 ▼'):'收起 ▲';vcEvenRows()});
     let t=0;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(vcEvenRows,150)});}
   function vocabHtml(list,f){return `<div class="dailyFixGrid vcGrid">${(list||[]).map((v,i)=>vcCard(v,i,list,!!f&&f.set.has(lfNorm(v.word)))).join('')}</div>`}
   window.dailyFixGrade=function(btn,correct,explain){const box=btn.closest('.dailyFixItem');if(!box||box.dataset.done==='1')return;box.dataset.done='1';const all=[...box.querySelectorAll('.dailyFixChoice')];all.forEach(b=>b.disabled=true);if(correct)btn.classList.add('correct');else{btn.classList.add('wrong');const right=box.querySelector('[data-correct="1"]');if(right)right.classList.add('correct')}const fb=box.querySelector('.dailyFixFeedback');if(fb){fb.textContent=(correct?'答对了。':'答错了。')+(explain||'');fb.classList.add('show')}};
@@ -291,6 +291,41 @@
   let QZ_CTX=null;
   function zhQuizHtml(q,i,list){const opts=q.options||[],c=QZ_CTX||{};
     return `<div class="dailyFixItem zqItem" data-zq-key="${attr(c.key||'')}" data-zq-target="${attr(q.target||'')}" data-zq-cn="${attr(rcLessonMeaning(c.lesson,q.target))}" data-zq-date="${attr(c.date||'')}" data-zq-session="${attr(c.session||'')}"><div class="zqTag">中文 → 选印尼语</div><b class="zqCn">${i+1}. ${esc2(q.question||'')}</b><div class="zqAsk"><span>先在心里用印尼语说一遍，再看选项。</span><button type="button" class="vcAskBtn" onclick="this.closest('.zqItem').classList.add('zqOpen')">看选项</button></div><div class="dailyFixChoiceWrap">${opts.map((o,j)=>`<button class="dailyFixChoice" data-correct="${j===q.answer_index?1:0}" onclick='dailyFixGrade(this,${j===q.answer_index},${JSON.stringify(q.explain||'')});zqAfter(this,${j===q.answer_index})'>${String.fromCharCode(65+j)}. ${esc2(displayText(o,list))}</button>`).join('')}</div><div class="dailyFixFeedback"></div><div class="zqAfter">${q.point?`<span>考点：${esc2(q.point)}</span>`:''}${sentSay(opts[q.answer_index]||'')}</div></div>`}
+  function fillQuizHtml(q,i,list){
+    const c=QZ_CTX||{},prompt=displayText(q.question||q.prompt||'',list),ans=String(q.answer||'').trim(),exp=String(q.explain||'').trim();
+    return `<div class="dailyFixItem amFillItem" data-fill-key="${attr(c.key||'')}" data-fill-target="${attr(q.target||ans)}" data-fill-cn="${attr(rcLessonMeaning(c.lesson,q.target||ans))}" data-fill-date="${attr(c.date||'')}" data-fill-session="${attr(c.session||'')}" data-fill-answer="${attr(ans)}" data-fill-explain="${attr(exp)}"><b>${i+1}. ${esc2(prompt)}</b><div class="amFillRow" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><input type="text" class="dailyLightFill amFillInput" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" style="flex:1;min-width:170px;border:1px solid #dce3ef;border-radius:10px;padding:9px 11px;font:inherit;font-size:16px" placeholder="输入印尼语答案" aria-label="第 ${i+1} 题填空答案" onkeydown="if(event.key==='Enter'){event.preventDefault();window.amFillCheck(this)}"><button type="button" class="dailyFixToggle amFillSubmit" style="margin-top:0" onclick="window.amFillCheck(this)">检查</button></div><div class="dailyFixFeedback"></div></div>`;
+  }
+  window.amFillCheck=function(el){
+    const box=el&&el.closest?el.closest('.amFillItem'):null;if(!box||box.dataset.done==='1')return;
+    const inp=box.querySelector('.amFillInput'),btn=box.querySelector('.amFillSubmit'),fb=box.querySelector('.dailyFixFeedback');
+    if(!inp||!fb)return;
+    const raw=String(inp.value||'').trim();
+    if(!raw){
+      fb.textContent='请先输入答案再检查。';
+      fb.classList.add('show');
+      inp.focus();
+      return;
+    }
+    const d=box.dataset,ans=String(d.fillAnswer||'').trim(),exp=String(d.fillExplain||'').trim();
+    const ok=lfNorm(raw)===lfNorm(ans);
+    box.dataset.done='1';
+    inp.disabled=true;
+    if(btn)btn.disabled=true;
+    inp.classList.add(ok?'correct':'wrong');
+    inp.style.borderColor=ok?'#74be86':'#dd8a83';
+    inp.style.background=ok?'#edf9f0':'#fff0ef';
+    const say=ans?` ${sentSay(ans,'朗读正确答案')}`:'';
+    fb.innerHTML=(ok?`答对了。${say}`:`答错了。参考答案：<b>${esc2(ans)}</b>${say}`)+(exp?`<div style="margin-top:4px">${esc2(exp)}</div>`:'');
+    fb.classList.add('show');
+    if(!ok&&d.fillTarget&&d.fillKey){
+      try{
+        const w=d.fillTarget,wp=window.WeaknessPool,rec=wp?.get?.(w);
+        if(!rec||!wp.unifiedStatusForRecord||wp.unifiedStatusForRecord(rec)==='active'){
+          rcSignal(d.fillKey,w,{word:w,cn:d.fillCn||'',source:'课程小测',source_date:d.fillDate||'',session:d.fillSession||'am'});
+        }
+      }catch(e){}
+    }
+  };
   window.zqAfter=function(btn,correct){try{const box=btn.closest('.zqItem');if(!box||correct)return;const d=box.dataset,w=d.zqTarget;if(!w||!d.zqKey)return;
     const right=box.querySelector('[data-correct="1"]'),api=window.LessonAnswerSignal;
     const strip=b=>String(b?.textContent||'').replace(/^\s*[A-H]\.\s*/,'');
@@ -298,7 +333,7 @@
     if(!eligible)return;
     const wp=window.WeaknessPool,rec=wp?.get?.(w);if(rec&&wp.unifiedStatusForRecord?.(rec)!=='active')return;
     rcSignal(d.zqKey,w,{word:w,cn:d.zqCn||'',source:'课程小测',source_date:d.zqDate||'',session:d.zqSession||''})}catch(e){}};
-  function quizHtml(q,i,list){if(q&&q.kind==='zh2id'&&Array.isArray(q.options)&&!q.answer_unavailable)return zhQuizHtml(q,i,list);if(q.answer_unavailable)return `<div class="dailyFixItem"><b>${i+1}. ${esc2(displayText(q.question||'',list))}</b><div class="dailyFixMeta">原始记录未提供答案</div></div>`;const opts=q.options||[],ord=quizOrder(q),ex=quizExplain(q.explain||'',ord);return `<div class="dailyFixItem" data-quiz-target="${attr(q.target||'')}"><b>${i+1}. ${esc2(displayText(q.question||'',list))}</b><div class="dailyFixChoiceWrap">${ord.map((j,k)=>`<button class="dailyFixChoice" data-correct="${j===q.answer_index?1:0}" onclick='dailyFixGrade(this,${j===q.answer_index},${JSON.stringify(ex)})'>${String.fromCharCode(65+k)}. ${esc2(displayText(opts[j],list))}</button>`).join('')}</div><div class="dailyFixFeedback"></div></div>`}
+  function quizHtml(q,i,list){if(q&&q.type==='fill'&&!q.answer_unavailable)return fillQuizHtml(q,i,list);if(q&&q.kind==='zh2id'&&Array.isArray(q.options)&&!q.answer_unavailable)return zhQuizHtml(q,i,list);if(q.answer_unavailable)return `<div class="dailyFixItem"><b>${i+1}. ${esc2(displayText(q.question||'',list))}</b><div class="dailyFixMeta">原始记录未提供答案</div></div>`;const opts=q.options||[],ord=quizOrder(q),ex=quizExplain(q.explain||'',ord);return `<div class="dailyFixItem" data-quiz-target="${attr(q.target||'')}"><b>${i+1}. ${esc2(displayText(q.question||'',list))}</b><div class="dailyFixChoiceWrap">${ord.map((j,k)=>`<button class="dailyFixChoice" data-correct="${j===q.answer_index?1:0}" onclick='dailyFixGrade(this,${j===q.answer_index},${JSON.stringify(ex)})'>${String.fromCharCode(65+k)}. ${esc2(displayText(opts[j],list))}</button>`).join('')}</div><div class="dailyFixFeedback"></div></div>`}
   // 2026-12-07 (user-approved, REGRESSION-GUARD §64): generated reading questions put the answer at B in 13 of 20 lessons since 11-18.
   // Show the options in a fixed per-question shuffled order (same order on every refresh); grading still uses answer_index,
   // and option letters inside the explanation ("A 对……（B）") are renamed to the letters shown. Lesson JSON is unchanged.
@@ -382,7 +417,7 @@
       (p.usage.length?blk('怎么用',lines(p.usage)):'')+(p.notes.length?blk('补充',lines(p.notes)):'');
     const isRecall=VC_RECALL&&VC_RECALL.cards.has(lfNorm(v.word));
     return `<div class="dailyFixVocab vcCard${fo?' lfVocab':''}${vcRcCls(v.word)}" data-v2-card="1"><div class="vcHead"><div class="vcRow"><span class="vcNum">${esc2(v.order??(i+1))}.</span><span class="vcWord">${esc2(v.display||v.word)}</span>${say(v.audio_text||v.word)}${fo?'<span class="lfBadge">重点</span>':''}${vcKnownBtn(v.word)}</div>${v.cn?`<div class="vcCn">${esc2(v.cn)}</div>`:''}</div>${isRecall?vcRcAsk(v):''}`+
-      (detail?`<button type="button" class="vcMore" data-vc-more>展开 例句 · 词根 · 英文 · 辨析 ▼</button><div class="vcDetail" hidden>${detail}</div>`:'')+(isRecall?vcRcRate(v):'')+`</div>`;
+      (detail?`<button type="button" class="vcMore" data-vc-more data-label="展开 例句 · 词根 · 英文 · 辨析 ▼">展开 例句 · 词根 · 英文 · 辨析 ▼</button><div class="vcDetail" hidden>${detail}</div>`:'')+(isRecall?vcRcRate(v):'')+`</div>`;
   }
   function v2CoreExpressionsHtml(x,f){
     const pats=f&&Array.isArray(f.patterns)?f.patterns:(Array.isArray(x?.lesson_focus?.patterns)?x.lesson_focus.patterns:[]);
