@@ -1,4 +1,5 @@
 window.EXTENSIVE_READING_HISTORY_INDEX=[
+{"id":"er-20261231-rian-ginting-pamit-pelatnas-pbsi","date":"2026-12-31","title":"Rian dan Ginting Pamit dari Pelatnas PBSI, Lanjut Jalur Independen","title_cn":"Rian 与 Ginting 告别印尼羽协国家队，改走独立球员路线","path":"data/extensive-reading-history/2026-12-31.js"},
 {"id":"er-20261229-tas-limbah-jeans-batik-jogja","date":"2026-12-29","title":"Dari Sisa Kain Jeans dan Batik, Tas Asal Yogyakarta Tembus Pasar Jepang","title_cn":"用牛仔布废料和蜡染做的包：日惹小微企业把产品卖到日本","path":"data/extensive-reading-history/2026-12-29.js"},
 {"id":"er-20261227-jasa-konser-bts-jakarta","date":"2026-12-27","title":"Dari Foto “Pura-Pura Nonton” hingga Titip Tas di Konser BTS Jakarta","title_cn":"从“假装看演出”照片到寄存包包：雅加达 BTS 演唱会周边小生意","path":"data/extensive-reading-history/2026-12-27.js"},
 {"id":"er-20261225-pohon-natal-besek-semarang","date":"2026-12-25","title":"Pohon Natal 8 Meter dari Besek Bambu di Kota Lama Semarang","title_cn":"三宝垄老城：用竹编食盒装点的 8 米圣诞树","path":"data/extensive-reading-history/2026-12-25.js"},
