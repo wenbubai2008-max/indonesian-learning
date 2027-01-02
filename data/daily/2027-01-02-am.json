@@ -1,0 +1,384 @@
+{
+  "date": "2027-01-02",
+  "session": "am",
+  "time": "08:00",
+  "day": 134,
+  "title": "08:00 早课｜Bazar Buku Dekat Stasiun · 车站旁的周末书市",
+  "vocab": [
+    {
+      "word": "menegaskan",
+      "display": "menegaskan",
+      "audio_text": "menegaskan",
+      "cn": "强调；明确说明；确认",
+      "en": "emphasize; state clearly; confirm",
+      "root": "tegas",
+      "root_cn": "明确；坚定",
+      "formation": "meN- + tegas + -kan（词首 t 脱落，表示明确指出或强调）。搭配：menegaskan jadwal、menegaskan aturan、menegaskan kembali。",
+      "example": "Panitia menegaskan bahwa pintu masuk dibuka tepat pukul empat sore.",
+      "example_cn": "主办方明确说明，入口将在下午四点整开放。",
+      "synonym_note": "menegaskan 侧重把重要信息明确再讲清楚，语气坚定；menjelaskan 侧重把原因或步骤解释明白。",
+      "is_oral_new": false
+    },
+    {
+      "word": "tegas",
+      "display": "tegas",
+      "audio_text": "tegas",
+      "cn": "明确；坚定",
+      "en": "firm; clear; decisive",
+      "root": "tegas",
+      "root_cn": "明确；坚定",
+      "formation": "基础形容词，常形容态度、回答或规则清晰坚定。搭配：sikap tegas、jawaban tegas、aturan tegas。",
+      "example": "Dia memberi jawaban yang tegas supaya teman-temannya tidak bingung.",
+      "example_cn": "她给了明确的回答，免得朋友们犯糊涂。",
+      "synonym_note": "与 menegaskan 同源：tegas 是形容词/副词（态度坚定、措辞明确）；menegaskan 是动词（强调、重申）。",
+      "is_oral_new": false
+    },
+    {
+      "word": "bunyi",
+      "display": "bunyi",
+      "audio_text": "bunyi",
+      "cn": "声音；响声；（文字的）原话、内容",
+      "en": "sound; noise; wording (of a rule/text)",
+      "root": "bunyi",
+      "root_cn": "声音；响",
+      "formation": "名词，指物体发出的响声，也可指条文或消息的原话内容。搭配：bunyi bel、bunyi pesan、bunyi aturan。",
+      "example": "Tiba-tiba ada bunyi gelas pecah dari arah dapur belakang.",
+      "example_cn": "后厨方向突然传来玻璃杯碎掉的响声。",
+      "synonym_note": "bunyi 多指物体、铃声或文字内容本身；suara 多指人声、嗓音或泛指声音，两者在响声场合常可互换。",
+      "is_oral_new": false
+    },
+    {
+      "word": "komentar",
+      "display": "komentar",
+      "audio_text": "komentar",
+      "cn": "评论；留言；意见",
+      "en": "comment; remark; feedback",
+      "root": "komentar",
+      "root_cn": "评论（外来词）",
+      "formation": "名词，源自外来词，指网帖留言或对某事的评论。搭配：kolom komentar、menulis komentar、banyak komentar。",
+      "example": "Rina menambahkan satu komentar singkat soal pelayanan toko yang ramah.",
+      "example_cn": "丽娜补充了一条简短的评论，提到那家店服务很友善。",
+      "synonym_note": "komentar 常指公开留言、评论或评价；pendapat 更泛指个人的看法、意见。",
+      "is_oral_new": false
+    },
+    {
+      "word": "suhu",
+      "display": "suhu",
+      "audio_text": "suhu",
+      "cn": "温度；气温；体温",
+      "en": "temperature",
+      "root": "suhu",
+      "root_cn": "温度",
+      "formation": "名词，指气温、体温或室内温度等数值。搭配：suhu tinggi、suhu ruangan、cek suhu tubuh。",
+      "example": "Suhu ruangan di perpustakaan ini terasa cukup sejuk sejak pagi.",
+      "example_cn": "这家图书馆的室温从早上起就感觉挺凉爽。",
+      "synonym_note": "suhu 是温度数值，高低说 suhu tinggi / rendah；形容天气闷热直接说 cuaca panas，不说 suhu panas。",
+      "is_oral_new": false
+    },
+    {
+      "word": "mengalami",
+      "display": "mengalami",
+      "audio_text": "mengalami",
+      "cn": "经历；遭遇",
+      "en": "experience; undergo",
+      "root": "alami",
+      "root_cn": "世界；（引申）亲身经历",
+      "formation": "meN- + alam + -i（也常归在词根 alami 下），动词，表示亲身经历某事或遇上变化。搭配：mengalami perubahan、mengalami macet、mengalami keterlambatan。",
+      "example": "Banyak penumpang mengalami keterlambatan apabila hujan deras turun.",
+      "example_cn": "如果下大雨，很多乘客会遇上晚点。",
+      "synonym_note": "mengalami 侧重经历某种事件、困难或变化，多用于客观叙述；merasakan 侧重身体或情绪上的感受。",
+      "is_oral_new": false
+    }
+  ],
+  "cycle_vocab": [
+    "menegaskan",
+    "tegas",
+    "bunyi",
+    "komentar",
+    "suhu",
+    "mengalami"
+  ],
+  "review_vocab": [
+    "patokan",
+    "dipatok",
+    "menata",
+    "misalnya",
+    "nanya"
+  ],
+  "sentences": [
+    {
+      "text": "Aku setuju, tapi suhu siang ini tinggi banget.",
+      "cn": "我同意，不过今天中午气温高得很。（banget = sangat）"
+    },
+    {
+      "text": "Mending kita naik kereta sore daripada macet di jalan.",
+      "cn": "我们不如坐下午的火车，总比在路上堵着强。（mending = lebih baik）"
+    },
+    {
+      "text": "Tadi dia nanya, harga paketnya udah dipatok atau belum?",
+      "cn": "刚才他问，套餐价格是不是已经定死了？（nanya = bertanya，udah = sudah）"
+    },
+    {
+      "text": "Sebagai patokan, turun di depan minimarket yang catnya hijau.",
+      "cn": "作为参照地标，在刷着绿漆的便利店前面下车。"
+    },
+    {
+      "text": "Kalau ada masalah, misalnya paket penyok, langsung komplain ke ekspedisi.",
+      "cn": "如果有问题，比如说包裹压瘪了，就直接向快递公司投诉。"
+    }
+  ],
+  "reading": {
+    "title": "Bazar Buku Dekat Stasiun · 车站旁的周末书市",
+    "text": "Sabtu pagi, Bima mengirim info bazar buku dan kopi dekat stasiun ke grup. Ia mengajak Tia dan Fajar mampir sore nanti. \"Aku setuju, tapi suhu siang ini bakal tinggi banget. Mending kita pergi sore daripada berangkat siang-siang,\" balas Tia.\n\nFajar mengecek komentar pengunjung di halaman info itu. Di foto bazar, tampak seorang pegawai sedang jongkok untuk menata buku di rak bawah. Banyak orang memuji tempat duduknya yang nyaman. Di sana tertulis juga harga paket kopi yang sudah dipatok panitia.\n\nSetelah itu, Bima menegaskan jam kumpul mereka tetap pukul empat sore. \"Sebagai patokan, kita tunggu di depan toko roti hijau, ya,\" tulis Bima. Tia setuju karena tempat itu mudah dicari dari stasiun. Hari libur awal tahun pun terasa santai bagi mereka bertiga.",
+    "cn": "周六早上，比马把车站旁一个图书咖啡市集的消息发到了群里。他约蒂娅和法贾尔下午过去逛逛。“我同意，不过今天中午气温会高得很。我们不如下午晚点去，总比大中午出发强，”蒂娅回复道。（bakal = akan）\n\n法贾尔查看了那条信息页面上的游客评论。市集照片里，可以看到一名店员正蹲着整理摆放底层书架上的书。不少人夸那里的座位很舒服。上面还写着主办方已经定死的咖啡套餐价格。\n\n之后，比马明确确认大家的集合时间仍然是下午四点。“作为参照地标，我们在绿色面包店门口等吧，”比马写道。蒂娅同意了，因为从车站过去很好找。新年假期的这一天，对他们三人来说也过得很轻松。"
+  },
+  "story": {
+    "series": "Akhir Tahun Bersama · 年末老友记",
+    "episode": 6,
+    "previously_cn": "上集回顾：跨年夜晚上，蒂娅、比马和法贾尔终于在蒂娅家聚齐吃晚餐。大家聊起一年来的趣事和新年计划，蒂娅提议以后每个月碰头一次，三人一起在笑声中迎接新年。",
+    "next_cn": "下集预告：周日傍晚，三人回看这一周的新年假期和日常小插曲，把本周学过的说法串成一段轻松的复述。"
+  },
+  "quiz": [
+    {
+      "question": "Mengapa Tia menyarankan agar mereka berangkat ke bazar pada sore hari?",
+      "options": [
+        "Karena Fajar baru selesai bekerja di kantornya pada siang hari.",
+        "Karena cuaca siang hari diperkirakan terlalu panas untuk berjalan di luar.",
+        "Karena panitia bazar baru membuka stan buku dan kopi menjelang malam.",
+        "Karena Bima belum menemukan lokasi toko roti hijau di dekat stasiun."
+      ],
+      "answer_index": 1,
+      "answer": "Karena cuaca siang hari diperkirakan terlalu panas untuk berjalan di luar.",
+      "explain": "B 正确：蒂娅提到今天中午气温会很高，不如下午晚点再去，免得大中午出门太热。A、C、D 在原文中均未提及。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "她在搬进来之前把房间里的书架整理摆放好了。",
+      "target": "menata",
+      "target_cn": "整理摆放；布置；安排",
+      "options": [
+        "Dia sudah menata rak buku di kamarnya sebelum pindah masuk.",
+        "Dia belum menata rak buku di kamarnya sebelum pindah masuk.",
+        "Dia sudah menjual rak buku di kamarnya sebelum pindah masuk.",
+        "Dia sudah menata rak buku di kamarnya sesudah pindah masuk."
+      ],
+      "answer_index": 0,
+      "answer": "Dia sudah menata rak buku di kamarnya sebelum pindah masuk.",
+      "point": "menata（整理摆放）vs menjual（卖掉），sudah vs belum，sebelum vs sesudah",
+      "explain": "A 正确：sudah menata 表示“已经整理摆放好了”，rak buku 是书架，sebelum pindah masuk 是“搬进来之前”。B 的 belum 是还没；C 的 menjual 是卖掉；D 的 sesudah 是之后。"
+    },
+    {
+      "kind": "zh2id",
+      "question": "你可以把车站对面的蓝色超市当作找路的参照物。",
+      "target": "patokan",
+      "target_cn": "参照物；地标；参考标准",
+      "options": [
+        "Kamu bisa pakai supermarket biru di belakang stasiun sebagai patokan jalan.",
+        "Kamu bisa pakai supermarket biru di seberang stasiun sebagai patokan jalan.",
+        "Kamu bisa pakai supermarket merah di seberang stasiun sebagai patokan jalan.",
+        "Kamu bisa pakai supermarket biru di seberang stasiun sebagai tujuan akhir."
+      ],
+      "answer_index": 1,
+      "answer": "Kamu bisa pakai supermarket biru di seberang stasiun sebagai patokan jalan.",
+      "point": "patokan jalan（找路的参照物）vs tujuan akhir（终点），di seberang vs di belakang，biru vs merah",
+      "explain": "B 正确：di seberang stasiun 是“车站对面”，sebagai patokan jalan 是“当作找路的参照物”。A 把对面换成后面；C 把蓝色换成红色；D 的 tujuan akhir 是最终目的地。"
+    }
+  ],
+  "confusable_pair": {
+    "pair_id": "look_sound:halus+hapus",
+    "relation_type": "look_sound",
+    "mode": "first",
+    "words": [
+      {
+        "word": "halus",
+        "cn": "细腻的；光滑的；委婉的",
+        "en": "smooth; fine; polite",
+        "root": "halus",
+        "collocations": [
+          "kulit halus",
+          "bahan halus",
+          "bicara halus"
+        ],
+        "core": "形容词，指触感细腻光滑（皮肤、纸张、布料），或说话语气温和委婉",
+        "id_explain": "Lembut saat disentuh, tidak kasar, atau terdengar sopan saat berbicara."
+      },
+      {
+        "word": "hapus",
+        "cn": "删除；擦掉；取消",
+        "en": "delete; erase; remove",
+        "root": "hapus",
+        "collocations": [
+          "hapus pesan",
+          "hapus foto",
+          "hapus catatan"
+        ],
+        "core": "动词，指把文字、消息、照片或板书删掉、擦掉（标准主动形 menghapus，被动 dihapus）",
+        "id_explain": "Menghilangkan tulisan, foto, atau pesan agar tidak ada lagi."
+      }
+    ],
+    "examples": [
+      {
+        "word": "halus",
+        "id": "Saat menulis balasan di grup, Sari memilih bahasa yang halus supaya tidak menyinggung.",
+        "cn": "在群里写回复时，萨莉挑了委婉的措辞，免得冒犯别人。"
+      },
+      {
+        "word": "hapus",
+        "id": "Sebelum dikirim, tolong hapus satu kalimat yang terlalu kaku dari pesan itu.",
+        "cn": "发出去之前，麻烦把那条消息里一句太生硬的话删掉。"
+      }
+    ],
+    "memory_tip": "两个词只差一个字母：halus 带 l，联想 lembut（温柔、细腻）；hapus 是动词“删掉、擦掉”，常见搭配 hapus pesan / hapus foto。",
+    "summary_id": "Bahasa pesan ini cukup halus, tinggal hapus satu kalimat yang terlalu kaku.",
+    "summary_cn": "这条消息的措辞挺委婉的，只需删掉一句太生硬的话。",
+    "checks": [
+      {
+        "question": "Kain katun ini sangat ___, cocok dipakai saat cuaca panas.",
+        "options": [
+          "halus",
+          "hapus"
+        ],
+        "answer_index": 0,
+        "target": "halus",
+        "explain": "这里形容布料触感细腻柔软，需要形容词 halus；hapus 是动词“删除”。"
+      },
+      {
+        "question": "Kalau salah ketik nomor telepon, langsung ___ lalu tulis ulang yang benar.",
+        "options": [
+          "halus",
+          "hapus"
+        ],
+        "answer_index": 1,
+        "target": "hapus",
+        "explain": "打错电话号码时要先“删掉”再重写，需要动词 hapus；halus 是形容词“细腻/委婉”。"
+      },
+      {
+        "question": "Tolong bicara lebih ___ supaya dia tidak merasa tersinggung.",
+        "options": [
+          "halus",
+          "hapus"
+        ],
+        "answer_index": 0,
+        "target": "halus",
+        "explain": "bicara lebih halus 指“说话更委婉温和”，用 halus；hapus 表示删除或擦除。"
+      }
+    ]
+  },
+  "review": [
+    "三秒回想：强调/明确确认、坚定、声音、评论、温度、经历，以及参照地标、被定死、整理摆放、例如、问（口语），各怎么说？",
+    "易混提醒：halus（细腻/委婉，形容词）与 hapus（删除/擦掉，动词）只差一个字母；menata 是整理摆放，menatap 是盯着看。",
+    "本周朋友沟通迁移：部分赞同加转折用 Aku setuju, tapi …；劝人换个更划算方案用 Mending … daripada …。"
+  ],
+  "review_cards": {
+    "recall": [
+      {
+        "cn": "参照物；地标；参考标准",
+        "id": "patokan"
+      },
+      {
+        "cn": "被定为；被定死（价格、目标）",
+        "id": "dipatok"
+      },
+      {
+        "cn": "整理摆放；布置；安排",
+        "id": "menata"
+      },
+      {
+        "cn": "例如；比如说",
+        "id": "misalnya"
+      },
+      {
+        "cn": "问；询问（口语）",
+        "id": "nanya"
+      }
+    ],
+    "contrasts": [
+      {
+        "items": [
+          {
+            "id": "menegaskan",
+            "cn": "强调；明确说明（动词）"
+          },
+          {
+            "id": "tegas",
+            "cn": "明确；坚定（形容词/副词）"
+          }
+        ],
+        "note": "同源于 tegas：tegas 形容态度坚定或措辞明确（sikap tegas），menegaskan 是动词动作，表示把某事强调或确认清楚。"
+      },
+      {
+        "items": [
+          {
+            "id": "menata",
+            "cn": "整理摆放；布置（词根 tata）"
+          },
+          {
+            "id": "menatap",
+            "cn": "凝视；盯着看（词根 tatap）"
+          }
+        ],
+        "note": "拼写相近但词根和意思完全不同：menata 来自 tata（秩序），指摆放整理；menatap 来自 tatap，指盯着看。"
+      },
+      {
+        "items": [
+          {
+            "id": "suhu",
+            "cn": "温度数值（气温/体温/室温）"
+          },
+          {
+            "id": "cuaca",
+            "cn": "天气状况（晴/热/雨）"
+          }
+        ],
+        "note": "说数值用 suhu tinggi / suhu rendah，不说 suhu panas；表达“天气很热”用 cuaca panas 或 siang ini panas banget。"
+      }
+    ]
+  },
+  "lesson_focus": {
+    "words": [
+      "menegaskan",
+      "bunyi",
+      "komentar"
+    ],
+    "patterns": [
+      {
+        "pattern": "Aku setuju, tapi …",
+        "cn": "我同意，不过……",
+        "example": "Aku setuju, tapi suhu siang ini tinggi banget.",
+        "example_cn": "我同意，不过今天中午气温高得很。（banget = sangat）",
+        "function": "agree-disagree",
+        "extra_examples": [
+          {
+            "id": "Aku setuju, tapi kita perlu cek jam bukanya dulu sebelum berangkat.",
+            "cn": "我同意，不过出发前我们得先查一下营业时间。"
+          },
+          {
+            "id": "Aku setuju, tapi harganya agak tinggi kalau beli di toko dekat bandara.",
+            "cn": "我同意，不过在机场附近的店买价格有点高。"
+          }
+        ]
+      },
+      {
+        "pattern": "Mending … daripada …",
+        "cn": "……总比……好（口语）",
+        "example": "Mending kita naik kereta sore daripada macet di jalan.",
+        "example_cn": "我们不如坐下午的火车，总比在路上堵着强。（mending = lebih baik）",
+        "function": "comfort-persuade",
+        "extra_examples": [
+          {
+            "id": "Mending kita makan di rumah daripada antre lama di luar.",
+            "cn": "我们不如在家吃，总比在外面排长队强。"
+          },
+          {
+            "id": "Mending kamu kirim pesan singkat daripada nunggu tanpa kabar.",
+            "cn": "你不如发条简短消息，总比没音讯地干等强。（nunggu = menunggu）"
+          }
+        ]
+      }
+    ]
+  },
+  "phase": {
+    "theme_id": "friends",
+    "day_role": "transfer"
+  }
+}
