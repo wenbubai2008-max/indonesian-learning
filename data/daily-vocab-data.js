@@ -2621,26 +2621,30 @@ window.DAILY_VOCAB_DB = [
       "每日学习",
       "19:00",
       "原始课程",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-08-23 19:00",
-    "last_seen": "2026-10-18 18:00",
+    "last_seen": "2027-01-02 08:00",
     "sessions": [
       "19:00",
-      "18:00"
+      "18:00",
+      "08:00"
     ],
     "dates": [
       "2026-08-23",
       "2026-08-30",
-      "2026-10-18"
+      "2026-10-18",
+      "2027-01-02"
     ],
-    "example": "Di jalan tol, kami mengalami ban bocor dan harus menunggu derek.",
-    "example_cn": "在高速公路上，我们遇上爆胎，只好等拖车。",
+    "example": "Banyak penumpang mengalami keterlambatan apabila hujan deras turun.",
+    "example_cn": "如果下大雨，很多乘客会遇上晚点。",
     "lesson_occurrences": [
       "2026-08-23 19:00",
       "2026-08-30 19:00",
-      "2026-10-18 18:00"
+      "2026-10-18 18:00",
+      "2027-01-02 08:00"
     ],
     "root_cn": "世界；（引申）亲身经历"
   },
@@ -10938,20 +10942,22 @@ window.DAILY_VOCAB_DB = [
       "19:00",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-14 19:00",
-    "last_seen": "2026-11-16 08:00",
+    "last_seen": "2027-01-02 08:00",
     "sessions": [
       "19:00",
       "08:00"
     ],
     "dates": [
       "2026-09-14",
-      "2026-11-16"
+      "2026-11-16",
+      "2027-01-02"
     ],
     "lesson_occurrences": [
       "2026-09-14 19:00",
-      "2026-11-16 08:00"
+      "2026-11-16 08:00",
+      "2027-01-02 08:00"
     ]
   },
   {
@@ -12651,25 +12657,27 @@ window.DAILY_VOCAB_DB = [
     "en": "firm / assertive",
     "root": "tegas",
     "root_cn": "明确；坚定",
-    "example": "Seorang pemimpin harus tegas tetapi tetap mau mendengarkan.",
-    "example_cn": "一个领导者应该坚定，但仍愿意倾听。",
+    "example": "Dia memberi jawaban yang tegas supaya teman-temannya tidak bingung.",
+    "example_cn": "她给了明确的回答，免得朋友们犯糊涂。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-19 08:00",
-    "last_seen": "2026-10-21 08:00",
+    "last_seen": "2027-01-02 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-09-19",
-      "2026-10-21"
+      "2026-10-21",
+      "2027-01-02"
     ],
     "lesson_occurrences": [
       "2026-09-19 08:00",
-      "2026-10-21 08:00"
+      "2026-10-21 08:00",
+      "2027-01-02 08:00"
     ]
   },
   {
@@ -12806,16 +12814,16 @@ window.DAILY_VOCAB_DB = [
     "en": "emphasize; affirm; clarify",
     "root": "tegas",
     "root_cn": "明确；坚定",
-    "example": "Dokter menegaskan, kalau anaknya muntah lagi, langsung bawa ke rumah sakit.",
-    "example_cn": "医生特别强调，孩子要是再吐，就马上送医院。",
+    "example": "Panitia menegaskan bahwa pintu masuk dibuka tepat pukul empat sore.",
+    "example_cn": "主办方明确说明，入口将在下午四点整开放。",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 10,
+    "times_seen": 11,
     "first_seen": "2026-09-19 18:00",
-    "last_seen": "2026-12-02 18:00",
+    "last_seen": "2027-01-02 08:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -12830,7 +12838,8 @@ window.DAILY_VOCAB_DB = [
       "2026-11-16",
       "2026-11-17",
       "2026-11-24",
-      "2026-12-02"
+      "2026-12-02",
+      "2027-01-02"
     ],
     "lesson_occurrences": [
       "2026-09-19 18:00",
@@ -12842,7 +12851,8 @@ window.DAILY_VOCAB_DB = [
       "2026-11-16 18:00",
       "2026-11-17 08:00",
       "2026-11-24 18:00",
-      "2026-12-02 18:00"
+      "2026-12-02 18:00",
+      "2027-01-02 08:00"
     ]
   },
   {
@@ -14440,9 +14450,9 @@ window.DAILY_VOCAB_DB = [
       "口语",
       "08:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-09-21 18:00",
-    "last_seen": "2026-11-16 08:00",
+    "last_seen": "2027-01-02 08:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -14450,12 +14460,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-09-21",
       "2026-09-22",
-      "2026-11-16"
+      "2026-11-16",
+      "2027-01-02"
     ],
     "lesson_occurrences": [
       "2026-09-21 18:00",
       "2026-09-22 08:00",
-      "2026-11-16 08:00"
+      "2026-11-16 08:00",
+      "2027-01-02 08:00"
     ]
   },
   {
@@ -22680,23 +22692,25 @@ window.DAILY_VOCAB_DB = [
     "en": "temperature",
     "root": "suhu",
     "root_cn": "温度",
-    "example": "Suhu tubuh Dina 38 derajat, sepertinya dia demam.",
-    "example_cn": "Dina 的体温有 38 度，她好像发烧了。",
+    "example": "Suhu ruangan di perpustakaan ini terasa cukup sejuk sejak pagi.",
+    "example_cn": "这家图书馆的室温从早上起就感觉挺凉爽。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 1,
+    "times_seen": 2,
     "first_seen": "2026-10-14 08:00",
-    "last_seen": "2026-10-14 08:00",
+    "last_seen": "2027-01-02 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
-      "2026-10-14"
+      "2026-10-14",
+      "2027-01-02"
     ],
     "lesson_occurrences": [
-      "2026-10-14 08:00"
+      "2026-10-14 08:00",
+      "2027-01-02 08:00"
     ]
   },
   {
@@ -22847,16 +22861,16 @@ window.DAILY_VOCAB_DB = [
     "en": "comment",
     "root": "komentar",
     "root_cn": "评论（外来词）",
-    "example": "Banyak komentar bilang sambalnya lezat, tapi kemasannya kurang rapi.",
-    "example_cn": "很多评论说辣椒酱好吃，可是包装不够整齐。",
+    "example": "Rina menambahkan satu komentar singkat soal pelayanan toko yang ramah.",
+    "example_cn": "丽娜补充了一条简短的评论，提到那家店服务很友善。",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-10-14 18:00",
-    "last_seen": "2026-11-21 08:00",
+    "last_seen": "2027-01-02 08:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -22864,12 +22878,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-10-14",
       "2026-10-21",
-      "2026-11-21"
+      "2026-11-21",
+      "2027-01-02"
     ],
     "lesson_occurrences": [
       "2026-10-14 18:00",
       "2026-10-21 08:00",
-      "2026-11-21 08:00"
+      "2026-11-21 08:00",
+      "2027-01-02 08:00"
     ]
   },
   {
@@ -31058,9 +31074,9 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 5,
+    "times_seen": 6,
     "first_seen": "2026-11-06 08:00",
-    "last_seen": "2026-12-22 08:00",
+    "last_seen": "2027-01-02 08:00",
     "sessions": [
       "08:00",
       "18:00"
@@ -31069,14 +31085,16 @@ window.DAILY_VOCAB_DB = [
       "2026-11-06",
       "2026-11-08",
       "2026-12-19",
-      "2026-12-22"
+      "2026-12-22",
+      "2027-01-02"
     ],
     "lesson_occurrences": [
       "2026-11-06 08:00",
       "2026-11-06 18:00",
       "2026-11-08 18:00",
       "2026-12-19 18:00",
-      "2026-12-22 08:00"
+      "2026-12-22 08:00",
+      "2027-01-02 08:00"
     ]
   },
   {
@@ -32417,21 +32435,23 @@ window.DAILY_VOCAB_DB = [
       "08:00",
       "18:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-11-09 08:00",
-    "last_seen": "2026-11-19 08:00",
+    "last_seen": "2027-01-02 08:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-11-09",
-      "2026-11-19"
+      "2026-11-19",
+      "2027-01-02"
     ],
     "lesson_occurrences": [
       "2026-11-09 08:00",
       "2026-11-09 18:00",
-      "2026-11-19 08:00"
+      "2026-11-19 08:00",
+      "2027-01-02 08:00"
     ]
   },
   {
@@ -35111,25 +35131,27 @@ window.DAILY_VOCAB_DB = [
     "en": "sound; noise; wording",
     "root": "bunyi",
     "root_cn": "声音；响",
-    "example": "Kalau rem motor bunyi terus, mending langsung dicek di bengkel.",
-    "example_cn": "要是摩托车刹车一直响，最好马上去修车铺看看。（mending = lebih baik）",
+    "example": "Tiba-tiba ada bunyi gelas pecah dari arah dapur belakang.",
+    "example_cn": "后厨方向突然传来玻璃杯碎掉的响声。",
     "categories": [
       "每日学习",
       "08:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-11-20 08:00",
-    "last_seen": "2026-11-21 08:00",
+    "last_seen": "2027-01-02 08:00",
     "sessions": [
       "08:00"
     ],
     "dates": [
       "2026-11-20",
-      "2026-11-21"
+      "2026-11-21",
+      "2027-01-02"
     ],
     "lesson_occurrences": [
       "2026-11-20 08:00",
-      "2026-11-21 08:00"
+      "2026-11-21 08:00",
+      "2027-01-02 08:00"
     ]
   },
   {
@@ -35407,9 +35429,9 @@ window.DAILY_VOCAB_DB = [
       "18:00",
       "08:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-11-24 18:00",
-    "last_seen": "2026-12-21 08:00",
+    "last_seen": "2027-01-02 08:00",
     "sessions": [
       "18:00",
       "08:00"
@@ -35417,12 +35439,14 @@ window.DAILY_VOCAB_DB = [
     "dates": [
       "2026-11-24",
       "2026-12-10",
-      "2026-12-21"
+      "2026-12-21",
+      "2027-01-02"
     ],
     "lesson_occurrences": [
       "2026-11-24 18:00",
       "2026-12-10 08:00",
-      "2026-12-21 08:00"
+      "2026-12-21 08:00",
+      "2027-01-02 08:00"
     ]
   },
   {
