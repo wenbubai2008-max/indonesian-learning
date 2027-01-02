@@ -1456,11 +1456,13 @@
     {
       "date": "2027-01-02",
       "am": true,
-      "pm": false,
+      "pm": true,
       "verified": "generated_daily_lesson",
       "day": 134,
       "am_day": 134,
-      "am_status": "generated"
+      "am_status": "generated",
+      "pm_day": 134,
+      "pm_status": "lesson_complete"
     }
   ],
   "updated": "2027-01-02",
