@@ -39,3 +39,24 @@
 - **`lesson_focus: {words:[3], patterns:[2]}`:** patterns `{pattern, cn, example, example_cn, function?, extra_examples?}`; `example` verbatim from permitted lesson text; optional `extra_examples: [{id, cn}]` (1–2 short everyday examples per pattern, collapsed by default on AM `02 高频句子`). At least 1 pattern verbatim from weekly `plan.functions` with `function` id. From `2026-12-03` PM shares ≥1 same-day AM pattern; **from `2026-12-28` that shared pattern must be spoken by the learner's role** in `dialogue.lines`, `dialogue.practice.lines`, or `rewrite[].reference_answer` (`PHASE_PM_LEARNER_PATTERN`).
 - **Non-structural & cancelled rules:** natural recurrence (`check-recurrence.js`), teach-first (`theme-word-pool.js`), and recovery follow [COMMON](tasks/COMMON.md), [REVIEW-PHASE](tasks/REVIEW-PHASE.md), and [LESSON-RECOVERY](LESSON-RECOVERY.md). Deep teach cancelled `2026-11-10` (no `lesson_focus.teach` or teach PR).
 - **Review cycle (date-effective):** driven by `review-phase.js` + `rank-review-candidates.js` (no manual flag). Historical 10-card / 10–12-card contracts remain archived: [snapshot](tasks/archive/2026-12-10-before-runbook-compaction/LESSON-JSON-SCHEMA.md).
+
+## `curriculum_v2` (effective `2027-01-03`)
+
+Single source of truth: `data/review-phase.json#curriculum_v2` + `RP.curriculumV2(phase, date)` + `validate-lesson-candidate.js`. Dates `<= 2027-01-02` stay on the historical contracts above.
+
+- **AM 5 modules (`2027-01-03+`):**
+  - `reading`: 85–100 Indonesian words (`RP.countIndonesianWords`), 2–3 natural paragraphs (`\n\n` separated).
+  - `sentences`: optional (fixed 5-sentence requirement retired).
+  - `lesson_focus.patterns`: 2 core patterns `{pattern, cn, example, example_cn, function?, is_oral?, extra_examples?}` (1–2 examples total per pattern; self-contained fresh scenes allowed).
+  - `review_vocab`: target 5 (4–6 valid), **100% effective coverage** in teaching text (`reading.text`, `vocab[].example`, `lesson_focus.patterns[].example` / `extra_examples`, `confusable_pair.examples` / `summary_id`, optional legacy `sentences`).
+  - `review_cards.contrasts`: optional (0–3 groups; never duplicates `confusable_pair`).
+  - `quiz`: 3 items (Q1 reading comprehension Indonesian prompt + 4 short options; Q2 `zh2id` Chinese prompt + 4 options; Q3 vocab/collocation/context fill or short choice). Q2 & Q3 use distinct targets with ≥1 in `review_vocab`. Total Indonesian words (`RP.countQuizIndonesianWords`) **≤ 85** (soft target 55–75).
+  - `confusable_pair`: optional deep contrast (2–3 words); omit with `confusable_skip_reason` when none eligible.
+- **PM 5 modules (`2027-01-03+`):**
+  - `reading`: `intro: true`, 15–25 Indonesian words (1–2 sentences).
+  - `dialogue.lines`: 8–10 lines; `dialogue.practice`: 4–6 lines (≤12 words/line).
+  - `natural_expressions` (replaces daily `rewrite` `kind:"twist"`): `{source_type:"dialogue"|"practice", line_index, speaker, original_id, original_cn?, context_cn, direction, options:[{label, id, cn, note?}]}` (2–3 meaningfully distinct options, each `id` ≤ 18 Indonesian words).
+  - `rewrite`: daily `kind:"twist"` **forbidden** (`V2_PM_TWIST_RETIRED`); Sunday `kind:"challenge", mode:"retell"` preserved.
+  - `confusable_pair`: optional quick contrast (**2 words**, `examples` covering both, `memory_tip`; `checks`/`id_explain` optional); `pair_id` must differ from same-day AM (`CONFUSABLE_SAME_DAY_DUPLICATE`).
+  - `daily_test`: unchanged (ordinary 2+1+1 = 4Q; Sunday 4+3+2 = 9Q + `week_words`).
+

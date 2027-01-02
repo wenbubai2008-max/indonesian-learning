@@ -39,7 +39,12 @@
     .cpExBox{border:1px solid #e5ebf5;border-radius:12px;padding:10px 12px;margin-bottom:10px;background:#fff;text-align:left}.cpExBox h4,.cpChkBox h4{margin:0 0 7px;font-size:14.5px;color:#1f2a44}.cpExRow{padding:6px 0;border-top:1px dashed #e6eaf1}.cpExRow:first-of-type{border-top:0;padding-top:0}.cpTip{background:#fffaf1;border:1px solid #efdcbc;border-radius:12px;padding:10px 12px;margin-bottom:10px;text-align:left;font-size:14px;line-height:1.6;color:#4a3b26}.cpTip b{color:#8a5600;margin-right:4px}.cpTip .cpSumId{margin-top:5px;color:#1e3a8a;font-weight:650}.cpTip .cpSumCn{font-size:13px;color:#7b6757}
     .cpChkBox{text-align:left}.cpOptRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.cpOptRow .dailyFixChoice{width:auto;min-width:110px;flex:1}
     .patMore{margin-top:10px;border:1px dashed #d6deeb;border-radius:12px;padding:8px 12px;background:#fafcff;text-align:left}.patMore summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#3157d5;user-select:none}.patMoreGroup{margin-top:8px;padding-top:8px;border-top:1px dashed #e4e9f2}.patMoreGroup:first-of-type{border-top:0}.patMoreHead{font-size:13.5px;font-weight:750;color:#1f2a44;margin-bottom:4px}.patMoreEx{margin:4px 0;font-size:14px}
-    @media(max-width:650px){.dailyFixGrid{grid-template-columns:1fr}.cpCards,.cpCards.cp3{grid-template-columns:1fr}.dailyFixNav{grid-template-columns:1fr 1fr}.dailyFixMid{grid-column:1/-1;grid-row:1}.dailyFixNav button{grid-row:2}.dailyFixPicker select{width:100%;min-width:0}.dailyFixSec{padding:14px}.dailyFixVocab{padding:13px}.dailyFixReading{padding:13px}}
+    .stFold{text-align:left;border-radius:11px;padding:7px 12px;margin:0 0 8px;font-size:13.5px;line-height:1.55;color:#475467;background:#f6f8fc;border:1px dashed #d6deeb}.stFold.stFoldNext{margin:9px 0 0}.stFold summary{cursor:pointer;font-weight:700;color:#344054;user-select:none}.stFoldBody{margin-top:5px}
+    .v2PatCard{text-align:left;border:1px solid #dfe6f2;border-radius:13px;padding:12px 14px;background:#fbfcff;margin-bottom:10px}.v2PatHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}.v2PatHead b{font-size:17px;color:#172033}.v2PatHead .v2PatCn{font-size:14px;color:#52627a}.v2PatOral{font-size:11.5px;font-weight:700;background:#fff4d6;color:#9a6700;border-radius:999px;padding:1px 8px}.v2PatEx{padding:6px 0 2px;border-top:1px dashed #e6eaf1;margin-top:6px}.v2PatEx:first-of-type{border-top:0;margin-top:2px}
+    .v2NeOrigin{text-align:left;background:#f4f7ff;border-left:3px solid #7a9ae0;border-radius:10px;padding:9px 12px;margin-bottom:10px}.v2NeCtx{font-size:13px;color:#52627a;margin-top:4px}.v2NeDir{font-size:12px;font-weight:700;color:#3157d5;margin-top:5px}.v2NeOpt{text-align:left;border:1px solid #dfe6f2;border-radius:12px;padding:10px 12px;background:#fff;margin-bottom:8px}.v2NeLbl{display:inline-block;font-size:12px;font-weight:750;background:#eef3ff;color:#1e3a8a;border-radius:999px;padding:2px 9px;margin-bottom:5px}.v2NeNote{font-size:13px;color:#667085;margin-top:3px}
+    .cpDeepFold{margin-top:6px;font-size:12.5px;color:#52627a}.cpDeepFold summary{cursor:pointer;color:#3157d5;font-weight:650}.cpQuick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:9px}
+    .v2CardEx{margin-top:4px}.v2RecallSub{margin-top:12px;padding-top:12px;border-top:1px solid #e5eaf2}
+    @media(max-width:650px){.dailyFixGrid{grid-template-columns:1fr}.cpCards,.cpCards.cp3,.cpQuick{grid-template-columns:1fr}.dailyFixNav{grid-template-columns:1fr 1fr}.dailyFixMid{grid-column:1/-1;grid-row:1}.dailyFixNav button{grid-row:2}.dailyFixPicker select{width:100%;min-width:0}.dailyFixSec{padding:14px}.dailyFixVocab{padding:13px}.dailyFixReading{padding:13px}}
   `;
   const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
@@ -327,10 +332,12 @@
     const key=rcKeyOf(x),date=x.date||'',session=x.time||x.session||'am',pairId=cp.pair_id||cp.words.map(w=>lfNorm(w.word)).join('__'),mode=cp.mode||'first';
     const typeLabel=CP_TYPE[cp.relation_type]||'易混辨析';
     const head=`<div class="cpHead">${cp.words.map(w=>`<span class="cpChip">${esc2(displayText(w.word||'',x.vocab))}${sentSay(w.word||'','朗读 '+w.word)}</span>`).join('')}<span class="cpType">${esc2(typeLabel)}</span></div>`;
+    const deep=isV2(x)&&x.session==='am';
     const cards=`<div class="cpCards${cp.words.length>=3?' cp3':''}">${cp.words.map(w=>{
       const cols=Array.isArray(w.collocations)?w.collocations.filter(Boolean):[];
       const meta=[w.root?'词根：'+w.root:'',cols.length?'常用搭配：'+cols.join(' / '):''].filter(Boolean).join(' · ');
-      return `<div class="cpCard"><div class="cpW">${esc2(displayText(w.word||'',x.vocab))}${sentSay(w.word||'','朗读 '+w.word)}</div><div class="cpCn">${esc2(w.cn||'')}</div>${w.en?`<div class="cpEn">${esc2(w.en)}</div>`:''}${meta?`<div class="cpMeta">${esc2(meta)}</div>`:''}${w.core?`<div class="cpCore">${esc2(w.core)}</div>`:''}${w.id_explain?`<div class="cpIdExp">${esc2(w.id_explain)}</div>`:''}</div>`;
+      const extra=(meta?`<div class="cpMeta">${esc2(meta)}</div>`:'')+(w.id_explain?`<div class="cpIdExp">${esc2(w.id_explain)}</div>`:'');
+      return `<div class="cpCard"><div class="cpW">${esc2(displayText(w.word||'',x.vocab))}${sentSay(w.word||'','朗读 '+w.word)}</div><div class="cpCn">${esc2(w.cn||'')}</div>${w.en?`<div class="cpEn">${esc2(w.en)}</div>`:''}${w.core?`<div class="cpCore">${esc2(w.core)}</div>`:''}${deep&&extra?`<details class="cpDeepFold"><summary>词根 · 搭配 · 印尼语解释 ▼</summary>${extra}</details>`:extra}</div>`;
     }).join('')}</div>`;
     const exs=Array.isArray(cp.examples)&&cp.examples.length?`<div class="cpExBox"><h4>同一场景对照</h4>${cp.examples.map(e=>`<div class="cpExRow"><div class="dfSentId dailyFixId">${esc2(displayText(e.id||'',x.vocab))}${sentSay(e.id||'')}</div><div class="dailyFixCnLine">${esc2(e.cn||'')}</div></div>`).join('')}</div>`:'';
     const tip=(cp.memory_tip||cp.summary_id)?`<div class="cpTip">${cp.memory_tip?`<div><b>一句话记住：</b>${esc2(cp.memory_tip)}</div>`:''}${cp.summary_id?`<div class="cpSumId">${esc2(displayText(cp.summary_id,x.vocab))}${sentSay(cp.summary_id)}</div>`:''}${cp.summary_cn?`<div class="cpSumCn">${esc2(cp.summary_cn)}</div>`:''}</div>`:'';
@@ -360,10 +367,94 @@
   // 2026-11-16 (user decision, REVIEW-PHASE.md 2.1): a review-phase 08:00 lesson with `story` is one episode of this week's
   // serial. The episode comes first (recap → text → next), then the word cards; everything else keeps its order.
   function storyOf(x){const s=x&&x.session==='am'&&x.reading&&x.story;return s&&typeof s==='object'&&!Array.isArray(s)&&Number.isInteger(s.episode)?s:null}
-  function storyBody(x,f,s){return (s.series?`<div class="stSeries">${esc2(s.series)}</div>`:'')+(s.previously_cn?`<div class="stPrev"><b>上集回顾</b>${esc2(s.previously_cn)}</div>`:'')+readingBody(x,f)+(s.next_cn?`<div class="stNext"><b>下集预告</b>${esc2(s.next_cn)}</div>`:'')}
+  const V2_FROM='2027-01-03';
+  const isV2=x=>!!x&&(String(x.date||'')>=V2_FROM||!!x.natural_expressions||(x.session==='am'&&(!Array.isArray(x.sentences)||!x.sentences.length)&&Array.isArray(x.lesson_focus?.patterns)&&x.lesson_focus.patterns.length>0));
+  function v2Card(v,i,list,fo){
+    const p=vcParse(v),say=t=>`<button class="sound" onclick='speak(${JSON.stringify(t)})'>🔊</button>`;
+    const chips=a=>'<div class="vcChips">'+a.map(x=>'<span class="vcChip"><b>'+esc2(x.id)+'</b>'+(x.cn?'<small>'+esc2(x.cn)+'</small>':'')+'</span>').join('')+'</div>';
+    const blk=(tag,inner)=>'<div class="vcBlk"><span class="vcTag">'+tag+'</span>'+inner+'</div>',lines=a=>a.map(x=>'<div class="vcLine">'+vcI(x)+'</div>').join('');
+    const rootLine=(v.root||p.build)?blk('词根 / 构词','<div class="vcLine">'+(v.root?'<b>'+esc2(v.root)+'</b>'+(v.root_cn?'（'+esc2(v.root_cn)+'）':''):'')+(p.build?' · '+vcI(p.build):'')+'</div>'):'';
+    const detail=(v.en?blk('英文','<div class="vcLine">'+esc2(v.en)+'</div>'):'')+(v.everyday?'<div class="vcEveryday"><b>日常常说</b>'+esc2(v.everyday)+'</div>':'')+
+      (v.example?blk('例句',`<div class="vcEx v2CardEx"><div class="vcExId">${esc2(displayText(v.example,list))} ${say(v.example)}</div>${v.example_cn?`<div class="vcExCn">${esc2(v.example_cn)}</div>`:''}</div>`):'')+
+      rootLine+(p.colloc.length?blk('常见搭配',chips(p.colloc)):'')+(p.family.length?blk('同词根',chips(p.family)):'')+
+      (p.vs?blk('辨析','<div class="vcLine vcVs">'+vcI(p.vs.title)+'</div>'+lines(p.vs.body)):'')+
+      ((p.anti||p.oral)?'<div class="vcBlk">'+(p.anti?'<div class="vcLine"><span class="vcInl">反义</span>'+vcI(p.anti)+'</div>':'')+(p.oral?'<div class="vcLine"><span class="vcInl">口语</span>'+vcI(p.oral)+'</div>':'')+'</div>':'')+
+      (p.usage.length?blk('怎么用',lines(p.usage)):'')+(p.notes.length?blk('补充',lines(p.notes)):'');
+    const isRecall=VC_RECALL&&VC_RECALL.cards.has(lfNorm(v.word));
+    return `<div class="dailyFixVocab vcCard${fo?' lfVocab':''}${vcRcCls(v.word)}" data-v2-card="1"><div class="vcHead"><div class="vcRow"><span class="vcNum">${esc2(v.order??(i+1))}.</span><span class="vcWord">${esc2(v.display||v.word)}</span>${say(v.audio_text||v.word)}${fo?'<span class="lfBadge">重点</span>':''}${vcKnownBtn(v.word)}</div>${v.cn?`<div class="vcCn">${esc2(v.cn)}</div>`:''}</div>${isRecall?vcRcAsk(v):''}`+
+      (detail?`<button type="button" class="vcMore" data-vc-more>展开 例句 · 词根 · 英文 · 辨析 ▼</button><div class="vcDetail" hidden>${detail}</div>`:'')+(isRecall?vcRcRate(v):'')+`</div>`;
+  }
+  function v2CoreExpressionsHtml(x,f){
+    const pats=f&&Array.isArray(f.patterns)?f.patterns:(Array.isArray(x?.lesson_focus?.patterns)?x.lesson_focus.patterns:[]);
+    if(!pats.length)return '';
+    return pats.map(p=>{
+      const exs=[{id:p.example,cn:p.example_cn},...(Array.isArray(p.extra_examples)?p.extra_examples:[])].filter(e=>e&&(e.id||e.text));
+      const oralTag=p.is_oral||/口语/.test(String(p.cn||''))?'<span class="v2PatOral">口语实用</span>':'';
+      return `<div class="v2PatCard"><div class="v2PatHead"><b>${esc2(p.pattern||'')}</b><span class="v2PatCn">${esc2(p.cn||'')}</span>${oralTag}</div>${exs.map(e=>`<div class="v2PatEx"><div class="dailyFixId dfSentId">${esc2(displayText(e.id||e.text||'',x.vocab))}${sentSay(e.id||e.text||'')}</div>${e.cn?`<div class="dailyFixCnLine">${esc2(e.cn)}</div>`:''}</div>`).join('')}</div>`;
+    }).join('');
+  }
+  function naturalExpressionsHtml(ne,x){
+    if(!ne||typeof ne!=='object'||!Array.isArray(ne.options)||!ne.options.length)return '';
+    const origin=`<div class="v2NeOrigin"><div class="dailyFixId dfSentId">${ne.speaker?`<b>${esc2(ne.speaker)}</b>: `:''}${esc2(displayText(ne.original_id||'',x.vocab))}${sentSay(ne.original_id||'')}</div>${ne.original_cn?`<div class="dailyFixCnLine">${esc2(ne.original_cn)}</div>`:''}${ne.context_cn?`<div class="v2NeCtx">${esc2(ne.context_cn)}</div>`:''}${ne.direction?`<div class="v2NeDir">${esc2(ne.direction)}</div>`:''}</div>`;
+    const opts=ne.options.map(o=>`<div class="v2NeOpt"><span class="v2NeLbl">${esc2(o.label||'表达')}</span><div class="dailyFixId dfSentId">${esc2(displayText(o.id||'',x.vocab))}${sentSay(o.id||'')}</div>${o.cn?`<div class="dailyFixCnLine">${esc2(o.cn)}</div>`:''}${o.note?`<div class="v2NeNote">${esc2(o.note)}</div>`:''}</div>`).join('');
+    return origin+opts;
+  }
+  function confusablePairQuickHtml(cp,x){
+    if(!cp||typeof cp!=='object'||!Array.isArray(cp.words)||cp.words.length<2)return '';
+    const typeLabel=CP_TYPE[cp.relation_type]||'易混辨析';
+    const head=`<div class="cpHead">${cp.words.map(w=>`<span class="cpChip">${esc2(displayText(w.word||'',x.vocab))}${sentSay(w.word||'','朗读 '+w.word)}</span>`).join('')}<span class="cpType">${esc2(typeLabel)}</span></div>`;
+    const cards=`<div class="cpQuick">${cp.words.slice(0,2).map(w=>`<div class="cpCard"><div class="cpW">${esc2(displayText(w.word||'',x.vocab))}${sentSay(w.word||'','朗读 '+w.word)}</div><div class="cpCn">${esc2(w.cn||'')}</div>${w.core?`<div class="cpCore">${esc2(w.core)}</div>`:''}</div>`).join('')}</div>`;
+    const exs=Array.isArray(cp.examples)&&cp.examples.length?`<div class="cpExBox"><h4>短例句对照</h4>${cp.examples.slice(0,2).map(e=>`<div class="cpExRow"><div class="dfSentId dailyFixId">${esc2(displayText(e.id||'',x.vocab))}${sentSay(e.id||'')}</div><div class="dailyFixCnLine">${esc2(e.cn||'')}</div></div>`).join('')}</div>`:'';
+    const tip=cp.memory_tip?`<div class="cpTip"><b>记忆提示：</b>${esc2(cp.memory_tip)}</div>`:'';
+    return head+cards+exs+tip;
+  }
+  function storyBody(x,f,s){
+    if(isV2(x)){
+      return (s.series?`<div class="stSeries">${esc2(s.series)}</div>`:'')+
+        (s.previously_cn?`<details class="stFold"><summary>上集回顾 ▼</summary><div class="stFoldBody">${esc2(s.previously_cn)}</div></details>`:'')+
+        readingBody(x,f)+
+        (s.next_cn?`<details class="stFold stFoldNext"><summary>下集预告 ▼</summary><div class="stFoldBody">${esc2(s.next_cn)}</div></details>`:'');
+    }
+    return (s.series?`<div class="stSeries">${esc2(s.series)}</div>`:'')+(s.previously_cn?`<div class="stPrev"><b>上集回顾</b>${esc2(s.previously_cn)}</div>`:'')+readingBody(x,f)+(s.next_cn?`<div class="stNext"><b>下集预告</b>${esc2(s.next_cn)}</div>`:'');
+  }
   // 2026-12-01 (user decision, REVIEW-PHASE.md 3.2): a lighter 18:00 lesson's reading is the short background before the
   // dialogue (reading.intro) — same reading box, titled 对话背景, no 阅读 chip.
-  function content(x){let no=1,h='';const f=focusData(x);if(f){h+=focusCardHtml(x,f);rememberFocus(x,f);}const st=storyOf(x);if(st)h+=sec(no++,'本周连载 · 第'+st.episode+'集'+(x.reading.title?' · '+x.reading.title:''),storyBody(x,f,st));VC_KNOWN=new Set((x.phase?[]:Array.isArray(x.cycle_vocab)?x.cycle_vocab:[]).map(lfNorm));VC_RECALL=rcSetup(x);if(x.vocab?.length)h+=sec(no++,st?'本集词汇':'今日词汇',(VC_RECALL&&VC_RECALL.cards.size?'<div class="rcHint"><b>学过的词先只显示印尼语</b>：心里说出意思，再点「看答案」，然后照实点 记得 / 模糊 / 忘了。</div>':'')+vocabHtml(x.vocab,f));VC_KNOWN=null;VC_RECALL=null;if(x.sentences?.length)h+=sec(no++,'高频句子',x.sentences.map(v=>`<div class="dailyFixItem${lfHit(f,v.id||v.text)?' lfLine':''}"><div class="dailyFixId dfSentId">${esc2(displayText(v.id||v.text||'',x.vocab))}${sentSay(v.id||v.text||'')}</div><div class="dailyFixCnLine">${esc2(v.cn||'')}</div></div>`).join('')+patternExtraHtml(x,f));if(x.reading&&!st)h+=sec(no++,(x.reading.intro?'对话背景':'阅读')+(x.reading.title?' · '+x.reading.title:''),readingBody(x,f));QZ_CTX={key:rcKeyOf(x),date:x.date||'',session:x.time||x.session||'',lesson:x};if(x.quiz?.length)h+=sec(no++,'小测',x.quiz.map((q,i)=>quizHtml(q,i,x.vocab)).join(''));QZ_CTX=null;if(x.confusable_pair&&Array.isArray(x.confusable_pair.words)&&x.confusable_pair.words.length>=2)h+=sec(no++,'易混词辨析',confusablePairHtml(x.confusable_pair,x));else if(x.output)h+=sec(no++,'主动输出',outputHtml(x.output,x.vocab));{const rc=reviewCardsHtml(x.review_cards,x.vocab);if(rc)h+=sec(no++,'复习',rc);else if(x.review?.length)h+=sec(no++,'复习',x.review.map(r=>window.reviewReadableHtml(typeof r==='string'?r:(r.text||''),x.vocab)).join(''));}if(x.dialogue?.lines)h+=sec(no++,x.dialogue.title||'情景对话',`<div class="dlgFold"><div class="dlgFoldBar"><span>先读印尼语，看不懂再点那句的「中」。</span><button type="button" class="dlgFoldAll" onclick="dlgFoldAll(this)">显示全部中文</button></div>`+x.dialogue.lines.map(l=>`<div class="dailyFixItem${lfHit(f,l.id)?' lfLine':''}">${l.cn?`<button type="button" class="dlgCnBtn" onclick="this.parentElement.classList.toggle('cnOpen')" aria-label="显示这句的中文">中</button>`:''}<div class="dailyFixId dfSentId"><b>${esc2(l.speaker||'')}</b>${l.speaker?': ':''}${esc2(displayText(l.id||'',x.vocab))}</div>${sentSay(l.id||'')}<div class="dailyFixCnLine">${esc2(l.cn||'')}</div></div>`).join('')+'</div>'+dlgPractice(x));return h}
+  function content(x){
+    let no=1,h='';const f=focusData(x);if(f)rememberFocus(x,f);
+    if(isV2(x)){
+      if(x.session==='am'){
+        // New 5-module AM layout: 01 今日短文 | 02 今日词汇 | 03 核心表达 | 04 易混词辨析 | 05 复习与小测
+        const st=storyOf(x);
+        if(st)h+=sec(no++,'今日短文 · 第'+st.episode+'集'+(x.reading.title?' · '+x.reading.title:''),storyBody(x,f,st));
+        else if(x.reading)h+=sec(no++,'今日短文'+(x.reading.title?' · '+x.reading.title:''),readingBody(x,f));
+        VC_KNOWN=new Set();VC_RECALL=rcSetup(x);
+        if(x.vocab?.length)h+=sec(no++,'今日词汇',(VC_RECALL&&VC_RECALL.cards.size?'<div class="rcHint"><b>学过的词先只显示印尼语</b>：心里说出意思，再点「看答案」，然后照实点 记得 / 模糊 / 忘了。</div>':'')+`<div class="dailyFixGrid vcGrid">${x.vocab.map((v,i)=>v2Card(v,i,x.vocab,!!f&&f.set.has(lfNorm(v.word)))).join('')}</div>`);
+        VC_KNOWN=null;VC_RECALL=null;
+        const expr=v2CoreExpressionsHtml(x,f);
+        if(expr)h+=sec(no++,'核心表达',expr);
+        if(x.confusable_pair&&Array.isArray(x.confusable_pair.words)&&x.confusable_pair.words.length>=2)h+=sec(no++,'易混词辨析',confusablePairHtml(x.confusable_pair,x));
+        // Module 05: 复习与小测 (fast recall + 3 quiz items)
+        QZ_CTX={key:rcKeyOf(x),date:x.date||'',session:x.time||x.session||'',lesson:x};
+        const rcRecall=x.review_cards&&Array.isArray(x.review_cards.recall)&&x.review_cards.recall.length?reviewCardsHtml({recall:x.review_cards.recall},x.vocab):'';
+        const qHtml=Array.isArray(x.quiz)&&x.quiz.length?x.quiz.map((q,i)=>quizHtml(q,i,x.vocab)).join(''):'';
+        if(rcRecall||qHtml)h+=sec(no++,'复习与小测',rcRecall+(rcRecall&&qHtml?'<div class="v2RecallSub"></div>':'')+qHtml);
+        QZ_CTX=null;
+        return h;
+      }else{
+        // New 5-module PM layout: 01 今日词汇 | 02 情景对话（含藏台词）| 03 地道表达 | 04 易混词辨析 | 05 今日测试 (via daily-light-test.js)
+        VC_KNOWN=new Set();VC_RECALL=rcSetup(x);
+        if(x.vocab?.length)h+=sec(no++,'今日词汇',(VC_RECALL&&VC_RECALL.cards.size?'<div class="rcHint"><b>学过的词先只显示印尼语</b>：心里说出意思，再点「看答案」，然后照实点 记得 / 模糊 / 忘了。</div>':'')+`<div class="dailyFixGrid vcGrid">${x.vocab.map((v,i)=>v2Card(v,i,x.vocab,!!f&&f.set.has(lfNorm(v.word)))).join('')}</div>`);
+        VC_KNOWN=null;VC_RECALL=null;
+        const introBlock=x.reading?`<div class="dailyFixReading" style="margin-bottom:10px">${esc2(displayText(x.reading.text||'',x.vocab))}${sentSay(x.reading.text||'','朗读背景')}</div>${x.reading.cn?`<details class="stFold"><summary>看背景中文 ▼</summary><div class="stFoldBody">${esc2(x.reading.cn)}</div></details>`:''}`:'';
+        if(x.dialogue?.lines)h+=sec(no++,'情景对话'+(x.dialogue.title?' · '+x.dialogue.title:''),introBlock+`<div class="dlgFold"><div class="dlgFoldBar"><span>先读印尼语，看不懂再点那句的「中」。</span><button type="button" class="dlgFoldAll" onclick="dlgFoldAll(this)">显示全部中文</button></div>`+x.dialogue.lines.map(l=>`<div class="dailyFixItem${lfHit(f,l.id)?' lfLine':''}">${l.cn?`<button type="button" class="dlgCnBtn" onclick="this.parentElement.classList.toggle('cnOpen')" aria-label="显示这句的中文">中</button>`:''}<div class="dailyFixId dfSentId"><b>${esc2(l.speaker||'')}</b>${l.speaker?': ':''}${esc2(displayText(l.id||'',x.vocab))}</div>${sentSay(l.id||'')}<div class="dailyFixCnLine">${esc2(l.cn||'')}</div></div>`).join('')+'</div>'+dlgPractice(x));
+        if(x.natural_expressions)h+=sec(no++,'地道表达',naturalExpressionsHtml(x.natural_expressions,x));
+        if(x.confusable_pair&&Array.isArray(x.confusable_pair.words)&&x.confusable_pair.words.length>=2)h+=sec(no++,'易混词辨析',confusablePairQuickHtml(x.confusable_pair,x));
+        return h;
+      }
+    }
+    // Historical lessons (<= 2027-01-02): preserved unchanged.
+    if(f)h+=focusCardHtml(x,f);
+    const st=storyOf(x);if(st)h+=sec(no++,'本周连载 · 第'+st.episode+'集'+(x.reading.title?' · '+x.reading.title:''),storyBody(x,f,st));VC_KNOWN=new Set((x.phase?[]:Array.isArray(x.cycle_vocab)?x.cycle_vocab:[]).map(lfNorm));VC_RECALL=rcSetup(x);if(x.vocab?.length)h+=sec(no++,st?'本集词汇':'今日词汇',(VC_RECALL&&VC_RECALL.cards.size?'<div class="rcHint"><b>学过的词先只显示印尼语</b>：心里说出意思，再点「看答案」，然后照实点 记得 / 模糊 / 忘了。</div>':'')+vocabHtml(x.vocab,f));VC_KNOWN=null;VC_RECALL=null;if(x.sentences?.length)h+=sec(no++,'高频句子',x.sentences.map(v=>`<div class="dailyFixItem${lfHit(f,v.id||v.text)?' lfLine':''}"><div class="dailyFixId dfSentId">${esc2(displayText(v.id||v.text||'',x.vocab))}${sentSay(v.id||v.text||'')}</div><div class="dailyFixCnLine">${esc2(v.cn||'')}</div></div>`).join('')+patternExtraHtml(x,f));if(x.reading&&!st)h+=sec(no++,(x.reading.intro?'对话背景':'阅读')+(x.reading.title?' · '+x.reading.title:''),readingBody(x,f));QZ_CTX={key:rcKeyOf(x),date:x.date||'',session:x.time||x.session||'',lesson:x};if(x.quiz?.length)h+=sec(no++,'小测',x.quiz.map((q,i)=>quizHtml(q,i,x.vocab)).join(''));QZ_CTX=null;if(x.confusable_pair&&Array.isArray(x.confusable_pair.words)&&x.confusable_pair.words.length>=2)h+=sec(no++,'易混词辨析',confusablePairHtml(x.confusable_pair,x));else if(x.output)h+=sec(no++,'主动输出',outputHtml(x.output,x.vocab));{const rc=reviewCardsHtml(x.review_cards,x.vocab);if(rc)h+=sec(no++,'复习',rc);else if(x.review?.length)h+=sec(no++,'复习',x.review.map(r=>window.reviewReadableHtml(typeof r==='string'?r:(r.text||''),x.vocab)).join(''));}if(x.dialogue?.lines)h+=sec(no++,x.dialogue.title||'情景对话',`<div class="dlgFold"><div class="dlgFoldBar"><span>先读印尼语，看不懂再点那句的「中」。</span><button type="button" class="dlgFoldAll" onclick="dlgFoldAll(this)">显示全部中文</button></div>`+x.dialogue.lines.map(l=>`<div class="dailyFixItem${lfHit(f,l.id)?' lfLine':''}">${l.cn?`<button type="button" class="dlgCnBtn" onclick="this.parentElement.classList.toggle('cnOpen')" aria-label="显示这句的中文">中</button>`:''}<div class="dailyFixId dfSentId"><b>${esc2(l.speaker||'')}</b>${l.speaker?': ':''}${esc2(displayText(l.id||'',x.vocab))}</div>${sentSay(l.id||'')}<div class="dailyFixCnLine">${esc2(l.cn||'')}</div></div>`).join('')+'</div>'+dlgPractice(x));return h}
   // 2026-12-07 (user-approved, REGRESSION-GUARD §66): dialogue Chinese is folded like the reading — tap 中 on a line, or 显示全部中文.
   // 2026-12-07 (user-approved, REGRESSION-GUARD §66): a lesson page is ~7000px on a phone. A floating 目录 button lists the
   // section headings that are on the page at the moment it is tapped (so sections added later by other scripts are included).

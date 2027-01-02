@@ -40,7 +40,7 @@
     const body=document.getElementById('dailyBody');
     if(!body) return;
 
-    body.querySelectorAll('.dailyFixVocab:not([data-density-fixed])').forEach(card=>{
+    body.querySelectorAll('.dailyFixVocab:not([data-density-fixed]):not([data-v2-card])').forEach(card=>{
       card.dataset.densityFixed='1';
       const row=card.querySelector('.dailyFixWord');
       const cn=card.querySelector(':scope > .dailyFixCn');

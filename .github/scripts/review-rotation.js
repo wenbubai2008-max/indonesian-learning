@@ -431,6 +431,17 @@ function recurrenceText(L){
   for(const ex of (L.confusable_pair.examples||[]))if(ex&&ex.id)t.push(String(ex.id));
   if(L.confusable_pair.summary_id)t.push(String(L.confusable_pair.summary_id));
  }
+ if(L&&L.lesson_focus&&Array.isArray(L.lesson_focus.patterns)){
+  for(const p of L.lesson_focus.patterns){
+   if(p&&p.example)t.push(String(p.example));
+   if(p&&Array.isArray(p.extra_examples)){
+    for(const ex of p.extra_examples){const s=ex&&(ex.id||ex.text);if(s)t.push(String(s));}
+   }
+  }
+ }
+ if(L&&L.natural_expressions&&Array.isArray(L.natural_expressions.options)){
+  for(const o of L.natural_expressions.options)if(o&&o.id)t.push(String(o.id));
+ }
  for(const r of (L&&L.rewrite)||[])t.push(String((r&&r.reference_answer)||''));
  if(L&&L.review&&!Array.isArray(L.review)&&L.review.retell_reference)t.push(String(L.review.retell_reference)); // 2026-11-16 slim PM retell (REVIEW-PHASE.md 3.1)
  return t.join(' \n ').toLowerCase();

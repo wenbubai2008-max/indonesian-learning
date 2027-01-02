@@ -47,3 +47,17 @@ node .github/scripts/rank-confusable-pairs.js --date D --session pm
 6. **简洁中文汇报**：标题/Day、新词/复习词及理由、共享句型由学习者实说位置、复现与搭配检查结果、PR/commit/Pages 状态，以及 `docs/LESSON-QUALITY.md` §8 的**全课跨句逻辑检查**与**第二遍教学审稿**两行。
 
 - 从2026-12-29起，普通晚课每道 daily_test.questions 显式写 target（当课有效词），该词必须在真实正确答案中出现；周日 target 属于 week_words，week_words 中每个词须在本周实际学过且仍具备训练资格，并出现在真实正确答案。到期辨析只在有效课内/周内 target 符合时复用题位，不得强凑。
+
+## 5. 新版晚课 5 模块合同（`curriculum_v2`，`2027-01-03` 起生效）
+
+当 `review-phase.js --date D --session pm` 输出 `curriculum_v2` 非空时，以本节及 `data/review-phase.json` 的 `curriculum_v2` 字段为准（`2027-01-02` 及以前仍按上文历史合同）：
+
+- **目标时长**：12–15 分钟（实际用时需用户验证）。
+- **五个主模块**：
+  1. **01｜今日词汇**（`vocab`）：默认目标 **5 张**（4–6 张合法范围，0 张 application）；简洁可展开卡片与早课一致；所有词卡词必须进入主对话。
+  2. **02｜情景对话（含藏台词）**（`reading` 背景 + `dialogue`）：背景 `reading.intro=true` 压缩至 **15–25 词**（1–2 句）；主对话 **8–10 行**（逐句发音、单句/全部中文切换）；藏台词 `dialogue.practice` **4–6 行**（每行 ≤12 词、≥50% 改写、配 `intent_cn` 与 1–3 个 `keywords`）。
+  3. **03｜地道表达**（`natural_expressions`，**取消日常 `kind:"twist"` 主动改写**）：必须直接关联当天主对话或藏台词中的某一行（`source_type: "dialogue"|"practice"`、`line_index`、`speaker`、`original_id`、`original_cn`、`context_cn`、`direction`）；提供 **2–3 种**自然表达 `options: [{label, id, cn, note?}]`（每条 `id` ≤ **18 词**，标签与实质措辞必须有真实区别，禁止只改语气词）。周日 `kind:"challenge", mode:"retell"` 保留。
+  4. **04｜易混词辨析**（`confusable_pair`）：每天目标 **1 组**快速辨析（原则上 **2 个词**，优先形近/音近/易听错/口语与正式形式）；必须与同日早课 `pair_id` 不同（候选充足时避免成员重复）；展示双词发音、简短中文区别、每词 1 个短例句与发音、1 句 `memory_tip`；不额外增加答题数量；无合法候选时省略并写明 `confusable_skip_reason`。
+  5. **05｜今日测试**（`daily_test`）：普通晚课 **4 题**（2 选择 + 1 填空 + 1 排序），周日 **9 题**（4 选择 + 3 填空 + 2 排序 + `week_words` + 开口挑战）。到期 `retest_due` 不得重复占用同日早课已完成的复测。
+- **早晚课句型联动**：晚课 2 个重点句型至少 1 个与当天早课逐字共享，且由学习者角色在对话、藏台词、`natural_expressions` 或周日复述中实际说出。
+

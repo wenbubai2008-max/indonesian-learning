@@ -55,3 +55,16 @@ node .github/scripts/rank-confusable-pairs.js --date D --session am
 6. **简洁中文汇报**：标题、新词/循环词/复习词及选择理由、本次易混词辨析组（或跳过原因）与 `retest_due`、复现与搭配检查结果、PR/Sync/Pages 状态，以及 `docs/LESSON-QUALITY.md` §8 的**全课跨句逻辑检查**与**第二遍教学审稿**两行。
 
 - 统一词汇资格：全部已学 active 词均参与复习排序，原目标、冷却和配额保持；两道词汇小测 target 必须为当节有效词，独立辨析检查的正确 target 必须在当前 new_pool 或 review_pool，已掌握/退出仅辅助对照。
+
+## 六、新版早课 5 模块合同（`curriculum_v2`，`2027-01-03` 起生效）
+
+当 `review-phase.js --date D --session am` 输出 `curriculum_v2` 非空时，以本节及 `data/review-phase.json` 的 `curriculum_v2` 字段为准（`2027-01-02` 及以前仍按上文历史合同）：
+
+- **目标时长**：10–15 分钟（实际用时需用户验证）。
+- **五个主模块**：
+  1. **01｜今日短文**（`story` + `reading`）：**85–100 词**、**2–3 个自然段**；保留每周连载、人物连续性、全文/分段播放与中文翻译；`上集回顾` / `下集预告` 页面默认折叠；禁止为塞词硬编情节。
+  2. **02｜今日词汇**（`vocab`）：默认目标 **6 张**（5–7 张合法范围）；已学词默认只显示印尼语与发音（先回忆→看答案→记得/模糊/忘了）；新词简洁展示印尼语、中文与发音；例句、词根、构词、英文与辨析折叠，不留大块空白。
+  3. **03｜核心表达**（`lesson_focus.patterns`，**取消固定 5 句 `sentences` 必填**）：每天 **2 个**核心句型或高价值组合表达（如 `belum sempat`、`nggak jadi`、`malah jadi` 等，勿每天重复），每个 **1–2 个**自然例句（`example` + 可选 1 条 `extra_examples`），配中文与发音，至少 1 个具实用口语价值且 ≥1 个匹配本周 `plan.functions`。
+  4. **04｜易混词辨析**（`confusable_pair`）：每天目标 **1 组**深度辨析（2–3 词，优先同根/近义/构词差异，与同日 PM `pair_id` 不得相同）；使用统一索引与长期覆盖账本（首轮未讲组优先）；无合法候选时省略并写明 `confusable_skip_reason`。
+  5. **05｜复习与小测**（`review_cards.recall` + `quiz`）：`review_vocab` 目标 **5 个**且有效教学文本覆盖率 **100%**（仅在列表/中文/选项/元数据出现不算）；`review_cards.contrasts` 在新版为可选（不与 04 重复）；`quiz` 共 **3 题**（第 1 题短文理解印语题干 4 短选项；第 2 题 `zh2id` 中文选印语整句 4 选项；第 3 题词汇/搭配/语境辨析短填空或短选项），Q2/Q3 使用不同 `target` 且 ≥1 来自 `review_vocab`；三题印尼语题干+全部选项合计目标 **55–75 词**、**硬上限 85 词**（统一由 `countQuizIndonesianWords` 计算）。
+
