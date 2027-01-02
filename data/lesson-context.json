@@ -2,20 +2,20 @@
   "version": 1,
   "purpose": "read-only lesson-generation context; final candidate MUST pass existing validator",
   "target": {
-    "date": "2027-01-02",
-    "session": "pm",
-    "time": "18:00",
-    "day": 134
+    "date": "2027-01-03",
+    "session": "am",
+    "time": "08:00",
+    "day": 135
   },
   "source": {
     "rules_version": 4,
     "runtime_version": 4,
     "master_unique": 977,
-    "runtime_generated_at": "2027-01-02T03:41:25.572Z",
-    "lesson_watermark": "2027-01-02 08:00",
+    "runtime_generated_at": "2027-01-02T10:35:10.674Z",
+    "lesson_watermark": "2027-01-02 18:00",
     "index_updated": "2027-01-02",
-    "runtime_hash": "e0d06f785ffd157ad6d916fb001d9e6f0aa5467552c8cbc34015e49dbf26cf4b",
-    "index_hash": "d9b97d93d16a905d74a7dfe530838a957ac9c04bbef2158ea868fff3bd0da457",
+    "runtime_hash": "e77933e6e82f454b3b6c0adb89345fdc35562587b1c0cc9c712dca37aa558732",
+    "index_hash": "a01504ae7d753043ed05ade173b7128c503148731e89c794730f3ace67c3306e",
     "rules_hash": "043cf6c574751514a54238d4bad8ea44dea804c51ebe4a32cc3a805cfd8fd7a2"
   },
   "schema": {
@@ -9659,30 +9659,6 @@
   },
   "history_7d": [
     {
-      "date": "2026-12-26",
-      "session": "am",
-      "review_core": [
-        "memukul",
-        "pukul",
-        "menimpa",
-        "atur",
-        "buruk"
-      ],
-      "new_words": []
-    },
-    {
-      "date": "2026-12-26",
-      "session": "pm",
-      "review_core": [
-        "penerbangan",
-        "terbang",
-        "lancar",
-        "mengapung",
-        "badan"
-      ],
-      "new_words": []
-    },
-    {
       "date": "2026-12-27",
       "session": "am",
       "review_core": [
@@ -9856,73 +9832,32 @@
         "nanya"
       ],
       "new_words": []
+    },
+    {
+      "date": "2027-01-02",
+      "session": "pm",
+      "review_core": [
+        "rugi",
+        "kerugian",
+        "nggak heran",
+        "nyampe",
+        "percuma"
+      ],
+      "new_words": []
     }
   ],
   "previous_pm": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "new_words": [],
     "review_core": [
-      "teratur",
-      "pengaturan",
-      "menyebar",
-      "pokoknya",
-      "sekadar"
+      "rugi",
+      "kerugian",
+      "nggak heran",
+      "nyampe",
+      "percuma"
     ]
   },
-  "same_day_am": {
-    "date": "2027-01-02",
-    "vocab": [
-      [
-        "menegaskan",
-        "强调；明确说明；确认",
-        "emphasize; state clearly; confirm",
-        "tegas",
-        "明确；坚定"
-      ],
-      [
-        "tegas",
-        "明确；坚定",
-        "firm; clear; decisive",
-        "tegas",
-        "明确；坚定"
-      ],
-      [
-        "bunyi",
-        "声音；响声；（文字的）原话、内容",
-        "sound; noise; wording (of a rule/text)",
-        "bunyi",
-        "声音；响"
-      ],
-      [
-        "komentar",
-        "评论；留言；意见",
-        "comment; remark; feedback",
-        "komentar",
-        "评论（外来词）"
-      ],
-      [
-        "suhu",
-        "温度；气温；体温",
-        "temperature",
-        "suhu",
-        "温度"
-      ],
-      [
-        "mengalami",
-        "经历；遭遇",
-        "experience; undergo",
-        "alami",
-        "世界；（引申）亲身经历"
-      ]
-    ],
-    "review_vocab": [
-      "patokan",
-      "dipatok",
-      "menata",
-      "misalnya",
-      "nanya"
-    ]
-  },
+  "same_day_am": null,
   "contract": {
     "rules": "data/learning-pool-rules.json",
     "validator": ".github/scripts/validate-lesson-candidate.js"

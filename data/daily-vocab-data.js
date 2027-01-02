@@ -7101,9 +7101,9 @@ window.DAILY_VOCAB_DB = [
       "19:00",
       "18:00"
     ],
-    "times_seen": 6,
+    "times_seen": 7,
     "first_seen": "2026-09-05 19:00",
-    "last_seen": "2026-11-18 18:00",
+    "last_seen": "2027-01-02 18:00",
     "sessions": [
       "19:00",
       "18:00"
@@ -7114,17 +7114,19 @@ window.DAILY_VOCAB_DB = [
       "2026-10-05",
       "2026-10-06",
       "2026-10-07",
-      "2026-11-18"
+      "2026-11-18",
+      "2027-01-02"
     ],
-    "example": "Dia begadang ngerjain skripsi tiap malam. Nggak heran matanya merah terus.",
-    "example_cn": "他每晚熬夜写毕业论文。难怪眼睛老是红的。（ngerjain = mengerjakan，tiap = setiap）",
+    "example": "Antreannya panjang banget, nggak heran orang malas nunggu di luar.",
+    "example_cn": "队排得长极了，难怪大家懒得在外面等。（banget = sangat，nunggu = menunggu）",
     "lesson_occurrences": [
       "2026-09-05 19:00",
       "2026-10-04 18:00",
       "2026-10-05 18:00",
       "2026-10-06 18:00",
       "2026-10-07 18:00",
-      "2026-11-18 18:00"
+      "2026-11-18 18:00",
+      "2027-01-02 18:00"
     ]
   },
   {
@@ -13565,28 +13567,30 @@ window.DAILY_VOCAB_DB = [
     "en": "useless; in vain",
     "root": "percuma",
     "root_cn": "白费；没用",
-    "example": "Percuma kamu membela dia di depan atasan kalau dia sendiri tidak mau mengakui kesalahannya.",
-    "example_cn": "如果他自己都不肯认错，你在上司面前替他说话也是白费。",
+    "example": "Percuma datang pagi kalau loketnya baru buka jam sembilan.",
+    "example_cn": "如果窗口九点才开，早到也白费。",
     "categories": [
       "每日学习",
       "08:00",
       "口语",
       "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-21 08:00",
-    "last_seen": "2026-11-16 18:00",
+    "last_seen": "2027-01-02 18:00",
     "sessions": [
       "08:00",
       "18:00"
     ],
     "dates": [
       "2026-09-21",
-      "2026-11-16"
+      "2026-11-16",
+      "2027-01-02"
     ],
     "lesson_occurrences": [
       "2026-09-21 08:00",
-      "2026-11-16 18:00"
+      "2026-11-16 18:00",
+      "2027-01-02 18:00"
     ]
   },
   {
@@ -14023,26 +14027,30 @@ window.DAILY_VOCAB_DB = [
     "en": "arrive; reach",
     "root": "sampai",
     "root_cn": "到达；直到",
-    "example": "Kalau sudah nyampe kantor, kabari aku ya.",
-    "example_cn": "到了办公室以后告诉我一声。",
+    "example": "Aku baru nyampe rumah sepuluh menit lalu karena jalanan padat.",
+    "example_cn": "因为路上车多，我十分钟前才刚到家。（nyampe = sampai）",
     "categories": [
       "每日学习",
       "08:00",
-      "口语"
+      "口语",
+      "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-09-23 08:00",
-    "last_seen": "2026-11-16 08:00",
+    "last_seen": "2027-01-02 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
       "2026-09-23",
-      "2026-11-16"
+      "2026-11-16",
+      "2027-01-02"
     ],
     "lesson_occurrences": [
       "2026-09-23 08:00",
-      "2026-11-16 08:00"
+      "2026-11-16 08:00",
+      "2027-01-02 18:00"
     ]
   },
   {
@@ -19292,25 +19300,29 @@ window.DAILY_VOCAB_DB = [
     "en": "to lose out; at a loss",
     "root": "rugi",
     "root_cn": "亏损",
-    "example": "Usaha kecil itu rugi tiga bulan berturut-turut.",
-    "example_cn": "那家小生意连续三个月亏本。",
+    "example": "Kalau beli barang mahal tanpa garansi, kita bisa rugi besar.",
+    "example_cn": "如果买了没有保修的贵东西，我们可能会亏大钱。",
     "categories": [
       "每日学习",
-      "08:00"
+      "08:00",
+      "18:00"
     ],
-    "times_seen": 2,
+    "times_seen": 3,
     "first_seen": "2026-10-05 08:00",
-    "last_seen": "2026-11-17 08:00",
+    "last_seen": "2027-01-02 18:00",
     "sessions": [
-      "08:00"
+      "08:00",
+      "18:00"
     ],
     "dates": [
       "2026-10-05",
-      "2026-11-17"
+      "2026-11-17",
+      "2027-01-02"
     ],
     "lesson_occurrences": [
       "2026-10-05 08:00",
-      "2026-11-17 08:00"
+      "2026-11-17 08:00",
+      "2027-01-02 18:00"
     ]
   },
   {
@@ -19856,28 +19868,30 @@ window.DAILY_VOCAB_DB = [
     "en": "loss; damage (noun)",
     "root": "rugi",
     "root_cn": "亏；吃亏；不划算",
-    "example": "Kebakaran gudang itu menimbulkan kerugian terbesar sepanjang sejarah toko mereka.",
-    "example_cn": "那场仓库火灾造成了他们店有史以来最大的损失。",
+    "example": "Kalau mengabaikan kerusakan kecil, kerugian kita bisa makin besar.",
+    "example_cn": "如果忽视小毛病，我们的损失可能会越来越大。",
     "categories": [
       "每日学习",
       "18:00",
       "08:00"
     ],
-    "times_seen": 3,
+    "times_seen": 4,
     "first_seen": "2026-10-06 18:00",
-    "last_seen": "2026-11-17 18:00",
+    "last_seen": "2027-01-02 18:00",
     "sessions": [
       "18:00",
       "08:00"
     ],
     "dates": [
       "2026-10-06",
-      "2026-11-17"
+      "2026-11-17",
+      "2027-01-02"
     ],
     "lesson_occurrences": [
       "2026-10-06 18:00",
       "2026-11-17 08:00",
-      "2026-11-17 18:00"
+      "2026-11-17 18:00",
+      "2027-01-02 18:00"
     ]
   },
   {
